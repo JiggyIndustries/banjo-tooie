@@ -4,7 +4,7 @@ void func_80800118_chsecreteggs(Actor* arg0);
 void func_808000C0_chsecreteggs(Actor* arg0);
 s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorAnimation D_80800490_chsecreteggs[3] = {{0.0f, 0, 0}, {5.5f, 468, 9}, {1.5f, 469, 74}};
+ActorAnimation D_80800490_chsecreteggs[3] = {{0.0f, 0, 0}, {5.5f, ASSET_1D4_ANIM_EGG_IDLE, 9}, {1.5f, ASSET_1D5_ANIM_EGG_HATCH, 74}};
 s16 D_808004A8_chsecreteggs[34] = {
     27, -800, -600, 45, 450, 650, 13, 60, 22, 4098, 39, 0, 300, 0, 600, 34, 76, 76, 0, 179, 21, 12,
     217, 43, 1024, 1280, 4, 179, 7, 4, 49, -150, -150, 0
@@ -18,14 +18,14 @@ void func_80800000_chsecreteggs(Actor* arg0)
     func_800BABB8(temp_v0, arg0->position, arg0->position, 1.0f, D_808004A8_chsecreteggs);
     switch (arg0->unk0->unk14)
     {
-    case 0x974:
-        func_800BA3FC(temp_v0, ASSET_9DF_PURPLE_SPARKLE);
+    case ASSET_974_MODEL_PINK_EGG:
+        func_800BA3FC(temp_v0, ASSET_9DF_SPRITE_PURPLE_SPARKLE);
         break;
-    case 0x975:
-        func_800BA3FC(temp_v0, ASSET_9E0_BLUE_SPARKLE);
+    case ASSET_975_MODEL_BLUE_EGG:
+        func_800BA3FC(temp_v0, ASSET_9E0_SPRITE_BLUE_SPARKLE);
         break;
-    case 0x976:
-        func_800BA3FC(temp_v0, ASSET_9E2_GOLD_SPARKLE);
+    case ASSET_976_MODEL_YELLOW_EGG:
+        func_800BA3FC(temp_v0, ASSET_9E2_SPRITE_GOLD_SPARKLE);
         break;
     }
     func_800BA22C(temp_v0, 0x14);
@@ -99,7 +99,7 @@ void func_80800118_chsecreteggs(Actor* arg0)
     }
 }
 
-ActorData D_8080050C_chsecreteggs = {344, 1303, 0x976, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
+ActorData D_8080050C_chsecreteggs = {344, 1303, ASSET_976_MODEL_YELLOW_EGG, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
     func_808000C0_chsecreteggs, actor_new, {{-32768, 1026}}, func_80800328_chsecreteggs,
     NULL};
@@ -120,28 +120,28 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             actor_predrawMethod(arg0);
             switch (D_80800490_chsecreteggs[arg0->unk70_10].anim_index)
             {
-            case 0x1D4:
+            case ASSET_1D4_ANIM_EGG_IDLE:
                 modelRender_setAppendageVisibility(1, 1);
                 break;
-            case 0x1D5:
+            case ASSET_1D5_ANIM_EGG_HATCH:
                 modelRender_setAppendageVisibility(1, 2);
                 break;
             }
             return 1;
         case EVENT_3E_ACTOR_TOUCHED:
             var_a1 = 0;
-            if (arg0->unk0->unk14 != 0x974)
+            if (arg0->unk0->unk14 != ASSET_974_MODEL_PINK_EGG)
             {
-                if (arg0->unk0->unk14 == 0x975)
+                if (arg0->unk0->unk14 == ASSET_975_MODEL_BLUE_EGG)
                 {
                     flag_setValueTrue(FLAG_3E3_SNS_BLUE_EGG_ACQUIRED);
-                    var_a1 = 0x1551;
+                    var_a1 = ASSET_1551_DIALOG_JAMJARS_SNS_BLUE_EGG_MEET;
                 }
             }
             else
             {
                 flag_setValueTrue(FLAG_3E5_SNS_PINK_EGG_ACQUIRED);
-                var_a1 = 0x1552;
+                var_a1 = ASSET_1552_DIALOG_JAMJARS_SNS_PINK_EGG_MEET;
             }
             if (var_a1 != 0)
             {

@@ -35,19 +35,19 @@ SiloEntry D_808012EC_chsilo[7] = {
 };
 ActorAnimation D_80801324_chsilo[12] = {
     {0.0f, 0, 0},
-    {0.0f, 0x4AA, 68},
-    {1.7f, 0x4AA, 10},
-    {1.7f, 0x4AA, 132},
-    {1.7f, 0x4AA, 132},
-    {1.7f, 0x4AA, 132},
-    {1.6f, 0x4AA, 18},
-    {1.7f, 0x4AA, 132},
-    {1.7f, 0x4AA, 10},
-    {1.7f, 0x4AA, 10},
-    {1.6f, 0x4AA, 18},
-    {1.7f, 0x4AA, 132},
+    {0.0f, ASSET_4AA_ANIM_SILO_OPEN, 68},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 10},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 132},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 132},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 132},
+    {1.6f, ASSET_4AA_ANIM_SILO_OPEN, 18},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 132},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 10},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 10},
+    {1.6f, ASSET_4AA_ANIM_SILO_OPEN, 18},
+    {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 132},
 };
-ActorData D_80801384_chsilo = {185, 413, 0x917, 1, D_80801324_chsilo, func_80800B80_chsilo, func_80105834, func_808011C8_chsilo,
+ActorData D_80801384_chsilo = {185, 413, ASSET_917_MODEL_WARP_SILO, 1, D_80801324_chsilo, func_80800B80_chsilo, func_80105834, func_808011C8_chsilo,
     0x5DC, 0, 0.0f, 0, 0, {{10, 2148}}, func_808009E8_chsilo, func_80108ED0, 0, 0,
     NULL, actor_new, {{-32768, 8194}}, func_80801080_chsilo, NULL};
 
@@ -255,7 +255,7 @@ s32 func_808004C0_chsilo(Actor* arg0, s32 state)
 
         case 5:
             count = func_808001A8_chsilo(arg0);
-            _gcnewoption_entrypoint_4(arg0, 0, &_gcnewoption_entrypoint_35, 0, 0x184F);
+            _gcnewoption_entrypoint_4(arg0, 0, &_gcnewoption_entrypoint_35, 0, ASSET_184F_DIALOG_IOH_SILO_DESTINATION_MENU);
             option = actor_getAdditionalMem(arg0, 0);
             _gcnewoption_entrypoint_8(option, (count > 5) ? 5 : count);
             _gcnewoption_entrypoint_9(option, count);
@@ -353,7 +353,7 @@ void func_80800A40_chsilo(Actor* arg0)
 
             default:
                 if (!flag_getAndSetValue(FLAG_334_DIALOG_SILO, 1)) {
-                    func_80800104_chsilo(arg0, 0xDA6, 8);
+                    func_80800104_chsilo(arg0, ASSET_DA6_DIALOG_JAMJARS_IOH_SILO_MEET, 8);
                 }
                 if (arg0->unk6C_0) {
                     func_808004C0_chsilo(arg0, 2);
@@ -403,7 +403,7 @@ void func_80800B80_chsilo(Actor* arg0)
                         func_808004C0_chsilo(arg0, 4);
                     }
                 } else {
-                    func_80800104_chsilo(arg0, 0xDA8, 0);
+                    func_80800104_chsilo(arg0, ASSET_DA8_DIALOG_JAMJARS_IOH_SILO_NEED_ANOTHER_OPEN, 0);
                     func_80800378_chsilo(arg0);
                     func_808004C0_chsilo(arg0, 7);
                 }

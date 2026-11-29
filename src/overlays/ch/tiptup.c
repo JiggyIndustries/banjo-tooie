@@ -33,37 +33,37 @@ void func_80800FE8_chtiptup(Actor* arg0);
 void func_808010CC_chtiptup(Actor* arg0);
 s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2);
 
-subaddiedialog_UnkStruct1 D_80801360_chtiptup[7] = {{1, 4086, 1, 0}, {1, -1, 2, 0}, {0x200, 4173, 1, 0}, {0x200, -2, 2, 0}, {0x400,
-    4174, 1, 0}, {0x400, -3, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801360_chtiptup[7] = {{1, ASSET_FF6_DIALOG_TIPTUP_FIRST_MEET, 1, 0}, {1, -1, 2, 0}, {0x200, ASSET_104D_DIALOG_TIPTUP_MEET_AS_BANJO, 1, 0}, {0x200, -2, 2, 0}, {0x400,
+    ASSET_104E_DIALOG_TIPTUP_MEET_AS_KAZOOIE, 1, 0}, {0x400, -3, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 f32 D_80801398_chtiptup[4] = {2.2e+02f, 2e+02f, 1.4e+02f, 8e+01f};
 ActorAnimation D_808013A8_chtiptup[7] = {
     {0.0f, 0, 0},
-    {6.7f, 394, 1},
-    {6.7f, 394, 1},
-    {4.5f, 393, 1},
-    {1.25f, 392, 2},
-    {1.0f, 391, 257},
-    {4.5f, 393, 1},
+    {6.7f, ASSET_18A_ANIM_TIPTUP_IDLE, 1},
+    {6.7f, ASSET_18A_ANIM_TIPTUP_IDLE, 1},
+    {4.5f, ASSET_189_ANIM_TIPTUP_UNKNOWN_SHARED, 1},
+    {1.25f, ASSET_188_ANIM_TIPTUP_UNKNOWN, 2},
+    {1.0f, ASSET_187_ANIM_TIPTUP_WALK, 257},
+    {4.5f, ASSET_189_ANIM_TIPTUP_UNKNOWN_SHARED, 1},
 };
 ActorAnimation D_808013E0_chtiptup[8] = {
     {0.0f, 0, 0},
-    {7.18f, 388, 68},
-    {7.18f, 388, 2},
-    {2.0f, 389, 1},
-    {0.8f, 390, 2},
-    {0.67f, 395, 1},
-    {7.18f, 388, 2},
-    {2.0f, 389, 1},
+    {7.18f, ASSET_184_ANIM_TIPTUP_BABY_HATCH, 68},
+    {7.18f, ASSET_184_ANIM_TIPTUP_BABY_HATCH, 2},
+    {2.0f, ASSET_185_ANIM_TIPTUP_BABY_UPSIDE_DOWN, 1},
+    {0.8f, ASSET_186_ANIM_TIPTUP_BABY_FLIP_UPRIGHT, 2},
+    {0.67f, ASSET_18B_ANIM_TIPTUP_BABY_WALK, 1},
+    {7.18f, ASSET_184_ANIM_TIPTUP_BABY_HATCH, 2},
+    {2.0f, ASSET_185_ANIM_TIPTUP_BABY_UPSIDE_DOWN, 1},
 };
-ActorAnimation D_80801420_chtiptup[5] = {{0.0f, 0, 0}, {7.18f, 387, 68}, {7.18f, 387, 2}, {7.18f, 387, 132}, {7.18f, 387, 2}};
-ActorData D_80801448_chtiptup = {697, 856, 0x6C8, 1, D_808013A8_chtiptup, func_80102EC0, func_80800024_chtiptup,
+ActorAnimation D_80801420_chtiptup[5] = {{0.0f, 0, 0}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 68}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 2}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 132}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 2}};
+ActorData D_80801448_chtiptup = {697, 856, ASSET_6C8_MODEL_TIPTUP, 1, D_808013A8_chtiptup, func_80102EC0, func_80800024_chtiptup,
     actor_draw, 0x5DC, 0, 1.6f, 0, 0, {{4, 256}}, func_808002C8_chtiptup, NULL,
     0, 0, func_80800200_chtiptup, actor_new, {{-31232, 17426}}, func_808002F4_chtiptup,
     NULL};
-ActorData D_80801490_chtiptup = {698, 857, 0x6C7, 1, D_808013E0_chtiptup, func_80102EC0, func_808009B4_chtiptup,
+ActorData D_80801490_chtiptup = {698, 857, ASSET_6C7_MODEL_TIPTUP_BABY, 1, D_808013E0_chtiptup, func_80102EC0, func_808009B4_chtiptup,
     actor_draw, 0x5DC, 0, 0.0f, 0, 0, {{4, 320}}, NULL, func_80108ED0, 0, 0, func_80800C70_chtiptup,
     actor_new, {{-31744, 1042}}, func_80800D78_chtiptup, NULL};
-ActorData D_808014D8_chtiptup = {699, 858, 0x6C6, 1, D_80801420_chtiptup, func_80800FE8_chtiptup, func_80800FE8_chtiptup,
+ActorData D_808014D8_chtiptup = {699, 858, ASSET_6C6_MODEL_TIPTUP_EGG, 1, D_80801420_chtiptup, func_80800FE8_chtiptup, func_80800FE8_chtiptup,
     actor_draw, 0x5DC, 0, 0.0f, 0, 0, {{4, 104}}, NULL, func_80108ED0, 0, 0, func_808010CC_chtiptup,
     actor_new, {{-32256, 9232}}, func_80801180_chtiptup, NULL};
 s16 D_80801520_chtiptup[6] = {19, 1047, 22, 16000, 0, 0};
@@ -73,7 +73,7 @@ s16 D_80801558_chtiptup[8] = {19, 1554, 13, 358, 384, 22, 28000, 0};
 s16 D_80801568_chtiptup[4] = {32, -7968, -8000, 0};
 subaddiedialog_UnkStruct2 D_80801570_chtiptup = {FLAG_0BC_DIALOG_JRL_TIPTUP, 0, 0x15E, 84, 0, 0xC, 6, 0x32, 2};
 s16 D_80801580_chtiptup[24] = {
-    29, 2505, 32, 24646, 7880, 22, 8, 34, 102, 128, 153, 204, 21, 51, 153, 43, 153, 204, 13, 20, 45,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, 24646, 7880, 22, 8, 34, 102, 128, 153, 204, 21, 51, 153, 43, 153, 204, 13, 20, 45,
     50, 100, 0
 };
 s16 D_808015B0_chtiptup[8] = {19, 1574, 13, 192, 217, 22, 18000, 0};
@@ -236,7 +236,7 @@ void func_80800534_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_80800578_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0xFFA) {
+    if (arg1 == ASSET_FFA_DIALOG_TIPTUP_BABY_RIGHTED) {
         func_800F82D4(character_getActiveIndex(), 0);
         func_80102424(arg0, 4);
         func_808008B4_chtiptup(arg0, 4, 0x30);
@@ -364,7 +364,7 @@ void func_808009B4_chtiptup(Actor *actor)
                 actor_enableCollision(actor);
                 partner = actorList_getFromMarker(actor->unk3C);
                 func_800F82D4(character_getActiveIndex(), 0);
-                _subaddiedialog_entrypoint_11(partner->unk0, 0xFF9, 0xC, partner->position, 0x54);
+                _subaddiedialog_entrypoint_11(partner->unk0, ASSET_FF9_DIALOG_TIPTUP_EGG_HATCHED, 0xC, partner->position, 0x54);
             }
             break;
         case 3:
@@ -386,7 +386,7 @@ void func_808009B4_chtiptup(Actor *actor)
                 func_80102424(partner_b, 3);
                 _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, D_80801638_chtiptup);
                 func_80800808_chtiptup(partner_b, 3, 1);
-                _subaddiedialog_entrypoint_11(partner_b->unk0, 0xFFA, 0x46, partner_b->position, 0x54);
+                _subaddiedialog_entrypoint_11(partner_b->unk0, ASSET_FFA_DIALOG_TIPTUP_BABY_RIGHTED, 0x46, partner_b->position, 0x54);
                 _subaddieDll_entrypoint_4(partner_b, 1);
             }
             break;
@@ -559,7 +559,7 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
         case 0x40:
             actor = _subaddiefind_entrypoint_2(0x358, NULL);
             if (actor != NULL && actor->unk70_10 == 1) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1045, 0xE, actor->position, 0x54);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1045_DIALOG_TIPTUP_EGG_ATTACKED, 0xE, actor->position, 0x54);
                 func_80102424(actor, 2);
             }
             break;

@@ -47,16 +47,16 @@ void func_80800DA4_chbilldrillplate(Actor* arg0);
 void func_80800D5C_chbilldrillplate(Actor* arg0);
 s32 func_80800F24_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2);
 
-BillDrillPlateConfig D_808010A0_chbilldrillplate[3] = {{0x106, 0x101, 0x3E8, 0x7A8, 9, 0x19, FLAG_1C2_GI_FLOOR_2_PLATFORM_UNSCREWED, 0x3D, 0, 1, 0}, {0x10E, 0x10B, 0x1A4,
-    0x7A9, 7, 8, FLAG_1C3_GI_FLOOR_5_PLATFORM_UNSCREWED, 0x3E, 0x210, 0, 1}, {0x109, 0x107, 0x2BC, 0x7A9, 0xE, 0xC,
+BillDrillPlateConfig D_808010A0_chbilldrillplate[3] = {{0x106, 0x101, 0x3E8, ASSET_7A8_MODEL_GI_FLOOR_2_PLATFORM, 9, 0x19, FLAG_1C2_GI_FLOOR_2_PLATFORM_UNSCREWED, 0x3D, 0, 1, 0}, {0x10E, 0x10B, 0x1A4,
+    ASSET_7A9_MODEL_GI_PLATFORM, 7, 8, FLAG_1C3_GI_FLOOR_5_PLATFORM_UNSCREWED, 0x3E, 0x210, 0, 1}, {0x109, 0x107, 0x2BC, ASSET_7A9_MODEL_GI_PLATFORM, 0xE, 0xC,
     FLAG_1C4_GI_BOILER_PLANT_PLATFORM_UNSCREWED, 0x3F, 0x2B0, 0, 0}};
-ActorData D_808010DC_chbilldrillplate = {162, 988, 0x79F, 1, NULL, func_808000B0_chbilldrillplate, func_80105834, actor_draw,
+ActorData D_808010DC_chbilldrillplate = {162, 988, ASSET_79F_MODEL_GI_PLATFORM_SCREW, 1, NULL, func_808000B0_chbilldrillplate, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800024_chbilldrillplate,
     actor_new, {{-32760, 3088}}, func_80800240_chbilldrillplate, NULL};
-ActorData D_80801124_chbilldrillplate = {163, 989, 0x7A9, 1, NULL, func_80800408_chbilldrillplate, func_80105834, func_80800924_chbilldrillplate,
+ActorData D_80801124_chbilldrillplate = {163, 989, ASSET_7A9_MODEL_GI_PLATFORM, 1, NULL, func_80800408_chbilldrillplate, func_80105834, func_80800924_chbilldrillplate,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0xC, 0, func_80800358_chbilldrillplate,
     actor_new, {{-32760, 3090}}, func_80800738_chbilldrillplate, NULL};
-ActorData D_8080116C_chbilldrillplate = {164, 990, 0x7AD, 1, NULL, func_80800DA4_chbilldrillplate, func_80105834, actor_draw,
+ActorData D_8080116C_chbilldrillplate = {164, 990, ASSET_7AD_MODEL_GI_SCREWED_PLATFORM, 1, NULL, func_80800DA4_chbilldrillplate, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800D5C_chbilldrillplate,
     actor_new, {{-32760, 3090}}, func_80800F24_chbilldrillplate, NULL};
 s16 D_808011B4_chbilldrillplate[8] = {19, 1586, 13, 243, 268, 22, 25000, 0};
@@ -64,13 +64,13 @@ s16 D_808011C4_chbilldrillplate[8] = {19, 1587, 13, 243, 268, 22, 25000, 0};
 s16 D_808011D4_chbilldrillplate[6] = {19, 1185, 13, 243, 268, 0};
 s16 D_808011E0_chbilldrillplate[8] = {19, 1184, 13, 192, 217, 24, 2, 0};
 s16 D_808011F0_chbilldrillplate[24] = {
-    29, 2525, 32, -16192, -16256, 22, 8, 34, 307, 358, 460, 563, 21, 0, 153, 43, 256, 307, 45, 200,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 32, -16192, -16256, 22, 8, 34, 307, 358, 460, 563, 21, 0, 153, 43, 256, 307, 45, 200,
     300, 282, 0, 0
 };
 s16 D_80801220_chbilldrillplate[10] = {19, 1576, 13, 243, 268, 2, 22, 28000, 0, 0};
 s16 D_80801234_chbilldrillplate[8] = {19, 1224, 13, 217, 243, 24, 2, 0};
 s16 D_80801244_chbilldrillplate[30] = {
-    29, 2525, 32, -16192, -16256, 22, 8, 34, 307, 358, 460, 563, 21, 0, 153, 43, 256, 307, 45, 200,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 32, -16192, -16256, 22, 8, 34, 307, 358, 460, 563, 21, 0, 153, 43, 256, 307, 45, 200,
     300, 282, 0, 0, 0, 0, 0, 0, 0, 0
 };
 

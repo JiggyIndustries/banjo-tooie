@@ -33,8 +33,8 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2);
 s16 D_80800500_chlagoonufoext[8] = {19, 1520, 22, 18000, 1, 10000, 15000, 0};
 s16 D_80800510_chlagoonufoext[10] = {19, 1247, 22, 12000, 27, 258, 1, 10000, 15000, 0};
 s16 D_80800524_chlagoonufoext[10] = {19, 1205, 10, 217, 22, 25000, 1, 10000, 15000, 0};
-ActorAnimation D_80800538_chlagoonufoext[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {30.0f, 461, 0}};
-ActorData D_80800558_chlagoonufoext = {344, 450, 0x6FC, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
+ActorAnimation D_80800538_chlagoonufoext[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {30.0f, ASSET_1CD_ANIM_UFO_TAKEOFF, 0}};
+ActorData D_80800558_chlagoonufoext = {344, 450, ASSET_6FC_MODEL_UFO, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
     func_8080047C_chlagoonufoext, 0, 0, 0.0f, 0, 0, {{0, 5126}}, func_80800168_chlagoonufoext,
     NULL, 0x18, 0, func_808001D8_chlagoonufoext, actor_new, {{-32768, 1026}},
     func_80800000_chlagoonufoext, NULL};
@@ -125,7 +125,7 @@ void func_808002A4_chlagoonufoext(Actor* arg0)
     func_80101D4C(arg0);
     collectable_spawnItem(JIGGY_28_JRL_UFO, TYPE_1_JIGGY, NULL, 3U, NULL);
     _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x32, 0x30, 0);
-    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1047U, 0x40U, arg0->position, 0U);
+    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1047_DIALOG_ALIEN_DAD_JRL_UFO_TAKEOFF, 0x40U, arg0->position, 0U);
 }
 
 void func_8080032C_chlagoonufoext(Actor* arg0)

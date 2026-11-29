@@ -16,14 +16,14 @@ void changlerbossflare_update(Actor* arg0);
 void func_8080000C_changlerbossflare(Actor* arg0);
 s32 changlerbossflare_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, changlerbossflare_update, func_80105834, actor_draw,
+ActorData D_80800480_changlerbossflare = {680, 1119, ASSET_7FB_MODEL_FLARE, 1, NULL, changlerbossflare_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossflare,
     actor_new, {{0, 0}}, changlerbossflare_eventHandler, NULL};
 s16 D_808004C8_changlerbossflare[10] = {19, 1504, 27, 24, 2, 13, 320, 345, 0, 0};
 s16 D_808004DC_changlerbossflare[12] = {19, 1326, 27, 24, 1, 1000, 8000, 14, 192, 217, 384, 0};
 s32 D_808004F4_changlerbossflare[3] = {0xFF, 0xFF, 0x60};
 s16 D_80800500_changlerbossflare[30] = {
-    29, 2538, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27,
+    29, ASSET_9EA_SPRITE_DARK_ORANGE_SPARKLE, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27,
     -150, -100, 39, -200, -200, 200, 200, 0
 };
 s16 D_8080053C_changlerbossflare[10] = {19, 1043, 27, 24, 2, 13, 294, 320, 0, 0};
@@ -99,7 +99,7 @@ void func_8080021C_changlerbossflare(Actor* arg0)
     if (globalTimer_getTimeMasked(1) == 0) {
         dist = func_80103EAC(arg0) * 0.35f;
         sp6C = func_800B53A4(4);
-        func_800BA3FC(sp6C, ASSET_9E2_GOLD_SPARKLE);
+        func_800BA3FC(sp6C, ASSET_9E2_SPRITE_GOLD_SPARKLE);
         for (i = 0, yaw = 0.0f; i < 4; i++, yaw += 90.0f) {
             ml_vec3f_getVecFromYaw(offset, FLARE_DATA(arg0)->yaw + yaw, dist);
             func_800EF5A0(offset, angles, offset[0], offset[1], offset[2]);

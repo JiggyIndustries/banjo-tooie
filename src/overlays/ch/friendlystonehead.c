@@ -25,23 +25,23 @@ void func_80800160_chfriendlystonehead(Actor* this, GraphicsBuffers *gfx);
 void func_80800000_chfriendlystonehead(Actor* this);
 s32 func_808001A8_chfriendlystonehead(Actor* this, s32 msg, s32 arg2);
 
-subaddiedialog_UnkStruct1 D_808008C0_chfriendlystonehead[4] = {{128, 3865, 1, 0}, {128, 3866, 2, 0}, {1, 3867, 3, 0}, {0x1000, 3930, 3, 0}};
+subaddiedialog_UnkStruct1 D_808008C0_chfriendlystonehead[4] = {{128, ASSET_F19_DIALOG_STONY_MT_MAYAN_KICKBALL_FIRST_MEET, 1, 0}, {128, ASSET_F1A_DIALOG_STONY_MT_MAYAN_KICKBALL_REMINDER, 2, 0}, {1, ASSET_F1B_DIALOG_STONY_MT_MAYAN_KICKBALL_NOT_STONY, 3, 0}, {0x1000, ASSET_F5A_DIALOG_STONY_MT_AS_MUMBO, 3, 0}};
 subaddiedialog_UnkStruct1 D_808008E0_chfriendlystonehead[5] = {
-    {513, 4729, 2, 0},
-    {0x400, 4831, 2, 0},
-    {0x1000, 4832, 2, 0},
-    {128, 4727, 1, 0},
-    {128, 4728, 2, 0},
+    {513, ASSET_1279_DIALOG_KICKBALL_STONY_HFP_STONY_LANGUAGE, 2, 0},
+    {0x400, ASSET_12DF_DIALOG_KICKBALL_STONY_HFP_STONY_LANGUAGE_AS_KAZOOIE, 2, 0},
+    {0x1000, ASSET_12E0_DIALOG_KICKBALL_STONY_HFP_STONY_LANGUAGE_AS_MUMBO, 2, 0},
+    {128, ASSET_1277_DIALOG_KICKBALL_STONY_HFP_MEET, 1, 0},
+    {128, ASSET_1278_DIALOG_KICKBALL_STONY_HFP_RETURN, 2, 0},
 };
 FriendlyStoneheadText D_80800908_chfriendlystonehead[4] = {{0xF0F, 0xF30}, {0xF11, 0xF10}, {0xF13, 0xF12}, {0xF15, 0xF14}};
 ActorAnimation D_80800918_chfriendlystonehead[7] = {
     {0.0f, 0, 0},
-    {1.5f, 122, 68},
-    {1.5f, 122, 2},
-    {4.0f, 123, 1},
-    {4.0f, 123, 1},
-    {1.3f, 124, 2},
-    {4.0f, 123, 1},
+    {1.5f, ASSET_7A_ANIM_FRIENDLY_STONY_APPEAR, 68},
+    {1.5f, ASSET_7A_ANIM_FRIENDLY_STONY_APPEAR, 2},
+    {4.0f, ASSET_7B_ANIM_FRIENDLY_STONY_IDLE, 1},
+    {4.0f, ASSET_7B_ANIM_FRIENDLY_STONY_IDLE, 1},
+    {1.3f, ASSET_7C_ANIM_FRIENDLY_STONY_HIDE, 2},
+    {4.0f, ASSET_7B_ANIM_FRIENDLY_STONY_IDLE, 1},
 };
 s16 D_80800950_chfriendlystonehead[6] = {19, 1602, 13, 192, 217, 0};
 s16 D_8080095C_chfriendlystonehead[6] = {19, 1602, 13, 166, 192, 0};
@@ -49,7 +49,7 @@ f32 D_80800968_chfriendlystonehead[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
 subaddiedialog_UnkStruct2 D_80800978_chfriendlystonehead = {FLAG_064_DIALOG_MT_MAYAN_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {FLAG_36E_DIALOG_HFP_COLOSSEUM_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct0 D_80800998_chfriendlystonehead = {0, 300, 0, 0, 0x80, 0, 0, 53, 0, 14, 0x40, 0, 4};
-ActorData D_808009B4_chfriendlystonehead = {348, 276, 0x676, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
+ActorData D_808009B4_chfriendlystonehead = {348, 276, ASSET_676_MODEL_FRIENDLY_STONY, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
     func_80105834, func_80800160_chfriendlystonehead, 0x3E8, 0, 1.2f, 0, 0, {{16384,
     0}}, NULL, NULL, 0, 0, func_80800000_chfriendlystonehead, actor_new, {{-32256,
     9302}}, func_808001A8_chfriendlystonehead, NULL};
@@ -162,16 +162,16 @@ void func_80800328_chfriendlystonehead(Actor* this)
 
     done = flag_getValue(FLAG3_9CB_MT_MAYAN_KICKBALL_ROUND_WON) && flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON);
     if (done && !collectable_isSpawned(JIGGY_3_MT_MAYAN_KICKBALL, TYPE_1_JIGGY)) {
-        func_80800830_chfriendlystonehead(this, 0xF20);
+        func_80800830_chfriendlystonehead(this, ASSET_F20_DIALOG_STONY_MT_MAYAN_KICKBALL_FINAL_WIN);
         _capod_entrypoint_13(this->unk0, NULL, 1, 0x2010);
     } else if (flag_getAndSetValue(FLAG3_9CA_UNKNOWN, 0)) {
-        func_80800830_chfriendlystonehead(this, 0xF22);
+        func_80800830_chfriendlystonehead(this, ASSET_F22_DIALOG_STONY_MT_MAYAN_KICKBALL_LOSE_LAST);
     } else if (flag_getAndSetValue(FLAG3_9CB_MT_MAYAN_KICKBALL_ROUND_WON, 0)) {
         func_808002F8_chfriendlystonehead();
         if (!flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON)) {
-            func_80800830_chfriendlystonehead(this, 0xF1E);
+            func_80800830_chfriendlystonehead(this, ASSET_F1E_DIALOG_STONY_MT_MAYAN_KICKBALL_QUARTERFINAL_WIN);
         } else if (!flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON)) {
-            func_80800830_chfriendlystonehead(this, 0xF1F);
+            func_80800830_chfriendlystonehead(this, ASSET_F1F_DIALOG_STONY_MT_MAYAN_KICKBALL_SEMIFINAL_WIN);
         }
     } else {
         _subaddiedialog_entrypoint_8(this, this->position, &D_80800978_chfriendlystonehead, D_808008C0_chfriendlystonehead, 4);
@@ -184,14 +184,14 @@ void func_80800444_chfriendlystonehead(Actor* this)
 
     done = flag_getValue(FLAG3_A17_HFP_COLOSSEUM_KICKBALL_ROUND_WON) && flag_getValue(FLAG_369_HFP_COLOSSEUM_KICKBALL_SEMIFINAL_WON);
     if (done && !collectable_isSpawned(JIGGY_44_HFP_COLOSSEUM_KICKBALL, TYPE_1_JIGGY)) {
-        func_80800830_chfriendlystonehead(this, 0x127E);
+        func_80800830_chfriendlystonehead(this, ASSET_127E_DIALOG_KICKBALL_STONY_HFP_CHAMPION);
     } else if (flag_getAndSetValue(FLAG3_A16_UNKNOWN, 0)) {
-        func_80800830_chfriendlystonehead(this, 0x1280);
+        func_80800830_chfriendlystonehead(this, ASSET_1280_DIALOG_KICKBALL_STONY_HFP_LOSE_LAST);
     } else if (flag_getAndSetValue(FLAG3_A17_HFP_COLOSSEUM_KICKBALL_ROUND_WON, 0)) {
         if (!flag_getValue(FLAG_368_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_WON)) {
-            func_80800830_chfriendlystonehead(this, 0x127C);
+            func_80800830_chfriendlystonehead(this, ASSET_127C_DIALOG_KICKBALL_STONY_HFP_QUARTERFINAL_WON);
         } else if (!flag_getValue(FLAG_369_HFP_COLOSSEUM_KICKBALL_SEMIFINAL_WON)) {
-            func_80800830_chfriendlystonehead(this, 0x127D);
+            func_80800830_chfriendlystonehead(this, ASSET_127D_DIALOG_KICKBALL_STONY_HFP_SEMIFINAL_WON);
         }
     } else {
         _subaddiedialog_entrypoint_8(this, this->position, &D_80800988_chfriendlystonehead, D_808008E0_chfriendlystonehead, 5);
@@ -241,41 +241,41 @@ void func_80800680_chfriendlystonehead(Actor* this, s32 arg1)
 void func_808006C4_chfriendlystonehead(Actor* this, s32 textId, s32 arg2)
 {
     switch (textId) {
-        case 0xF1E:
+        case ASSET_F1E_DIALOG_STONY_MT_MAYAN_KICKBALL_QUARTERFINAL_WIN:
             flag_setValueTrue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON);
             func_80800680_chfriendlystonehead(this, 8);
             break;
 
-        case 0xF1F:
+        case ASSET_F1F_DIALOG_STONY_MT_MAYAN_KICKBALL_SEMIFINAL_WIN:
             flag_setValueTrue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON);
             func_80800680_chfriendlystonehead(this, 10);
             break;
 
-        case 0xF19:
+        case ASSET_F19_DIALOG_STONY_MT_MAYAN_KICKBALL_FIRST_MEET:
             flag_setValueTrue(FLAG_576_MT_MAYAN_KICKBALL_QUARTERFINAL_DOOR_OPEN);
             func_80800680_chfriendlystonehead(this, 6);
             break;
 
-        case 0xF20:
+        case ASSET_F20_DIALOG_STONY_MT_MAYAN_KICKBALL_FINAL_WIN:
             collectable_spawnItem(JIGGY_3_MT_MAYAN_KICKBALL, TYPE_1_JIGGY, NULL, 1, NULL);
             break;
 
-        case 0x127C:
+        case ASSET_127C_DIALOG_KICKBALL_STONY_HFP_QUARTERFINAL_WON:
             flag_setValueTrue(FLAG_368_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_WON);
             func_80800680_chfriendlystonehead(this, 2);
             break;
 
-        case 0x127D:
+        case ASSET_127D_DIALOG_KICKBALL_STONY_HFP_SEMIFINAL_WON:
             flag_setValueTrue(FLAG_369_HFP_COLOSSEUM_KICKBALL_SEMIFINAL_WON);
             func_80800680_chfriendlystonehead(this, 4);
             break;
 
-        case 0x1277:
+        case ASSET_1277_DIALOG_KICKBALL_STONY_HFP_MEET:
             flag_setValueTrue(FLAG_577_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_DOOR_OPEN);
             func_80800680_chfriendlystonehead(this, 0);
             break;
 
-        case 0x127E:
+        case ASSET_127E_DIALOG_KICKBALL_STONY_HFP_CHAMPION:
             collectable_spawnItem(JIGGY_44_HFP_COLOSSEUM_KICKBALL, TYPE_1_JIGGY, NULL, 1, NULL);
             func_800C01A8(0x64, 0);
             _capod_entrypoint_13(this->unk0, NULL, 6, 0x2010);

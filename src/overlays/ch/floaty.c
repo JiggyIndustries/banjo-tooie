@@ -29,12 +29,12 @@ void func_801015D0_raw(Actor *);
 TaxiCallbacks D_80800E00_chfloaty = {func_8080000C_chfloaty, func_80800020_chfloaty};
 ActorAnimation D_80800E08_chfloaty[7] = {
     {0.0f, 0, 0},
-    {5.5f, 468, 9},
-    {0.96f, 469, 74},
-    {1.8f, 1062, 9},
-    {1.8f, 1062, 9},
-    {1.8f, 1062, 9},
-    {1.8f, 1062, 9},
+    {5.5f, ASSET_1D4_ANIM_EGG_IDLE, 9},
+    {0.96f, ASSET_1D5_ANIM_EGG_HATCH, 74},
+    {1.8f, ASSET_426_ANIM_FLOATUS_IDLE, 9},
+    {1.8f, ASSET_426_ANIM_FLOATUS_IDLE, 9},
+    {1.8f, ASSET_426_ANIM_FLOATUS_IDLE, 9},
+    {1.8f, ASSET_426_ANIM_FLOATUS_IDLE, 9},
 };
 s16 D_80800E40_chfloaty[34] = {
     29, 2534, 27, 200, 350, 22, 4096, 44, 0, 0, 0, 0, 100, 0, 14, 0, 70, 39, 0, 100, 0, 200, 34, 128,
@@ -42,10 +42,10 @@ s16 D_80800E40_chfloaty[34] = {
 };
 f32 D_80800E84_chfloaty[3][3] = {{4.5e+02f, 828.0f, -7.5e+02f}, {-4.75e+03f, 5538.0f, -3.23e+03f}, {3.8e+03f, 7e+03f, 2.24e+03f}};
 s16 D_80800EA8_chfloaty[36] = {
-    29, 2534, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
+    29, ASSET_9E6_SPRITE_BROWN_SPARKLE, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
     21, 51, 179, 43, 192, 256, 4, 153, 7, 3, 49, -10, -10, 0
 };
-ActorData D_80800EF0_chfloaty = {344, 1158, 0x924, 1, D_80800E08_chfloaty, func_80800118_chfloaty, func_80105834,
+ActorData D_80800EF0_chfloaty = {344, 1158, ASSET_924_MODEL_FLOATUS, 1, D_80800E08_chfloaty, func_80800118_chfloaty, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{128, 292}}, func_80800C4C_chfloaty, func_80108ED0,
     0, 0, NULL, actor_new, {{-31232, 16384}}, func_8080090C_chfloaty, NULL};
 
@@ -108,7 +108,7 @@ void func_80800118_chfloaty(Actor* this)
             if (timer_reachedZero_dupe(&this->unk50)) {
                 if (!flag_getValue(FLAG_340_DIALOG_CCL_FLOATUS_FLOATIUM)) {
                     flag_setValueTrue(FLAG_340_DIALOG_CCL_FLOATUS_FLOATIUM);
-                    _subaddiedialog_entrypoint_11(this->unk0, 0x1431, 0xE, this->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1431_DIALOG_FLOATUS_FLOATIUM_MEET, 0xE, this->position, 0x6F);
                 }
                 func_808006AC_chfloaty(this, 4);
             } else {
@@ -140,12 +140,12 @@ void func_80800118_chfloaty(Actor* this)
             if (character_includedInTransformMask(character_getActiveIndex(), 0xA)) {
                 if (!flag_getValue(FLAG2_6DD_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_1) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
                     flag_setValueTrue(FLAG2_6DD_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_1);
-                    _subaddiedialog_entrypoint_11(this->unk0, 0x1432, 0xE, this->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1432_DIALOG_FLOATUS_FLOATIUM_TALK_1, 0xE, this->position, 0x6F);
                 }
             } else {
                 if (!flag_getValue(FLAG2_6DE_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_2) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
                     flag_setValueTrue(FLAG2_6DE_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_2);
-                    _subaddiedialog_entrypoint_11(this->unk0, 0x1433, 0xE, this->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1433_DIALOG_FLOATUS_FLOATIUM_TALK_2, 0xE, this->position, 0x6F);
                 }
             }
             this->unk54 = func_8010CD28(this);
@@ -178,7 +178,7 @@ void func_808006AC_chfloaty(Actor* this, s32 state)
     switch (state) {
         case 1:
             func_8010A63C(this);
-            func_80103140(this, 0x923, this->unk0->unk16);
+            func_80103140(this, ASSET_923_MODEL_FLOATUS_EGG, this->unk0->unk16);
             func_80102FDC(this, 1.0f);
             func_8010A63C(this);
             break;
@@ -191,7 +191,7 @@ void func_808006AC_chfloaty(Actor* this, s32 state)
         case 3:
             func_80104580(this);
             this->unk50 = 1.5f;
-            func_80103140(this, 0x924, this->unk0->unk16);
+            func_80103140(this, ASSET_924_MODEL_FLOATUS, this->unk0->unk16);
             this->rotation[1] = func_8010CD28(this);
             func_80800BD8_chfloaty(this, 0xA);
             this->position[1] = func_800C6920(this->position, 1000.0f, -1000.0f, 0) + 100.0f;
@@ -199,7 +199,7 @@ void func_808006AC_chfloaty(Actor* this, s32 state)
         case 4:
             func_80104580(this);
             func_8010A624(this);
-            func_80103140(this, 0x924, this->unk0->unk16);
+            func_80103140(this, ASSET_924_MODEL_FLOATUS, this->unk0->unk16);
             func_80102FDC(this, 1.0f);
             this->position[1] = func_800C6920(this->position, 1000.0f, -1000.0f, 0) + 100.0f;
             break;
@@ -263,7 +263,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
                 actorMarker_mark_delete(actor->unk0);
                 return 1;
             }
-            if (actor->unk0->unk14 == 0x924) {
+            if (actor->unk0->unk14 == ASSET_924_MODEL_FLOATUS) {
                 func_8010A3E8(actor, 0.5f);
                 actor->unk0->unk20s = -80;
             }

@@ -63,29 +63,29 @@ void func_80800030_bskazstill(PlayerState* self, s32 arg1)
     case 0:
         break;
     case 1:
-        baanim_playForDuration_onceSmooth(self, ASSET_A4_ANIM_BSKAZSHOESSUCKSPLINE, 6.5f);
+        baanim_playForDuration_onceSmooth(self, ASSET_A4_ANIM_BSKAZSTILL_IDLE, 6.5f);
         return;
     case 2:
-        baanim_playForDuration_onceSmooth(self, 0xA5, 6.5f);
+        baanim_playForDuration_onceSmooth(self, ASSET_A5_ANIM_BSKAZSTILL_IDLE_2, 6.5f);
         return;
     case 3:
-        baanim_playForDuration_onceSmooth(self, 0xAC, 5.7f);
+        baanim_playForDuration_onceSmooth(self, ASSET_AC_ANIM_BSKAZSTILL_IDLE_3, 5.7f);
         return;
     case 4:
-        baanim_playForDuration_onceSmooth(self, 0xAD, 5.3f);
+        baanim_playForDuration_onceSmooth(self, ASSET_AD_ANIM_BSKAZSTILL_IDLE_4, 5.3f);
         return;
     case 5:
         self->unk168.word = _bashoes_entrypoint_1(self);
         switch (self->unk168.word)
         {
         case 3:
-            baanim_playForDuration_loopSmooth(self, ASSET_A4_ANIM_BSKAZSHOESSUCKSPLINE, 6.5f);
+            baanim_playForDuration_loopSmooth(self, ASSET_A4_ANIM_BSKAZSTILL_IDLE, 6.5f);
             return;
         case 4:
-            baanim_playForDuration_loopSmooth(self, 0x24E, 1.4f);
+            baanim_playForDuration_loopSmooth(self, ASSET_24E_ANIM_BSKAZSTILL_CLAW_CLAMBER, 1.4f);
             return;
         case 5:
-            baanim_playForDuration_loopSmooth(self, 0x24B, 1.4f);
+            baanim_playForDuration_loopSmooth(self, ASSET_24B_ANIM_BSKAZSTILL_SPRINGY_STEP, 1.4f);
         default:
             return;
         }

@@ -15,7 +15,7 @@ void func_80800000_bskazshoesspringjump(PlayerState *self, s32 arg1) {
             baphysics_reset_gravity(self);
             break;
         case 1:
-            baanim_playForDuration_onceSmooth(self, ASSET_24C_ANIM_BSKAZSHOESSPRINGJUMP_UNKNOWN, 1.9);
+            baanim_playForDuration_onceSmooth(self, ASSET_24C_ANIM_BSKAZSHOESSPRINGJUMP, 1.9);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
             baphysics_set_target_horizontal_velocity(self, 0);
             baphysics_set_gravity(self, -2700);

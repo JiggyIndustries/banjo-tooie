@@ -524,52 +524,52 @@ s32 D_8080AE44_bsfirstp[5][8] = {
     0x989, 0x0,   0x98A, 0x0,   0x98B, 0x0,   0x98C, 0x0,
     0x98E, 0x0,   0x98F, 0x0,   0x990, 0x0,   0x991, 0x0};
 FirstPersonAnim D_8080AEE4_bsfirstp[10] = {
-    {0x26C, 3, 7.5f}, {0x318, 0, 4.0f}, {0x319, 0, 2.9f}, {0x26C, 3, 1.0f}, {0x319, 0, 2.9f},
-    {0x26C, 3, 1.0f}, {0x319, 0, 2.9f}, {0x318, 0, 4.0f}, {0x26C, 3, 5.0f}, {0, 1, 0.0f}};
-FirstPersonAnim D_8080AF34_bsfirstp[3] = {{0x47F, 3, 7.5f}, {0x496, 0, 8.0f}, {0, 1, 0.0f}};
-FirstPersonAnim D_8080AF4C_bsfirstp[3] = {{0x4E9, 3, 7.5f}, {0x4EA, 0, 8.0f}, {0, 1, 0.0f}};
+    {ASSET_26C_ANIM_BSFIRSTP_IDLE, 3, 7.5f}, {ASSET_318_ANIM_BSFIRSTP_IDLE_2, 0, 4.0f}, {ASSET_319_ANIM_BSFIRSTP_IDLE_3, 0, 2.9f}, {ASSET_26C_ANIM_BSFIRSTP_IDLE, 3, 1.0f}, {ASSET_319_ANIM_BSFIRSTP_IDLE_3, 0, 2.9f},
+    {ASSET_26C_ANIM_BSFIRSTP_IDLE, 3, 1.0f}, {ASSET_319_ANIM_BSFIRSTP_IDLE_3, 0, 2.9f}, {ASSET_318_ANIM_BSFIRSTP_IDLE_2, 0, 4.0f}, {ASSET_26C_ANIM_BSFIRSTP_IDLE, 3, 5.0f}, {0, 1, 0.0f}};
+FirstPersonAnim D_8080AF34_bsfirstp[3] = {{ASSET_47F_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE_VIEW, 3, 7.5f}, {ASSET_496_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE_VIEW, 0, 8.0f}, {0, 1, 0.0f}};
+FirstPersonAnim D_8080AF4C_bsfirstp[3] = {{ASSET_4E9_ANIM_BSFIRSTP_JAMJARS_IDLE_VIEW, 3, 7.5f}, {ASSET_4EA_ANIM_BSFIRSTP_JAMJARS_IDLE_VIEW, 0, 8.0f}, {0, 1, 0.0f}};
 FirstPersonAnim D_8080AF64_bsfirstp[10] = {
-    {0x4D2, 3, 7.5f}, {0x4D1, 0, 4.0f}, {0x4D2, 0, 2.9f}, {0x4D2, 3, 1.0f}, {0x4D2, 0, 2.9f},
-    {0x4D2, 3, 1.0f}, {0x4D2, 0, 2.9f}, {0x4D1, 0, 4.0f}, {0x4D2, 3, 5.0f}, {0, 1, 0.0f}};
+    {ASSET_4D2_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 3, 7.5f}, {ASSET_4D1_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 0, 4.0f}, {ASSET_4D2_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 0, 2.9f}, {ASSET_4D2_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 3, 1.0f}, {ASSET_4D2_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 0, 2.9f},
+    {ASSET_4D2_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 3, 1.0f}, {ASSET_4D2_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 0, 2.9f}, {ASSET_4D1_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 0, 4.0f}, {ASSET_4D2_ANIM_BSFIRSTP_GRUNTY_IDLE_VIEW, 3, 5.0f}, {0, 1, 0.0f}};
 FirstPersonAnim *D_8080AFB4_bsfirstp[6] = {NULL,
                                            D_8080AEE4_bsfirstp,
                                            D_8080AF34_bsfirstp,
                                            D_8080AF34_bsfirstp,
                                            D_8080AF4C_bsfirstp,
                                            D_8080AF64_bsfirstp};
-FirstPersonAnim D_8080AFCC_bsfirstp[6] = {{0xAD, 0, 7.5f},   {0x272, 0, 1.0f}, {0x477, 0, 6.41f},
-                                          {0x477, 0, 6.41f}, {0x4E2, 0, 4.8f}, {0x4D6, 0, 3.0f}};
+FirstPersonAnim D_8080AFCC_bsfirstp[6] = {{ASSET_AD_ANIM_BSKAZSTILL_IDLE_4, 0, 7.5f},   {ASSET_272_ANIM_BSFIRSTP_IDLE_BODY, 0, 1.0f}, {ASSET_477_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE, 0, 6.41f},
+                                          {ASSET_477_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE, 0, 6.41f}, {ASSET_4E2_ANIM_BSFIRSTP_JAMJARS_IDLE, 0, 4.8f}, {ASSET_4D6_ANIM_BSFIRSTP_GRUNTY_IDLE, 0, 3.0f}};
 f32 D_8080AFFC_bsfirstp[6][2] = {{0.05f, 0.45f}, {0.05f, 0.47f}, {0.05f, 0.47f},
                                  {0.05f, 0.47f}, {0.05f, 0.47f}, {0.05f, 0.47f}};
-s16 D_8080B02C_bsfirstp[6] = {0x0, 0x26C, 0x47F, 0x47F, 0x4E9, 0x4D0};
+s16 D_8080B02C_bsfirstp[6] = {0x0, ASSET_26C_ANIM_BSFIRSTP_IDLE, ASSET_47F_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE_VIEW, ASSET_47F_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE_VIEW, ASSET_4E9_ANIM_BSFIRSTP_JAMJARS_IDLE_VIEW, ASSET_4D0_ANIM_BSFIRSTP_GRUNTY_WALK_VIEW};
 FirstPersonWalkAnim D_8080B038_bsfirstp[6] = {
-    {0xA7, {0, 0}, 1.0f, 0.54f}, {0x271, {0, 0}, 2.0f, 0.6f}, {0x478, {0, 0}, 2.0f, 0.6f},
-    {0x478, {0, 0}, 2.0f, 0.6f}, {0x4E3, {0, 0}, 2.0f, 0.6f}, {0x4D7, {0, 0}, 2.0f, 0.6f}};
+    {ASSET_A7_ANIM_BSKAZMOVE_WALK, {0, 0}, 1.0f, 0.54f}, {ASSET_271_ANIM_BSFIRSTP_WALK_BODY, {0, 0}, 2.0f, 0.6f}, {ASSET_478_ANIM_BSFIRSTP_MUMBO_JINJO_WALK, {0, 0}, 2.0f, 0.6f},
+    {ASSET_478_ANIM_BSFIRSTP_MUMBO_JINJO_WALK, {0, 0}, 2.0f, 0.6f}, {ASSET_4E3_ANIM_BSFIRSTP_JAMJARS_WALK, {0, 0}, 2.0f, 0.6f}, {ASSET_4D7_ANIM_BSFIRSTP_GRUNTY_WALK, {0, 0}, 2.0f, 0.6f}};
 FirstPersonWalkAnim D_8080B080_bsfirstp[6] = {
-    {0xA6, {0, 0}, 0.54f, 0.35f}, {0x270, {0, 0}, 1.0f, 0.44f}, {0x479, {0, 0}, 1.0f, 0.44f},
-    {0x479, {0, 0}, 1.0f, 0.44f}, {0x4E1, {0, 0}, 1.0f, 0.44f}, {0x4D5, {0, 0}, 1.0f, 0.44f}};
+    {ASSET_A6_ANIM_BSKAZMOVE_RUN, {0, 0}, 0.54f, 0.35f}, {ASSET_270_ANIM_BSFIRSTP_RUN_BODY, {0, 0}, 1.0f, 0.44f}, {ASSET_479_ANIM_BSFIRSTP_MUMBO_JINJO_RUN, {0, 0}, 1.0f, 0.44f},
+    {ASSET_479_ANIM_BSFIRSTP_MUMBO_JINJO_RUN, {0, 0}, 1.0f, 0.44f}, {ASSET_4E1_ANIM_BSFIRSTP_JAMJARS_RUN, {0, 0}, 1.0f, 0.44f}, {ASSET_4D5_ANIM_BSFIRSTP_GRUNTY_RUN, {0, 0}, 1.0f, 0.44f}};
 FirstPersonAnim D_8080B0C8_bsfirstp[5] = {
-    {0x275, 0, 0.9f}, {0x47E, 0, 0.64f}, {0x47E, 0, 0.64f}, {0x4E8, 0, 1.0f}, {0x4CF, 0, 0.9f}};
+    {ASSET_275_ANIM_BSFIRSTP_OW, 0, 0.9f}, {ASSET_47E_ANIM_BSFIRSTP_MUMBO_JINJO_HURT_VIEW, 0, 0.64f}, {ASSET_47E_ANIM_BSFIRSTP_MUMBO_JINJO_HURT_VIEW, 0, 0.64f}, {ASSET_4E8_ANIM_BSFIRSTP_JAMJARS_HURT_VIEW, 0, 1.0f}, {ASSET_4CF_ANIM_BSFIRSTP_GRUNTY_HURT_VIEW, 0, 0.9f}};
 FirstPersonAnim D_8080B0F0_bsfirstp[5] = {
-    {0x273, 0, 0.8f}, {0x47A, 0, 1.25f}, {0x47A, 0, 1.25f}, {0x4DE, 0, 0.5f}, {0x4D8, 0, 0.8f}};
+    {ASSET_273_ANIM_BSFIRSTP_OW_BODY, 0, 0.8f}, {ASSET_47A_ANIM_BSFIRSTP_MUMBO_JINJO_HURT, 0, 1.25f}, {ASSET_47A_ANIM_BSFIRSTP_MUMBO_JINJO_HURT, 0, 1.25f}, {ASSET_4DE_ANIM_BSFIRSTP_JAMJARS_HURT, 0, 0.5f}, {ASSET_4D8_ANIM_BSFIRSTP_GRUNTY_HURT, 0, 0.8f}};
 FirstPersonAnim D_8080B118_bsfirstp[5] = {
-    {0x505, 0, 1.2f}, {0x53D, 0, 1.9f}, {0x53D, 0, 1.9f}, {0x507, 0, 1.5f}, {0x503, 0, 1.9f}};
+    {ASSET_505_ANIM_BSFIRSTP_SMALL_DIE_VIEW, 0, 1.2f}, {ASSET_53D_ANIM_BSFIRSTP_MUMBO_JINJO_SMALL_DIE_VIEW, 0, 1.9f}, {ASSET_53D_ANIM_BSFIRSTP_MUMBO_JINJO_SMALL_DIE_VIEW, 0, 1.9f}, {ASSET_507_ANIM_BSFIRSTP_JAMJARS_SMALL_DIE_VIEW, 0, 1.5f}, {ASSET_503_ANIM_BSFIRSTP_GRUNTY_SMALL_DIE_VIEW, 0, 1.9f}};
 FirstPersonAnim D_8080B140_bsfirstp[5] = {
-    {0x274, 0, 2.0f}, {0x47B, 0, 2.29f}, {0x47B, 0, 2.29f}, {0x4E4, 0, 2.6f}, {0x4D9, 0, 2.0f}};
+    {ASSET_274_ANIM_BSFIRSTP_DIE_BODY, 0, 2.0f}, {ASSET_47B_ANIM_BSFIRSTP_MUMBO_JINJO_SMALL_DIE, 0, 2.29f}, {ASSET_47B_ANIM_BSFIRSTP_MUMBO_JINJO_SMALL_DIE, 0, 2.29f}, {ASSET_4E4_ANIM_BSFIRSTP_JAMJARS_SMALL_DIE, 0, 2.6f}, {ASSET_4D9_ANIM_BSFIRSTP_GRUNTY_SMALL_DIE, 0, 2.0f}};
 FirstPersonAnim D_8080B168_bsfirstp[5] = {
-    {0x506, 0, 0.7f}, {0x53E, 0, 0.7f}, {0x53E, 0, 0.7f}, {0x508, 0, 0.7f}, {0x504, 0, 0.9f}};
+    {ASSET_506_ANIM_BSFIRSTP_EXPLODE_DIE_VIEW, 0, 0.7f}, {ASSET_53E_ANIM_BSFIRSTP_MUMBO_JINJO_EXPLODE_DIE_VIEW, 0, 0.7f}, {ASSET_53E_ANIM_BSFIRSTP_MUMBO_JINJO_EXPLODE_DIE_VIEW, 0, 0.7f}, {ASSET_508_ANIM_BSFIRSTP_JAMJARS_EXPLODE_DIE_VIEW, 0, 0.7f}, {ASSET_504_ANIM_BSFIRSTP_GRUNTY_EXPLODE_DIE_VIEW, 0, 0.9f}};
 FirstPersonAnim D_8080B190_bsfirstp[5] = {
-    {0x31A, 0, 1.1f}, {0x47C, 0, 2.2f}, {0x47C, 0, 2.2f}, {0x4E5, 0, 1.2f}, {0x4DA, 0, 1.1f}};
+    {ASSET_31A_ANIM_BSFIRSTP_DIE_EXPLODE_BODY, 0, 1.1f}, {ASSET_47C_ANIM_BSFIRSTP_MUMBO_JINJO_EXPLODE_DIE, 0, 2.2f}, {ASSET_47C_ANIM_BSFIRSTP_MUMBO_JINJO_EXPLODE_DIE, 0, 2.2f}, {ASSET_4E5_ANIM_BSFIRSTP_JAMJARS_EXPLODE_DIE, 0, 1.2f}, {ASSET_4DA_ANIM_BSFIRSTP_GRUNTY_EXPLODE_DIE, 0, 1.1f}};
 FirstPersonAnim D_8080B1B8_bsfirstp[5] = {
-    {0x26C, 0, 1.0f}, {0x47F, 0, 1.0f}, {0x47F, 0, 1.0f}, {0x4E9, 0, 1.0f}, {0x4D0, 0, 1.0f}};
+    {ASSET_26C_ANIM_BSFIRSTP_IDLE, 0, 1.0f}, {ASSET_47F_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE_VIEW, 0, 1.0f}, {ASSET_47F_ANIM_BSFIRSTP_MUMBO_JINJO_IDLE_VIEW, 0, 1.0f}, {ASSET_4E9_ANIM_BSFIRSTP_JAMJARS_IDLE_VIEW, 0, 1.0f}, {ASSET_4D0_ANIM_BSFIRSTP_GRUNTY_WALK_VIEW, 0, 1.0f}};
 FirstPersonAnim D_8080B1E0_bsfirstp[5] = {
-    {0x314, 0, 1.0f}, {0x4A2, 0, 1.0f}, {0x4A2, 0, 1.0f}, {0x4E0, 0, 1.0f}, {0x4D4, 0, 1.0f}};
+    {ASSET_314_ANIM_BSFIRSTP_BEAK_BAYONET_BODY, 0, 1.0f}, {ASSET_4A2_ANIM_BSFIRSTP_MUMBO_JINJO_BEAK_BAYONET, 0, 1.0f}, {ASSET_4A2_ANIM_BSFIRSTP_MUMBO_JINJO_BEAK_BAYONET, 0, 1.0f}, {ASSET_4E0_ANIM_BSFIRSTP_JAMJARS_BEAK_BAYONET, 0, 1.0f}, {ASSET_4D4_ANIM_BSFIRSTP_GRUNTY_BEAK_BAYONET, 0, 1.0f}};
 FirstPersonAnim D_8080B208_bsfirstp[5] = {
-    {0x26D, 0, 1.0f}, {0x497, 0, 1.0f}, {0x497, 0, 1.0f}, {0x4EB, 0, 1.0f}, {0x4CC, 0, 1.0f}};
+    {ASSET_26D_ANIM_BSFIRSTP_HEAVY_EGG_FIRE, 0, 1.0f}, {ASSET_497_ANIM_BSFIRSTP_MUMBO_JINJO_HEAVY_EGG_FIRE_VIEW, 0, 1.0f}, {ASSET_497_ANIM_BSFIRSTP_MUMBO_JINJO_HEAVY_EGG_FIRE_VIEW, 0, 1.0f}, {ASSET_4EB_ANIM_BSFIRSTP_JAMJARS_HEAVY_EGG_FIRE_VIEW, 0, 1.0f}, {ASSET_4CC_ANIM_BSFIRSTP_GRUNTY_HEAVY_EGG_FIRE_VIEW, 0, 1.0f}};
 FirstPersonAnim D_8080B230_bsfirstp[5] = {
-    {0x315, 0, 0.9f}, {0x4A3, 0, 1.0f}, {0x4A3, 0, 1.0f}, {0x4DF, 0, 1.0f}, {0x4D3, 0, 0.9f}};
+    {ASSET_315_ANIM_BSFIRSTP_HEAVY_EGG_FIRE_BODY, 0, 0.9f}, {ASSET_4A3_ANIM_BSFIRSTP_MUMBO_JINJO_HEAVY_EGG_FIRE, 0, 1.0f}, {ASSET_4A3_ANIM_BSFIRSTP_MUMBO_JINJO_HEAVY_EGG_FIRE, 0, 1.0f}, {ASSET_4DF_ANIM_BSFIRSTP_JAMJARS_HEAVY_EGG_FIRE, 0, 1.0f}, {ASSET_4D3_ANIM_BSFIRSTP_GRUNTY_HEAVY_EGG_FIRE, 0, 0.9f}};
 FirstPersonAnim D_8080B258_bsfirstp[5] = {
-    {0x26E, 0, 0.4f}, {0x47D, 0, 0.25f}, {0x47D, 0, 0.25f}, {0x4E6, 0, 0.4f}, {0x4CD, 0, 0.4f}};
+    {ASSET_26E_ANIM_BSFIRSTP_EGG_FIRE, 0, 0.4f}, {ASSET_47D_ANIM_BSFIRSTP_MUMBO_JINJO_EGG_FIRE_VIEW, 0, 0.25f}, {ASSET_47D_ANIM_BSFIRSTP_MUMBO_JINJO_EGG_FIRE_VIEW, 0, 0.25f}, {ASSET_4E6_ANIM_BSFIRSTP_JAMJARS_EGG_FIRE_VIEW, 0, 0.4f}, {ASSET_4CD_ANIM_BSFIRSTP_GRUNTY_EGG_FIRE_VIEW, 0, 0.4f}};
 FirstPersonSfx D_8080B280_bsfirstp[12] = {
     {1189, 32767, 1.0f},
     {1086, 32767, 1.0f},
@@ -2972,8 +2972,8 @@ void func_80804B10_bsfirstp(PlayerState *player)
     player_setTransformation(player, TRANSFORM_9_FIRST_PERSON);
     func_80807DD4_bsfirstp(player);
     func_800936E8(player, 0);
-    baanim_playForDuration_onceSmooth(player, 0x30C, 2.0f);
-    func_808003B4_bsfirstp(player, 0x310, 2.0f);
+    baanim_playForDuration_onceSmooth(player, ASSET_30C_ANIM_BSFIRSTP_ENTER, 2.0f);
+    func_808003B4_bsfirstp(player, ASSET_310_ANIM_BSFIRSTP_ENTER_KAZOOIE, 2.0f);
     func_80804A34_bsfirstp(1);
     player->unk15C.word = 0;
 }
@@ -3022,8 +3022,8 @@ void func_80804D18_bsfirstp(PlayerState *player)
 {
     func_80807BB8_bsfirstp(player);
     func_80807DD4_bsfirstp(player);
-    baanim_playForDuration_loopStartingAt(player, 0x30D, 2.0f, 0.503600001f);
-    func_808002CC_bsfirstp(player, 0x311, 2.0f, 0.503600001f);
+    baanim_playForDuration_loopStartingAt(player, ASSET_30D_ANIM_BSFIRSTP_THIRDPERSON_IDLE, 2.0f, 0.503600001f);
+    func_808002CC_bsfirstp(player, ASSET_311_ANIM_BSFIRSTP_THIRDPERSON_IDLE_KAZOOIE, 2.0f, 0.503600001f);
     func_80801A34_bsfirstp(player);
 }
 
@@ -3057,8 +3057,8 @@ void func_80804E1C_bsfirstp(PlayerState *player)
     } else {
         func_80807BB8_bsfirstp(player);
         func_80807DD4_bsfirstp(player);
-        baanim_playForDuration_loopStartingAt(player, 0x30D, 2.0f, 0.503600001f);
-        func_808002CC_bsfirstp(player, 0x311, 2.0f, 0.503600001f);
+        baanim_playForDuration_loopStartingAt(player, ASSET_30D_ANIM_BSFIRSTP_THIRDPERSON_IDLE, 2.0f, 0.503600001f);
+        func_808002CC_bsfirstp(player, ASSET_311_ANIM_BSFIRSTP_THIRDPERSON_IDLE_KAZOOIE, 2.0f, 0.503600001f);
     }
 }
 
@@ -3082,9 +3082,9 @@ BsScript bsfirstp_entrypoint_21(s32 index)
 void func_80804F28_bsfirstp(PlayerState *player)
 {
     func_80807BB8_bsfirstp(player);
-    baanim_playForDuration_onceSmoothStartingAt(player, 0x30C, 2.0f, 0.375f);
+    baanim_playForDuration_onceSmoothStartingAt(player, ASSET_30C_ANIM_BSFIRSTP_ENTER, 2.0f, 0.375f);
     func_8008B188(baanim_getAnimCtrlPtr(player), 0);
-    func_80800340_bsfirstp(player, 0x310, 2.0f, 0.375f);
+    func_80800340_bsfirstp(player, ASSET_310_ANIM_BSFIRSTP_ENTER_KAZOOIE, 2.0f, 0.375f);
     func_8008B188(func_8008D04C(player), 0);
     func_80804A34_bsfirstp(0);
     func_808061AC_bsfirstp(player, 0);
@@ -3116,8 +3116,8 @@ void func_80805058_bsfirstp(PlayerState *player)
 {
     _bsdrone_entrypoint_0(player);
     func_80807BB8_bsfirstp(player);
-    baanim_playForDuration_loopStartingAt(player, 0x30D, 2.0f, 0.503600001f);
-    func_808002CC_bsfirstp(player, 0x311, 2.0f, 0.503600001f);
+    baanim_playForDuration_loopStartingAt(player, ASSET_30D_ANIM_BSFIRSTP_THIRDPERSON_IDLE, 2.0f, 0.503600001f);
+    func_808002CC_bsfirstp(player, ASSET_311_ANIM_BSFIRSTP_THIRDPERSON_IDLE_KAZOOIE, 2.0f, 0.503600001f);
 }
 
 void func_808050B0_bsfirstp(PlayerState* self)
@@ -3144,9 +3144,9 @@ void func_8080511C_bsfirstp(PlayerState *player)
     if (func_800A3404(player) != 0) {
         func_80807F24_bsfirstp(player);
     }
-    baanim_playForDuration_loop(player, 0x30E, 1.5f);
+    baanim_playForDuration_loop(player, ASSET_30E_ANIM_BSFIRSTP_THIRDPERSON_WALK, 1.5f);
     func_8008C990(player, 0.5f);
-    func_80800488_bsfirstp(player, 0x312, 1.5f);
+    func_80800488_bsfirstp(player, ASSET_312_ANIM_BSFIRSTP_THIRDPERSON_WALK_KAZOOIE, 1.5f);
     func_80800264_bsfirstp(player, 0.5f);
 }
 
@@ -4307,8 +4307,8 @@ void func_80807394_bsfirstp(PlayerState *player)
         case 0x64:
             if ((func_800A3404(player) != 0) && (game_isMultiplayer() == 0)) {
                 func_80807F24_bsfirstp(player);
-                baanim_playForDuration_loop(player, 0x30D, 2.0f);
-                func_80800488_bsfirstp(player, 0x311, 2.0f);
+                baanim_playForDuration_loop(player, ASSET_30D_ANIM_BSFIRSTP_THIRDPERSON_IDLE, 2.0f);
+                func_80800488_bsfirstp(player, ASSET_311_ANIM_BSFIRSTP_THIRDPERSON_IDLE_KAZOOIE, 2.0f);
                 unk_0 = 2;
             }
             if (_ncpoddialog_entrypoint_10(func_80099A58(player)) != 0) {
@@ -4358,7 +4358,7 @@ void func_80807504_bsfirstp(PlayerState *player)
         case 2:
             _bsrest_entrypoint_16(player);
             func_80807BB8_bsfirstp(player);
-            baanim_playForDuration_loop(player, 0x272, 2.0f);
+            baanim_playForDuration_loop(player, ASSET_272_ANIM_BSFIRSTP_IDLE_BODY, 2.0f);
             func_800936E8(player, 0);
             func_8009337C(player, 1);
             return;
@@ -4366,7 +4366,7 @@ void func_80807504_bsfirstp(PlayerState *player)
         case 0:
             _bsrest_entrypoint_16(player);
             func_80807BB8_bsfirstp(player);
-            baanim_playForDuration_loop(player, 0x272, 2.0f);
+            baanim_playForDuration_loop(player, ASSET_272_ANIM_BSFIRSTP_IDLE_BODY, 2.0f);
             return;
 
         case 1:
@@ -4404,8 +4404,8 @@ void func_8080762C_bsfirstp(PlayerState *player)
                 func_800936E8(player, 1);
             }
             if (baanim_isStopped(player) != 0) {
-                baanim_playForDuration_loopStartingAt(player, 0x30D, 2.0f, 0.503600001f);
-                func_808002CC_bsfirstp(player, 0x311, 2.0f, 0.503600001f);
+                baanim_playForDuration_loopStartingAt(player, ASSET_30D_ANIM_BSFIRSTP_THIRDPERSON_IDLE, 2.0f, 0.503600001f);
+                func_808002CC_bsfirstp(player, ASSET_311_ANIM_BSFIRSTP_THIRDPERSON_IDLE_KAZOOIE, 2.0f, 0.503600001f);
                 func_8008B1C8(baanim_getAnimCtrlPtr(player), 0.75f);
                 func_8008B1C8(func_8008D04C(player), 0.75f);
                 _bsrest_entrypoint_16(player);
@@ -4441,10 +4441,10 @@ void func_808077E0_bsfirstp(PlayerState *player)
     func_80807BB8_bsfirstp(player);
     _bsrest_entrypoint_16(player);
     if (func_800A3404(player) != 0) {
-        baanim_playForDuration_loopSmooth(player, 0x272, 2.0f);
+        baanim_playForDuration_loopSmooth(player, ASSET_272_ANIM_BSFIRSTP_IDLE_BODY, 2.0f);
     } else {
-        baanim_playForDuration_loop(player, 0x30D, 2.0f);
-        func_80800488_bsfirstp(player, 0x311, 2.0f);
+        baanim_playForDuration_loop(player, ASSET_30D_ANIM_BSFIRSTP_THIRDPERSON_IDLE, 2.0f);
+        func_80800488_bsfirstp(player, ASSET_311_ANIM_BSFIRSTP_THIRDPERSON_IDLE_KAZOOIE, 2.0f);
     }
     player->unk15C.word = 0;
 }
@@ -4649,7 +4649,7 @@ void func_80807DD4_bsfirstp(PlayerState *player)
     func_800936E8(player, 1);
     func_800A34E4(player, 1);
     func_8008CF7C(player);
-    func_808003B4_bsfirstp(player, 0x310, 2.0f);
+    func_808003B4_bsfirstp(player, ASSET_310_ANIM_BSFIRSTP_ENTER_KAZOOIE, 2.0f);
 }
 
 void func_80807EEC_bsfirstp(PlayerState *player)

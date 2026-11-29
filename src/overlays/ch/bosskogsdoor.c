@@ -19,25 +19,25 @@ void func_808004F4_chbosskogsdoor(Actor* arg0);
 s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_808008B0_chbosskogsdoor[28] = {
-    29, 2509, 27, -1000, -800, 45, 300, 400, 22, 4352, 24, 0, 4, 7680, 8960, 34, 64, 89, 25, 51, 21,
+    29, ASSET_9CD_SPRITE_ELECTRICITY, 27, -1000, -800, 45, 300, 400, 22, 4352, 24, 0, 4, 7680, 8960, 34, 64, 89, 25, 51, 21,
     0, 204, 43, 128, 128, 0, 0
 };
 s16 D_808008E8_chbosskogsdoor[8] = {19, 1320, 10, 192, 1, 200, 6000, 0};
 s16 D_808008F8_chbosskogsdoor[6] = {19, 1184, 10, 153, 0, 0};
 s16 D_80800904_chbosskogsdoor[4] = {19, 1230, 0, 0};
 s16 D_8080090C_chbosskogsdoor[6] = {19, 1250, 10, 102, 0, 0};
-ActorData D_80800918_chbosskogsdoor = {280, 1021, 0x880, 1, NULL, func_80800090_chbosskogsdoor, func_80105834, actor_draw,
+ActorData D_80800918_chbosskogsdoor = {280, 1021, ASSET_880_MODEL_GI_BASEMENT_DOOR, 1, NULL, func_80800090_chbosskogsdoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chbosskogsdoor,
     actor_new, {{-32760, 1026}}, func_80800458_chbosskogsdoor, NULL};
-ActorAnimation D_80800960_chbosskogsdoor[5] = {{0.0f, 0, 0}, {0.5f, 212, 68}, {1.0f, 212, 66}, {0.5f, 212, 132}, {0.5f, 212, 132}};
+ActorAnimation D_80800960_chbosskogsdoor[5] = {{0.0f, 0, 0}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 68}, {1.0f, ASSET_D4_ANIM_SWITCH_DOWN, 66}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 132}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 132}};
 s16 D_80800988_chbosskogsdoor[6] = {19, 1110, 10, 204, 0, 0};
 s16 D_80800994_chbosskogsdoor[6] = {19, 1307, 10, 128, 0, 0};
 s16 D_808009A0_chbosskogsdoor[8] = {19, 1308, 10, 307, 1, 200, 6000, 0};
 s16 D_808009B0_chbosskogsdoor[30] = {
-    29, 2505, 43, 512, 768, 34, 256, 384, 768, 1024, 21, 0, 51, 13, 100, 25, 0, 7, 44, -20, 20, 20,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 512, 768, 34, 256, 384, 768, 1024, 21, 0, 51, 13, 100, 25, 0, 7, 44, -20, 20, 20,
     20, 40, 20, 32, -32146, 24704, 0, 0
 };
-ActorData D_808009EC_chbosskogsdoor = {281, 1020, 0x87E, 1, D_80800960_chbosskogsdoor, func_80800544_chbosskogsdoor, func_80105834,
+ActorData D_808009EC_chbosskogsdoor = {281, 1020, ASSET_87E_MODEL_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH, 1, D_80800960_chbosskogsdoor, func_80800544_chbosskogsdoor, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 3080}}, NULL, func_80108ED0, 0, 0, func_808004F4_chbosskogsdoor,
     actor_new, {{-32760, 9216}}, func_80800714_chbosskogsdoor, NULL};
 
@@ -226,7 +226,7 @@ s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
         }
         else if (!arg0->unk74_30)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1354, 6, arg0->position, 0);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1354_DIALOG_MR_TANNOY_BIG_SWITCH_INSUFFICIENT_WEIGHT, 6, arg0->position, 0);
             arg0->unk74_30 = 1;
         }
         return 1;

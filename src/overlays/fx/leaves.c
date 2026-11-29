@@ -95,10 +95,10 @@ FxLeaves* fxleaves_entrypoint_4(s32 count)
     this->leaves = vector_new(sizeof(FxLeaf), count);
     this->maxCount = count;
     this->state = 0;
-    this->assetIds[0] = 0x9ED;
-    this->assetIds[1] = 0x9EE;
-    this->assetIds[2] = 0x9EF;
-    this->assetIds[3] = 0x9F0;
+    this->assetIds[0] = ASSET_9ED_MODEL_LEAF_1;
+    this->assetIds[1] = ASSET_9EE_MODEL_LEAF_2;
+    this->assetIds[2] = ASSET_9EF_MODEL_LEAF_3;
+    this->assetIds[3] = ASSET_9F0_MODEL_LEAF_4;
     this->assetIndex = 0;
     this->timer = 0.1f;
     return this;

@@ -11,7 +11,7 @@ ActorData D_808002A0_chdoubloon =
 {
     /*0x0*/ 0x0134,
     /*0x2*/ PROP_4E5_DOUBLOON_REAL,
-    /*0x4*/ 0x07C0,
+    /*0x4*/ ASSET_7C0_MODEL_DOUBLOON,
     /*0x6*/ 0x0001,
     /*0x8*/ 0x00000000,
     /*0xC*/ func_8080000C_chdoubloon,
@@ -76,7 +76,7 @@ void chdoubloon_entrypoint_1(Actor* arg0)
                 func_800EEC30(sp74, sp68[0] + rand_fBounded(-90.0f, 90.0f), sp68[1] + rand_fBounded(-90.0f, 90.0f), 30.0f);
                 ml_vec3f_add(sp74, arg0->position);
                 sp74[1] += 30.0f;
-                _fxtwinkle_entrypoint_1(sp74, ASSET_9E2_GOLD_SPARKLE);
+                _fxtwinkle_entrypoint_1(sp74, ASSET_9E2_SPRITE_GOLD_SPARKLE);
             }
         }
     }

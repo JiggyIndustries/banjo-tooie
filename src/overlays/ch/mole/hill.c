@@ -17,19 +17,19 @@ s16 D_80800ACC_chmolehill[8] = {19, 1185, 13, 243, 256, 22, 12000, 0};
 s16 D_80800ADC_chmolehill[8] = {19, 1184, 13, 243, 268, 22, 12000, 0};
 ActorAnimation D_80800AEC_chmolehill[14] = {
     {0.0f, 0, 0},
-    {0.0f, 553, 68},
-    {1.7f, 553, 2},
-    {1.6f, 554, 2},
-    {0.0f, 553, 4},
-    {0.0f, 553, 4},
-    {0.0f, 553, 4},
-    {0.8f, 555, 2},
-    {0.9f, 556, 2},
-    {4.0f, 557, 1},
-    {0.0f, 553, 4},
-    {6.0f, 558, 2},
-    {4.0f, 557, 4},
-    {0.0f, 553, 4},
+    {0.0f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 68},
+    {1.7f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 2},
+    {1.6f, ASSET_22A_ANIM_JAMJARS_MOLEHILL_EXIT, 2},
+    {0.0f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 4},
+    {0.0f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 4},
+    {0.0f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 4},
+    {0.8f, ASSET_22B_ANIM_JAMJARS_MOLEHILL_ENTER_2, 2},
+    {0.9f, ASSET_22C_ANIM_JAMJARS_MOLEHILL_EXIT_3, 2},
+    {4.0f, ASSET_22D_ANIM_JAMJARS_MOLEHILL_IDLE, 1},
+    {0.0f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 4},
+    {6.0f, ASSET_22E_ANIM_JAMJARS_MOLEHILL_EXIT_2, 2},
+    {4.0f, ASSET_22D_ANIM_JAMJARS_MOLEHILL_IDLE, 4},
+    {0.0f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 4},
 };
 
 s32 func_80800000_chmolehill(Actor* arg0)
@@ -193,7 +193,7 @@ void func_80800160_chmolehill(Actor* arg0)
     }
 }
 
-ActorData D_80800B70_chmolehill = {184, 583, 0x7D7, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
+ActorData D_80800B70_chmolehill = {184, 583, ASSET_7D7_MODEL_JAMJARS_MOLEHILL, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
     actor_drawWithPreDrawEvent, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, actor_new,
     {{-32768, 8194}}, func_808009A0_chmolehill, NULL};
 

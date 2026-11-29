@@ -166,7 +166,7 @@ void func_80800194_bsstonehead(PlayerState* self, s32 arg1)
             baphysics_set_target_horizontal_velocity(self, self->unk16C);
             baphysics_set_horizontal_velocity(self, yaw_getIdeal(self), baphysics_get_target_horizontal_velocity(self));
             anctrl_reset(anim_ctrl);
-            anctrl_setIndex(anim_ctrl, 0x64);
+            anctrl_setIndex(anim_ctrl, ASSET_64_ANIM_BSSTONEHEAD_ATTACK);
             anctrl_setDuration(anim_ctrl, 1.0f);
             anctrl_setSubrange(anim_ctrl, 0.0f, 0.26f);
             anctrl_setPlaybackType(anim_ctrl, 1);
@@ -270,7 +270,7 @@ void func_808005F0_bsstonehead(PlayerState* self, s32 arg1)
             _basudie_entrypoint_2(self, 250.0f, 420.0f, -1200.0f);
             anctrl_reset(anim_ctrl);
             anctrl_setSmoothTransition(anim_ctrl, 0);
-            anctrl_setIndex(anim_ctrl, 0x33);
+            anctrl_setIndex(anim_ctrl, ASSET_33_ANIM_BSSTONEHEAD_DIE);
             anctrl_setSubrange(anim_ctrl, 0.0f, 0.46f);
             anctrl_setDuration(anim_ctrl, 2.5f);
             anctrl_setPlaybackType(anim_ctrl, 1);
@@ -356,7 +356,7 @@ void func_808008CC_bsstonehead(PlayerState* self, s32 arg1)
         case 1:
             anim_ctrl = baanim_getAnimCtrlPtr(self);
             anctrl_reset(anim_ctrl);
-            anctrl_setIndex(anim_ctrl, 0x122);
+            anctrl_setIndex(anim_ctrl, ASSET_122_ANIM_BSSTONEHEAD_JUMP);
             anctrl_setStart(anim_ctrl, 0.6364f);
             anctrl_setSubrange(anim_ctrl, 0.6364f, 0.7576f);
             anctrl_setDuration(anim_ctrl, 4.0f);
@@ -436,7 +436,7 @@ void func_80800B38_bsstonehead(PlayerState* self, s32 arg1)
             anim_ctrl = baanim_getAnimCtrlPtr(self);
             _baattach_entrypoint_6(self, 3, 0, 0);
             anctrl_reset(anim_ctrl);
-            anctrl_setIndex(anim_ctrl, 0x122);
+            anctrl_setIndex(anim_ctrl, ASSET_122_ANIM_BSSTONEHEAD_JUMP);
             anctrl_setDuration(anim_ctrl, 0.8f);
             anctrl_setSubrange(anim_ctrl, 0.0f, 0.6364f);
             anctrl_setPlaybackType(anim_ctrl, 1);
@@ -527,7 +527,7 @@ BsScript bsstonehead_entrypoint_19(s32 idx)
 void bsstonehead_entrypoint_20(PlayerState* self)
 {
     func_80800060_bsstonehead(self);
-    baanim_playForDuration_loopStartingAt(self, 0x62, 0.8f, 0.4f);
+    baanim_playForDuration_loopStartingAt(self, ASSET_62_ANIM_BSSTONEHEAD_WALK, 0.8f, 0.4f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     func_8008C9F0(self, 30.0f, 400.0f, 1.0f, 0.45f);
     func_800909CC(self);
@@ -582,7 +582,7 @@ void bsstonehead_entrypoint_25(PlayerState* self)
 {
     func_80800060_bsstonehead(self);
     _baattach_entrypoint_6(self, 3, 0, 0);
-    _baspin_entrypoint_2(self, 0x63, 1.8f, 2, 0);
+    _baspin_entrypoint_2(self, ASSET_63_ANIM_BSSTONEHEAD_IDLE, 1.8f, 2, 0);
 }
 
 void bsstonehead_entrypoint_26(PlayerState* self)
@@ -611,7 +611,7 @@ void bsstonehead_entrypoint_29(PlayerState* self)
     func_80800060_bsstonehead(self);
     _baattach_entrypoint_6(self, 3, 0, 0);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0x122, 0.7518f);
+    _babounce_entrypoint_5(self, ASSET_122_ANIM_BSSTONEHEAD_JUMP, 0.7518f);
 }
 
 void bsstonehead_entrypoint_30(PlayerState* self)
@@ -667,7 +667,7 @@ void bsstonehead_entrypoint_36(PlayerState* self)
 void bsstonehead_entrypoint_37(PlayerState* self)
 {
     func_80800060_bsstonehead(self);
-    baanim_playForDuration_loopSmooth(self, 0x63, 6.1f);
+    baanim_playForDuration_loopSmooth(self, ASSET_63_ANIM_BSSTONEHEAD_IDLE, 6.1f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     _batimer_set(self, 1, 3.0f);
@@ -703,7 +703,7 @@ void bsstonehead_entrypoint_40(PlayerState* self)
 void bsstonehead_entrypoint_41(PlayerState* self)
 {
     func_80800060_bsstonehead(self);
-    baanim_playForDuration_loopSmooth(self, 0x63, 6.1f);
+    baanim_playForDuration_loopSmooth(self, ASSET_63_ANIM_BSSTONEHEAD_IDLE, 6.1f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800909CC(self);

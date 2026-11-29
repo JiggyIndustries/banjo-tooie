@@ -13,7 +13,7 @@ BsScript D_808001E0_bsmumsplat[4] = {
 
 void func_80800000_bsmumsplat(PlayerState *self) {
     _bsmum_entrypoint_2(self);
-    baanim_playForDuration_onceStartingAt(self, ASSET_CB_ANIM_BSMUMSPLAT_UNKNOWN, 3.08f, 0.085f);
+    baanim_playForDuration_onceStartingAt(self, ASSET_CB_ANIM_BSMUMSPLAT, 3.08f, 0.085f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     _bssplat_entrypoint_0(self);
     func_8009DF18(self, 0x50F, 1.0f, 0x7FFF);

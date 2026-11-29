@@ -19,7 +19,7 @@ void func_8080000C_chweldarbossfireball(Actor* arg0);
 s32 func_80800284_chweldarbossfireball(Actor* arg0, s32 msg, s32 arg2);
 
 f32 B_808004E0_chweldarbossfireball[3];
-ActorData D_80800410_chweldarbossfireball = {768, 292, 0x89C, 1, NULL, func_808000C4_chweldarbossfireball, func_80105834, func_808001B4_chweldarbossfireball,
+ActorData D_80800410_chweldarbossfireball = {768, 292, ASSET_89C_MODEL_WELDAR_FIREBALL, 1, NULL, func_808000C4_chweldarbossfireball, func_80105834, func_808001B4_chweldarbossfireball,
     0, 0, 0.0f, 0, 0, {{0, 4100}}, func_8080017C_chweldarbossfireball, func_80108ED0,
     0, 0, func_8080000C_chweldarbossfireball, actor_new, {{0, 0}}, func_80800284_chweldarbossfireball,
     NULL};
@@ -27,7 +27,7 @@ s16 D_80800458_chweldarbossfireball[8] = {19, 1537, 24, 2, 13, 243, 268, 0};
 s32 D_80800468_chweldarbossfireball[3] = {0, 0xE0, 0xFF};
 s32 D_80800474_chweldarbossfireball[3] = {0xFF, 0xFF, 0xFF};
 s16 D_80800480_chweldarbossfireball[34] = {
-    29, 2533, 22, 1414, 43, 307, 409, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34,
+    29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 22, 1414, 43, 307, 409, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34,
     256, 307, 128, 153, 21, 0, 204, 14, 30, 50, 4, 204, 7, 3, 0
 };
 s16 D_808004C4_chweldarbossfireball[14] = {19, 1043, 22, 25000, 2, 13, 294, 320, 0, 0, 0, 0, 0, 0};
@@ -80,7 +80,7 @@ void func_808001B4_chweldarbossfireball(Actor* arg0, GraphicsBuffers* arg1)
 {
     func_80101970(arg0);
     modelRender_setDepthMode(2);
-    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x89D));
+    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_89D_MODEL_WELDAR_FIREBALL_UNKNOWN));
     actor_drawWithPreDrawEvent(arg0, arg1);
 }
 

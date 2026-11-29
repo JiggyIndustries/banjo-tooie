@@ -1,11 +1,11 @@
 #include "gc/mapsects_lagoonbot.h"
 
 MapSectsSection D_80800230_gcmapsects_lagoonbot[4] = {{{8e+03f, -6.7e+03f, 3e+02f}, {5226.0f, -7059.0f, -3.86e+03f}, {9383.0f, -5327.0f,
-    2928.0f}, 7500, 1838, 0}, {{1.43e+04f, -6.3e+03f, -4.6e+03f}, {12131.0f, -7777.0f,
-    -8084.0f}, {14841.0f, -5135.0f, -246.0f}, 7500, 1839, 0}, {{8.5e+03f, -8e+03f,
+    2928.0f}, 7500, ASSET_72E_MODEL_JRL_SEA_BOTTOM_SECTION_1_OPA, 0}, {{1.43e+04f, -6.3e+03f, -4.6e+03f}, {12131.0f, -7777.0f,
+    -8084.0f}, {14841.0f, -5135.0f, -246.0f}, 7500, ASSET_72F_MODEL_JRL_SEA_BOTTOM_SECTION_2_OPA, 0}, {{8.5e+03f, -8e+03f,
     -8.2e+03f}, {2.57e+03f, -1.15e+04f, -12886.0f}, {12131.0f, -5047.0f, -3.86e+03f},
-    7500, 1841, 0}, {{1.22e+04f, -3.8e+03f, 5.5e+03f}, {6062.0f, -5877.0f, -246.0f},
-    {16887.0f, -329.0f, 11196.0f}, -1425, 1842, 1848}};
+    7500, ASSET_731_MODEL_JRL_SEA_BOTTOM_SECTION_3_OPA, 0}, {{1.22e+04f, -3.8e+03f, 5.5e+03f}, {6062.0f, -5877.0f, -246.0f},
+    {16887.0f, -329.0f, 11196.0f}, -1425, ASSET_732_MODEL_JRL_SEA_BOTTOM_SECTION_4_OPA, ASSET_738_MODEL_JRL_SEA_BOTTOM_SECTION_4_XLU}};
 s16 D_808002E0_gcmapsects_lagoonbot[3][2] = {{0, 2}, {2, 1}, {1, 3}};
 s16 D_808002EC_gcmapsects_lagoonbot[4] = {2, 3, 0, 1};
 f32 D_808002F4_gcmapsects_lagoonbot[3] = {-9044.0f, 5982.0f, -3273.0f};

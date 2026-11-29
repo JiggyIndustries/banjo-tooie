@@ -202,7 +202,7 @@ void func_808001C8_bsbswim(PlayerState* self) {
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0x70);
+    anctrl_setIndex(temp_v0, ASSET_70_ANIM_BSSWIM_DIVE_IDLE);
     anctrl_setDuration(temp_v0, 2.0f);
     func_8008B1C8(temp_v0, 0.5f);
     anctrl_setPlaybackType(temp_v0, 2);
@@ -282,7 +282,7 @@ void func_8080039C_bsbswim(PlayerState* self)
     else {
         var_f2 = 0.5f;
     }
-    baanim_playForDuration_loopStartingAt(self, 0x3F, 1.0f, var_f2);
+    baanim_playForDuration_loopStartingAt(self, ASSET_3F_ANIM_BSSWIM_DIVE_MOVE, 1.0f, var_f2);
     func_80800000_bsbswim(self);
     func_80800030_bsbswim(self);
     _baswim_entrypoint_8(self, 300.0f);
@@ -369,7 +369,7 @@ void func_80800634_bsbswim(PlayerState* self) {
     else {
         var_f2 = 0.5f;
     }
-    baanim_playForDuration_loopStartingAt(self, 0xEB, 1.0f, var_f2);
+    baanim_playForDuration_loopStartingAt(self, ASSET_EB_ANIM_BSBSWIM_DIVE_FAST, 1.0f, var_f2);
     func_80800000_bsbswim(self);
     func_80800030_bsbswim(self);
     _baswim_entrypoint_8(self, 600.0f);
@@ -461,7 +461,7 @@ BsScript bsbswim_entrypoint_2(s32 arg0)
 
 void func_8080090C_bsbswim(PlayerState* self)
 {
-    baanim_playForDuration_loopSmooth(self, 0x71, 0.75f);
+    baanim_playForDuration_loopSmooth(self, ASSET_71_ANIM_BSSWIM_DIVE_SLOW, 0.75f);
     func_80800000_bsbswim(self);
     func_80800030_bsbswim(self);
     _baswim_entrypoint_10(self, 250.0f);
@@ -539,7 +539,7 @@ void func_80800B10_bsbswim(PlayerState* self)
     f32 sp34[3];
 
     _bareact_entrypoint_1(self, func_80099A58(self));
-    baanim_playForDuration_once(self, 0x14, 1.4f);
+    baanim_playForDuration_once(self, ASSET_14_ANIM_BSBSWIM_OW, 1.4f);
     func_8009D89C(self, 1.0f);
     player_getCoords(self, sp40);
     func_800A32C4(self, sp34);
@@ -600,7 +600,7 @@ void func_80800D30_bsbswim(PlayerState* self)
 void func_80800D58_bsbswim(PlayerState* self) 
 {
     func_80800030_bsbswim(self);
-    _baspin_entrypoint_2(self, 0xB9, 0.7f, 3, 1);
+    _baspin_entrypoint_2(self, ASSET_B9_ANIM_BSSWIM_DIE, 0.7f, 3, 1);
 }
 
 void func_80800D98_bsbswim(PlayerState* self) 
@@ -633,7 +633,7 @@ void func_80800E30_bsbswim(PlayerState* self)
     func_80800030_bsbswim(self);
     func_800961AC(self, 1);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0xF, 0.5823f);
+    _babounce_entrypoint_5(self, ASSET_F_ANIM_BSREBOUND, 0.5823f);
 }
 
 void func_80800E7C_bsbswim(PlayerState* self) 
@@ -655,7 +655,7 @@ BsScript bsbswim_entrypoint_6(s32 arg0)
 
 void func_80800EC8_bsbswim(PlayerState* self) {
     ability_setUsedWithJingle(ABILITY_USED_3F_SWIM);
-    baanim_playForDuration_onceSmooth(self, 0x3C, 1.5f);
+    baanim_playForDuration_onceSmooth(self, ASSET_3C_ANIM_BSSWIM_DIVE_ENTER, 1.5f);
     func_80800000_bsbswim(self);
     yaw_setVelocityBounded(self, 500.0f, 5.0f);
     func_8009B94C(self, NULL);
@@ -730,7 +730,7 @@ void func_808010B8_bsbswim(PlayerState* self)
     }
     self->unk15C.word = var_a1;
     _basudie_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0xB9, 0.7f);
+    baanim_playForDuration_loopSmooth(self, ASSET_B9_ANIM_BSSWIM_DIE, 0.7f);
     func_80800000_bsbswim(self);
     func_80800030_bsbswim(self);
     func_8009BC5C(self, 1.0f);
@@ -803,7 +803,7 @@ BsScript bsbswim_entrypoint_8(s32 arg0) {
 }
 
 void func_80801428_bsbswim(PlayerState* self) {
-    baanim_playForDuration_loopSmooth(self, 0x70, 2.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_70_ANIM_BSSWIM_DIVE_IDLE, 2.0f);
     func_80800000_bsbswim(self);
     func_8009B94C(self, NULL);
     _baswim_entrypoint_9(self, 0.0f);
@@ -854,7 +854,7 @@ void func_80801538_bsbswim(PlayerState* self)
     if (sp28 > 80.0f)
     {
         anctrl_reset(temp_s0);
-        anctrl_setIndex(temp_s0, 0xEA);
+        anctrl_setIndex(temp_s0, ASSET_EA_ANIM_BSBSWIM_LAND);
         anctrl_setPlaybackType(temp_s0, 3);
         anctrl_setDuration(temp_s0, 1.2f);
         anctrl_setStart(temp_s0, 0.8204f);
@@ -863,7 +863,7 @@ void func_80801538_bsbswim(PlayerState* self)
     else
     {
         anctrl_reset(temp_s0);
-        anctrl_setIndex(temp_s0, 0x57);
+        anctrl_setIndex(temp_s0, ASSET_57_ANIM_BSSWIM_IDLE);
         anctrl_setPlaybackType(temp_s0, 2);
         anctrl_setDuration(temp_s0, 1.2f);
         anctrl_setStart(temp_s0, 0.6412f);
@@ -971,7 +971,7 @@ void func_80801930_bsbswim(PlayerState* self)
 void func_8080196C_bsbswim(PlayerState* self)
 {
     func_80800030_bsbswim(self);
-    baanim_playForDuration_onceSmooth(self, 0x131, 1.5f);
+    baanim_playForDuration_onceSmooth(self, ASSET_131_ANIM_BSBSWIM_TORPEDO_ENTER, 1.5f);
     func_80800000_bsbswim(self);
     func_8009B94C(self, NULL);
     func_8009BA9C(self, NULL);
@@ -1044,7 +1044,7 @@ void func_80801ACC_bsbswim(PlayerState* self)
 void func_80801B84_bsbswim(PlayerState* self)
 {
     self->unk164.bytes[3] = 0;
-    baanim_playForDuration_loopSmooth(self, 0x70, 2.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_70_ANIM_BSSWIM_DIVE_IDLE, 2.0f);
     func_80800000_bsbswim(self);
     func_8009B94C(self, NULL);
     _baswim_entrypoint_9(self, 0);
@@ -1069,7 +1069,7 @@ BsScript bsbswim_entrypoint_13(s32 arg0) {
 
 void func_80801C64_bsbswim(PlayerState* self) {
     func_80800030_bsbswim(self);
-    baanim_playForDuration_once(self, 0x136, 0.6f);
+    baanim_playForDuration_once(self, ASSET_136_ANIM_BSBSWIM_TORPEDO_EXIT, 0.6f);
     func_80800000_bsbswim(self);
     func_8009B94C(self, NULL);
     func_8009BA9C(self, NULL);

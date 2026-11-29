@@ -23,11 +23,11 @@ void func_80800850_chphlegm(Actor* arg0);
 void func_80800848_chphlegm(Actor *arg0);
 s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_80800B40_chphlegm[3] = {{0.0f, 0, 0}, {0.87f, 444, 2}, {0.55f, 445, 1}};
+ActorAnimation D_80800B40_chphlegm[3] = {{0.0f, 0, 0}, {0.87f, ASSET_1BC_ANIM_MUCOID_SPAWN, 2}, {0.55f, ASSET_1BD_ANIM_MUCOID_WALK, 1}};
 ActorData D_80800B58_chphlegm = {763, 920, 0xFFFF, 1, NULL, func_808000C4_chphlegm, func_80105834, actor_draw,
     0, 0x752F, 0.8f, 0, 0, {{20, 1028}}, NULL, func_80108ED0, 0, 0, func_80800024_chphlegm,
     actor_new, {{-32704, 0}}, func_8080026C_chphlegm, NULL};
-ActorData D_80800BA0_chphlegm = {764, 921, 0x6DD, 1, D_80800B40_chphlegm, func_808003B4_chphlegm, func_80105834,
+ActorData D_80800BA0_chphlegm = {764, 921, ASSET_6DD_MODEL_MUCOID, 1, D_80800B40_chphlegm, func_808003B4_chphlegm, func_80105834,
     func_80800704_chphlegm, 0, 0, 0.8f, 0, 0, {{788, 1316}}, NULL, func_80108ED0,
     0, 0, func_80800354_chphlegm, actor_new, {{-32736, 15}}, func_808005E4_chphlegm,
     NULL};
@@ -82,7 +82,7 @@ void func_808000C4_chphlegm(Actor* arg0)
         case 1:
             flags = func_8010B990(arg0, 0x404007);
             dt = time_getDelta();
-            asset = arg0->unk64_20 ? 0x95C : 0x95D;
+            asset = arg0->unk64_20 ? ASSET_95C_SPRITE_PARTICLE_UNKNOWN : ASSET_95D_SPRITE_PARTICLE_UNKNOWN;
             func_808007EC_chphlegm(arg0, asset);
             arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] + dt * arg0->unk50);
             arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + dt * arg0->unk54);
@@ -119,14 +119,14 @@ s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
         case 0x40:
             other = *(Unk80132ED0**)&arg2;
             actor_disableCollision(arg0);
-            func_80800748_chphlegm(arg0, 0.0f, 0x95D);
+            func_80800748_chphlegm(arg0, 0.0f, ASSET_95D_SPRITE_PARTICLE_UNKNOWN);
             if (other->unk24_22) {
                 actor_mark_delete(arg0);
             }
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
-            func_80103140(arg0, arg0->unk64_20 ? 0x6DC : 0x876, 0);
+            func_80103140(arg0, arg0->unk64_20 ? ASSET_6DC_MODEL_TERRY_GOO_BALL : ASSET_876_MODEL_TERRY_PHLEGM, 0);
             break;
 
         default:
@@ -207,7 +207,7 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
                 func_80103DFC(arg0, (f32*)pos);
                 _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
             }
-            func_80800748_chphlegm(arg0, -10.0f, 0x95C);
+            func_80800748_chphlegm(arg0, -10.0f, ASSET_95C_SPRITE_PARTICLE_UNKNOWN);
             _chexploder_entrypoint_4(arg0, &((Unk80132ED0 *) arg2)->unk0->unk4, 0x1C);
             break;
 
@@ -274,12 +274,12 @@ void func_80800850_chphlegm(Actor* arg0)
             status = func_800F55FC(character_getActiveIndex());
             if (!flag_getValue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS) && position_isWithinRangeOf(arg0->position, 1000.0f, PHLEGM_DATA(arg0)->unk0)) {
                 flag_setValueTrue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1800, 4, NULL, 0x57);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1800_DIALOG_TERRY_STAIRS, 4, NULL, 0x57);
             }
             if ((status & 0x08000000) && func_80090150()) {
                 if (!flag_getValue(FLAG_170_DIALOG_TDL_TERRY_SPIT)) {
                     flag_setValueTrue(FLAG_170_DIALOG_TDL_TERRY_SPIT);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x17FF, 4, NULL, 0x57);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17FF_DIALOG_TERRY_SPIT, 4, NULL, 0x57);
                     func_80101FDC(arg0, 4);
                 } else {
                     actor_queueSpawnCall(arg0, 0);

@@ -58,23 +58,23 @@ void func_80800B84_chfantasycannon(Actor *actor, GraphicsBuffers *gfx);
 
 ActorAnimation D_80800CC0_chfantasycannon[7] = {
     {0.0f, 0, 0},
-    {0.933f, 913, 73},
-    {0.933f, 913, 9},
-    {2.73f, 914, 74},
-    {2.73f, 914, 10},
-    {0.933f, 913, 73},
-    {0.933f, 913, 73},
+    {0.933f, ASSET_391_ANIM_CCL_CANNON_IDLE, 73},
+    {0.933f, ASSET_391_ANIM_CCL_CANNON_IDLE, 9},
+    {2.73f, ASSET_392_ANIM_CCL_CANNON_FIRE, 74},
+    {2.73f, ASSET_392_ANIM_CCL_CANNON_FIRE, 10},
+    {0.933f, ASSET_391_ANIM_CCL_CANNON_IDLE, 73},
+    {0.933f, ASSET_391_ANIM_CCL_CANNON_IDLE, 73},
 };
 s16 D_80800CF8_chfantasycannon[28] = {
-    29, 2527, 22, 4608, 27, -1000, -600, 14, 25, 60, 39, 0, 0, 0, 300, 34, 64, 102, 25, 102, 21, 25,
+    29, ASSET_9DF_SPRITE_PURPLE_SPARKLE, 22, 4608, 27, -1000, -600, 14, 25, 60, 39, 0, 0, 0, 300, 34, 64, 102, 25, 102, 21, 25,
     128, 43, 102, 128, 794, 0
 };
 ActorData D_80800D30_chfantasycannon = {
-    344, 1149, 0x892, 1, D_80800CC0_chfantasycannon, func_80800228_chfantasycannon, func_80105834,
+    344, 1149, ASSET_892_MODEL_CCL_CANNON_PLANT, 1, D_80800CC0_chfantasycannon, func_80800228_chfantasycannon, func_80105834,
     actor_draw, 500, 0, 0.0f, 0, 0, {{0, 9}}, NULL, func_80108ED0, 36, 0,
     func_8080010C_chfantasycannon, actor_new, {{-0x8000, 25600}}, NULL, NULL
 };
-ActorData D_80800D78_chfantasycannon = {344, 1150, 0x92E, 1, NULL, func_80800BDC_chfantasycannon, func_80105834, func_80800B84_chfantasycannon,
+ActorData D_80800D78_chfantasycannon = {344, 1150, ASSET_92E_MODEL_JELLY_PLATFORM, 1, NULL, func_80800BDC_chfantasycannon, func_80105834, func_80800B84_chfantasycannon,
     0x258, 0, 0.0f, 0, 0, {{2, 6152}}, NULL, func_80108ED0, 0, 0, func_80800BA4_chfantasycannon,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 

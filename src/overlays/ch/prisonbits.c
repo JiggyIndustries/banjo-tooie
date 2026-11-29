@@ -49,30 +49,30 @@ s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2);
 ActorAnimation D_80800F20_chprisonbits[11] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {0.4f, 474, 1},
-    {5.2f, 473, 1},
-    {2.1f, 475, 1},
-    {0.3f, 474, 1},
-    {5.2f, 473, 1},
-    {0.3f, 474, 1},
-    {0.3f, 474, 1},
-    {5.2f, 473, 1},
-    {5.2f, 473, 1},
+    {0.4f, ASSET_1DA_ANIM_DILBERTA_WALK, 1},
+    {5.2f, ASSET_1D9_ANIM_DILBERTA_IDLE, 1},
+    {2.1f, ASSET_1DB_ANIM_DILBERTA_UNKNOWN, 1},
+    {0.3f, ASSET_1DA_ANIM_DILBERTA_WALK, 1},
+    {5.2f, ASSET_1D9_ANIM_DILBERTA_IDLE, 1},
+    {0.3f, ASSET_1DA_ANIM_DILBERTA_WALK, 1},
+    {0.3f, ASSET_1DA_ANIM_DILBERTA_WALK, 1},
+    {5.2f, ASSET_1D9_ANIM_DILBERTA_IDLE, 1},
+    {5.2f, ASSET_1D9_ANIM_DILBERTA_IDLE, 1},
 };
-ActorData D_80800F78_chprisonbits = {14, 286, 0x647, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800F78_chprisonbits = {14, 286, ASSET_647_MODEL_MT_PRISON_COMPOUND_CELL_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800224_chprisonbits, actor_new,
     {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800FC0_chprisonbits = {15, 287, 0x644, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800FC0_chprisonbits = {15, 287, ASSET_644_MODEL_MT_STAR_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 7, func_808000C0_chprisonbits,
     actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
-ActorData D_80801008_chprisonbits = {19, 288, 0x645, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80801008_chprisonbits = {19, 288, ASSET_645_MODEL_MT_MOON_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_808001E0_chprisonbits,
     actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
-ActorData D_80801050_chprisonbits = {21, 289, 0x646, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80801050_chprisonbits = {21, 289, ASSET_646_MODEL_MT_SUN_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800200_chprisonbits,
     actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
 f32 D_80801098_chprisonbits[4] = {8e+01f, 8e+01f, 8e+01f, 1e+01f};
-ActorData D_808010A8_chprisonbits = {54, 279, 0x66D, 3, D_80800F20_chprisonbits, func_80800518_chprisonbits, func_8080090C_chprisonbits,
+ActorData D_808010A8_chprisonbits = {54, 279, ASSET_66D_MODEL_DILBERTA, 3, D_80800F20_chprisonbits, func_80800518_chprisonbits, func_8080090C_chprisonbits,
     actor_draw, 0x9C4, 0, 1.0f, 0, 0, {{0, 289}}, func_80800970_chprisonbits,
     NULL, 0x34, 0, func_8080044C_chprisonbits, actor_new, {{-32768, 17538}},
     func_808009C4_chprisonbits, NULL};
@@ -134,7 +134,7 @@ void func_808000C0_chprisonbits(Actor* arg0)
     arg0->unk64_19 = flag_getValue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN);
 }
 
-subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {FLAG_05B_DIALOG_MT_DILBERTA, 350, 0xF16, 0xF17, 641, 0x1208, 0, 50, 0, 12, 0, 0, 6};
+subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {FLAG_05B_DIALOG_MT_DILBERTA, 350, ASSET_F16_DIALOG_DILBERTA_MT_FIRST_MEET, ASSET_F17_DIALOG_DILBERTA_MT_REMINDER, 641, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 50, 0, 12, 0, 0, 6};
 s16 D_8080111C_chprisonbits[8] = {19, 1026, 22, 14000, 10, 281, 0, 0};
 s16 D_8080112C_chprisonbits[6] = {19, 1100, 22, 15000, 0, 0};
 s16 D_80801138_chprisonbits[6] = {19, 1082, 13, 460, 509, 0};
@@ -292,7 +292,7 @@ void func_80800518_chprisonbits(Actor *actor)
                 _capod_entrypoint_22();
                 func_800F7F98(character_getActiveIndex(), 0);
                 _susubgame_entrypoint_5(actor, &state->game, 3, 1, 0x2000);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xF18, 0xE, actor->position, 0x32);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F18_DIALOG_DILBERTA_MT_BOULDER_BROKEN, 0xE, actor->position, 0x32);
                 func_80102424(actor, 4);
             }
             break;
@@ -357,7 +357,7 @@ s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
         case 0x49:
             if (arg2 == 0xC) {
                 _susubgame_entrypoint_6(arg0, &((PrisonBitsMem*)actor_getAdditionalMem(arg0, 0))->game, 0x11, 0x2820, NULL);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF42, 0x44, arg0->position, 0x32);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F42_DIALOG_DILBERTA_MT_CUTSCENE, 0x44, arg0->position, 0x32);
                 func_80102424(arg0, 9);
                 break;
             }
@@ -421,17 +421,17 @@ void func_80800CC4_chprisonbits(Actor* arg0, s32 text, s32 arg2)
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (text) {
-        case 0xF18:
+        case ASSET_F18_DIALOG_DILBERTA_MT_BOULDER_BROKEN:
             func_80102424(arg0, 8);
             _susubgame_entrypoint_6(arg0, &mem->game, 0xE, 0x2030, NULL);
             break;
 
-        case 0xF42:
+        case ASSET_F42_DIALOG_DILBERTA_MT_CUTSCENE:
             _susubgame_entrypoint_4(arg0, &mem->game);
             _glcutDll_entrypoint_17();
             break;
 
-        case 0xF4F:
+        case ASSET_F4F_DIALOG_DILBERTA_MT_CALL_FOR_HELP:
             _susubgame_entrypoint_4(arg0, &mem->game);
             func_80102424(arg0, 3);
             break;
@@ -464,7 +464,7 @@ void chprisonbits_entrypoint_5(Prop *arg0, Unk80132ED0 *arg1)
     actor = _subaddiefind_entrypoint_2(0x117, NULL);
     if (actor != NULL && !flag_getValue(FLAG2_6A4_DIALOG_MT_DILBERTA_CALL_FOR_HELP)) {
         _susubgame_entrypoint_6(actor, &((PrisonBitsMem*)actor_getAdditionalMem(actor, 0))->game, 2, 0x430, NULL);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0xF4F, 0x44, actor->position, 0x32);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F4F_DIALOG_DILBERTA_MT_CALL_FOR_HELP, 0x44, actor->position, 0x32);
         func_80102424(actor, 9);
         flag_setValueTrue(FLAG2_6A4_DIALOG_MT_DILBERTA_CALL_FOR_HELP);
     }

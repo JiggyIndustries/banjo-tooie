@@ -15,7 +15,7 @@ void func_80800030_chgruntyfireball(Actor* actor);
 void func_8080000C_chgruntyfireball(Actor* actor);
 s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2);
 
-ActorData D_80800480_chgruntyfireball = {443, 1266, 0x6FB, 1, NULL, func_80800030_chgruntyfireball, func_80102EC0, func_8010A73C,
+ActorData D_80800480_chgruntyfireball = {443, 1266, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800030_chgruntyfireball, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireball,
     actor_new, {{-32768, 2}}, func_80800130_chgruntyfireball, NULL};
 s16 D_808004C8_chgruntyfireball[12] = {19, 1326, 24, 1, 1000, 8000, 14, 192, 217, 358, 0, 0};
@@ -25,15 +25,15 @@ f32 D_8080050C_chgruntyfireball = 3.5e+02f;
 f32 D_80800510_chgruntyfireball = 550.0f;
 s16 D_80800514_chgruntyfireball[8] = {19, 1169, 24, 1, 1000, 6000, 0, 0};
 s16 D_80800524_chgruntyfireball[24] = {
-    29, 2529, 21, 12, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 89, 140, 45, 200,
+    29, ASSET_9E1_SPRITE_GREEN_SPARKLE, 21, 12, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 89, 140, 45, 200,
     300, 282, 0, 0
 };
 s16 D_80800554_chgruntyfireball[26] = {
-    29, 2529, 14, 50, 60, 21, 25, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 64, 89,
+    29, ASSET_9E1_SPRITE_GREEN_SPARKLE, 14, 50, 60, 21, 25, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 64, 89,
     45, 200, 300, 0, 0
 };
 s16 D_80800588_chgruntyfireball[44] = {
-    29, 2489, 25, 1, 5, 27, 305, 578, 45, 9, 15, 14, 10, 20, 22, 1536, 38, -268, -218, -217, 227,
+    29, ASSET_9B9_SPRITE_PROP_UNKNOWN, 25, 1, 5, 27, 305, 578, 45, 9, 15, 14, 10, 20, 22, 1536, 38, -268, -218, -217, 227,
     205, 247, 34, 460, 512, 64, 89, 21, 25, 153, 43, 102, 128, 47, 23, 25, 25, 0, 0, 0, 238, 0, 0
 };
 

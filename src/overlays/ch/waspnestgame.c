@@ -83,27 +83,27 @@ s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg);
 
 ActorAnimation D_80801F30_chwaspnestgame[8] = {
     {0.0f, 0, 0},
-    {0.65f, 971, 1},
+    {0.65f, ASSET_3CB_ANIM_ZUBBA_FLY, 1},
     {0.0f, 0, 0},
-    {0.2f, 973, 1},
-    {1.0f, 974, 2},
+    {0.2f, ASSET_3CD_ANIM_ZUBBA_FALL_SHARED, 1},
+    {1.0f, ASSET_3CE_ANIM_ZUBBA_DIE, 2},
     {0.0f, 0, 0},
-    {0.65f, 971, 1},
-    {1.0f, 974, 132},
+    {0.65f, ASSET_3CB_ANIM_ZUBBA_FLY, 1},
+    {1.0f, ASSET_3CE_ANIM_ZUBBA_DIE, 132},
 };
-u16 D_80801F70_chwaspnestgame[4] = {0x85F, 0x76B, 0x76C, 0x76D};
+u16 D_80801F70_chwaspnestgame[4] = {ASSET_85F_MODEL_ZUBBA, ASSET_76B_MODEL_ZUBBA_RED, ASSET_76C_MODEL_ZUBBA_GREEN, ASSET_76D_MODEL_ZUBBA_BLUE};
 s16 D_80801F78_chwaspnestgame[4] = {0x18, 0x14, 0x10, 0x0};
 ActorData D_80801F80_chwaspnestgame = {344, 483, 0, 1, NULL, func_8080047C_chwaspnestgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800400_chwaspnestgame, NULL, 0x60, 0, func_808002EC_chwaspnestgame,
     actor_new, {{-32768, 9218}}, func_80800724_chwaspnestgame, NULL};
-ActorData D_80801FC8_chwaspnestgame = {450, 484, 0x85F, 1, D_80801F30_chwaspnestgame, func_80801A10_chwaspnestgame, func_80102EC0,
+ActorData D_80801FC8_chwaspnestgame = {450, 484, ASSET_85F_MODEL_ZUBBA, 1, D_80801F30_chwaspnestgame, func_80801A10_chwaspnestgame, func_80102EC0,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 260}}, func_808019D4_chwaspnestgame, func_80108ED0,
     0, 0, func_80801954_chwaspnestgame, actor_new, {{-32736, 0}}, func_80801B9C_chwaspnestgame,
     NULL};
 s16 D_80802010_chwaspnestgame[10] = {518, 19, 1179, 1, 1000, 6000, 22, 10000, 7, 0};
 s16 D_80802024_chwaspnestgame[10] = {19, 1550, 1, 1000, 6000, 13, 409, 435, 0, 0};
 s16 D_80802038_chwaspnestgame[6] = {19, 1055, 1, 1000, 6000, 0};
-s16 D_80802044_chwaspnestgame[18] = {272, 29, 2081, 43, 512, 640, 34, 384, 512, 1152, 1280, 21, 0, 128, 51, 3, 0, 0};
+s16 D_80802044_chwaspnestgame[18] = {272, 29, ASSET_821_MODEL_PARTICLE_UNKNOWN, 43, 512, 640, 34, 384, 512, 1152, 1280, 21, 0, 128, 51, 3, 0, 0};
 s16 D_80802068_chwaspnestgame[10] = {19, 1551, 1, 1000, 6000, 13, 217, 243, 0, 0};
 s16 D_8080207C_chwaspnestgame[10] = {19, 1552, 1, 1000, 6000, 13, 243, 281, 0, 0};
 
@@ -150,20 +150,20 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
             event_sendToActorsOfType(0x1E4, 0x45, 0);
             if (game_isReplayMinigame()) {
                 if (record == 1) {
-                    dialog_id = 0x144E;
+                    dialog_id = ASSET_144E_DIALOG_ZUBBA_SHOOTOUT_REPLAY_NEW_BEST_SCORE;
                     unk_0 = 0x16;
                 } else if (record == 0) {
-                    dialog_id = 0x144F;
+                    dialog_id = ASSET_144F_DIALOG_ZUBBA_SHOOTOUT_REPLAY_BEST_SCORE_EQUALED;
                     unk_0 = 0x17;
                 } else {
-                    dialog_id = 0x1450;
+                    dialog_id = ASSET_1450_DIALOG_ZUBBA_SHOOTOUT_REPLAY_BEST_SCORE_NOT_BEATEN;
                     unk_0 = 0x17;
                 }
             } else if (!collectable_isSpawned(CHEATO_PAGE_18_CCL_ZUBBAS_NEST, TYPE_4_CHEATO) && WASPNESTGAME2_DATA(actor)->unkC >= 40) {
-                dialog_id = 0x140A;
+                dialog_id = ASSET_140A_DIALOG_ZUBBA_SHOOTOUT_WIN_SECOND_PRIZE;
                 unk_0 = 0x16;
             } else if (!collectable_isSpawned(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY) && WASPNESTGAME2_DATA(actor)->unkC >= 50) {
-                dialog_id = 0x140C;
+                dialog_id = ASSET_140C_DIALOG_ZUBBA_SHOOTOUT_WIN_FIRST_PRIZE;
                 unk_0 = 0x16;
             } else {
                 no_jiggy = collectable_isSpawned(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY) == 0;
@@ -172,21 +172,21 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
                     score = WASPNESTGAME2_DATA(actor)->unkC;
                     switch (score) {
                         case 0:
-                            dialog_id = 0x1410;
+                            dialog_id = ASSET_1410_DIALOG_ZUBBA_SHOOTOUT_NO_POINTS;
                             break;
                         case 1:
-                            dialog_id = 0x144C;
+                            dialog_id = ASSET_144C_DIALOG_ZUBBA_SHOOTOUT_LOSE_ONE_POINT;
                             break;
                         default:
-                            dialog_id = 0x140E;
+                            dialog_id = ASSET_140E_DIALOG_ZUBBA_SHOOTOUT_LOSE;
                             break;
                     }
                     unk_0 = 0x17;
                 } else if (record == 1) {
-                    dialog_id = 0x140D;
+                    dialog_id = ASSET_140D_DIALOG_ZUBBA_SHOOTOUT_NEW_BEST_SCORE;
                     unk_0 = 0x16;
                 } else {
-                    dialog_id = WASPNESTGAME2_DATA(actor)->unkC ? 0x140F : 0x1410;
+                    dialog_id = WASPNESTGAME2_DATA(actor)->unkC ? ASSET_140F_DIALOG_ZUBBA_SHOOTOUT_BEST_SCORE_NOT_BEATEN : ASSET_1410_DIALOG_ZUBBA_SHOOTOUT_NO_POINTS;
                     unk_0 = 0x17;
                 }
             }
@@ -290,7 +290,7 @@ void func_8080047C_chwaspnestgame(Actor *this)
                 local2 = actor_getAdditionalMem(this, 0);
                 func_80090708(2);
                 _susubgame_entrypoint_5(this, &local2->unk24, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(this->unk0, 0xCEB, 0x46, 0, 0x99);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x99);
                 func_80101FDC(this, 3);
             }
     }
@@ -315,7 +315,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                 func_80090708(2);
                 if (game_isReplayMinigame()) {
                     _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x144D, 6, 0, 0x99);
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_144D_DIALOG_ZUBBA_SHOOTOUT_REPLAY_INTRO, 6, 0, 0x99);
                 } else if (flag_getValue(FLAG2_6E6_CCL_ZUBBAS_NEST_SHOOTOUT_PLAYED)) {
                     _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
                     no_jiggy = !collectable_isSpawned(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY);
@@ -366,7 +366,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                 return 0;
             }
             event_sendToActorsOfType(0x1E4, 0x45, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x46, 0, 0x99);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x99);
             func_80101FDC(actor, 3);
             break;
         default:
@@ -459,7 +459,7 @@ s32 func_80800DE4_chwaspnestgame(Actor *controller, s32 phase)
         case 0:
             if ((collectable_isSpawned(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY) == 0) && (WASPNESTGAME2_DATA(controller)->unkC >= 0x32)) {
                 _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(controller->unk0, 0x140B, 4, 0, 0x99);
+                _subaddiedialog_entrypoint_11(controller->unk0, ASSET_140B_DIALOG_ZUBBA_SHOOTOUT_WIN_FIRST_PRIZE_TOO, 4, 0, 0x99);
                 return 4;
             }
             func_80800018_chwaspnestgame(controller, 5);
@@ -475,19 +475,19 @@ s32 func_80800DE4_chwaspnestgame(Actor *controller, s32 phase)
 s32 func_80800EB8_chwaspnestgame(Actor *controller, s32 dialog_id, s32 arg)
 {
     switch (dialog_id) {
-        case 0x1405:
-        case 0x1449:
+        case ASSET_1405_DIALOG_ZUBBA_SHOOTOUT_INTRO:
+        case ASSET_1449_DIALOG_ZUBBA_SHOOTOUT_RETRY:
             return arg ? 50 : 40;
-        case 0x1406:
-        case 0x144A:
+        case ASSET_1406_DIALOG_ZUBBA_SHOOTOUT_INTRO_ONE_PRIZE_LEFT:
+        case ASSET_144A_DIALOG_ZUBBA_SHOOTOUT_RETRY_ONE_PRIZE_LEFT:
             return 50;
-        case 0x1409:
+        case ASSET_1409_DIALOG_ZUBBA_SHOOTOUT_INSTRUCTIONS:
             return 60;
-        case 0x140E:
-        case 0x144C:
+        case ASSET_140E_DIALOG_ZUBBA_SHOOTOUT_LOSE:
+        case ASSET_144C_DIALOG_ZUBBA_SHOOTOUT_LOSE_ONE_POINT:
             return WASPNESTGAME2_DATA(controller)->unkC;
-        case 0x140F:
-        case 0x1450:
+        case ASSET_140F_DIALOG_ZUBBA_SHOOTOUT_BEST_SCORE_NOT_BEATEN:
+        case ASSET_1450_DIALOG_ZUBBA_SHOOTOUT_REPLAY_BEST_SCORE_NOT_BEATEN:
             if (!arg)
                 return WASPNESTGAME2_DATA(controller)->unkC;
     }
@@ -506,45 +506,45 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
     dialog_arg = 4;
     next_dialog = 0;
     switch (dialog_id) {
-        case 0x1405:
+        case ASSET_1405_DIALOG_ZUBBA_SHOOTOUT_INTRO:
 
-        case 0x1406:
+        case ASSET_1406_DIALOG_ZUBBA_SHOOTOUT_INTRO_ONE_PRIZE_LEFT:
 
-        case 0x1407:
+        case ASSET_1407_DIALOG_ZUBBA_SHOOTOUT_INTRO_NO_PRIZES_LEFT:
             _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
-            next_dialog = 0x1408;
+            next_dialog = ASSET_1408_DIALOG_ZUBBA_SHOOTOUT_INSTRUCTIONS_OFFER;
             dialog_arg = 0x46;
             break;
 
-        case 0x1408:
+        case ASSET_1408_DIALOG_ZUBBA_SHOOTOUT_INSTRUCTIONS_OFFER:
             if (answer == 1) {
-                next_dialog = 0x1409;
+                next_dialog = ASSET_1409_DIALOG_ZUBBA_SHOOTOUT_INSTRUCTIONS;
                 _susubgame_entrypoint_6(controller, &state->unk24, 0xC, 0x20, 0);
             } else {
-                next_dialog = 0xCEC;
+                next_dialog = ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN;
                 event_sendToActorsOfType(0x1E4, 0x45, 0);
             }
             break;
 
-        case 0x1409:
+        case ASSET_1409_DIALOG_ZUBBA_SHOOTOUT_INSTRUCTIONS:
             event_sendToActorsOfType(0x1E4, 0x45, 0);
             _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
 
-        case 0x1449:
+        case ASSET_1449_DIALOG_ZUBBA_SHOOTOUT_RETRY:
 
-        case 0x144A:
+        case ASSET_144A_DIALOG_ZUBBA_SHOOTOUT_RETRY_ONE_PRIZE_LEFT:
 
-        case 0x144B:
+        case ASSET_144B_DIALOG_ZUBBA_SHOOTOUT_RETRY_NO_PRIZES_LEFT:
 
-        case 0x144D:
-            next_dialog = 0xCEC;
+        case ASSET_144D_DIALOG_ZUBBA_SHOOTOUT_REPLAY_INTRO:
+            next_dialog = ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN;
             break;
 
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             func_80800018_chwaspnestgame(controller, 2);
             break;
 
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (game_isReplayMinigame() != 0) {
                 if (answer == 1) {
                     _gcfrontend_entrypoint_11();
@@ -565,34 +565,34 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
             }
             break;
 
-        case 0x140A:
+        case ASSET_140A_DIALOG_ZUBBA_SHOOTOUT_WIN_SECOND_PRIZE:
             collectable_spawnItem(CHEATO_PAGE_18_CCL_ZUBBAS_NEST, TYPE_4_CHEATO, WASPNESTGAME2_DATA(controller)->unk0, 1, 0);
             _susubgame_entrypoint_6(controller, &state->unk24, 0, 0x20, 0);
             break;
 
-        case 0x140B:
+        case ASSET_140B_DIALOG_ZUBBA_SHOOTOUT_WIN_FIRST_PRIZE_TOO:
 
-        case 0x140C:
+        case ASSET_140C_DIALOG_ZUBBA_SHOOTOUT_WIN_FIRST_PRIZE:
             collectable_spawnItem(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY, 0, 1, 0);
             _susubgame_entrypoint_6(controller, &state->unk24, 4, 0x20, 0);
             break;
 
-        case 0x140D:
+        case ASSET_140D_DIALOG_ZUBBA_SHOOTOUT_NEW_BEST_SCORE:
 
-        case 0x140E:
+        case ASSET_140E_DIALOG_ZUBBA_SHOOTOUT_LOSE:
 
-        case 0x140F:
+        case ASSET_140F_DIALOG_ZUBBA_SHOOTOUT_BEST_SCORE_NOT_BEATEN:
 
-        case 0x1410:
+        case ASSET_1410_DIALOG_ZUBBA_SHOOTOUT_NO_POINTS:
 
-        case 0x144C:
+        case ASSET_144C_DIALOG_ZUBBA_SHOOTOUT_LOSE_ONE_POINT:
 
-        case 0x144E:
+        case ASSET_144E_DIALOG_ZUBBA_SHOOTOUT_REPLAY_NEW_BEST_SCORE:
 
-        case 0x144F:
+        case ASSET_144F_DIALOG_ZUBBA_SHOOTOUT_REPLAY_BEST_SCORE_EQUALED:
 
-        case 0x1450:
-            next_dialog = 0xCEB;
+        case ASSET_1450_DIALOG_ZUBBA_SHOOTOUT_REPLAY_BEST_SCORE_NOT_BEATEN:
+            next_dialog = ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN;
             dialog_arg = 0x46;
     }
 

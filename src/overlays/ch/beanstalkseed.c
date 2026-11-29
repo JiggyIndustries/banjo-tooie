@@ -18,7 +18,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0);
 void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1);
 s32 func_80800A0C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_80800BD0_chbeanstalkseed[2] = {{0.0f, 0, 0}, {3.93f, 508, 1}};
+ActorAnimation D_80800BD0_chbeanstalkseed[2] = {{0.0f, 0, 0}, {3.93f, ASSET_1FC_ANIM_COLLECTABLE_IDLE, 1}};
 
 void func_80800000_chbeanstalkseed(Actor* arg0)
 {
@@ -39,7 +39,7 @@ void func_8080003C_chbeanstalkseed(Actor* arg0)
     }
 }
 
-ActorData D_80800C00_chbeanstalkseed = {295, 1037, 0x8CF, 1, D_80800BD0_chbeanstalkseed, func_8080003C_chbeanstalkseed,
+ActorData D_80800C00_chbeanstalkseed = {295, 1037, ASSET_8CF_MODEL_BEANSTALK_SEED, 1, D_80800BD0_chbeanstalkseed, func_8080003C_chbeanstalkseed,
     func_80105834, actor_draw, 0x3E8, 0, 0.0f, 0, 0, {{128, 0}}, NULL, func_80108ED0,
     0, 0, func_80800000_chbeanstalkseed, actor_new, {{-32768, 9216}}, func_8080026C_chbeanstalkseed,
     NULL};
@@ -51,7 +51,7 @@ s32 func_8080026C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
         comusic_playTrack(0);
         inventory_incrementValue(ITEM_50_BEANSTALK_SEED);
         if (!flag_getValue(FLAG2_6BE_DIALOG_BEANSTALK_SEED) && character_getTransform(character_getActiveIndex()) == TRANSFORM_1_BK) {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1430, 6, arg0->position, 0xC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1430_DIALOG_BEANSTALK_SEED_MEET, 6, arg0->position, 0xC);
             flag_setValueTrue(FLAG2_6BE_DIALOG_BEANSTALK_SEED);
         }
         actorMarker_mark_delete(arg0->unk0);
@@ -177,13 +177,13 @@ void func_80800804_chbeanstalkseed(Actor* arg0, s32 arg1)
 
         case 3:
             arg0->unk64_16 = TRUE;
-            func_80103140(arg0, 0x8CF, arg0->unk0->unk16);
+            func_80103140(arg0, ASSET_8CF_MODEL_BEANSTALK_SEED, arg0->unk0->unk16);
             flag_setValueTrue(arg0->unk74_7 - 0x33 + FLAG_356_CCL_BEANSTALK_1_PLANTED);
             break;
 
         case 4:
             _subaddieDll_entrypoint_4(arg0, 1);
-            func_80103140(arg0, 0x8DD, arg0->unk0->unk16);
+            func_80103140(arg0, ASSET_8DD_MODEL_CCL_BEANSTALK, arg0->unk0->unk16);
             arg0->unk58 = 0.0f;
             arg0->scale = 0.01f;
             _capod_entrypoint_13(arg0->unk0, NULL, arg0->unk74_7 * 2 - 0x58, 0x6810);
@@ -213,7 +213,7 @@ void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1)
             if (arg0->unk7C_12) {
                 f32 rotation[3] = {0.0f, 0.0f, 0.0f};
                 modelRender_setDepthMode(1);
-                modelRender_draw(arg1, arg0->position, rotation, 1.0f, NULL, asset_load(0x8CF));
+                modelRender_draw(arg1, arg0->position, rotation, 1.0f, NULL, asset_load(ASSET_8CF_MODEL_BEANSTALK_SEED));
             }
             break;
 
@@ -223,7 +223,7 @@ void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1)
     }
 }
 
-ActorData D_80800C54_chbeanstalkseed = {344, 1152, 0x8DD, 1, NULL, func_808003D8_chbeanstalkseed, func_80105834, func_80800950_chbeanstalkseed,
+ActorData D_80800C54_chbeanstalkseed = {344, 1152, ASSET_8DD_MODEL_CCL_BEANSTALK, 1, NULL, func_808003D8_chbeanstalkseed, func_80105834, func_80800950_chbeanstalkseed,
     0x7D0, 0, 0.0f, 0, 0, {{2, 1057}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 9218}}, func_80800A0C_chbeanstalkseed, NULL};
 

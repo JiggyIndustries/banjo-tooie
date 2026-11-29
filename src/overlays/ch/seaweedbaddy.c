@@ -33,31 +33,31 @@ void func_8080065C_chseaweedbaddy(Actor* arg0);
 Unk80107388Entry D_80800E40_chseaweedbaddy[5] = {{1, 0}, {9, 0}, {9, 0}, {8, 0}, {10, 0}};
 ActorAnimation D_80800E54_chseaweedbaddy[12] = {
     {0.0f, 0, 0},
-    {0.75f, 467, 1},
-    {0.85f, 375, 10},
-    {0.5f, 372, 1},
-    {0.85f, 374, 2},
-    {1.68f, 373, 2},
-    {0.5f, 372, 1},
-    {0.85f, 375, 18},
+    {0.75f, ASSET_1D3_ANIM_SEAWEED_BADDY_IDLE, 1},
+    {0.85f, ASSET_177_ANIM_SEAWEED_BADDY_ALERT, 10},
+    {0.5f, ASSET_174_ANIM_SEAWEED_BADDY_CHASE, 1},
+    {0.85f, ASSET_176_ANIM_SEAWEED_BADDY_HIT, 2},
+    {1.68f, ASSET_175_ANIM_SEAWEED_BADDY_UNKNOWN, 2},
+    {0.5f, ASSET_174_ANIM_SEAWEED_BADDY_CHASE, 1},
+    {0.85f, ASSET_177_ANIM_SEAWEED_BADDY_ALERT, 18},
     {0.0f, 0, 0},
-    {0.75f, 467, 0x401},
-    {0.75f, 467, 9},
-    {0.75f, 467, 1},
+    {0.75f, ASSET_1D3_ANIM_SEAWEED_BADDY_IDLE, 0x401},
+    {0.75f, ASSET_1D3_ANIM_SEAWEED_BADDY_IDLE, 9},
+    {0.75f, ASSET_1D3_ANIM_SEAWEED_BADDY_IDLE, 1},
 };
 ActorData D_80800EB4_chseaweedbaddy = {
-    751, 860, 0x6CE, 1, D_80800E54_chseaweedbaddy, func_80800018_chseaweedbaddy, func_80105834,
+    751, 860, ASSET_6CE_MODEL_JRL_SEAWEED_BADDY_1, 1, D_80800E54_chseaweedbaddy, func_80800018_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0xBB8, 0, 1.5f, 0, 0, {{773, 552}}, NULL, func_80108ED0, 0, 32,
     func_80800498_chseaweedbaddy, actor_new, {{-32736, 17437}}, func_80800554_chseaweedbaddy,
     D_80800E40_chseaweedbaddy
 };
-ActorData D_80800EFC_chseaweedbaddy = {752, 861, 0x6CF, 11, D_80800E54_chseaweedbaddy, func_8080043C_chseaweedbaddy, func_80105834,
+ActorData D_80800EFC_chseaweedbaddy = {752, 861, ASSET_6CF_MODEL_JRL_SEAWEED_BADDY_2, 11, D_80800E54_chseaweedbaddy, func_8080043C_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0x320, 0, 1.5f, 0, 0, {{0, 8}}, NULL, NULL, 0,
     0, func_8080065C_chseaweedbaddy, actor_new, {{-32768, 9218}}, NULL, NULL};
 s16 D_80800F44_chseaweedbaddy[6] = {19, 1279, 13, 499, 512, 0};
 s16 D_80800F50_chseaweedbaddy[6] = {19, 1181, 13, 358, 384, 0};
 s16 D_80800F5C_chseaweedbaddy[26] = {
-    29, 2525, 34, 460, 512, 307, 358, 21, 0, 153, 25, 0, 7, 45, 50, 60, 43, 409, 460, 14, 60, 80,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 34, 460, 512, 307, 358, 21, 0, 153, 25, 0, 7, 45, 50, 60, 43, 409, 460, 14, 60, 80,
     32, -32513, -32578, 0
 };
 s16 D_80800F90_chseaweedbaddy[6] = {19, 1278, 13, 499, 512, 0};

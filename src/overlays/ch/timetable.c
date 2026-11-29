@@ -15,7 +15,7 @@ TimetableEntry D_80800730_chtimetable[7] = {
     {0x12A, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY, 0xCFA, FLAG2_6BB_TRAIN_DESTINATION_HFP_ICY, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED},
 };
 f32 D_808007BC_chtimetable[4] = {260.0f, 175.0f, 175.0f, 75.0f};
-ActorData D_808007CC_chtimetable = {344, 898, 0x931, 1, NULL, func_80800404_chtimetable, NULL, actor_draw,
+ActorData D_808007CC_chtimetable = {344, 898, ASSET_931_MODEL_CHUFFY_SIGN, 1, NULL, func_80800404_chtimetable, NULL, actor_draw,
     0, 0, 1.5f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800058_chtimetable,
     actor_new, {{-32768, 9298}}, func_808005B8_chtimetable, NULL};
 
@@ -143,7 +143,7 @@ void func_80800404_chtimetable(Actor* this)
         ml_vec3f_add(max, TIMETABLE_DATA(this)->unk10);
         if (ml_vec3f_inside_box_vec3f(min, max, point)) {
             if (!this->unk64_20) {
-                func_80800364_chtimetable(this, 0xD07, 1);
+                func_80800364_chtimetable(this, ASSET_D07_DIALOG_TRAIN_STATION_TRACK_WARNING, 1);
                 this->unk64_20 = TRUE;
             }
         } else {
@@ -155,7 +155,7 @@ void func_80800404_chtimetable(Actor* this)
         ml_vec3f_add(max, TIMETABLE_DATA(this)->unk0);
         if (ml_vec3f_inside_box_vec3f(min, max, point)) {
             if (!this->unk64_19) {
-                func_80800364_chtimetable(this, 0xD07, 1);
+                func_80800364_chtimetable(this, ASSET_D07_DIALOG_TRAIN_STATION_TRACK_WARNING, 1);
                 this->unk64_19 = TRUE;
             }
         } else {
@@ -173,24 +173,24 @@ s32 func_808005B8_chtimetable(Actor* this, s32 msg, s32 arg2)
         case 0x2E:
             this->unk74_30 = FALSE;
             switch (((s16*)&arg2)[0]) {
-                case 0xD06:
+                case ASSET_D06_DIALOG_OLD_KING_COAL_PICK_UP_QUESTION:
                     if (((s16*)&arg2)[1] == 1) {
                         func_8080025C_chtimetable(this, func_80800308_chtimetable(), map_getCurrent());
                     }
                     break;
 
-                case 0xCF5:
-                case 0xCF6:
-                case 0xCF7:
-                case 0xCF8:
-                case 0xCF9:
-                case 0xCFA:
-                case 0xCFB:
+                case ASSET_CF5_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_PARKED_IN_GGM:
+                case ASSET_CF6_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_PARKED_IN_WW:
+                case ASSET_CF7_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_PARKED_IN_GI:
+                case ASSET_CF8_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_PARKED_IN_TDL:
+                case ASSET_CF9_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_PARKED_IN_HFP_LAVA:
+                case ASSET_CFA_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_PARKED_IN_HFP_ICY:
+                case ASSET_CFB_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_PARKED_IN_IOH:
                     if (func_8080016C_chtimetable(this, func_80800308_chtimetable(), map_getCurrent())) {
-                        func_80800364_chtimetable(this, 0xD06, 0x48);
+                        func_80800364_chtimetable(this, ASSET_D06_DIALOG_OLD_KING_COAL_PICK_UP_QUESTION, 0x48);
                         break;
                     }
-                case 0xCF4:
+                case ASSET_CF4_DIALOG_OLD_KING_COAL_TIMETABLE_TRAIN_HERE:
                     func_800C0850();
                     break;
             }

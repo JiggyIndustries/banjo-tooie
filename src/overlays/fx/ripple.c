@@ -10,7 +10,7 @@ s16 D_808002E0_fxripple[16] = {43, 179, 179, 21, 0, 128, 34, 102, 102, 460, 486,
 s16 D_80800300_fxripple[16] = {43, 384, 384, 21, 0, 128, 34, 25, 25, 3072, 3072, 31, -1, -512, 0, 0};
 s16 *D_80800320_fxripple[5] = {D_80800280_fxripple, D_808002A0_fxripple, D_808002C0_fxripple, D_808002E0_fxripple,
     D_80800300_fxripple};
-s16 D_80800334_fxripple[6] = {29, 2523, 22, 4097, 0, 0};
+s16 D_80800334_fxripple[6] = {29, ASSET_9DB_SPRITE_RIPPLE, 22, 4097, 0, 0};
 
 s32 func_80800000_fxripple(f32* arg0, struct IdWater **arg1, struct CollisionTri *arg2)
 {

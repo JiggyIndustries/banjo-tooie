@@ -36,17 +36,17 @@ s32 func_80800C78_chhoneyb(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorAnimation D_80800FF0_chhoneyb[6] = {
     {0.0f, 0, 0},
-    {6.67f, 0x4AD, 0},
-    {6.67f, 0x4AD, 0},
-    {6.67f, 0x4AD, 0},
-    {6.67f, 0x4AD, 0},
-    {6.67f, 0x4AD, 0},
+    {6.67f, ASSET_4AD_ANIM_HONEY_B_IDLE, 0},
+    {6.67f, ASSET_4AD_ANIM_HONEY_B_IDLE, 0},
+    {6.67f, ASSET_4AD_ANIM_HONEY_B_IDLE, 0},
+    {6.67f, ASSET_4AD_ANIM_HONEY_B_IDLE, 0},
+    {6.67f, ASSET_4AD_ANIM_HONEY_B_IDLE, 0},
 };
-ActorData D_80801020_chhoneyb = {344, 1200, 0x918, 1, D_80800FF0_chhoneyb, func_808002AC_chhoneyb, func_80102EC0,
+ActorData D_80801020_chhoneyb = {344, 1200, ASSET_918_MODEL_HONEY_B, 1, D_80800FF0_chhoneyb, func_808002AC_chhoneyb, func_80102EC0,
     actor_draw, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800240_chhoneyb, NULL, 0,
     0x2C, func_80800194_chhoneyb, actor_new, {{-32768, 9218}}, func_80800968_chhoneyb,
     NULL};
-ActorData D_80801068_chhoneyb = {344, 1208, 0x705, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, actor_drawWithPreDrawEvent,
+ActorData D_80801068_chhoneyb = {344, 1208, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, actor_drawWithPreDrawEvent,
     0, 0, 1.6f, 0, 0, {{128, 0}}, NULL, NULL, 0, 0, func_80800C34_chhoneyb, actor_new,
     {{-32768, 9346}}, func_80800C78_chhoneyb, NULL};
 f32 D_808010B0_chhoneyb[4] = {450.0f, 250.0f, 200.0f, 200.0f};
@@ -159,7 +159,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
             if (func_80800B78_chhoneyb() >= _gcextra_entrypoint_1())
             {
                 _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 3, 0, 0);
-                func_80800018_chhoneyb(arg0, 0x1521, 0xF);
+                func_80800018_chhoneyb(arg0, ASSET_1521_DIALOG_HONEY_B_NO_MORE_ENERGY, 0xF);
                 return;
             }
             if (flag_getValue(IOH_HONEY_B_HIVE_SPECIFIC_FLAG_0_INTRO_TEXT_SHOWN) != 0)
@@ -168,7 +168,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
                 return;
             }
             _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 3, 0, 0);
-            func_80800018_chhoneyb(arg0, 0x1519, 0xF);
+            func_80800018_chhoneyb(arg0, ASSET_1519_DIALOG_HONEY_B_REPEAT, 0xF);
             return;
         }
         return;
@@ -176,7 +176,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
         if (arg0->unk74_29)
         {
             _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 3, 0, 0);
-            func_80800018_chhoneyb(arg0, 0x1518, 0xF);
+            func_80800018_chhoneyb(arg0, ASSET_1518_DIALOG_HONEY_B_FIRST_MEET, 0xF);
             return;
         }
         break;
@@ -184,7 +184,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
         func_80103DFC(arg0, sp34);
         if (_subaddieitem_entrypoint_3(arg0, sp34, &((HoneybMem*)actor_getAdditionalMem(arg0, 1))->item) != 0)
         {
-            func_80800018_chhoneyb(arg0, 0x1553, 0xF);
+            func_80800018_chhoneyb(arg0, ASSET_1553_DIALOG_HONEY_B_ENERGY_GIVEN, 0xF);
             return;
         }
         break;
@@ -264,49 +264,49 @@ void func_80800744_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
     sp28 = 0xF;
     switch (arg1)
     {
-    case 0x1518:
+    case ASSET_1518_DIALOG_HONEY_B_FIRST_MEET:
         flag_setValueTrue(FLAG_4E9_DIALOG_HONEY_B);
-    case 0x1519:
+    case ASSET_1519_DIALOG_HONEY_B_REPEAT:
         flag_setValueTrue(IOH_HONEY_B_HIVE_SPECIFIC_FLAG_0_INTRO_TEXT_SHOWN);
         temp_v0 = HONEYB_DATA(arg0)->unk10;
         if (temp_v0 == 0)
         {
             if (func_80800BD8_chhoneyb() == 1)
             {
-                sp2C = 0x151F;
+                sp2C = ASSET_151F_DIALOG_HONEY_B_NOT_ENOUGH_HONEYCOMBS_1_MORE;
             }
             else
             {
-                sp2C = 0x1520;
+                sp2C = ASSET_1520_DIALOG_HONEY_B_NOT_ENOUGH_HONEYCOMBS;
             }
         }
         else if (temp_v0 == 1) {
-            sp2C = 0x151A;
+            sp2C = ASSET_151A_DIALOG_HONEY_B_ENOUGH_FOR_1_UNIT;
         }
         else {
-            sp2C = 0x151B;
+            sp2C = ASSET_151B_DIALOG_HONEY_B_ENOUGH_FOR_UNITS;
         }
         _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 3, 1, 0);
         break;
-    case 0x151A:
-    case 0x151B:
-        sp2C = 0x151C;
+    case ASSET_151A_DIALOG_HONEY_B_ENOUGH_FOR_1_UNIT:
+    case ASSET_151B_DIALOG_HONEY_B_ENOUGH_FOR_UNITS:
+        sp2C = ASSET_151C_DIALOG_HONEY_B_TRADE_OFFER;
         break;
-    case 0x151C:
+    case ASSET_151C_DIALOG_HONEY_B_TRADE_OFFER:
         if (arg2 == 1) {
-            sp2C = 0x151D;
+            sp2C = ASSET_151D_DIALOG_HONEY_B_TRADE_ACCEPTED;
         }
         else {
-            sp2C = 0x151E;
+            sp2C = ASSET_151E_DIALOG_HONEY_B_TRADE_DECLINED;
         }
         sp28 = 0x4E;
         break;
-    case 0x151D:
+    case ASSET_151D_DIALOG_HONEY_B_TRADE_ACCEPTED:
         _subaddieitem_entrypoint_2(&((HoneybMem*)actor_getAdditionalMem(arg0, 1))->item);
         _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 2, 1, 0);
         func_80102424(arg0, 5);
         break;
-    case 0x1553:
+    case ASSET_1553_DIALOG_HONEY_B_ENERGY_GIVEN:
         _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 1));
         func_8080011C_chhoneyb(arg0);
         break;
@@ -324,12 +324,12 @@ void func_80800744_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 
 s32 func_80800920_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0x1520) 
+    if (arg1 == ASSET_1520_DIALOG_HONEY_B_NOT_ENOUGH_HONEYCOMBS) 
     {
         return func_80800BD8_chhoneyb();
     }
 
-    if (arg1 == 0x151B) 
+    if (arg1 == ASSET_151B_DIALOG_HONEY_B_ENOUGH_FOR_UNITS) 
     {
         return HONEYB_DATA(arg0)->unk10;
     }
@@ -471,7 +471,7 @@ void chhoneyb_entrypoint_2(GraphicsBuffers *param_0, Infobar *param_1, s32 param
     s32 prev;
     s32 alpha;
 
-    local_0 = asset_load(0xB4D);
+    local_0 = asset_load(ASSET_B4D_SPRITE_HUD_HEALTH);
     n = _scinfobar_entrypoint_11(param_1);
     fv = _scinfobar_entrypoint_18(param_1);
     tmp = _scinfobar_entrypoint_14(param_1);

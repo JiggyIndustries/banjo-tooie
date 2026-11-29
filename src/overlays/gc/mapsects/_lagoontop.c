@@ -1,12 +1,12 @@
 #include "gc/mapsects_lagoontop.h"
 
 MapSectsSection D_80800630_gcmapsects_lagoontop[5] = {{{-9e+03f, 9e+03f, -8e+03f}, {-17203.0f, 5.2e+03f, -1.43e+04f}, {2632.0f, 1.195e+04f,
-    361.0f}, -1, 1831, 0}, {{-9e+03f, 9e+03f, -9.2e+03f}, {-12523.0f, 8.6e+03f, -1.25e+04f},
-    {-5.4e+03f, 1.05e+04f, -5.9e+03f}, -1, 1844, 0}, {{-9e+03f, 2e+03f, -3.2e+03f},
-    {-12654.0f, -5.4e+02f, -5457.0f}, {-6872.0f, 5.2e+03f, -134.0f}, 7500, 1832,
+    361.0f}, -1, ASSET_727_MODEL_JRL_JOLLY_ROGERS_LAGOON_TOWN_OPA, 0}, {{-9e+03f, 9e+03f, -9.2e+03f}, {-12523.0f, 8.6e+03f, -1.25e+04f},
+    {-5.4e+03f, 1.05e+04f, -5.9e+03f}, -1, ASSET_734_MODEL_JRL_JOLLY_ROGERS_LAGOON_TOWN_BUILDINGS, 0}, {{-9e+03f, 2e+03f, -3.2e+03f},
+    {-12654.0f, -5.4e+02f, -5457.0f}, {-6872.0f, 5.2e+03f, -134.0f}, 7500, ASSET_728_MODEL_JRL_JOLLY_ROGERS_LAGOON_SECTION_3_OPA,
     0}, {{-5.5e+03f, 1.2e+03f, -7.1e+03f}, {-7229.0f, 895.0f, -8981.0f}, {-3359.0f,
-    1694.0f, -5101.0f}, 7500, 1835, 0}, {{-5.4e+03f, -1.2e+03f, 1.2e+03f}, {-7253.0f,
-    -1.84e+03f, -517.0f}, {-4243.0f, -115.0f, 3.7e+03f}, 7500, 1836, 0}};
+    1694.0f, -5101.0f}, 7500, ASSET_72B_MODEL_JRL_JOLLY_ROGERS_LAGOON_SECTION_4_OPA, 0}, {{-5.4e+03f, -1.2e+03f, 1.2e+03f}, {-7253.0f,
+    -1.84e+03f, -517.0f}, {-4243.0f, -115.0f, 3.7e+03f}, 7500, ASSET_72C_MODEL_JRL_JOLLY_ROGERS_LAGOON_SECTION_5_OPA, 0}};
 s16 D_8080070C_gcmapsects_lagoontop[4][2] = {{1, 0}, {0, 2}, {2, 4}, {2, 3}};
 s16 D_8080071C_gcmapsects_lagoontop[2] = {3, 4};
 f32 D_80800720_gcmapsects_lagoontop[3] = {-9044.0f, 5.05e+03f, -3273.0f};

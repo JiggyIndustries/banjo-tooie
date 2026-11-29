@@ -30,19 +30,19 @@ PowerHutConfig D_80800918_chstarspinnerctrl = {FLAG_0EA_MUMBO_MAGIC_POWER_STAR_S
 ActorData D_8080092C_chstarspinnerctrl = {448, 823, 0xFFFF, 1, NULL, func_8080003C_chstarspinnerctrl, func_80105834, _chpowerhut_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800018_chstarspinnerctrl,
     actor_new, {{-32768, 1026}}, func_80800184_chstarspinnerctrl, NULL};
-ActorData D_80800974_chstarspinnerctrl = {671, 824, 0x77A, 1, NULL, func_808003B8_chstarspinnerctrl, func_80105834, func_8080044C_chstarspinnerctrl,
+ActorData D_80800974_chstarspinnerctrl = {671, 824, ASSET_77A_MODEL_WW_STAR_SPINNER_UNKNOWN, 1, NULL, func_808003B8_chstarspinnerctrl, func_80105834, func_8080044C_chstarspinnerctrl,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800374_chstarspinnerctrl,
     actor_new, {{-32768, 17408}}, func_808004CC_chstarspinnerctrl, NULL};
 s16 D_808009BC_chstarspinnerctrl[34] = {
-    29, 2524, 25, 3, 11, 44, 0, 145, 0, 0, 185, 0, 32, -1, -229, 39, -107, -80, 0, 56, 34, 238, 314,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 25, 3, 11, 44, 0, 145, 0, 0, 185, 0, 32, -1, -229, 39, -107, -80, 0, 56, 34, 238, 314,
     890, 911, 21, 58, 194, 43, 568, 665, 22, 512, 0
 };
 s16 D_80800A00_chstarspinnerctrl[40] = {
-    29, 2530, 27, -599, -417, 46, 300, 0, 429, 40, 45, 637, 10, -12, 43, 0, 16, 90, 0, 31, -1,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -599, -417, 46, 300, 0, 429, 40, 45, 637, 10, -12, 43, 0, 16, 90, 0, 31, -1,
     24576, 22, 4490, 34, 25, 25, 12, 12, 21, 0, 204, 43, 281, 332, 4, 102, 7, 4, 0
 };
 s16 D_80800A50_chstarspinnerctrl[36] = {
-    29, 2525, 46, 0, 0, 150, 0, 45, 250, 10, 0, -15, 0, 0, 15, 0, 32, -16192, -16192, 22, 8, 34,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 46, 0, 0, 150, 0, 45, 250, 10, 0, -15, 0, 0, 15, 0, 32, -16192, -16192, 22, 8, 34,
     153, 179, 217, 230, 21, 0, 153, 30, 79, 79, 43, 307, 409, 0
 };
 s16 D_80800A98_chstarspinnerctrl[8] = {19, 1043, 10, 332, 1, 1250, 2500, 0};
@@ -163,7 +163,7 @@ s32 func_808004CC_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
             flag_setValueTrue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN);
             func_80800554_chstarspinnerctrl(this);
             func_800FC660(0xE);
-            _subaddiedialog_entrypoint_11(this->unk0, 0x10F4, 4, this->position, 0x22);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_10F4_DIALOG_GRUNTY_WW_STAR_SPINNER_VANDAL, 4, this->position, 0x22);
             break;
 
         default:

@@ -10,10 +10,10 @@ void func_80800000_chwaspstatue(Actor* this);
 s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2);
 void func_80800544_chwaspstatue(Actor* this);
 
-ActorData D_80800740_chwaspstatue = {850, 1039, 0x8D0, 1, NULL, func_8080003C_chwaspstatue, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80800740_chwaspstatue = {850, 1039, ASSET_8D0_MODEL_CCL_ZUBBA_STATUE, 1, NULL, func_8080003C_chwaspstatue, func_80105834, actor_drawWithPreDrawEvent,
     0x3E8, 0x36B0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chwaspstatue,
     actor_new, {{-32768, 9216}}, func_80800350_chwaspstatue, NULL};
-ActorData D_80800788_chwaspstatue = {853, 1041, 0x8D1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800788_chwaspstatue = {853, 1041, ASSET_8D1_MODEL_CCL_ZUBBAS_NEST_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800544_chwaspstatue,
     actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
@@ -70,7 +70,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
             this->unk58 = 0.0f;
             if (!flag_getValue(FLAG2_6D8_CCL_ZUBBA_STATUE_FIRST_HIT_CUTSCENE)) {
                 _capod_entrypoint_13(this->unk0, this->unk0, 0x15, 0x810);
-                _subaddiedialog_entrypoint_11(this->unk0, 0x1416, 0xF, this->position, 0x6D);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1416_DIALOG_ZUBBA_STATUE_FIRST_HIT, 0xF, this->position, 0x6D);
             } else {
                 func_800CE88C(0, 1);
             }
@@ -86,7 +86,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
         case 4:
             if (!flag_getValue(FLAG2_6D9_DIALOG_CCL_ZUBBA_STATUE_TIME_UP)) {
                 flag_setValueTrue(FLAG2_6D9_DIALOG_CCL_ZUBBA_STATUE_TIME_UP);
-                _subaddiedialog_entrypoint_11(this->unk0, 0x1419, 0xF, this->position, 0x6D);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1419_DIALOG_ZUBBA_STATUE_TIME_UP, 0xF, this->position, 0x6D);
                 _capod_entrypoint_13(this->unk0, this->unk0, 0x1B, 0x810);
             }
             comusic_playTrack(0x19);
@@ -96,7 +96,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
         case 5:
             comusic_playTrack(0x10);
             func_800D2498(0xFF, 0, 0);
-            _subaddiedialog_entrypoint_11(this->unk0, 0x1418, 0xF, this->position, 0x6D);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1418_DIALOG_ZUBBA_STATUE_NEST_OPEN, 0xF, this->position, 0x6D);
             event_sendToActorsOfType(0x411, 7, 0);
             flag_setValueTrue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN);
             this->unk58 = 2.0f;
@@ -119,7 +119,7 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
         case 0x3F:
             if (!flag_getValue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER)) {
                 flag_setValueTrue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER);
-                _subaddiedialog_entrypoint_11(this->unk0, 0x1417, 0xF, this->position, 0x6D);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1417_DIALOG_ZUBBA_STATUE_ONLY_BEES_ENTER, 0xF, this->position, 0x6D);
             }
             return TRUE;
 
@@ -152,7 +152,7 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x30:
-            if (((s16*)&arg2)[0] == 0x1416) {
+            if (((s16*)&arg2)[0] == ASSET_1416_DIALOG_ZUBBA_STATUE_FIRST_HIT) {
                 if (((s16*)&arg2)[1] != 0) {
                     return 0x14;
                 }

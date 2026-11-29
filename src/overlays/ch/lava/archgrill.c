@@ -40,7 +40,7 @@ GrillEvent D_80800610_chlavaarchgrill[12] = {
     0x1C, 0x4,  0x2,  0x34, 0x0,  0x5D, 0x0,  0x1,  0xA,  0x0,  0x5,  0x3};
 s16 D_80800688_chlavaarchgrill[8] = {19, 1287, 24, 2, 10, 140, 0, 0};
 s16 D_80800698_chlavaarchgrill[6] = {19, 1223, 24, 2, 0, 0};
-ActorData D_808006A4_chlavaarchgrill = {172, 648, 0x8D8, 1, NULL, chlavaarchgrill_update, func_80105834, actor_draw,
+ActorData D_808006A4_chlavaarchgrill = {172, 648, ASSET_8D8_MODEL_HFP_ARCH_GRILL, 1, NULL, chlavaarchgrill_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chlavaarchgrill,
     actor_new, {{-32768, 2}}, chlavaarchgrill_eventHandler, NULL};
 

@@ -42,16 +42,16 @@ s32 chbadjinjo_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 Unk80107388Entry D_808011E0_chbadjinjo[5] = {{1, 0}, {8, 0}, {8, 0}, {9, 0}, {10, 0}};
 ActorAnimation D_808011F4_chbadjinjo[11] = {
     {0.0f, 0, 0},
-    {1.5f, 45, 68},
-    {1.5f, 45, 66},
-    {1.5f, 47, 66},
-    {0.75f, 49, 66},
-    {0.6f, 429, 0x401},
-    {0.6f, 429, 1},
-    {1.5f, 247, 2},
-    {1.5f, 247, 132},
+    {1.5f, ASSET_2D_ANIM_JINJO_IDLE, 68},
+    {1.5f, ASSET_2D_ANIM_JINJO_IDLE, 66},
+    {1.5f, ASSET_2F_ANIM_JINJO_HELP, 66},
+    {0.75f, ASSET_31_ANIM_JINJO_JUMP, 66},
+    {0.6f, ASSET_1AD_ANIM_MINJO_CHASE, 0x401},
+    {0.6f, ASSET_1AD_ANIM_MINJO_CHASE, 1},
+    {1.5f, ASSET_F7_ANIM_BADDY_DIE, 2},
+    {1.5f, ASSET_F7_ANIM_BADDY_DIE, 132},
     {0.0f, 0, 0},
-    {1.5f, 45, 1},
+    {1.5f, ASSET_2D_ANIM_JINJO_IDLE, 1},
 };
 FreezyConfig D_8080124C_chbadjinjo[5] = {
     {42, 1.1f, 0, -3},
@@ -61,7 +61,7 @@ FreezyConfig D_8080124C_chbadjinjo[5] = {
     {6, 0.75f, 2, 10},
 };
 ActorData D_80801288_chbadjinjo = {
-    561, 412, 0x643, 1, D_808011F4_chbadjinjo, chbadjinjo_update, func_80105834,
+    561, 412, ASSET_643_MODEL_JINJO, 1, D_808011F4_chbadjinjo, chbadjinjo_update, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 0.8f, 0, 0, {{644, 801}}, func_80800DF0_chbadjinjo, func_80108ED0, 40,
     0, func_80800358_chbadjinjo, actor_new, {{-32718, 20493}}, chbadjinjo_eventHandler,
     D_808011E0_chbadjinjo
@@ -79,7 +79,7 @@ ActorData* chbadjinjo_entrypoint_0(void)
 }
 void func_8080000C_chbadjinjo(Emitter *handle, f32* position, s32 arg2)
 {
-    func_800BA3FC(handle, ASSET_9EA_DARK_ORANGE_SPARKLE);
+    func_800BA3FC(handle, ASSET_9EA_SPRITE_DARK_ORANGE_SPARKLE);
     func_800BA450(handle, 0, -250, 0, 0, -250, 0);
     func_800BA594(handle, 0.4f, 0.8f);
     func_800BA75C(handle, position);
@@ -347,7 +347,7 @@ s32 chbadjinjo_eventHandler(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_95_ACTOR_SPAWNED:
             mem = actor_getAdditionalMem(arg0, 0);
             _subaddierouteDll_entrypoint_1(arg0);
-            func_80103140(arg0, 0x643, mem->unk24 + 0xC31);
+            func_80103140(arg0, ASSET_643_MODEL_JINJO, mem->unk24 + 0xC31);
             break;
 
         case 0x40:
@@ -413,7 +413,7 @@ void func_80800E28_chbadjinjo(Actor* arg0, s32 state)
 
         case 5:
             if (!flag_getAndSetValue(FLAG_057_DIALOG_MINJO, 1)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xCE8, 3, arg0->position, func_80800DF8_chbadjinjo(arg0));
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CE8_DIALOG_MINJO_MEET, 3, arg0->position, func_80800DF8_chbadjinjo(arg0));
             }
             func_80801090_chbadjinjo(arg0, D_808012F8_chbadjinjo);
             BADJINJO_DATA(arg0)->unk14 = BADJINJO_DATA(arg0)->unk18;

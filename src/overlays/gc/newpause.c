@@ -15,10 +15,10 @@ Option D_80802044_gcnewpause[3] = {{0xC, 0, 0, 0, 0}, {0x10, 1, 3, 0, 1}, {0xD, 
 Option D_80802058_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
 Option D_80802064_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
 PauseOption D_80802070_gcnewpause[7] = {
-	{0x1863, 1, 3, D_80802030_gcnewpause}, {0x1863, 1, 4, D_80802000_gcnewpause},
-	{0x1863, 1, 4, D_80802018_gcnewpause}, {0x1863, 1, 5, D_80801FE0_gcnewpause},
-	{0x1867, 1, 3, D_80802044_gcnewpause}, {0x1868, 0, 2, D_80802058_gcnewpause},
-	{0x186E, 0, 2, D_80802064_gcnewpause}};
+	{ASSET_1863_DIALOG_PAUSE_MENU, 1, 3, D_80802030_gcnewpause}, {ASSET_1863_DIALOG_PAUSE_MENU, 1, 4, D_80802000_gcnewpause},
+	{ASSET_1863_DIALOG_PAUSE_MENU, 1, 4, D_80802018_gcnewpause}, {ASSET_1863_DIALOG_PAUSE_MENU, 1, 5, D_80801FE0_gcnewpause},
+	{ASSET_1867_DIALOG_PAUSE_MENU_RESTART_QUIT, 1, 3, D_80802044_gcnewpause}, {ASSET_1868_DIALOG_PAUSE_MENU_MULTIPLAYER, 0, 2, D_80802058_gcnewpause},
+	{ASSET_186E_DIALOG_PAUSE_MENU_CONTINUE_QUIT, 0, 2, D_80802064_gcnewpause}};
 TotalsFlags D_808020A8_gcnewpause[12] = {
 	{LEVEL_10_MAYAHEM_TEMPLE, 5}, {LEVEL_F_GLITTER_GULCH_MINE, 6}, {LEVEL_12_WITCHYWORLD, 7}, {LEVEL_14_JOLLY_ROGERS_LAGOON, 8}, {LEVEL_15_TERRYDACTYLAND, 9}, {LEVEL_16_GRUNTY_INDUSTRIES, 0xA},
 	{LEVEL_17_HAILFIRE_PEAKS, 0xB}, {LEVEL_18_CLOUD_CUCKOOLAND, 0xC}, {LEVEL_19_CAULDRON_KEEP, 0xD}, {LEVEL_1A_ISLE_O_HAGS, 4}, {LEVEL_13_SPIRAL_MOUNTAIN, 3}, {LEVEL_0_NONE, 2}};
@@ -214,7 +214,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			_gcnewoption_entrypoint_7(&pauseMenu->optionState);
 			break;
 		case 3: //Any Totals Page
-			_gldbstring_free(0x1864U);
+			_gldbstring_free(ASSET_1864_DIALOG_PAUSE_MENU_TOTALS);
 			pauseMenu->textPointer = NULL;
 			func_8080152C_gcnewpause(pauseMenu);
 			break;
@@ -695,11 +695,11 @@ void func_8080136C_gcnewpause(PauseState* pauseMenu)
 	u8 temp_v0;
 	u8 temp_v0_2;
 
-	temp_v0 = func_800E8B74(0xB59);
+	temp_v0 = func_800E8B74(ASSET_B59_SPRITE_B_BUTTON);
 	pauseMenu->ShowBButton = temp_v0;
 	func_800E8D28(temp_v0, 0.6f);
 	func_800E8D5C(pauseMenu->ShowBButton, &D_808021CC_gcnewpause, 3);
-	temp_v0_2 = func_800E8B74(0xB57);
+	temp_v0_2 = func_800E8B74(ASSET_B57_SPRITE_ANALOG_STICK);
 	pauseMenu->JoystickIndicator = temp_v0_2;
 	func_800E8D28(temp_v0_2, 0.8f);
 	func_800E8D5C(pauseMenu->JoystickIndicator, &D_808021E4_gcnewpause, 3);
@@ -795,7 +795,7 @@ void func_8080162C_gcnewpause(PauseState* pauseMenu,u32 a1)
 //Setup the File for the Page titles
 void func_80801660_gcnewpause(PauseState* pauseMenu)
 {
-	pauseMenu->textPointer=_gldbstring_entrypoint_0(pauseMenu->textPointer, 0x1864);
+	pauseMenu->textPointer=_gldbstring_entrypoint_0(pauseMenu->textPointer, ASSET_1864_DIALOG_PAUSE_MENU_TOTALS);
 	pauseMenu->pageTitleOffset = -pauseMenu->HeaderAndButtonOffset;
 	pauseMenu->MovePageHeaderTrigger = 0;
 }
@@ -1055,7 +1055,7 @@ void func_80801DA0_gcnewpause(PauseState* pauseMenu,GraphicsBuffers *a1)
 	coord[1] = 171.0f;
 
 	modelRender_setAlpha(pauseMenu->GameOverTransparency);
-	modelRender_drawOnScreen(a1, coord, 0.0f, 0.25f, 0, 1, asset_load(0x640));
+	modelRender_drawOnScreen(a1, coord, 0.0f, 0.25f, 0, 1, asset_load(ASSET_640_MODEL_GAME_OVER_SIGN));
 }
 
 //Handle Switching between are you sure and the button prompts

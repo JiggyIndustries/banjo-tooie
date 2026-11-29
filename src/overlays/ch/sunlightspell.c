@@ -150,7 +150,7 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
             flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
             flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
             flag_setValueTrue(FLAG_0E9_MUMBO_MAGIC_SUNLIGHT_OXYGENATED_WATER);
-            _subaddiedialog_entrypoint_11(this->unk0, 0x1035, 7, this->position, 0x10);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1035_DIALOG_MUMBO_JRL_SUNLIGHT_OXYGENATED_WATER, 7, this->position, 0x10);
             this->unk64_16 = FALSE;
             _subaddieaudioloop_entrypoint_2(this);
             actor_mark_delete(this);
@@ -160,7 +160,7 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
 }
 
 f32 D_808008B0_chsunlightspell[3] = {-9e+03f, 8e+03f, -3.1e+03f};
-ActorData D_808008BC_chsunlightspell = {305, 663, 0x928, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
+ActorData D_808008BC_chsunlightspell = {305, 663, ASSET_928_MODEL_JRL_SUNLIGHT_SPELL, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, NULL, NULL, 0, 0, func_80800000_chsunlightspell,
     actor_new, {{-32768, 1026}}, func_808007CC_chsunlightspell, NULL};
 

@@ -141,27 +141,27 @@ s16 D_80802D8C_chinflatableboss[6] = {0x1, 0x1, 0x2, 0x2, 0x3, 0x3};
 f32 D_80802D98_chinflatableboss[6] = {3.0f, 2.8f, 2.6f, 2.4f, 2.2f, 2.0f};
 ActorAnimation D_80802DB0_chinflatableboss[20] = {
     {0.0f, 0, 0},
-    {9.0f, 516, 68},
-    {9.0f, 516, 2},
-    {4.5f, 520, 1},
-    {7.5f, 517, 2},
-    {4.5f, 514, 1},
-    {5.0f, 515, 1},
-    {4.5f, 514, 1},
-    {5.0f, 515, 1},
-    {4.5f, 514, 1},
-    {4.5f, 514, 1},
-    {1.8f, 521, 1},
-    {2.0f, 518, 2},
-    {3.0f, 514, 2},
-    {4.5f, 514, 1},
-    {6.4f, 522, 2},
+    {9.0f, ASSET_204_ANIM_MR_PATCH_UNKNOWN, 68},
+    {9.0f, ASSET_204_ANIM_MR_PATCH_UNKNOWN, 2},
+    {4.5f, ASSET_208_ANIM_MR_PATCH_TALK, 1},
+    {7.5f, ASSET_205_ANIM_MR_PATCH_UNKNOWN, 2},
+    {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
+    {5.0f, ASSET_203_ANIM_MR_PATCH_MOVE, 1},
+    {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
+    {5.0f, ASSET_203_ANIM_MR_PATCH_MOVE, 1},
+    {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
+    {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
+    {1.8f, ASSET_209_ANIM_MR_PATCH_ATTACK, 1},
+    {2.0f, ASSET_206_ANIM_MR_PATCH_HIT, 2},
+    {3.0f, ASSET_202_ANIM_MR_PATCH_IDLE, 2},
+    {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
+    {6.4f, ASSET_20A_ANIM_MR_PATCH_DIE, 2},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {7.5f, 517, 2},
-    {4.5f, 514, 1},
+    {7.5f, ASSET_205_ANIM_MR_PATCH_UNKNOWN, 2},
+    {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
 };
-ActorData D_80802E50_chinflatableboss = {398, 316, 0x794, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,
+ActorData D_80802E50_chinflatableboss = {398, 316, ASSET_794_MODEL_MR_PATCH, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,
     func_80105834, func_80801554_chinflatableboss, 0, 0, 0.0f, 0, 0, {{12288, 1066}},
     func_80800408_chinflatableboss, func_80108ED0, 0x4A0, 0, func_8080000C_chinflatableboss,
     actor_new, {{-32736, 1026}}, func_80800A98_chinflatableboss, NULL};
@@ -173,18 +173,18 @@ s16 D_80802ED0_chinflatableboss[6] = {19, 1278, 24, 29, 2, 0};
 s16 D_80802EDC_chinflatableboss[6] = {19, 1201, 24, 2, 0, 0};
 s16 D_80802EE8_chinflatableboss[16] = {19, 1277, 23, 28000, 32000, 500, 21, 0, 819, 163, 14, 256, 332, 384, 2, 0};
 s16 D_80802F08_chinflatableboss[6] = {19, 1275, 24, 2, 0, 0};
-s16 D_80802F14_chinflatableboss[12] = {1946, 1944, 1945, 1944, 1943, 1943, 1945, 1943, 1943, 1944, 1945, 1946};
+s16 D_80802F14_chinflatableboss[12] = {ASSET_79A_MODEL_MR_PATCH_PART_4, ASSET_798_MODEL_MR_PATCH_PART_2, ASSET_799_MODEL_MR_PATCH_PART_3, ASSET_798_MODEL_MR_PATCH_PART_2, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_799_MODEL_MR_PATCH_PART_3, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_798_MODEL_MR_PATCH_PART_2, ASSET_799_MODEL_MR_PATCH_PART_3, ASSET_79A_MODEL_MR_PATCH_PART_4};
 s16 D_80802F2C_chinflatableboss[30] = {
     275, 2064, 34, 192, 217, 115, 140, 21, 0, 153, 39, -500, -500, 500, 500, 45, 1700, 2200, 27,
     -1000, -1200, 5, 0, 22, 516, 43, 1024, 1280, 0, 0
 };
 Vec2f D_80802F68_chinflatableboss[5] = {{0.0f, 0.6f}, {0.25f, 1.0f}, {0.5f, 0.6f}, {0.75f, 1.0f}, {1.0f, 0.6f}};
 s16 D_80802F90_chinflatableboss[26] = {
-    275, 2588, 29, 2525, 22, 512, 45, 1500, 1800, 34, 640, 768, 1792, 2176, 21, 0, 153, 42, 0, 0,
+    275, 2588, 29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 45, 1500, 1800, 34, 640, 768, 1792, 2176, 21, 0, 153, 42, 0, 0,
     204, 230, 40, 1280, 0, 0
 };
 s16 D_80802FC4_chinflatableboss[26] = {
-    275, 5148, 29, 2525, 22, 512, 45, 1200, 1500, 34, 384, 512, 1024, 1280, 21, 0, 153, 42, 0, 0,
+    275, 5148, 29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 45, 1200, 1500, 34, 384, 512, 1024, 1280, 21, 0, 153, 42, 0, 0,
     102, 128, 40, 1310, 0, 0
 };
 s16 D_80802FF8_chinflatableboss[8] = {19, 1244, 24, 13, 281, 307, 2, 0};
@@ -273,7 +273,7 @@ void func_8080000C_chinflatableboss(Actor *actor)
         _plcamera_entrypoint_8(player);
         flag_setValueTrue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_2_FIRST_SPOTLIGHT_ON);
         func_80802A00_chinflatableboss(actor, 0x22, 0x20);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x1087, 0x107, pos, 0x3A);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1087_DIALOG_MR_PATCH_RETRY, 0x107, pos, 0x3A);
         func_80800F84_chinflatableboss(actor, 3);
         func_8010A85C(actor, 1);
         return;
@@ -326,7 +326,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
             func_80802264_chinflatableboss(actor, 0.3f, 0.3f, D_80802E98_chinflatableboss, 2);
             func_80802264_chinflatableboss(actor, 0.3f, 0.5f, D_80802EA0_chinflatableboss, 5);
             if (func_80101DDC(actor) != 0) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1082, 0x106, actor->position, 0x3A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1082_DIALOG_MR_PATCH_MEET, 0x106, actor->position, 0x3A);
                 func_80800F84_chinflatableboss(actor, 3);
                 func_8008B1C8(func_80104248(actor), 0.8f);
             }
@@ -341,7 +341,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
                 if (boss->unk49C != 0) {
                     func_80802910_chinflatableboss(actor);
                 } else {
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x1083, 0x106, dialog_pos, 0x3A);
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1083_DIALOG_MR_PATCH_FIGHT_START, 0x106, dialog_pos, 0x3A);
                     func_80800F84_chinflatableboss(actor, 5);
                     func_8008B1C8(func_80104248(actor), 0.8f);
                 }
@@ -529,7 +529,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                 func_800F49D4(character_getActiveIndex(), actor_sendGotoDone, actor->unk0);
                 func_800F4A58(character_getActiveIndex(), boss->unk48[1], 300.0f);
                 func_80802A00_chinflatableboss(actor, 0x19, 0x20);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x10CC, 0x44, actor->position, 0x3A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_10CC_DIALOG_BANJO_WW_BIG_TOP_SEAT, 0x44, actor->position, 0x3A);
                 event_sendToActorsOfType(0x46E, 8, 0);
                 return 1;
             }
@@ -565,7 +565,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x146, actor->position, 0x3A);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0x3A);
             break;
         case 0x9F:
             func_800FDC28(0);
@@ -613,7 +613,7 @@ void func_80800F84_chinflatableboss(Actor *actor, s32 state)
             break;
         case 14:
             func_80802A00_chinflatableboss(actor, 0x2B, 0x30);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x1084, 0x10C, actor->position, 0x3A);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1084_DIALOG_MR_PATCH_DEFEAT, 0x10C, actor->position, 0x3A);
             actor_disableCollision(actor);
             func_8008B1C8(func_80104248(actor), 0.8f);
             break;
@@ -635,7 +635,7 @@ void func_808010BC_chinflatableboss(Actor *actor, s32 arg)
         if (patch >= 3 && patch < 15) {
             patch -= 3;
             if (boss->unk487[patch] != 2) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1086, 0x10E, actor->position,
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1086_DIALOG_MR_PATCH_HIT_BY_WEAK_EGG, 0x10E, actor->position,
                                               0x3A);
                 flag_setValueTrue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_5_WEAK_EGGS_TEXT_DONE);
                 actor->unk74_30 = 1;
@@ -673,7 +673,7 @@ void func_80801164_chinflatableboss(Actor *actor, s32 section)
             if (unk_1 != 0) {
                 if (unk_1 == 11) {
                     flag_setValueTrue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_5_WEAK_EGGS_TEXT_DONE);
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x1085, 0x10E, actor->position,
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1085_DIALOG_MR_PATCH_FIRST_PATCH_HIT, 0x10E, actor->position,
                                                   0x3A);
                     func_80802A00_chinflatableboss(actor, 0x2D, 0x20);
                     actor->unk74_30 = 1;
@@ -750,7 +750,7 @@ void func_80801554_chinflatableboss(Actor *actor, GraphicsBuffers *arg)
     }
     if (unk_0 && (s32) actor->unk70_10 < 16) {
         unk_2 = modelbin_getSkeleton(unk_0);
-        unk_3 = asset_load(0x637);
+        unk_3 = asset_load(ASSET_637_MODEL_SHADOW_1);
         ml_vec3f_clear(particle_vel);
 
         if (func_800AE630(func_801040A8(actor), unk_2, 12, bone_pos)) {
@@ -817,30 +817,30 @@ void func_80801904_chinflatableboss(Actor *actor, s32 patch, f32 *out_pos)
 void func_80801958_chinflatableboss(Actor *actor, s32 dialog_id, s32 choice)
 {
     switch (dialog_id) {
-        case 0x10CC:
+        case ASSET_10CC_DIALOG_BANJO_WW_BIG_TOP_SEAT:
             return;
-        case 0x1082:
-            _chintrotext_entrypoint_1(0x18B9, 3, 1, 0);
-        case 0x1087:
+        case ASSET_1082_DIALOG_MR_PATCH_MEET:
+            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 3, 1, 0);
+        case ASSET_1087_DIALOG_MR_PATCH_RETRY:
             func_80800F84_chinflatableboss(actor, 4);
             func_8008B1C8(func_80104248(actor), 0.8f);
             func_80802A00_chinflatableboss(actor, 3, 0x20);
             break;
-        case 0x1083:
+        case ASSET_1083_DIALOG_MR_PATCH_FIGHT_START:
             func_80802910_chinflatableboss(actor);
             break;
-        case 0x1085:
-        case 0x1086:
+        case ASSET_1085_DIALOG_MR_PATCH_FIRST_PATCH_HIT:
+        case ASSET_1086_DIALOG_MR_PATCH_HIT_BY_WEAK_EGG:
             actor->unk74_30 = 0;
             break;
-        case 0x1084:
+        case ASSET_1084_DIALOG_MR_PATCH_DEFEAT:
             func_801020DC(actor, 0);
             func_80102FDC(actor, actor->scale * 4.0f);
             func_80800F84_chinflatableboss(actor, 15);
             func_8080267C_chinflatableboss(actor);
             func_80802A00_chinflatableboss(actor, 11, 0x38);
             break;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (choice > 0)
                 _gcfrontend_entrypoint_11();
             else
@@ -851,7 +851,7 @@ void func_80801958_chinflatableboss(Actor *actor, s32 dialog_id, s32 choice)
 
 void func_80801AD8_chinflatableboss(Actor *actor, s32 dialog_id, s32 choice)
 {
-    if (dialog_id == 0x1085) {
+    if (dialog_id == ASSET_1085_DIALOG_MR_PATCH_FIRST_PATCH_HIT) {
         actor_queueSpawnCall(actor, 0);
     }
 }

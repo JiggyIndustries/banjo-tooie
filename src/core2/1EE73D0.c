@@ -7,9 +7,9 @@ typedef struct {
     /* 0x06 */ u16 unk6;
 } Unk80124740;
 
-Unk80124740 D_80124740[12] = {{2.0f, 0x114, 0, 9}, {1.0f, 0x1CC, 0, 9}, {1.0f, 0x20C, 0, 9}, {3.93f, 0x1FC, 0,
-    9}, {1.0f, 0x207, 2, 9}, {1.0f, 0x3C9, 1, 9}, {0.75f, 0x3CA, 1, 9}, {4.0f, 0x362,
-    1, 9}, {4.0f, 0x362, 1, 9}, {4.0f, 0x362, 1, 9}, {0.35f, 0x3CC, 2, 9}, {0.0f,
+Unk80124740 D_80124740[12] = {{2.0f, ASSET_114_ANIM_NEST_EGGS_IDLE, 0, 9}, {1.0f, ASSET_1CC_ANIM_NEST_FEATHERS_IDLE, 0, 9}, {1.0f, ASSET_20C_ANIM_HONEYCOMB_UNKNOWN, 0, 9}, {3.93f, ASSET_1FC_ANIM_COLLECTABLE_IDLE, 0,
+    9}, {1.0f, ASSET_207_ANIM_BALLOON_IDLE, 2, 9}, {1.0f, ASSET_3C9_ANIM_UNKNOWN, 1, 9}, {0.75f, ASSET_3CA_ANIM_UNKNOWN, 1, 9}, {4.0f, ASSET_362_ANIM_GERM_MOVE,
+    1, 9}, {4.0f, ASSET_362_ANIM_GERM_MOVE, 1, 9}, {4.0f, ASSET_362_ANIM_GERM_MOVE, 1, 9}, {0.35f, ASSET_3CC_ANIM_ZUBBA_ATTACK, 2, 9}, {0.0f,
     0, 0, 0}};
 
 void func_8010DAE0(AnimCtrl* arg0, s32 arg1)

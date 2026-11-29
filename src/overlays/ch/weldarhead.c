@@ -18,10 +18,10 @@ void func_8080000C_chweldarhead(Actor* this);
 s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2);
 
 f32 D_808004E0_chweldarhead[4] = {146.0f, 146.0f, 146.0f, 73.0f};
-ActorData D_808004F0_chweldarhead = {344, 326, 0x870, 1, NULL, func_80800170_chweldarhead, func_80105834, actor_draw,
+ActorData D_808004F0_chweldarhead = {344, 326, ASSET_870_MODEL_WELDAR_HEAD, 1, NULL, func_80800170_chweldarhead, func_80105834, actor_draw,
     0x3E8, 0, 2.4f, 0, 0, {{0, 1280}}, NULL, NULL, 0x30, 0, func_8080000C_chweldarhead,
     actor_new, {{-32768, 1026}}, func_808001E4_chweldarhead, NULL};
-subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, 0x120F, 0, 181, 0, 12, 0, 0, 2};
+subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, ASSET_120F_DIALOG_NPC_REFUSE_STRANGER, 0, 181, 0, 12, 0, 0, 2};
 
 ActorData* chweldarhead_entrypoint_0(void)
 {
@@ -86,12 +86,12 @@ s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case 0x32:
-            _subaddiedialog_entrypoint_11(this->unk0, 0x1360, 0xE, this->position, 0xB5);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1360_DIALOG_WELDAR_HEAD_MEET, 0xE, this->position, 0xB5);
             return TRUE;
 
         case 0xB:
             if (arg2 == 0x48) {
-                _subaddiedialog_entrypoint_11(this->unk0, 0x1384, 0xE, this->position, 0xB5);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1384_DIALOG_WELDAR_HEAD_JIGGY_HINT, 0xE, this->position, 0xB5);
                 return 4;
             }
             return 3;
@@ -116,13 +116,13 @@ void func_8080038C_chweldarhead(Actor* this, s32 text, s32 arg2)
 
     mem = actor_getAdditionalMem(this, 0);
     switch (text) {
-        case 0x1360:
+        case ASSET_1360_DIALOG_WELDAR_HEAD_MEET:
             _susubgame_entrypoint_6(this, &mem->game, 0x48, 0x30, 0);
             actor_queueSpawnCall(this, 0);
             this->unk64_20 = TRUE;
             return;
 
-        case 0x1384:
+        case ASSET_1384_DIALOG_WELDAR_HEAD_JIGGY_HINT:
             _susubgame_entrypoint_4(this, &mem->game);
             break;
     }

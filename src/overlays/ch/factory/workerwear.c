@@ -14,13 +14,13 @@ void func_80800124_chfactoryworkerwear(Actor *arg0);
 void func_80800100_chfactoryworkerwear(Actor* arg0);
 s32 chfactoryworkerwear_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_80800410_chfactoryworkerwear[5] = {{0.0f, 0, 0}, {0.4f, 861, 1}, {0.4f, 672, 1}, {0.6f, 673, 1}, {0.4f, 672, 1}};
-ActorData D_80800438_chfactoryworkerwear = {638, 569, 0x83D, 1, D_80800410_chfactoryworkerwear, chfactoryworkerwear_update,
+ActorAnimation D_80800410_chfactoryworkerwear[5] = {{0.0f, 0, 0}, {0.4f, ASSET_35D_ANIM_SKIVVY_IDLE, 1}, {0.4f, ASSET_2A0_ANIM_SKIVVY_OUTFIT_MOVE, 1}, {0.6f, ASSET_2A1_ANIM_SKIVVY_OUTFIT_SPIN, 1}, {0.4f, ASSET_2A0_ANIM_SKIVVY_OUTFIT_MOVE, 1}};
+ActorData D_80800438_chfactoryworkerwear = {638, 569, ASSET_83D_MODEL_SKIVVY_OUTFIT_DIRTY, 1, D_80800410_chfactoryworkerwear, chfactoryworkerwear_update,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800124_chfactoryworkerwear,
     NULL, 0x28, 0, func_80800100_chfactoryworkerwear, actor_new, {{-32768, 9234}},
     chfactoryworkerwear_eventHandler, NULL};
 s16 D_80800480_chfactoryworkerwear[24] = {
-    29, 2538, 21, 51, 128, 14, 50, 60, 39, 0, 200, 0, 250, 36, 35, 35, 37, 10, 10, 43, 76, 76, 0, 0
+    29, ASSET_9EA_SPRITE_DARK_ORANGE_SPARKLE, 21, 51, 128, 14, 50, 60, 39, 0, 200, 0, 250, 36, 35, 35, 37, 10, 10, 43, 76, 76, 0, 0
 };
 
 ActorData* chfactoryworkerwear_entrypoint_0(void)
@@ -48,7 +48,7 @@ void func_8080000C_chfactoryworkerwear(Actor* arg0, s32 state)
         case 4:
             arg0->rotation[2] = 0.0f;
             arg0->scale = 0.4f;
-            func_801032B0(arg0, 0x83C, arg0->unk0->unk16);
+            func_801032B0(arg0, ASSET_83C_MODEL_SKIVVY_OUTFIT_CLEAN, arg0->unk0->unk16);
             break;
     }
     func_80102424(arg0, state);

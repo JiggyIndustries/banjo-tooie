@@ -12,18 +12,18 @@ s16 D_80800D00_chflysaucercrate[6] = {19, 1096, 25, 6000, 8000, 0};
 s16 D_80800D0C_chflysaucercrate[10] = {19, 1095, 13, 230, 281, 24, 1, 5000, 10000, 0};
 ActorAnimation D_80800D20_chflysaucercrate[11] = {
     {0.0f, 0, 0},
-    {1.5f, 150, 9},
-    {1.5f, 150, 4},
-    {1.5f, 150, 4},
-    {1.5f, 150, 4},
-    {1.5f, 150, 4},
-    {1.5f, 150, 4},
-    {1.5f, 150, 4},
-    {1.5f, 148, 74},
-    {1.5f, 148, 132},
-    {1.5f, 148, 132},
+    {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 9},
+    {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 4},
+    {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 4},
+    {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 4},
+    {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 4},
+    {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 4},
+    {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 4},
+    {1.5f, ASSET_94_ANIM_SAUCER_OF_PERIL_CRATE_OPEN, 74},
+    {1.5f, ASSET_94_ANIM_SAUCER_OF_PERIL_CRATE_OPEN, 132},
+    {1.5f, ASSET_94_ANIM_SAUCER_OF_PERIL_CRATE_OPEN, 132},
 };
-ActorData D_80800D78_chflysaucercrate = {515, 675, 0x691, 1, D_80800D20_chflysaucercrate, func_80800348_chflysaucercrate,
+ActorData D_80800D78_chflysaucercrate = {515, 675, ASSET_691_MODEL_SAUCER_OF_PERIL_CRATE, 1, D_80800D20_chflysaucercrate, func_80800348_chflysaucercrate,
     func_80105834, actor_draw, 0x7D0, 0, 3.0f, 0, 0, {{8, 4}}, NULL, NULL, 0,
     0, func_80800A88_chflysaucercrate, actor_new, {{-32768, 2}}, func_808000E4_chflysaucercrate,
     NULL};
@@ -159,9 +159,9 @@ void func_80800348_chflysaucercrate(Actor *actor)
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
                 func_8008FA60(0x4001, 0) && !flag_getValue(FLAG_080_GGM_FUEL_DEPOT_EXIT_CLEARED)) {
                 if (!flag_getAndSetValue(FLAG_090_DIALOG_GGM_SAUCER_CRATE, 1)) {
-                    func_8080028C_chflysaucercrate(actor, 0xF92, 8);
+                    func_8080028C_chflysaucercrate(actor, ASSET_F92_DIALOG_SAUCER_CRATE_FIRST_MEET, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
-                    func_8080028C_chflysaucercrate(actor, 0xFA5, 0);
+                    func_8080028C_chflysaucercrate(actor, ASSET_FA5_DIALOG_SAUCER_CRATE_REMINDER, 0);
                 }
             }
             _subaddieaudioquick_entrypoint_4(actor, actor->position,
@@ -195,9 +195,9 @@ void func_80800348_chflysaucercrate(Actor *actor)
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
                 func_8008FA60(0x4001, 0)) {
                 if (!flag_getAndSetValue(FLAG_092_DIALOG_GGM_SAUCER_CRATE_DOOR_SHUT, 1)) {
-                    func_8080028C_chflysaucercrate(actor, 0xF94, 8);
+                    func_8080028C_chflysaucercrate(actor, ASSET_F94_DIALOG_SAUCER_CRATE_DOOR_SHUT, 8);
                 } else if (controller_getHeldFrames(0, 1)) {
-                    func_8080028C_chflysaucercrate(actor, 0xFA6, 0);
+                    func_8080028C_chflysaucercrate(actor, ASSET_FA6_DIALOG_SAUCER_CRATE_DOOR_SHUT_REMINDER, 0);
                 }
             }
             func_808002D8_chflysaucercrate(

@@ -36,14 +36,14 @@ s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2);
 ActorAnimation D_808012B0_choildrill[10] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {1.0f, 74, 0},
-    {1.0f, 74, 0},
-    {1.0f, 74, 0},
-    {1.0f, 74, 0},
-    {1.0f, 74, 0},
-    {1.0f, 74, 0},
-    {1.0f, 74, 0},
-    {1.0f, 74, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 0},
 };
 Vec3f D_80801300_choildrill = {{-6.46e+03f, 0.0f, 1777.0f}};
 OilDrillEntry D_8080130C_choildrill[8] = {{0.0f, 0.0f, 0, 0.0f}, {2.0f, 0.0f, 1, 0.0f}, {6.0f, 0.0f, 5, 1.1f}, {6.5f, 0.3f,
@@ -51,29 +51,29 @@ OilDrillEntry D_8080130C_choildrill[8] = {{0.0f, 0.0f, 0, 0.0f}, {2.0f, 0.0f, 1,
     {-1.0f, 0.0f, 0, 0.0f}};
 s16 D_8080138C_choildrill[6] = {19, 1204, 1, 1000, 10000, 0};
 s16 D_80801398_choildrill[28] = {
-    29, 2524, 24, 0, 19, 5120, 7680, 27, 300, 525, 13, 30, 31, 23130, 23040, 22, 4608, 37, 1280,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 19, 5120, 7680, 27, 300, 525, 13, 30, 31, 23130, 23040, 22, 4608, 37, 1280,
     1792, 21, 79, 153, 43, 642, 768, 0, 0
 };
 f32 D_808013D0_choildrill[3] = {-5.26e+03f, 3.6e+03f, 4.51e+03f};
 s16 D_808013DC_choildrill[20] = {
-    29, 2523, 22, 4097, 43, 512, 768, 21, 64, 192, 34, 256, 256, 768, 1280, 31, -19286, -29696,
+    29, ASSET_9DB_SPRITE_RIPPLE, 22, 4097, 43, 512, 768, 21, 64, 192, 34, 256, 256, 768, 1280, 31, -19286, -29696,
     -30718, 0
 };
 s16 D_80801404_choildrill[38] = {
-    29, 2521, 27, -1000, -900, 45, 300, 400, 22, 4096, 35, 30, 21, 12, 230, 43, 1024, 1024, 47, 128,
+    29, ASSET_9D9_SPRITE_BUBBLE, 27, -1000, -900, 45, 300, 400, 22, 4096, 35, 30, 21, 12, 230, 43, 1024, 1024, 47, 128,
     128, 0, 51, 89, 0, 153, 49, -50, -10, 7, 1, 11, 20, 50, 5, 0, 0, 0
 };
 s16 D_80801450_choildrill[32] = {
-    29, 2548, 27, -450, -550, 45, 150, 250, 13, 30, 22, 5120, 38, 250, 250, 0, 400, 400, 0, 34, 179,
+    29, ASSET_9F4_MODEL_WEATHER_UNKNOWN, 27, -450, -550, 45, 150, 250, 13, 30, 22, 5120, 38, 250, 250, 0, 400, 400, 0, 34, 179,
     256, 76, 128, 4, 153, 7, 2, 49, -10, -30, 0
 };
 f32 D_80801490_choildrill[3] = {-5.53e+03f, 3015.0f, 4.6e+03f};
 f32 D_8080149C_choildrill[3] = {-6.23e+03f, 2.98e+03f, 6.52e+03f};
-ActorData D_808014A8_choildrill = {344, 1156, 0x91F, 2, D_808012B0_choildrill, func_80800104_choildrill, func_80105834,
+ActorData D_808014A8_choildrill = {344, 1156, ASSET_91F_MODEL_HFP_OIL_DRILL, 2, D_808012B0_choildrill, func_80800104_choildrill, func_80105834,
     func_80800F08_choildrill, 0xFA0, 0x4E20, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0,
     0, 0, func_80800000_choildrill, actor_new, {{-32768, 1026}}, func_80800BCC_choildrill,
     NULL};
-ActorData D_808014F0_choildrill = {344, 1157, 0x932, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_808014F0_choildrill = {344, 1157, ASSET_932_MODEL_HFP_OIL_DRILL_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808010C0_choildrill,
     actor_new, {{-32768, 11266}}, func_80801110_choildrill, NULL};
 
@@ -181,7 +181,7 @@ void func_80800104_choildrill(Actor *drill)
                 func_80103110(drill, 0);
             }
     }
-    if (drill->unk0->unk14 == 0x91F) {
+    if (drill->unk0->unk14 == ASSET_91F_MODEL_HFP_OIL_DRILL) {
         value = time_getDelta();
         drill->unk50 += OILDRILL_DATA(drill)->speed * value;
         if (drill->unk50 >= 360.0f)
@@ -203,7 +203,7 @@ void func_80800104_choildrill(Actor *drill)
                     func_80103DFC(drill, sparkle_pos);
                     rand_angle = rand_fBounded(0.0f, 360.0f);
                     ml_translateAngleDist_3D(sparkle_pos, rand_angle, rand_fBounded(0.0f, 360.0f), 40.0f);
-                    _fxtwinkle_entrypoint_2(sparkle_pos, ASSET_9E2_GOLD_SPARKLE);
+                    _fxtwinkle_entrypoint_2(sparkle_pos, ASSET_9E2_SPRITE_GOLD_SPARKLE);
                 }
             }
         }
@@ -311,7 +311,7 @@ void func_80800B90_choildrill(Actor* arg0)
 {
     func_8010A624(arg0);
     actor_enableCollision(arg0);
-    func_80103140(arg0, 0x610, arg0->unk0->unk16);
+    func_80103140(arg0, ASSET_610_MODEL_JIGGY, arg0->unk0->unk16);
 }
 
 s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
@@ -371,7 +371,7 @@ void func_80800F08_choildrill(Actor* arg0, GraphicsBuffers* arg1)
 
     actor_draw(arg0, arg1);
     if (arg0->unk70_10 == 5) {
-        model = asset_load(0x610);
+        model = asset_load(ASSET_610_MODEL_JIGGY);
         t = ml_map_f(arg0->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
         ml_vec3f_interpolate(pos, D_80801490_choildrill, D_8080149C_choildrill, t);
         rot[0] = rot[2] = 0.0f;
@@ -405,12 +405,12 @@ s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_91_ACTOR_STOOD_ON:
             if (func_800F6B94(character_getActiveIndex())) {
                 if (!arg0->unk74_29 && !flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED)) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x12BE, 0xC, arg0->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12BE_DIALOG_JAMJARS_HFP_OIL_DRILL_SWITCH, 0xC, arg0->position, 0x6F);
                     arg0->unk74_29 = 1;
                     return _chswitch_entrypoint_10(arg0, arg1, arg2);
                 }
             } else if (!arg0->unk74_30 && !flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x12BD, 4, arg0->position, 0x6F);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12BD_DIALOG_JAMJARS_HFP_OIL_DRILL_SWITCH_TOO_LIGHT, 4, arg0->position, 0x6F);
                 arg0->unk74_30 = 1;
             }
             return 0;

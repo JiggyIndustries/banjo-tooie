@@ -34,7 +34,7 @@ s32 func_80800934_chspotlight(Actor* arg0, s32 msg, s32 arg2);
 f32 D_80800990_chspotlight[2] = {8e+02f, 1.6e+03f};
 s32 D_80800998_chspotlight[3] = {0, 0, 0};
 s32 D_808009A4_chspotlight[3] = {192, 192, 192};
-ActorData D_808009B0_chspotlight = {687, 845, 0x755, 1, NULL, func_80800210_chspotlight, func_80105834, func_80800518_chspotlight,
+ActorData D_808009B0_chspotlight = {687, 845, ASSET_755_MODEL_WW_SPOTLIGHT, 1, NULL, func_80800210_chspotlight, func_80105834, func_80800518_chspotlight,
     0, 0, 0.0f, 0, 0, {{2, 5120}}, NULL, NULL, 0x3C, 0, func_8080000C_chspotlight,
     actor_new, {{-32768, 1026}}, func_80800934_chspotlight, NULL};
 

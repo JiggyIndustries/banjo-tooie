@@ -24,13 +24,13 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2);
 s16 D_80801020_chhoney[4] = {553, 406, 407, -1};
 s16 D_80801028_chhoney[8] = {19, 1623, 22, 10000, 290, 2, 29, 0};
 s16 D_80801038_chhoney[8] = {19, 1657, 22, 18000, 1, 1500, 2500, 0};
-ActorData D_80801048_chhoney = {85, 553, 0x704, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
+ActorData D_80801048_chhoney = {85, 553, ASSET_704_MODEL_HONEYCOMB_1, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16384, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
     actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
-ActorData D_80801090_chhoney = {555, 406, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
+ActorData D_80801090_chhoney = {555, 406, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
     actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
-ActorData D_808010D8_chhoney = {556, 407, 0x705, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
+ActorData D_808010D8_chhoney = {556, 407, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
     actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
 
@@ -72,10 +72,10 @@ void func_808000C4_chhoney(Actor* arg0, s32 arg1)
     func_80101FDC(arg0, arg1);
     switch (arg0->unk70_10) {
         case 7:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xCE6, 0xC, arg0->position, 0);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CE6_DIALOG_RANDOM_STOP_HONEYCOMB_MEET, 0xC, arg0->position, 0);
             break;
         case 8:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xCE7, 0xC, arg0->position, 0);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CE7_DIALOG_SKILL_STOP_HONEYCOMB_MEET, 0xC, arg0->position, 0);
             break;
         case 3:
             func_80090708(2);
@@ -169,10 +169,10 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2)
             break;
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (((s16*)&arg2)[0]) {
-                case 0xCE6:
+                case ASSET_CE6_DIALOG_RANDOM_STOP_HONEYCOMB_MEET:
                     func_808000C4_chhoney(arg0, 2);
                     break;
-                case 0xCE7:
+                case ASSET_CE7_DIALOG_SKILL_STOP_HONEYCOMB_MEET:
                     func_808000C4_chhoney(arg0, 3);
                     break;
             }

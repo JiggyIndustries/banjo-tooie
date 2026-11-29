@@ -100,11 +100,11 @@ void func_80802C40_chtrashcangame(Actor *actor);
 void func_80802CC0_chtrashcangame(Actor *actor);
 
 ActorAnimation D_80802FF0_chtrashcangame[20] = {
-    {0.0f, 0, 0},    {7.21f, 873, 1}, {7.21f, 873, 1}, {7.21f, 873, 1}, {7.21f, 873, 1},
-    {7.21f, 873, 1}, {7.21f, 873, 1}, {7.21f, 873, 1}, {7.21f, 873, 1}, {6.67f, 874, 1},
-    {6.67f, 874, 1}, {4.95f, 875, 1}, {4.95f, 875, 1}, {4.95f, 875, 1}, {4.95f, 875, 1},
-    {4.95f, 875, 1}, {4.95f, 873, 1}, {4.95f, 873, 1}, {4.95f, 875, 1}, {4.95f, 875, 1}};
-subaddiedialog_UnkStruct0 D_80803090_chtrashcangame = {FLAG_38E_DIALOG_CCL_GUFFO, 350, 0x13EE, 0x13EF, 0x400, 0x1208, 0, 106, 0, 78, 38, 60, 3};
+    {0.0f, 0, 0},    {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1},
+    {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {6.67f, ASSET_36A_ANIM_GUFFO_LOSE, 1},
+    {6.67f, ASSET_36A_ANIM_GUFFO_LOSE, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1},
+    {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {4.95f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}};
+subaddiedialog_UnkStruct0 D_80803090_chtrashcangame = {FLAG_38E_DIALOG_CCL_GUFFO, 350, ASSET_13EE_DIALOG_GUFFO_FIRST_MEET, ASSET_13EF_DIALOG_GUFFO_REPEAT, 0x400, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 106, 0, 78, 38, 60, 3};
 f32 D_808030AC_chtrashcangame[4] = {300.0f, 100.0f, 100.0f, 200.0f};
 
 // Clear all player scores.
@@ -184,7 +184,7 @@ void func_80800180_chtrashcangame(Actor *actor)
             break;
         case 3:
             if (collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY))
-                D_80803090_chtrashcangame.unk6 = 0x13F0;
+                D_80803090_chtrashcangame.unk6 = ASSET_13F0_DIALOG_GUFFO_REPEAT_AFTER_JIGGY;
             if (_subaddiedialog_entrypoint_7(actor, actor->position, &D_80803090_chtrashcangame))
                 func_80801740_chtrashcangame(actor, 2, 0);
             break;
@@ -196,10 +196,10 @@ void func_80800180_chtrashcangame(Actor *actor)
             // Queues a line on every B press in range, even while one is showing (flags 7 include 4).
             if (_subaddiedialog_entrypoint_4(actor->position, 400, 0)) {
                 if (collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY))
-                    _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0x1403, 0x1405), 7,
+                    _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_1403_DIALOG_GUFFO_TALK_DURING_GAME_3, ASSET_1404_DIALOG_GUFFO_TALK_DURING_GAME_4 + 1), 7,
                                                   actor->position, 0x6A);
                 else
-                    _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0x1401, 0x1405), 7,
+                    _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_1401_DIALOG_GUFFO_TALK_DURING_GAME_1, ASSET_1404_DIALOG_GUFFO_TALK_DURING_GAME_4 + 1), 7,
                                                   actor->position, 0x6A);
             }
             if (func_800CEAD0(0))
@@ -237,7 +237,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             actor->unk58 = rand_fBounded(15.0f, 25.0f);
             break;
         case 2:
-            _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0x13FE, 0x1401), 4,
+            _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_13FE_DIALOG_GUFFO_IDLE_1, ASSET_1400_DIALOG_GUFFO_IDLE_3 + 1), 4,
                                           actor->position, 0x6A);
             break;
         case 3:
@@ -247,24 +247,24 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             break;
         case 4:
             actor->unk79_4 = rand_iBounded(1, 4);
-            func_808017F0_chtrashcangame(actor, 0x13F1, 0x4E);
+            func_808017F0_chtrashcangame(actor, ASSET_13F1_DIALOG_GUFFO_INSTRUCTIONS, 0x4E);
             break;
         case 5:
-            func_808017F0_chtrashcangame(actor, 0x13F2, 0x4E);
+            func_808017F0_chtrashcangame(actor, ASSET_13F2_DIALOG_GUFFO_INSTRUCTIONS_SKIPPED, 0x4E);
             break;
         case 6:
-            intro_dialog = collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY) ? 0x13FD : 0x13F3;
+            intro_dialog = collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY) ? ASSET_13FD_DIALOG_GUFFO_PLAYER_DECLINED_AFTER_JIGGY : ASSET_13F3_DIALOG_GUFFO_PLAYER_DECLINED;
             func_808017F0_chtrashcangame(actor, intro_dialog, 0xF);
             break;
         case 7:
             actor->unk50s = 0;
             if (game_isReplayMinigame()) {
-                end_dialog = 0x1444;
+                end_dialog = ASSET_1444_DIALOG_GUFFO_REPLAY_START;
                 func_800946C4(character_getPlayerState(character_getActiveIndex()), 1);
             } else if (collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY)) {
-                end_dialog = 0x13F5;
+                end_dialog = ASSET_13F5_DIALOG_GUFFO_START_HIGH_SCORE;
             } else {
-                end_dialog = 0x13F4;
+                end_dialog = ASSET_13F4_DIALOG_GUFFO_START;
             }
             func_808017F0_chtrashcangame(actor, end_dialog, 0xF);
             func_80800000_chtrashcangame(actor);
@@ -284,7 +284,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             comusic_playTrack(0x17);
             break;
         case 10:
-            result_dialog = collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY) ? 0x13FC : 0x13FB;
+            result_dialog = collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY) ? ASSET_13FC_DIALOG_GUFFO_RETRY_HIGH_SCORE : ASSET_13FB_DIALOG_GUFFO_RETRY;
             func_808017F0_chtrashcangame(actor, result_dialog, 0x4E);
             minigameRecords_submit(0, RECORD_86_TRASH_CAN_GERMS_SCORE, func_80800014_chtrashcangame(actor, 0));
             break;
@@ -302,17 +302,17 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             actor->unk58 = 0.5f;
             break;
         case 15:
-            func_808017F0_chtrashcangame(actor, 0x13FC, 0x4E);
+            func_808017F0_chtrashcangame(actor, ASSET_13FC_DIALOG_GUFFO_RETRY_HIGH_SCORE, 0x4E);
             minigameRecords_submit(0, RECORD_86_TRASH_CAN_GERMS_SCORE, func_80800014_chtrashcangame(actor, 0));
             break;
         case 16:
             actor->unk50s = 0;
             TRASHCANGAME_DATA(actor)->unk1C = 10;
             func_8080189C_chtrashcangame(actor);
-            func_808017F0_chtrashcangame(actor, 0x1443, 0x4E);
+            func_808017F0_chtrashcangame(actor, ASSET_1443_DIALOG_GUFFO_REPLAY_INTRO, 0x4E);
             break;
         case 17:
-            func_808017F0_chtrashcangame(actor, 0x1451, 0xF);
+            func_808017F0_chtrashcangame(actor, ASSET_1451_DIALOG_GUFFO_REPLAY_INSTRUCTIONS, 0xF);
     }
     func_80102424(actor, state);
 }
@@ -327,15 +327,15 @@ void func_80800728_chtrashcangame(Actor *actor)
         score = func_80800014_chtrashcangame(actor, 0);
         if (score == minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE)) {
             func_800FC660(0x17);
-            func_808017F0_chtrashcangame(actor, 0x1446, 0xF);
+            func_808017F0_chtrashcangame(actor, ASSET_1446_DIALOG_GUFFO_REPLAY_HIGH_SCORE_EQUALED, 0xF);
         } else {
             score = func_80800014_chtrashcangame(actor, 0);
             if (score < minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE)) {
                 func_800FC660(0x17);
-                func_808017F0_chtrashcangame(actor, 0x1445, 0xF);
+                func_808017F0_chtrashcangame(actor, ASSET_1445_DIALOG_GUFFO_REPLAY_HIGH_SCORE_NOT_BEATEN, 0xF);
             } else {
                 func_800FC660(0x16);
-                func_808017F0_chtrashcangame(actor, 0x1447, 0xF);
+                func_808017F0_chtrashcangame(actor, ASSET_1447_DIALOG_GUFFO_REPLAY_NEW_HIGH_SCORE, 0xF);
             }
         }
         func_808003D0_chtrashcangame(actor, 0x12);
@@ -344,26 +344,26 @@ void func_80800728_chtrashcangame(Actor *actor)
     if (collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY) != 0) {
         score = func_80800014_chtrashcangame(actor, 0);
         if (score == minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE)) {
-            func_808017F0_chtrashcangame(actor, 0x13F9, 0xF);
+            func_808017F0_chtrashcangame(actor, ASSET_13F9_DIALOG_GUFFO_RECORD_EQUALED, 0xF);
             func_808003D0_chtrashcangame(actor, 9);
             return;
         }
         score = func_80800014_chtrashcangame(actor, 0);
         if (score < minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE)) {
-            func_808017F0_chtrashcangame(actor, 0x13F8, 0xF);
+            func_808017F0_chtrashcangame(actor, ASSET_13F8_DIALOG_GUFFO_RECORD_NOT_BEATEN, 0xF);
             func_808003D0_chtrashcangame(actor, 9);
             return;
         }
-        func_808017F0_chtrashcangame(actor, 0x13FA, 0xF);
+        func_808017F0_chtrashcangame(actor, ASSET_13FA_DIALOG_GUFFO_NEW_RECORD, 0xF);
         func_808003D0_chtrashcangame(actor, 0xB);
         return;
     }
     if (func_80800014_chtrashcangame(actor, 0) < 0x32) {
-        func_808017F0_chtrashcangame(actor, 0x13F6, 0xF);
+        func_808017F0_chtrashcangame(actor, ASSET_13F6_DIALOG_GUFFO_LOSE, 0xF);
         func_808003D0_chtrashcangame(actor, 9);
         return;
     }
-    func_808017F0_chtrashcangame(actor, 0x13F7, 0xF);
+    func_808017F0_chtrashcangame(actor, ASSET_13F7_DIALOG_GUFFO_WIN, 0xF);
     func_808003D0_chtrashcangame(actor, 0xB);
 }
 
@@ -436,7 +436,7 @@ void func_80800BA8_chtrashcangame(Actor *param_0)
     // Pick impact and rattle sounds from the animation frame.
     switch (D_80802FF0_chtrashcangame[param_0->unk70_10].anim_index) {
         // One explicit strong impact, then table-driven softer hits.
-        case 0x369: {
+        case ASSET_369_ANIM_GUFFO_IDLE: {
             f32 unk_0[4] = {0.191f, 0.765f, 0.845f, -1.0f};
             f32 unk_1[4] = {0.22f, 0.801f, 0.886f, -1.0f};
             f32 unk_2[4] = {0.125f, 0.757f, 0.841f, -1.0f};
@@ -454,7 +454,7 @@ void func_80800BA8_chtrashcangame(Actor *param_0)
             break;
         }
         // Explicit normalized animation times; no rattle branch.
-        case 0x36A: {
+        case ASSET_36A_ANIM_GUFFO_LOSE: {
             f32 unk_3[4] = {0.191f, 0.765f, 0.845f, -1.0f};
             f32 unk_4[4] = {0.22f, 0.801f, 0.886f, -1.0f};
             f32 unk_5[4] = {0.125f, 0.757f, 0.841f, -1.0f};
@@ -470,7 +470,7 @@ void func_80800BA8_chtrashcangame(Actor *param_0)
             break;
         }
         // Table-driven strong/medium hits and independent rattles.
-        case 0x36B: {
+        case ASSET_36B_ANIM_GUFFO_WIN: {
             f32 unk_6[4] = {0.145f, 0.229f, 0.321f, -1.0f};
             f32 unk_7[7] = {0.182f, 0.265f, 0.359f, 0.405f, 0.628f, 0.713f, -1.0f};
             f32 unk_8[7] = {0.131f, 0.216f, 0.307f, 0.39f, 0.681f, 0.767f, -1.0f};
@@ -494,81 +494,81 @@ extern s16 D_80803174_chtrashcangame[32];
 void func_8080134C_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer)
 {
     switch (dialog_id) {
-        case 0x13EE:
+        case ASSET_13EE_DIALOG_GUFFO_FIRST_MEET:
             if (answer) {
                 func_808003D0_chtrashcangame(actor, 4);
                 return;
             }
             func_808003D0_chtrashcangame(actor, 5);
             return;
-        case 0x13EF:
-        case 0x13F0:
-        case 0x13F1:
-        case 0x13F2:
+        case ASSET_13EF_DIALOG_GUFFO_REPEAT:
+        case ASSET_13F0_DIALOG_GUFFO_REPEAT_AFTER_JIGGY:
+        case ASSET_13F1_DIALOG_GUFFO_INSTRUCTIONS:
+        case ASSET_13F2_DIALOG_GUFFO_INSTRUCTIONS_SKIPPED:
             if (answer) {
                 func_808003D0_chtrashcangame(actor, 7);
                 return;
             }
             func_808003D0_chtrashcangame(actor, 6);
             return;
-        case 0x13F3:
+        case ASSET_13F3_DIALOG_GUFFO_PLAYER_DECLINED:
             func_808003D0_chtrashcangame(actor, 3);
             return;
-        case 0x13F4:
-        case 0x13F5:
-        case 0x1444:
+        case ASSET_13F4_DIALOG_GUFFO_START:
+        case ASSET_13F5_DIALOG_GUFFO_START_HIGH_SCORE:
+        case ASSET_1444_DIALOG_GUFFO_REPLAY_START:
             func_808003D0_chtrashcangame(actor, 8);
             return;
-        case 0x13F6:
-        case 0x13F8:
-        case 0x13F9:
+        case ASSET_13F6_DIALOG_GUFFO_LOSE:
+        case ASSET_13F8_DIALOG_GUFFO_RECORD_NOT_BEATEN:
+        case ASSET_13F9_DIALOG_GUFFO_RECORD_EQUALED:
             func_808003D0_chtrashcangame(actor, 10);
             return;
-        case 0x13FA:
+        case ASSET_13FA_DIALOG_GUFFO_NEW_RECORD:
             func_808003D0_chtrashcangame(actor, 15);
             return;
-        case 0x13F7:
+        case ASSET_13F7_DIALOG_GUFFO_WIN:
             func_808003D0_chtrashcangame(actor, 12);
             return;
-        case 0x13FD:
+        case ASSET_13FD_DIALOG_GUFFO_PLAYER_DECLINED_AFTER_JIGGY:
             func_808003D0_chtrashcangame(actor, 3);
             return;
-        case 0x13FC:
+        case ASSET_13FC_DIALOG_GUFFO_RETRY_HIGH_SCORE:
             if (answer) {
                 func_808003D0_chtrashcangame(actor, 7);
                 return;
             }
             func_808003D0_chtrashcangame(actor, 6);
             return;
-        case 0x13FB:
+        case ASSET_13FB_DIALOG_GUFFO_RETRY:
             if (answer) {
                 func_808003D0_chtrashcangame(actor, 7);
                 return;
             }
             func_808003D0_chtrashcangame(actor, 6);
             return;
-        case 0x13FE:
-        case 0x13FF:
-        case 0x1400:
+        case ASSET_13FE_DIALOG_GUFFO_IDLE_1:
+        case ASSET_13FF_DIALOG_GUFFO_IDLE_2:
+        case ASSET_1400_DIALOG_GUFFO_IDLE_3:
             func_808003D0_chtrashcangame(actor, 1);
             return;
-        case 0x1443:
+        case ASSET_1443_DIALOG_GUFFO_REPLAY_INTRO:
             if (answer) {
                 func_808003D0_chtrashcangame(actor, 17);
                 return;
             }
             func_808003D0_chtrashcangame(actor, 7);
             return;
-        case 0x1451:
+        case ASSET_1451_DIALOG_GUFFO_REPLAY_INSTRUCTIONS:
             func_808003D0_chtrashcangame(actor, 7);
             return;
-        case 0x1445:
-        case 0x1446:
-        case 0x1447:
-            func_808017F0_chtrashcangame(actor, 0x1448, 0x4E);
+        case ASSET_1445_DIALOG_GUFFO_REPLAY_HIGH_SCORE_NOT_BEATEN:
+        case ASSET_1446_DIALOG_GUFFO_REPLAY_HIGH_SCORE_EQUALED:
+        case ASSET_1447_DIALOG_GUFFO_REPLAY_NEW_HIGH_SCORE:
+            func_808017F0_chtrashcangame(actor, ASSET_1448_DIALOG_GUFFO_REPLAY_RETRY, 0x4E);
             minigameRecords_submit(0, RECORD_86_TRASH_CAN_GERMS_SCORE, func_80800014_chtrashcangame(actor, 0));
             return;
-        case 0x1448:
+        case ASSET_1448_DIALOG_GUFFO_REPLAY_RETRY:
             if (answer) {
                 func_808003D0_chtrashcangame(actor, 7);
                 return;
@@ -581,48 +581,48 @@ void func_8080134C_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer)
 s32 func_80801558_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer)
 {
     switch (dialog_id) {
-        case 0x13EF:;
-        case 0x13F1:
-        case 0x13F2:
+        case ASSET_13EF_DIALOG_GUFFO_REPEAT:;
+        case ASSET_13F1_DIALOG_GUFFO_INSTRUCTIONS:
+        case ASSET_13F2_DIALOG_GUFFO_INSTRUCTIONS_SKIPPED:
             return 0x32;
-        case 0x13F0:
+        case ASSET_13F0_DIALOG_GUFFO_REPEAT_AFTER_JIGGY:
             return minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE);
-        case 0x13F4:
+        case ASSET_13F4_DIALOG_GUFFO_START:
             if (answer != 0) {
                 return 0x32;
             }
             return 0x3C;
-        case 0x13F5:
+        case ASSET_13F5_DIALOG_GUFFO_START_HIGH_SCORE:
             if (answer != 0) {
                 return minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE);
             }
             return 0x3C;
-        case 0x13F8:
+        case ASSET_13F8_DIALOG_GUFFO_RECORD_NOT_BEATEN:
             if (answer != 0) {
                 return minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE);
             }
             return func_80800014_chtrashcangame(actor, 0);
-        case 0x13FA:
+        case ASSET_13FA_DIALOG_GUFFO_NEW_RECORD:
             return func_80800014_chtrashcangame(actor, 0);
-        case 0x13F6:;
-        case 0x13F7:
-        case 0x13F9:
+        case ASSET_13F6_DIALOG_GUFFO_LOSE:;
+        case ASSET_13F7_DIALOG_GUFFO_WIN:
+        case ASSET_13F9_DIALOG_GUFFO_RECORD_EQUALED:
             return func_80800014_chtrashcangame(actor, 0);
-        case 0x1443:
+        case ASSET_1443_DIALOG_GUFFO_REPLAY_INTRO:
             return 0x3C;
-        case 0x1444:
+        case ASSET_1444_DIALOG_GUFFO_REPLAY_START:
             if (answer != 0) {
                 return minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE);
             }
             return 0x3C;
-        case 0x1445:;
-        case 0x1446:
-        case 0x1447:
+        case ASSET_1445_DIALOG_GUFFO_REPLAY_HIGH_SCORE_NOT_BEATEN:;
+        case ASSET_1446_DIALOG_GUFFO_REPLAY_HIGH_SCORE_EQUALED:
+        case ASSET_1447_DIALOG_GUFFO_REPLAY_NEW_HIGH_SCORE:
             if (answer != 0) {
                 return minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE);
             }
             return func_80800014_chtrashcangame(actor, 0);
-        case 0x1451:
+        case ASSET_1451_DIALOG_GUFFO_REPLAY_INSTRUCTIONS:
             return 0x3C;
         default:
             return 0;
@@ -709,43 +709,43 @@ void func_808018E4_chtrashcangame(Actor *actor)
 }
 
 s16 D_80803174_chtrashcangame[32] = {
-    272, 29, 2524, 24, 0, 2, 3072, 3840, 27, 100, 200, 22, 1536, 44, 0, 50, 0, 0, 100, 0, 34, 51,
+    272, 29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 2, 3072, 3840, 27, 100, 200, 22, 1536, 44, 0, 50, 0, 0, 100, 0, 34, 51,
     51, 1024, 1280, 21, 102, 128, 43, 768, 1024, 0
 };
-ActorData D_808031B4_chtrashcangame = {344, 1141, 0x808, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
+ActorData D_808031B4_chtrashcangame = {344, 1141, ASSET_808_MODEL_GUFFO, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
     actor_draw, 0, 0, 1.0f, 0, 0, {{0, 265}}, NULL, func_80108ED0, 0, 0, NULL,
     actor_new, {{-32768, 9218}}, func_8080093C_chtrashcangame, NULL};
 ActorData D_808031FC_chtrashcangame = {344, 1308, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, func_80108ED0, 0, 0, func_80801CF0_chtrashcangame,
     actor_new, {{-32768, 9730}}, func_808020D8_chtrashcangame, NULL};
-ActorAnimation D_80803244_chtrashcangame[5] = {{0.0f, 0, 0}, {0.5f, 865, 74}, {1.0f, 865, 9}, {3.0f, 866, 74}, {0.5f, 865, 146}};
+ActorAnimation D_80803244_chtrashcangame[5] = {{0.0f, 0, 0}, {0.5f, ASSET_361_ANIM_GERM_APPEAR, 74}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 9}, {3.0f, ASSET_362_ANIM_GERM_MOVE, 74}, {0.5f, ASSET_361_ANIM_GERM_APPEAR, 146}};
 s16 D_8080326C_chtrashcangame[42] = {
-    29, 2504, 25, 0, 3, 27, -400, -300, 45, 200, 400, 14, 0, 50, 22, 5120, 39, 0, 150, 0, 450, 35,
+    29, ASSET_9C8_SPRITE_PARTICLE_UNKNOWN, 25, 0, 3, 27, -400, -300, 45, 200, 400, 14, 0, 50, 22, 5120, 39, 0, 150, 0, 450, 35,
     38, 21, 12, 217, 43, 256, 512, 49, -10, 0, 47, 256, 256, 0, 51, 76, 0, 102, 0, 0
 };
 s16 D_808032C0_chtrashcangame[32] = {
-    272, 29, 2522, 27, -800, -600, 14, 0, 60, 35, 25, 21, 12, 230, 30, 50, 50, 22, 4096, 43, 128,
+    272, 29, ASSET_9DA_SPRITE_WATER_DROP, 27, -800, -600, 14, 0, 60, 35, 25, 21, 12, 230, 30, 50, 50, 22, 4096, 43, 128,
     256, 47, 25, 51, 0, 0, 0, 0, 130, 0, 0
 };
 f32 D_80803300_chtrashcangame[9] = {0.025f, 0.05f, 0.075f, 0.1f, 0.15f, 0.2f, 0.25f, 0.3f, -1.0f};
 s16 D_80803324_chtrashcangame[32] = {
-    29, 2336, 27, -900, -600, 45, 500, 700, 14, 0, 20, 39, 0, 0, 500, 500, 22, 5122, 35, 89, 43,
+    29, ASSET_920_MODEL_GERM_1_POINT_PIECE, 27, -900, -600, 45, 500, 700, 14, 0, 20, 39, 0, 0, 500, 500, 22, 5122, 35, 89, 43,
     384, 512, 4, 102, 7, 3, 49, -20, 20, 0, 0
 };
 s16 D_80803364_chtrashcangame[24] = {
-    1552, 29, 2522, 27, -1000, -900, 45, 500, 600, 14, 0, 20, 22, 4096, 35, 25, 43, 384, 512, 49,
+    1552, 29, ASSET_9DA_SPRITE_WATER_DROP, 27, -1000, -900, 45, 500, 600, 14, 0, 20, 22, 4096, 35, 25, 43, 384, 512, 49,
     -50, 50, 0, 0
 };
 u8 D_80803394_chtrashcangame[4] = {180, 100, 100, 255};
 u8 D_80803398_chtrashcangame[4] = {100, 180, 100, 255};
 u8 D_8080339C_chtrashcangame[4] = {100, 100, 180, 255};
-ActorData D_808033A0_chtrashcangame = {290, 1142, 0x806, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
+ActorData D_808033A0_chtrashcangame = {290, 1142, ASSET_806_MODEL_GARBAGE_CREATURE_3, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 13}}, NULL, func_80108ED0, 0, 0, func_808021BC_chtrashcangame,
     actor_new, {{-32736, 4096}}, func_8080292C_chtrashcangame, NULL};
-ActorData D_808033E8_chtrashcangame = {344, 1294, 0x8D2, 1, NULL, func_80802C40_chtrashcangame, func_80105834, actor_draw,
+ActorData D_808033E8_chtrashcangame = {344, 1294, ASSET_8D2_MODEL_CCL_TRASH_CAN_KAZOOIE_KEEP_OUT, 1, NULL, func_80802C40_chtrashcangame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9216}}, NULL, NULL};
-ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80803430_chtrashcangame = {172, 1331, ASSET_8CC_MODEL_CCL_TRASH_CAN_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, actor_new,
     {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
@@ -768,25 +768,25 @@ void func_808019EC_chtrashcangame(Actor *actor, s32 mode)
                     func_800CD08C(actor->unk70_25 - 1, pos);
                 }
                 if (roll < 0.5f) {
-                    model_id = game_isMultiplayer() ? 0x99D : 0x805;
+                    model_id = game_isMultiplayer() ? ASSET_99D_MODEL_MULTIPLAYER_GERM_1_POINT : ASSET_805_MODEL_GARBAGE_CREATURE_1;
                 } else if (roll < 0.799987793f) {
-                    model_id = game_isMultiplayer() ? 0x99E : 0x804;
+                    model_id = game_isMultiplayer() ? ASSET_99E_MODEL_MULTIPLAYER_GERM_2_POINTS : ASSET_804_MODEL_GARBAGE_CREATURE_2;
                 } else {
-                    model_id = game_isMultiplayer() ? 0x99F : 0x806;
+                    model_id = game_isMultiplayer() ? ASSET_99F_MODEL_MULTIPLAYER_GERM_3_POINTS : ASSET_806_MODEL_GARBAGE_CREATURE_3;
                 }
                 break;
             case 1:
-                model_id = 0x805;
+                model_id = ASSET_805_MODEL_GARBAGE_CREATURE_1;
                 ml_vec3f_assign_value(pos, -716.0f, 0.0f, -1173.0f);
                 spawn_slot = 0;
                 break;
             case 2:
-                model_id = 0x804;
+                model_id = ASSET_804_MODEL_GARBAGE_CREATURE_2;
                 ml_vec3f_assign_value(pos, 1203.0f, 0.0f, -810.0f);
                 spawn_slot = 2;
                 break;
             case 3:
-                model_id = 0x806;
+                model_id = ASSET_806_MODEL_GARBAGE_CREATURE_3;
                 ml_vec3f_assign_value(pos, 1050.0f, 0.0f, 500.0f);
                 spawn_slot = 4;
         }
@@ -873,7 +873,7 @@ void func_80801EE8_chtrashcangame(Actor *actor, s32 state)
 
     switch (state) {
         case 2:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x13ED, 0xF, 0, 0x6A);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13ED_DIALOG_GUFFO_MULTIPLAYER_START, 0xF, 0, 0x6A);
             func_80800000_chtrashcangame(actor);
             break;
         case 3:
@@ -906,9 +906,9 @@ void func_80801EE8_chtrashcangame(Actor *actor, s32 state)
                 func_800AA20C(i, score);
             }
             if (is_tie) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x13DF, 7, 0, 0x6A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13DF_DIALOG_GUFFO_MULTIPLAYER_DRAW, 7, 0, 0x6A);
             } else {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x13DE, 7, 0, 0x6A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13DE_DIALOG_GUFFO_MULTIPLAYER_WINNER, 7, 0, 0x6A);
             }
             _subaddiemulti_entrypoint_0(1);
     }
@@ -921,11 +921,11 @@ s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, s32 value)
     switch (event) {
         case 0x2E:
             switch (((s16 *) &value)[0]) {
-                case 0x13ED:
+                case ASSET_13ED_DIALOG_GUFFO_MULTIPLAYER_START:
                     func_80801EE8_chtrashcangame(actor, 3);
                     return 1;
-                case 0x13DE:
-                case 0x13DF:
+                case ASSET_13DE_DIALOG_GUFFO_MULTIPLAYER_WINNER:
+                case ASSET_13DF_DIALOG_GUFFO_MULTIPLAYER_DRAW:
                     _gcfrontend_entrypoint_10();
                     return 1;
                 default:
@@ -1077,28 +1077,28 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
             player = _subaddiemulti_entrypoint_5((Unk80132ED0 *) param_2);
         }
         switch (actor->unk0->unk14) {
-            case 0x805:
-            case 0x99D:
+            case ASSET_805_MODEL_GARBAGE_CREATURE_1:
+            case ASSET_99D_MODEL_MULTIPLAYER_GERM_1_POINT:
                 if (!game_isMultiplayer()) {
                     func_800BAB80(unk_1, D_80803394_chtrashcangame);
                 }
-                func_800BA670(unk_0, 0x920);
+                func_800BA670(unk_0, ASSET_920_MODEL_GERM_1_POINT_PIECE);
                 points = 1;
                 break;
-            case 0x804:
-            case 0x99E:
+            case ASSET_804_MODEL_GARBAGE_CREATURE_2:
+            case ASSET_99E_MODEL_MULTIPLAYER_GERM_2_POINTS:
                 if (!game_isMultiplayer()) {
                     func_800BAB80(unk_1, D_80803398_chtrashcangame);
                 }
-                func_800BA670(unk_0, 0x921);
+                func_800BA670(unk_0, ASSET_921_MODEL_GERM_2_POINTS_PIECE);
                 points = 2;
                 break;
-            case 0x806:
-            case 0x99F:
+            case ASSET_806_MODEL_GARBAGE_CREATURE_3:
+            case ASSET_99F_MODEL_MULTIPLAYER_GERM_3_POINTS:
                 if (!game_isMultiplayer()) {
                     func_800BAB80(unk_1, D_8080339C_chtrashcangame);
                 }
-                func_800BA670(unk_0, 0x922);
+                func_800BA670(unk_0, ASSET_922_MODEL_GERM_3_POINTS_PIECE);
                 points = 3;
         }
         func_80800144_chtrashcangame(actorList_getFromMarker(actor->unk3C), player, points);

@@ -38,10 +38,10 @@ ActorData D_80800B28_chpowerhutwitchy = {774, 924, 0xFFFF, 1, NULL, func_8080006
 ActorData D_80800B70_chpowerhutwitchy = {775, 925, 0xFFFF, 1, NULL, func_80800610_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
     0xBB8, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_808005C8_chpowerhutwitchy,
     actor_new, {{-32768, 3074}}, func_8080073C_chpowerhutwitchy, NULL};
-ActorData D_80800BB8_chpowerhutwitchy = {172, 926, 0x79B, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800BB8_chpowerhutwitchy = {172, 926, ASSET_79B_MODEL_WW_DODGEM_DOME_DOOR_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800C00_chpowerhutwitchy = {172, 927, 0x79C, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800C00_chpowerhutwitchy = {172, 927, ASSET_79C_MODEL_WW_DODGEM_DOME_DOOR_2, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 u8 D_80800C48_chpowerhutwitchy[8] = {0x64, 0x64, 0x64, 0, 0, 0, 0, 0};

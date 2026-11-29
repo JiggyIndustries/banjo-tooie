@@ -20,10 +20,10 @@ BsScript D_808009C0_bsride[4] = {
     func_808001CC_bsride,
     func_8080011C_bsride
 };
-BsRideAnim D_808009D0_bsride[8] = {{116, 641, 0.7f, 1, 0, 0, 0.0f, 0.0f}, {117, 592, 0.7f, 0, 0, 0, 0.5f, 0.0f}, {118,
-    593, 0.7f, 0, 0, 0, 0.5f, 0.0f}, {119, 594, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {120,
-    595, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {121, 596, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {122,
-    597, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {0, 0, 0.0f, 0, 0, 0, 0.0f, 0.0f}};
+BsRideAnim D_808009D0_bsride[8] = {{116, ASSET_281_ANIM_BSRIDE_DODGEM_DRIVE, 0.7f, 1, 0, 0, 0.0f, 0.0f}, {117, ASSET_250_ANIM_BSRIDE_DODGEM_TURN_RIGHT, 0.7f, 0, 0, 0, 0.5f, 0.0f}, {118,
+    ASSET_251_ANIM_BSRIDE_DODGEM_TURN_LEFT, 0.7f, 0, 0, 0, 0.5f, 0.0f}, {119, ASSET_252_ANIM_BSRIDE_DODGEM_HIT_FRONT, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {120,
+    ASSET_253_ANIM_BSRIDE_DODGEM_HIT_BACK, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {121, ASSET_254_ANIM_BSRIDE_DODGEM_HIT_RIGHT, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {122,
+    ASSET_255_ANIM_BSRIDE_DODGEM_HIT_LEFT, 0.7f, 0, 1, 1, 1.0f, 0.75f}, {0, 0, 0.0f, 0, 0, 0, 0.0f, 0.0f}};
 BsScript D_80800A70_bsride[4] = {
     func_808004AC_bsride,
     func_808004D8_bsride,
@@ -82,7 +82,7 @@ void func_8080016C_bsride(PlayerState *self)
 
 void func_8080018C_bsride(PlayerState *self) {
     func_80800000_bsride(self);
-    baanim_playForDuration_loopSmooth(self, 0x256, 0.9f);
+    baanim_playForDuration_loopSmooth(self, ASSET_256_ANIM_BSRIDE_CLOCKWORK_MOUSE, 0.9f);
     player_getCoords(self, &self->unk16C);
 }
 
@@ -158,7 +158,7 @@ void func_808004AC_bsride(PlayerState *self) {
 
 void func_808004D8_bsride(PlayerState *self) {
     func_80800000_bsride(self);
-    baanim_playForDuration_loopSmooth(self, 0x281, 0.7f);
+    baanim_playForDuration_loopSmooth(self, ASSET_281_ANIM_BSRIDE_DODGEM_DRIVE, 0.7f);
     player_setModelScale(self, 1.35f);
     self->unk160.word = 0;
 }
@@ -167,7 +167,7 @@ void func_80800524_bsride(PlayerState *self) {
     BanjoStateId next_state = BS_STATE_0_INVALID;
 
     if (self->unk160.word == 1 && baanim_isStopped(self)) {
-        baanim_playForDuration_loopSmooth(self, 0x281, 0.7f);
+        baanim_playForDuration_loopSmooth(self, ASSET_281_ANIM_BSRIDE_DODGEM_DRIVE, 0.7f);
         self->unk160.word = 0;
     }
     if (self->unk15C.object == NULL) {
@@ -187,7 +187,7 @@ void func_808005B8_bsride(PlayerState *self)
 
 void func_808005D8_bsride(PlayerState *self) {
     func_80800000_bsride(self);
-    baanim_playForDuration_loopSmooth(self, 0x83, 1.8f);
+    baanim_playForDuration_loopSmooth(self, ASSET_83_ANIM_BSRIDE_HANDCART, 1.8f);
 }
 
 void func_8080060C_bsride(PlayerState *self) {
@@ -265,7 +265,7 @@ void func_8080084C_bsride(PlayerState *self)
 
 void func_80800878_bsride(PlayerState *self) {
     func_80800000_bsride(self);
-    baanim_playForDuration_loopSmooth(self, 0x481, 0.83f);
+    baanim_playForDuration_loopSmooth(self, ASSET_481_ANIM_BSRIDE_SAUCER_OF_PERIL, 0.83f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800A34E4(self, 0);

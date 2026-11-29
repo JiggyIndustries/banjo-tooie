@@ -33,27 +33,27 @@ void func_80800000_chpufferfish(Actor* arg0);
 s32 func_808003C8_chpufferfish(Actor *actor, s32 msg, s32 arg);
 
 Unk80107388Entry D_80801160_chpufferfish[5] = {{1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}};
-ActorAnimation D_80801174_chpufferfish[5] = {{0.0f, 0, 0}, {1.0f, 456, 73}, {1.4f, 457, 10}, {0.75f, 458, 73}, {1.4f, 457, 18}};
+ActorAnimation D_80801174_chpufferfish[5] = {{0.0f, 0, 0}, {1.0f, ASSET_1C8_ANIM_PUFFERFISH_IDLE, 73}, {1.4f, ASSET_1C9_ANIM_PUFFERFISH_INFLATE, 10}, {0.75f, ASSET_1CA_ANIM_PUFFERFISH_INFLATED, 73}, {1.4f, ASSET_1C9_ANIM_PUFFERFISH_INFLATE, 18}};
 s16 D_8080119C_chpufferfish[26] = {
-    29, 2525, 43, 512, 1024, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8482,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 1024, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8482,
     -8482, 14, 150, 150, 0
 };
 s16 D_808011D0_chpufferfish[26] = {
-    29, 1767, 20, 22, 5124, 45, 450, 550, 27, 0, 0, 34, 256, 256, 128, 153, 30, 20, 20, 14, 150,
+    29, ASSET_6E7_MODEL_PUFFERFISH_PART_1, 20, 22, 5124, 45, 450, 550, 27, 0, 0, 34, 256, 256, 128, 153, 30, 20, 20, 14, 150,
     150, 21, 0, 253, 0
 };
 s16 D_80801204_chpufferfish[26] = {
-    29, 1776, 20, 22, 5124, 45, 450, 550, 27, 0, 0, 34, 204, 153, 102, 76, 30, 20, 20, 14, 150, 150,
+    29, ASSET_6F0_MODEL_PUFFERFISH_PART_2, 20, 22, 5124, 45, 450, 550, 27, 0, 0, 34, 204, 153, 102, 76, 30, 20, 20, 14, 150, 150,
     21, 0, 253, 0
 };
 s16 D_80801238_chpufferfish[40] = {
-    29, 2521, 22, 4100, 27, 150, 150, 21, 0, 204, 43, 512, 768, 44, 0, 0, 0, 0, 100, 0, 32, -1,
+    29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 27, 150, 150, 21, 0, 204, 43, 512, 768, 44, 0, 0, 0, 0, 100, 0, 32, -1,
     -257, 34, 12, 23, 12, 23, 14, 100, 200, 47, 64, 64, 0, 0, 2560, 0, 51, 0
 };
 s16 D_80801288_chpufferfish[8] = {19, 1275, 10, 204, 22, 30000, 27, 0};
 s16 D_80801298_chpufferfish[8] = {19, 1457, 27, 1, 1000, 3000, 0, 0};
 ActorData D_808012A8_chpufferfish = {
-    304, 666, 0x6E6, 1, D_80801174_chpufferfish, func_80800040_chpufferfish, func_80105834,
+    304, 666, ASSET_6E6_MODEL_PUFFERFISH, 1, D_80801174_chpufferfish, func_80800040_chpufferfish, func_80105834,
     actor_draw, 0x1770, 0, 0.0f, 0, 0, {{32, 353}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chpufferfish, actor_new, {{-32704, 21517}}, func_808003C8_chpufferfish,
     D_80801160_chpufferfish

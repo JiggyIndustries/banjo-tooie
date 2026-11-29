@@ -3,7 +3,7 @@
 #include "bs/kaz/shock.h"
 
 s16 D_80800770_bskazshock[26] = {
-    29, 2529, 10, -25, 0, -25, 25, 30, 25, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800,
+    29, ASSET_9E1_SPRITE_GREEN_SPARKLE, 10, -25, 0, -25, 25, 30, 25, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800,
     43, 128, 128, 0
 };
 BsScript D_808007A4_bskazshock[4] = {
@@ -36,7 +36,7 @@ void bskazshock_entrypoint_1(PlayerState *self) {
     animCtrl = baanim_getAnimCtrlPtr(self);
     _bskaz_entrypoint_1(self);
     anctrl_reset(animCtrl);
-    anctrl_setIndex(animCtrl, ASSET_27C_ANIM_BSKAZSHOCK_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_27C_ANIM_BSKAZSHOCK_CHARGE);
     func_8008B1C8(animCtrl, 0.4);
     anctrl_setDuration(animCtrl, 3);
     anctrl_setSubrange(animCtrl, 0, 0.2);
@@ -141,7 +141,7 @@ void bskazshock_entrypoint_5(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     anctrl_reset(animCtrl);
     anctrl_setSmoothTransition(animCtrl, 0);
-    anctrl_setIndex(animCtrl, ASSET_27A_ANIM_BSKAZSHOCK_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_27A_ANIM_BSKAZSHOCK_JUMP);
     anctrl_setDuration(animCtrl, 1.6);
     anctrl_setStart(animCtrl, 0.5814);
     anctrl_setSubrange(animCtrl, 0, 1);

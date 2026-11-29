@@ -6,11 +6,11 @@ void chlagoonbilldrillcover_update(Actor* arg0);
 void func_8080000C_chlagoonbilldrillcover(Actor* arg0);
 s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chlagoonbilldrillcover = {773, 875, 0x764, 1, NULL, chlagoonbilldrillcover_update, func_80105834, actor_draw,
+ActorData D_80800330_chlagoonbilldrillcover = {773, 875, ASSET_764_MODEL_JRL_BILL_DRILL_COVER, 1, NULL, chlagoonbilldrillcover_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chlagoonbilldrillcover,
     actor_new, {{-32768, 11264}}, chlagoonbilldrillcover_eventHandler, NULL};
 s16 D_80800378_chlagoonbilldrillcover[28] = {
-    29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32,
     -32648, 11, 50, 80, -5, 5, 0
 };
 s16 D_808003B0_chlagoonbilldrillcover[16] = {19, 1268, 13, 153, 179, 22, 28000, 1, 1250, 2500, 0, 0, 0, 0, 0, 0};

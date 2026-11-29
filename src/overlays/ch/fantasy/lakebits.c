@@ -21,30 +21,30 @@ s16 D_80800920_chfantasylakebits[4] = {2, 19, 1386, 0};
 s16 D_80800928_chfantasylakebits[6] = {2, 19, 1004, 22, 32000, 0};
 f32 D_80800934_chfantasylakebits[3] = {-1.25e+04f, -4e+03f, 6e+03f};
 s16 D_80800940_chfantasylakebits[32] = {
-    29, 2507, 22, 4624, 27, 300, 600, 44, -150, 0, -150, 150, 0, 150, 14, 100, 100, 34, 25, 51, 38,
+    29, ASSET_9CB_SPRITE_REFRACTIVE_BUBBLE, 22, 4624, 27, 300, 600, 44, -150, 0, -150, 150, 0, 150, 14, 100, 100, 34, 25, 51, 38,
     76, 21, 179, 230, 43, 51, 102, 7, 1, 0, 0
 };
 s16 D_80800980_chfantasylakebits[28] = {
-    29, 2547, 32, -1, -332, 34, 102, 128, 51, 76, 27, -3500, -3500, 7, 1, 43, 2560, 2560, 22, 512,
+    29, ASSET_9F3_MODEL_WATER_DROP, 32, -1, -332, 34, 102, 128, 51, 76, 27, -3500, -3500, 7, 1, 43, 2560, 2560, 22, 512,
     14, 75, 75, 30, 200, 200, 0, 0
 };
 f32 D_808009B8_chfantasylakebits[3] = {-1.252e+04f, -4.5e+03f, 6.08e+03f};
 f32 D_808009C4_chfantasylakebits[3] = {-1.252e+04f, -3e+03f, 6.08e+03f};
 f32 D_808009D0_chfantasylakebits[3] = {-1.252e+04f, -5e+03f, 6.08e+03f};
 s16 D_808009DC_chfantasylakebits[42] = {
-    29, 2525, 22, 4624, 24, 0, 7, 3840, 7680, 27, -600, -400, 44, -150, 0, -150, 150, 0, 150, 14,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4624, 24, 0, 7, 3840, 7680, 27, -600, -400, 44, -150, 0, -150, 150, 0, 150, 14,
     100, 100, 34, 128, 128, 384, 768, 21, 51, 128, 43, 204, 307, 47, 53, 102, 53, 0, 0, 0, 204, 0
 };
 ActorData D_80800A30_chfantasylakebits = {344, 1045, 0, 1, NULL, func_8080007C_chfantasylakebits, func_80105834, actor_drawWithPreDrawEvent,
     0, 0x3A98, 0.0f, 0, 0, {{0, 4096}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, func_80800570_chfantasylakebits, NULL};
 s16 D_80800A78_chfantasylakebits[30] = {
-    29, 2525, 43, 2048, 2560, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8537,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 2048, 2560, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32, -8537,
     29120, 10, -100, 25, -100, 100, 75, 100, 0
 };
-s16 D_80800AB4_chfantasylakebits[20] = {29, 2351, 20, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 0};
+s16 D_80800AB4_chfantasylakebits[20] = {29, ASSET_92F_MODEL_TALON_TORPEDO_BOULDER_PIECE, 20, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 0};
 s16 D_80800ADC_chfantasylakebits[10] = {19, 1043, 10, 230, 22, 28000, 2, 27, 0, 0};
-ActorData D_80800AF0_chfantasylakebits = {267, 1044, 0x92A, 1, NULL, NULL, func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0,
+ActorData D_80800AF0_chfantasylakebits = {267, 1044, ASSET_92A_MODEL_TALON_TORPEDO_BOULDER, 1, NULL, NULL, func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0,
     {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808006F4_chfantasylakebits, actor_new,
     {{-32768, 11264}}, func_8080073C_chfantasylakebits, NULL};
 
@@ -141,7 +141,7 @@ void func_80800344_chfantasylakebits(Actor* arg0, s32 state)
             arg0->unk58 = 0.0f;
             _subaddieDll_entrypoint_0(arg0);
             arg0->unk54 = 1.0f;
-            func_80103140(arg0, 0x8DE, arg0->unk0->unk16);
+            func_80103140(arg0, ASSET_8DE_MODEL_CCL_LAKE_DRAIN_UNKNOWN, arg0->unk0->unk16);
             break;
 
         case 3:

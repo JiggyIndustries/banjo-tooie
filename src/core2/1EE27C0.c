@@ -11,8 +11,8 @@ typedef struct {
 extern u8 D_8012762C;
 
 
-Unk801245A0Entry D_801245A0[3] = {{2532, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}, {2533, {0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0}}, {2530, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}};
+Unk801245A0Entry D_801245A0[3] = {{ASSET_9E4_SPRITE_RED_SPARKLE, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}, {ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, {0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0}}, {ASSET_9E2_SPRITE_GOLD_SPARKLE, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}};
 // The collision callbacks with damage.
 CallbackTable D_801245D0 = {actorCollision_sendTouched, actorCollision_sendHit, actorCollision_sendKilled, actorCollision_applyDamage, NULL};
 // The collision callbacks with damage and the hit check.
@@ -20,7 +20,7 @@ CallbackTable D_801245E4 = {actorCollision_sendTouched, actorCollision_sendHit, 
 // The collision callbacks without damage.
 CallbackTable D_801245F8 = {actorCollision_sendTouched, actorCollision_sendHit, actorCollision_sendKilled, NULL, NULL};
 s16 D_8012460C[8] = {33, 22, 26000, 1, 800, 5000, 0, 0};
-s16 D_8012461C[24] = {29, 2525, 43, 102, 128, 34, 204, 307, 358, 409, 21, 25, 153, 25, 0, 7, 45,
+s16 D_8012461C[24] = {29, ASSET_9DD_SPRITE_SMOKE_1, 43, 102, 128, 34, 204, 307, 358, 409, 21, 25, 153, 25, 0, 7, 45,
     50, 80, -32766, 14, 10, 20, 0};
 s16 D_8012464C[30] = {21, 102, 204, 39, 0, 200, 0, 240, 22, 4096, 21, 25, 102, 34, 102, 128, 64,
     89, 43, 102, 128, 45, 300, 400, 14, 10, 20, 2586, 0, 0};
@@ -203,7 +203,7 @@ void func_80109538(Actor* arg0, f32* arg1, Unk80132ED0* arg2, s32 arg3)
         }
         else
         {
-            asset = 1;
+            asset = ASSET_1_ANIM_BSCROUCH_ENTER;
         }
     }
     else

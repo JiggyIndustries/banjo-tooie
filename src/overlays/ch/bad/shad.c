@@ -20,7 +20,7 @@ void func_8080000C_chbadshad(Actor* arg0);
 void _chbaddiesetup_entrypoint_5_raw(void (*)(), Unk80132ED0 *, f32, s32, s32, s32);
 #endif
 
-ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, chbadshad_update, func_80105834, func_808000E0_chbadshad,
+ActorData D_80800A10_chbadshad = {155, 579, ASSET_637_MODEL_SHADOW_1, 1, NULL, chbadshad_update, func_80105834, func_808000E0_chbadshad,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, actor_new,
     {{-32768, 2}}, NULL, NULL};
 

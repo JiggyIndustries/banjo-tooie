@@ -6,10 +6,10 @@ extern Actor *actor_new(s32 *, s32, ActorData *, ActorData *(*)(void), Prop *);
 
 void func_80800000_chfantasybounce(Actor* arg0);
 
-ActorData D_80800060_chfantasybounce = {344, 1222, 0x62C, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0, 0.0f,
+ActorData D_80800060_chfantasybounce = {344, 1222, ASSET_62C_MODEL_CCL_BOUNCE_1, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chfantasybounce, actor_new,
     {{-32768, 11266}}, NULL, NULL};
-ActorData D_808000A8_chfantasybounce = {344, 1223, 0x62D, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0, 0.0f,
+ActorData D_808000A8_chfantasybounce = {344, 1223, ASSET_62D_MODEL_CCL_BOUNCE_2, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 7180}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 11266}},
     NULL, NULL};
 

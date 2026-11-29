@@ -10,18 +10,18 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2);
 
 s16 D_80800910_chlinkpipefan[6] = {19, 1193, 22, 24000, 27, 0};
 s16 D_8080091C_chlinkpipefan[34] = {
-    29, 2525, 43, 1024, 1536, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1024, 1536, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
     40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 0
 };
 s16 D_80800960_chlinkpipefan[26] = {
-    29, 2521, 27, 200, 400, 14, 50, 150, 21, 0, 253, 43, 1024, 1536, 32, -8482, -34, 34, 12, 25,
+    29, ASSET_9D9_SPRITE_BUBBLE, 27, 200, 400, 14, 50, 150, 21, 0, 253, 43, 1024, 1536, 32, -8482, -34, 34, 12, 25,
     25, 38, 45, 200, 400, 0
 };
 s16 D_80800994_chlinkpipefan[6] = {19, 1224, 22, 28000, 27, 0};
 s16 D_808009A0_chlinkpipefan[6] = {19, 1323, 22, 20000, 27, 0};
 s16 D_808009AC_chlinkpipefan[6] = {19, 1184, 22, 28000, 27, 0};
 s16 D_808009B8_chlinkpipefan[8] = {19, 1350, 10, 128, 22, 28000, 27, 0};
-ActorData D_808009C8_chlinkpipefan = {307, 668, 0x6F1, 2, NULL, func_80800080_chlinkpipefan, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808009C8_chlinkpipefan = {307, 668, ASSET_6F1_MODEL_WATER_SUPPLY_PIPE_FAN, 2, NULL, func_80800080_chlinkpipefan, func_80105834, actor_drawWithPreDrawEvent,
     0x1770, 0, 0.0f, 0, 0, {{130, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chlinkpipefan,
     actor_new, {{-32768, 1024}}, func_80800638_chlinkpipefan, NULL};
 

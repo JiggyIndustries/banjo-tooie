@@ -62,11 +62,11 @@ VolcanoBitsConfig D_8080110C_chvolcanobits[6] = {{4.0f, 600, FLAG_31C_HFP_VOLCAN
 ActorData D_80801154_chvolcanobits = {822, 1060, 0, 1, NULL, func_80800170_chvolcanobits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080061C_chvolcanobits, NULL, 0x68, 0, func_80800030_chvolcanobits,
     actor_new, {{-32768, 1538}}, func_8080027C_chvolcanobits, NULL};
-ActorData D_8080119C_chvolcanobits = {823, 1061, 0x7BB, 1, NULL, func_80800664_chvolcanobits, func_80105834, actor_draw,
+ActorData D_8080119C_chvolcanobits = {823, 1061, ASSET_7BB_MODEL_HFP_VOLCANO_ROCK, 1, NULL, func_80800664_chvolcanobits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080086C_chvolcanobits, func_80108ED0, 0, 0,
     func_8080065C_chvolcanobits, actor_new, {{-32768, 17410}}, func_808008A4_chvolcanobits,
     NULL};
-ActorData D_808011E4_chvolcanobits = {835, 1065, 0x945, 1, D_8011A270, _chswitch_update, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808011E4_chvolcanobits = {835, 1065, ASSET_945_MODEL_HFP_VOLCANO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_808009A8_chvolcanobits,
     actor_new, {{-32760, 11282}}, func_80800A04_chvolcanobits, NULL};
 ActorData D_8080122C_chvolcanobits = {344, 1066, 0, 1, NULL, func_80800B20_chvolcanobits, func_80105834, func_8010A730,
@@ -76,7 +76,7 @@ s16 D_80801274_chvolcanobits[10] = {19, 1155, 14, 64, 89, 25, 24, 20, 0, 0};
 s16 D_80801288_chvolcanobits[10] = {19, 1043, 13, 140, 166, 1, 800, 4000, 0, 0};
 s16 D_8080129C_chvolcanobits[8] = {19, 1043, 10, 281, 24, 2, 0, 0};
 s16 D_808012AC_chvolcanobits[32] = {
-    29, 2525, 22, 4608, 50, 2, 21, 0, 204, 34, 460, 512, 76, 102, 43, 153, 204, 27, 300, 300, 24, 0,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 50, 2, 21, 0, 204, 34, 460, 512, 76, 102, 43, 153, 204, 27, 300, 300, 24, 0,
     0, 6400, 6400, 23, 128, 32, -128, 128, 282, 0
 };
 s16 D_808012EC_chvolcanobits[10] = {19, 1193, 22, 22000, 2, 0, 0, 0, 0, 0};

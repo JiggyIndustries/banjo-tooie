@@ -55,13 +55,13 @@ void func_80800024_chfactoryprop(Actor *prop);
 s32 func_80800214_chfactoryprop(Actor *prop, s32 msg, s32 param_2);
 void func_80800B44_chfactoryprop(Actor *door);
 
-ActorData D_80800C20_chfactoryprop = {791, 946, 0x744, 1, NULL, func_80800070_chfactoryprop, func_80105834, actor_draw,
+ActorData D_80800C20_chfactoryprop = {791, 946, ASSET_744_MODEL_GI_FAN_1, 1, NULL, func_80800070_chfactoryprop, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 5120}}, func_808001D8_chfactoryprop, NULL, 0, 0, func_80800024_chfactoryprop,
     actor_new, {{-32760, 9234}}, func_80800214_chfactoryprop, NULL};
-ActorData D_80800C68_chfactoryprop = {792, 947, 0x745, 1, NULL, func_80800070_chfactoryprop, func_80105834, actor_draw,
+ActorData D_80800C68_chfactoryprop = {792, 947, ASSET_745_MODEL_GI_FAN_2, 1, NULL, func_80800070_chfactoryprop, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 17408}}, NULL, NULL, 0, 0, func_80800024_chfactoryprop,
     actor_new, {{-32760, 9234}}, func_80800214_chfactoryprop, NULL};
-ActorData D_80800CB0_chfactoryprop = {172, 1278, 0x887, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800CB0_chfactoryprop = {172, 1278, ASSET_887_MODEL_GI_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800B44_chfactoryprop, actor_new,
     {{-32760, 11282}}, _chdoor_eventHandler, NULL};
 s16 D_80800CF8_chfactoryprop[8] = {19, 1187, 10, 204, 2, 20, 0, 0};

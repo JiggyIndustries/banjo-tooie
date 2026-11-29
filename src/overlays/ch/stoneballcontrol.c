@@ -254,7 +254,7 @@ void func_80800144_chstoneballcontrol(Actor *param_0)
             case 2:
                 func_800A54F8(0);
         }
-        func_80800000_chstoneballcontrol(param_0, 0xF1C, 0);
+        func_80800000_chstoneballcontrol(param_0, ASSET_F1C_DIALOG_STONY_KICKBALL_START, 0);
         param_0->unk70_10 = 3;
     }
 }
@@ -330,22 +330,22 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
 
         case 0x2E:
             switch (local_4[0]) {
-                case 0xF4D:
-                case 0xF4E:
+                case ASSET_F4D_DIALOG_STONY_MT_MAYAN_KICKBALL_REPLAY_WIN:
+                case ASSET_F4E_DIALOG_STONY_MT_MAYAN_KICKBALL_REPLAY_LOSE:
                     if (minigameRecords_submit(0, local_0->local_3 + RECORD_8E_MAYAN_KICKBALL_QUARTERFINAL_SCORE, local_0->local_0[0]) == 1) {
-                        func_80800000_chstoneballcontrol(param_0, 0xF57, 0);
+                        func_80800000_chstoneballcontrol(param_0, ASSET_F57_DIALOG_STONY_MT_MAYAN_KICKBALL_NEW_BEST_SCORE, 0);
                         break;
                     }
-                case 0xF21:
-                case 0xF22:
-                case 0xF57:
-                    func_80800000_chstoneballcontrol(param_0, 0xCEB, 0x40);
+                case ASSET_F21_DIALOG_STONY_MT_MAYAN_KICKBALL_LOSE_NOT_FIRST:
+                case ASSET_F22_DIALOG_STONY_MT_MAYAN_KICKBALL_LOSE_LAST:
+                case ASSET_F57_DIALOG_STONY_MT_MAYAN_KICKBALL_NEW_BEST_SCORE:
+                    func_80800000_chstoneballcontrol(param_0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x40);
                     break;
-                case 0xF51:
-                case 0xF52:
+                case ASSET_F51_DIALOG_STONY_KICKBALL_MULTIPLAYER_WIN:
+                case ASSET_F52_DIALOG_STONY_KICKBALL_MULTIPLAYER_DRAW:
                     _gcfrontend_entrypoint_10();
                     break;
-                case 0xCEB:
+                case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
                     if (game_isReplayMinigame()) {
                         if (local_4[1] == 1) {
                             _gcfrontend_entrypoint_11();
@@ -358,7 +358,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
                         _gcgoto_entrypoint_1(0xBB, 4);
                     }
                     break;
-                case 0xF1C:
+                case ASSET_F1C_DIALOG_STONY_KICKBALL_START:
                     func_800FDC28(0xD);
                     local_2 = func_80800130_chstoneballcontrol(local_0->local_3);
                     func_800CE8D8(0, local_2,
@@ -367,9 +367,9 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
                     func_80801734_chstoneballcontrol(param_0, 0);
                     param_0->unk70_10 = 4;
                     break;
-                case 0xF3E:
-                case 0xF3F:
-                case 0xF40:
+                case ASSET_F3E_DIALOG_KICKBALL_OPPONENT_QUARTERFINAL_INTRO:
+                case ASSET_F3F_DIALOG_KICKBALL_OPPONENT_SEMIFINAL_INTRO:
+                case ASSET_F40_DIALOG_KICKBALL_OPPONENT_FINAL_INTRO:
                     param_0->unk64_20 = 0;
             }
 
@@ -377,9 +377,9 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
 
         case 0x30:
             switch (local_4[0]) {
-                case 0xF51:
+                case ASSET_F51_DIALOG_STONY_KICKBALL_MULTIPLAYER_WIN:
                     return local_0->local_5;
-                case 0xF57:
+                case ASSET_F57_DIALOG_STONY_MT_MAYAN_KICKBALL_NEW_BEST_SCORE:
                     return minigameRecords_get(local_0->local_3 + RECORD_8E_MAYAN_KICKBALL_QUARTERFINAL_SCORE);
             }
 
@@ -477,13 +477,13 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
                 case 1:
                     if (local_3[0] == 0) {
                         comusic_playTrack(0x16);
-                        func_80800000_chstoneballcontrol(param_0, 0xF4D, 0x200);
+                        func_80800000_chstoneballcontrol(param_0, ASSET_F4D_DIALOG_STONY_MT_MAYAN_KICKBALL_REPLAY_WIN, 0x200);
                         break;
                     }
                 case 2:
                 case 3:
                 case 4:
-                    func_80800000_chstoneballcontrol(param_0, 0xF4E, 0x200);
+                    func_80800000_chstoneballcontrol(param_0, ASSET_F4E_DIALOG_STONY_MT_MAYAN_KICKBALL_REPLAY_LOSE, 0x200);
                     comusic_playTrack(0x17);
             }
         } else {
@@ -500,10 +500,10 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
                 case 2:
                 case 3:
                     comusic_playTrack(0x17);
-                    func_80800000_chstoneballcontrol(param_0, 0xF21, 0x200);
+                    func_80800000_chstoneballcontrol(param_0, ASSET_F21_DIALOG_STONY_MT_MAYAN_KICKBALL_LOSE_NOT_FIRST, 0x200);
                     break;
                 case 4:
-                    func_80800000_chstoneballcontrol(param_0, 0xF22, 0x200);
+                    func_80800000_chstoneballcontrol(param_0, ASSET_F22_DIALOG_STONY_MT_MAYAN_KICKBALL_LOSE_LAST, 0x200);
                     comusic_playTrack(0x17);
             }
         }
@@ -515,10 +515,10 @@ void func_80800908_chstoneballcontrol(Actor *param_0)
                 local_0->local_1[local_5] = 0;
         }
         if (local_2 != 0) {
-            local_4 = 0xF51;
+            local_4 = ASSET_F51_DIALOG_STONY_KICKBALL_MULTIPLAYER_WIN;
             local_0->local_5 = local_2;
         } else {
-            local_4 = 0xF52;
+            local_4 = ASSET_F52_DIALOG_STONY_KICKBALL_MULTIPLAYER_DRAW;
         }
         comusic_playTrack(0x10);
         func_80800000_chstoneballcontrol(param_0, local_4, 0);
@@ -624,7 +624,7 @@ void func_80800F24_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
 {
     if (param_1 || game_isReplayMinigame()) {
         param_0->unk64_19 = 1;
-        _chintrotext_entrypoint_1(0x18AF, param_2 + 0xF, 0, 0);
+        _chintrotext_entrypoint_1(ASSET_18AF_DIALOG_MT_MAP_NAMES, param_2 + 0xF, 0, 0);
     } else {
         param_0->unk64_19 = 0;
         _chintrotext_entrypoint_2(1);
@@ -838,7 +838,7 @@ void func_80801638_chstoneballcontrol(Actor *param_0, Mass45StoneCounts *param_1
     param_1->local_0[0] = param_1->local_0[1] + param_1->local_0[2] + param_1->local_0[3];
 }
 
-ActorData D_808050D4_chstoneballcontrol = {569, 439, 0x637, 1, NULL, func_8080079C_chstoneballcontrol, func_80105834, func_8010A730,
+ActorData D_808050D4_chstoneballcontrol = {569, 439, ASSET_637_MODEL_SHADOW_1, 1, NULL, func_8080079C_chstoneballcontrol, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, func_8080120C_chstoneballcontrol, NULL, 0x40, 0,
     func_80800F9C_chstoneballcontrol, actor_new, {{-32768, 514}}, func_80800360_chstoneballcontrol,
     NULL};
@@ -849,15 +849,15 @@ s16 D_80805134_chstoneballcontrol[34] = {
     -720, 720, 720, 34, 256, 384, 128, 256, 42, 128, 256, 768, 1024, 0
 };
 s16 D_80805178_chstoneballcontrol[36] = {
-    29, 2530, 27, -250, -250, 21, 102, 204, 34, 64, 76, 7, 7, 39, 0, 200, 0, 240, 22, 4096, 12, 15,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -250, -250, 21, 102, 204, 34, 64, 76, 7, 7, 39, 0, 200, 0, 240, 22, 4096, 12, 15,
     44, 0, 100, 0, 0, 250, 0, 42, 128, 256, 768, 1024, 0, 0
 };
 s16 D_808051C0_chstoneballcontrol[40] = {
-    29, 1656, 21, 102, 204, 10, -5, 0, -5, 5, 0, 5, 44, -250, 100, -250, 300, 250, 300, 27, -150,
+    29, ASSET_678_MODEL_UNKNOWN, 21, 102, 204, 10, -5, 0, -5, 5, 0, 5, 44, -250, 100, -250, 300, 250, 300, 27, -150,
     -300, 34, 128, 128, 256, 768, 39, -720, -720, 720, 720, 22, 4096, 42, 128, 256, 768, 1024, 0
 };
 s16 D_80805210_chstoneballcontrol[36] = {
-    29, 2524, 25, 1, 6, 8962, 10, -5, 25, -15, 5, 50, 15, 44, 0, 96, 0, 0, 216, 0, 34, 266, 768,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 25, 1, 6, 8962, 10, -5, 25, -15, 5, 50, 15, 44, 0, 96, 0, 0, 216, 0, 34, 266, 768,
     512, 1280, 42, 0, 2, 1024, 1792, 21, 76, 179, 22, 4, 0
 };
 f32 D_80805258_chstoneballcontrol[6][3] = {
@@ -1230,7 +1230,7 @@ void func_80802588_chstoneballcontrol(Actor *ball, s32 variant)
     Emitter *effect;
 
     effect = func_800BABB8(0, ball->position, NULL, 1.0f, D_80805134_chstoneballcontrol);
-    func_800BA670(effect, variant == 1 ? 0x679 : 0x67A);
+    func_800BA670(effect, variant == 1 ? ASSET_679_MODEL_KICKBALL_PIECE : ASSET_67A_MODEL_KICKBALL_2_PIECE);
     func_800BA22C(effect, 10);
     _subaddieaudioquick_entrypoint_2(ball, ball->position, D_80804FE8_chstoneballcontrol);
 }
@@ -1598,35 +1598,35 @@ void func_80803148_chstoneballcontrol(Actor *ball)
     }
 }
 
-ActorData D_808052CC_chstoneballcontrol = {615, 341, 0x670, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_808052CC_chstoneballcontrol = {615, 341, ASSET_670_MODEL_KICKBALL_1, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
     func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80805314_chstoneballcontrol = {595, 440, 0x677, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80805314_chstoneballcontrol = {595, 440, ASSET_677_MODEL_KICKBALL_3, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 6}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
     func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_8080535C_chstoneballcontrol = {596, 670, 0x672, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_8080535C_chstoneballcontrol = {596, 670, ASSET_672_MODEL_KICKBALL_2, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
     func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_808053A4_chstoneballcontrol[13] = {
     {0.0f, 0, 0},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.2f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 491, 2},
-    {10000000.0f, 471, 1},
-    {1.0f, 471, 1},
-    {2.0f, 471, 1},
-    {10000000.0f, 471, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.2f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1EB_ANIM_STONY_LUNGE, 2},
+    {10000000.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {2.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {10000000.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
 };
 Vec3f D_8080540C_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
 u8 D_80805418_chstoneballcontrol[4] = {255, 255, 255, 200};
 Vec3f D_8080541C_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
 Mass45StoneVector_80804B60_chstoneballcontrol D_80805428_chstoneballcontrol = {{0.0f, 0.0f, 0.0f}};
-ActorData D_80805434_chstoneballcontrol = {567, 438, 0x66A, 11, D_808053A4_chstoneballcontrol, func_80803724_chstoneballcontrol,
+ActorData D_80805434_chstoneballcontrol = {567, 438, ASSET_66A_MODEL_YELLOW_STONY, 11, D_808053A4_chstoneballcontrol, func_80803724_chstoneballcontrol,
     func_80105834, _sukickball_entrypoint_1, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808047E8_chstoneballcontrol,
     NULL, 0x18, 0, func_808046C4_chstoneballcontrol, actor_new, {{-32768, 3}},
     func_808036C0_chstoneballcontrol, NULL};

@@ -9,7 +9,7 @@ extern void _bsbbilldrill_entrypoint_2(PlayerState *);
 
 s32 D_80800AB0_bsbbilldrill[2][3] = {{0xE0, 0xE0, 0xAA}, {0xE0, 0xE0, 0xE0}};
 s16 D_80800AC8_bsbbilldrill[36] = {
-    29, 2530, 34, 38, 38, 25, 25, 39, 0, 200, 0, 240, 22, 4096, 4, 153, 7, 2, 21, 0, 204, 43, 332,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 34, 38, 38, 25, 25, 39, 0, 200, 0, 240, 22, 4096, 4, 153, 7, 2, 21, 0, 204, 43, 332,
     435, 44, -250, 400, -250, 250, 800, 250, 27, -2000, -1200, 0, 0
 };
 s16 D_80800B10_bsbbilldrill[16] = {
@@ -178,7 +178,7 @@ void bsbbilldrill_entrypoint_1(PlayerState* arg0) {
     temp_v0 = baanim_getAnimCtrlPtr(arg0);
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0x61);
+    anctrl_setIndex(temp_v0, ASSET_61_ANIM_BSBBILLDRILL);
     anctrl_setDuration(temp_v0, 1.02f);
     anctrl_setStart(temp_v0, 0.3637f);
     anctrl_setSubrange(temp_v0, 0.0f, 0.4546f);

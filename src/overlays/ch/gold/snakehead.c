@@ -19,13 +19,13 @@ void func_808003E0_chgoldsnakehead(Actor* arg0);
 void func_80800440_chgoldsnakehead(Actor* arg0);
 
 s16 D_808004F0_chgoldsnakehead[12] = {19, 1009, 13, 204, 256, 22, 28000, 1, 1250, 5000, 0, 0};
-ActorData D_80800508_chgoldsnakehead = {341, 269, 0x658, 1, NULL, func_8080015C_chgoldsnakehead, func_80105834, func_808002B4_chgoldsnakehead,
+ActorData D_80800508_chgoldsnakehead = {341, 269, ASSET_658_MODEL_MT_GOLD_SNAKE_HEAD, 1, NULL, func_8080015C_chgoldsnakehead, func_80105834, func_808002B4_chgoldsnakehead,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800024_chgoldsnakehead,
     actor_new, {{-32768, 11264}}, func_808003A8_chgoldsnakehead, NULL};
-ActorData D_80800550_chgoldsnakehead = {172, 270, 0x657, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800550_chgoldsnakehead = {172, 270, ASSET_657_MODEL_MT_TREASURE_CHAMBER_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003E0_chgoldsnakehead,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800598_chgoldsnakehead = {172, 1225, 0x657, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800598_chgoldsnakehead = {172, 1225, ASSET_657_MODEL_MT_TREASURE_CHAMBER_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800440_chgoldsnakehead,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 

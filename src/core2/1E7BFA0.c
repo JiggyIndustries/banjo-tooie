@@ -649,15 +649,15 @@ s32 func_800A3970(PlayerState* self, s32 arg1)
     switch (player_getTransformation(self))
     {
     case TRANSFORM_A_BANJO:
-        return func_800A392C(self, 0x1212);
+        return func_800A392C(self, ASSET_1212_DIALOG_KAZOOIE_WORLD_EXIT_AS_BANJO);
     case TRANSFORM_B_KAZOOIE:
-        return func_800A392C(self, 0x1213);
+        return func_800A392C(self, ASSET_1213_DIALOG_BANJO_WORLD_EXIT_AS_KAZOOIE);
     case TRANSFORM_D_MUMBO:
-        return func_800A392C(self, 0x1214);
+        return func_800A392C(self, ASSET_1214_DIALOG_MUMBO_WORLD_EXIT);
     case TRANSFORM_11_CLOCKWORK:
-        return func_800A392C(self, 0x1216);
+        return func_800A392C(self, ASSET_1216_DIALOG_JAMJARS_WORLD_EXIT_AS_CLOCKWORK_KAZOOIE);
     default:
-        return func_800A392C(self, 0x1217);
+        return func_800A392C(self, ASSET_1217_DIALOG_WUMBA_WORLD_EXIT_AS_TRANSFORMATION);
     }
 }
 

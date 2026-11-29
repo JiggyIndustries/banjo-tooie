@@ -30,8 +30,8 @@ typedef struct {
 
 Struct_801282E0 D_801282E0;
 
-Struct_8011A760 D_8011A760[3] = {{337, 2145, 255, 1, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}}, {259, 2144, 255, 0,
-    {1.05e+03f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f}}, {350, 2135, 255, 1, {0.0f, 0.0f,
+Struct_8011A760 D_8011A760[3] = {{337, ASSET_861_MODEL_JIGGYWIGGY_TEMPLE_FLOOR, 255, 1, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}}, {259, ASSET_860_MODEL_GI_WORKERS_QUARTERS_MIRROR, 255, 0,
+    {1.05e+03f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f}}, {350, ASSET_857_MODEL_CK_GATEHOUSE_FLOOR, 255, 1, {0.0f, 0.0f,
     0.0f}, {0.0f, 1.0f, 0.0f}}};
 
 void func_800BC690(void)

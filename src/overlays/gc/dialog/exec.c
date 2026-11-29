@@ -208,9 +208,9 @@ void func_8080052C_gcdialogexec(DialogExec *dialog)
 {
     f32 scale;
     if (dialog->unk158 >= 0) {
-        string_copy(dialog->unk130, _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, 0x1865),
+        string_copy(dialog->unk130, _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, ASSET_1865_DIALOG_YES_NO_PROMPTS),
                                                                 dialog->unk158));
-        _gldbstring_free(0x1865);
+        _gldbstring_free(ASSET_1865_DIALOG_YES_NO_PROMPTS);
         dialog->unk12C = _gczoombox_entrypoint_5(0x72, 0x44, 2, 0, func_800C0890);
         scale = (D_80802EA0_gcdialogexec)[dialog->unk158];
         _gczoombox_entrypoint_26(dialog->unk12C,

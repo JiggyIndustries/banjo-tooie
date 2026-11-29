@@ -127,13 +127,13 @@ void sukickball_entrypoint_2(Actor *actor, f32 unk_1, f32 unk_2)
     data = actor_getAdditionalMem(actor, 0);
     if (KICKBALL_DATA(actor)->unkC > 0.5f) {
         if (func_801022E4(actor) == 0x63) {
-            anctrl_setIndex(func_80104248(actor), 0x1D7);
+            anctrl_setIndex(func_80104248(actor), ASSET_1D7_ANIM_STONY_RUN);
             anctrl_start(func_80104248(actor));
         }
         func_80101CDC(actor,
                       ml_map_f(KICKBALL_DATA(actor)->unkC, unk_1, unk_2, 1.0f, 0.5f));
     } else if (func_801022E4(actor) != 0x63) {
-        anctrl_setIndex(func_80104248(actor), 0x63);
+        anctrl_setIndex(func_80104248(actor), ASSET_63_ANIM_BSSTONEHEAD_IDLE);
         func_80101CDC(actor, 8.0f);
         anctrl_start(func_80104248(actor));
     }

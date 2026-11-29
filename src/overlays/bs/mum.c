@@ -159,7 +159,7 @@ void func_808002B8_bsmum(PlayerState *self, s32 arg1) {
             _basudie_entrypoint_2(self, 250.0f, 520.0f, -1200.0f);
             anctrl_reset(anim_ctrl);
             anctrl_setSmoothTransition(anim_ctrl, 0);
-            anctrl_setIndex(anim_ctrl, ASSET_B8_ANIM_BSMUM_UNKNOWN);
+            anctrl_setIndex(anim_ctrl, ASSET_B8_ANIM_BSMUM_DIE);
             anctrl_setSubrange(anim_ctrl, 0.0f, 0.4359f);
             anctrl_setDuration(anim_ctrl, 1.9f);
             anctrl_setPlaybackType(anim_ctrl, 1);
@@ -241,7 +241,7 @@ void func_808005E4_bsmum(PlayerState *self) {
 
 void func_80800604_bsmum(PlayerState *self) {
     bsmum_entrypoint_2(self);
-    baanim_playForDuration_loopSmooth(self, ASSET_BB_ANIM_BSMUM_UNKNOWN, 0.6f);
+    baanim_playForDuration_loopSmooth(self, ASSET_BB_ANIM_BSMUM_FALL, 0.6f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     self->unk15C.word = 0;
 }
@@ -278,7 +278,7 @@ void func_8080065C_bsmum(PlayerState *self) {
     }
     if (player_isStable(self) != 0) {
         func_8009FE58(self);
-        baanim_playForDuration_onceSmoothStartingAt(self, ASSET_BD_BSMUM_ANIM_UNKNOWN, 0.5f, 0.65f);
+        baanim_playForDuration_onceSmoothStartingAt(self, ASSET_BD_ANIM_BSMUM_JUMP, 0.5f, 0.65f);
         next_state = BS_STATE_EF;
     }
     bs_setState(self, next_state);
@@ -296,7 +296,7 @@ void func_808007A0_bsmum(PlayerState *self, s32 arg1) {
     switch (self->unk15C.word) {
         case 1:
             anctrl_reset(anim_ctrl);
-            anctrl_setIndex(anim_ctrl, ASSET_BD_BSMUM_ANIM_UNKNOWN);
+            anctrl_setIndex(anim_ctrl, ASSET_BD_ANIM_BSMUM_JUMP);
             anctrl_setDuration(anim_ctrl, 1.2f);
             func_8008B1C8(anim_ctrl, 0.134f);
             anctrl_setStart(anim_ctrl, 0.144f);
@@ -405,7 +405,7 @@ void func_80800BC4_bsmum(PlayerState *self) {
 void func_80800BEC_bsmum(PlayerState *self) {
     bsmum_entrypoint_2(self);
     _babounce_entrypoint_4(self, 1);
-    _babounce_entrypoint_5(self, 0xB7, 0.5569f);
+    _babounce_entrypoint_5(self, ASSET_B7_ANIM_BSMUM_OW, 0.5569f);
 }
 
 void func_80800C2C_bsmum(PlayerState *self) {
@@ -436,7 +436,7 @@ void bsmum_entrypoint_8(PlayerState *self) {
 void bsmum_entrypoint_9(PlayerState *self) {
     bsmum_entrypoint_2(self);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0xB7, 0.5569f);
+    _babounce_entrypoint_5(self, ASSET_B7_ANIM_BSMUM_OW, 0.5569f);
 }
 
 void bsmum_entrypoint_10(PlayerState *self) {
@@ -520,7 +520,7 @@ void func_80800FA4_bsmum(PlayerState *self) {
 
 void func_80800FE0_bsmum(PlayerState *self) {
     bsmum_entrypoint_2(self);
-    baanim_playForDuration_loop(self, 0xBC, 0.35f);
+    baanim_playForDuration_loop(self, ASSET_BC_ANIM_BSMUM_TUMBLE, 0.35f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     func_80093360(self, 60.0f);
     func_8009DF18(self, 0x5A3, 1.0f, 0x7FFF);

@@ -5,7 +5,7 @@ extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_8080000C_chinflatablebossdoor(Actor* arg0);
 
-ActorData D_80800140_chinflatablebossdoor = {172, 1134, 0x943, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800140_chinflatablebossdoor = {172, 1134, ASSET_943_MODEL_WW_MR_PATCH_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, FLAG_09C_WW_MR_PATCH_DEFEATED, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080000C_chinflatablebossdoor,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 

@@ -8,21 +8,21 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800730_chgobihailfire[9] = {
     {0.0f, 0, 0},
-    {0.53f, 547, 1},
-    {0.53f, 547, 1},
-    {4.5f, 546, 1},
-    {4.5f, 546, 1},
-    {5.12f, 0x49A, 1},
-    {0.6f, 0x49C, 2},
-    {3.37f, 0x49D, 2},
-    {0.6f, 0x49C, 2},
+    {0.53f, ASSET_223_ANIM_GOBI_WALK, 1},
+    {0.53f, ASSET_223_ANIM_GOBI_WALK, 1},
+    {4.5f, ASSET_222_ANIM_GOBI_UNKNOWN, 1},
+    {4.5f, ASSET_222_ANIM_GOBI_UNKNOWN, 1},
+    {5.12f, ASSET_49A_ANIM_HFP_GOBI_IDLE, 1},
+    {0.6f, ASSET_49C_ANIM_GOBI_STOOD_ON, 2},
+    {3.37f, ASSET_49D_ANIM_GOBI_COOL_ENGINE, 2},
+    {0.6f, ASSET_49C_ANIM_GOBI_STOOD_ON, 2},
 };
-ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, 0x4A0, 2}};
-ActorData D_80800788_chgobihailfire = {392, 995, 0x788, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
+ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, ASSET_4A0_ANIM_GOBI_UNKNOWN, 2}};
+ActorData D_80800788_chgobihailfire = {392, 995, ASSET_788_MODEL_GOBI, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
     actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
     func_80800018_chgobihailfire, actor_new, {{-32768, 1040}}, func_8080032C_chgobihailfire,
     NULL};
-ActorData D_808007D0_chgobihailfire = {344, 1280, 0x912, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
+ActorData D_808007D0_chgobihailfire = {344, 1280, ASSET_912_MODEL_GOBI_HFP_UNKNOWN, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2050}}, NULL, NULL};
 s16 D_80800818_chgobihailfire[12] = {19, 1226, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};
@@ -58,7 +58,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
     switch (arg0->unk70_10) {
         case 1:
             if (timer_reachedZero(&arg0->unk58)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x126E, 4, NULL, 0x38);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_126E_DIALOG_GOBI_HFP_ARRIVED, 4, NULL, 0x38);
             }
             if (arg0->unk58 == 0.0f) {
                 func_80105834(arg0);
@@ -85,7 +85,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
             if (_marker_getCharacterOnTop(arg0->unk0) != -1 && arg0->unk64_19) {
                 if (!arg0->unk74_30) {
                     arg0->unk74_30 = TRUE;
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C3, 4, arg0->position, 0x38);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C3_DIALOG_GOBI_HFP_STOOD_ON, 4, arg0->position, 0x38);
                 }
                 func_80102424(arg0, 6);
                 arg0->unk58 = 0.6f;
@@ -135,10 +135,10 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
                     if (arg0->unk70_10 != 7) {
                         func_80090658(1);
                         _capod_entrypoint_13(arg0->unk0, NULL, 0x11, 0);
-                        if (gcdialog_getCurrentTextId() == 0x12C3) {
-                            func_800C067C(0x12C3);
+                        if (gcdialog_getCurrentTextId() == ASSET_12C3_DIALOG_GOBI_HFP_STOOD_ON) {
+                            func_800C067C(ASSET_12C3_DIALOG_GOBI_HFP_STOOD_ON);
                         }
-                        _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C4, 4, arg0->position, 0x38);
+                        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C4_DIALOG_GOBI_HFP_WATER_TAKEN, 4, arg0->position, 0x38);
                         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800818_chgobihailfire);
                         func_80102424(arg0, 7);
                         actor_queueSpawnCall(arg0, 0);
@@ -154,7 +154,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
 
         case 0xB:
             if (arg2 == 0x11) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C6, 0x44, arg0->position, 0x42);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C6_DIALOG_OLD_KING_COAL_HFP_BOILER_COOLED, 0x44, arg0->position, 0x42);
                 func_80090658(0);
                 actor_enableCollision(arg0);
             }

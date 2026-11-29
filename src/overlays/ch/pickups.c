@@ -7,37 +7,37 @@ s32 func_80800084_chpickups(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800740_chpickups(Actor *arg0);
 void func_80800734_chpickups(Actor* arg0);
 
-ActorData D_80800790_chpickups = {477, 473, 0x911, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800790_chpickups = {477, 473, ASSET_911_MODEL_PRICELESS_RELIC_THINGY, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808007D8_chpickups = {440, 970, 0x7A6, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808007D8_chpickups = {440, 970, ASSET_7A6_MODEL_BURGER_2, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{4224, 8196}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{0, 0}}, func_80800084_chpickups, NULL};
-ActorData D_80800820_chpickups = {442, 971, 0x7A4, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800820_chpickups = {442, 971, ASSET_7A4_MODEL_FRIES_2, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{4224, 8196}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{0, 0}}, func_80800084_chpickups, NULL};
-ActorData D_80800868_chpickups = {344, 1153, 0x8CF, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800868_chpickups = {344, 1153, ASSET_8CF_MODEL_BEANSTALK_SEED, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808008B0_chpickups = {344, 1250, 0x7BF, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808008B0_chpickups = {344, 1250, ASSET_7BF_MODEL_BIG_TOP_TICKET, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808008F8_chpickups = {344, 1251, 0x7F3, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808008F8_chpickups = {344, 1251, ASSET_7F3_MODEL_CHEATO_PAGE, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_80800940_chpickups = {344, 1252, 0x7C0, 5, NULL, func_80800740_chpickups, func_80105834, _chdoubloon_entrypoint_0,
+ActorData D_80800940_chpickups = {344, 1252, ASSET_7C0_MODEL_DOUBLOON, 5, NULL, func_80800740_chpickups, func_80105834, _chdoubloon_entrypoint_0,
     0, 0, 1.0f, 0, 0, {{2, 4}}, NULL, func_80108ED0, 0, 0, func_80800734_chpickups,
     actor_new, {{0, 0}}, func_80800084_chpickups, NULL};
-ActorData D_80800988_chpickups = {103, 1239, 0x8FA, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800988_chpickups = {103, 1239, ASSET_8FA_MODEL_BOGGY_FISH, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808009D0_chpickups = {344, 1301, 0x975, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808009D0_chpickups = {344, 1301, ASSET_975_MODEL_BLUE_EGG, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_80800A18_chpickups = {344, 1302, 0x974, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800A18_chpickups = {344, 1302, ASSET_974_MODEL_PINK_EGG, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_80800A60_chpickups = {344, 1207, 0x612, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800A60_chpickups = {344, 1207, ASSET_612_MODEL_EMPTY_HONEYCOMB, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
 s16 D_80800AA8_chpickups[8] = {19, 1055, 10, 256, 22, 25000, 0, 0};

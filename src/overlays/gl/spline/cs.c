@@ -506,7 +506,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                 state->cmd_index += 2;
                 break;
             case 51:
-                _chintrotext_entrypoint_1(0x18BC, script[state->cmd_index + 1] & 0xFFFF, 2, 2);
+                _chintrotext_entrypoint_1(ASSET_18BC_DIALOG_OPENING_STORY_CAPTIONS, script[state->cmd_index + 1] & 0xFFFF, 2, 2);
         }
         // Commands with extra words skip them inside their case.
         state->cmd_index += 2;

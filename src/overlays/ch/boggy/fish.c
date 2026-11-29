@@ -10,12 +10,12 @@ typedef struct {
 void func_8080018C_chboggyfish(Actor*);
 s32 func_80800064_chboggyfish(Actor*, s32, s32);
 void func_80800000_chboggyfish(Actor*, unkStructBoggyFish*);
-ActorAnimation D_80800210_chboggyfish[2] = {{0.0f, 0, 0}, {1.2f, 0x444, 73}};
+ActorAnimation D_80800210_chboggyfish[2] = {{0.0f, 0, 0}, {1.2f, ASSET_444_ANIM_BOGGY_FISH_IDLE, 73}};
 ActorData D_80800220_chboggyfish =
 {
 	/*0x0*/ 0x037A,
 	/*0x2*/ PROP_4BA_BOGGYFISH,
-	/*0x4*/ 0x08FA,
+	/*0x4*/ ASSET_8FA_MODEL_BOGGY_FISH,
 	/*0x6*/ 0x0001,
 	/*0x8*/ D_80800210_chboggyfish,
 	/*0xC*/ func_8080018C_chboggyfish,

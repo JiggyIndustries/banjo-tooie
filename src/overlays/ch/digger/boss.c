@@ -376,25 +376,25 @@ DiggerBossShellAttack D_80809D00_chdiggerboss = {6, 100, 200, {0}, 1.5f, 1000, 1
 ActorAnimation D_80809D10_chdiggerboss[21] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {0.64f, 0x435, 2},
-    {1.45f, 0x43B, 2},
-    {5.88f, 0x436, 2},
-    {8.58f, 0x437, 1},
-    {1.0f, 0x438, 2},
-    {1.21f, 0x439, 2},
-    {6.67f, 0x43F, 1},
-    {1.05f, 0x43A, 2},
-    {3.17f, 0x43C, 2},
-    {4.17f, 0x43D, 1},
-    {1.13f, 0x43E, 2},
-    {4.2f, 0x440, 2},
-    {1.33f, 0x429, 2},
-    {0.47f, 0x42A, 66},
-    {1.33f, 0x42B, 2},
-    {0.47f, 0x42C, 66},
-    {1.13f, 0x42D, 2},
-    {1.13f, 0x42E, 2},
-    {0.63f, 0x42F, 2},
+    {0.64f, ASSET_435_ANIM_GRUNTY_HAG_1_UNKNOWN, 2},
+    {1.45f, ASSET_43B_ANIM_GRUNTY_HAG_1_UNKNOWN, 2},
+    {5.88f, ASSET_436_ANIM_GRUNTY_HAG_1_QUIZ_START, 2},
+    {8.58f, ASSET_437_ANIM_GRUNTY_HAG_1_QUIZ, 1},
+    {1.0f, ASSET_438_ANIM_GRUNTY_HAG_1_QUIZ_EXIT, 2},
+    {1.21f, ASSET_439_ANIM_GRUNTY_HAG_1_ATTACK, 2},
+    {6.67f, ASSET_43F_ANIM_GRUNTY_HAG_1_IDLE, 1},
+    {1.05f, ASSET_43A_ANIM_GRUNTY_HAG_1_OW, 2},
+    {3.17f, ASSET_43C_ANIM_GRUNTY_HAG_1_SPELL_START, 2},
+    {4.17f, ASSET_43D_ANIM_GRUNTY_HAG_1_SPELL_HOLD, 1},
+    {1.13f, ASSET_43E_ANIM_GRUNTY_HAG_1_SPELL_THROW, 2},
+    {4.2f, ASSET_440_ANIM_GRUNTY_HAG_1_DROP_SPELL, 2},
+    {1.33f, ASSET_429_ANIM_HAG_1_MORTAR_OUT, 2},
+    {0.47f, ASSET_42A_ANIM_HAG_1_MORTAR_FIRE, 66},
+    {1.33f, ASSET_42B_ANIM_HAG_1_MORTAR_2_OUT, 2},
+    {0.47f, ASSET_42C_ANIM_HAG_1_MORTAR_FIRE_2, 66},
+    {1.13f, ASSET_42D_ANIM_HAG_1_MORTAR_IN, 2},
+    {1.13f, ASSET_42E_ANIM_HAG_1_EXHAUST_PORT_OPEN, 2},
+    {0.63f, ASSET_42F_ANIM_HAG_1_MINIONS, 2},
 };
 s16 D_80809DB8_chdiggerboss[10] = {19, 1366, 13, 243, 268, 1, 1200, 8000, 0, 0};
 s16 D_80809DCC_chdiggerboss[12] = {19, 1184, 13, 243, 268, 22, 12000, 1, 1200, 8000, 0, 0};
@@ -403,11 +403,11 @@ s16 D_80809DFC_chdiggerboss[10] = {19, 1162, 22, 28000, 1, 1200, 8000, 32, 0, 0}
 s16 D_80809E10_chdiggerboss[10] = {19, 1159, 22, 28000, 1, 1200, 8000, 32, 0, 0};
 s16 D_80809E24_chdiggerboss[10] = {19, 1465, 12, 0, 153, 204, 281, 24, 32, 0};
 s16 D_80809E38_chdiggerboss[6] = {19, 1223, 24, 32, 0, 0};
-ActorData D_80809E44_chdiggerboss = {424, 835, 0x901, 1, D_80809D10_chdiggerboss, func_80800A4C_chdiggerboss, func_80102EC0,
+ActorData D_80809E44_chdiggerboss = {424, 835, ASSET_901_MODEL_GRUNTY_BOSS, 1, D_80809D10_chdiggerboss, func_80800A4C_chdiggerboss, func_80102EC0,
     func_80800508_chdiggerboss, 0, 0, 0.0f, 0, 0, {{4104, 9512}}, func_808019A8_chdiggerboss,
     func_80108ED0, 0x10C, 0, func_808008F8_chdiggerboss, actor_new, {{-32736,
     0}}, func_80801A04_chdiggerboss, NULL};
-ActorData D_80809E8C_chdiggerboss = {60, 515, 0x8FE, 1, D_80809D10_chdiggerboss, func_808023D8_chdiggerboss, func_80102EC0,
+ActorData D_80809E8C_chdiggerboss = {60, 515, ASSET_8FE_MODEL_HAG_1_BOSS, 1, D_80809D10_chdiggerboss, func_808023D8_chdiggerboss, func_80102EC0,
     func_80800650_chdiggerboss, 0, 0, 0.0f, 0, 0, {{8192, 15460}}, func_80802550_chdiggerboss,
     func_80108ED0, 0xEC, 0, func_8080233C_chdiggerboss, actor_new, {{-32640,
     2}}, func_808025D4_chdiggerboss, NULL};  //Hag-1
@@ -430,7 +430,7 @@ s16 D_80809FB0_chdiggerboss[8] = {19, 1520, 24, 1, 1200, 8000, 0, 0};
 s16 D_80809FC0_chdiggerboss[8] = {19, 1319, 29, 30, 1, 1200, 8000, 0};
 s16 D_80809FD0_chdiggerboss[8] = {19, 1520, 1, 1200, 8000, 24, 0, 0};
 s16 D_80809FE0_chdiggerboss[36] = {
-    29, 2524, 50, 0, 22, 8704, 34, 128, 128, 512, 640, 39, -120, -120, 120, 120, 45, 500, 600, 27,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 50, 0, 22, 8704, 34, 128, 128, 512, 640, 39, -120, -120, 120, 120, 45, 500, 600, 27,
     40, 60, 21, 0, 153, 43, 256, 307, 14, 15, 30, 282, 48, 243, 0, 0
 };
 s16 D_8080A028_chdiggerboss[8] = {19, 1302, 29, 30, 1, 1200, 8000, 0};
@@ -445,7 +445,7 @@ f32 D_8080A090_chdiggerboss[3] = {-300.0f, 0.0f, -375.0f};
 f32 D_8080A09C_chdiggerboss[3] = {300.0f, 0.0f, 175.0f};
 f32 D_8080A0A8_chdiggerboss[3] = {300.0f, 0.0f, -375.0f};
 s16 D_8080A0B4_chdiggerboss[28] = {
-    29, 2530, 22, 512, 6, 0, 4, 153, 7, 3, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 14, 5, 10,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 22, 512, 6, 0, 4, 153, 7, 3, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 14, 5, 10,
     27, -1600, -1200, 0
 };
 s16 D_8080A0EC_chdiggerboss[12] = {19, 1674, 14, 243, 268, 25, 22, 28000, 1, 1200, 8000, 0};
@@ -459,7 +459,7 @@ u8 D_8080A150_chdiggerboss[4] = {110, 100, 80, 224};
 s16 D_8080A154_chdiggerboss[6] = {19, 1214, 13, 243, 268, 0};
 s16 D_8080A160_chdiggerboss[6] = {19, 1244, 24, 2, 32, 0};
 s16 D_8080A16C_chdiggerboss[32] = {
-    29, 2524, 50, 0, 22, 512, 34, 128, 128, 512, 640, 32, -192, -8000, 39, -120, -120, 120, 120, 45,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 50, 0, 22, 512, 34, 128, 128, 512, 640, 32, -192, -8000, 39, -120, -120, 120, 120, 45,
     250, 350, 21, 25, 153, 43, 256, 358, 14, 15, 30, 0
 };
 f32 D_8080A1AC_chdiggerboss[4] = {37.5f, -37.5f, 166.0f, -166.0f};
@@ -475,12 +475,12 @@ s16 D_8080A22C_chdiggerboss[10] = {19, 1224, 22, 28000, 2, 13, 204, 230, 0, 0};
 s16 D_8080A240_chdiggerboss[8] = {1, 0x12, 0x18, 0x1A, 0xA, 0xC, -1, 0};
 s16 D_8080A250_chdiggerboss[6] = {19, 1043, 24, 2, 0, 0};
 s16 D_8080A25C_chdiggerboss[28] = {
-    29, 1935, 21, 25, 102, 22, 512, 50, 2, 30, 30, 30, 24, 0, 0, 3840, 3840, 34, 256, 256, 1024,
+    29, ASSET_78F_SPRITE_PARTICLE_UNKNOWN, 21, 25, 102, 22, 512, 50, 2, 30, 30, 30, 24, 0, 0, 3840, 3840, 34, 256, 256, 1024,
     1024, 43, 307, 307, 41, 0, 0
 };
-s16 D_8080A294_chdiggerboss[18] = {29, 2387, 21, 0, 179, 22, 512, 34, 128, 128, 2048, 2048, 43, 358, 358, 41, 0, 0};
+s16 D_8080A294_chdiggerboss[18] = {29, ASSET_953_MODEL_HAG_1_BOSS_FX_UNKNOWN, 21, 0, 179, 22, 512, 34, 128, 128, 2048, 2048, 43, 358, 358, 41, 0, 0};
 s16 D_8080A2B8_chdiggerboss[36] = {
-    29, 2525, 22, 512, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100,
     25, 0, 7, 45, 250, 350, 32, -16192, -16256, 282, 41, 0, 0, 0, 0, 0
 };
 
@@ -676,7 +676,7 @@ void func_80800650_chdiggerboss(Actor* arg0, GraphicsBuffers* arg1)
         case 1:
             modelRender_setDepthMode(0);
             modelRender_setAlpha(0xC0);
-            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x959));
+            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_959_MODEL_HAG_1_BOSS_XLU));
             return;
         case 0:
             actor_drawWithPreDraw(arg0, actor_sendPreDrawEvent);
@@ -794,7 +794,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 		case 0x2:
 			if (func_80101DDC(arg0) != 0)
 			{
-				func_80803660_chdiggerboss(arg0, 0x171E, 0x10E);
+				func_80803660_chdiggerboss(arg0, ASSET_171E_DIALOG_GRUNTY_HAG_1_INTRO, 0x10E);
 				func_80803BE8_chdiggerboss(arg0, 3, 8);
 			}
 			break;
@@ -805,7 +805,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				{
 					func_80803BE8_chdiggerboss(arg0, 5, 1);
 					func_8080290C_chdiggerboss(arg0, 0x2D, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x1720, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_1720_DIALOG_GRUNTY_HAG_1_LASERS_1, 0x14C);
 				}
 				else
 				{
@@ -826,7 +826,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				if (func_80802170_chdiggerboss(arg0, 1) == 0)
 				{
 					func_80803BE8_chdiggerboss(arg0, 8, 5);
-					func_80803660_chdiggerboss(arg0, 0x172E, 0x10E);
+					func_80803660_chdiggerboss(arg0, ASSET_172E_DIALOG_GRUNTY_HAG_1_QUIZ_INTRO, 0x10E);
 				}
 				else {
 					func_80802FEC_chdiggerboss(arg0, 9, 0);
@@ -849,7 +849,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 			case 2:
 				func_80803BE8_chdiggerboss(arg0, 8, 8);
 				func_80802878_chdiggerboss(arg0, 3, 1);
-				func_80803660_chdiggerboss(arg0, 0x1731, 0x10E);
+				func_80803660_chdiggerboss(arg0, ASSET_1731_DIALOG_GRUNTY_HAG_1_FIRST_HIT, 0x10E);
 				break;
 			}
 			break;
@@ -866,7 +866,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				{
 					func_80803BE8_chdiggerboss(arg0, 0xD, 1);
 					func_8080290C_chdiggerboss(arg0, 0x30, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x1721, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_1721_DIALOG_GRUNTY_HAG_1_LASERS_2, 0x14C);
 				}
 				else
 				{
@@ -899,7 +899,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 			case 2:
 				func_80803BE8_chdiggerboss(arg0, 0x10, 8);
 				func_80802878_chdiggerboss(arg0, 3, 1);
-				func_80803660_chdiggerboss(arg0, 0x1732, 0x10E);
+				func_80803660_chdiggerboss(arg0, ASSET_1732_DIALOG_GRUNTY_HAG_1_SECOND_HIT, 0x10E);
 				break;
 			}
 			break;
@@ -913,7 +913,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				if (func_80802170_chdiggerboss(arg0, 6) == 0) {
 					func_80803BE8_chdiggerboss(arg0, 0x15, 1);
 					func_8080290C_chdiggerboss(arg0, 0x33, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x1723, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_1723_DIALOG_GRUNTY_HAG_1_MORTAR_CANNON_1, 0x14C);
 				}
 				else {
 					func_8080041C_chdiggerboss(func_80802228_chdiggerboss(arg0), 0xE);
@@ -959,7 +959,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				if (func_80802170_chdiggerboss(arg0, 7) == 0) {
 					func_80803BE8_chdiggerboss(arg0, 0x1D, 1);
 					func_8080290C_chdiggerboss(arg0, 0x37, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x1724, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_1724_DIALOG_GRUNTY_HAG_1_MORTAR_CANNON_2, 0x14C);
 					func_808008C0_chdiggerboss(func_80802228_chdiggerboss(arg0), 3, 1);
 				}
 				else {
@@ -1005,7 +1005,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				if (func_80802170_chdiggerboss(arg0, 8) == 0) {
 					func_80803BE8_chdiggerboss(arg0, 0x25, 1);
 					func_8080290C_chdiggerboss(arg0, 0x36, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x1725, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_1725_DIALOG_GRUNTY_HAG_1_EXHAUST_PORT, 0x14C);
 				}
 				else {
 					func_8080041C_chdiggerboss(func_80802228_chdiggerboss(arg0), 0x12);
@@ -1052,7 +1052,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 			if (func_80101DDC(arg0) != 0) {
 				func_80807754_chdiggerboss(arg0, 0x2D, 10.0f);
 				if (func_80802170_chdiggerboss(arg0, 9) == 0) {
-					func_80803660_chdiggerboss(arg0, 0x1727, 0x106);
+					func_80803660_chdiggerboss(arg0, ASSET_1727_DIALOG_GRUNTY_HAG_1_MACHINE_FAULT, 0x106);
 				}
 			}
 			break;
@@ -1062,7 +1062,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 		case 0x2E:
 			if (func_80101DDC(arg0) != 0) {
 				func_800F82D4(character_getActiveIndex(), 0);
-				func_80803660_chdiggerboss(arg0, 0x1733, 0x10E);
+				func_80803660_chdiggerboss(arg0, ASSET_1733_DIALOG_GRUNTY_HAG_1_EXPLOSION, 0x10E);
 				func_80803BE8_chdiggerboss(arg0, 0x30, 8);
 			}
 			break;
@@ -1115,7 +1115,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				func_800F82D4(character_getActiveIndex(), 0);
 				if (func_80802170_chdiggerboss(arg0, 0xC) == 0) {
 					func_8080290C_chdiggerboss(arg0, 0x3C, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x1734, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_1734_DIALOG_GRUNTY_HAG_1_LOSING_POWER, 0x14C);
 				}
 				else {
 					sp30 = func_80802228_chdiggerboss(arg0);
@@ -1125,7 +1125,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 					}
 					func_808041E4_chdiggerboss(sp30, 4);
 					func_80802878_chdiggerboss(arg0, 3, 1);
-					func_80803660_chdiggerboss(arg0, 0x1729, 0x10E);
+					func_80803660_chdiggerboss(arg0, ASSET_1729_DIALOG_GRUNTY_HAG_1_FIGHT_TO_THE_DEATH, 0x10E);
 				}
 				func_80803BE8_chdiggerboss(arg0, 0x39, 8);
 			}
@@ -1140,7 +1140,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				func_80803BE8_chdiggerboss(arg0, 0x3B, 8);
 				if (func_80802170_chdiggerboss(arg0, 0xD) == 0) {
 					func_8080290C_chdiggerboss(arg0, 0x40, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x172A, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_172A_DIALOG_GRUNTY_HAG_1_MINIONS, 0x14C);
 				}
 				else {
 					func_8080041C_chdiggerboss(func_80802228_chdiggerboss(arg0), 0x14);
@@ -1160,7 +1160,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				if (func_80802170_chdiggerboss(arg0, 0xE) == 0) {
 					func_80803BE8_chdiggerboss(arg0, 0x3D, 8);
 					func_8080290C_chdiggerboss(arg0, 0x44, 0x20);
-					func_80803660_chdiggerboss(arg0, 0x172B, 0x14C);
+					func_80803660_chdiggerboss(arg0, ASSET_172B_DIALOG_GRUNTY_HAG_1_TOXIC_GAS, 0x14C);
 				}
 				else {
 					sp24 = func_80802228_chdiggerboss(arg0);
@@ -1185,7 +1185,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 					func_80803BE8_chdiggerboss(arg0, 0x3F, 8);
 					func_80802BE0_chdiggerboss(arg0, 3.0f);
 					func_80802878_chdiggerboss(arg0, 3, 1);
-					func_80803660_chdiggerboss(arg0, 0x172C, 0x10E);
+					func_80803660_chdiggerboss(arg0, ASSET_172C_DIALOG_GRUNTY_HAG_1_BIG_SPELL, 0x10E);
 				}
 				else
 				{
@@ -1230,7 +1230,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				}
 				else
 				{
-					func_80803660_chdiggerboss(arg0, 0x14D8, 0x10E);
+					func_80803660_chdiggerboss(arg0, ASSET_14D8_DIALOG_KAZOOIE_CK_HAG_1_DEFEATED, 0x10E);
 					func_80803BE8_chdiggerboss(arg0, 0x46, -1);
 				}
 			}
@@ -1241,7 +1241,7 @@ void func_80800A4C_chdiggerboss(Actor* arg0)
 				func_80803BE8_chdiggerboss(arg0, 0x48, 8);
 				if (game_isReplayMinigame() != 0)
 				{
-					func_80803660_chdiggerboss(arg0, 0xCEB, 0x144);
+					func_80803660_chdiggerboss(arg0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x144);
 				}
 			}
 			break;
@@ -1333,7 +1333,7 @@ s32 func_80801A04_chdiggerboss(Actor *actor, s32 msg, s32 arg)
             if (game_isReplayMinigame() == 0) {
                 return 0;
             }
-            func_80803660_chdiggerboss(actor, 0xCEB, 0x46);
+            func_80803660_chdiggerboss(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46);
             return 1;
         case 0x9F:
             hag1 = func_80802228_chdiggerboss(actor);
@@ -1403,7 +1403,7 @@ void func_80801DE0_chdiggerboss(Actor* arg0)
 			if (flag_getValue(FLAG_044_HAS_ENTERED_HAG_1_FIGHT) == 0)
 			{
 				func_8080290C_chdiggerboss(arg0, 0x1C, 0x20);
-				func_80803660_chdiggerboss(arg0, 0x171C, 0x144);
+				func_80803660_chdiggerboss(arg0, ASSET_171C_DIALOG_HAG_1_ENTER_CAULDRON_KEEP, 0x144);
 				func_800F82D4(character_getActiveIndex(), 1);
 				func_800F8444(character_getActiveIndex(), arg0->rotation);
 				event_sendToActorsOfType(0x4F1, 7, 0);
@@ -1418,14 +1418,14 @@ void func_80801DE0_chdiggerboss(Actor* arg0)
 				func_800F82D4(character_getActiveIndex(), 1);
 				func_800F8444(character_getActiveIndex(), arg0->rotation);
 				func_8080290C_chdiggerboss(arg0, 0xD, 0x2020);
-				_chintrotext_entrypoint_1(0x18B9, 0xF, 1, 0);
+				_chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 0xF, 1, 0);
 				func_800FDC28(1U);
 				func_800C964C(0x14);
 				return;
 			}
 			func_80802878_chdiggerboss(arg0, 3, 1);
 			func_80800180_chdiggerboss(arg0, 8);
-			func_80803660_chdiggerboss(arg0, 0x171F, 0x10E);
+			func_80803660_chdiggerboss(arg0, ASSET_171F_DIALOG_GRUNTY_HAG_1_RETRY, 0x10E);
 			func_800FDC28(1U);
 			return;
 		}
@@ -1811,7 +1811,7 @@ s32 func_80802AB8_chdiggerboss(Actor* arg0, s32 arg1)
 			break;
 		case 0xD:
 			func_800F82D4(character_getActiveIndex(), 0);
-			func_80803660_chdiggerboss(arg0, 0x171D, 0x14C);
+			func_80803660_chdiggerboss(arg0, ASSET_171D_DIALOG_HAG_1_REVEAL, 0x14C);
 			func_8080290C_chdiggerboss(arg0, 0x18, 0x20);
 			return 4;
 		case 0x18:
@@ -1889,14 +1889,14 @@ s32 func_80802D00_chdiggerboss(Actor* arg0)
 			if ((temp_s1->unk41 != 0) && (func_80802170_chdiggerboss(arg0, 3) == 0))
 			{
 				func_80802878_chdiggerboss(arg0, 5, 1);
-				func_80803660_chdiggerboss(arg0, 0x172F, 0x106);
+				func_80803660_chdiggerboss(arg0, ASSET_172F_DIALOG_GRUNTY_HAG_1_QUIZ_CORRECT, 0x106);
 				temp_s1->unk40 = 6U;
 				temp_s1->unk46 = 1;
 			}
 			else if ((temp_s1->unk41 == 0) && (func_80802170_chdiggerboss(arg0, 4) == 0))
 			{
 				func_80802878_chdiggerboss(arg0, 5, 1);
-				func_80803660_chdiggerboss(arg0, 0x1730, 0x106);
+				func_80803660_chdiggerboss(arg0, ASSET_1730_DIALOG_GRUNTY_HAG_1_QUIZ_WRONG, 0x106);
 				temp_s1->unk40 = 6U;
 				temp_s1->unk46 = 1;
 			}
@@ -2175,89 +2175,89 @@ void func_80803694_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2)
 	sp24 = actor_getAdditionalMem(arg0, 0U);
 	switch (arg1)
 	{
-		case 0x171D:
+		case ASSET_171D_DIALOG_HAG_1_REVEAL:
 			return;
-		case 0x171E:
-		case 0x171F:
+		case ASSET_171E_DIALOG_GRUNTY_HAG_1_INTRO:
+		case ASSET_171F_DIALOG_GRUNTY_HAG_1_RETRY:
 			func_80803BE8_chdiggerboss(arg0, 4, 3);
 			return;
-		case 0x1720:
+		case ASSET_1720_DIALOG_GRUNTY_HAG_1_LASERS_1:
 			func_800FDC28(0x14U);
 			func_80805A00_chdiggerboss(arg0, 6);
 			return;
-		case 0x172E:
+		case ASSET_172E_DIALOG_GRUNTY_HAG_1_QUIZ_INTRO:
 			func_80802FEC_chdiggerboss(arg0, 9, 0);
 			return;
-		case 0x172F:
-		case 0x1730:
+		case ASSET_172F_DIALOG_GRUNTY_HAG_1_QUIZ_CORRECT:
+		case ASSET_1730_DIALOG_GRUNTY_HAG_1_QUIZ_WRONG:
 			func_80802878_chdiggerboss(arg0, 3, 1);
 			if (func_80802170_chdiggerboss(arg0, 2) == 0)
 			{
-				func_80803660_chdiggerboss(arg0, 0x1722, 0x106);
+				func_80803660_chdiggerboss(arg0, ASSET_1722_DIALOG_GRUNTY_HAG_1_SPELLS, 0x106);
 				return;
 			}
 			func_800C0850();
 			sp24->unk46 = 0;
 			return;
-		case 0x1722:
+		case ASSET_1722_DIALOG_GRUNTY_HAG_1_SPELLS:
 			sp24->unk46 = 0;
 			return;
-		case 0x1721:
+		case ASSET_1721_DIALOG_GRUNTY_HAG_1_LASERS_2:
 			func_80805A00_chdiggerboss(arg0, 0xE);
 			return;
-		case 0x1723:
+		case ASSET_1723_DIALOG_GRUNTY_HAG_1_MORTAR_CANNON_1:
 			func_80807280_chdiggerboss(arg0, 0x16, &D_80809CF0_chdiggerboss);
 			return;
-		case 0x1724:
+		case ASSET_1724_DIALOG_GRUNTY_HAG_1_MORTAR_CANNON_2:
 			func_80807280_chdiggerboss(arg0, 0x1E, &D_80809D00_chdiggerboss);
 			return;
-		case 0x1725:
+		case ASSET_1725_DIALOG_GRUNTY_HAG_1_EXHAUST_PORT:
 			func_8080290C_chdiggerboss(arg0, 0x3B, 0);
-			func_80803660_chdiggerboss(arg0, 0x1726, 0x14C);
+			func_80803660_chdiggerboss(arg0, ASSET_1726_DIALOG_GRUNTY_HAG_1_DRILL, 0x14C);
 			return;
-		case 0x1731:
+		case ASSET_1731_DIALOG_GRUNTY_HAG_1_FIRST_HIT:
 			func_80803BE8_chdiggerboss(arg0, 0xC, 3);
 			return;
-		case 0x1732:
+		case ASSET_1732_DIALOG_GRUNTY_HAG_1_SECOND_HIT:
 			func_80803BE8_chdiggerboss(arg0, 0x14, 3);
 			return;
-		case 0x1733:
+		case ASSET_1733_DIALOG_GRUNTY_HAG_1_EXPLOSION:
 			func_80803BE8_chdiggerboss(arg0, 0x2F, 3);
 			return;
-		case 0x1734:
+		case ASSET_1734_DIALOG_GRUNTY_HAG_1_LOSING_POWER:
 			func_80802878_chdiggerboss(arg0, 3, 1);
-			func_80803660_chdiggerboss(arg0, 0x1729, 0x10E);
+			func_80803660_chdiggerboss(arg0, ASSET_1729_DIALOG_GRUNTY_HAG_1_FIGHT_TO_THE_DEATH, 0x10E);
 			return;
-		case 0x1729:
+		case ASSET_1729_DIALOG_GRUNTY_HAG_1_FIGHT_TO_THE_DEATH:
 			func_80806A78_chdiggerboss(arg0, 0x3A, &D_80809CC0_chdiggerboss);
 			func_80806EE4_chdiggerboss(arg0, 1);
 			sp24->unk4 = 1;
 			return;
-		case 0x172A:
+		case ASSET_172A_DIALOG_GRUNTY_HAG_1_MINIONS:
 			func_80806A78_chdiggerboss(arg0, 0x3C, &D_80809CD0_chdiggerboss);
 			func_80806EE4_chdiggerboss(arg0, 1);
 			return;
-		case 0x172B:
+		case ASSET_172B_DIALOG_GRUNTY_HAG_1_TOXIC_GAS:
 			func_80806A78_chdiggerboss(arg0, 0x3E, &D_80809CE0_chdiggerboss);
 			func_80806EE4_chdiggerboss(arg0, 1);
 			func_80807DC0_chdiggerboss(arg0, 2);
 			func_808080C0_chdiggerboss(func_80802228_chdiggerboss(arg0), 2);
 			return;
-		case 0x172C:
+		case ASSET_172C_DIALOG_GRUNTY_HAG_1_BIG_SPELL:
 			func_80808470_chdiggerboss(arg0, 0x40);
 			return;
-		case 0x172D:
+		case ASSET_172D_DIALOG_GRUNTY_HAG_1_WINKYBUNION:
 			func_80802BE0_chdiggerboss(arg0, 1.0f);
 			func_80808560_chdiggerboss(arg0);
 			return;
-		case 0x1735:
+		case ASSET_1735_DIALOG_GRUNTY_HAG_1_DROPPED_SPELL:
 			func_80809150_chdiggerboss(arg0);
 			return;
-		case 0x14D8:
+		case ASSET_14D8_DIALOG_KAZOOIE_CK_HAG_1_DEFEATED:
 			func_800FDC28(0U);
 			_gcgoto_entrypoint_1(0x191U, 1U);
 			return;
-		case 0xCEB:
+		case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
 			if (arg2 > 0) {
 				_gcfrontend_entrypoint_11();
 				return;
@@ -2276,23 +2276,23 @@ void func_808039C0_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2)
 	temp_s2 = func_80802228_chdiggerboss(arg0);
 	switch (arg1)
 	{
-		case 0x1720:
+		case ASSET_1720_DIALOG_GRUNTY_HAG_1_LASERS_1:
 			func_80805448_chdiggerboss(temp_s2, 0, 1);
 			func_80805448_chdiggerboss(temp_s2, 2, 1);
 			return;
-		case 0x1721:
+		case ASSET_1721_DIALOG_GRUNTY_HAG_1_LASERS_2:
 			for (var_s0 = 0; var_s0 < 4; var_s0++)
 			{
 				func_80805448_chdiggerboss(temp_s2, var_s0, 1);
 			}
 			return;
-		case 0x1723:
+		case ASSET_1723_DIALOG_GRUNTY_HAG_1_MORTAR_CANNON_1:
 			func_8080041C_chdiggerboss(temp_s2, 0xE);
 			return;
-		case 0x1724:
+		case ASSET_1724_DIALOG_GRUNTY_HAG_1_MORTAR_CANNON_2:
 			func_8080041C_chdiggerboss(temp_s2, 0x10);
 			return;
-		case 0x1725:
+		case ASSET_1725_DIALOG_GRUNTY_HAG_1_EXHAUST_PORT:
 			switch (arg2) 
 			{
 				case 1:
@@ -2304,7 +2304,7 @@ void func_808039C0_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2)
 					return;
 			}
 			break;
-		case 0x1726:
+		case ASSET_1726_DIALOG_GRUNTY_HAG_1_DRILL:
 			if (arg2 == 1) 
 			{
 				func_80804A50_chdiggerboss(temp_s2, 2);
@@ -2312,7 +2312,7 @@ void func_808039C0_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2)
 			}
 		default:
 			return;
-		case 0x1734:
+		case ASSET_1734_DIALOG_GRUNTY_HAG_1_LOSING_POWER:
 			switch (arg2) 
 			{
 				case 1:
@@ -2330,7 +2330,7 @@ void func_808039C0_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2)
 					return;
 			}
 			break;
-		case 0x172A:
+		case ASSET_172A_DIALOG_GRUNTY_HAG_1_MINIONS:
 			switch (arg2) 
 			{
 				case 1:
@@ -2341,7 +2341,7 @@ void func_808039C0_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2)
 					return;
 			}
 			break;
-		case 0x172B:
+		case ASSET_172B_DIALOG_GRUNTY_HAG_1_TOXIC_GAS:
 			if (arg2 == 1)
 			{
 				func_808080C0_chdiggerboss(func_80802228_chdiggerboss(arg0), 1);
@@ -2833,7 +2833,7 @@ void func_80804EFC_chdiggerboss(Actor* arg0, GraphicsBuffers* arg1)
 		modelRender_setAppendageVisibility(D_8080A060_chdiggerboss[var_s2], temp_v0->unk30[var_s2].unk6);
 	}
 	modelRender_setDepthMode(1);
-	modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x955));
+	modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_955_MODEL_HAG_1_BOSS_LAMPS));
 	for (var_s2 = 0; var_s2 < 4; var_s2++)
 	{
 		if (temp_v0->unk30[var_s2].unk4 != 0)
@@ -2900,7 +2900,7 @@ void func_80804FE4_chdiggerboss(Actor *actor, s32 lamp, GraphicsBuffers *param_2
             modelRender_setAppendageVisibility(1, base->unk30[lamp].unk6);
             modelRender_setAlpha(base->unk30[lamp].unk19);
             modelRender_draw(param_2, base->unk30[lamp].unkC, unk_0, actor->scale,
-                          0, asset_load(0x954));
+                          0, asset_load(ASSET_954_MODEL_HAG_1_BOSS_LAMP_GLOW));
             base->unk30[lamp].unk1A = 1;
             return;
         }
@@ -4022,7 +4022,7 @@ s32 func_8080783C_chdiggerboss(Actor *actor, s32 state)
     }
     if (timer_reachedZero_dupe(&data->unk98) && data->unkA0 == 0) {
         if (!func_80802170_chdiggerboss(actor, 10)) {
-            func_80803660_chdiggerboss(actor, 0x1728, 0x106);
+            func_80803660_chdiggerboss(actor, ASSET_1728_DIALOG_GRUNTY_HAG_1_GEARBOX, 0x106);
         }
         func_808041E4_chdiggerboss(func_80802228_chdiggerboss(actor), 2);
         func_80805D64_chdiggerboss(actor, state);
@@ -4327,7 +4327,7 @@ void func_80808470_chdiggerboss(Actor* arg0, s32 arg1) {
 	if (func_808021E8_chdiggerboss(arg0, 0xB) == 0)
 	{
 		func_80802878_chdiggerboss(arg0, 3, 1);
-		func_80803660_chdiggerboss(arg0, 0x172D, 0x10E);
+		func_80803660_chdiggerboss(arg0, ASSET_172D_DIALOG_GRUNTY_HAG_1_WINKYBUNION, 0x10E);
 		temp_s1->unkCC = 1;
 		return;
 	}
@@ -4399,7 +4399,7 @@ void func_808086E8_chdiggerboss(Actor *boss, Unk80132ED0 *other)
         func_80109FE8(boss, 0);
         func_80803BE8_chdiggerboss(boss, 0x41, 0xD);
         func_80802878_chdiggerboss(boss, 3, 1);
-        func_80803660_chdiggerboss(boss, 0x1735, 0x14C);
+        func_80803660_chdiggerboss(boss, ASSET_1735_DIALOG_GRUNTY_HAG_1_DROPPED_SPELL, 0x14C);
         func_800F7B9C(func_80802248_chdiggerboss(boss), 0x63);
         event_sendToActorByMarker(data->unkD4, 0x9B,
                       (s32) (boss->position[1] + 200.0f));

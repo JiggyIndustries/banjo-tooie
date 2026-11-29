@@ -15,7 +15,7 @@ void func_80800000_chfactorybtwmdoor(Actor* arg0);
 s16 D_80800320_chfactorybtwmdoor[6] = {19, 1320, 10, 192, 0, 0};
 s16 D_8080032C_chfactorybtwmdoor[6] = {19, 1184, 10, 153, 0, 0};
 s16 D_80800338_chfactorybtwmdoor[6] = {19, 1230, 22, 32000, 0, 0};
-ActorData D_80800344_chfactorybtwmdoor = {286, 1015, 0x70C, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, actor_draw,
+ActorData D_80800344_chfactorybtwmdoor = {286, 1015, ASSET_70C_MODEL_GI_WASHING_MACHINE_DOOR, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 3073}}, NULL, NULL, 0, 0, func_80800000_chfactorybtwmdoor,
     actor_new, {{-32760, 1042}}, NULL, NULL};
 
@@ -38,14 +38,14 @@ void func_80800068_chfactorybtwmdoor(Actor* arg0)
                 if (func_8010C500(arg0) && arg0->unk58 != 3.0f) {
                     if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_WASHINGMACHINE)) {
                         if (!arg0->unk74_30) {
-                            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1336, 7, arg0->position, 0xA3);
+                            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1336_DIALOG_MR_TANNOY_WASHING_MACHINE_DOOR_GRANTED, 7, arg0->position, 0xA3);
                             arg0->unk74_30 = TRUE;
                             _chmrtannoy_entrypoint_0();
                         }
                         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800338_chfactorybtwmdoor);
                         func_80101FDC(arg0, 2);
                     } else if (!arg0->unk74_29) {
-                        _subaddiedialog_entrypoint_11(arg0->unk0, 0x1335, 7, arg0->position, 0xA3);
+                        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1335_DIALOG_MR_TANNOY_WASHING_MACHINE_DOOR_DENIED, 7, arg0->position, 0xA3);
                         arg0->unk74_29 = TRUE;
                         _chmrtannoy_entrypoint_0();
                     }

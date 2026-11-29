@@ -235,49 +235,49 @@ void func_80805878_chquiz(Actor *actor);
 void func_808053BC_chquiz(Actor *actor);
 
 ActorAnimation D_80806D00_chquiz[16] = {
-    {0.0f, 0, 0},         {6.0f, 0x3B7, 0x09}, {1.0f, 0x3B8, 0x4A}, {6.0f, 0x3B7, 0x09},
-    {6.0f, 0x3B7, 0x09},  {0.9f, 0x3B5, 0x4A}, {6.0f, 0x3B7, 0x09}, {6.0f, 0x3B7, 0x09},
-    {6.0f, 0x3B7, 0x09},  {1.3f, 0x3B9, 0x4A}, {6.0f, 0x3B7, 0x09}, {1.0f, 0x3B8, 0x4A},
-    {0.5f, 0x3BA, 0x4A},  {0.1f, 0x3BB, 0x49}, {1.0f, 0x3B8, 0x4A}, {6.0f, 0x3B7, 0x09},
+    {0.0f, 0, 0},         {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09}, {1.0f, ASSET_3B8_ANIM_QUIZ_BLOBBELDA_HAPPY, 0x4A}, {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09},
+    {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09},  {0.9f, ASSET_3B5_ANIM_QUIZ_BLOBBELDA_BUZZ, 0x4A}, {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09}, {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09},
+    {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09},  {1.3f, ASSET_3B9_ANIM_QUIZ_BLOBBELDA_SAD, 0x4A}, {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09}, {1.0f, ASSET_3B8_ANIM_QUIZ_BLOBBELDA_HAPPY, 0x4A},
+    {0.5f, ASSET_3BA_ANIM_QUIZ_BLOBBELDA_LOSE, 0x4A},  {0.1f, ASSET_3BB_ANIM_QUIZ_BLOBBELDA_PUNISHED, 0x49}, {1.0f, ASSET_3B8_ANIM_QUIZ_BLOBBELDA_HAPPY, 0x4A}, {6.0f, ASSET_3B7_ANIM_QUIZ_BLOBBELDA_IDLE, 0x09},
 };
 ActorAnimation D_80806D80_chquiz[16] = {
-    {0.0f, 0, 0},         {7.29f, 0x4BA, 0x09}, {1.67f, 0x4BC, 0x4A}, {7.29f, 0x4BA, 0x09},
-    {7.29f, 0x4BA, 0x09}, {0.95f, 0x4BB, 0x4A}, {7.29f, 0x4BA, 0x09}, {7.29f, 0x4BA, 0x09},
-    {7.29f, 0x4BA, 0x09}, {3.52f, 0x4BD, 0x4A}, {7.29f, 0x4BA, 0x09}, {1.67f, 0x4BC, 0x4A},
-    {2.48f, 0x4BE, 0x4A}, {0.5f, 0x4BF, 0x49},  {1.67f, 0x4BC, 0x4A}, {7.29f, 0x4BA, 0x09},
+    {0.0f, 0, 0},         {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09}, {1.67f, ASSET_4BC_ANIM_QUIZ_MINGELLA_UNKNOWN, 0x4A}, {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09},
+    {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09}, {0.95f, ASSET_4BB_ANIM_QUIZ_MINGELLA_BUZZ, 0x4A}, {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09}, {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09},
+    {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09}, {3.52f, ASSET_4BD_ANIM_QUIZ_MINGELLA_ANSWER_WRONG, 0x4A}, {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09}, {1.67f, ASSET_4BC_ANIM_QUIZ_MINGELLA_UNKNOWN, 0x4A},
+    {2.48f, ASSET_4BE_ANIM_QUIZ_MINGELLA_LOSE, 0x4A}, {0.5f, ASSET_4BF_ANIM_QUIZ_MINGELLA_PUNISHED, 0x49},  {1.67f, ASSET_4BC_ANIM_QUIZ_MINGELLA_UNKNOWN, 0x4A}, {7.29f, ASSET_4BA_ANIM_QUIZ_MINGELLA_IDLE, 0x09},
 };
 ActorAnimation D_80806E00_chquiz[16] = {
-    {0.0f, 0, 0},         {9.0f, 0x3B0, 0x09}, {1.1f, 0x3B1, 0x4A}, {9.0f, 0x3B0, 0x09},
-    {9.0f, 0x3B0, 0x09},  {1.0f, 0x3AE, 0x4A}, {9.0f, 0x3B0, 0x09}, {9.0f, 0x3B0, 0x09},
-    {9.0f, 0x3B0, 0x09},  {1.4f, 0x3B2, 0x4A}, {9.0f, 0x3B0, 0x09}, {1.1f, 0x3B1, 0x4A},
-    {0.4f, 0x3B3, 0x4A},  {0.1f, 0x3B4, 0x49}, {1.1f, 0x3B1, 0x4A}, {9.0f, 0x3B0, 0x09},
+    {0.0f, 0, 0},         {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09}, {1.1f, ASSET_3B1_ANIM_QUIZ_BANJO_HAPPY, 0x4A}, {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09},
+    {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09},  {1.0f, ASSET_3AE_ANIM_QUIZ_BANJO_BUZZ, 0x4A}, {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09}, {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09},
+    {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09},  {1.4f, ASSET_3B2_ANIM_QUIZ_BANJO_SAD, 0x4A}, {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09}, {1.1f, ASSET_3B1_ANIM_QUIZ_BANJO_HAPPY, 0x4A},
+    {0.4f, ASSET_3B3_ANIM_QUIZ_BANJO_LOSE, 0x4A},  {0.1f, ASSET_3B4_ANIM_QUIZ_BANJO_PUNISHED, 0x49}, {1.1f, ASSET_3B1_ANIM_QUIZ_BANJO_HAPPY, 0x4A}, {9.0f, ASSET_3B0_ANIM_QUIZ_BANJO_IDLE, 0x09},
 };
 ActorAnimation D_80806E80_chquiz[16] = {
-    {0.0f, 0, 0},         {8.0f, 0x3BE, 0x09}, {1.0f, 0x3BF, 0x4A}, {8.0f, 0x3BE, 0x09},
-    {8.0f, 0x3BE, 0x09},  {0.9f, 0x3BC, 0x4A}, {8.0f, 0x3BE, 0x09}, {8.0f, 0x3BE, 0x09},
-    {8.0f, 0x3BE, 0x09},  {1.3f, 0x3C0, 0x4A}, {8.0f, 0x3BE, 0x09}, {1.0f, 0x3BF, 0x4A},
-    {0.4f, 0x3C1, 0x4A},  {0.1f, 0x3C2, 0x49}, {1.0f, 0x3BF, 0x4A}, {8.0f, 0x3BE, 0x09},
+    {0.0f, 0, 0},         {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09}, {1.0f, ASSET_3BF_ANIM_QUIZ_JAMJARS_HAPPY, 0x4A}, {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09},
+    {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09},  {0.9f, ASSET_3BC_ANIM_QUIZ_JAMJARS_BUZZ, 0x4A}, {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09}, {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09},
+    {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09},  {1.3f, ASSET_3C0_ANIM_QUIZ_JAMJARS_SAD, 0x4A}, {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09}, {1.0f, ASSET_3BF_ANIM_QUIZ_JAMJARS_HAPPY, 0x4A},
+    {0.4f, ASSET_3C1_ANIM_QUIZ_JAMJARS_LOSE, 0x4A},  {0.1f, ASSET_3C2_ANIM_QUIZ_JAMJARS_PUNISHED, 0x49}, {1.0f, ASSET_3BF_ANIM_QUIZ_JAMJARS_HAPPY, 0x4A}, {8.0f, ASSET_3BE_ANIM_QUIZ_JAMJARS_IDLE, 0x09},
 };
 ActorAnimation D_80806F00_chquiz[16] = {
-    {0.0f, 0, 0},         {8.0f, 0x3C3, 0x09}, {1.0f, 0x3C6, 0x4A}, {8.0f, 0x3C3, 0x09},
-    {8.0f, 0x3C3, 0x09},  {0.9f, 0x3C4, 0x4A}, {8.0f, 0x3C3, 0x09}, {8.0f, 0x3C3, 0x09},
-    {8.0f, 0x3C3, 0x09},  {1.3f, 0x3C5, 0x4A}, {8.0f, 0x3C3, 0x09}, {1.0f, 0x3C6, 0x4A},
-    {0.4f, 0x3C7, 0x4A},  {0.1f, 0x3C8, 0x49}, {1.0f, 0x3C6, 0x4A}, {8.0f, 0x3C3, 0x09},
+    {0.0f, 0, 0},         {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09}, {1.0f, ASSET_3C6_ANIM_QUIZ_MUMBO_HAPPY, 0x4A}, {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09},
+    {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09},  {0.9f, ASSET_3C4_ANIM_QUIZ_MUMBO_BUZZ, 0x4A}, {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09}, {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09},
+    {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09},  {1.3f, ASSET_3C5_ANIM_QUIZ_MUMBO_SAD, 0x4A}, {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09}, {1.0f, ASSET_3C6_ANIM_QUIZ_MUMBO_HAPPY, 0x4A},
+    {0.4f, ASSET_3C7_ANIM_QUIZ_MUMBO_LOSE, 0x4A},  {0.1f, ASSET_3C8_ANIM_QUIZ_MUMBO_PUNISHED, 0x49}, {1.0f, ASSET_3C6_ANIM_QUIZ_MUMBO_HAPPY, 0x4A}, {8.0f, ASSET_3C3_ANIM_QUIZ_MUMBO_IDLE, 0x09},
 };
 ActorAnimation D_80806F80_chquiz[16] = {
-    {0.0f, 0, 0},         {8.0f, 0x20D, 0x09}, {1.0f, 0x210, 0x4A}, {8.0f, 0x20D, 0x09},
-    {8.0f, 0x20D, 0x09},  {0.9f, 0x20E, 0x4A}, {8.0f, 0x20D, 0x09}, {8.0f, 0x20D, 0x09},
-    {8.0f, 0x20D, 0x09},  {1.3f, 0x20F, 0x4A}, {8.0f, 0x20D, 0x09}, {1.0f, 0x210, 0x4A},
-    {0.4f, 0x211, 0x4A},  {0.1f, 0x215, 0x49}, {1.0f, 0x210, 0x4A}, {8.0f, 0x20D, 0x09},
+    {0.0f, 0, 0},         {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09}, {1.0f, ASSET_210_ANIM_WUMBA_QUIZ_UNKNOWN, 0x4A}, {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09},
+    {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09},  {0.9f, ASSET_20E_ANIM_WUMBA_QUIZ_BUZZ, 0x4A}, {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09}, {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09},
+    {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09},  {1.3f, ASSET_20F_ANIM_WUMBA_QUIZ_UNKNOWN, 0x4A}, {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09}, {1.0f, ASSET_210_ANIM_WUMBA_QUIZ_UNKNOWN, 0x4A},
+    {0.4f, ASSET_211_ANIM_WUMBA_QUIZ_LOSE, 0x4A},  {0.1f, ASSET_215_ANIM_WUMBA_QUIZ_PUNISHED, 0x49}, {1.0f, ASSET_210_ANIM_WUMBA_QUIZ_UNKNOWN, 0x4A}, {8.0f, ASSET_20D_ANIM_WUMBA_QUIZ_IDLE, 0x09},
 };
 QuizRecord1351 D_80807000_chquiz[7] = {
-        0x8BB, 0.3f,   0x91B, 0.31f, D_80806D80_chquiz, 0.3f,
-        0x8BD, 1.0f,   0x91D, 1.2f,  D_80806D00_chquiz, 0.3f,
-        0x62A, 1.0f,   0x91D, 1.0f,  D_80806E00_chquiz, 0.3f,
-        0x665, 0.5f,   0x933, 0.5f,  D_80806F00_chquiz, 0.3f,
-        0x7D6, 0.575f, 0x91E, 1.15f, D_80806E80_chquiz, 0.3f,
-        0x62B, 1.0f,   0x91D, 1.0f,  D_80806E00_chquiz, 0.3f,
-        0x675, 0.08f,  0x934, 0.08f, D_80806F80_chquiz, 0.3f};
+        ASSET_8BB_MODEL_CS_MINGELLA, 0.3f,   ASSET_91B_MODEL_TOWER_OF_TRAGEDY_BUZZER_MINGELLA, 0.31f, D_80806D80_chquiz, 0.3f,
+        ASSET_8BD_MODEL_CS_BLOBBELDA, 1.0f,   ASSET_91D_MODEL_TOWER_OF_TRAGEDY_BUZZER, 1.2f,  D_80806D00_chquiz, 0.3f,
+        ASSET_62A_MODEL_BANJO_KAZOOIE_HIGH_POLY, 1.0f,   ASSET_91D_MODEL_TOWER_OF_TRAGEDY_BUZZER, 1.0f,  D_80806E00_chquiz, 0.3f,
+        ASSET_665_MODEL_MUMBO, 0.5f,   ASSET_933_MODEL_TOWER_OF_TRAGEDY_BUZZER_MUMBO, 0.5f,  D_80806F00_chquiz, 0.3f,
+        ASSET_7D6_MODEL_JAMJARS, 0.575f, ASSET_91E_MODEL_TOWER_OF_TRAGEDY_BUZZER_JAMJARS, 1.15f, D_80806E80_chquiz, 0.3f,
+        ASSET_62B_MODEL_BANJO_KAZOOIE_LOW_POLY, 1.0f,   ASSET_91D_MODEL_TOWER_OF_TRAGEDY_BUZZER, 1.0f,  D_80806E00_chquiz, 0.3f,
+        ASSET_675_MODEL_WUMBA, 0.08f,  ASSET_934_MODEL_TOWER_OF_TRAGEDY_BUZZER_WUMBA, 0.08f, D_80806F80_chquiz, 0.3f};
 s16 D_808070A8_chquiz[4] = {157, 159, 77, -1};
 s16 D_808070B0_chquiz[4] = {60, 60, 60, 0};
 QuizOptions32 D_808070B8_chquiz = {0x0, 0x0, 0x0};
@@ -301,18 +301,18 @@ QuizEnt D_808070E4_chquiz[38] = {
 // Points, from index 0x63.
 s8 D_80807214_chquiz[8] = {-2, -1, 2, 1, -2, -1, 0, 0};
 ActorAnimation D_8080721C_chquiz[4] = {
-    {0.0f, 0, 0}, {2.0f, 0x596, 0x09}, {0.8f, 0x597, 0x4A}, {0.8f, 0x597, 0x84},
+    {0.0f, 0, 0}, {2.0f, ASSET_596_ANIM_TOWER_OF_TRAGEDY_PUNISHMENT_PROP_IDLE, 0x09}, {0.8f, ASSET_597_ANIM_TOWER_OF_TRAGEDY_PUNISHMENT_PROP_FALL, 0x4A}, {0.8f, ASSET_597_ANIM_TOWER_OF_TRAGEDY_PUNISHMENT_PROP_FALL, 0x84},
 };
 s16 D_8080723C_chquiz[28] = {
-    29, 2525, 43, 716, 870, 21, 0, 153, 34, 384, 512, 1152, 1536, 25, 0, 7, 45, 50, 100, 32, -22617,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 716, 870, 21, 0, 153, 34, 384, 512, 1152, 1536, 25, 0, 7, 45, 50, 100, 32, -22617,
     -22592, 11, 150, 150, 5, -5, 0
 };
 s16 D_80807274_chquiz[36] = {
-    29, 1657, 27, -800, -700, 46, 0, 0, 700, 60, 359, 800, 11, 100, 200, 5, -5, 22, 1024, 39, 300,
+    29, ASSET_679_MODEL_KICKBALL_PIECE, 27, -800, -700, 46, 0, 0, 700, 60, 359, 800, 11, 100, 200, 5, -5, 22, 1024, 39, 300,
     300, 600, 600, 34, 128, 128, 128, 128, 21, 0, 230, 43, 512, 768, 0
 };
 s16 D_808072BC_chquiz[8] = {19, 1669, 10, 281, 22, 32000, 0, 0};
-ActorData D_808072CC_chquiz = {344, 1324, 0x99A, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, actor_draw,
+ActorData D_808072CC_chquiz = {344, 1324, ASSET_99A_MODEL_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{8320, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 17538}}, NULL, NULL};
 f32 D_80807314_chquiz[2] = {120.0f, 200.0f};
@@ -322,20 +322,20 @@ ActorData D_80807334_chquiz = {344, 1321, 0, 1, NULL, func_80802664_chquiz, func
     0.0f, 0, 0, {{0, 360}}, func_808029A4_chquiz, func_80108ED0, 4, 0, func_80802628_chquiz,
     actor_new, {{-32764, 1026}}, func_80802A2C_chquiz, NULL};
 ActorAnimation D_8080737C_chquiz[5] = {
-    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
+    {0.0f, 0, 0}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x4A}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44},
 };
 ActorAnimation D_808073A4_chquiz[5] = {
-    {0.0f, 0, 0}, {0.95f, 0x4C0, 0x44}, {0.95f, 0x4C0, 0x4A}, {0.95f, 0x4C0, 0x44}, {0.95f, 0x4C0, 0x44},
+    {0.0f, 0, 0}, {0.95f, ASSET_4C0_ANIM_TOWER_OF_TRAGEDY_BUZZER_MINGELLA_BUZZ, 0x44}, {0.95f, ASSET_4C0_ANIM_TOWER_OF_TRAGEDY_BUZZER_MINGELLA_BUZZ, 0x4A}, {0.95f, ASSET_4C0_ANIM_TOWER_OF_TRAGEDY_BUZZER_MINGELLA_BUZZ, 0x44}, {0.95f, ASSET_4C0_ANIM_TOWER_OF_TRAGEDY_BUZZER_MINGELLA_BUZZ, 0x44},
 };
 ActorAnimation D_808073CC_chquiz[10] = {
-    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
-    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
+    {0.0f, 0, 0}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x4A}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44},
+    {0.0f, 0, 0}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x4A}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44},
 };
 ActorAnimation D_8080741C_chquiz[5] = {
-    {0.0f, 0, 0}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x4A}, {0.95f, 0x3AF, 0x44}, {0.95f, 0x3AF, 0x44},
+    {0.0f, 0, 0}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x4A}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44}, {0.95f, ASSET_3AF_ANIM_QUIZ_PODIUM_BUZZ, 0x44},
 };
 ActorAnimation D_80807444_chquiz[5] = {
-    {0.0f, 0, 0}, {0.95f, 0x216, 0x44}, {0.95f, 0x216, 0x4A}, {0.95f, 0x216, 0x44}, {0.95f, 0x216, 0x44},
+    {0.0f, 0, 0}, {0.95f, ASSET_216_ANIM_TOWER_OF_TRAGEDY_BUZZER_WUMBA_BUZZ, 0x44}, {0.95f, ASSET_216_ANIM_TOWER_OF_TRAGEDY_BUZZER_WUMBA_BUZZ, 0x4A}, {0.95f, ASSET_216_ANIM_TOWER_OF_TRAGEDY_BUZZER_WUMBA_BUZZ, 0x44}, {0.95f, ASSET_216_ANIM_TOWER_OF_TRAGEDY_BUZZER_WUMBA_BUZZ, 0x44},
 };
 f32 D_8080746C_chquiz[2] = {100.0f, 250.0f};
 s32 D_80807474_chquiz[3] = {255, 200, 0};
@@ -344,12 +344,12 @@ ActorData D_80807480_chquiz = {344, 1323, 0, 1, NULL, func_80803470_chquiz, func
     {{-32764, 1026}}, func_80803588_chquiz, NULL};
 f32 D_808074C8_chquiz[2] = {120.0f, 250.0f};
 s32 D_808074D0_chquiz[3] = {255, 200, 150};
-ActorData D_808074DC_chquiz = {344, 1326, 0x9A2, 1, NULL, func_80803954_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0,
+ActorData D_808074DC_chquiz = {344, 1326, ASSET_9A2_MODEL_APPLAUSE_SIGN, 1, NULL, func_80803954_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     1026}}, func_808039D4_chquiz, NULL};
 ActorAnimation D_80807524_chquiz[7] = {
-    {0.0f, 0, 0},        {8.0f, 0x4C2, 0x09}, {1.6f, 0x4C4, 0x4A}, {1.6f, 0x4C3, 0x4A},
-    {9.5f, 0x4C5, 0x4A}, {1.3f, 0x4C6, 0x09}, {6.5f, 0x4C7, 0x0A},
+    {0.0f, 0, 0},        {8.0f, ASSET_4C2_ANIM_TOWER_OF_TRAGEDY_GRUNTY_IDLE, 0x09}, {1.6f, ASSET_4C4_ANIM_TOWER_OF_TRAGEDY_GRUNTY_ANSWER_WRONG, 0x4A}, {1.6f, ASSET_4C3_ANIM_TOWER_OF_TRAGEDY_GRUNTY_ANSWER_CORRECT, 0x4A},
+    {9.5f, ASSET_4C5_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN, 0x4A}, {1.3f, ASSET_4C6_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN, 0x09}, {6.5f, ASSET_4C7_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN, 0x0A},
 };
 f32 D_8080755C_chquiz[2] = {500.0f, 750.0f};
 s32 D_80807564_chquiz[3] = {0xFF, 0xC8, 0x0};
@@ -358,17 +358,17 @@ S24 D_80807580_chquiz = {{0.58f, 0.68f, 0.78f, 0.84f, 0.88f, -1.0f}};
 S24 D_80807598_chquiz = {{0.56f, 0.66f, 0.76f, 0.82f, 0.86f, -1.0f}};
 s16 D_808075B0_chquiz[8] = {19, 1380, 10, 256, 22, 32767, 0, 0};
 s16 D_808075C0_chquiz[22] = {
-    29, 2525, 25, 0, 14, 27, 200, 300, -25342, 34, 51, 51, 512, 1024, 21, 0, 76, 43, 384, 640, 0, 0
+    29, ASSET_9DD_SPRITE_SMOKE_1, 25, 0, 14, 27, 200, 300, -25342, 34, 51, 51, 512, 1024, 21, 0, 76, 43, 384, 640, 0, 0
 };
 s16 D_808075EC_chquiz[28] = {
-    29, 2510, 24, 0, 0, 3072, 3840, 11, 10, 30, -20, -30, 33, 0, 0, 180, 34, 256, 256, 409, 460, 21,
+    29, ASSET_9CE_SPRITE_FIRE, 24, 0, 0, 3072, 3840, 11, 10, 30, -20, -30, 33, 0, 0, 180, 34, 256, 256, 409, 460, 21,
     76, 192, 43, 25, 51, 0
 };
 s16 D_80807624_chquiz[14] = {19, 1244, 12, 0, 768, 204, 307, 22, 32767, 21, 256, 896, 384, 0};
 s16 D_80807640_chquiz[14] = {19, 1193, 12, 0, 768, 179, 281, 22, 32767, 21, 256, 1024, 256, 0};
 s16 D_8080765C_chquiz[14] = {19, 1542, 12, 0, 768, 179, 307, 22, 32767, 21, 128, 256, 128, 0};
 f32 D_80807678_chquiz[3] = {-1220.0f, 0.0f, 0.0f};
-ActorData D_80807684_chquiz = {344, 1320, 0x936, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
+ActorData D_80807684_chquiz = {344, 1320, ASSET_936_MODEL_TOWER_OF_TRAGEDY_GRUNTY, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
     0, 0, 0.0f, FLAG_441_CK_TOWER_OF_TRAGEDY_WON, 0, {{8192, 1320}}, func_80805878_chquiz, func_80108ED0, 0xD4,
     0, func_808053BC_chquiz, actor_new, {{-32768, 1026}}, func_808058F0_chquiz,
     NULL};
@@ -377,7 +377,7 @@ ActorData D_80807684_chquiz = {344, 1320, 0x936, 1, D_80807524_chquiz, func_8080
 s32 func_80800000_chquiz(s32 idx)
 {
     if (idx == 2) {
-        return bs_getDragonKazooieState() ? 0x838 : D_80807000_chquiz[idx].local_0;
+        return bs_getDragonKazooieState() ? ASSET_838_MODEL_BANJO_KAZOOIE_DRAGON_HIGH_POLY : D_80807000_chquiz[idx].local_0;
     }
     return D_80807000_chquiz[idx].local_0;
 }
@@ -1214,7 +1214,7 @@ void func_80801CC4_chquiz(Actor *actor)
     progress = func_80101F24(actor);
     ml_vec3f_copy(target, QUIZ2_DATA(actor)->unk10);
     switch (D_8080721C_chquiz[actor->unk70_10].anim_index) {
-        case 0x596:
+        case ASSET_596_ANIM_TOWER_OF_TRAGEDY_PUNISHMENT_PROP_IDLE:
             ml_vec3f_getVecFromYaw(offset, actor->rotation[1] - 90.0f,
                           ml_cos_deg(ml_map_f(progress, 0.0f, 1.0f, 0.0f, 360.0f)) * 30.0f);
             ml_vec3f_add(target, offset);
@@ -1223,7 +1223,7 @@ void func_80801CC4_chquiz(Actor *actor)
                           QUIZ2_DATA(actor)->unk10[1] + -80.0f,
                           QUIZ2_DATA(actor)->unk10[2]);
             break;
-        case 0x597:
+        case ASSET_597_ANIM_TOWER_OF_TRAGEDY_PUNISHMENT_PROP_FALL:
             if (progress < 0.65f) {
                 scale = ml_map_f(progress, 0.0f, 0.65f, 2.0f, 3.0f);
                 drop = ml_map_f(progress, 0.0f, 0.65f, 0.0f, 0.0f);
@@ -2086,13 +2086,13 @@ void func_80803BFC_chquiz(Actor *actor)
         f32 particle_pos[3];
         if (actor->unk64_16) {
             switch (D_80807524_chquiz[(actor)->unk70_10].anim_index) {
-                case 0x4C4:
+                case ASSET_4C4_ANIM_TOWER_OF_TRAGEDY_GRUNTY_ANSWER_WRONG:
                     if (func_80101DDC(actor) != 0) {
                         func_80102424(actor, 1);
                     }
                     break;
 
-                case 0x4C5:
+                case ASSET_4C5_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN:
                     unk_0 = *&D_80807570_chquiz;
                     _subaddieaudioquick_entrypoint_4(actor, actor->position, D_808075B0_chquiz,
                                                      unk_0.w);
@@ -2101,7 +2101,7 @@ void func_80803BFC_chquiz(Actor *actor)
                     }
                     break;
 
-                case 0x4C7:
+                case ASSET_4C7_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN:
                     unk_1 = *&D_80807580_chquiz;
                     unk_2 = *&D_80807598_chquiz;
                     progress = func_80101F24(actor);
@@ -2154,9 +2154,9 @@ void func_80803BFC_chquiz(Actor *actor)
                         func_80102424(actor, 1);
                     }
 
-                case 0x4C2:
+                case ASSET_4C2_ANIM_TOWER_OF_TRAGEDY_GRUNTY_IDLE:
 
-                case 0x4C3:
+                case ASSET_4C3_ANIM_TOWER_OF_TRAGEDY_GRUNTY_ANSWER_CORRECT:
 
                     break;
             }
@@ -2203,71 +2203,71 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 2:
-            func_80803B54_chquiz(actor, 0x1460, 4);
+            func_80803B54_chquiz(actor, ASSET_1460_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRO, 4);
             break;
 
         case 3:
-            func_80803B54_chquiz(actor, 0x1461, 4);
+            func_80803B54_chquiz(actor, ASSET_1461_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_RULES, 4);
             break;
 
         case 4:
-            func_80803B54_chquiz(actor, 0x1463, 4);
+            func_80803B54_chquiz(actor, ASSET_1463_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRODUCE_MINGELLA, 4);
             func_8080100C_chquiz(actor, unk_0, 0);
             break;
 
         case 5:
-            func_80803B54_chquiz(actor, 0x1465, 4);
+            func_80803B54_chquiz(actor, ASSET_1465_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRODUCE_BLOBBELDA, 4);
             func_8080100C_chquiz(actor, unk_0, 1);
             break;
 
         case 6:
-            func_80803B54_chquiz(actor, 0x1464, 4);
+            func_80803B54_chquiz(actor, ASSET_1464_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRODUCE_BANJO, 4);
             func_8080100C_chquiz(actor, unk_0, 2);
             break;
 
         case 7:
             if (flag_getValue(FLAG_584_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_1)) {
-                func_80803B54_chquiz(actor, 0x146A, 0x46);
+                func_80803B54_chquiz(actor, ASSET_146A_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_RETRY, 0x46);
             } else {
                 flag_setValueTrue(FLAG_584_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_1);
-                func_80803B54_chquiz(actor, 0x1466, 4);
+                func_80803B54_chquiz(actor, ASSET_1466_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1, 4);
             }
 
             func_80801724_chquiz(unk_0);
             func_8080100C_chquiz(actor, unk_0, 3);
             func_80102424(actor, 1);
             _suquiz_entrypoint_18(1);
-            _chintrotext_entrypoint_1(0x1A89, 0, 0, 2);
+            _chintrotext_entrypoint_1(ASSET_1A89_DIALOG_TOWER_OF_TRAGEDY_TITLE_TEXT, 0, 0, 2);
             break;
 
         case 8:
             if (flag_getValue(FLAG_585_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_2)) {
-                func_80803B54_chquiz(actor, 0x146B, 0x46);
+                func_80803B54_chquiz(actor, ASSET_146B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_RETRY, 0x46);
             } else {
                 flag_setValueTrue(FLAG_585_DIALOG_CK_TOWER_OF_TRAGEDY_ROUND_2);
-                func_80803B54_chquiz(actor, 0x1467, 4);
+                func_80803B54_chquiz(actor, ASSET_1467_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2, 4);
             }
 
             func_80801724_chquiz(unk_0);
             func_80102424(actor, 1);
             func_8080100C_chquiz(actor, unk_0, 4);
             _suquiz_entrypoint_18(2);
-            _chintrotext_entrypoint_1(0x1A89, 1, 0, 2);
+            _chintrotext_entrypoint_1(ASSET_1A89_DIALOG_TOWER_OF_TRAGEDY_TITLE_TEXT, 1, 0, 2);
             break;
 
         case 9:
             func_80102424(actor, 1);
-            func_80803B54_chquiz(actor, 0x1462, 4);
+            func_80803B54_chquiz(actor, ASSET_1462_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_RULES, 4);
             func_8080100C_chquiz(actor, unk_0, 6);
             _suquiz_entrypoint_18(3);
             break;
 
         case 10:
             if (flag_getValue(FLAG_586_DIALOG_CK_TOWER_OF_TRAGEDY_FINAL_ROUND)) {
-                func_80803B54_chquiz(actor, 0x146C, 0x46);
+                func_80803B54_chquiz(actor, ASSET_146C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_RETRY, 0x46);
             } else {
                 flag_setValueTrue(FLAG_586_DIALOG_CK_TOWER_OF_TRAGEDY_FINAL_ROUND);
-                func_80803B54_chquiz(actor, 0x1468, 4);
+                func_80803B54_chquiz(actor, ASSET_1468_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND, 4);
             }
 
             func_80801724_chquiz(unk_0);
@@ -2276,7 +2276,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_8080100C_chquiz(actor, unk_0,
                                  QUIZ_DATA(actor)->unk1C == 9 ? 5 : 6);
             _suquiz_entrypoint_18(3);
-            _chintrotext_entrypoint_1(0x1A89, 2, 0, 2);
+            _chintrotext_entrypoint_1(ASSET_1A89_DIALOG_TOWER_OF_TRAGEDY_TITLE_TEXT, 2, 0, 2);
             break;
 
         case 11:
@@ -2298,7 +2298,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
                     return;
                 case 1:
                     func_8080100C_chquiz(actor, unk_0, 8);
-                    func_80803B54_chquiz(actor, rand_iBounded(0x14A1, 0x14A4), 0x46);
+                    func_80803B54_chquiz(actor, rand_iBounded(ASSET_14A1_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SCENE_QUESTION_1, ASSET_14A3_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SCENE_QUESTION_3 + 1), 0x46);
             }
             break;
 
@@ -2343,10 +2343,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_8080100C_chquiz(actor, unk_0, 0xD);
 
             if (_suquiz_entrypoint_4() == 2) {
-                func_80803B54_chquiz(actor, rand_iBounded(0x1485, 0x148B), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_1485_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_1, ASSET_148A_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_6 + 1), 0x46);
                 func_8080034C_chquiz(actor, 0);
             } else {
-                func_80803B54_chquiz(actor, rand_iBounded(0x1479, 0x147F), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_1479_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_1, ASSET_147E_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_6 + 1), 0x46);
             }
 
             func_808008B0_chquiz(actor);
@@ -2357,9 +2357,9 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_8080100C_chquiz(actor, unk_0, 0xB);
 
             if (_suquiz_entrypoint_4() == 2) {
-                func_80803B54_chquiz(actor, rand_iBounded(0x14B0, 0x14B6), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_14B0_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_1, ASSET_14B5_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_6 + 1), 0x46);
             } else {
-                func_80803B54_chquiz(actor, rand_iBounded(0x14AA, 0x14B0), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_14AA_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_1, ASSET_14AF_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_6 + 1), 0x46);
             }
             func_808008B0_chquiz(actor);
             func_80801760_chquiz(unk_0, 0x67, _suquiz_entrypoint_6());
@@ -2401,9 +2401,9 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_800FC660(0xF);
 
             if (_suquiz_entrypoint_4() == 2) {
-                func_80803B54_chquiz(actor, rand_iBounded(0x14B6, 0x14BC), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_14B6_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_SECOND_GUESS_WRONG_1, ASSET_14BB_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_SECOND_GUESS_WRONG_6 + 1), 0x46);
             } else {
-                func_80803B54_chquiz(actor, rand_iBounded(0x147F, 0x1485), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_147F_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_1, ASSET_1484_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_6 + 1), 0x46);
             }
 
             func_808008B0_chquiz(actor);
@@ -2413,7 +2413,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
 
         case 20:
             func_8080100C_chquiz(actor, unk_0, 0xB);
-            func_80803B54_chquiz(actor, rand_iBounded(0x14DA, 0x14E0), 0x46);
+            func_80803B54_chquiz(actor, rand_iBounded(ASSET_14DA_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_1, ASSET_14DF_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_6 + 1), 0x46);
             func_808008B0_chquiz(actor);
             func_80801760_chquiz(unk_0, 0x68, _suquiz_entrypoint_6());
             func_8080034C_chquiz(actor, 0);
@@ -2423,16 +2423,16 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_8080100C_chquiz(actor, unk_0, 0xC);
 
             if (_suquiz_entrypoint_4() == 2) {
-                func_80803B54_chquiz(actor, rand_iBounded(0x14BC, 0x14C2), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_14BC_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_1, ASSET_14C1_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_6 + 1), 0x46);
             } else {
-                func_80803B54_chquiz(actor, rand_iBounded(0x146D, 0x1473), 0x46);
+                func_80803B54_chquiz(actor, rand_iBounded(ASSET_146D_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_1, ASSET_1472_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_6 + 1), 0x46);
             }
             func_8080034C_chquiz(actor, 0);
             break;
 
         case 21:
             func_8080100C_chquiz(actor, unk_0, 0x11);
-            func_80803B54_chquiz(actor, rand_iBounded(0x149A, 0x14A0), 0x46);
+            func_80803B54_chquiz(actor, rand_iBounded(ASSET_149A_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_1, ASSET_149F_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_6 + 1), 0x46);
             func_8080034C_chquiz(actor, 0);
             break;
 
@@ -2441,7 +2441,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_800FC660(0xE);
             func_808008B0_chquiz(actor);
             func_8080100C_chquiz(actor, unk_0, 0xF);
-            func_80803B54_chquiz(actor, rand_iBounded(0x1473, 0x1479), 0x46);
+            func_80803B54_chquiz(actor, rand_iBounded(ASSET_1473_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_1, ASSET_1478_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_6 + 1), 0x46);
             func_8080034C_chquiz(actor, 0);
             func_80801760_chquiz(unk_0, 0x65, _suquiz_entrypoint_6());
             break;
@@ -2451,7 +2451,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_800FC660(0xE);
             func_808008B0_chquiz(actor);
             func_8080100C_chquiz(actor, unk_0, 0x10);
-            func_80803B54_chquiz(actor, rand_iBounded(0x14A4, 0x14AA), 0x46);
+            func_80803B54_chquiz(actor, rand_iBounded(ASSET_14A4_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_1, ASSET_14A9_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_6 + 1), 0x46);
             func_8080034C_chquiz(actor, 0);
             func_80801760_chquiz(unk_0, 0x66, _suquiz_entrypoint_6());
             break;
@@ -2479,10 +2479,10 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             if (_suquiz_entrypoint_4() == 2) {
                 func_80804170_chquiz(actor, 0x1F);
                 if (func_80801784_chquiz(unk_0, 2) < 0xF) {
-                    text_id = 0x1491;
+                    text_id = ASSET_1491_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_LOSE;
                 } else {
                     func_808014F8_chquiz(1, 1);
-                    text_id = 0x1492;
+                    text_id = ASSET_1492_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_WIN;
                 }
                 func_80803B54_chquiz(actor, text_id, 0x4E);
                 actor->unk6C_0 = 2;
@@ -2493,16 +2493,16 @@ void func_80804170_chquiz(Actor *actor, s32 state)
                 actor->unk6C_0 = candidates[0];
                 switch (actor->unk6C_0) {
                     case 1:
-                        text_id = _suquiz_entrypoint_4() == 0 ? 0x148D : 0x1490;
+                        text_id = _suquiz_entrypoint_4() == 0 ? ASSET_148D_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_BLOBBELDA_OUT : ASSET_1490_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_BLOBBELDA_OUT;
                         break;
                     case 0:
-                        text_id = _suquiz_entrypoint_4() == 0 ? 0x148B : 0x148E;
+                        text_id = _suquiz_entrypoint_4() == 0 ? ASSET_148B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_MINGELLA_OUT : ASSET_148E_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_MINGELLA_OUT;
                         break;
                     case 2:
-                        text_id = _suquiz_entrypoint_4() == 0 ? 0x148C : 0x148F;
+                        text_id = _suquiz_entrypoint_4() == 0 ? ASSET_148C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_BANJO_OUT : ASSET_148F_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_BANJO_OUT;
                 }
             } else {
-                text_id = _suquiz_entrypoint_4() == 0 ? 0x14C7 : 0x14C8;
+                text_id = _suquiz_entrypoint_4() == 0 ? ASSET_14C7_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_DRAW : ASSET_14C8_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_DRAW;
                 actor->unk6C_0 = candidates[rand_iBounded(0, candidate_count)];
             }
             func_80803B54_chquiz(actor, text_id, 0x46);
@@ -2547,7 +2547,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
 
             func_80801058_chquiz(actor, unk_0, 1.5f, 0, 9, 1);
 
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x14A0, 0xC,
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_14A0_DIALOG_BANJO_CK_TOWER_OF_TRAGEDY_WON, 0xC,
                                           actor->position, 0xC);
             break;
 
@@ -2575,83 +2575,83 @@ void func_80804170_chquiz(Actor *actor, s32 state)
         case 38:
             _suquiz_entrypoint_18(1);
             func_8080100C_chquiz(actor, unk_0, 0x21);
-            func_80803B54_chquiz(actor, 0x14CC, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14CC_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_1_INTRO, 0x46);
             break;
 
         case 39:
             _suquiz_entrypoint_18(2);
             func_8080100C_chquiz(actor, unk_0, 0x22);
-            func_80803B54_chquiz(actor, 0x14CD, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14CD_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_2_INTRO, 0x46);
             break;
 
         case 40:
             _suquiz_entrypoint_18(3);
             func_8080100C_chquiz(actor, unk_0, 0x23);
-            func_80803B54_chquiz(actor, 0x14CE, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14CE_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_FINAL_ROUND_INTRO, 0x46);
             break;
 
         case 41:
             func_80801724_chquiz(unk_0);
             func_8080100C_chquiz(actor, unk_0, 3);
-            func_80803B54_chquiz(actor, 0x14D3, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14D3_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_1_START, 0x46);
             break;
 
         case 42:
             func_80801724_chquiz(unk_0);
             func_8080100C_chquiz(actor, unk_0, 3);
-            func_80803B54_chquiz(actor, 0x14D4, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14D4_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_2_START, 0x46);
             break;
 
         case 43:
             func_80801724_chquiz(unk_0);
             func_8080100C_chquiz(actor, unk_0, 3);
-            func_80803B54_chquiz(actor, 0x14D5, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14D5_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_FINAL_ROUND_START, 0x46);
             break;
 
         case 44:
             func_8080100C_chquiz(actor, unk_0, 0x24);
-            func_80803B54_chquiz(actor, 0x14CF, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14CF_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_WIN, 0x46);
             break;
 
         case 45:
             func_8080100C_chquiz(actor, unk_0, 0x25);
-            func_80803B54_chquiz(actor, 0x14D0, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14D0_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_LOSE, 0x46);
             break;
 
         case 46:
             func_8080100C_chquiz(actor, unk_0, 0x1A);
-            func_80803B54_chquiz(actor, 0x1469, 0x46);
+            func_80803B54_chquiz(actor, ASSET_1469_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRO, 0x46);
             break;
 
         case 47:
             func_8080100C_chquiz(actor, unk_0, 0x1B);
-            func_80803B54_chquiz(actor, 0x14D6, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14D6_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_RULES, 0x46);
             break;
 
         case 48:
             func_8080100C_chquiz(actor, unk_0, 0x1C);
-            func_80803B54_chquiz(actor, 0x14C2, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14C2_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_MUMBO, 0x46);
             break;
 
         case 49:
             func_8080100C_chquiz(actor, unk_0, 0x1D);
-            func_80803B54_chquiz(actor, 0x14C3, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14C3_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_JAMJARS, 0x46);
             break;
 
         case 50:
             func_8080100C_chquiz(actor, unk_0, 0x1E);
-            func_80803B54_chquiz(actor, 0x14C4, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14C4_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_BANJO, 0x46);
             break;
 
         case 51:
             func_8080100C_chquiz(actor, unk_0, 0x1F);
-            func_80803B54_chquiz(actor, 0x14C5, 0x46);
+            func_80803B54_chquiz(actor, ASSET_14C5_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_HUMBA, 0x46);
             break;
 
         case 52:
             func_8080100C_chquiz(actor, unk_0, 0x1B);
             func_80803B54_chquiz(
-                actor, (f32) _gcstatusDll_entrypoint_17() == 0.0f ? 0x14C6 : 0x14D9, 0x46);
+                actor, (f32) _gcstatusDll_entrypoint_17() == 0.0f ? ASSET_14C6_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_SCORE_GOAL : ASSET_14D9_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_GOAL, 0x46);
             break;
 
         case 53: {
@@ -2664,14 +2664,14 @@ void func_80804170_chquiz(Actor *actor, s32 state)
                 candidate_count = func_80801A54_chquiz(unk_0, candidates);
                 if (candidate_count == 1) {
                     actor->unk6C_0 = candidates[0];
-                    text_id = 0x1493;
+                    text_id = ASSET_1493_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_UP_WINNER;
                 } else {
-                    text_id = 0x1495;
+                    text_id = ASSET_1495_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_UP_DRAW;
                     actor->unk6C_0 = candidates[rand_iBounded(0, candidate_count)];
                 }
             } else {
                 actor->unk6C_0 = func_80801C08_chquiz(unk_0, _gcstatusDll_entrypoint_18());
-                text_id = 0x1494;
+                text_id = ASSET_1494_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_SCORE_REACHED;
             }
             func_80801758_chquiz(unk_0, actor->unk6C_0);
             func_80803B54_chquiz(actor, text_id, 0x46);
@@ -2929,24 +2929,24 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 
         case 0x30:
             switch (arg_halves[0]) {
-                case 0x148B:
-                case 0x148C:
-                case 0x148D:
+                case ASSET_148B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_MINGELLA_OUT:
+                case ASSET_148C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_BANJO_OUT:
+                case ASSET_148D_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_BLOBBELDA_OUT:
                     return func_80801B7C_chquiz(quiz);
 
-                case 0x14C6:
+                case ASSET_14C6_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_SCORE_GOAL:
                     return _gcstatusDll_entrypoint_18();
 
-                case 0x14D9:
+                case ASSET_14D9_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_GOAL:
                     return _gcstatusDll_entrypoint_17();
-                case 0x1493:
+                case ASSET_1493_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_UP_WINNER:
                     if (((s16 *) &msg_arg)[1] != 0) {
                         return func_80801784_chquiz(quiz, actor->unk6C_0);
                     }
 
                     return _gcstatusDll_entrypoint_17();
 
-                case 0x1494:
+                case ASSET_1494_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_SCORE_REACHED:
                     return _gcstatusDll_entrypoint_18();
             }
             return 0;
@@ -3017,177 +3017,177 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 
         case 0x2E:
             switch (arg_halves[0]) {
-                case 0x1461:
+                case ASSET_1461_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_RULES:
                     func_80801470_chquiz(actor, quiz);
-                case 0x1460:
-                case 0x1463:
-                case 0x1465:
+                case ASSET_1460_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRO:
+                case ASSET_1463_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRODUCE_MINGELLA:
+                case ASSET_1465_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRODUCE_BLOBBELDA:
                     func_80804170_chquiz(actor, QUIZ_DATA(actor)->unk1C + 1);
                     return 1;
 
-                case 0x1464:
+                case ASSET_1464_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_INTRODUCE_BANJO:
                     func_808014F8_chquiz(0, 1);
                     func_80804170_chquiz(actor, 7);
                     return 1;
 
-                case 0x1466:
-                case 0x146A:
+                case ASSET_1466_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1:
+                case ASSET_146A_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_RETRY:
                     _suquiz_entrypoint_23();
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x1467:
-                case 0x146B:
+                case ASSET_1467_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2:
+                case ASSET_146B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_RETRY:
                     _suquiz_entrypoint_23();
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x1468:
-                case 0x146C:
+                case ASSET_1468_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND:
+                case ASSET_146C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_RETRY:
                     _suquiz_entrypoint_23();
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x1479:
-                case 0x147A:
-                case 0x147B:
-                case 0x147C:
-                case 0x147D:
-                case 0x147E:
+                case ASSET_1479_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_1:
+                case ASSET_147A_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_2:
+                case ASSET_147B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_3:
+                case ASSET_147C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_4:
+                case ASSET_147D_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_5:
+                case ASSET_147E_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_WRONG_6:
                     func_80804170_chquiz(actor, 0xE);
                     return 1;
 
-                case 0x147F:
-                case 0x1480:
-                case 0x1481:
-                case 0x1482:
-                case 0x1483:
-                case 0x1484:
+                case ASSET_147F_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_1:
+                case ASSET_1480_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_2:
+                case ASSET_1481_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_3:
+                case ASSET_1482_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_4:
+                case ASSET_1483_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_5:
+                case ASSET_1484_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_WRONG_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x1473:
-                case 0x1474:
-                case 0x1475:
-                case 0x1476:
-                case 0x1477:
-                case 0x1478:
+                case ASSET_1473_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_1:
+                case ASSET_1474_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_2:
+                case ASSET_1475_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_3:
+                case ASSET_1476_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_4:
+                case ASSET_1477_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_5:
+                case ASSET_1478_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ANSWER_CORRECT_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x14A4:
-                case 0x14A5:
-                case 0x14A6:
-                case 0x14A7:
-                case 0x14A8:
-                case 0x14A9:
+                case ASSET_14A4_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_1:
+                case ASSET_14A5_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_2:
+                case ASSET_14A6_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_3:
+                case ASSET_14A7_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_4:
+                case ASSET_14A8_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_5:
+                case ASSET_14A9_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_CORRECT_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x146D:
-                case 0x146E:
-                case 0x146F:
-                case 0x1470:
-                case 0x1471:
-                case 0x1472:
+                case ASSET_146D_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_1:
+                case ASSET_146E_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_2:
+                case ASSET_146F_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_3:
+                case ASSET_1470_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_4:
+                case ASSET_1471_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_5:
+                case ASSET_1472_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_BUZZ_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x14BC:
-                case 0x14BD:
-                case 0x14BE:
-                case 0x14BF:
-                case 0x14C0:
-                case 0x14C1:
+                case ASSET_14BC_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_1:
+                case ASSET_14BD_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_2:
+                case ASSET_14BE_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_3:
+                case ASSET_14BF_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_4:
+                case ASSET_14C0_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_5:
+                case ASSET_14C1_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_BUZZ_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x14A1:
-                case 0x14A2:
-                case 0x14A3:
+                case ASSET_14A1_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SCENE_QUESTION_1:
+                case ASSET_14A2_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SCENE_QUESTION_2:
+                case ASSET_14A3_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SCENE_QUESTION_3:
                     func_80804170_chquiz(actor, 0xC);
                     return 1;
 
-                case 0x14AA:
-                case 0x14AB:
-                case 0x14AC:
-                case 0x14AD:
-                case 0x14AE:
-                case 0x14AF:
+                case ASSET_14AA_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_1:
+                case ASSET_14AB_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_2:
+                case ASSET_14AC_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_3:
+                case ASSET_14AD_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_4:
+                case ASSET_14AE_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_5:
+                case ASSET_14AF_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_NO_ANSWER_6:
                     func_80804170_chquiz(actor, 0xE);
                     return 1;
 
-                case 0x14DA:
-                case 0x14DB:
-                case 0x14DC:
-                case 0x14DD:
-                case 0x14DE:
-                case 0x14DF:
+                case ASSET_14DA_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_1:
+                case ASSET_14DB_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_2:
+                case ASSET_14DC_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_3:
+                case ASSET_14DD_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_4:
+                case ASSET_14DE_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_5:
+                case ASSET_14DF_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_SECOND_GUESS_NO_ANSWER_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x14B0:
-                case 0x14B1:
-                case 0x14B2:
-                case 0x14B3:
-                case 0x14B4:
-                case 0x14B5:
+                case ASSET_14B0_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_1:
+                case ASSET_14B1_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_2:
+                case ASSET_14B2_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_3:
+                case ASSET_14B3_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_4:
+                case ASSET_14B4_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_5:
+                case ASSET_14B5_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_NO_ANSWER_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x148B:
-                case 0x148C:
-                case 0x148D:
-                case 0x148E:
-                case 0x148F:
-                case 0x1490:
-                case 0x1491:
+                case ASSET_148B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_MINGELLA_OUT:
+                case ASSET_148C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_BANJO_OUT:
+                case ASSET_148D_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_BLOBBELDA_OUT:
+                case ASSET_148E_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_MINGELLA_OUT:
+                case ASSET_148F_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_BANJO_OUT:
+                case ASSET_1490_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_BLOBBELDA_OUT:
+                case ASSET_1491_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_LOSE:
                     func_80804170_chquiz(actor, 0x1B);
                     return 1;
 
-                case 0x1462:
+                case ASSET_1462_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_RULES:
                     func_80804170_chquiz(actor, 0xA);
                     return 1;
 
-                case 0x149A:
-                case 0x149B:
-                case 0x149C:
-                case 0x149D:
-                case 0x149E:
-                case 0x149F:
+                case ASSET_149A_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_1:
+                case ASSET_149B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_2:
+                case ASSET_149C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_3:
+                case ASSET_149D_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_4:
+                case ASSET_149E_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_5:
+                case ASSET_149F_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_PASS_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x1485:
-                case 0x1486:
-                case 0x1487:
-                case 0x1488:
-                case 0x1489:
-                case 0x148A:
+                case ASSET_1485_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_1:
+                case ASSET_1486_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_2:
+                case ASSET_1487_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_3:
+                case ASSET_1488_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_4:
+                case ASSET_1489_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_5:
+                case ASSET_148A_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_FINAL_ROUND_ANSWER_WRONG_6:
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x14C7:
-                case 0x14C8:
+                case ASSET_14C7_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_DRAW:
+                case ASSET_14C8_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_2_END_DRAW:
                     switch (actor->unk6C_0) {
                         case 0:
-                            func_80803B54_chquiz(actor, 0x14C9, 0x46);
+                            func_80803B54_chquiz(actor, ASSET_14C9_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_DRAW_LOSER_MINGELLA, 0x46);
                             break;
                         case 1:
-                            func_80803B54_chquiz(actor, 0x14CA, 0x46);
+                            func_80803B54_chquiz(actor, ASSET_14CA_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_DRAW_LOSER_BLOBBELDA, 0x46);
                             break;
                         case 2:
-                            func_80803B54_chquiz(actor, 0x14CB, 0x46);
+                            func_80803B54_chquiz(actor, ASSET_14CB_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_DRAW_LOSER_BANJO, 0x46);
                     }
                     return 1;
 
-                case 0x14C9:
-                case 0x14CA:
-                case 0x14CB:
+                case ASSET_14C9_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_DRAW_LOSER_MINGELLA:
+                case ASSET_14CA_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_DRAW_LOSER_BLOBBELDA:
+                case ASSET_14CB_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_DRAW_LOSER_BANJO:
                     func_80804170_chquiz(actor, 0x1B);
                     return 1;
 
-                case 0x14CC:
+                case ASSET_14CC_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_1_INTRO:
                     if (arg_halves[1] != 0) {
                         func_80804170_chquiz(actor, 3);
                     } else {
@@ -3195,38 +3195,38 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                     }
                     return 1;
 
-                case 0x14CD:
+                case ASSET_14CD_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_2_INTRO:
                     if (arg_halves[1] != 0) {
-                        func_80803B54_chquiz(actor, 0x14D1, 0x46);
+                        func_80803B54_chquiz(actor, ASSET_14D1_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_2_RULES, 0x46);
                     } else {
                         func_80804170_chquiz(actor, 0x2A);
                     }
                     return 1;
 
-                case 0x14CE:
+                case ASSET_14CE_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_FINAL_ROUND_INTRO:
                     if (arg_halves[1] != 0) {
-                        func_80803B54_chquiz(actor, 0x14D2, 0x46);
+                        func_80803B54_chquiz(actor, ASSET_14D2_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_FINAL_ROUND_RULES, 0x46);
                     } else {
                         func_80804170_chquiz(actor, 0x2B);
                     }
                     return 1;
 
-                case 0x14D1:
+                case ASSET_14D1_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_2_RULES:
                     func_80804170_chquiz(actor, 0x2A);
                     return 1;
 
-                case 0x14D2:
+                case ASSET_14D2_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_FINAL_ROUND_RULES:
                     func_80804170_chquiz(actor, 0x2B);
                     return 1;
 
-                case 0x14D3:
-                case 0x14D4:
-                case 0x14D5:
+                case ASSET_14D3_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_1_START:
+                case ASSET_14D4_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_ROUND_2_START:
+                case ASSET_14D5_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_FINAL_ROUND_START:
                     _suquiz_entrypoint_23();
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
-                case 0x14CF:
-                case 0x14D0:
+                case ASSET_14CF_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_WIN:
+                case ASSET_14D0_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_REPLAY_LOSE:
                     if (arg_halves[1] != 0) {
                         _gcfrontend_entrypoint_11();
                     } else {
@@ -3234,7 +3234,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                     }
                     return 1;
 
-                case 0x1469:
+                case ASSET_1469_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRO:
                     if (arg_halves[1] != 0) {
                         func_80804170_chquiz(actor, 0x2F);
                     } else {
@@ -3242,48 +3242,48 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                     }
                     return 1;
 
-                case 0x14C2:
-                case 0x14C3:
-                case 0x14C4:
-                case 0x14C5:
-                case 0x14D6:
+                case ASSET_14C2_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_MUMBO:
+                case ASSET_14C3_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_JAMJARS:
+                case ASSET_14C4_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_BANJO:
+                case ASSET_14C5_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_INTRODUCE_HUMBA:
+                case ASSET_14D6_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_RULES:
                     func_80804170_chquiz(actor, QUIZ_DATA(actor)->unk1C + 1);
                     return 1;
 
-                case 0x14C6:
-                case 0x14D9:
+                case ASSET_14C6_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_SCORE_GOAL:
+                case ASSET_14D9_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_GOAL:
                     _suquiz_entrypoint_23();
                     func_80804170_chquiz(actor, 0xB);
                     return 1;
 
-                case 0x1496:
-                case 0x1497:
-                case 0x1498:
-                case 0x1499:
+                case ASSET_1496_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_BANJO:
+                case ASSET_1497_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_JAMJARS:
+                case ASSET_1498_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_MUMBO:
+                case ASSET_1499_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_WUMBA:
                     func_80804170_chquiz(actor, 0x36);
                     return 1;
 
-                case 0x1493:
-                case 0x1494:
-                case 0x1495:
+                case ASSET_1493_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_UP_WINNER:
+                case ASSET_1494_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_SCORE_REACHED:
+                case ASSET_1495_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_TIME_UP_DRAW:
                     switch (actor->unk6C_0) {
                         case 3:
-                            dialog_id = 0x1498;
+                            dialog_id = ASSET_1498_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_MUMBO;
                             break;
                         case 4:
-                            dialog_id = 0x1497;
+                            dialog_id = ASSET_1497_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_JAMJARS;
                             break;
                         case 5:
-                            dialog_id = 0x1496;
+                            dialog_id = ASSET_1496_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_BANJO;
                             break;
                         case 6:
-                            dialog_id = 0x1499;
+                            dialog_id = ASSET_1499_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_MULTIPLAYER_WINNER_WUMBA;
                             break;
                     }
                     func_80803B54_chquiz(actor, dialog_id, 0x46);
                     return 1;
 
-                case 0x14A0:
+                case ASSET_14A0_DIALOG_BANJO_CK_TOWER_OF_TRAGEDY_WON:
                     func_80804170_chquiz(actor, 0x23);
                     return 1;
             }
@@ -3349,15 +3349,15 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             actor_predrawMethod(actor);
 
             switch (D_80807524_chquiz[actor->unk70_10].anim_index) {
-                case 0x4C2:
-                case 0x4C3:
-                case 0x4C4:
+                case ASSET_4C2_ANIM_TOWER_OF_TRAGEDY_GRUNTY_IDLE:
+                case ASSET_4C3_ANIM_TOWER_OF_TRAGEDY_GRUNTY_ANSWER_CORRECT:
+                case ASSET_4C4_ANIM_TOWER_OF_TRAGEDY_GRUNTY_ANSWER_WRONG:
                     modelRender_setAppendageVisibility(3, 1);
                     break;
 
-                case 0x4C5:
-                case 0x4C6:
-                case 0x4C7:
+                case ASSET_4C5_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN:
+                case ASSET_4C6_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN:
+                case ASSET_4C7_ANIM_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN:
                     modelRender_setAppendageVisibility(3, 0);
             }
 

@@ -31,37 +31,37 @@ s32 func_80800D50_chstonedartgunhead(Actor* this, s32 msg, s32 arg2);
 
 ActorAnimation D_80800E20_chstonedartgunhead[11] = {
     {0.0f, 0, 0},
-    {0.0f, 418, 132},
-    {3.0f, 418, 146},
-    {0.0f, 418, 12},
-    {1.0f, 417, 66},
-    {3.0f, 418, 2},
-    {0.0f, 418, 2},
-    {0.0f, 418, 2},
-    {0.0f, 418, 2},
-    {0.0f, 418, 74},
-    {0.0f, 418, 4},
+    {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 132},
+    {3.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 146},
+    {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 12},
+    {1.0f, ASSET_1A1_ANIM_SPUT_SPUT_ATTACK, 66},
+    {3.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 2},
+    {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 2},
+    {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 2},
+    {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 2},
+    {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 74},
+    {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 4},
 };
 s16 D_80800E78_chstonedartgunhead[4] = {19, 1196, 0, 0};
 s16 D_80800E80_chstonedartgunhead[6] = {19, 1210, 13, 179, 180, 0};
 s16 D_80800E8C_chstonedartgunhead[8] = {19, 1210, 22, 20000, 13, 153, 154, 0};
 s16 D_80800E9C_chstonedartgunhead[8] = {19, 1210, 22, 15000, 13, 128, 129, 0};
 s16 D_80800EAC_chstonedartgunhead[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
-s16 D_80800EBC_chstonedartgunhead[18] = {2064, 29, 1640, 20, 45, 800, 1000, 27, -1000, -800, 34, 179, 204, 179, 179, 12, 100, 0};
+s16 D_80800EBC_chstonedartgunhead[18] = {2064, 29, ASSET_668_MODEL_UNKNOWN, 20, 45, 800, 1000, 27, -1000, -800, 34, 179, 204, 179, 179, 12, 100, 0};
 s16 D_80800EE0_chstonedartgunhead[24] = {
-    29, 2525, 43, 1536, 2048, 34, 768, 768, 1664, 2048, 21, 0, 38, 25, 0, 7, 45, 350, 450, 32,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 768, 768, 1664, 2048, 21, 0, 38, 25, 0, 7, 45, 350, 450, 32,
     -21846, -21761, 0, 0
 };
-ActorData D_80800F10_chstonedartgunhead = {347, 275, 0x663, 1, D_80800E20_chstonedartgunhead, func_80800364_chstonedartgunhead,
+ActorData D_80800F10_chstonedartgunhead = {347, 275, ASSET_663_MODEL_SPUT_SPUT, 1, D_80800E20_chstonedartgunhead, func_80800364_chstonedartgunhead,
     func_80105834, func_80800B6C_chstonedartgunhead, 0x9C4, 0, 0.0f, 0, 0, {{16384,
     2210}}, NULL, func_80108ED0, 0, 0, func_80800000_chstonedartgunhead, actor_new,
     {{-32768, 8209}}, func_80800AA4_chstonedartgunhead, NULL};
 s16 D_80800F58_chstonedartgunhead[36] = {
-    22, 4, 29, 2505, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
+    22, 4, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
     -50, 50, 100, 50, 10, -10, 0, -10, 10, 0, 10, 27, -20, 30, 0
 };
 s16 D_80800FA0_chstonedartgunhead[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
-ActorData D_80800FB0_chstonedartgunhead = {353, 291, 0x664, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, actor_draw,
+ActorData D_80800FB0_chstonedartgunhead = {353, 291, ASSET_664_MODEL_MT_DART, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800BE8_chstonedartgunhead,
     actor_new, {{-32704, 0}}, func_80800D50_chstonedartgunhead, NULL};
 

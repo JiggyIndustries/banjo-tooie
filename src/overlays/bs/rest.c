@@ -89,20 +89,20 @@ static void func_8080020C_bsrest(PlayerState *self, enum asset_e animId, f32 dur
     AnimCtrl *animCtrl;
 
     animCtrl = baanim_getAnimCtrlPtr(self);
-    if (animId == ASSET_50_ANIM_BSREST_UNKNOWN) {
+    if (animId == ASSET_50_ANIM_BSREST_LISTEN) {
         func_800A0CF4(self, 1);
         switch (anctrl_getIndex(baanim_getAnimCtrlPtr(self))) {
-            case ASSET_50_ANIM_BSREST_UNKNOWN:
+            case ASSET_50_ANIM_BSREST_LISTEN:
                 baanim_playForDuration_loopSmooth(self, animId, duration);
                 break;
-            case ASSET_5B_ANIM_BSREST_UNKNOWN:
+            case ASSET_5B_ANIM_BSREST_ENTER:
                 anctrl_reset(animCtrl);
-                anctrl_setIndex(animCtrl, ASSET_5B_ANIM_BSREST_UNKNOWN);
+                anctrl_setIndex(animCtrl, ASSET_5B_ANIM_BSREST_ENTER);
                 anctrl_setDuration(animCtrl, 0.4f);
                 anctrl_setPlaybackType(animCtrl, 1);
                 break;
             default:
-                baanim_playForDuration_onceSmooth(self, ASSET_5B_ANIM_BSREST_UNKNOWN, 0.5f);
+                baanim_playForDuration_onceSmooth(self, ASSET_5B_ANIM_BSREST_ENTER, 0.5f);
                 anctrl_setPlaybackType(animCtrl, 1);
                 break;
         }
@@ -125,16 +125,16 @@ static s32 func_8080032C_bsrest(PlayerState *self) {
     sp20 = 0;
     animIndex = anctrl_getIndex(animCtrl);
     switch (animIndex) {
-        case ASSET_5B_ANIM_BSREST_UNKNOWN:
+        case ASSET_5B_ANIM_BSREST_ENTER:
             if (baanim_isStopped(self) != 0) {
                 if (func_8008B28C(animCtrl) != 0) {
-                    baanim_playForDuration_loopSmooth(self, ASSET_50_ANIM_BSREST_UNKNOWN, 11.4f);
+                    baanim_playForDuration_loopSmooth(self, ASSET_50_ANIM_BSREST_LISTEN, 11.4f);
                 } else if (func_8009CC68(self) == 0) {
                     sp20 = 1;
                 }
             }
             break;
-        case ASSET_50_ANIM_BSREST_UNKNOWN:
+        case ASSET_50_ANIM_BSREST_LISTEN:
             if (func_8009CC68(self) == 0) {
                 sp20 = 1;
             }

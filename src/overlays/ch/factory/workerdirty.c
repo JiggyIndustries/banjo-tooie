@@ -42,13 +42,13 @@ void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, f32 *param_1, f32 pa
 void chfactoryworkerdirty_entrypoint_3(Unk80132ED0 *handle, f32 param_1);
 void func_80800340_chfactoryworkerdirty(Actor* arg0);
 
-ActorAnimation D_80800ED0_chfactoryworkerdirty[5] = {{0.0f, 0, 0}, {5.9f, 861, 1}, {1.9f, 291, 10}, {0.12f, 331, 1}, {2.7f, 862, 1}};
-ActorData D_80800EF8_chfactoryworkerdirty = {638, 368, 0x802, 1, D_80800ED0_chfactoryworkerdirty, chfactoryworkerdirty_update,
+ActorAnimation D_80800ED0_chfactoryworkerdirty[5] = {{0.0f, 0, 0}, {5.9f, ASSET_35D_ANIM_SKIVVY_IDLE, 1}, {1.9f, ASSET_123_ANIM_SKIVVY_UNDRESSED, 10}, {0.12f, ASSET_14B_ANIM_SKIVVY_NAKED_IDLE, 1}, {2.7f, ASSET_35E_ANIM_SKIVVY_WASHED_IDLE, 1}};
+ActorData D_80800EF8_chfactoryworkerdirty = {638, 368, ASSET_802_MODEL_SKIVVY_DIRTY, 1, D_80800ED0_chfactoryworkerdirty, chfactoryworkerdirty_update,
     func_80105834, actor_draw, 0x7D0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800340_chfactoryworkerdirty,
     NULL, 0x14, 0, func_8080025C_chfactoryworkerdirty, actor_new, {{-32768, 9234}},
     chfactoryworkerdirty_eventHandler, NULL};
 s16 D_80800F40_chfactoryworkerdirty[32] = {
-    29, 2538, 21, 51, 128, 11, 50, 60, 120, 0, 44, -40, 80, -40, 40, 120, 40, 39, 0, 200, 0, 250,
+    29, ASSET_9EA_SPRITE_DARK_ORANGE_SPARKLE, 21, 51, 128, 11, 50, 60, 120, 0, 44, -40, 80, -40, 40, 120, 40, 39, 0, 200, 0, 250,
     36, 35, 35, 37, 10, 10, 43, 76, 76, 0
 };
 s16 D_80800F80_chfactoryworkerdirty[8] = {19, 1186, 22, 28000, 10, 384, 0, 0};
@@ -56,9 +56,9 @@ s16 D_80800F90_chfactoryworkerdirty[8] = {19, 1482, 22, 22000, 13, 217, 243, 0};
 s16 D_80800FA0_chfactoryworkerdirty[8] = {19, 1374, 13, 332, 332, 22, 18000, 0};
 s16 D_80800FB0_chfactoryworkerdirty[8] = {19, 1252, 22, 22000, 13, 345, 358, 0};
 s16 D_80800FC0_chfactoryworkerdirty[8] = {19, 1253, 22, 22000, 13, 345, 358, 0};
-subaddiedialog_UnkStruct0 D_80800FD0_chfactoryworkerdirty= {0, 0xE6, 0x134C, 0x134D, 0x40, 0, 0, 0x8F, 0, 6, 0x47, 0x32, 0};
-subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {FLAG_42C_DIALOG_GI_SKIVVY, 230, 0x134A, 0x134B, 0xFFFFFFFF, 0, 0, 143, 0, 6, 7, 50, 0};
-subaddiedialog_UnkStruct0 D_80801008_chfactoryworkerdirty = {0, 0xE6, 0, 0x1351, 0x40, 0x1351, 0, 0x8E, 0, 6, 0x47, 0x32, 0};
+subaddiedialog_UnkStruct0 D_80800FD0_chfactoryworkerdirty= {0, 0xE6, ASSET_134C_DIALOG_SKIVVY_MEET_AS_WASHING_MACHINE, ASSET_134D_DIALOG_SKIVVY_REPEAT_AS_WASHING_MACHINE, 0x40, 0, 0, 0x8F, 0, 6, 0x47, 0x32, 0};
+subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {FLAG_42C_DIALOG_GI_SKIVVY, 230, ASSET_134A_DIALOG_SKIVVY_FIRST_MEET, ASSET_134B_DIALOG_SKIVVY_REPEAT, 0xFFFFFFFF, 0, 0, 143, 0, 6, 7, 50, 0};
+subaddiedialog_UnkStruct0 D_80801008_chfactoryworkerdirty = {0, 0xE6, 0, ASSET_1351_DIALOG_SKIVVY_WASHED_REPEAT, 0x40, ASSET_1351_DIALOG_SKIVVY_WASHED_REPEAT, 0, 0x8E, 0, 6, 0x47, 0x32, 0};
 // A field of D_80801008_chfactoryworkerdirty that the match needs as a linker symbol (undefined_syms.us.txt).
 #ifdef NON_MATCHING
 #define D_8080100C_chfactoryworkerdirty (D_80801008_chfactoryworkerdirty.unk4)
@@ -104,7 +104,7 @@ void func_808000AC_chfactoryworkerdirty(Actor *actor, s32 new_state)
     switch (new_state) {
         case 3:
             func_8080000C_chfactoryworkerdirty(actor);
-            func_801032B0(actor, 0x83B, actor->unk0->unk16);
+            func_801032B0(actor, ASSET_83B_MODEL_SKIVVY_NAKED, actor->unk0->unk16);
             func_80102424(actor, 2);
             _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              D_80800F80_chfactoryworkerdirty);
@@ -121,7 +121,7 @@ void func_808000AC_chfactoryworkerdirty(Actor *actor, s32 new_state)
         case 7:
         case 8:
             func_80102424(actor, 4);
-            func_801032B0(actor, 0x803, actor->unk0->unk16);
+            func_801032B0(actor, ASSET_803_MODEL_SKIVVY_CLEAN, actor->unk0->unk16);
             switch (state->unk10) {
                 case 6:
                     func_8080002C_chfactoryworkerdirty(actor);
@@ -138,7 +138,7 @@ void func_808000AC_chfactoryworkerdirty(Actor *actor, s32 new_state)
                         state->unk8 = 0.0f;
                     }
                     actor->unk74_30 = 1;
-                    func_801032B0(actor, 0x803, actor->unk0->unk16);
+                    func_801032B0(actor, ASSET_803_MODEL_SKIVVY_CLEAN, actor->unk0->unk16);
             }
     }
     state->unk10 = new_state;
@@ -286,12 +286,12 @@ void func_80800788_chfactoryworkerdirty(Actor *actor, s32 dialog_id, s32 param_2
 {
     switch (dialog_id) {
         // Matching: stray empty statement after the case label.
-        case 0x134C:;
-        case 0x134D:
+        case ASSET_134C_DIALOG_SKIVVY_MEET_AS_WASHING_MACHINE:;
+        case ASSET_134D_DIALOG_SKIVVY_REPEAT_AS_WASHING_MACHINE:
             func_80090708(0);
             func_800904F4(0x65, actor->unk0);
             return;
-        case 0x1350:
+        case ASSET_1350_DIALOG_SKIVVY_WASHED_COMPLETE:
             func_80800B40_chfactoryworkerdirty(actor);
             func_80090708(0);
             collectable_spawnItem(JIGGY_36_GI_LAUNDRY, TYPE_1_JIGGY, actor->position, 0, 0);
@@ -303,7 +303,7 @@ void func_80800788_chfactoryworkerdirty(Actor *actor, s32 dialog_id, s32 param_2
 
 int func_80800828_chfactoryworkerdirty(Actor *actor, s32 dialog_id, s32 param_2)
 {
-    if (dialog_id == 0x134E) {
+    if (dialog_id == ASSET_134E_DIALOG_SKIVVY_WASHED) {
         return func_80800A54_chfactoryworkerdirty();
     }
     return 0;

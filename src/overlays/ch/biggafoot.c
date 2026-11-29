@@ -41,22 +41,22 @@ s16 D_80801030_chbiggafoot[4] = {128, 129, 130, 131};
 u8 D_80801038_chbiggafoot[4] = {0x40, 0x80, 0xC0, 0xFF};
 ActorAnimation D_8080103C_chbiggafoot[11] = {
     {0.0f, 0, 0},
-    {12.54f, 905, 1},
-    {12.54f, 905, 1},
-    {1.16f, 906, 2},
-    {12.54f, 905, 1},
-    {3.583f, 907, 2},
-    {3.583f, 907, 2},
-    {0.75f, 908, 1},
-    {0.75f, 908, 1},
-    {0.75f, 908, 1},
-    {12.54f, 905, 0x401},
+    {12.54f, ASSET_389_ANIM_BIGGAFOOT_IDLE, 1},
+    {12.54f, ASSET_389_ANIM_BIGGAFOOT_IDLE, 1},
+    {1.16f, ASSET_38A_ANIM_BIGGAFOOT_ATTACK, 2},
+    {12.54f, ASSET_389_ANIM_BIGGAFOOT_IDLE, 1},
+    {3.583f, ASSET_38B_ANIM_BIGGAFOOT_OW, 2},
+    {3.583f, ASSET_38B_ANIM_BIGGAFOOT_OW, 2},
+    {0.75f, ASSET_38C_ANIM_BIGGAFOOT_DEFEATED, 1},
+    {0.75f, ASSET_38C_ANIM_BIGGAFOOT_DEFEATED, 1},
+    {0.75f, ASSET_38C_ANIM_BIGGAFOOT_DEFEATED, 1},
+    {12.54f, ASSET_389_ANIM_BIGGAFOOT_IDLE, 0x401},
 };
-ActorData D_80801094_chbiggafoot = {171, 998, 0x81E, 1, D_8080103C_chbiggafoot, func_80800100_chbiggafoot, func_80105834,
+ActorData D_80801094_chbiggafoot = {171, 998, ASSET_81E_MODEL_BIGGAFOOT, 1, D_8080103C_chbiggafoot, func_80800100_chbiggafoot, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.6f, 0, 0, {{388, 288}}, func_808004B0_chbiggafoot,
     func_80108ED0, 0, 0, func_80800018_chbiggafoot, actor_new, {{-32768, 29698}},
     func_808004D4_chbiggafoot, NULL};
-ActorData D_808010DC_chbiggafoot = {344, 1102, 0x814, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, actor_draw,
+ActorData D_808010DC_chbiggafoot = {344, 1102, ASSET_814_MODEL_HFP_ICE_ROCK, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800D38_chbiggafoot, actor_new,
     {{-32768, 2}}, func_80800E2C_chbiggafoot, NULL};
 Vec2f D_80801124_chbiggafoot[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
@@ -66,7 +66,7 @@ f32 D_80801154_chbiggafoot[2] = {0.04f, 0.2f};
 s16 D_8080115C_chbiggafoot[10] = {19, 1537, 10, 217, 24, 1, 1000, 5000, 0, 0};
 s16 D_80801170_chbiggafoot[12] = {19, 1047, 13, 268, 294, 22, 26000, 1, 800, 5000, 0, 0};
 f32 D_80801188_chbiggafoot[4] = {143.0f, 163.0f, 163.0f, 81.5f};
-subaddiedialog_UnkStruct0 D_80801198_chbiggafoot = {FLAG_1C7_DIALOG_HFP_BIGGAFOOT, 400, 0x126F, 0x1270, 513, 0x1208, 0, 168, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_80801198_chbiggafoot = {FLAG_1C7_DIALOG_HFP_BIGGAFOOT, 400, ASSET_126F_DIALOG_BIGGAFOOT_MEET, ASSET_1270_DIALOG_BIGGAFOOT_RETURN, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 168, 0, 12, 6, 60, 2};
 s16 D_808011B4_chbiggafoot[8] = {19, 1516, 13, 102, 128, 24, 0, 0};
 s16 D_808011C4_chbiggafoot[8] = {19, 1180, 13, 243, 268, 22, 12000, 0};
 s16 D_808011D4_chbiggafoot[8] = {19, 1467, 13, 243, 268, 22, 28000, 0};
@@ -77,7 +77,7 @@ s16 D_80801208_chbiggafoot[8] = {19, 1562, 22, 30000, 10, 204, 0, 0};
 s16 D_80801218_chbiggafoot[6] = {19, 1516, 13, 192, 217, 0};
 s16 D_80801224_chbiggafoot[10] = {19, 1562, 262, 24, 10, 204, 3, 2, 0, 0};
 s16 D_80801238_chbiggafoot[6] = {19, 1165, 10, 217, 2, 0};
-s16 D_80801244_chbiggafoot[22] = {29, 2525, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 27, 300, 600, 23, 128, 0, 0, 0, 0, 0};
+s16 D_80801244_chbiggafoot[22] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 27, 300, 600, 23, 128, 0, 0, 0, 0, 0};
 
 ActorData* chbiggafoot_entrypoint_0(void)
 {
@@ -232,7 +232,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
             func_8010D930(1, arg0->unk70_0, arg0->position, D_80801170_chbiggafoot);
             if (!arg0->unk64_19) {
                 arg0->unk64_19 = 1;
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x12B1, 0xE, arg0->position, 0xA8);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B1_DIALOG_BIGGAFOOT_HITS_PLAYER, 0xE, arg0->position, 0xA8);
             }
             break;
         case EVENT_1F_ACTOR_ONSCREEN:
@@ -272,10 +272,10 @@ void func_80800840_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
     s32 pad;
 
     arg0->unk58 = 1.5f;
-    if (arg1 == 0x12B1) {
+    if (arg1 == ASSET_12B1_DIALOG_BIGGAFOOT_HITS_PLAYER) {
         return;
     }
-    if (arg1 == 0x12B2) {
+    if (arg1 == ASSET_12B2_DIALOG_BIGGAFOOT_DEFEAT) {
         ml_vec3f_copy(BIGGAFOOT_DATA(arg0)->unk0, arg0->position);
         ml_translateAngleDist(BIGGAFOOT_DATA(arg0)->unk0, arg0->unk50, 1000.0f);
         func_80102424(arg0, 9);
@@ -371,7 +371,7 @@ void func_80800C04_chbiggafoot(Actor* arg0)
         arg0->unk6C_0++;
         if (arg0->unk6C_0 == 4) {
             _capod_entrypoint_20(arg0->unk0, 0x7F, 0x10);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x12B2, 6, arg0->position, 0xA8);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B2_DIALOG_BIGGAFOOT_DEFEAT, 6, arg0->position, 0xA8);
             func_80102424(arg0, 8);
         } else {
             _capod_entrypoint_20(arg0->unk0, D_80801030_chbiggafoot[arg0->unk6C_0], 0x10);

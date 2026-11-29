@@ -8,7 +8,7 @@ void func_8080000C_chtransparencypot(Actor* arg0);
 s32 func_80800104_chtransparencypot(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001B0_chtransparencypot = {
-    344, 699, 0x6A6, 1, NULL, func_808000B8_chtransparencypot, func_80105834, actor_draw, 0, 0,
+    344, 699, ASSET_6A6_MODEL_TRANSPARENCY_POT, 1, NULL, func_808000B8_chtransparencypot, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtransparencypot,
     actor_new, {{-0x8000, 25600}}, func_80800104_chtransparencypot, NULL
 };

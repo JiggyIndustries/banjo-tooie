@@ -86,35 +86,35 @@ void func_80802188_chaliendad(Actor *actor, GraphicsBuffers *param_1);
 void func_80802330_chaliendad(Actor *actor);
 void func_80802340_chaliendad(Actor *actor);
 
-subaddiedialog_UnkStruct1 D_808025C0_chaliendad[3] = {{0x601, -1, 2, 0}, {0x1000, 4821, 2, 0}, {0xFFFEDFFF, 4623, 3, 0}};
+subaddiedialog_UnkStruct1 D_808025C0_chaliendad[3] = {{0x601, -1, 2, 0}, {0x1000, ASSET_12D5_DIALOG_ALIEN_DAD_RETURN_AS_MUMBO, 2, 0}, {0xFFFEDFFF, ASSET_120F_DIALOG_NPC_REFUSE_STRANGER, 3, 0}};
 f32 D_808025D8_chaliendad[3] = {1.5f, 3.0f, 4.5f};
 f32 D_808025E4_chaliendad[4] = {270.0f, 200.0f, 180.0f, 80.0f};
 ActorAnimation D_808025F4_chaliendad[16] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {13.0f, 867, 2},
-    {0.58f, 868, 1},
-    {0.58f, 868, 1},
-    {5.95f, 869, 514},
-    {5.95f, 869, 132},
-    {5.95f, 869, 132},
-    {6.5f, 870, 66},
-    {2.29f, 871, 1},
-    {2.29f, 871, 1},
-    {2.0f, 872, 2},
-    {2.29f, 871, 1},
-    {3.35f, 808, 2},
-    {3.35f, 808, 132},
+    {13.0f, ASSET_363_ANIM_ALIEN_DAD_UNKNOWN, 2},
+    {0.58f, ASSET_364_ANIM_ALIEN_DAD_FALL, 1},
+    {0.58f, ASSET_364_ANIM_ALIEN_DAD_FALL, 1},
+    {5.95f, ASSET_365_ANIM_ALIEN_DAD_LAND, 514},
+    {5.95f, ASSET_365_ANIM_ALIEN_DAD_LAND, 132},
+    {5.95f, ASSET_365_ANIM_ALIEN_DAD_LAND, 132},
+    {6.5f, ASSET_366_ANIM_ALIEN_DAD_REVIVE, 66},
+    {2.29f, ASSET_367_ANIM_ALIEN_DAD_IDLE, 1},
+    {2.29f, ASSET_367_ANIM_ALIEN_DAD_IDLE, 1},
+    {2.0f, ASSET_368_ANIM_ALIEN_DAD_UNKNOWN, 2},
+    {2.29f, ASSET_367_ANIM_ALIEN_DAD_IDLE, 1},
+    {3.35f, ASSET_328_ANIM_ALIEN_KID_LEAVE, 2},
+    {3.35f, ASSET_328_ANIM_ALIEN_KID_LEAVE, 132},
     {0.0f, 0, 0},
 };
-ActorData D_80802674_chaliendad = {344, 1114, 0x807, 9, D_808025F4_chaliendad, func_808000AC_chaliendad, func_80105834,
+ActorData D_80802674_chaliendad = {344, 1114, ASSET_807_MODEL_ALIEN_DAD, 9, D_808025F4_chaliendad, func_808000AC_chaliendad, func_80105834,
     func_80800918_chaliendad, 0xBB8, 0, 0.0f, 0, 0, {{4, 96}}, func_808008C8_chaliendad,
     NULL, 0x3C, 0, func_80800024_chaliendad, actor_new, {{-31680, 1042}}, func_80800A54_chaliendad,
     NULL};
-ActorData D_808026BC_chaliendad = {344, 1127, 0x7FB, 1, NULL, func_80802340_chaliendad, func_80105834, actor_draw,
+ActorData D_808026BC_chaliendad = {344, 1127, ASSET_7FB_MODEL_FLARE, 1, NULL, func_80802340_chaliendad, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, func_80802330_chaliendad, actor_new,
     {{-32768, 1026}}, NULL, NULL};
-ActorData D_80802704_chaliendad = {344, 1115, 0x6FC, 1, NULL, func_80802058_chaliendad, func_80801F98_chaliendad, func_80802188_chaliendad,
+ActorData D_80802704_chaliendad = {344, 1115, ASSET_6FC_MODEL_UFO, 1, NULL, func_80802058_chaliendad, func_80801F98_chaliendad, func_80802188_chaliendad,
     0, 0, 0.0f, 0, 0, {{0, 5120}}, NULL, func_80108ED0, 0xC, 0, func_80801EB4_chaliendad,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 s16 D_8080274C_chaliendad[12] = {19, 1023, 13, 217, 243, 1, 800, 5000, 22, 8000, 0, 0};
@@ -126,7 +126,7 @@ s16 D_808027A4_chaliendad[8] = {19, 1485, 10, 307, 2, 24, 0, 0};
 s16 D_808027B4_chaliendad[6] = {19, 1520, 2, 22, 30000, 0};
 s16 D_808027C0_chaliendad[6] = {19, 1055, 2, 24, 0, 0};
 s16 D_808027CC_chaliendad[4] = {19, 1045, 2, 0};
-s16 D_808027D4_chaliendad[20] = {29, 2081, 22, 512, 43, 2560, 2560, 34, 204, 204, 896, 896, 21, 0, 192, 30, 4, 4, 0, 0};
+s16 D_808027D4_chaliendad[20] = {29, ASSET_821_MODEL_PARTICLE_UNKNOWN, 22, 512, 43, 2560, 2560, 34, 204, 204, 896, 896, 21, 0, 192, 30, 4, 4, 0, 0};
 s16 D_808027FC_chaliendad[6] = {19, 1521, 13, 243, 268, 0};
 s16 D_80802808_chaliendad[6] = {19, 1521, 13, 243, 268, 0};
 s16 D_80802814_chaliendad[4] = {19, 1519, 2, 0};
@@ -233,7 +233,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
                 func_80102424(actor, 3);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1288, 0x44,
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1288_DIALOG_ALIEN_DAD_JETPACK, 0x44,
                                               actor->position, 0x62);
 
                 func_80801D40_chaliendad(actor, 7, 0x31, 0);
@@ -281,7 +281,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
                 func_800BBCB8(pos, 0, 1.2f, 1, D_808027D4_chaliendad);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1289, 0x44,
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1289_DIALOG_ALIEN_DAD_DEAD, 0x44,
                                               actor->position, 0x62);
             }
 
@@ -311,7 +311,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
                 func_80801C9C_chaliendad(actor, 3, 1);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1287, 0xE,
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1287_DIALOG_ALIEN_DAD_REVIVED, 0xE,
                                               actor->position, 0x62);
 
                 func_80102424(actor, 0xA);
@@ -562,7 +562,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
         case 0x31:
             if (arg == 0x45B) {
                 func_80801D40_chaliendad(actor, 0x1A, 0x30, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x12AA, 7, actor->position, 0x62);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12AA_DIALOG_ALIEN_DAD_COMPLETE, 7, actor->position, 0x62);
                 func_80102424(actor, 10);
                 return 1;
             }
@@ -627,7 +627,7 @@ void func_80800F28_chaliendad(Actor *actor)
             func_80102424(actor, 1);
             func_80101FDC(ufo, 2);
             actor->unk64_16 = 0;
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x12A0, 0x44, actor->position, 0x62);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12A0_DIALOG_ALIEN_DAD_KIDS_LOCATED, 0x44, actor->position, 0x62);
             func_80801D40_chaliendad(actor, 0x2A, dialog_flags, ufo->unk0);
         }
     }
@@ -655,13 +655,13 @@ void func_80801110_chaliendad(Actor *actor, s32 dialog_id, s32 param_2)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x1287:
+        case ASSET_1287_DIALOG_ALIEN_DAD_REVIVED:
             func_80102424(actor, 0xB);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x12B4, 0x144, actor->position, 0x62);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12B4_DIALOG_ALIEN_DAD_KIDS_HIDING, 0x144, actor->position, 0x62);
             func_80801D40_chaliendad(actor, 0x37, 0x30, NULL);
             actor->unk58 = 1.5f;
             break;
-        case 0x12AA:
+        case ASSET_12AA_DIALOG_ALIEN_DAD_COMPLETE:
             func_80801D40_chaliendad(actor, 0x49, 0x30, NULL);
             func_80102424(actor, 0xC);
             for (i = 0; i < 3; i++) {
@@ -677,7 +677,7 @@ void func_80801110_chaliendad(Actor *actor, s32 dialog_id, s32 param_2)
 
 void func_80801220_chaliendad(Actor *actor, s32 dialog_id, s32 param_2)
 {
-    if (dialog_id == 0x12A0) {
+    if (dialog_id == ASSET_12A0_DIALOG_ALIEN_DAD_KIDS_LOCATED) {
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_8080281C_chaliendad);
     }
 }
@@ -903,7 +903,7 @@ void func_80801BD4_chaliendad(Actor *actor)
     actor->unk64_16 = 1;
     _subaddieDll_entrypoint_4(actor, 1);
     func_80102424(actor, 2);
-    _subaddiedialog_entrypoint_11(actor->unk0, 0x12B3, 0x44, actor->position,
+    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12B3_DIALOG_ALIEN_DAD_UFO_LANDING, 0x44, actor->position,
                                   0x62);
     func_80801D40_chaliendad(actor, 0x22, 0x30, 0);
     raw = _subaddiefind_entrypoint_2(0x45B, 0);

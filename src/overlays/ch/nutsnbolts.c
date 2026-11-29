@@ -32,45 +32,45 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2);
 s16 D_80800CC0_chnutsnbolts[8] = {19, 1114, 13, 320, 345, 22, 14000, 0};
 ActorAnimation D_80800CD0_chnutsnbolts[12] = {
     {0.0f, 0, 0},
-    {1.6f, 739, 76},
-    {1.6f, 739, 76},
-    {1.6f, 739, 2},
-    {0.66f, 740, 1},
-    {0.66f, 740, 1},
-    {2.0f, 739, 146},
-    {1.12f, 741, 1},
-    {1.12f, 741, 1},
+    {1.6f, ASSET_2E3_ANIM_NUTS_N_BOLTS_1_REST, 76},
+    {1.6f, ASSET_2E3_ANIM_NUTS_N_BOLTS_1_REST, 76},
+    {1.6f, ASSET_2E3_ANIM_NUTS_N_BOLTS_1_REST, 2},
+    {0.66f, ASSET_2E4_ANIM_NUTS_N_BOLTS_1_WALK, 1},
+    {0.66f, ASSET_2E4_ANIM_NUTS_N_BOLTS_1_WALK, 1},
+    {2.0f, ASSET_2E3_ANIM_NUTS_N_BOLTS_1_REST, 146},
+    {1.12f, ASSET_2E5_ANIM_NUTS_N_BOLTS_1_HIT, 1},
+    {1.12f, ASSET_2E5_ANIM_NUTS_N_BOLTS_1_HIT, 1},
     {0.0f, 0, 0},
-    {0.66f, 740, 0x401},
-    {1.6f, 739, 76},
+    {0.66f, ASSET_2E4_ANIM_NUTS_N_BOLTS_1_WALK, 0x401},
+    {1.6f, ASSET_2E3_ANIM_NUTS_N_BOLTS_1_REST, 76},
 };
 ActorAnimation D_80800D30_chnutsnbolts[12] = {
     {0.0f, 0, 0},
-    {1.6f, 745, 76},
-    {1.6f, 745, 76},
-    {1.6f, 745, 2},
-    {0.66f, 746, 1},
-    {0.66f, 746, 1},
-    {2.0f, 745, 146},
-    {1.12f, 747, 1},
-    {1.37f, 747, 1},
+    {1.6f, ASSET_2E9_ANIM_NUTS_N_BOLTS_2_REST, 76},
+    {1.6f, ASSET_2E9_ANIM_NUTS_N_BOLTS_2_REST, 76},
+    {1.6f, ASSET_2E9_ANIM_NUTS_N_BOLTS_2_REST, 2},
+    {0.66f, ASSET_2EA_ANIM_NUTS_N_BOLTS_2_WALK, 1},
+    {0.66f, ASSET_2EA_ANIM_NUTS_N_BOLTS_2_WALK, 1},
+    {2.0f, ASSET_2E9_ANIM_NUTS_N_BOLTS_2_REST, 146},
+    {1.12f, ASSET_2EB_ANIM_NUTS_N_BOLTS_2_HIT, 1},
+    {1.37f, ASSET_2EB_ANIM_NUTS_N_BOLTS_2_HIT, 1},
     {0.0f, 0, 0},
-    {0.66f, 746, 0x401},
-    {1.6f, 745, 76},
+    {0.66f, ASSET_2EA_ANIM_NUTS_N_BOLTS_2_WALK, 0x401},
+    {1.6f, ASSET_2E9_ANIM_NUTS_N_BOLTS_2_REST, 76},
 };
 ActorAnimation D_80800D90_chnutsnbolts[12] = {
     {0.0f, 0, 0},
-    {1.6f, 742, 76},
-    {1.6f, 742, 76},
-    {1.6f, 742, 2},
-    {0.66f, 743, 1},
-    {0.66f, 743, 1},
-    {2.0f, 742, 146},
-    {1.12f, 744, 1},
-    {1.12f, 744, 1},
+    {1.6f, ASSET_2E6_ANIM_NUTS_N_BOLTS_3_REST, 76},
+    {1.6f, ASSET_2E6_ANIM_NUTS_N_BOLTS_3_REST, 76},
+    {1.6f, ASSET_2E6_ANIM_NUTS_N_BOLTS_3_REST, 2},
+    {0.66f, ASSET_2E7_ANIM_NUTS_N_BOLTS_3_WALK, 1},
+    {0.66f, ASSET_2E7_ANIM_NUTS_N_BOLTS_3_WALK, 1},
+    {2.0f, ASSET_2E6_ANIM_NUTS_N_BOLTS_3_REST, 146},
+    {1.12f, ASSET_2E8_ANIM_NUTS_N_BOLTS_3_HIT, 1},
+    {1.12f, ASSET_2E8_ANIM_NUTS_N_BOLTS_3_HIT, 1},
     {0.0f, 0, 0},
-    {0.66f, 743, 0x401},
-    {1.6f, 742, 76},
+    {0.66f, ASSET_2E7_ANIM_NUTS_N_BOLTS_3_WALK, 0x401},
+    {1.6f, ASSET_2E6_ANIM_NUTS_N_BOLTS_3_REST, 76},
 };
 Unk80107388Entry D_80800DF0_chnutsnbolts[5] = {{2, 0}, {10, 0}, {8, 0}, {9, 0}, {11, 0}};
 FreezyConfig D_80800E04_chnutsnbolts[1] = {{1, 1.8f, 0, 18}};
@@ -79,19 +79,19 @@ FreezyConfig D_80800E10_chnutsnbolts[2] = {
     {1, 2.0f, 0, 18},
 };
 ActorData D_80800E28_chnutsnbolts = {
-    413, 1086, 0x7EA, 2, D_80800CD0_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    413, 1086, ASSET_7EA_MODEL_NUTS_N_BOLTS_1, 2, D_80800CD0_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
     actor_draw, 0x9C4, 0, 1.0f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
     32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
 ActorData D_80800E70_chnutsnbolts = {
-    413, 1087, 0x7EB, 2, D_80800D30_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    413, 1087, ASSET_7EB_MODEL_NUTS_N_BOLTS_2, 2, D_80800D30_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
     actor_draw, 0x9C4, 0, 0.8f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
     32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
 ActorData D_80800EB8_chnutsnbolts = {
-    413, 1088, 0x7EC, 2, D_80800D90_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    413, 1088, ASSET_7EC_MODEL_NUTS_N_BOLTS_3, 2, D_80800D90_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
     actor_draw, 0x9C4, 0, 1.2f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
     32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts

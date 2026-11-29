@@ -9,7 +9,7 @@ BsScript D_808002C0_bskazeggass[4] = {
 
 void bskazeggass_entrypoint_0(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    baanim_playForDuration_once(self, ASSET_28E_ANIM_BZKAZEGGASS_UNKNOWN, 0.75);
+    baanim_playForDuration_once(self, ASSET_28E_ANIM_BSKAZEGGASS, 0.75);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(self, 350, 14);
     baphysics_set_target_horizontal_velocity(self, 0);

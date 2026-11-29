@@ -113,11 +113,11 @@ void bsstand_entrypoint_0(PlayerState* self)
     }
     if (temp_v0 == 0x5B)
     {
-        baanim_playForDuration_once(self, 0x6F, 5.5f);
+        baanim_playForDuration_once(self, ASSET_6F_ANIM_BSSTAND_IDLE, 5.5f);
     }
     else
     {
-        baanim_playForDuration_onceSmooth(self, 0x6F, 5.5f);
+        baanim_playForDuration_onceSmooth(self, ASSET_6F_ANIM_BSSTAND_IDLE, 5.5f);
     }
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -276,14 +276,14 @@ void bsstand_entrypoint_1(PlayerState* arg0)
     }
     else if (var_v1 & 0x20)
     {
-        if (anctrl_getIndex(sp28) == 0x95)
+        if (anctrl_getIndex(sp28) == ASSET_95_ANIM_BSSTAND_KAZOOIE_PECK)
         {
             func_80800274_bsstand(arg0, sp28);
             if (anctrl_isAt(sp28, 0.37f) != 0)
             {
                 anctrl_reset(sp28);
                 func_8008B1C8(sp28, 0.1f);
-                anctrl_setIndex(sp28, 0xF6);
+                anctrl_setIndex(sp28, ASSET_F6_ANIM_BSSTAND_PULL_KAZOOIE);
                 anctrl_setDuration(sp28, 5.0f);
                 anctrl_setPlaybackType(sp28, 1);
                 anctrl_start(sp28);
@@ -339,27 +339,27 @@ void bsstand_entrypoint_1(PlayerState* arg0)
         var_v1 = func_80800000_bsstand(arg0)[arg0->unk15C.word];
         if (var_v1 & 0x10)
         {
-            baanim_playForDuration_onceSmooth(arg0, 0x95, 5.5f);
+            baanim_playForDuration_onceSmooth(arg0, ASSET_95_ANIM_BSSTAND_KAZOOIE_PECK, 5.5f);
             anctrl_start(sp28);
             func_800A0CF4(arg0, 1);
             func_80090A2C(arg0);
         }
         else if (var_v1 & 0x40)
         {
-            baanim_playForDuration_onceSmooth(arg0, 0xAE, 4.3f);
+            baanim_playForDuration_onceSmooth(arg0, ASSET_AE_ANIM_BSSTAND_IDLE_2, 4.3f);
             anctrl_start(sp28);
             func_800A0CF4(arg0, 0);
             func_80090A2C(arg0);
         }
         else if (var_v1 & 0x20)
         {
-            baanim_playForDuration_onceSmooth(arg0, 0x95, 5.5f);
+            baanim_playForDuration_onceSmooth(arg0, ASSET_95_ANIM_BSSTAND_KAZOOIE_PECK, 5.5f);
             func_800A0CF4(arg0, 1);
             func_80090A2C(arg0);
         }
         else if (var_v1 & 8)
         {
-            if (anctrl_getIndex(sp28) == 0x6F)
+            if (anctrl_getIndex(sp28) == ASSET_6F_ANIM_BSSTAND_IDLE)
             {
                 sp24 = anctrl_getAnimTimer(sp28);
             }
@@ -369,7 +369,7 @@ void bsstand_entrypoint_1(PlayerState* arg0)
                 func_800909CC(arg0);
             }
             anctrl_reset(sp28);
-            anctrl_setIndex(sp28, 0x6F);
+            anctrl_setIndex(sp28, ASSET_6F_ANIM_BSSTAND_IDLE);
             anctrl_setDuration(sp28, 5.5f);
             anctrl_setPlaybackType(sp28, 2);
             anctrl_setStart(sp28, sp24);
@@ -408,7 +408,7 @@ void bsstand_entrypoint_5(PlayerState* self)
 
     nextState = BS_STATE_0_INVALID;
     temp_v0 = baanim_getAnimCtrlPtr(self);
-    if (anctrl_getIndex(temp_v0) == 0xD2)
+    if (anctrl_getIndex(temp_v0) == ASSET_D2_ANIM_BSSPLAT)
     {
         if (anctrl_isAt(temp_v0, 0.8264f) != 0)
         {

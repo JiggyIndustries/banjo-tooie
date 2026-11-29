@@ -184,7 +184,7 @@ void func_8080058C_chcheatomenu(Actor* arg0)
         if (done) {
             flag_setValueTrue(FLAG_0D3_DIALOG_CHEATO_CODE_CHAMBER_MENU);
             if (!func_80800800_chcheatomenu()) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1149, 0xF, arg0->position, 0x37);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1149_DIALOG_CHEATO_MT_CODE_CHAMBER_MENU_NO_CHEATS, 0xF, arg0->position, 0x37);
                 func_80101FDC(arg0, 2);
                 func_80800720_chcheatomenu(arg0);
             } else {
@@ -201,7 +201,7 @@ void func_80800668_chcheatomenu(Actor* arg0)
     NewOptionMenu* option;
 
     count = func_80800800_chcheatomenu();
-    _gcnewoption_entrypoint_4(arg0, 0, &_gcnewoption_entrypoint_15, _gcnewoption_entrypoint_35, 0x1848);
+    _gcnewoption_entrypoint_4(arg0, 0, &_gcnewoption_entrypoint_15, _gcnewoption_entrypoint_35, ASSET_1848_DIALOG_CODE_CHAMBER_CHEAT_MENU);
     option = actor_getAdditionalMem(arg0, 0);
     _gcnewoption_entrypoint_8(option, ml_min_i(5, count));
     _gcnewoption_entrypoint_9(option, count);

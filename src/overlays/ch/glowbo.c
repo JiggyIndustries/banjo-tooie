@@ -15,16 +15,16 @@ s32 func_8080115C_chglowbo(Actor*, s32, s32);
 Vec2f D_808013B0_chglowbo[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
 ActorAnimation D_808013C8_chglowbo[11] = {
     {0.0f, 0, 0},
-    {0.7f, 530, 0},
-    {0.7f, 530, 0},
-    {0.7f, 530, 0},
-    {0.7f, 530, 0},
-    {0.7f, 530, 0},
-    {0.7f, 530, 0},
-    {0.7f, 530, 0},
-    {0.7f, 530, 0},
-    {0.9f, 531, 0},
-    {0.7f, 530, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
+    {0.9f, ASSET_213_ANIM_GLOWBO_WALK, 0},
+    {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
 };
 s16 D_80801420_chglowbo[8] = {19, 1633, 22, 22000, 1, 1500, 2500, 0};
 s16 D_80801430_chglowbo[6] = {19, 1237, 22, 6000, 0, 0};
@@ -83,7 +83,7 @@ ActorData D_808014C0_chglowbo =
 {
     /*0x0*/ 0x0039,
     /*0x2*/ PROP_21B_GLOWBO_REAL,
-    /*0x4*/ 0x0766,
+    /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0002,
     /*0x8*/ D_808013C8_chglowbo,
     /*0xC*/ func_808002F4_chglowbo,
@@ -108,14 +108,14 @@ ActorData D_808014C0_chglowbo =
     /*0x44*/ NULL
 };
 s16 D_80801508_chglowbo[28] = {
-    29, 2532, 34, 38, 51, 25, 20, 39, 0, 200, 0, 240, 22, 4096, 21, 51, 153, 43, 51, 102, 44, -50,
+    29, ASSET_9E4_SPRITE_RED_SPARKLE, 34, 38, 51, 25, 20, 39, 0, 200, 0, 240, 22, 4096, 21, 51, 153, 43, 51, 102, 44, -50,
     40, -50, 50, 80, 50, 0
 };
 ActorData D_80801540_chglowbo =
 {
     /*0x0*/ 0x01FF,
     /*0x2*/ 0x029F,
-    /*0x4*/ 0x0766,
+    /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0004,
     /*0x8*/ D_808013C8_chglowbo,
     /*0xC*/ func_80800B10_chglowbo,
@@ -143,7 +143,7 @@ ActorData D_80801588_chglowbo =
 {
     /*0x0*/ 0x01FF,
     /*0x2*/ 0x0523,
-    /*0x4*/ 0x0766,
+    /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0004,
     /*0x8*/ D_808013C8_chglowbo,
     /*0xC*/ func_80800B10_chglowbo,
@@ -171,7 +171,7 @@ ActorData D_808015D0_chglowbo =
 {
     /*0x0*/ 0x0200,
     /*0x2*/ 0x02A0,
-    /*0x4*/ 0x0766,
+    /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0008,
     /*0x8*/ D_808013C8_chglowbo,
     /*0xC*/ func_80800F64_chglowbo,
@@ -275,7 +275,7 @@ void func_808002F4_chglowbo(Actor* arg0)
         if (arg0->unk7C_12 && (rand_percentChance(0.05f) != 0))
         {
             ml_vec3f_assign_value(sp60, arg0->position[0] + rand_fBounded(-30.0f, 30.0f), arg0->position[1] + rand_fBounded(25.0f, 55.0f), arg0->position[2] + rand_fBounded(-30.0f, 30.0f));
-            _fxtwinkle_entrypoint_1(sp60, ASSET_9E4_RED_SPARKLE);
+            _fxtwinkle_entrypoint_1(sp60, ASSET_9E4_SPRITE_RED_SPARKLE);
         }
         func_8010D254(GLOWBO_DATA(arg0)->unk0);
         if (arg0->unk70_10 != 1)
@@ -377,7 +377,7 @@ s32 func_80800880_chglowbo(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_3E_ACTOR_TOUCHED:
             _fxsparkle_entrypoint_1(arg0->position, 6U);
             if (arg0->unk74_29) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xD03U, 0U, arg0->position, 0U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_D03_DIALOG_MEGA_GLOWBO_MEET, 0U, arg0->position, 0U);
                 flag_setValueTrue(FLAG_056_MEGA_GLOWBO_COLLECTED);
                 inventory_incrementValue(ITEM_54_MEGA_GLOWBO);
             }

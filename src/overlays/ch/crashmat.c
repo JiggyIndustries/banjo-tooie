@@ -2,7 +2,7 @@
 
 void func_80800000_chcrashmat(Actor* arg0);
 
-ActorData D_808000A0_chcrashmat = {344, 1291, 0x92B, 1, NULL, func_80800000_chcrashmat, func_80105834, actor_draw,
+ActorData D_808000A0_chcrashmat = {344, 1291, ASSET_92B_MODEL_CCL_CRASH_MAT, 1, NULL, func_80800000_chcrashmat, func_80105834, actor_draw,
     0x3E8, 0, 0.0f, 0, 0, {{2, 7176}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 1026}}, NULL, NULL};
 

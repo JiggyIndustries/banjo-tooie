@@ -9,7 +9,7 @@ ActorData D_80800450_chegggrenade =
 {
     /*0x0*/ 0x26F,
     /*0x2*/ 0x15D,
-    /*0x4*/ 0x9C2,
+    /*0x4*/ ASSET_9C2_SPRITE_GRENADE_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_80800164_chegggrenade,

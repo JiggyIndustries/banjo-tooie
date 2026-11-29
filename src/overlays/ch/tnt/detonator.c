@@ -13,18 +13,18 @@ void func_80800148_chtntdetonator(Actor* this, GraphicsBuffers* gfx);
 void func_8080000C_chtntdetonator(Actor* this);
 s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2);
 
-ActorAnimation D_80800690_chtntdetonator[3] = {{0.0f, 0, 0}, {1.0f, 155, 68}, {1.0f, 155, 2}};
-ActorData D_808006A8_chtntdetonator = {344, 329, 0x6A1, 1, D_80800690_chtntdetonator, func_80800054_chtntdetonator, func_80105834,
+ActorAnimation D_80800690_chtntdetonator[3] = {{0.0f, 0, 0}, {1.0f, ASSET_9B_ANIM_TNT_PLUNGER_PRESS, 68}, {1.0f, ASSET_9B_ANIM_TNT_PLUNGER_PRESS, 2}};
+ActorData D_808006A8_chtntdetonator = {344, 329, ASSET_6A1_MODEL_DETONATOR_TNT, 1, D_80800690_chtntdetonator, func_80800054_chtntdetonator, func_80105834,
     func_80800148_chtntdetonator, 0x320, 0, 0.0f, 0, 0, {{0, 6}}, NULL, NULL, 0,
     0, func_8080000C_chtntdetonator, actor_new, {{-32744, 9218}}, func_80800400_chtntdetonator,
     NULL};
 s16 D_808006F0_chtntdetonator[10] = {19, 1043, 10, 230, 24, 1, 1250, 2500, 0, 0};
 s16 D_80800704_chtntdetonator[40] = {
-    29, 1699, 44, -1000, 400, -1000, 1000, 650, 1000, 10, -20, 0, -20, 20, 75, 20, 27, -800, -1000,
+    29, ASSET_6A3_MODEL_UNKNOWN, 44, -1000, 400, -1000, 1000, 650, 1000, 10, -20, 0, -20, 20, 75, 20, 27, -800, -1000,
     4, 153, 7, 2, 43, 384, 512, 21, 38, 204, 39, 200, 200, 400, 400, 34, 153, 179, 102, 128, 0
 };
 s16 D_80800754_chtntdetonator[30] = {
-    29, 2530, 22, 4096, 4, 153, 7, 4, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 44, -250, 400,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 22, 4096, 4, 153, 7, 4, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 44, -250, 400,
     -250, 250, 600, 250, 27, -2000, -1200, 0
 };
 s16 D_80800790_chtntdetonator[4] = {10, 12, 6, 14};
@@ -82,7 +82,7 @@ void func_80800148_chtntdetonator(Actor* this, GraphicsBuffers* gfx)
         func_800DBEFC(func_80104130(), 4, TNTDETONATOR_DATA(this)->unk0);
         if (this->unk70_10 == 2)
         {
-            image = asset_load(0x9C6);
+            image = asset_load(ASSET_9C6_SPRITE_GI_UNKNOWN);
             ml_vec3f_assign_value(scale, 0.4f, 0.4f, 0.4f);
             func_800E2588(1);
             func_800E24D8(1);

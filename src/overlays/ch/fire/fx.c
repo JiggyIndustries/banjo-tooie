@@ -221,7 +221,7 @@ void chfirefx_entrypoint_4(Actor *actor, GraphicsBuffers *gfx)
     actor->unk7C_12 = 1;
     if (data->count) {
         part = data->parts;
-        sprite = asset_load(0x9CE);
+        sprite = asset_load(ASSET_9CE_SPRITE_FIRE);
         func_800E2588(1);
         func_800E2594(gfx, sprite);
         func_800E24D8(1);

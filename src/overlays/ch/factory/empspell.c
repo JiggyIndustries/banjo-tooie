@@ -191,7 +191,7 @@ void chfactoryempspell_update(Actor *actor)
             func_80801C00_chfactoryempspell(actor, 1.0f);
             if (_sumumbofx_entrypoint_27(fx)) {
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1339, 4, actor->position, 0);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1339_DIALOG_MR_TANNOY_BELT_CRUSHER_MALFUNCTION, 4, actor->position, 0);
                 flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
                 _chglowbo_entrypoint_6();
                 func_808016AC_chfactoryempspell(actor);
@@ -278,12 +278,12 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
     data = actor_getAdditionalMem(actor, 1);
     switch (msg) {
         case 0x2E:
-            if (((s16 *) &arg)[0] == 0x1339) {
+            if (((s16 *) &arg)[0] == ASSET_1339_DIALOG_MR_TANNOY_BELT_CRUSHER_MALFUNCTION) {
                 func_80801038_chfactoryempspell(actor);
             }
             return 1;
         case 0x30:
-            if (((s16 *) &arg)[0] == 0x1339) {
+            if (((s16 *) &arg)[0] == ASSET_1339_DIALOG_MR_TANNOY_BELT_CRUSHER_MALFUNCTION) {
                 return 0x2D;
             }
         case 0xB:
@@ -455,7 +455,7 @@ void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx)
             f32 bolt_rot[3] = {0.0f, 2.7e+02f, 0.0f};
             f32 bolt_pos[3];
 
-            model = asset_load(0x8D3);
+            model = asset_load(ASSET_8D3_MODEL_GI_EMP_BOLT);
             for (i = 0; i < 3; i++) {
                 ml_vec3f_assign_value(bolt_pos, data->bolts[i].pos[0],
                               ml_map_f(data->bolts[i].countdown,
@@ -483,11 +483,11 @@ f32 D_8080221C_chfactoryempspell[3] = {0.0f, 0.0f, 0.0f};
 f32 D_80802228_chfactoryempspell[3] = {90.0f, 0.0f, 0.0f};
 f32 D_80802234_chfactoryempspell[3] = {270.0f, 0.0f, 0.0f};
 s16 D_80802240_chfactoryempspell[30] = {
-    29, 2505, 43, 512, 768, 34, 512, 640, 1536, 2048, 22, 4096, 21, 0, 51, 25, 0, 7, 44, -20, 20,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 512, 768, 34, 512, 640, 1536, 2048, 22, 4096, 21, 0, 51, 25, 0, 7, 44, -20, 20,
     20, 20, 40, 20, 32, 24672, 24704, 0, 0
 };
 s16 D_8080227C_chfactoryempspell[38] = {
-    29, 2509, 27, -1000, -800, 45, 350, 750, 22, 4096, 39, 0, 200, 0, 400, 34, 25, 30, 0, 0, 21, 0,
+    29, ASSET_9CD_SPRITE_ELECTRICITY, 27, -1000, -800, 45, 350, 750, 22, 4096, 39, 0, 200, 0, 400, 34, 25, 30, 0, 0, 21, 0,
     153, 14, 0, 50, 43, 256, 384, 47, 128, 128, 0, 51, 76, 0, 102, 0
 };
 f32 D_808022C8_chfactoryempspell[2][3] = {-2.4e+03f, 1.35e+03f, 3.3e+03f,
@@ -499,7 +499,7 @@ f32 D_808022F8_chfactoryempspell[2][3] = {-2.4e+03f, 1.35e+03f, 4.7e+03f,
 f32 D_80802310_chfactoryempspell[2][3] = {-2.4e+03f, 2.3e+02f, 4.7e+03f,
                                           3.6e+03f,  2.3e+02f, 4.7e+03f};
 s16 D_80802328_chfactoryempspell[38] = {
-    29, 2509, 27, -1000, -800, 45, 350, 750, 22, 4096, 39, 0, 200, 0, 400, 34, 25, 30, 0, 0, 21, 0,
+    29, ASSET_9CD_SPRITE_ELECTRICITY, 27, -1000, -800, 45, 350, 750, 22, 4096, 39, 0, 200, 0, 400, 34, 25, 30, 0, 0, 21, 0,
     153, 14, 0, 50, 43, 128, 179, 47, 128, 128, 0, 51, 76, 0, 102, 0
 };
 s16 D_80802374_chfactoryempspell[8] = {19, 1326, 10, 204, 22, 32767, 0, 0};
@@ -515,7 +515,7 @@ f32 D_808023E4_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 4.7e+03f};
 s32 D_808023F0_chfactoryempspell[3] = {0xC8, 0xC8, 0xFF};
 s32 D_808023FC_chfactoryempspell[3] = {0x3C, 0x3C, 0x3C};
 s16 D_80802408_chfactoryempspell[6] = {19, 1216, 2, 22, 23000, 0};
-ActorData D_80802414_chfactoryempspell = {344, 1006, 0x88A, 1, NULL, chfactoryempspell_update, func_80105834, func_80800C7C_chfactoryempspell,
+ActorData D_80802414_chfactoryempspell = {344, 1006, ASSET_88A_MODEL_GI_WALL_CRUSHER_BELT, 1, NULL, chfactoryempspell_update, func_80105834, func_80800C7C_chfactoryempspell,
     0x1F40, 0, 0.0f, 0, 0, {{2050, 1024}}, func_80801FE0_chfactoryempspell, NULL,
     0, 0x70, NULL, actor_new, {{-32768, 1026}}, chfactoryempspell_eventHandler,
     NULL};
@@ -537,7 +537,7 @@ void chfactoryempspell_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
 {
     if (!flag_getValue(FLAG_329_GI_WALL_CRUSHER_TURNED_OFF)) {
         _chmrtannoy_entrypoint_0();
-        gcdialog_showDialogConditional(0x133A, 4, 0, 0, 0, 0, 0, 0xA3);
+        gcdialog_showDialogConditional(ASSET_133A_DIALOG_MR_TANNOY_CRUSHER_REACTIVATED, 4, 0, 0, 0, 0, 0, 0xA3);
     }
     if (map_getCurrent() != MAP_10B_GI_FLOOR_4) {
         flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);

@@ -9,14 +9,14 @@ void func_808001E8_chgobiwitchy(Actor* arg0);
 s32 chgobiwitchy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808003C0_chgobiwitchy[5] = {
-    {1, 4217, 1, 0},
-    {0x601, 4218, 2, 0},
-    {512, 4374, 1, 0},
-    {0x400, 4375, 1, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_1079_DIALOG_GOBI_WW_MEET, 1, 0},
+    {0x601, ASSET_107A_DIALOG_GOBI_WW_REPEAT, 2, 0},
+    {512, ASSET_1116_DIALOG_GOBI_WW_MEET_AS_BANJO, 1, 0},
+    {0x400, ASSET_1117_DIALOG_GOBI_WW_MEET_AS_KAZOOIE, 1, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-ActorAnimation D_808003E8_chgobiwitchy[5] = {{0.0f, 0, 0}, {11.8f, 545, 0}, {11.8f, 545, 0}, {4.5f, 546, 0}, {0.53f, 547, 0}};
-ActorData D_80800410_chgobiwitchy = {392, 311, 0x788, 1, D_808003E8_chgobiwitchy, func_80102EC0, func_8080000C_chgobiwitchy,
+ActorAnimation D_808003E8_chgobiwitchy[5] = {{0.0f, 0, 0}, {11.8f, ASSET_221_ANIM_WW_GOBI_IDLE, 0}, {11.8f, ASSET_221_ANIM_WW_GOBI_IDLE, 0}, {4.5f, ASSET_222_ANIM_GOBI_UNKNOWN, 0}, {0.53f, ASSET_223_ANIM_GOBI_WALK, 0}};
+ActorData D_80800410_chgobiwitchy = {392, 311, ASSET_788_MODEL_GOBI, 1, D_808003E8_chgobiwitchy, func_80102EC0, func_8080000C_chgobiwitchy,
     actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 296}}, func_808001C8_chgobiwitchy,
     NULL, 0, 0, func_808001E8_chgobiwitchy, actor_new, {{-32768, 1042}}, chgobiwitchy_eventHandler,
     NULL};
@@ -98,7 +98,7 @@ void func_808001E8_chgobiwitchy(Actor* arg0)
 void func_8080024C_chgobiwitchy(Actor* arg0, s32 arg1, s32 arg2)
 {
     _capod_entrypoint_22();
-    if (arg1 == 0x107B) {
+    if (arg1 == ASSET_107B_DIALOG_GOBI_WW_FREED) {
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 0.0f, 0.0f);
         func_80101FDC(arg0, 4);
         _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x2031);
@@ -116,7 +116,7 @@ void func_808002DC_chgobiwitchy(Actor* arg0)
         if (!func_800DB9B0()) {
             func_800F82D4(character_getActiveIndex(), 0);
             flag_setValueFalse(FLAG_087_DIALOG_WW_GOBI);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x107B, 0xE, NULL, 0x38);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107B_DIALOG_GOBI_WW_FREED, 0xE, NULL, 0x38);
             func_80101FDC(arg0, 3);
             talked = TRUE;
         }

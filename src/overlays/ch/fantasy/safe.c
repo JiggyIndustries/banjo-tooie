@@ -28,20 +28,20 @@ s32 chfantasysafe_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800960_chfantasysafe[7] = {
     {0.0f, 0, 0},
-    {1.0f, 74, 68},
-    {1.0f, 74, 68},
-    {1.0f, 74, 68},
-    {1.0f, 74, 68},
-    {1.0f, 74, 68},
-    {1.0f, 74, 68},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 68},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 68},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 68},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 68},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 68},
+    {1.0f, ASSET_4A_ANIM_UNKNOWN, 68},
 };
 f32 D_80800998_chfantasysafe[5] = {135.0f, 7.2e+02f, 3.2e+02f, 6.4e+02f, 1.2e+02f};
 subaddiedialog_UnkStruct1 D_808009AC_chfantasysafe[5] = {
-    {1, 5083, 1, 0},
-    {0x601, 5084, 2, 0},
-    {512, 5207, 1, 0},
-    {0x400, 5208, 1, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_13DB_DIALOG_SUPERSTASH_FIRST_MEET, 1, 0},
+    {0x601, ASSET_13DC_DIALOG_SUPERSTASH_REPEAT, 2, 0},
+    {512, ASSET_1457_DIALOG_SUPERSTASH_MEET_AS_BANJO, 1, 0},
+    {0x400, ASSET_1458_DIALOG_SUPERSTASH_MEET_AS_KAZOOIE, 1, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 s16 D_808009D4_chfantasysafe[4] = {19, 1223, 0, 0};
 subaddiedialog_UnkStruct2 D_808009DC_chfantasysafe = {FLAG_388_DIALOG_CCL_SUPERSTASH, 0, 1000, 105, 0, 15, 0, 0, 1};
@@ -52,10 +52,10 @@ SafeKeyframe D_80800A08_chfantasysafe[12] = {{0.0f, 0.0f, 0}, {2.0f, 1.0f, 1}, {
     0}, {4.0f, 0.5f, 4}, {4.5f, 0.0f, 0}, {5.0f, 0.75f, 8}, {5.5f, 0.0f, 0}, {6.25f,
     1.0f, 0}, {7.0f, 0.0f, 0xF}, {1e+02f, 0.0f, 0xF}};
 s16 D_80800A98_chfantasysafe[4] = {19, 1287, 0, 0};
-ActorData D_80800AA0_chfantasysafe = {172, 1047, 0x8DA, 1, D_80800960_chfantasysafe, chfantasysafe_update, func_80105834,
+ActorData D_80800AA0_chfantasysafe = {172, 1047, ASSET_8DA_MODEL_SUPERSTASH, 1, D_80800960_chfantasysafe, chfantasysafe_update, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0, 0, 0, func_80800000_chfantasysafe,
     actor_new, {{-32768, 9218}}, chfantasysafe_eventHandler, NULL};
-ActorData D_80800AE8_chfantasysafe = {344, 1293, 0x930, 1, NULL, func_8010C964, func_80105834, actor_draw, 0x12C, 0,
+ActorData D_80800AE8_chfantasysafe = {344, 1293, ASSET_930_MODEL_SUPERSTASH_UNKNOWN, 1, NULL, func_8010C964, func_80105834, actor_draw, 0x12C, 0,
     0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     9218}}, NULL, NULL};
 
@@ -102,7 +102,7 @@ void chfantasysafe_update(Actor* arg0)
                     arg0->unk58 = 1.0f;
                     func_80101FDC(arg0, 3);
                     sound = 0x10;
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x13DD, 0, arg0->position, 0);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_13DD_DIALOG_SUPERSTASH_OPEN, 0, arg0->position, 0);
                 } else {
                     func_80101FDC(arg0, 1);
                     sound = 0xE;

@@ -31,7 +31,7 @@ void bssplat_entrypoint_0(PlayerState* self)
 
 void func_8080009C_bssplat(PlayerState* self)
 {
-    baanim_playForDuration_once(self, 0x46, 1.1f);
+    baanim_playForDuration_once(self, ASSET_46_ANIM_BSSPLAT_ENTER, 1.1f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     bssplat_entrypoint_0(self);
     func_8009DF18(self, 0x427, 1.0f, 0x6D60);
@@ -57,7 +57,7 @@ void func_80800114_bssplat(PlayerState* self)
             nextState = BS_STATE_2F_FALL;
         }
         if (anctrl_isStopped(sp20) != 0) {
-            baanim_playForDuration_onceSmooth(self, 0xD2, 2.25f);
+            baanim_playForDuration_onceSmooth(self, ASSET_D2_ANIM_BSSPLAT, 2.25f);
             self->unk15C.word = 1;
         }
         break;

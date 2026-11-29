@@ -14,7 +14,7 @@ void func_8080045C_chdiggerbossshell(Actor* arg0);
 void func_8080044C_chdiggerbossshell(Actor* arg0);
 s32 func_808004C8_chdiggerbossshell(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800560_chdiggerbossshell = {445, 1267, 0x904, 1, NULL, func_808000B4_chdiggerbossshell, func_80102EC0, actor_draw,
+ActorData D_80800560_chdiggerbossshell = {445, 1267, ASSET_904_MODEL_HAG_1_SHELL, 1, NULL, func_808000B4_chdiggerbossshell, func_80102EC0, actor_draw,
     0, 0, 8.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800018_chdiggerbossshell,
     actor_new, {{-32640, 0}}, func_80800188_chdiggerbossshell, NULL};
 ActorData D_808005A8_chdiggerbossshell = {684, 1268, 0xFFFF, 1, NULL, func_8080045C_chdiggerbossshell, func_80102EC0, actor_draw,
@@ -23,7 +23,7 @@ ActorData D_808005A8_chdiggerbossshell = {684, 1268, 0xFFFF, 1, NULL, func_80800
 s16 D_808005F0_chdiggerbossshell[8] = {19, 1043, 13, 243, 268, 24, 0, 0};
 s32 D_80800600_chdiggerbossshell[3] = {0xFF, 0xC0, 0x60};
 s16 D_8080060C_chdiggerbossshell[26] = {
-    22, 4, 29, 2505, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 153, 45, 60, 80,
+    22, 4, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 153, 45, 60, 80,
     14, 15, 20, 0, 0
 };
 

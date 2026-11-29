@@ -37,27 +37,27 @@ void func_8080091C_chboggygirl(Actor* arg0);
 void func_8080000C_chboggygirl(Actor* arg0);
 s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-subaddiedialog_UnkStruct1 D_80800C50_chboggygirl[3] = {{0x601, -1, 1, 0}, {0x601, -2, 2, 0}, {0xFFFEDFFF, 4642, 3, 0}};
+subaddiedialog_UnkStruct1 D_80800C50_chboggygirl[3] = {{0x601, -1, 1, 0}, {0x601, -2, 2, 0}, {0xFFFEDFFF, ASSET_1222_DIALOG_BOGGY_KIDS_WW_REFUSE_TRANSFORMATION, 3, 0}};
 ActorAnimation D_80800C68_chboggygirl[17] = {
     {0.0f, 0, 0},
-    {2.3f, 580, 1},
-    {0.6f, 581, 1},
-    {0.6f, 581, 1},
-    {2.3f, 580, 1},
-    {0.6f, 581, 1},
-    {0.6f, 581, 1},
-    {0.6f, 581, 1},
-    {2.3f, 580, 1},
-    {2.3f, 580, 1},
-    {2.3f, 580, 1},
-    {2.3f, 580, 1},
-    {2.3f, 580, 1},
-    {2.3f, 580, 1},
-    {0.8f, 183, 2},
-    {2.3f, 580, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {0.6f, ASSET_245_ANIM_SOGGY_WALK, 1},
+    {0.6f, ASSET_245_ANIM_SOGGY_WALK, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {0.6f, ASSET_245_ANIM_SOGGY_WALK, 1},
+    {0.6f, ASSET_245_ANIM_SOGGY_WALK, 1},
+    {0.6f, ASSET_245_ANIM_SOGGY_WALK, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
+    {0.8f, ASSET_B7_ANIM_BSMUM_OW, 2},
+    {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
     {0.0f, 0, 0},
 };
-ActorData D_80800CF0_chboggygirl = {403, 321, 0x75A, 2, D_80800C68_chboggygirl, chboggygirl_update, func_8080097C_chboggygirl,
+ActorData D_80800CF0_chboggygirl = {403, 321, ASSET_75A_MODEL_SOGGY, 2, D_80800C68_chboggygirl, chboggygirl_update, func_8080097C_chboggygirl,
     actor_draw, 0x9C4, 0, 1.0f, FLAG_08D_WW_SOGGY_RETURNED, 0, {{16388, 296}}, func_8080091C_chboggygirl,
     NULL, 0x30, 0, func_8080000C_chboggygirl, actor_new, {{-32752, 20502}}, chboggygirl_eventHandler,
     NULL};
@@ -203,7 +203,7 @@ void chboggygirl_update(Actor *actor)
 
         case 15:
             if (_subaddieitem_entrypoint_3(actor, 0, &girl_data->unk18)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1090, 0xE,
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1090_DIALOG_SOGGY_WW_FED, 0xE,
                                               actor->position, 0x3B);
 
                 func_80102424(actor, 4);
@@ -276,7 +276,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (arg1) {
-        case 0x1090:
+        case ASSET_1090_DIALOG_SOGGY_WW_FED:
             func_80102424(arg0, 5);
             _subaddieDll_entrypoint_4(arg0, 1);
             flag_setValueTrue(FLAG_08D_WW_SOGGY_RETURNED);
@@ -284,27 +284,27 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
             event_sendToActorsOfType(0x13F, 0x23, 0);
             break;
 
-        case 0x108F:
+        case ASSET_108F_DIALOG_SOGGY_WW_FRIES_REFUSED:
             func_80102924(arg0, arg0->rotation[1] + 180.0f);
             func_80102424(arg0, 3);
             mem->unk14 = 0;
             break;
 
-        case 0x108E:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x108B, 0x4E, arg0->position, 0x3C);
+        case ASSET_108E_DIALOG_SOGGY_WW_SEES_FRIES:
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108B_DIALOG_BOGGY_KIDS_WW_GIVE_FOOD_QUESTION, 0x4E, arg0->position, 0x3C);
             break;
 
-        case 0x108B:
+        case ASSET_108B_DIALOG_BOGGY_KIDS_WW_GIVE_FOOD_QUESTION:
             if (arg2 > 0) {
                 func_80102424(arg0, 0xF);
                 _subaddieitem_entrypoint_2(&mem->unk18);
             } else {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x108F, 0xE, arg0->position, 0x3C);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108F_DIALOG_SOGGY_WW_FRIES_REFUSED, 0xE, arg0->position, 0x3C);
             }
             break;
 
-        case 0x1098:
-        case 0x1099:
+        case ASSET_1098_DIALOG_MRS_BOGGY_WW_KID_RETURNED:
+        case ASSET_1099_DIALOG_MRS_BOGGY_WW_LAST_KID_RETURNED:
             mem->unk14_14 = FALSE;
             break;
 
@@ -313,7 +313,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
                 case 1:
                     flag_setValueTrue(FLAG_0B9_DIALOG_WW_SOGGY);
                     if (func_80800B5C_chboggygirl(0x3CB)) {
-                        _subaddiedialog_entrypoint_11(arg0->unk0, 0x108E, 0xE, arg0->position, 0x3C);
+                        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108E_DIALOG_SOGGY_WW_SEES_FRIES, 0xE, arg0->position, 0x3C);
                         break;
                     }
                     func_800C01A8(0x64, 0);
@@ -373,7 +373,7 @@ void func_8080097C_chboggygirl(Actor* arg0)
 
 void func_80800A4C_chboggygirl(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_11(arg0->unk0, (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) ? 0x1099 : 0x1098, 0xF, arg0->position, 0x3C);
+    _subaddiedialog_entrypoint_11(arg0->unk0, (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) ? ASSET_1099_DIALOG_MRS_BOGGY_WW_LAST_KID_RETURNED : ASSET_1098_DIALOG_MRS_BOGGY_WW_KID_RETURNED, 0xF, arg0->position, 0x3C);
     ((BoggyGirlMem*)actor_getAdditionalMem(arg0, 0))->unk14_14 = TRUE;
 }
 

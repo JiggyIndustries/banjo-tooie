@@ -43,10 +43,10 @@ void func_80800168_chmineproplight(Actor* arg0, GraphicsBuffers* arg1)
     switch (func_800EB854()) {
         case 2:
             modelRender_setDepthMode(1);
-            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x695));
-            modelRender_setAnimatedTexturesCacheId(func_800D731C(0x696));
+            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_695_MODEL_GGM_MINE_LIGHT_PART_1));
+            modelRender_setAnimatedTexturesCacheId(func_800D731C(ASSET_696_MODEL_GGM_MINE_LIGHT_PART_2));
             modelRender_setDepthMode(1);
-            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x696));
+            modelRender_draw(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_696_MODEL_GGM_MINE_LIGHT_PART_2));
             break;
 
         case 0:

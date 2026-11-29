@@ -148,11 +148,11 @@ UNKD_8011A1BC D_8011A1BC[12] = {
     {LEVEL_18_CLOUD_CUCKOOLAND, D_8011A054}, {LEVEL_19_CAULDRON_KEEP, D_8011A0A8}, {LEVEL_1A_ISLE_O_HAGS, D_8011A0CC}, {LEVEL_0_NONE, NULL},
 };
 static u32 D_8011A1BC_rest[1] = {0x0};
-ActorAnimation D_8011A220[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.4f, 212, 2}, {0.4f, 212, 132}, {0.4f, 213, 2}};
-ActorAnimation D_8011A248[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.5f, 129, 2}, {0.5f, 129, 132}, {0.25f, 130, 2}};
-ActorAnimation D_8011A270[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.5f, 212, 2}, {0.5f, 212, 132}, {0.25f, 213, 2}};
-ActorAnimation D_8011A298[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.4f, 142, 74}, {0.4f, 142, 4}, {0.4f, 142, 10}};
-ActorAnimation D_8011A2C0[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.3f, 129, 2}, {0.3f, 129, 132}};
+ActorAnimation D_8011A220[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.4f, ASSET_D4_ANIM_SWITCH_DOWN, 2}, {0.4f, ASSET_D4_ANIM_SWITCH_DOWN, 132}, {0.4f, ASSET_D5_ANIM_SWITCH_UP, 2}};
+ActorAnimation D_8011A248[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.5f, ASSET_81_ANIM_SWITCH_DOWN, 2}, {0.5f, ASSET_81_ANIM_SWITCH_DOWN, 132}, {0.25f, ASSET_82_ANIM_SWITCH_UP, 2}};
+ActorAnimation D_8011A270[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 2}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 132}, {0.25f, ASSET_D5_ANIM_SWITCH_UP, 2}};
+ActorAnimation D_8011A298[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.4f, ASSET_8E_ANIM_SWITCH_PRESS, 74}, {0.4f, ASSET_8E_ANIM_SWITCH_PRESS, 4}, {0.4f, ASSET_8E_ANIM_SWITCH_PRESS, 10}};
+ActorAnimation D_8011A2C0[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.3f, ASSET_81_ANIM_SWITCH_DOWN, 2}, {0.3f, ASSET_81_ANIM_SWITCH_DOWN, 132}};
 
 void func_800A5AB0(void)
 {

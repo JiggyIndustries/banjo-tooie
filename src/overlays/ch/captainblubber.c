@@ -30,19 +30,19 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80801650_chcaptainblubber[14] = {
     {0.0f, 0, 0},
-    {9.5f, 0x159, 1},
-    {9.5f, 0x159, 1},
-    {9.5f, 0x159, 1},
-    {9.5f, 0x159, 1},
-    {9.5f, 0x159, 1},
-    {1.2f, 0x1C0, 0x42},
-    {1.2f, 0x15A, 0x241},
-    {0.7f, 0x1BF, 0x41},
-    {1.2f, 0x15A, 0x42},
-    {0.7f, 0x1BF, 0x41},
-    {1.2f, 0x15A, 0x41},
-    {3.5f, 0x17B, 0x142},
-    {2.0f, 0x16D, 0x142},
+    {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
+    {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
+    {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
+    {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
+    {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
+    {1.2f, ASSET_1C0_ANIM_CAPTAIN_BLUBBER_UNKNOWN, 0x42},
+    {1.2f, ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED, 0x241},
+    {0.7f, ASSET_1BF_ANIM_CAPTAIN_BLUBBER_WALK, 0x41},
+    {1.2f, ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED, 0x42},
+    {0.7f, ASSET_1BF_ANIM_CAPTAIN_BLUBBER_WALK, 0x41},
+    {1.2f, ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED, 0x41},
+    {3.5f, ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED, 0x142},
+    {2.0f, ASSET_16D_ANIM_CHRIS_P_BACON_HIT_SHARED, 0x142},
 };
 f32 D_808016C0_chcaptainblubber[3] = {352.0f, 0.0f, -425.0f};
 f32 D_808016CC_chcaptainblubber[3] = {636.0f, 0.0f, -3.4e+02f};
@@ -53,8 +53,8 @@ CaptainBlubberF32x3 D_80801704_chcaptainblubber = {{0.43f, 0.98f, -1.0f}};
 CaptainBlubberF32x3 D_80801710_chcaptainblubber = {{0.42f, 0.92f, -1.0f}};
 CaptainBlubberF32x7 D_8080171C_chcaptainblubber = {{0.06f, 0.15f, 0.24f, 0.33f, 0.42f, 0.51f, -1.0f}};
 CaptainBlubberF32x3 D_80801738_chcaptainblubber = {{0.66f, 0.77f, -1.0f}};
-s16 D_80801744_chcaptainblubber[20] = {29, 2505, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, 25700, 20600, 0};
-ActorData D_8080176C_chcaptainblubber = {300, 660, 0x6DB, 1, D_80801650_chcaptainblubber, NULL, func_808001F0_chcaptainblubber,
+s16 D_80801744_chcaptainblubber[20] = {29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, 25700, 20600, 0};
+ActorData D_8080176C_chcaptainblubber = {300, 660, ASSET_6DB_MODEL_BLUBBER, 1, D_80801650_chcaptainblubber, NULL, func_808001F0_chcaptainblubber,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16, 288}}, func_808014C8_chcaptainblubber,
     NULL, 0, 0, func_808000CC_chcaptainblubber, actor_new, {{-32256, 1154}},
     func_80800580_chcaptainblubber, NULL};
@@ -135,7 +135,7 @@ void func_808001F0_chcaptainblubber(Actor* arg0)
                 }
             } else {
                 if (_subaddiedialog_entrypoint_6(arg0->position, arg0->rotation[1], 300, 60, 0)) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1208, 0xE, arg0->position, 100);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0xE, arg0->position, 100);
                 }
             }
             break;
@@ -152,7 +152,7 @@ void func_808001F0_chcaptainblubber(Actor* arg0)
 
         case 6:
             if (func_80101DDC(arg0)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x100B, 0xE, arg0->position, 100);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_100B_DIALOG_CAPTAIN_BLUBBER_ITEM_UNLOCKED, 0xE, arg0->position, 100);
                 arg0->unk64_19 = FALSE;
                 func_80102424(arg0, 7);
                 arg0->position[0] -= 175.0f;
@@ -221,37 +221,37 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (((s16*)&arg2)[0]) {
-                case 0x1006:
-                case 0x1007:
-                case 0x106B:
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1008, 0x4E, arg0->position, 100);
+                case ASSET_1006_DIALOG_CAPTAIN_BLUBBER_MEET:
+                case ASSET_1007_DIALOG_CAPTAIN_BLUBBER_REPEAT:
+                case ASSET_106B_DIALOG_CAPTAIN_BLUBBER_MEET_AS_BANJO:
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1008_DIALOG_CAPTAIN_BLUBBER_SALE_QUESTION, 0x4E, arg0->position, 100);
                     func_80102424(arg0, 2);
                     return TRUE;
 
-                case 0x1008:
+                case ASSET_1008_DIALOG_CAPTAIN_BLUBBER_SALE_QUESTION:
                     if (((s16*)&arg2)[1] > 0) {
                         if (inventory_getValue(ITEM_4E_DOUBLOON) <= 0) {
-                            _subaddiedialog_entrypoint_11(arg0->unk0, 0x100A, 0xE, arg0->position, 100);
+                            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_100A_DIALOG_CAPTAIN_BLUBBER_NOT_ENOUGH_DOUBLOONS, 0xE, arg0->position, 100);
                             return TRUE;
                         }
                         func_80800078_chcaptainblubber(arg0);
                         return TRUE;
                     }
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1009, 0xE, arg0->position, 100);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1009_DIALOG_CAPTAIN_BLUBBER_SALE_DECLINED, 0xE, arg0->position, 100);
                     return TRUE;
 
-                case 0x1009:
-                case 0x100A:
+                case ASSET_1009_DIALOG_CAPTAIN_BLUBBER_SALE_DECLINED:
+                case ASSET_100A_DIALOG_CAPTAIN_BLUBBER_NOT_ENOUGH_DOUBLOONS:
                     func_80102424(arg0, 2);
                     return TRUE;
 
-                case 0x100B:
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x103F, 0x4E, arg0->position, 100);
+                case ASSET_100B_DIALOG_CAPTAIN_BLUBBER_ITEM_UNLOCKED:
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_103F_DIALOG_CAPTAIN_BLUBBER_LEAVES_FOR_QUIZ, 0x4E, arg0->position, 100);
                     flag_setValueTrue(FLAG_0E0_JRL_BLUBBERS_ITEM_UNLOCKED);
                     inventory_addValue(ITEM_4E_DOUBLOON, -1);
                     return TRUE;
 
-                case 0x103F:
+                case ASSET_103F_DIALOG_CAPTAIN_BLUBBER_LEAVES_FOR_QUIZ:
                     return TRUE;
 
                 default:
@@ -260,10 +260,10 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x30:
             switch (((s16*)&arg2)[0]) {
-                case 0x1006:
-                case 0x1007:
-                case 0x1008:
-                case 0x106B:
+                case ASSET_1006_DIALOG_CAPTAIN_BLUBBER_MEET:
+                case ASSET_1007_DIALOG_CAPTAIN_BLUBBER_REPEAT:
+                case ASSET_1008_DIALOG_CAPTAIN_BLUBBER_SALE_QUESTION:
+                case ASSET_106B_DIALOG_CAPTAIN_BLUBBER_MEET_AS_BANJO:
                     return TRUE;
 
                 default:
@@ -286,13 +286,13 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x2F:
             switch (((s16*)&arg2)[0]) {
-                case 0x100B:
+                case ASSET_100B_DIALOG_CAPTAIN_BLUBBER_ITEM_UNLOCKED:
                     func_800C01A8(0x6B, 0);
                     _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0, 0x6010);
                     comusic_playTrack(0xE);
                     return TRUE;
 
-                case 0x103F:
+                case ASSET_103F_DIALOG_CAPTAIN_BLUBBER_LEAVES_FOR_QUIZ:
                     arg0->unk64_19 = TRUE;
                     break;
             }
@@ -319,23 +319,23 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
             switch (arg0->unk70_10) {
                 case 1:
                     if (flag_getValue(FLAG_0DF_DIALOG_JRL_CAPTAIN_BLUBBER)) {
-                        textId = 0x1007;
+                        textId = ASSET_1007_DIALOG_CAPTAIN_BLUBBER_REPEAT;
                     } else {
                         flag_setValueTrue(FLAG_0DF_DIALOG_JRL_CAPTAIN_BLUBBER);
                         switch (character_getTransform(character_getActiveIndex())) {
                             case TRANSFORM_1_BK:
-                                textId = 0x1006;
+                                textId = ASSET_1006_DIALOG_CAPTAIN_BLUBBER_MEET;
                                 break;
 
                             case TRANSFORM_A_BANJO:
-                                textId = 0x106B;
+                                textId = ASSET_106B_DIALOG_CAPTAIN_BLUBBER_MEET_AS_BANJO;
                                 break;
                         }
                     }
                     break;
 
                 case 2:
-                    textId = 0x1008;
+                    textId = ASSET_1008_DIALOG_CAPTAIN_BLUBBER_SALE_QUESTION;
                     sp24 = 0x4E;
                     break;
             }
@@ -362,7 +362,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
 
     particles = FALSE;
     switch (D_80801650_chcaptainblubber[arg0->unk70_10].anim_index) {
-        case 0x159:
+        case ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE:
             frames1 = D_808016E8_chcaptainblubber;
             if (func_80101E4C(arg0, frames1.unk0)) {
                 sfx_playFadeShorthand(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119564, arg0->position, 0x4B000FA);
@@ -375,7 +375,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             }
             break;
 
-        case 0x1C0:
+        case ASSET_1C0_ANIM_CAPTAIN_BLUBBER_UNKNOWN:
             if (func_80101E14(arg0, 0.14f)) {
                 sfx_playFadeShorthand(0x7FF19612, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.55f)) {
@@ -384,7 +384,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             }
             break;
 
-        case 0x15A:
+        case ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED:
             frames2 = D_808016F8_chcaptainblubber;
             frames3 = D_80801704_chcaptainblubber;
             if (arg0->unk70_10 == 0xB) {
@@ -404,7 +404,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             }
             break;
 
-        case 0x1BF:
+        case ASSET_1BF_ANIM_CAPTAIN_BLUBBER_WALK:
             frames4 = D_80801710_chcaptainblubber;
             if (func_80101E4C(arg0, frames4.unk0)) {
                 particles = TRUE;
@@ -412,7 +412,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             }
             break;
 
-        case 0x17B:
+        case ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED:
             frames5 = D_8080171C_chcaptainblubber;
             frames6 = D_80801738_chcaptainblubber;
             if (func_80101E4C(arg0, frames5.unk0)) {
@@ -421,7 +421,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             }
             break;
 
-        case 0x16D:
+        case ASSET_16D_ANIM_CHRIS_P_BACON_HIT_SHARED:
             if (func_80101E14(arg0, 0.07f)) {
                 sfx_playFadeShorthand(0x7FF19612, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.9f)) {
@@ -442,7 +442,7 @@ void func_8080143C_chcaptainblubber(Actor* arg0)
 {
     f32 pos[3];
 
-    if (D_80801650_chcaptainblubber[arg0->unk70_10].anim_index == 0x1C0) {
+    if (D_80801650_chcaptainblubber[arg0->unk70_10].anim_index == ASSET_1C0_ANIM_CAPTAIN_BLUBBER_UNKNOWN) {
         _subaddieskeleton_entrypoint_0(arg0, 3, pos);
         pos[1] = 0.0f;
     } else {

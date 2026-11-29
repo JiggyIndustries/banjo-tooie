@@ -113,7 +113,7 @@ void func_8080024C_bskazglide(PlayerState *self) {
     s32 isAboveMaximumVelocity;
 
     func_80800090_bskazglide(self);
-    baanim_playForDuration_loopSmooth(self, ASSET_13D_ANIM_KAZGLIDE_UNKNOWN, 0.8f);
+    baanim_playForDuration_loopSmooth(self, ASSET_13D_ANIM_BSKAZGLIDE, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     if (baflag_isTrue(self, BA_FLAG_9) != 0) {
         baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -190,7 +190,7 @@ void func_80800544_bskazglide(PlayerState *self) {
     f32 sp2C;
 
     func_80800090_bskazglide(self);
-    baanim_playForDuration_once(self, 0x11C, 1.1);
+    baanim_playForDuration_once(self, ASSET_11C_ANIM_BSKAZFLY_OW, 1.1);
     func_8009D9D4(self);
     player_getCoords(self, sp3C);
     func_800A32C4(self, sp30);
@@ -232,7 +232,7 @@ void func_808006BC_bskazglide(PlayerState *self) {
 
 void func_808006EC_bskazglide(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0x13E, 0.4);
+    baanim_playForDuration_loopSmooth(self, ASSET_13E_ANIM_BSKAZGLIDE_FLAP, 0.4);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_gravity(self, -1100);
     baphysics_set_vertical_velocity(self, 0);
@@ -283,7 +283,7 @@ void func_80800944_bskazglide(PlayerState *self) {
 
 void func_80800964_bskazglide(PlayerState *self) {
     func_80800090_bskazglide(self);
-    baanim_playForDuration_loopSmooth(self, ASSET_13D_ANIM_KAZGLIDE_UNKNOWN, 0.8);
+    baanim_playForDuration_loopSmooth(self, ASSET_13D_ANIM_BSKAZGLIDE, 0.8);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
 }
 

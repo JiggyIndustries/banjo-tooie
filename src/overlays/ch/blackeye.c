@@ -14,7 +14,7 @@ void func_80800444_chblackeye(Actor* arg0);
 void func_808003C0_chblackeye(Actor* arg0);
 s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_80800DE0_chblackeye[4] = {{0.0f, 0, 0}, {17.5f, 337, 65}, {9.0f, 338, 66}, {5.8f, 339, 65}};
+ActorAnimation D_80800DE0_chblackeye[4] = {{0.0f, 0, 0}, {17.5f, ASSET_151_ANIM_CAPTAIN_BLACKEYE_IDLE, 65}, {9.0f, ASSET_152_ANIM_CAPTAIN_BLACKEYE_UNKNOWN, 66}, {5.8f, ASSET_153_ANIM_CAPTAIN_BLACKEYE_IDLE_2, 65}};
 s16 D_80800E00_chblackeye[8] = {19, 1345, 13, 243, 268, 24, 0, 0};
 s16 D_80800E10_chblackeye[8] = {19, 1341, 13, 243, 268, 24, 0, 0};
 s16 D_80800E20_chblackeye[24] = {
@@ -27,17 +27,17 @@ s16 D_80800E68_chblackeye[12] = {33, 13, 217, 243, 25, 6000, 7000, 1, 100, 250, 
 s16 D_80800E80_chblackeye[16] = {19, 1158, 13, 192, 217, 21, 12, 204, 51, 25, 6000, 7000, 1, 100, 250, 0};
 s16 D_80800EA0_chblackeye[6] = {1344, 1067, 1368, 1369, 1367, 0};
 f32 D_80800EAC_chblackeye[3] = {-728.0f, 0.0f, -2621.0f};
-s16 D_80800EB8_chblackeye[20] = {29, 2522, 32, -1, -332, 27, -500, -500, 7, 1, 21, 0, 204, 43, 512, 512, 22, 4096, 1050, 0};
+s16 D_80800EB8_chblackeye[20] = {29, ASSET_9DA_SPRITE_WATER_DROP, 32, -1, -332, 27, -500, -500, 7, 1, 21, 0, 204, 43, 512, 512, 22, 4096, 1050, 0};
 s16 D_80800EE0_chblackeye[28] = {
-    29, 2522, 32, -1, -332, 44, -90, 150, -90, 90, 400, 90, 27, -1300, -1300, 7, 1, 21, 0, 204, 43,
+    29, ASSET_9DA_SPRITE_WATER_DROP, 32, -1, -332, 44, -90, 150, -90, 90, 400, 90, 27, -1300, -1300, 7, 1, 21, 0, 204, 43,
     512, 512, 22, 4096, 2586, 0, 0
 };
 s16 D_80800F18_chblackeye[42] = {
-    29, 1780, 11, 50, 50, 0, 0, 46, 0, 210, 650, 0, 280, 800, 38, 0, 0, -130, 0, 0, 130, 33, 90, 0,
+    29, ASSET_6F4_MODEL_CAPTAIN_BLACKEYE_UNKNOWN, 11, 50, 50, 0, 0, 46, 0, 210, 650, 0, 280, 800, 38, 0, 0, -130, 0, 0, 130, 33, 90, 0,
     0, 34, 115, 153, 115, 153, 21, 0, 204, 43, 512, 512, 48, 204, 22, 28672, 0, 0
 };
 s16 D_80800F6C_chblackeye[38] = {
-    29, 1781, 11, 50, 50, 0, 0, 46, 0, 60, 650, 0, 150, 800, 38, 0, -130, 0, 0, 130, 0, 34, 115,
+    29, ASSET_6F5_MODEL_CAPTAIN_BLACKEYE_UNKNOWN, 11, 50, 50, 0, 0, 46, 0, 60, 650, 0, 150, 800, 38, 0, -130, 0, 0, 130, 0, 34, 115,
     153, 115, 153, 21, 0, 204, 43, 512, 512, 48, 204, 22, 28672, 0, 0
 };
 f32 D_80800FB8_chblackeye[16] = {0.59f, 0.76f, 0.83f, 0.9f, -1.0f, 0.274f, 0.304f, 0.338f, 0.377f, 0.397f, 0.42f,
@@ -48,7 +48,7 @@ f32 D_8080101C_chblackeye[2] = {0.64f, -1.0f};
 f32 D_80801024_chblackeye[2] = {0.73f, -1.0f};
 f32 D_8080102C_chblackeye[4] = {825.0f, 3e+01f, 2e+02f, 5e+02f};
 f32 D_8080103C_chblackeye[4] = {695.0f, 5e+02f, 3e+02f, 347.5f};
-ActorData D_8080104C_chblackeye = {738, 797, 0x6D4, 1, D_80800DE0_chblackeye, func_80800838_chblackeye, func_80105834,
+ActorData D_8080104C_chblackeye = {738, 797, ASSET_6D4_MODEL_CAPTAIN_BLACKEYE, 1, D_80800DE0_chblackeye, func_80800838_chblackeye, func_80105834,
     actor_drawWithPreDrawEvent, 0x9C4, 0, 0.0f, 0, 0, {{0, 7528}}, func_80800444_chblackeye, NULL,
     0, 0, func_808003C0_chblackeye, actor_new, {{-32768, 1026}}, func_80800BC4_chblackeye,
     NULL};
@@ -87,7 +87,7 @@ void func_80800128_chblackeye(Actor* arg0, s32 arg1)
 
     sp28 = 4;
     if (!flag_getAndSetValue(FLAG_0E4_DIALOG_JRL_CAPTAIN_BLACKEYE, 1)) {
-        textId = 0x100C;
+        textId = ASSET_100C_DIALOG_CAPTAIN_BLACKEYE_MEET;
         sp28 = 0xC;
     } else if (arg1 && !collectable_isCollected(DOUBLOON_19_JRL_CAPTAIN_BLACKEYE_1, TYPE_7_DOUBLOON)) {
         textId = (s16)(arg0->unk6C_0 + 0x1010);
@@ -98,7 +98,7 @@ void func_80800128_chblackeye(Actor* arg0, s32 arg1)
             arg0->unk6C_0 = 0;
         }
     } else {
-        textId = (s16)rand_iBounded(0x100D, 0x1010);
+        textId = (s16)rand_iBounded(ASSET_100D_DIALOG_CAPTAIN_BLACKEYE_IDLE_1, ASSET_100F_DIALOG_CAPTAIN_BLACKEYE_IDLE_3 + 1);
     }
     _subaddiedialog_entrypoint_11(arg0->unk0, textId, sp28, D_80800EAC_chblackeye, 0x6E);
     arg0->unk74_30 = TRUE;
@@ -287,7 +287,7 @@ s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             arg0->unk74_30 = FALSE;
-            if (((s16*)&arg2)[0] == 0x1012) {
+            if (((s16*)&arg2)[0] == ASSET_1012_DIALOG_CAPTAIN_BLACKEYE_GIVE_DOUBLOONS) {
                 inventory_addValue(ITEM_4E_DOUBLOON, 2);
                 collectable_collectItem(DOUBLOON_19_JRL_CAPTAIN_BLACKEYE_1, TYPE_7_DOUBLOON);
                 collectable_collectItem(DOUBLOON_1A_JRL_CAPTAIN_BLACKEYE_2, TYPE_7_DOUBLOON);

@@ -12,44 +12,44 @@ s32 func_808000FC_chfairgroundworker(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800270_chfairgroundworker[19] = {
     {0.0f, 0, 0},
-    {10.6f, 249, 1},
-    {10.6f, 249, 1},
-    {1.33f, 222, 1},
-    {0.7f, 248, 1},
-    {1.33f, 222, 1},
-    {1.33f, 222, 1},
-    {1.36f, 223, 2},
-    {0.7f, 248, 1},
-    {1.67f, 0x428, 2},
-    {0.7f, 248, 1},
-    {1.16f, 0x427, 2},
-    {1.68f, 247, 2},
-    {1.68f, 247, 132},
-    {10.6f, 249, 1},
-    {1.33f, 222, 32},
+    {10.6f, ASSET_F9_ANIM_FAIRGROUND_WORKER_IDLE, 1},
+    {10.6f, ASSET_F9_ANIM_FAIRGROUND_WORKER_IDLE, 1},
+    {1.33f, ASSET_DE_ANIM_FAIRGROUND_WORKER_WALK, 1},
+    {0.7f, ASSET_F8_ANIM_FAIRGROUND_WORKER_RUN, 1},
+    {1.33f, ASSET_DE_ANIM_FAIRGROUND_WORKER_WALK, 1},
+    {1.33f, ASSET_DE_ANIM_FAIRGROUND_WORKER_WALK, 1},
+    {1.36f, ASSET_DF_ANIM_FAIRGROUND_WORKER_ALERT, 2},
+    {0.7f, ASSET_F8_ANIM_FAIRGROUND_WORKER_RUN, 1},
+    {1.67f, ASSET_428_ANIM_FAIRGROUND_WORKER_ATTACK, 2},
+    {0.7f, ASSET_F8_ANIM_FAIRGROUND_WORKER_RUN, 1},
+    {1.16f, ASSET_427_ANIM_FAIRGROUND_WORKER_OW, 2},
+    {1.68f, ASSET_F7_ANIM_BADDY_DIE, 2},
+    {1.68f, ASSET_F7_ANIM_BADDY_DIE, 132},
+    {10.6f, ASSET_F9_ANIM_FAIRGROUND_WORKER_IDLE, 1},
+    {1.33f, ASSET_DE_ANIM_FAIRGROUND_WORKER_WALK, 32},
     {0.0f, 0, 0},
-    {10.6f, 249, 1},
-    {0.7f, 248, 1},
+    {10.6f, ASSET_F9_ANIM_FAIRGROUND_WORKER_IDLE, 1},
+    {0.7f, ASSET_F8_ANIM_FAIRGROUND_WORKER_RUN, 1},
 };
-ActorData D_80800308_chfairgroundworker = {400, 807, 0x6B1, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_80800308_chfairgroundworker = {400, 807, ASSET_6B1_MODEL_JIPPO_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
-ActorData D_80800350_chfairgroundworker = {400, 808, 0x6B3, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_80800350_chfairgroundworker = {400, 808, ASSET_6B3_MODEL_COWBOY_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
-ActorData D_80800398_chfairgroundworker = {400, 809, 0x6B2, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_80800398_chfairgroundworker = {400, 809, ASSET_6B2_MODEL_FRANKEN_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
-ActorData D_808003E0_chfairgroundworker = {400, 810, 0x6B4, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_808003E0_chfairgroundworker = {400, 810, ASSET_6B4_MODEL_ALIEN_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
 s16 D_80800428_chfairgroundworker[4] = {12, 13, -1, 0};
 s16 D_80800430_chfairgroundworker[32] = {
-    29, 2525, 43, 153, 204, 34, 76, 102, 256, 307, 21, 0, 102, 39, -100, -100, 100, 100, 25, 0, 7,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 153, 204, 34, 76, 102, 256, 307, 21, 0, 102, 39, -100, -100, 100, 100, 25, 0, 7,
     50, 0, 45, 150, 250, 32, -8537, 29120, 282, 0, 0
 };
 

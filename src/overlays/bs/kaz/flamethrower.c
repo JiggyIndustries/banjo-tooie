@@ -30,7 +30,7 @@ void func_80800094_bskazflamethrower(PlayerState* self, u32 arg1)
     self->unk15C.word = arg1;
     switch (arg1) {
     case 1:
-        baanim_playForDuration_onceSmooth(self, 0xE1, 1.0f);
+        baanim_playForDuration_onceSmooth(self, ASSET_E1_ANIM_BSKAZFLAMETHROWER, 1.0f);
         func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_2_NORMAL);
         yaw_setVelocityBounded(self, 300.0f, 1.6f);
         baphysics_set_target_horizontal_velocity(self, 0.0f);

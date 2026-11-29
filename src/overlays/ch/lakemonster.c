@@ -109,13 +109,13 @@ s32 func_80801EEC_chlakemonster(Actor *actor, s32 event_id, s32 param_2);
 
 ActorAnimation D_80801FF0_chlakemonster[8] = {
     {0.0f, 0, 0},
-    {51.0f, 361, 68},
-    {17.0f, 361, 66},
-    {7.7f, 509, 66},
-    {2.4f, 510, 66},
-    {7.7f, 509, 132},
-    {51.0f, 361, 68},
-    {17.0f, 361, 2},
+    {51.0f, ASSET_169_ANIM_CHOMPASAURUS_IDLE, 68},
+    {17.0f, ASSET_169_ANIM_CHOMPASAURUS_IDLE, 66},
+    {7.7f, ASSET_1FD_ANIM_CHOMPASAURUS_SPIT_OUT, 66},
+    {2.4f, ASSET_1FE_ANIM_CHOMPASAURUS_SWALLOW, 66},
+    {7.7f, ASSET_1FD_ANIM_CHOMPASAURUS_SPIT_OUT, 132},
+    {51.0f, ASSET_169_ANIM_CHOMPASAURUS_IDLE, 68},
+    {17.0f, ASSET_169_ANIM_CHOMPASAURUS_IDLE, 2},
 };
 s16 D_80802030_chlakemonster[10] = {19, 1359, 13, 243, 256, 24, 1, 2500, 5000, 0};
 s16 D_80802044_chlakemonster[10] = {19, 1358, 13, 243, 256, 24, 1, 2500, 5000, 0};
@@ -125,10 +125,10 @@ s16 D_8080208C_chlakemonster[12] = {19, 1360, 13, 217, 243, 22, 16000, 1, 2500, 
 s16 D_808020A4_chlakemonster[12] = {19, 1360, 13, 271, 296, 22, 16000, 1, 2500, 5000, 0, 0};
 s16 D_808020BC_chlakemonster[12] = {19, 1005, 13, 102, 128, 22, 12000, 1, 2500, 5000, 0, 0};
 f32 D_808020D4_chlakemonster[3] = {0.0f, -1.9e+03f, 0.0f};
-s16 D_808020E0_chlakemonster[20] = {29, 2547, 32, -1, -332, 27, -3500, -3500, 7, 1, 21, 0, 204, 43, 128, 256, 22, 4096, 0, 0};
-s16 D_80802108_chlakemonster[18] = {29, 2525, 22, 512, -32766, 34, 128, 128, 1408, 1920, 21, 51, 128, 43, 25, 64, 0, 0};
-s16 D_8080212C_chlakemonster[18] = {29, 2525, 22, 512, -32766, 34, 0, 0, 460, 640, 21, 0, 128, 43, 409, 512, 0, 0};
-s16 D_80802150_chlakemonster[18] = {29, 2525, 22, 512, -32766, 34, 0, 0, 204, 384, 21, 0, 76, 43, 409, 512, 0, 0};
+s16 D_808020E0_chlakemonster[20] = {29, ASSET_9F3_MODEL_WATER_DROP, 32, -1, -332, 27, -3500, -3500, 7, 1, 21, 0, 204, 43, 128, 256, 22, 4096, 0, 0};
+s16 D_80802108_chlakemonster[18] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, -32766, 34, 128, 128, 1408, 1920, 21, 51, 128, 43, 25, 64, 0, 0};
+s16 D_8080212C_chlakemonster[18] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, -32766, 34, 0, 0, 460, 640, 21, 0, 128, 43, 409, 512, 0, 0};
+s16 D_80802150_chlakemonster[18] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, -32766, 34, 0, 0, 204, 384, 21, 0, 76, 43, 409, 512, 0, 0};
 LakeMonsterEffectBones D_80802174_chlakemonster[8] = {0x4, 0x9, 0x9, 0xB, 0xB, 0xA, 0xA, 0x5,
                                                       0x5, 0x7, 0x7, 0x8, 0x8, 0x6, 0x6, 0x4};
 LakeMonsterEventRange D_808021B4_chlakemonster = {{0.059f, 0.41f, 0.78f, 0.94f, -1.0f}};
@@ -137,24 +137,24 @@ LakeMonsterEventRange D_808021D0_chlakemonster = {{0.61f, 0.67f, 0.697f, 0.75f, 
 LakeMonsterEventPair D_808021E4_chlakemonster = {{0.023f, -1.0f}};
 LakeMonsterAnimationPoints D_808021EC_chlakemonster = {{0.55f, 0.75f, -1.0f}};
 f32 D_808021F8_chlakemonster[3] = {0.0f, -1900.0f, 0.0f};
-ActorData D_80802204_chlakemonster = {741, 768, 0x6D5, 1, D_80801FF0_chlakemonster, func_80800C88_chlakemonster, func_80105834,
+ActorData D_80802204_chlakemonster = {741, 768, ASSET_6D5_MODEL_CHOMPASAURUS, 1, D_80801FF0_chlakemonster, func_80800C88_chlakemonster, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{8, 1132}}, func_80800064_chlakemonster, NULL,
     0, 0, func_80800000_chlakemonster, actor_new, {{-32640, 2}}, func_808016B0_chlakemonster,
     NULL};
 s16 D_8080224C_chlakemonster[40] = {
-    29, 2521, 22, 4, 27, 150, 150, 7, 1, 21, 0, 204, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 43,
+    29, ASSET_9D9_SPRITE_BUBBLE, 22, 4, 27, 150, 150, 7, 1, 21, 0, 204, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 43,
     128, 192, 34, 12, 25, 38, 89, 44, -40, 400, -40, 40, 500, 40, 0, 0
 };
 s16 D_8080229C_chlakemonster[22] = {
-    29, 2525, 42, 0, 25, 384, 384, 21, 51, 179, 22, 512, 32, -15164, -160, 34, 128, 192, 384, 640,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 42, 0, 25, 384, 384, 21, 51, 179, 22, 512, 32, -15164, -160, 34, 128, 192, 384, 640,
     0, 0
 };
 s16 D_808022C8_chlakemonster[12] = {518, 19, 1004, 10, 37, 22, 0, 1, 2500, 5000, 0, 0};
-ActorData D_808022E0_chlakemonster = {742, 769, 0x74B, 1, NULL, func_80801A60_chlakemonster, func_80105834, actor_draw,
+ActorData D_808022E0_chlakemonster = {742, 769, ASSET_74B_MODEL_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, 1, NULL, func_80801A60_chlakemonster, func_80105834, actor_draw,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, func_808018AC_chlakemonster, NULL, 0, 0,
     func_80801834_chlakemonster, actor_new, {{-32760, 1026}}, func_80801E60_chlakemonster,
     NULL};
-ActorData D_80802328_chlakemonster = {743, 880, 0x94B, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
+ActorData D_80802328_chlakemonster = {743, 880, ASSET_94B_MODEL_TDL_LAKE_PLATFORM_SWITCH, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, func_80801EE4_chlakemonster, _chswitch_entrypoint_0,
     0, 0, func_80801EA8_chlakemonster, actor_new, {{-32760, 3072}}, func_80801EEC_chlakemonster,
     NULL};
@@ -278,13 +278,13 @@ void func_80800724_chlakemonster(Actor *actor)
     state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 2:
-            text_id = 0x1F2;
+            text_id = ASSET_1F2_ANIM_CHOMPASAURUS_UNKNOWN_MORPH;
             break;
         case 3:
-            text_id = 0x1F3;
+            text_id = ASSET_1F3_ANIM_CHOMPASAURUS_SPIT_OUT_MORPH;
             break;
         case 4:
-            text_id = 0x1F4;
+            text_id = ASSET_1F4_ANIM_CHOMPASAURUS_SWALLOW_MORPH;
             break;
     }
     if (text_id) {
@@ -479,7 +479,7 @@ void func_80800C88_chlakemonster(Actor *actor)
                     has_ability = ability_getValue(ABILITY_15_BREEGULL_BLASTER);
                     if (is_ready && has_ability) {
                         if (!flag_getValue(FLAG_1B9_DIALOG_TDL_CHOMPASAURUS_INTRO)) {
-                            _chintrotext_entrypoint_1(0x18B9, 2, 1, 0);
+                            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 2, 1, 0);
 
                             flag_setValueTrue(FLAG_1B9_DIALOG_TDL_CHOMPASAURUS_INTRO);
                             next_state = 2;
@@ -723,10 +723,10 @@ void func_80801494_chlakemonster(Actor *actor, s32 state)
             func_80090658(0);
             actor->unk64_16 = 0;
             if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) == 0) {
-                func_80801448_chlakemonster(actor, 0x1819, 0);
+                func_80801448_chlakemonster(actor, ASSET_1819_DIALOG_CHOMPASAURUS_NEED_BREEGULL_BLASTER, 0);
                 return;
             }
-            func_80801448_chlakemonster(actor, 0x180E, 0);
+            func_80801448_chlakemonster(actor, ASSET_180E_DIALOG_CHOMPASAURUS_NEED_BOTH, 0);
 
         case 0:
             return;
@@ -741,7 +741,7 @@ s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, s32 event_data)
             break;
         case 0x2E:
             actor->unk74_30 = 0;
-            if (*(s16 *) &event_data == 0x180E)
+            if (*(s16 *) &event_data == ASSET_180E_DIALOG_CHOMPASAURUS_NEED_BOTH)
                 func_80801494_chlakemonster(actor, 5);
             break;
         case 0x49:

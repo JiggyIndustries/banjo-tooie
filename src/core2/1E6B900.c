@@ -35,7 +35,7 @@ void func_80093864(PlayerState *player, GraphicsBuffers *ctx, s32 slot);
 f32 func_80093ECC(PlayerState *player, f32 *pos, f32 *rot, f32 *vec);
 s32 func_80093F30(s32 index);
 
-Entry94070 D_80117DD0[2] = {{0.0f, 80000, 0x62A, 0x838}, {800.0f, 70000, 0x62B, 0x839}};
+Entry94070 D_80117DD0[2] = {{0.0f, 80000, ASSET_62A_MODEL_BANJO_KAZOOIE_HIGH_POLY, ASSET_838_MODEL_BANJO_KAZOOIE_DRAGON_HIGH_POLY}, {800.0f, 70000, ASSET_62B_MODEL_BANJO_KAZOOIE_LOW_POLY, ASSET_839_MODEL_BANJO_KAZOOIE_DRAGON_LOW_POLY}};
 Entry93FD4 D_80117DF0[12] = {{0xB8, 1},  {0xD6, 1},  {0x1A7, 1}, {0x1A8, 1}, {0x1A9, 1}, {0x112, 1},
                              {0x127, 1}, {0x128, 1}, {0x136, 1}, {-1, 0},    {0, 0},     {0, 0}};
 u8 D_80117E20[8] = {1, 2, 4, 3, 5, 0, 0, 0};

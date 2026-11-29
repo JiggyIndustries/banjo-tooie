@@ -18,7 +18,7 @@ s32 func_808007A4_chswampplatform(Actor* this, s32 msg, s32 arg2);
 
 s16 D_808009D0_chswampplatform[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 6000, 0};
 s16 D_808009E4_chswampplatform[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
-ActorData D_808009F8_chswampplatform = {344, 654, 0x6E8, 7, NULL, func_808000BC_chswampplatform, func_80105834, func_8080061C_chswampplatform,
+ActorData D_808009F8_chswampplatform = {344, 654, ASSET_6E8_MODEL_TDL_SWAMP_PLATFORM, 7, NULL, func_808000BC_chswampplatform, func_80105834, func_8080061C_chswampplatform,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chswampplatform,
     actor_new, {{-32768, 9218}}, func_808007A4_chswampplatform, NULL};
 

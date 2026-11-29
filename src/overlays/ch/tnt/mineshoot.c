@@ -145,27 +145,27 @@ void func_80802140_chtntmineshoot(Actor *arg0);
 
 ActorAnimation D_80802550_chtntmineshoot[6] = {
     {0.0f, 0, 0},
-    {1.0f, 0x41D, 10},
-    {1.0f, 0x41D, 74},
-    {1.0f, 0x41D, 10},
-    {1.0f, 0x41D, 0},
-    {1.0f, 0x41D, 0},
+    {1.0f, ASSET_41D_ANIM_DYNAMITE_WALK, 10},
+    {1.0f, ASSET_41D_ANIM_DYNAMITE_WALK, 74},
+    {1.0f, ASSET_41D_ANIM_DYNAMITE_WALK, 10},
+    {1.0f, ASSET_41D_ANIM_DYNAMITE_WALK, 0},
+    {1.0f, ASSET_41D_ANIM_DYNAMITE_WALK, 0},
 };
 s16 D_80802580_chtntmineshoot[8] = {19, 1237, 22, 14000, 1, 300, 2000, 0};
 s16 D_80802590_chtntmineshoot[6] = {19, 1046, 1, 300, 2000, 0};
 s16 D_8080259C_chtntmineshoot[6] = {19, 1186, 1, 300, 2000, 0};
-s16 D_808025A8_chtntmineshoot[18] = {12, 80, 35, 960, 43, 480, 528, 21, 179, 204, 29, 2491, 24, 0, 9, 3072, 3072, 0};
+s16 D_808025A8_chtntmineshoot[18] = {12, 80, 35, 960, 43, 480, 528, 21, 179, 204, 29, ASSET_9BB_SPRITE_PROP_UNKNOWN, 24, 0, 9, 3072, 3072, 0};
 s16 D_808025CC_chtntmineshoot[8] = {0x13, 0x413, 0x18, 0x1, 0x12C, 0xBB8, 0x0, 0x0};
 s16 D_808025DC_chtntmineshoot[14] = {2, 774, 519, 22, 32000, 21, 25, 640, 256, 19, 1193, 10, 256, 0};
 s16 D_808025F8_chtntmineshoot[38] = {
-    29, 2506, 24, 0, 10, 3200, 5120, 44, 0, 0, 0, 0, 30, 0, 10, -200, 0, -200, 200, 0, 200, 22, 16,
+    29, ASSET_9CA_SPRITE_SMOKE_3, 24, 0, 10, 3200, 5120, 44, 0, 0, 0, 0, 30, 0, 10, -200, 0, -200, 200, 0, 200, 22, 16,
     34, 256, 640, 512, 1280, 21, 25, 230, 30, 50, 50, 43, 768, 768, 0
 };
 s16 D_80802644_chtntmineshoot[38] = {
-    29, 2491, 24, 0, 9, 3072, 3072, 44, 0, 0, 0, 0, 30, 0, 10, -200, 0, -200, 200, 0, 200, 22, 16,
+    29, ASSET_9BB_SPRITE_PROP_UNKNOWN, 24, 0, 9, 3072, 3072, 44, 0, 0, 0, 0, 30, 0, 10, -200, 0, -200, 200, 0, 200, 22, 16,
     34, 256, 640, 512, 1280, 21, 25, 230, 30, 50, 50, 43, 768, 768, 0
 };
-ActorData D_80802690_chtntmineshoot = {363, 702, 0x8FC, 1, D_80802550_chtntmineshoot, func_80800280_chtntmineshoot, func_80105834,
+ActorData D_80802690_chtntmineshoot = {363, 702, ASSET_8FC_MODEL_DYNAMITE, 1, D_80802550_chtntmineshoot, func_80800280_chtntmineshoot, func_80105834,
     func_808006D0_chtntmineshoot, 0x7D0, 0, 1.0f, 0, 0, {{4, 35}}, NULL, func_80108ED0,
     0x24, 0, func_80800228_chtntmineshoot, actor_new, {{-32768, 1028}}, func_808005AC_chtntmineshoot,
     NULL};
@@ -371,7 +371,7 @@ void func_808006D0_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1)
             if (actor->unk50 >= 16.0f)
                 actor->unk50 = 0.0f;
             func_800DBEFC(func_80104130(), 4, TNTMINESHOOT_DATA(actor)->unk0);
-            unk_0 = asset_load(0x9C6);
+            unk_0 = asset_load(ASSET_9C6_SPRITE_GI_UNKNOWN);
             ml_vec3f_assign_value(color, 0.5f, 0.5f, 0.5f);
             func_800E2588(1);
             func_800E24D8(1);
@@ -586,7 +586,7 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
                 func_800FE820(1.0f);
                 data->unk4 = 1;
                 _susubgame_entrypoint_11(0);
-                func_80801974_chtntmineshoot(actor, 0xFA2);
+                func_80801974_chtntmineshoot(actor, ASSET_FA2_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_COMPLETE);
                 break;
             case 5:
                 data->unk4 = 2;
@@ -604,7 +604,7 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
                 func_800F7B9C(player, 0x8F);
                 func_800F7B9C(player, 0x62);
                 func_800F7C58(player, 0x61, 0);
-                func_80801974_chtntmineshoot(actor, minigameRecords_get(RECORD_95_ORDNANCE_STORAGE_TIME) ? 0xFB3 : 0xCEC);
+                func_80801974_chtntmineshoot(actor, minigameRecords_get(RECORD_95_ORDNANCE_STORAGE_TIME) ? ASSET_FB3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_BEST_TIME : ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN);
                 func_800F7F98(character_getActiveIndex(), 1);
                 break;
             case 9:
@@ -617,13 +617,13 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
             case 11:
                 switch (minigameRecords_submit(1, RECORD_95_ORDNANCE_STORAGE_TIME, (s32) data->unk8)) {
                     case -1:
-                        dialog_id = 0xFB6;
+                        dialog_id = ASSET_FB6_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_NO_NEW_RECORD;
                         break;
                     case 0:
-                        dialog_id = 0xFB5;
+                        dialog_id = ASSET_FB5_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_RECORD_EQUALED;
                         break;
                     case 1:
-                        dialog_id = 0xFB4;
+                        dialog_id = ASSET_FB4_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_NEW_RECORD;
                         break;
                 }
                 func_80801974_chtntmineshoot(actor, dialog_id);
@@ -632,7 +632,7 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
                 data->unk10 = 0;
                 break;
             case 12:
-                func_80801974_chtntmineshoot(actor, 0xCEB);
+                func_80801974_chtntmineshoot(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN);
         }
         func_80101FDC(actor, state);
     }
@@ -704,7 +704,7 @@ void func_80801318_chtntmineshoot(Actor *actor)
             if (timer_reachedZero(&actor->unk58)) {
                 sfxSource_triggerCallbackByIndex(data->unkC);
                 event_sendToActorsOfType(0x2BE, 5, 0);
-                func_80801974_chtntmineshoot(actor, 0xFA3);
+                func_80801974_chtntmineshoot(actor, ASSET_FA3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_LOSE);
                 data->unk10 = 2;
             }
             break;
@@ -868,18 +868,18 @@ int func_80801974_chtntmineshoot(Actor *actor, s32 dialog_id)
 
     unk_0 = 7;
     switch (dialog_id) {
-        case 0xFA2:
-        case 0xFA3:
+        case ASSET_FA2_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_COMPLETE:
+        case ASSET_FA3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_LOSE:
         default:
             func_800F7F98(character_getActiveIndex(), 1);
             break;
-        case 0xCEC:
-        case 0xFB3:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
+        case ASSET_FB3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_BEST_TIME:
             unk_0 = 0x23;
             break;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             unk_0 = 0x144;
-        case 0xFA4:
+        case ASSET_FA4_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_RETRY:
             break;
     }
     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, unk_0, 0, 0x3F);
@@ -888,7 +888,7 @@ int func_80801974_chtntmineshoot(Actor *actor, s32 dialog_id)
 
 int func_80801A18_chtntmineshoot(Actor *actor, s32 dialog_id, s32 param_2)
 {
-    if (dialog_id == 0xFB3) {
+    if (dialog_id == ASSET_FB3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_BEST_TIME) {
         return minigameRecords_get(RECORD_95_ORDNANCE_STORAGE_TIME);
     }
     return 0;
@@ -897,28 +897,28 @@ int func_80801A18_chtntmineshoot(Actor *actor, s32 dialog_id, s32 param_2)
 void func_80801A54_chtntmineshoot(Actor *actor, s32 dialog_id, s32 answer)
 {
     switch (dialog_id) {
-        case 0xFA3:
+        case ASSET_FA3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_LOSE:
             func_80800078_chtntmineshoot(0, 0.95f);
             func_80800150_chtntmineshoot(actor);
             game_setMapTransitionWithStyle(1, 5);
             _gcgoto_entrypoint_1(0x163, 3);
             break;
-        case 0xFA2:
+        case ASSET_FA2_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_COMPLETE:
             _glcutDll_entrypoint_6(0x163, 0x18);
             break;
-        case 0xFB3:
-            func_80801974_chtntmineshoot(actor, 0xCEC);
+        case ASSET_FB3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_BEST_TIME:
+            func_80801974_chtntmineshoot(actor, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN);
             break;
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             func_800F7F98(character_getActiveIndex(), 0);
             func_80800E64_chtntmineshoot(actor, 9);
             break;
-        case 0xFB4:
-        case 0xFB5:
-        case 0xFB6:
+        case ASSET_FB4_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_NEW_RECORD:
+        case ASSET_FB5_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_RECORD_EQUALED:
+        case ASSET_FB6_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_NO_NEW_RECORD:
             func_80800E64_chtntmineshoot(actor, 0xC);
             break;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             func_800F7F98(character_getActiveIndex(), 0);
             if (answer > 0)
                 _gcfrontend_entrypoint_11();
@@ -939,18 +939,18 @@ void func_80801BA0_chtntmineshoot(void)
 }
 
 s16 D_8080272C_chtntmineshoot[36] = {
-    29, 2524, 24, 0, 0, 3927, 4807, 1, -20, -20, -50, 20, -40, -50, 44, -20, 100, -300, 20, 200,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 0, 3927, 4807, 1, -20, -20, -50, 20, -40, -50, 44, -20, 100, -300, 20, 200,
     -400, 22, 11264, 34, 256, 450, 640, 768, 21, 40, 220, 43, 1026, 1026, 0, 0
 };
 ActorData D_80802774_chtntmineshoot = {344, 701, 0, 1, NULL, func_80801D6C_chtntmineshoot, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801C18_chtntmineshoot, NULL, 0, 0, func_80801C10_chtntmineshoot,
     actor_new, {{-32768, 514}}, func_80801DEC_chtntmineshoot, NULL};
 MineEntry D_808027BC_chtntmineshoot[4] = {
-    {2, 0, 2123, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 500.0f, 500.0f, 45.0f, 45.0f},
-    {3, 0, 2124, -1000.0f, -500.0f, 20.0f, 50.0f, 100.0f, 200.0f, 300.0f, 500.0f, 90.0f, 180.0f},
-    {4, 0, 2123, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 750.0f, 750.0f, 180.0f, 180.0f},
+    {2, 0, ASSET_84B_MODEL_GGM_TNT_PART_1, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 500.0f, 500.0f, 45.0f, 45.0f},
+    {3, 0, ASSET_84C_MODEL_GGM_TNT_PART_2, -1000.0f, -500.0f, 20.0f, 50.0f, 100.0f, 200.0f, 300.0f, 500.0f, 90.0f, 180.0f},
+    {4, 0, ASSET_84B_MODEL_GGM_TNT_PART_1, -1000.0f, -500.0f, 50.0f, 50.0f, 0.0f, 0.0f, 750.0f, 750.0f, 180.0f, 180.0f},
     {
-        5, 0, 2124, -2000.0f, -1000.0f, 20.0f, 50.0f, 200.0f, 400.0f, 500.0f, 1250.0f, 180.0f,
+        5, 0, ASSET_84C_MODEL_GGM_TNT_PART_2, -2000.0f, -1000.0f, 20.0f, 50.0f, 200.0f, 400.0f, 500.0f, 1250.0f, 180.0f,
         360.0f
     },
 };
@@ -958,8 +958,8 @@ s16 D_8080287C_chtntmineshoot[36] = {
     272, 21, 0, 51, 44, -30, 60, -30, 30, 100, 30, 27, -20, 30, 10, -10, 0, -10, 10, 0, 10, 34, 15,
     25, 35, 46, 43, 76, 128, 21, 102, 179, 22, 4, 0, 0
 };
-s16 D_808028C4_chtntmineshoot[16] = {272, 29, 2505, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
-ActorData D_808028E4_chtntmineshoot = {344, 707, 0x84C, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
+s16 D_808028C4_chtntmineshoot[16] = {272, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
+ActorData D_808028E4_chtntmineshoot = {344, 707, ASSET_84C_MODEL_GGM_TNT_PART_2, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
     0, 0, 0.0f, 0, 0, {{0, 64}}, NULL, NULL, 0, 0, func_80802140_chtntmineshoot,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 
@@ -1024,9 +1024,9 @@ s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 func_80101FDC(actor, 1);
                 if (!collectable_isSpawned(JIGGY_F_GGM_ORDNANCE_STORAGE, TYPE_1_JIGGY)) {
                     if (map_getCurrentExit() == 2) {
-                        func_80801974_chtntmineshoot(actor, 0xFAB);
+                        func_80801974_chtntmineshoot(actor, ASSET_FAB_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_COWARD);
                     } else {
-                        func_80801974_chtntmineshoot(actor, 0xFA4);
+                        func_80801974_chtntmineshoot(actor, ASSET_FA4_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_RETRY);
                     }
                 }
             }
@@ -1167,7 +1167,7 @@ void func_80802320_chtntmineshoot(Actor *actor)
             if (!(rand_i() & 3) &&
                 _subaddieskeleton_entrypoint_2(actor->unk0, 4, pos)) {
                 fx_a = func_800BABB8(0, pos, NULL, 1.0f, D_8080287C_chtntmineshoot);
-                func_800BA3FC(fx_a, globalTimer_getTime() & 1 ? 0x9E3 : 0x9E2);
+                func_800BA3FC(fx_a, globalTimer_getTime() & 1 ? ASSET_9E3_SPRITE_ORANGE_SPARKLE : ASSET_9E2_SPRITE_GOLD_SPARKLE);
                 func_800BA22C(fx_a, 1);
             }
             break;

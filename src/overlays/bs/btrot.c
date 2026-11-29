@@ -459,7 +459,7 @@ void func_808008D0_bsbtrot(PlayerState* arg0)
 void bsbtrot_entrypoint_0(PlayerState* self) {
     func_80800538_bsbtrot(self);
     func_808004B4_bsbtrot(self);
-    baanim_playForDuration_once(self, func_80800000_bsbtrot(self, 0x16, 0x16, 0x29F, 0xA0), 1.0f);
+    baanim_playForDuration_once(self, func_80800000_bsbtrot(self, ASSET_16_ANIM_BSBTROT_ENTER, ASSET_16_ANIM_BSBTROT_ENTER, ASSET_29F_ANIM_BSBTROT_SPRINGY_STEP_ENTER, ASSET_A0_ANIM_BSBTROT_CLAW_CLAMBER_ENTER), 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009D874(self);
@@ -495,18 +495,18 @@ BsScript bsbtrot_entrypoint_3(s32 arg0) {
 }
 
 s32 func_80800C20_bsbtrot(PlayerState* self) {
-    return func_80800000_bsbtrot(self, 0x26, 0x26, 0x29B, 0x86);
+    return func_80800000_bsbtrot(self, ASSET_26_ANIM_BSBTROT_IDLE, ASSET_26_ANIM_BSBTROT_IDLE, ASSET_29B_ANIM_BSBTROT_SPRINGY_STEP_IDLE, ASSET_86_ANIM_BSBTROT_CLAW_CLAMBER_IDLE);
 }
 
 void bsbtrot_entrypoint_4(PlayerState* self) {
     if (player_wearingSpringyStep(self) != 0) {
-        baanim_playForDuration_loopSmooth(self, 0x29B, 1.3f);
+        baanim_playForDuration_loopSmooth(self, ASSET_29B_ANIM_BSBTROT_SPRINGY_STEP_IDLE, 1.3f);
     }
     else if (player_wearingClawClambers(self) != 0) {
-        baanim_playForDuration_loopSmooth(self, 0x86, 1.3f);
+        baanim_playForDuration_loopSmooth(self, ASSET_86_ANIM_BSBTROT_CLAW_CLAMBER_IDLE, 1.3f);
     }
     else {
-        baanim_playForDuration_loopSmooth(self, 0x26, 1.2f);
+        baanim_playForDuration_loopSmooth(self, ASSET_26_ANIM_BSBTROT_IDLE, 1.2f);
     }
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -534,7 +534,7 @@ BsScript bsbtrot_entrypoint_7(s32 arg0) {
 }
 
 s32 func_80800DC4_bsbtrot(PlayerState* self) {
-    return func_80800000_bsbtrot(self, 0x15, 0x44, 0x29C, 0xA1);
+    return func_80800000_bsbtrot(self, ASSET_15_ANIM_BSBTROT_WALK, ASSET_44_ANIM_BSBTROT_TURBO_WALK, ASSET_29C_ANIM_BSBTROT_SPRINGY_STEP_WALK, ASSET_A1_ANIM_BSBTROT_CLAW_CLAMBER_WALK);
 }
 
 void func_80800DF4_bsbtrot(PlayerState* self) {
@@ -609,7 +609,7 @@ void bsbtrot_entrypoint_12(PlayerState* self) {
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0x27);
+    anctrl_setIndex(temp_v0, ASSET_27_ANIM_BSBTROT_JUMP);
     anctrl_setDuration(temp_v0, 1.4f);
     func_8008B1C8(temp_v0, 0.1f);
     anctrl_setStart(temp_v0, 0.2f);
@@ -794,7 +794,7 @@ void func_8080163C_bsbtrot(PlayerState* self)
 
 void bsbtrot_entrypoint_16(PlayerState* self)
 {
-    baanim_playForDuration_once(self, 7, 0.6f);
+    baanim_playForDuration_once(self, ASSET_7_ANIM_BSBTROT_EXIT, 0.6f);
     func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800931AC(self, 1);
@@ -845,7 +845,7 @@ void bsbtrot_entrypoint_20(PlayerState* self)
 
     sp34 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(sp34);
-    anctrl_setIndex(sp34, 0x27);
+    anctrl_setIndex(sp34, ASSET_27_ANIM_BSBTROT_JUMP);
     anctrl_setStart(sp34, 0.069f);
     anctrl_setPlaybackType(sp34, 3);
     anctrl_start(sp34);
@@ -916,7 +916,7 @@ void bsbtrot_entrypoint_24(PlayerState* self) {
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0x27);
+    anctrl_setIndex(temp_v0, ASSET_27_ANIM_BSBTROT_JUMP);
     anctrl_setDuration(temp_v0, 1.4f);
     anctrl_setStart(temp_v0, 0.4653f);
     anctrl_setPlaybackType(temp_v0, 3);
@@ -1043,13 +1043,13 @@ void bsbtrot_entrypoint_29(PlayerState* self) {
     func_80800538_bsbtrot(self);
     _bsrest_entrypoint_18(self);
     if (player_wearingSpringyStep(self) != 0) {
-        baanim_playForDuration_loopSmooth(self, 0x29B, 1.3f);
+        baanim_playForDuration_loopSmooth(self, ASSET_29B_ANIM_BSBTROT_SPRINGY_STEP_IDLE, 1.3f);
     }
     else if (player_wearingClawClambers(self) != 0) {
-        baanim_playForDuration_loopSmooth(self, 0x86, 1.3f);
+        baanim_playForDuration_loopSmooth(self, ASSET_86_ANIM_BSBTROT_CLAW_CLAMBER_IDLE, 1.3f);
     }
     else {
-        baanim_playForDuration_loopSmooth(self, 0x26, 1.2f);
+        baanim_playForDuration_loopSmooth(self, ASSET_26_ANIM_BSBTROT_IDLE, 1.2f);
     }
     func_800931AC(self, 2);
 }
@@ -1080,7 +1080,7 @@ void bsbtrot_entrypoint_32(PlayerState* self) {
 
     func_80800538_bsbtrot(self);
     _bareact_entrypoint_1(self, func_80099A58(self));
-    baanim_playForDuration_once(self, 0x66, 1.1f);
+    baanim_playForDuration_once(self, ASSET_66_ANIM_BSBTROT_OW, 1.1f);
     func_8009D89C(self, 1.0f);
     player_getCoords(self, sp40);
     func_800A32C4(self, sp34);
@@ -1169,7 +1169,7 @@ void func_80802380_bsbtrot(PlayerState* self, s32 arg1)
         baphysics_reset_gravity(self);
         break;
     case 1:
-        baanim_playForDuration_onceSmooth(self, 0x298, 1.9f);
+        baanim_playForDuration_onceSmooth(self, ASSET_298_ANIM_BSBTROT_SPRINGY_STEP_JUMP, 1.9f);
         func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
         baphysics_set_target_horizontal_velocity(self, 0.0f);
         baphysics_set_gravity(self, -2700.0f);
@@ -1237,7 +1237,7 @@ void func_808025D8_bsbtrot(PlayerState* self, s32 arg1) {
     {
     case 1:
         anctrl_reset(temp_a0);
-        anctrl_setIndex(temp_a0, 0x11F);
+        anctrl_setIndex(temp_a0, ASSET_11F_ANIM_BSBTROT_CLAW_CLAMBER_JUMP);
         anctrl_setDuration(temp_a0, 0.9f);
         func_8008B1C8(temp_a0, 0.1f);
         anctrl_setStart(temp_a0, 0.1734f);
@@ -1430,7 +1430,7 @@ BsScript bsbtrot_entrypoint_51(s32 arg0) {
 void bsbtrot_entrypoint_52(PlayerState* self) {
     func_80800538_bsbtrot(self);
     func_808029D8_bsbtrot(self);
-    baanim_playForDuration_loopSmooth(self, 0x86, 1.3f);
+    baanim_playForDuration_loopSmooth(self, ASSET_86_ANIM_BSBTROT_CLAW_CLAMBER_IDLE, 1.3f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 9, 0x12);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
 }

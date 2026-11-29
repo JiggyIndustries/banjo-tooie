@@ -5,7 +5,7 @@ extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_80800000_chlavatraindoor(Actor* arg0);
 
-ActorData D_808000F0_chlavatraindoor = {172, 641, 0x8F6, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808000F0_chlavatraindoor = {172, 641, ASSET_8F6_MODEL_HFP_LAVA_TRAIN_STATION_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chlavatraindoor,
     actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 

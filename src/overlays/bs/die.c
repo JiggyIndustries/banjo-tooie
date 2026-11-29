@@ -46,7 +46,7 @@ void bsdie_entrypoint_0(PlayerState* self) {
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 9);
+    anctrl_setIndex(temp_v0, ASSET_9_ANIM_BSDIE);
     anctrl_setSubrange(temp_v0, 0.0f, 0.3356f);
     anctrl_setDuration(temp_v0, 2.0f);
     anctrl_setPlaybackType(temp_v0, 1);
@@ -131,7 +131,7 @@ void bsdie_entrypoint_4(PlayerState* self) {
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0xD8);
+    anctrl_setIndex(temp_v0, ASSET_D8_ANIM_BSDIE_2);
     anctrl_setSubrange(temp_v0, 0.0f, 0.0932f);
     anctrl_setDuration(temp_v0, 4.7f);
     anctrl_setPlaybackType(temp_v0, 1);
@@ -208,7 +208,7 @@ void bsdie_entrypoint_8(PlayerState* self) {
     self->unk16C = 250.0f;
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0xD7);
+    anctrl_setIndex(temp_v0, ASSET_D7_ANIM_BSDIE_BANJO);
     anctrl_setSubrange(temp_v0, 0.0f, 0.0981f);
     anctrl_setDuration(temp_v0, 3.8f);
     anctrl_setPlaybackType(temp_v0, 1);

@@ -88,49 +88,49 @@ s32 func_808019A4_chsabreman(Actor *actor, s32 msg, s32 payload);
 TaxiCallbacks D_80801BE0_chsabreman = {func_80800F74_chsabreman, func_80800F04_chsabreman};
 f32 D_80801BE8_chsabreman[4] = {260.0f, 245.0f, 245.0f, 180.0f};
 subaddiedialog_UnkStruct1 D_80801BF8_chsabreman[5] = {
-    {1, 4722, 2, 0},
-    {512, 4722, 2, 0},
-    {0x400, 4722, 2, 0},
-    {0x1000, 4722, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_1272_DIALOG_SABREMAN_THAWED_RETURN, 2, 0},
+    {512, ASSET_1272_DIALOG_SABREMAN_THAWED_RETURN, 2, 0},
+    {0x400, ASSET_1272_DIALOG_SABREMAN_THAWED_RETURN, 2, 0},
+    {0x1000, ASSET_1272_DIALOG_SABREMAN_THAWED_RETURN, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-subaddiedialog_UnkStruct1 D_80801C20_chsabreman[4] = {{0x401, 4724, 2, 0}, {512, 4826, 2, 0}, {0x1000, 4827, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801C20_chsabreman[4] = {{0x401, ASSET_1274_DIALOG_SABREMAN_WARMED_RETURN, 2, 0}, {512, ASSET_12DA_DIALOG_SABREMAN_WARMED_RETURN_AS_BANJO, 2, 0}, {0x1000, ASSET_12DB_DIALOG_SABREMAN_WARMED_RETURN_AS_MUMBO, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 ActorAnimation D_80801C40_chsabreman[26] = {
     {0.0f, 0, 0},
-    {5.36f, 759, 32},
-    {5.36f, 759, 32},
-    {5.36f, 759, 2},
-    {1.02f, 760, 2},
-    {5.65f, 761, 1},
-    {5.65f, 761, 1},
-    {1.2f, 762, 2},
-    {7.8f, 764, 1},
-    {2.67f, 763, 2},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {7.8f, 764, 1},
-    {1.4f, 765, 1},
-    {1.4f, 765, 1},
-    {1.4f, 765, 1},
-    {0.7f, 766, 2},
-    {1.93f, 767, 1},
-    {1.93f, 767, 1},
-    {7.8f, 764, 1},
+    {5.36f, ASSET_2F7_ANIM_SABREMAN_FROZEN, 32},
+    {5.36f, ASSET_2F7_ANIM_SABREMAN_FROZEN, 32},
+    {5.36f, ASSET_2F7_ANIM_SABREMAN_FROZEN, 2},
+    {1.02f, ASSET_2F8_ANIM_SABREMAN_THAW, 2},
+    {5.65f, ASSET_2F9_ANIM_SABREMAN_COLD_IDLE, 1},
+    {5.65f, ASSET_2F9_ANIM_SABREMAN_COLD_IDLE, 1},
+    {1.2f, ASSET_2FA_ANIM_SABREMAN_HIT, 2},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {2.67f, ASSET_2FB_ANIM_SABREMAN_WARMED, 2},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
+    {1.4f, ASSET_2FD_ANIM_SABREMAN_WALK, 1},
+    {1.4f, ASSET_2FD_ANIM_SABREMAN_WALK, 1},
+    {1.4f, ASSET_2FD_ANIM_SABREMAN_WALK, 1},
+    {0.7f, ASSET_2FE_ANIM_SABREMAN_SLEEP_ENTER, 2},
+    {1.93f, ASSET_2FF_ANIM_SABREMAN_SLEEP, 1},
+    {1.93f, ASSET_2FF_ANIM_SABREMAN_SLEEP, 1},
+    {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
 };
-ActorAnimation D_80801D10_chsabreman[4] = {{0.0f, 0, 0}, {5.36f, 748, 32}, {5.36f, 748, 2}, {5.36f, 748, 132}};
-ActorData D_80801D30_chsabreman = {176, 838, 0x7EF, 1, D_80801C40_chsabreman, func_80800218_chsabreman, func_80105834,
+ActorAnimation D_80801D10_chsabreman[4] = {{0.0f, 0, 0}, {5.36f, ASSET_2EC_ANIM_SABREMAN_COMPANION_UNKNOWN, 32}, {5.36f, ASSET_2EC_ANIM_SABREMAN_COMPANION_UNKNOWN, 2}, {5.36f, ASSET_2EC_ANIM_SABREMAN_COMPANION_UNKNOWN, 132}};
+ActorData D_80801D30_chsabreman = {176, 838, ASSET_7EF_MODEL_SABREMAN, 1, D_80801C40_chsabreman, func_80800218_chsabreman, func_80105834,
     func_80800CDC_chsabreman, 0xBB8, 0, 2.0f, 0, 0, {{132, 356}}, NULL, func_80108ED0,
     0x824, 0, NULL, actor_new, {{-31744, 16}}, func_808008C8_chsabreman, NULL};
-ActorData D_80801D78_chsabreman = {176, 839, 0x7EF, 23, D_80801C40_chsabreman, func_808015D4_chsabreman, func_80105834,
-    func_80801620_chsabreman, 0xBB8, 0, 0.0f, 0, 0x7F1, {{132, 32}}, NULL, NULL,
+ActorData D_80801D78_chsabreman = {176, 839, ASSET_7EF_MODEL_SABREMAN, 23, D_80801C40_chsabreman, func_808015D4_chsabreman, func_80105834,
+    func_80801620_chsabreman, 0xBB8, 0, 0.0f, 0, ASSET_7F1_PALETTE_SABREMAN_WARM, {{132, 32}}, NULL, NULL,
     0, 0, func_8080158C_chsabreman, actor_new, {{-31744, 9234}}, NULL, NULL};
-ActorData D_80801DC0_chsabreman = {344, 510, 0x7ED, 1, D_80801D10_chsabreman, func_808018DC_chsabreman, func_80105834,
+ActorData D_80801DC0_chsabreman = {344, 510, ASSET_7ED_MODEL_SABREMAN_COMPANION, 1, D_80801D10_chsabreman, func_808018DC_chsabreman, func_80105834,
     func_8080193C_chsabreman, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80801864_chsabreman,
     actor_new, {{-32768, 10754}}, func_808019A4_chsabreman, NULL};
 subaddiedialog_UnkStruct2 D_80801E08_chsabreman = {0, 0, 300, 170, 0, 14, 6, 60, 0};
@@ -179,7 +179,7 @@ int func_80800030_chsabreman(Actor *actor)
     func_801088A8(actor, 0x10002000, 0, 0);
     _subaddielink_entrypoint_0(&data->unk810);
     if (_glcutDll_entrypoint_20()) {
-        _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F1);
+        _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), ASSET_7F1_PALETTE_SABREMAN_WARM);
         func_80102424(actor, 0x19);
         actor->position[1] = func_8080112C_chsabreman(actor);
         return 1;
@@ -187,14 +187,14 @@ int func_80800030_chsabreman(Actor *actor)
     switch (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2)) {
         case 0:
             func_8010A85C(actor, 2);
-            _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F0);
+            _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), ASSET_7F0_PALETTE_SABREMAN_COLD);
             actor_queueSpawnCall(actor, 0);
             func_808011F8_chsabreman(actor, 1);
             actor_disableCollision(actor);
             actor->unk74_20 = 0;
             break;
         case 1:
-            _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F0);
+            _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), ASSET_7F0_PALETTE_SABREMAN_COLD);
             if (func_800CB3E0(0xB) == 1) {
                 actor_queueSpawnCall(actor, 0);
             }
@@ -203,7 +203,7 @@ int func_80800030_chsabreman(Actor *actor)
             actor->position[1] = func_8080112C_chsabreman(actor);
             break;
         case 2:
-            _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0x7F1);
+            _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), ASSET_7F1_PALETTE_SABREMAN_WARM);
             func_808011F8_chsabreman(actor, 10);
             actor_enableCollision(actor);
             actor->position[1] = func_8080112C_chsabreman(actor);
@@ -260,7 +260,7 @@ void func_80800218_chsabreman(Actor *actor)
                 func_80801724_chsabreman(actor, 3, 1);
                 actor_enableCollision(actor);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1271, 0xE, actor->position, 0xAA);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1271_DIALOG_SABREMAN_THAWED, 0xE, actor->position, 0xAA);
 
                 func_808011F8_chsabreman(actor, 6);
                 flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 1, 2);
@@ -284,7 +284,7 @@ void func_80800218_chsabreman(Actor *actor)
                     if (!func_800F6CC8(character_getActiveIndex())) {
                         data = actor_getAdditionalMem(actor, 0);
 
-                        _subaddiepalette_entrypoint_2(actor, &data->palette, 0x7F1, 3.0f);
+                        _subaddiepalette_entrypoint_2(actor, &data->palette, ASSET_7F1_PALETTE_SABREMAN_WARM, 3.0f);
 
                         func_808011F8_chsabreman(actor, 8);
                         func_808017D8_chsabreman(actor, 1, 0x30);
@@ -314,9 +314,9 @@ void func_80800218_chsabreman(Actor *actor)
 
             if (func_80101DDC(actor)) {
                 if (character_includedInTransformMask(character_getActiveIndex(), 0x400)) {
-                    text_id = 0x12D9;
+                    text_id = ASSET_12D9_DIALOG_SABREMAN_WARMED_AS_KAZOOIE;
                 } else {
-                    text_id = 0x1273;
+                    text_id = ASSET_1273_DIALOG_SABREMAN_WARMED;
                 }
 
                 func_808011F8_chsabreman(actor, 0xB);
@@ -350,7 +350,7 @@ void func_80800218_chsabreman(Actor *actor)
             if (_subaddietaxi_entrypoint_1(actor, 0xB)) {
                 func_808011F8_chsabreman(actor, 0x11);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1275, 0xE, actor->position, 0xAA);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1275_DIALOG_SABREMAN_COMPLETE, 0xE, actor->position, 0xAA);
 
                 flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 3, 2);
             }
@@ -527,7 +527,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
                     func_808011F8_chsabreman(actor, 0x17);
             }
 
-            if (((s16 *) &arg)[0] == 0x1275) {
+            if (((s16 *) &arg)[0] == ASSET_1275_DIALOG_SABREMAN_COMPLETE) {
                 func_800C01A8(0x64, 0);
 
                 func_808017D8_chsabreman(actor, 8, 0x2030);
@@ -677,7 +677,7 @@ s32 func_80800F74_chsabreman(s32 unk_0, f32 *pos, f32 *target_pos)
             }
         }
     }
-    gcdialog_showDialog(0x1276, 1, 0, 0, 0, 0, 0);
+    gcdialog_showDialog(ASSET_1276_DIALOG_SABREMAN_WRONG_PLACE, 1, 0, 0, 0, 0, 0);
     return 1;
 }
 
@@ -816,11 +816,11 @@ void func_80801218_chsabreman(Actor *actor)
 s16 D_80801E30_chsabreman[8] = {19, 1028, 13, 243, 268, 22, 10000, 0};
 s16 D_80801E40_chsabreman[8] = {19, 1023, 13, 243, 268, 22, 18000, 0};
 s16 D_80801E50_chsabreman[8] = {19, 1387, 13, 217, 243, 22, 18000, 0};
-s16 D_80801E60_chsabreman[22] = {1040, 29, 2525, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
+s16 D_80801E60_chsabreman[22] = {1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
 s16 D_80801E8C_chsabreman[8] = {19, 1482, 13, 243, 268, 24, 0, 0};
 f32 D_80801E9C_chsabreman[10] = {0.26f, 0.29f, 0.32f, 0.35f, 0.5f, 0.53f, 0.56f, 0.59f, 0.62f, -1.0f};
 s16 D_80801EC4_chsabreman[8] = {19, 1477, 24, 13, 243, 268, 0, 0};
-s16 D_80801ED4_chsabreman[20] = {29, 2525, 34, 76, 89, 102, 115, 21, 51, 179, 42, 12, 51, 256, 384, 14, 5, 15, 0, 0};
+s16 D_80801ED4_chsabreman[20] = {29, ASSET_9DD_SPRITE_SMOKE_1, 34, 76, 89, 102, 115, 21, 51, 179, 42, 12, 51, 256, 384, 14, 5, 15, 0, 0};
 s16 D_80801EFC_chsabreman[6] = {19, 1186, 22, 14000, 0, 0};
 s16 D_80801F08_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
 s16 D_80801F14_chsabreman[12] = {19, 1480, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};

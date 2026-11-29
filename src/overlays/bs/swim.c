@@ -13,7 +13,7 @@ void func_80800B34_bsswim(PlayerState* self);
 void func_80800AC8_bsswim(PlayerState* self);
 void func_80800AF0_bsswim(PlayerState* self);
 
-s16 D_80800B90_bsswim[10] = {87, 87, 87, 88, 87, 88, 87, 87, 88, 88};
+s16 D_80800B90_bsswim[10] = {ASSET_57_ANIM_BSSWIM_IDLE, ASSET_57_ANIM_BSSWIM_IDLE, ASSET_57_ANIM_BSSWIM_IDLE, ASSET_58_ANIM_BSSWIM_IDLE_2, ASSET_57_ANIM_BSSWIM_IDLE, ASSET_58_ANIM_BSSWIM_IDLE_2, ASSET_57_ANIM_BSSWIM_IDLE, ASSET_57_ANIM_BSSWIM_IDLE, ASSET_58_ANIM_BSSWIM_IDLE_2, ASSET_58_ANIM_BSSWIM_IDLE_2};
 BsScript D_80800BA4_bsswim[4] = {
     func_80800688_bsswim,
     func_808002E0_bsswim,
@@ -165,7 +165,7 @@ void func_808002E0_bsswim(PlayerState* self)
 		}
 		bainput_setDiveCooldown(self, 4, 0.7f);
 	}
-	if ((anctrl_getIndex(temp_s0) == 0x57) && (sp30 != BS_STATE_4C_LANDING_IN_WATER))
+	if ((anctrl_getIndex(temp_s0) == ASSET_57_ANIM_BSSWIM_IDLE) && (sp30 != BS_STATE_4C_LANDING_IN_WATER))
 	{
 		anctrl_setDuration(temp_s0, 1.2f);
 	}
@@ -173,7 +173,7 @@ void func_808002E0_bsswim(PlayerState* self)
 	{
 		anctrl_reset(temp_s0);
 		func_8008B1C8(temp_s0, sp2C);
-		anctrl_setIndex(temp_s0, 0x57);
+		anctrl_setIndex(temp_s0, ASSET_57_ANIM_BSSWIM_IDLE);
 		anctrl_setPlaybackType(temp_s0, 2);
 		anctrl_setStart(temp_s0, 0.3f);
 		anctrl_setDuration(temp_s0, 1.2f);
@@ -259,10 +259,10 @@ void func_808006C4_bsswim(PlayerState* self)
 	{
 		sp28 = 0.4f;
 	}
-	if (anctrl_getIndex(temp_s0) != 0x39)
+	if (anctrl_getIndex(temp_s0) != ASSET_39_ANIM_BSSWIM_MOVE)
 	{
 		anctrl_reset(temp_s0);
-		anctrl_setIndex(temp_s0, 0x39);
+		anctrl_setIndex(temp_s0, ASSET_39_ANIM_BSSWIM_MOVE);
 		func_8008B1C8(temp_s0, sp28);
 		anctrl_setStart(temp_s0, 0.8f);
 		anctrl_setPlaybackType(temp_s0, 2);

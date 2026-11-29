@@ -92,46 +92,46 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg);
 
 ActorAnimation D_80803030_chfantasyathlete[36] = {
     {0.0f, 0, 0},
-    {5.7f, 0x3F9, 9},
-    {5.7f, 0x3F9, 9},
-    {5.7f, 0x3F9, 9},
-    {4.4f, 0x3FE, 9},
-    {1.0f, 0x3FA, 9},
-    {1.0f, 0x3FA, 9},
-    {2.2f, 0x3FC, 9},
-    {1.0f, 0x3FB, 9},
-    {1.0f, 0x3FB, 9},
-    {1.0f, 0x3FB, 9},
-    {1.0f, 0x3FB, 9},
-    {1.0f, 0x3FC, 9},
-    {1.0f, 0x3FB, 9},
-    {2.6f, 0x3FF, 9},
-    {2.6f, 0x400, 9},
-    {2.6f, 0x3FF, 9},
-    {2.6f, 0x3FF, 9},
-    {2.6f, 0x3FF, 9},
-    {1.0f, 0x3FC, 9},
-    {1.0f, 0x3FC, 9},
-    {2.2f, 0x3FA, 9},
-    {5.7f, 0x3F9, 9},
-    {5.7f, 0x3F9, 9},
-    {5.7f, 0x3F9, 9},
-    {5.7f, 0x3F9, 9},
-    {5.7f, 0x3FA, 9},
-    {5.7f, 0x3F9, 9},
-    {2.6f, 0x3FD, 9},
-    {4.4f, 0x3FE, 9},
-    {5.7f, 0x3F9, 9},
-    {2.6f, 0x3FD, 9},
-    {5.7f, 0x3F9, 9},
-    {1.0f, 0x3FA, 9},
-    {2.6f, 0x3FD, 0x4A},
-    {5.7f, 0x3F9, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {4.4f, ASSET_3FE_ANIM_MR_FIT_LOSE, 9},
+    {1.0f, ASSET_3FA_ANIM_MR_FIT_RUN, 9},
+    {1.0f, ASSET_3FA_ANIM_MR_FIT_RUN, 9},
+    {2.2f, ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE, 9},
+    {1.0f, ASSET_3FB_ANIM_MR_FIT_SACK_RACE_IDLE, 9},
+    {1.0f, ASSET_3FB_ANIM_MR_FIT_SACK_RACE_IDLE, 9},
+    {1.0f, ASSET_3FB_ANIM_MR_FIT_SACK_RACE_IDLE, 9},
+    {1.0f, ASSET_3FB_ANIM_MR_FIT_SACK_RACE_IDLE, 9},
+    {1.0f, ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE, 9},
+    {1.0f, ASSET_3FB_ANIM_MR_FIT_SACK_RACE_IDLE, 9},
+    {2.6f, ASSET_3FF_ANIM_MR_FIT_SACK_RACE_WIN, 9},
+    {2.6f, ASSET_400_ANIM_MR_FIT_SACK_RACE_LOSE, 9},
+    {2.6f, ASSET_3FF_ANIM_MR_FIT_SACK_RACE_WIN, 9},
+    {2.6f, ASSET_3FF_ANIM_MR_FIT_SACK_RACE_WIN, 9},
+    {2.6f, ASSET_3FF_ANIM_MR_FIT_SACK_RACE_WIN, 9},
+    {1.0f, ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE, 9},
+    {1.0f, ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE, 9},
+    {2.2f, ASSET_3FA_ANIM_MR_FIT_RUN, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {5.7f, ASSET_3FA_ANIM_MR_FIT_RUN, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {2.6f, ASSET_3FD_ANIM_MR_FIT_WIN, 9},
+    {4.4f, ASSET_3FE_ANIM_MR_FIT_LOSE, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {2.6f, ASSET_3FD_ANIM_MR_FIT_WIN, 9},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
+    {1.0f, ASSET_3FA_ANIM_MR_FIT_RUN, 9},
+    {2.6f, ASSET_3FD_ANIM_MR_FIT_WIN, 0x4A},
+    {5.7f, ASSET_3F9_ANIM_MR_FIT_IDLE, 9},
 };
 f32 D_80803150_chfantasyathlete[3] = {1.395e+04f, 4045.0f, -1.399e+04f};
 AthleteCurve6 D_8080315C_chfantasyathlete = {{{0.0f, 0.4f}, {0.2f, 1.0f}, {0.3f, 1.0f}, {0.5f, 0.4f}, {0.7f, 1.0f}, {0.8f, 1.0f}}};
 AthleteCurve5 D_8080318C_chfantasyathlete = {{{0.16f, 0.0f}, {0.2f, 0.75f}, {0.43f, 1.0f}, {0.7f, 0.75f}, {0.64f, 0.0f}}};
-ActorData D_808031B4_chfantasyathlete = {344, 1143, 0x89E, 1, D_80803030_chfantasyathlete, func_80802DA8_chfantasyathlete,
+ActorData D_808031B4_chfantasyathlete = {344, 1143, ASSET_89E_MODEL_MR_FIT, 1, D_80803030_chfantasyathlete, func_80802DA8_chfantasyathlete,
     func_80800314_chfantasyathlete, actor_drawWithPreDrawEvent, 0xBB8, 0, 1.5f, 0, 0, {{132, 256}},
     NULL, func_80108ED0, 0xB0, 0, func_80800060_chfantasyathlete, actor_new,
     {{-31744, 17410}}, func_808011E4_chfantasyathlete, NULL};
@@ -234,16 +234,16 @@ void func_80800314_chfantasyathlete(Actor *actor)
 
             switch (character_getTransform(character_getActiveIndex())) {
                 case 1:
-                    text_first = 0x13E0;
-                    text_repeat = 0x13E1;
+                    text_first = ASSET_13E0_DIALOG_MR_FIT_FIRST_MEET;
+                    text_repeat = ASSET_13E1_DIALOG_MR_FIT_HIGH_JUMP_REPEAT;
                     break;
                 case 0xA:
-                    text_first = 0x1454;
-                    text_repeat = 0x13E1;
+                    text_first = ASSET_1454_DIALOG_MR_FIT_MEET_AS_BANJO;
+                    text_repeat = ASSET_13E1_DIALOG_MR_FIT_HIGH_JUMP_REPEAT;
                     break;
                 case 0xB:
-                    text_first = 0x1455;
-                    text_repeat = 0x1456;
+                    text_first = ASSET_1455_DIALOG_MR_FIT_MEET_AS_KAZOOIE;
+                    text_repeat = ASSET_1456_DIALOG_MR_FIT_HIGH_JUMP_REMINDER_AS_KAZOOIE;
             }
 
             if (text_first != 0) {
@@ -280,7 +280,7 @@ void func_80800314_chfantasyathlete(Actor *actor)
             break;
 
         case 4:
-            func_80802730_chfantasyathlete(actor, 0, 0, 0x13E2, 0, 0);
+            func_80802730_chfantasyathlete(actor, 0, 0, ASSET_13E2_DIALOG_MR_FIT_HIGH_JUMP_WIN, 0, 0);
             break;
 
         case 5:
@@ -305,11 +305,11 @@ void func_80800314_chfantasyathlete(Actor *actor)
             if (character_includedInTransformMask(character_getActiveIndex(), 0x200) && func_800F5C94(character_getActiveIndex()) == 0xC) {
                 if (timer_reachedZero_dupe(&actor->unk58)) {
                     func_80802730_chfantasyathlete(actor, 0, 0x1F4,
-                                                   flag_getValue(FLAG_341_CCL_MR_FIT_SACK_RACE_RUN) ? 0x1435 : 0x1434, 0, 1);
+                                                   flag_getValue(FLAG_341_CCL_MR_FIT_SACK_RACE_RUN) ? ASSET_1435_DIALOG_MR_FIT_SACK_RACE_OFFER_AGAIN : ASSET_1434_DIALOG_MR_FIT_SACK_RACE_OFFER, 0, 1);
                 }
             } else {
                 actor->unk58 = 2.0f;
-                func_80802730_chfantasyathlete(actor, FLAG_3DA_DIALOG_CCL_MR_FIT_SACK_RACE, 0x1F4, 0x13E3, 0x13E4, 0);
+                func_80802730_chfantasyathlete(actor, FLAG_3DA_DIALOG_CCL_MR_FIT_SACK_RACE, 0x1F4, ASSET_13E3_DIALOG_MR_FIT_SACK_RACE_INTRO, ASSET_13E4_DIALOG_MR_FIT_SACK_RACE_REPEAT, 0);
             }
             break;
 
@@ -328,11 +328,11 @@ void func_80800314_chfantasyathlete(Actor *actor)
             break;
 
         case 14:
-            func_80802730_chfantasyathlete(actor, 0, 0, 0x13E7, 0, 1);
+            func_80802730_chfantasyathlete(actor, 0, 0, ASSET_13E7_DIALOG_MR_FIT_SACK_RACE_LOSE, 0, 1);
             break;
 
         case 15:
-            func_80802730_chfantasyathlete(actor, 0, 0, 0x13E6, 0, 0);
+            func_80802730_chfantasyathlete(actor, 0, 0, ASSET_13E6_DIALOG_MR_FIT_SACK_RACE_WIN, 0, 0);
             break;
 
         case 17:
@@ -355,9 +355,9 @@ void func_80800314_chfantasyathlete(Actor *actor)
 
         case 22:
             if (func_800F549C(character_getActiveIndex(), 3) > 0.0f) {
-                func_80802730_chfantasyathlete(actor, FLAG_448_DIALOG_CCL_MR_FIT_SPRINT_RACE_OFFER, 0x1F4, 0x1437, 0x1437, 1);
+                func_80802730_chfantasyathlete(actor, FLAG_448_DIALOG_CCL_MR_FIT_SPRINT_RACE_OFFER, 0x1F4, ASSET_1437_DIALOG_MR_FIT_SPRINT_RACE_OFFER, ASSET_1437_DIALOG_MR_FIT_SPRINT_RACE_OFFER, 1);
             } else {
-                func_80802730_chfantasyathlete(actor, FLAG_3DB_DIALOG_CCL_MR_FIT_SPRINT_RACE, 0x1F4, 0x13E8, 0x13E9, 1);
+                func_80802730_chfantasyathlete(actor, FLAG_3DB_DIALOG_CCL_MR_FIT_SPRINT_RACE, 0x1F4, ASSET_13E8_DIALOG_MR_FIT_SPRINT_RACE_INTRO, ASSET_13E9_DIALOG_MR_FIT_SPRINT_RACE_REPEAT, 1);
             }
             break;
 
@@ -381,11 +381,11 @@ void func_80800314_chfantasyathlete(Actor *actor)
             break;
 
         case 28:
-            func_80802730_chfantasyathlete(actor, 0, 0, 0x13EC, 0, 1);
+            func_80802730_chfantasyathlete(actor, 0, 0, ASSET_13EC_DIALOG_MR_FIT_SPRINT_RACE_LOSE, 0, 1);
             break;
 
         case 29:
-            func_80802730_chfantasyathlete(actor, 0, 0, 0x13EB, 0, 0);
+            func_80802730_chfantasyathlete(actor, 0, 0, ASSET_13EB_DIALOG_MR_FIT_SPRINT_RACE_WIN, 0, 0);
             break;
 
         case 31:
@@ -504,7 +504,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
         case 9:
             actor->unk79_4 = 2;
 
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x1412, 0xF,
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1412_DIALOG_MR_FIT_SACK_RACE_REFUSE, 0xF,
                                           actor->position, 0x6B);
             break;
 
@@ -523,7 +523,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
 
             func_808018B8_chfantasyathlete(actor, data, 2, 6);
 
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x13E5, 0xF, dialog_pos,
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13E5_DIALOG_MR_FIT_SACK_RACE_START, 0xF, dialog_pos,
                                           0x6B);
 
             func_80802C94_chfantasyathlete(actor, 2, 0);
@@ -565,7 +565,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             break;
 
         case 16:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x1413, 0xF,
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1413_DIALOG_MR_FIT_SACK_RACE_REMATCH_REFUSE, 0xF,
                                           actor->position, 0x6B);
 
             func_800F7B9C(character_getActiveIndex(), 0x80);
@@ -626,7 +626,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
         case 23:
             actor->unk79_4 = 2;
 
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x1414, 0xF,
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1414_DIALOG_MR_FIT_SPRINT_RACE_REFUSE, 0xF,
                                           actor->position, 0x6B);
             break;
 
@@ -645,7 +645,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
 
             func_808018B8_chfantasyathlete(actor, data, 5, 6);
 
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x13EA, 0xF, dialog_pos2,
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13EA_DIALOG_MR_FIT_SPRINT_RACE_START, 0xF, dialog_pos2,
                                           0x6B);
             break;
 
@@ -688,7 +688,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
         case 30:
             func_800F82D4(character_getActiveIndex(), 0);
 
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x1415, 0xF,
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1415_DIALOG_MR_FIT_SPRINT_RACE_REMATCH_REFUSE, 0xF,
                                           actor->position, 0x6B);
             break;
 
@@ -750,75 +750,75 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
         case 0x2E:
             actor->unk79_4 = 3;
             switch (((s16 *) &arg)[0]) {
-                case 0x13E2:
+                case ASSET_13E2_DIALOG_MR_FIT_HIGH_JUMP_WIN:
                     func_8080094C_chfantasyathlete(actor, 5);
                     break;
-                case 0x1434:
-                case 0x1435:
+                case ASSET_1434_DIALOG_MR_FIT_SACK_RACE_OFFER:
+                case ASSET_1435_DIALOG_MR_FIT_SACK_RACE_OFFER_AGAIN:
                     if (((s16 *) &arg)[1] == 1) {
                         func_8080094C_chfantasyathlete(actor, 0xA);
                     } else {
                         func_8080094C_chfantasyathlete(actor, 9);
                     }
                     break;
-                case 0x1412:
+                case ASSET_1412_DIALOG_MR_FIT_SACK_RACE_REFUSE:
                     func_8080094C_chfantasyathlete(actor, 8);
                     break;
-                case 0x1411:
+                case ASSET_1411_DIALOG_MR_FIT_SACK_RACE_REMINDER:
                     func_8080094C_chfantasyathlete(actor, 8);
                     break;
-                case 0x13E5:
+                case ASSET_13E5_DIALOG_MR_FIT_SACK_RACE_START:
                     func_8080094C_chfantasyathlete(actor, 0xC);
                     break;
-                case 0x13E7:
+                case ASSET_13E7_DIALOG_MR_FIT_SACK_RACE_LOSE:
                     if (((s16 *) &arg)[1] == 1) {
                         func_8080094C_chfantasyathlete(actor, 0xB);
                     } else {
                         func_8080094C_chfantasyathlete(actor, 0x10);
                     }
                     break;
-                case 0x1413:
+                case ASSET_1413_DIALOG_MR_FIT_SACK_RACE_REMATCH_REFUSE:
                     func_8080094C_chfantasyathlete(actor, 0x11);
                     break;
-                case 0x13E6:
+                case ASSET_13E6_DIALOG_MR_FIT_SACK_RACE_WIN:
                     func_800C01A8(0x6B, 0x4000);
                     func_8080094C_chfantasyathlete(actor, 0x13);
                     break;
-                case 0x13E8:
-                case 0x13E9:
-                case 0x1437:
+                case ASSET_13E8_DIALOG_MR_FIT_SPRINT_RACE_INTRO:
+                case ASSET_13E9_DIALOG_MR_FIT_SPRINT_RACE_REPEAT:
+                case ASSET_1437_DIALOG_MR_FIT_SPRINT_RACE_OFFER:
                     if (((s16 *) &arg)[1] == 1) {
                         func_8080094C_chfantasyathlete(actor, 0x18);
                     } else {
                         func_8080094C_chfantasyathlete(actor, 0x17);
                     }
                     break;
-                case 0x1414:
+                case ASSET_1414_DIALOG_MR_FIT_SPRINT_RACE_REFUSE:
                     func_8080094C_chfantasyathlete(actor, 0x16);
                     break;
-                case 0x13EA:
+                case ASSET_13EA_DIALOG_MR_FIT_SPRINT_RACE_START:
                     func_8080094C_chfantasyathlete(actor, 0x1A);
                     break;
-                case 0x13EC:
+                case ASSET_13EC_DIALOG_MR_FIT_SPRINT_RACE_LOSE:
                     if (((s16 *) &arg)[1] == 1) {
                         func_8080094C_chfantasyathlete(actor, 0x19);
                     } else {
                         func_8080094C_chfantasyathlete(actor, 0x1E);
                     }
                     break;
-                case 0x1415:
+                case ASSET_1415_DIALOG_MR_FIT_SPRINT_RACE_REMATCH_REFUSE:
                     func_8080094C_chfantasyathlete(actor, 0x20);
                     break;
-                case 0x13EB:
+                case ASSET_13EB_DIALOG_MR_FIT_SPRINT_RACE_WIN:
                     func_8080094C_chfantasyathlete(actor, 0x21);
                     break;
-                case 0x13E0:
-                case 0x13E1:
-                case 0x13E3:
-                case 0x13E4:
-                case 0x1454:
-                case 0x1455:
-                case 0x1456:
+                case ASSET_13E0_DIALOG_MR_FIT_FIRST_MEET:
+                case ASSET_13E1_DIALOG_MR_FIT_HIGH_JUMP_REPEAT:
+                case ASSET_13E3_DIALOG_MR_FIT_SACK_RACE_INTRO:
+                case ASSET_13E4_DIALOG_MR_FIT_SACK_RACE_REPEAT:
+                case ASSET_1454_DIALOG_MR_FIT_MEET_AS_BANJO:
+                case ASSET_1455_DIALOG_MR_FIT_MEET_AS_KAZOOIE:
+                case ASSET_1456_DIALOG_MR_FIT_HIGH_JUMP_REMINDER_AS_KAZOOIE:
                     func_80802D38_chfantasyathlete(actor);
             }
             return 1;
@@ -840,17 +840,17 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
         case 0x1F:
             actor_predrawMethod(actor);
             switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
-                case 0x3F9:
-                case 0x3FA:
-                case 0x3FD:
-                case 0x3FE:
+                case ASSET_3F9_ANIM_MR_FIT_IDLE:
+                case ASSET_3FA_ANIM_MR_FIT_RUN:
+                case ASSET_3FD_ANIM_MR_FIT_WIN:
+                case ASSET_3FE_ANIM_MR_FIT_LOSE:
                     modelRender_setAppendageVisibility(3, 0);
                     modelRender_setAppendageVisibility(4, 1);
                     break;
-                case 0x3FB:
-                case 0x3FC:
-                case 0x3FF:
-                case 0x400:
+                case ASSET_3FB_ANIM_MR_FIT_SACK_RACE_IDLE:
+                case ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE:
+                case ASSET_3FF_ANIM_MR_FIT_SACK_RACE_WIN:
+                case ASSET_400_ANIM_MR_FIT_SACK_RACE_LOSE:
                     modelRender_setAppendageVisibility(3, 1);
                     modelRender_setAppendageVisibility(4, 2);
             }
@@ -891,7 +891,7 @@ void func_80801718_chfantasyathlete(Actor *actor)
     FANTASYATHLETE_DATA(actor)->unkC =
         func_800F15F8(FANTASYATHLETE_DATA(actor)->unkC, FANTASYATHLETE_DATA(actor)->unk18, 50.0f);
     switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
-        case 0x3FA: {
+        case ASSET_3FA_ANIM_MR_FIT_RUN: {
             AthleteCurve6 curve = *&D_8080315C_chfantasyathlete;
             func_80101CDC(actor, ml_map_f(FANTASYATHLETE_DATA(actor)->unkC, 250.0f, 1000.0f,
                                                  1.25f, 0.5f));
@@ -899,7 +899,7 @@ void func_80801718_chfantasyathlete(Actor *actor)
                                        func_800F3780(func_80101F24(actor), curve.local_0, 6));
             break;
         }
-        case 0x3FC: {
+        case ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE: {
             AthleteCurve5 curve = *&D_8080318C_chfantasyathlete;
             func_80101CDC(actor, ml_map_f(FANTASYATHLETE_DATA(actor)->unkC, 250.0f, 800.0f,
                                                  1.5f, 0.75f));
@@ -924,7 +924,7 @@ void func_808018B8_chfantasyathlete(Actor *actor, FantasyAthleteMem *models, s32
 void func_80801974_chfantasyathlete(Actor *actor)
 {
     switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
-        case 0x3F9:
+        case ASSET_3F9_ANIM_MR_FIT_IDLE:
             if (func_80101E14(actor, 0.06f) || func_80101E14(actor, 0.26f) ||
                 func_80101E14(actor, 0.46f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5E23,
@@ -944,7 +944,7 @@ void func_80801974_chfantasyathlete(Actor *actor)
             }
             break;
 
-        case 0x3FA:
+        case ASSET_3FA_ANIM_MR_FIT_RUN:
             if (func_80101E14(actor, 0.45f) || func_80101E14(actor, 0.95f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x1F4404,
                               actor->position, 0x04B000FA);
@@ -961,7 +961,7 @@ void func_80801974_chfantasyathlete(Actor *actor)
             }
             break;
 
-        case 0x3FD:
+        case ASSET_3FD_ANIM_MR_FIT_WIN:
             if (func_80101E14(actor, 0.05f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x1B5E26,
@@ -981,7 +981,7 @@ void func_80801974_chfantasyathlete(Actor *actor)
             }
             break;
 
-        case 0x3FE:
+        case ASSET_3FE_ANIM_MR_FIT_LOSE:
             if (func_80101E14(actor, 0.32f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
                                   0x1B5E1E,
@@ -996,7 +996,7 @@ void func_80801974_chfantasyathlete(Actor *actor)
             }
             break;
 
-        case 0x3FC:
+        case ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE:
             if (func_80101E14(actor, 0.1f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x138E23,
                               actor->position, 0x04B000FA);
@@ -1012,14 +1012,14 @@ void func_80801974_chfantasyathlete(Actor *actor)
             }
             break;
 
-        case 0x3FF:
+        case ASSET_3FF_ANIM_MR_FIT_SACK_RACE_WIN:
             if (func_80101E14(actor, 0.1f) || func_80101E14(actor, 0.42f) ||
                 func_80101E14(actor, 0.6f)) {
                 sfx_playFadeShorthand(0x665B5E1F, actor->position, 0x04B000FA);
             }
             break;
 
-        case 0x400:
+        case ASSET_400_ANIM_MR_FIT_SACK_RACE_LOSE:
             if (func_80101E14(actor, 0.34f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
                                   0x1B5E1E,

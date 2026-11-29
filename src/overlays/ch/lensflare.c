@@ -179,7 +179,7 @@ void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1) {
     prev = 0;
     func_800E2588(0);
     func_800E24F8(sprites[0].r, sprites[0].g, sprites[0].b);
-    func_800E2594(arg1, asset_load(0x9D2));
+    func_800E2594(arg1, asset_load(ASSET_9D2_SPRITE_LENS_FLARE));
     for (i = 0; sprites[i].type != 0; i++) {
         alpha = sprites[i].a * (1.0f - t);
         if (alpha == prev) {

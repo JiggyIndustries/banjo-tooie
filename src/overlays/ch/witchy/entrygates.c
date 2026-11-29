@@ -11,7 +11,7 @@ void func_808000B8_chwitchyentrygates(Actor* arg0);
 void func_80800000_chwitchyentrygates(Actor* arg0);
 s32 func_80800168_chwitchyentrygates(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001F0_chwitchyentrygates = {172, 1161, 0x96C, 1, NULL, func_808000B8_chwitchyentrygates, func_80105834, actor_draw,
+ActorData D_808001F0_chwitchyentrygates = {172, 1161, ASSET_96C_MODEL_IOH_WW_GATE_ENTRANCE_1, 1, NULL, func_808000B8_chwitchyentrygates, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800000_chwitchyentrygates,
     actor_new, {{-32760, 9218}}, func_80800168_chwitchyentrygates, NULL};
 
@@ -67,7 +67,7 @@ s32 func_80800168_chwitchyentrygates(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x95)
     {
-        func_80103140(arg0, (u16)((arg0->unk74_7 == 0x33) ? 0x96C : 0x96D), arg0->unk0->unk16);
+        func_80103140(arg0, (u16)((arg0->unk74_7 == 0x33) ? ASSET_96C_MODEL_IOH_WW_GATE_ENTRANCE_1 : ASSET_96D_MODEL_IOH_WW_GATE_ENTRANCE_2), arg0->unk0->unk16);
     }
     return _chdoor_eventHandler(arg0, msg, arg2);
 }

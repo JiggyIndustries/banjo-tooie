@@ -18,10 +18,10 @@ s32 func_80800514_chmumbopad(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80801060_chmumbopad[18] ={0x2A5, 0x17E, 0x163, 0x154, 0x154, 0x154, 0x297, 0x292, 0x28E,
                                  0x28D, 0x3F5, 0x3EE, 0x40E, 0x346, 0x45A, 0x457, 0x4D8, 0x0};
-s16 D_80801084_chmumbopad[17][2] = {0x7D8, 0x9D5, 0x7D8, 0x9D5, 0x7E0, 0x9DF, 0x7D9, 0x9E0, 0x7D9,
-                                    0x9E0, 0x7D9, 0x9E0, 0x7DB, 0x9E2, 0x7DC, 0x9E5, 0x7DC, 0x9E5,
-                                    0x7DC, 0x9E5, 0x7DE, 0x9E3, 0x7DE, 0x9E3, 0x7DD, 0x9E4, 0x7DA,
-                                    0x9E9, 0x7DA, 0x9E9, 0x7DA, 0x9E9, 0x7DF, 0x9DE};
+s16 D_80801084_chmumbopad[17][2] = {ASSET_7D8_MODEL_GGM_MUMBO_PAD, ASSET_9D5_SPRITE_LEVITATE_SPARKLE, ASSET_7D8_MODEL_GGM_MUMBO_PAD, ASSET_9D5_SPRITE_LEVITATE_SPARKLE, ASSET_7E0_MODEL_MT_MUMBO_PAD, ASSET_9DF_SPRITE_PURPLE_SPARKLE, ASSET_7D9_MODEL_WW_MUMBO_PAD, ASSET_9E0_SPRITE_BLUE_SPARKLE, ASSET_7D9_MODEL_WW_MUMBO_PAD,
+                                    ASSET_9E0_SPRITE_BLUE_SPARKLE, ASSET_7D9_MODEL_WW_MUMBO_PAD, ASSET_9E0_SPRITE_BLUE_SPARKLE, ASSET_7DB_MODEL_JRL_MUMBO_PAD, ASSET_9E2_SPRITE_GOLD_SPARKLE, ASSET_7DC_MODEL_TDL_MUMBO_PAD, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, ASSET_7DC_MODEL_TDL_MUMBO_PAD, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE,
+                                    ASSET_7DC_MODEL_TDL_MUMBO_PAD, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, ASSET_7DE_MODEL_GI_MUMBO_PAD, ASSET_9E3_SPRITE_ORANGE_SPARKLE, ASSET_7DE_MODEL_GI_MUMBO_PAD, ASSET_9E3_SPRITE_ORANGE_SPARKLE, ASSET_7DD_MODEL_CCL_MUMBO_PAD, ASSET_9E4_SPRITE_RED_SPARKLE, ASSET_7DA_MODEL_HFP_MUMBO_PAD,
+                                    ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, ASSET_7DA_MODEL_HFP_MUMBO_PAD, ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, ASSET_7DA_MODEL_HFP_MUMBO_PAD, ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, ASSET_7DF_MODEL_IOH_MUMBO_PAD, ASSET_9DE_SPRITE_WHITE_SPARKLE};
 s16 D_808010C8_chmumbopad[18] = {-1, -1, FLAG_57C_MUMBO_MAGIC_SUMMON_GOLDEN_GOLIATH, -1, -1, -1, -1, -1, -1, FLAG_57D_MUMBO_MAGIC_ENLARGE_WUMBAS_WIGWAM, FLAG_57E_MUMBO_MAGIC_EMP_ELECTROMAGNET, FLAG_57F_MUMBO_MAGIC_EMP_WALL_CRUSHERS, FLAG_580_MUMBO_MAGIC_RAIN_DANCE, -1, -1, -1, -1, 0};
 s16 D_808010EC_chmumbopad[18] = {FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED, FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER, -1, FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER, FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME, FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL, FLAG_0E9_MUMBO_MAGIC_SUNLIGHT_OXYGENATED_WATER, FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT, FLAG_160_MUMBO_MAGIC_ENLARGE_STEPPING_STONES, -1, FLAG_1B8_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH_PRESSED, FLAG_329_GI_WALL_CRUSHER_TURNED_OFF, -1, -1, -1, FLAG_373_HFP_ALIEN_KID_2_SAVED, FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT, 0};
 ActorData D_80801110_chmumbopad = {528, 688, 0xFFFF, 1, NULL, func_8080044C_chmumbopad, func_80105834, actor_draw,
@@ -199,9 +199,9 @@ s32 func_80800514_chmumbopad(Actor* arg0, s32 arg1, s32 arg2)
         }
         break;
     case 0x2E:
-        if (((s16*)&arg2)[0] == 0x11DE)
+        if (((s16*)&arg2)[0] == ASSET_11DE_DIALOG_MUMBO_PAD_SPELL_CAST)
         {
-            _chintrotext_entrypoint_1(0x18BD, arg0->unk6C_0, 0, 1);
+            _chintrotext_entrypoint_1(ASSET_18BD_DIALOG_MUMBO_MAGIC_TITLES, arg0->unk6C_0, 0, 1);
             arg0->unk64_19 = 0;
         }
     default:
@@ -220,14 +220,14 @@ void func_8080063C_chmumbopad(Actor* arg0, s32 arg1)
 void func_80800674_chmumbopad(Actor *actor, s32 player)
 {
     func_800F7CF4(player, 0x43, MUMBOPAD_DATA(actor)->unk0);
-    func_800C067C(0x11DD);
+    func_800C067C(ASSET_11DD_DIALOG_MUMBO_PAD_INSTRUCTIONS);
     if (!func_80800048_chmumbopad(actor)) {
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x11DE, 6, actor->position, 0);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11DE_DIALOG_MUMBO_PAD_SPELL_CAST, 6, actor->position, 0);
         actor->unk64_19 = 1;
     }
     actor->unk64_20 = 1;
     actor->unk74_30 = 0;
-    func_800C067C(0x11DD);
+    func_800C067C(ASSET_11DD_DIALOG_MUMBO_PAD_INSTRUCTIONS);
     switch (actor->unk6C_0) {
         case 0:
         case 1:
@@ -297,7 +297,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
             actor->unk74_29 = 1;
             if (!flag_getValue(FLAG_09B_DIALOG_MUMBO_PAD_INSTRUCTIONS)) {
                 flag_setValueTrue(FLAG_09B_DIALOG_MUMBO_PAD_INSTRUCTIONS);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x11DD, 6, actor->position, 0);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11DD_DIALOG_MUMBO_PAD_INSTRUCTIONS, 6, actor->position, 0);
             }
             if (input[1] == 1 && !actor->unk64_20 && !flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
                 switch (actor->unk6C_0) {
@@ -349,7 +349,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                             }
                             if (!actor->unk74_30) {
                                 actor->unk74_30 = 1;
-                                _subaddiedialog_entrypoint_11(actor->unk0, 0x11E9, 0xE,
+                                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11E9_DIALOG_MUMBO_GI_MAGIC_ONE_AT_A_TIME, 0xE,
                                                               actor->position, 0x10);
                             }
                         }
@@ -362,7 +362,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                             }
                             if (!actor->unk74_30) {
                                 actor->unk74_30 = 1;
-                                _subaddiedialog_entrypoint_11(actor->unk0, 0x11E9, 0xE,
+                                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11E9_DIALOG_MUMBO_GI_MAGIC_ONE_AT_A_TIME, 0xE,
                                                               actor->position, 0x10);
                             }
                         }
@@ -385,7 +385,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         if (!actor->unk74_30) {
                             actor->unk74_30 = 1;
-                            _subaddiedialog_entrypoint_11(actor->unk0, 0x11EC, 0xE,
+                            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11EC_DIALOG_MUMBO_HFP_NOTHING_TO_USE_MAGIC_ON, 0xE,
                                                           actor->position, 0x10);
                         }
                         break;
@@ -396,7 +396,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         if (!actor->unk74_30) {
                             actor->unk74_30 = 1;
-                            _subaddiedialog_entrypoint_11(actor->unk0, 0x11EC, 0xE,
+                            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11EC_DIALOG_MUMBO_HFP_NOTHING_TO_USE_MAGIC_ON, 0xE,
                                                           actor->position, 0x10);
                         }
                         break;
@@ -408,21 +408,21 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                                     return;
                                 }
                                 if (flag_getValue(FLAG2_6DB_DIALOG_IOH_MUMBO_HEAL_TRAIN_EMPTY)) {
-                                    _subaddiedialog_entrypoint_11(actor->unk0, 0x150E, 0xE,
+                                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150E_DIALOG_MUMBO_IOH_HEAL_TRAIN_EMPTY_2, 0xE,
                                                                   actor->position, 0x10);
                                     return;
                                 }
-                                _subaddiedialog_entrypoint_11(actor->unk0, 0x150F, 0xE,
+                                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150F_DIALOG_MUMBO_IOH_HEAL_TRAIN_EMPTY_1, 0xE,
                                                               actor->position, 0x10);
                                 flag_setValueTrue(FLAG2_6DB_DIALOG_IOH_MUMBO_HEAL_TRAIN_EMPTY);
                             }
                         } else if (!gcdialog_hasCurrentTextId()) {
                             if (flag_getValue(FLAG2_6DC_DIALOG_IOH_MUMBO_HEAL_NO_PATIENT)) {
-                                _subaddiedialog_entrypoint_11(actor->unk0, 0x150D, 0xE,
+                                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150D_DIALOG_MUMBO_IOH_HEAL_NO_PATIENT_2, 0xE,
                                                               actor->position, 0x10);
                                 return;
                             }
-                            _subaddiedialog_entrypoint_11(actor->unk0, 0x150C, 0xE,
+                            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150C_DIALOG_MUMBO_IOH_HEAL_NO_PATIENT_1, 0xE,
                                                           actor->position, 0x10);
                             flag_setValueTrue(FLAG2_6DC_DIALOG_IOH_MUMBO_HEAL_NO_PATIENT);
                         }
@@ -430,7 +430,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
             }
         } else if (!flag_getValue(FLAG_09A_DIALOG_MUMBO_PAD)) {
             flag_setValueTrue(FLAG_09A_DIALOG_MUMBO_PAD);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x11DC, 6, actor->position, 0);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11DC_DIALOG_MUMBO_PAD_MEET, 6, actor->position, 0);
         }
     }
 }

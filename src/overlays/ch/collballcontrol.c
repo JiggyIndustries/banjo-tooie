@@ -192,7 +192,7 @@ s32 D_80804CF0_chcollballcontrol[5][6] = {0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x0
 s32 D_80804D68_chcollballcontrol[5] = {0x2D, 0x2D, 0x2D, 0x0, 0x3C};
 s32 D_80804D7C_chcollballcontrol[5] = {0x4, 0x4, 0x4, 0x1, 0x4};
 CollballCountRecord D_80804D90_chcollballcontrol = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-ActorData D_80804DA8_chcollballcontrol = {63, 414, 0x637, 1, NULL, func_808006FC_chcollballcontrol, func_80105834, func_8010A730,
+ActorData D_80804DA8_chcollballcontrol = {63, 414, ASSET_637_MODEL_SHADOW_1, 1, NULL, func_808006FC_chcollballcontrol, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, func_80801038_chcollballcontrol, NULL, 0x40, 0, func_80800DD8_chcollballcontrol,
     actor_new, {{-32768, 514}}, func_808002B8_chcollballcontrol, NULL};
 u8 D_80804DF0_chcollballcontrol[4] = {255, 255, 255, 200};
@@ -202,15 +202,15 @@ s16 D_80804E08_chcollballcontrol[34] = {
     -720, 720, 720, 34, 256, 384, 128, 256, 42, 128, 256, 768, 1024, 0
 };
 s16 D_80804E4C_chcollballcontrol[36] = {
-    29, 2530, 27, -250, -250, 21, 102, 204, 34, 64, 76, 7, 7, 39, 0, 200, 0, 240, 22, 4096, 12, 15,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -250, -250, 21, 102, 204, 34, 64, 76, 7, 7, 39, 0, 200, 0, 240, 22, 4096, 12, 15,
     44, 0, 100, 0, 0, 250, 0, 42, 128, 256, 768, 1024, 0, 0
 };
 s16 D_80804E94_chcollballcontrol[40] = {
-    29, 1656, 21, 102, 204, 10, -5, 0, -5, 5, 0, 5, 44, -250, 100, -250, 300, 250, 300, 27, -150,
+    29, ASSET_678_MODEL_UNKNOWN, 21, 102, 204, 10, -5, 0, -5, 5, 0, 5, 44, -250, 100, -250, 300, 250, 300, 27, -150,
     -300, 34, 128, 128, 256, 768, 39, -720, -720, 720, 720, 22, 4096, 42, 128, 256, 768, 1024, 0
 };
 s16 D_80804EE4_chcollballcontrol[36] = {
-    29, 2524, 25, 1, 6, 8962, 10, -5, 25, -15, 5, 50, 15, 44, 0, 96, 0, 0, 216, 0, 34, 266, 768,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 25, 1, 6, 8962, 10, -5, 25, -15, 5, 50, 15, 44, 0, 96, 0, 0, 216, 0, 34, 266, 768,
     512, 1280, 42, 0, 2, 1024, 1792, 21, 76, 179, 22, 4, 0
 };
 s32 D_80804F2C_chcollballcontrol[4] = {0, 2, 1, 3};
@@ -336,19 +336,19 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
             return 3;
         case 0x2E:
             switch (words[0]) {
-                case 0x12CC:
-                case 0x12CD:
+                case ASSET_12CC_DIALOG_KICKBALL_STONY_HFP_REPLAY_WIN:
+                case ASSET_12CD_DIALOG_KICKBALL_STONY_HFP_REPLAY_LOSE:
                     if (minigameRecords_submit(1, data->unk39 + RECORD_91_COLOSSEUM_KICKBALL_QUARTERFINAL_SCORE, data->unk20[0] + 0x3E80) ==
                         1) {
-                        func_80800000_chcollballcontrol(actor, 0x12D4, 0x200);
+                        func_80800000_chcollballcontrol(actor, ASSET_12D4_DIALOG_KICKBALL_STONY_HFP_NEW_BEST_SCORE, 0x200);
                         break;
                     }
-                case 0x127F:
-                case 0x1280:
-                case 0x12D4:
-                    func_80800000_chcollballcontrol(actor, 0xCEB, 0x240);
+                case ASSET_127F_DIALOG_KICKBALL_STONY_HFP_LOSE:
+                case ASSET_1280_DIALOG_KICKBALL_STONY_HFP_LOSE_LAST:
+                case ASSET_12D4_DIALOG_KICKBALL_STONY_HFP_NEW_BEST_SCORE:
+                    func_80800000_chcollballcontrol(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x240);
                     break;
-                case 0xCEB:
+                case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
                     if (game_isReplayMinigame()) {
                         if (words[1] == 1) {
                             _gcfrontend_entrypoint_11();
@@ -361,7 +361,7 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
                         _gcgoto_entrypoint_1(0x12D, 5);
                     }
                     break;
-                case 0x127A:
+                case ASSET_127A_DIALOG_KICKBALL_STONY_HFP_MATCH_START:
                     func_800FDC28(0xF);
                     func_8080014C_chcollballcontrol(actor);
                     unk_1 = func_80800138_chcollballcontrol(data->unk39);
@@ -371,21 +371,21 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
                     func_80801500_chcollballcontrol(actor, 0);
                     actor->unk70_10 = 4;
                     break;
-                case 0x12D1:
-                case 0x12D2:
+                case ASSET_12D1_DIALOG_KICKBALL_STONY_HFP_MULTIPLAYER_WINNER:
+                case ASSET_12D2_DIALOG_KICKBALL_STONY_HFP_MULTIPLAYER_DRAW:
                     _gcfrontend_entrypoint_10();
                     break;
-                case 0x12C7:
-                case 0x12C8:
-                case 0x12C9:
+                case ASSET_12C7_DIALOG_KICKBALL_OPPONENT_HFP_QUARTERFINAL_TAUNT:
+                case ASSET_12C8_DIALOG_KICKBALL_OPPONENT_HFP_SEMIFINAL_TAUNT:
+                case ASSET_12C9_DIALOG_KICKBALL_OPPONENT_HFP_FINAL_TAUNT:
                     actor->unk64_20 = 0;
             }
             break;
         case 0x30:
             switch (words[0]) {
-                case 0x12D1:
+                case ASSET_12D1_DIALOG_KICKBALL_STONY_HFP_MULTIPLAYER_WINNER:
                     return data->unk3B;
-                case 0x12D4:
+                case ASSET_12D4_DIALOG_KICKBALL_STONY_HFP_NEW_BEST_SCORE:
                     return minigameRecords_get(data->unk39 + RECORD_91_COLOSSEUM_KICKBALL_QUARTERFINAL_SCORE) - 0x3E80;
             }
             break;
@@ -439,7 +439,7 @@ void func_808006FC_chcollballcontrol(Actor *actor)
                 if (kind == 0 || kind == 1 || kind == 2) {
                     func_800A54F8(0);
                 }
-                func_80800000_chcollballcontrol(actor, 0x127A, 0);
+                func_80800000_chcollballcontrol(actor, ASSET_127A_DIALOG_KICKBALL_STONY_HFP_MATCH_START, 0);
                 actor->unk70_10 = 3;
             }
             break;
@@ -495,13 +495,13 @@ void func_808008FC_chcollballcontrol(Actor *actor)
                 case 1:
                     if (ties[0] == 0) {
                         comusic_playTrack(0x16);
-                        func_80800000_chcollballcontrol(actor, 0x12CC, 0x200);
+                        func_80800000_chcollballcontrol(actor, ASSET_12CC_DIALOG_KICKBALL_STONY_HFP_REPLAY_WIN, 0x200);
                         break;
                     }
                 case 2:
                 case 3:
                 case 4:
-                    func_80800000_chcollballcontrol(actor, 0x12CD, 0x200);
+                    func_80800000_chcollballcontrol(actor, ASSET_12CD_DIALOG_KICKBALL_STONY_HFP_REPLAY_LOSE, 0x200);
                     comusic_playTrack(0x17);
             }
         } else {
@@ -517,11 +517,11 @@ void func_808008FC_chcollballcontrol(Actor *actor)
                     }
                 case 2:
                 case 3:
-                    func_80800000_chcollballcontrol(actor, 0x127F, 0x200);
+                    func_80800000_chcollballcontrol(actor, ASSET_127F_DIALOG_KICKBALL_STONY_HFP_LOSE, 0x200);
                     comusic_playTrack(0x17);
                     break;
                 case 4:
-                    func_80800000_chcollballcontrol(actor, 0x1280, 0x200);
+                    func_80800000_chcollballcontrol(actor, ASSET_1280_DIALOG_KICKBALL_STONY_HFP_LOSE_LAST, 0x200);
                     comusic_playTrack(0x17);
             }
         }
@@ -534,10 +534,10 @@ void func_808008FC_chcollballcontrol(Actor *actor)
                 state->unk30[i] = 0;
         }
         if (score_result != 0) {
-            text_id = 0x12D1;
+            text_id = ASSET_12D1_DIALOG_KICKBALL_STONY_HFP_MULTIPLAYER_WINNER;
             state->unk3B = score_result;
         } else {
-            text_id = 0x12D2;
+            text_id = ASSET_12D2_DIALOG_KICKBALL_STONY_HFP_MULTIPLAYER_DRAW;
         }
         comusic_playTrack(0x10);
         func_80800000_chcollballcontrol(actor, text_id, 0);
@@ -597,7 +597,7 @@ void func_80800D60_chcollballcontrol(Actor *actor, s32 show_intro, s32 mode)
 {
     if (show_intro || game_isReplayMinigame()) {
         actor->unk64_19 = 1;
-        _chintrotext_entrypoint_1(0x18b5, mode + 0xe, 0, 0);
+        _chintrotext_entrypoint_1(ASSET_18B5_DIALOG_HFP_MAP_NAMES, mode + 0xe, 0, 0);
     } else {
         actor->unk64_19 = 0;
         _chintrotext_entrypoint_2(1);
@@ -1089,7 +1089,7 @@ void func_80802264_chcollballcontrol(Actor *actor, s32 kind)
     Emitter *emitter;
 
     emitter = func_800BABB8(0, actor->position, NULL, 1.0f, D_80804E08_chcollballcontrol);
-    func_800BA670(emitter, kind == 1 ? 0x679 : 0x67A);
+    func_800BA670(emitter, kind == 1 ? ASSET_679_MODEL_KICKBALL_PIECE : ASSET_67A_MODEL_KICKBALL_2_PIECE);
     func_800BA22C(emitter, 10);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80804C74_chcollballcontrol);
 }
@@ -1415,29 +1415,29 @@ void func_80802CE0_chcollballcontrol(Actor *ball)
     }
 }
 
-ActorData D_80804F58_chcollballcontrol = {68, 417, 0x670, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80804F58_chcollballcontrol = {68, 417, ASSET_670_MODEL_KICKBALL_1, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80804FA0_chcollballcontrol = {66, 419, 0x677, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80804FA0_chcollballcontrol = {66, 419, ASSET_677_MODEL_KICKBALL_3, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{0, 6}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80804FE8_chcollballcontrol = {67, 418, 0x672, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80804FE8_chcollballcontrol = {67, 418, ASSET_672_MODEL_KICKBALL_2, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
     actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_80805030_chcollballcontrol[13] = {
     {0.0f, 0, 0},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.2f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 471, 1},
-    {1.0f, 491, 2},
-    {10000000.0f, 471, 1},
-    {1.0f, 471, 1},
-    {2.0f, 471, 1},
-    {10000000.0f, 471, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.2f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1EB_ANIM_STONY_LUNGE, 2},
+    {10000000.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {1.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {2.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
+    {10000000.0f, ASSET_1D7_ANIM_STONY_RUN, 1},
 };
 Vec3f D_80805098_chcollballcontrol = {0.0f, 0.0f, 0.0f};
 Vec3f D_808050A4_chcollballcontrol = {0.0f, 0.0f, 0.0f};
@@ -2097,7 +2097,7 @@ void func_8080486C_chcollballcontrol(Actor *kicker)
     kicker->rotation[1] = ml_normalizeAngle_f(kicker->rotation[1]);
 }
 
-ActorData D_808050CC_chcollballcontrol = {64, 415, 0x66A, 11, D_80805030_chcollballcontrol, func_80803484_chcollballcontrol,
+ActorData D_808050CC_chcollballcontrol = {64, 415, ASSET_66A_MODEL_YELLOW_STONY, 11, D_80805030_chcollballcontrol, func_80803484_chcollballcontrol,
     func_80105834, _sukickball_entrypoint_1, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808044F4_chcollballcontrol,
     NULL, 0x18, 0, func_80804420_chcollballcontrol, actor_new, {{-32768, 3}},
     func_80803420_chcollballcontrol, NULL};

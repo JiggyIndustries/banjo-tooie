@@ -8,7 +8,7 @@ void func_8080031C_chappearfx(Actor* this);
 void func_8080000C_chappearfx(Actor *arg0);
 s32 func_80800360_chappearfx(Actor* this, s32 msg, s32 arg2);
 
-AppearFxModel D_80800970_chappearfx[4] = {{2531, 0.3f}, {2529, 0.3f}, {2532, 0.3f}, {2537, 0.3f}};
+AppearFxModel D_80800970_chappearfx[4] = {{ASSET_9E3_SPRITE_ORANGE_SPARKLE, 0.3f}, {ASSET_9E1_SPRITE_GREEN_SPARKLE, 0.3f}, {ASSET_9E4_SPRITE_RED_SPARKLE, 0.3f}, {ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, 0.3f}};
 ActorData D_80800990_chappearfx = {160, 985, 0xFFFF, 1, NULL, func_80800014_chappearfx, func_80105834, func_808003A0_chappearfx,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080031C_chappearfx, NULL, 0, 0, func_8080000C_chappearfx,
     actor_new, {{-32768, 1026}}, func_80800360_chappearfx, NULL};

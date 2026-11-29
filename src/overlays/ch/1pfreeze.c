@@ -17,7 +17,7 @@ void func_80800014_ch1pfreeze(Actor* arg0);
 void func_8080000C_ch1pfreeze(Actor *arg0);
 s32 func_80800294_ch1pfreeze(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800420_ch1pfreeze = {344, 709, 0x75D, 1, NULL, func_80800054_ch1pfreeze, func_80105834, func_8080014C_ch1pfreeze,
+ActorData D_80800420_ch1pfreeze = {344, 709, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_80800054_ch1pfreeze, func_80105834, func_8080014C_ch1pfreeze,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_80800014_ch1pfreeze, func_80108ED0, 0x24, 0,
     func_8080000C_ch1pfreeze, actor_new, {{-32768, 9234}}, func_80800294_ch1pfreeze,
     NULL};

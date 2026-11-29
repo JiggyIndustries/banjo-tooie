@@ -103,38 +103,38 @@ Unk80107388Entry D_808028A8_chfactoryrobot[5] = {{1, 0}, {0, 0}, {0, 0}, {7, 0},
 Unk80107388Entry D_808028BC_chfactoryrobot[5] = {{2, 0}, {9, 0}, {9, 0}, {8, 0}, {10, 0}};
 ActorAnimation D_808028D0_chfactoryrobot[11] = {
     {0.0f, 0, 0},
-    {1.5f, 693, 257},
-    {0.567f, 694, 2},
-    {0.5f, 695, 1},
-    {0.51f, 696, 2},
-    {1.5f, 693, 257},
-    {0.5f, 695, 1},
+    {1.5f, ASSET_2B5_ANIM_TINTOP_IDLE, 257},
+    {0.567f, ASSET_2B6_ANIM_TINTOP_MOVE_ENTER, 2},
+    {0.5f, ASSET_2B7_ANIM_TINTOP_MOVE, 1},
+    {0.51f, ASSET_2B8_ANIM_TINTOP_MOVE_EXIT, 2},
+    {1.5f, ASSET_2B5_ANIM_TINTOP_IDLE, 257},
+    {0.5f, ASSET_2B7_ANIM_TINTOP_MOVE, 1},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {1.5f, 693, 1},
-    {1.5f, 693, 1},
+    {1.5f, ASSET_2B5_ANIM_TINTOP_IDLE, 1},
+    {1.5f, ASSET_2B5_ANIM_TINTOP_IDLE, 1},
 };
 ActorData D_80802928_chfactoryrobot = {
-    801, 957, 0x7E3, 1, NULL, func_80800058_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent, 0xDAC, 0,
+    801, 957, ASSET_7E3_MODEL_GI_SECURITY_CAMERA, 1, NULL, func_80800058_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent, 0xDAC, 0,
     0.0f, 0, 0, {{0, 288}}, NULL, func_80108ED0, 0, 0, func_80800024_chfactoryrobot, actor_new,
     {{-0x8000, 17424}}, func_80800360_chfactoryrobot, D_808028A8_chfactoryrobot
 };
 ActorData D_80802970_chfactoryrobot = {
-    802, 958, 0x7D1, 1, D_808028D0_chfactoryrobot, func_80800920_chfactoryrobot, func_80105834,
+    802, 958, ASSET_7D1_MODEL_TINTOP, 1, D_808028D0_chfactoryrobot, func_80800920_chfactoryrobot, func_80105834,
     func_80800FFC_chfactoryrobot, 0xDAC, 0, 1.5f, 0, 0, {{17317, 800}},
     func_80800DC4_chfactoryrobot, func_80108ED0, 64, 0, func_808007C4_chfactoryrobot, actor_new,
     {{-32734, 21535}}, func_80800E40_chfactoryrobot, D_808028BC_chfactoryrobot
 };
-ActorData D_808029B8_chfactoryrobot = {803, 959, 0x874, 1, NULL, func_80801D7C_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808029B8_chfactoryrobot = {803, 959, ASSET_874_MODEL_GI_TINTOP_TUBE, 1, NULL, func_80801D7C_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2049}}, func_8080219C_chfactoryrobot, NULL, 0x18,
     0, func_80801D08_chfactoryrobot, actor_new, {{-32760, 21526}}, func_80802240_chfactoryrobot,
     NULL};
 s16 D_80802A00_chfactoryrobot[28] = {
-    29, 2530, 27, -599, -417, 45, 300, 400, 14, 20, 20, 31, -1, 24576, 22, 4360, 34, 25,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -599, -417, 45, 300, 400, 14, 20, 20, 31, -1, 24576, 22, 4360, 34, 25,
     25, 12, 12, 21, 0, 204, 43, 281, 332, 0
 };
 s16 D_80802A38_chfactoryrobot[26] = {
-    29, 2525, 45, 150, 250, 14, 20, 20, 32, -16192, -16192, 22, 8, 34, 153, 179, 217, 230,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 45, 150, 250, 14, 20, 20, 32, -16192, -16192, 22, 8, 34, 153, 179, 217, 230,
     21, 0, 153, 43, 307, 409, 0, 0
 };
 s16 D_80802A6C_chfactoryrobot[8] = {19, 1043, 10, 332, 1, 550, 2500, 0};
@@ -1023,7 +1023,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
             arg0->unk64_20 = 0;
             arg0->unk58 = 1.0f;
             _chmrtannoy_entrypoint_0();
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x133BU, 7U, arg0->position, 0xA3U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_133B_DIALOG_MR_TANNOY_TINTOPS_FIGHT_START, 7U, arg0->position, 0xA3U);
         }
         break;
     case 6:
@@ -1207,7 +1207,7 @@ s32 func_80802470_chfactoryrobot(Actor* arg0, s32 arg1)
             temp_v0->unk64_20 = 0;
             temp_v0->unk58 = 1.0f;
             func_800FC660(0x10U);
-            _subaddiedialog_entrypoint_11(temp_v0->unk0, 0x137BU, 0x44U, temp_v0->position, 0xA3U);
+            _subaddiedialog_entrypoint_11(temp_v0->unk0, ASSET_137B_DIALOG_MR_TANNOY_TINTOPS_DEFEATED, 0x44U, temp_v0->position, 0xA3U);
         }
     }
 

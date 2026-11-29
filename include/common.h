@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "actorevents.h"
+#include "assets.h"
 
 struct UNKfunc_800DBEB0_ARG0;
 struct Unk80132ED0;

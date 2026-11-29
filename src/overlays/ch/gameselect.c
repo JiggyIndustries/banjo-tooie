@@ -361,8 +361,8 @@ S16Pair B_80808570_chgameselect[2];
 f32 B_80808578_chgameselect[3];
 s32 B_80808588_chgameselect[2];
 s16 B_80808590_chgameselect[3];
-GameSelectSlot D_80807DB0_chgameselect[8] = {0x18DE, 0x2, 0x18DE, 0x2, 0x18DE, 0x2, 0x18DF, 0x3,
-                                              0x18E0, 0x4, 0x18E1, 0x5, 0x18E2, 0x6, 0x18E3, 0x7};
+GameSelectSlot D_80807DB0_chgameselect[8] = {ASSET_18DE_DIALOG_GAME_SELECT_PLAY_MENU, 0x2, ASSET_18DE_DIALOG_GAME_SELECT_PLAY_MENU, 0x2, ASSET_18DE_DIALOG_GAME_SELECT_PLAY_MENU, 0x2, ASSET_18DF_DIALOG_GAME_SELECT_COPY_MENU, 0x3,
+                                              ASSET_18E0_DIALOG_GAME_SELECT_ERASE_MENU, 0x4, ASSET_18E1_DIALOG_GAME_SELECT_MULTIPLAYER_MENU, 0x5, ASSET_18E2_DIALOG_GAME_SELECT_SETTINGS_MENU, 0x6, ASSET_18E3_DIALOG_GAME_SELECT_REPLAY_MENU, 0x7};
 GameSelectState D_80807DD0_chgameselect[10] = {0,
                                                     0,
                                                     0,
@@ -496,14 +496,14 @@ GameSelectState D_80807DD0_chgameselect[10] = {0,
 ActorData D_80807FD8_chgameselect = {344, 1191, 0, 9, NULL, func_8080015C_chgameselect, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800440_chgameselect, NULL, 0, 0, func_8080000C_chgameselect,
     actor_new, {{-32768, 9218}}, func_80800228_chgameselect, NULL};
-ActorAnimation D_80808020_chgameselect[3] = {{0.0f, 0, 0}, {1.0f, 976, 9}, {2.6f, 980, 74}};
-ActorData D_80808038_chgameselect = {344, 1195, 0x862, 1, D_80808020_chgameselect, func_80800E24_chgameselect, func_80102EC0,
+ActorAnimation D_80808020_chgameselect[3] = {{0.0f, 0, 0}, {1.0f, ASSET_3D0_ANIM_JIGGY_CURSOR_IDLE, 9}, {2.6f, ASSET_3D4_ANIM_JIGGY_CURSOR_WIN, 74}};
+ActorData D_80808038_chgameselect = {344, 1195, ASSET_862_MODEL_CURSOR, 1, D_80808020_chgameselect, func_80800E24_chgameselect, func_80102EC0,
     func_808012E4_chgameselect, 0, 0, 0.0f, 0, 0, {{0, 1092}}, NULL, NULL, 0xD8,
     0, func_80800D74_chgameselect, actor_new, {{-32640, 18}}, func_808011B4_chgameselect,
     NULL};
-ActorAnimation D_80808080_chgameselect[5] = {{0.0f, 0, 0}, {0.0f, 859, 68}, {0.0f, 0, 0}, {3.75f, 859, 9}, {3.75f, 859, 10}};
-GameSelectPair D_808080A8_chgameselect[8] = {0x80C, 0x8, 0x80D, 0x9, 0x80E, 0xA, 0x80F, 0x2,
-                                             0x813, 0x3, 0x812, 0x4, 0x811, 0x5, 0x810, 0x6};
+ActorAnimation D_80808080_chgameselect[5] = {{0.0f, 0, 0}, {0.0f, ASSET_35B_ANIM_GAME_SELECT_ITEM_HIGHLIGHT, 68}, {0.0f, 0, 0}, {3.75f, ASSET_35B_ANIM_GAME_SELECT_ITEM_HIGHLIGHT, 9}, {3.75f, ASSET_35B_ANIM_GAME_SELECT_ITEM_HIGHLIGHT, 10}};
+GameSelectPair D_808080A8_chgameselect[8] = {ASSET_80C_MODEL_FILE_1_FRAME, 0x8, ASSET_80D_MODEL_FILE_2_FRAME, 0x9, ASSET_80E_MODEL_FILE_3_FRAME, 0xA, ASSET_80F_MODEL_FILE_CAMERA, 0x2,
+                                             ASSET_813_MODEL_FILE_WASTEBASKET, 0x3, ASSET_812_MODEL_FILE_MULTIPLAYER, 0x4, ASSET_811_MODEL_FILE_GAMESETTINGS, 0x5, ASSET_810_MODEL_FILE_REPLAYMODE, 0x6};
 ActorData D_808080C8_chgameselect = {344, 1192, 0, 1, D_80808080_chgameselect, func_80801AC4_chgameselect, func_80102EC0,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 1060}}, NULL, NULL, 0, 0, NULL, actor_new,
     {{-32640, 8194}}, func_80801BA8_chgameselect, NULL};
@@ -540,7 +540,7 @@ s16 D_808083C8_chgameselect[4] = {0, 255, 255, 0};
 s16 D_808083D0_chgameselect[4] = {255, 255, 255, 0};
 s16 D_808083D8_chgameselect[4] = {255, 255, 0, 0};
 s16 D_808083E0_chgameselect[4] = {0xAF, 0x47, 0xA3, 0x0};
-s16 D_808083E8_chgameselect[3][3] = {0x18E5, 0x0, 0x41, 0x18E6, 0x1, 0x42, 0x18E8, 0x2, 0x22};
+s16 D_808083E8_chgameselect[3][3] = {ASSET_18E5_DIALOG_REPLAY_MINIGAME_NAMES, 0x0, 0x41, ASSET_18E6_DIALOG_REPLAY_BOSS_NAMES, 0x1, 0x42, ASSET_18E8_DIALOG_REPLAY_CINEMA_NAMES, 0x2, 0x22};
 u8 D_808083FC_chgameselect[4] = {0x10, 0x6F, 0x22, 0x0};
 u8 D_80808400_chgameselect[4] = {12, 13, 16, 0};
 u8 D_80808404_chgameselect[4] = {0xC, 0x9F, 0x6F, 0x5};
@@ -550,17 +550,17 @@ u8 D_80808414_chgameselect[8] = {5, 6, 7, 8, 9, 0, 0, 0};
 u8 D_8080841C_chgameselect[8] = {0xC, 0x10, 0x13, 0x6F, 0x22, 0x0, 0x0, 0x0};
 GameSelEntry D_80808424_chgameselect[12] = {
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x3, 0xF,  0x3, -0x1, 0x18E1, 0x0,    D_80808400_chgameselect,
+    0x3, 0xF,  0x3, -0x1, ASSET_18E1_DIALOG_GAME_SELECT_MULTIPLAYER_MENU, 0x0,    D_80808400_chgameselect,
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x4, 0x14, 0x8, -0x1, 0x18F5, 0x0,    D_80808408_chgameselect,
+    0x4, 0x14, 0x8, -0x1, ASSET_18F5_DIALOG_MULTIPLAYER_GAME_LENGTHS, 0x0,    D_80808408_chgameselect,
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x5, 0x0,  0xA, 0xA,  0x18F1, 0x18F1, D_80808414_chgameselect,
+    0x5, 0x0,  0xA, 0xA,  ASSET_18F1_DIALOG_MULTIPLAYER_EGG_TYPES, ASSET_18F1_DIALOG_MULTIPLAYER_EGG_TYPES, D_80808414_chgameselect,
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x4, 0x0,  0x8, -0x1, 0x18F5, 0x0,    D_80808408_chgameselect,
-    0x4, 0xA,  0x8, -0x1, 0x18F5, 0x0,    D_80808408_chgameselect};
+    0x4, 0x0,  0x8, -0x1, ASSET_18F5_DIALOG_MULTIPLAYER_GAME_LENGTHS, 0x0,    D_80808408_chgameselect,
+    0x4, 0xA,  0x8, -0x1, ASSET_18F5_DIALOG_MULTIPLAYER_GAME_LENGTHS, 0x0,    D_80808408_chgameselect};
 ActorData D_808084B4_chgameselect = {344, 1206, 0xFFFF, 1, NULL, func_80806D98_chgameselect, func_80102EC0, func_80806FAC_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80807030_chgameselect, NULL, 0x28, 0, func_80806C54_chgameselect,
     actor_new, {{-32768, 8194}}, func_808070C0_chgameselect, NULL};
@@ -1495,17 +1495,17 @@ void func_80802248_chgameselect(Actor *actor)
             string_setNull(GAMESELECTTEXT_DATA(actor)->unk1C);
             unk_3 = actor->unk79_4 + 1;
             if (func_80803738_chgameselect(actor->unk79_4, &unk_1, &unk_2)) {
-                func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unkC, 0x18F3, 1, 1, &unk_3);
+                func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unkC, ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT, 1, 1, &unk_3);
                 time_to_string(GAMESELECTTEXT_DATA(actor)->unkC, unk_1);
                 string_concatChar(GAMESELECTTEXT_DATA(actor)->unkC, 0x2C);
                 unk_3 = unk_2;
                 if (unk_2 == 1) {
-                    func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unk1C, 0x18F3, 3, 1, &unk_3);
+                    func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unk1C, ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT, 3, 1, &unk_3);
                 } else {
-                    func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unk1C, 0x18F3, 2, 1, &unk_3);
+                    func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unk1C, ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT, 2, 1, &unk_3);
                 }
             } else {
-                func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unkC, 0x18F3, 0, 1, &unk_3);
+                func_80803E94_chgameselect(GAMESELECTTEXT_DATA(actor)->unkC, ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT, 0, 1, &unk_3);
             }
             _gczoombox_entrypoint_32(GAMESELECTTEXT_DATA(actor)->unk10);
             if (*GAMESELECTTEXT_DATA(actor)->unk1C) {
@@ -3181,7 +3181,7 @@ void func_80805BFC_chgameselect(Actor *actor, s32 selected)
                                        -1, -1, _gcfrontend_entrypoint_14(first + i));
         }
     }
-    func_80802E38_chgameselect(GAMESELECT_DATA(actor)->unk18, 0x18E4, selected, 0);
+    func_80802E38_chgameselect(GAMESELECT_DATA(actor)->unk18, ASSET_18E4_DIALOG_MULTIPLAYER_GAME_NAMES, selected, 0);
     func_808026C8_chgameselect(GAMESELECT_DATA(actor)->unk14, 4);
     GAMESELECT_DATA(actor)->unk0 = 2;
 }
@@ -3222,7 +3222,7 @@ void func_80805CD8_chgameselect(Actor *actor, s32 selected)
     value = func_80805ECC_chgameselect(actor, 3);
     func_80802DB4_chgameselect(GAMESELECT_DATA(actor)->unk18, 3, value + 0x1B, has_extra ? 0x27 : -1, -1,
                                D_80808404_chgameselect[3]);
-    func_80802E38_chgameselect(GAMESELECT_DATA(actor)->unk18, 0x18F4, selected, 4);
+    func_80802E38_chgameselect(GAMESELECT_DATA(actor)->unk18, ASSET_18F4_DIALOG_MULTIPLAYER_OPTIONS_SUMMARY, selected, 4);
     func_808026C8_chgameselect(GAMESELECT_DATA(actor)->unk14, 6);
     GAMESELECT_DATA(actor)->unk0 = 3;
     func_80802D04_chgameselect(GAMESELECT_DATA(actor)->unk18, 1);
@@ -3331,7 +3331,7 @@ void func_80806068_chgameselect(Actor *actor, s32 kind, s32 value)
 
 void func_808061A8_chgameselect(Actor *actor)
 {
-    func_80802AD4_chgameselect(GAMESELECT_DATA(actor)->unk18, 0x18EF,
+    func_80802AD4_chgameselect(GAMESELECT_DATA(actor)->unk18, ASSET_18EF_DIALOG_MULTIPLAYER_CHARACTER_NAMES,
                                _gcstatusDll_entrypoint_10(), 0, 0);
     func_80802D04_chgameselect(GAMESELECT_DATA(actor)->unk18, 1);
     func_808026C8_chgameselect(GAMESELECT_DATA(actor)->unk14, 7);
@@ -3413,7 +3413,7 @@ void func_80806408_chgameselect(Actor *actor)
                                        unk_0, _gcfrontend_entrypoint_14(first + i));
         }
     }
-    func_808032CC_chgameselect(GAMESELECT_DATA(actor)->unk18, 0x18E4, 0, 0);
+    func_808032CC_chgameselect(GAMESELECT_DATA(actor)->unk18, ASSET_18E4_DIALOG_MULTIPLAYER_GAME_NAMES, 0, 0);
     func_808026C8_chgameselect(GAMESELECT_DATA(actor)->unk14, 5);
     GAMESELECT_DATA(actor)->unk0 = 8;
 }
@@ -3505,13 +3505,13 @@ void func_80806744_chgameselect(Actor *actor)
     s32 unk_1;
 
     unk_0 = func_800AA0C4() + 1;
-    B_80808550_chgameselect[0].a = 0x18F2;
+    B_80808550_chgameselect[0].a = ASSET_18F2_DIALOG_MULTIPLAYER_NEXT_GAME;
     if (func_800AA0D0() == (unk_0 + 1)) {
         B_80808550_chgameselect[0].b = 0x27;
     } else {
         B_80808550_chgameselect[0].b = unk_0;
     }
-    B_80808550_chgameselect[1].a = 0x18E4;
+    B_80808550_chgameselect[1].a = ASSET_18E4_DIALOG_MULTIPLAYER_GAME_NAMES;
     unk_1 = func_800AA120();
     B_80808550_chgameselect[1].b = unk_1 - _gcfrontend_entrypoint_5(3);
     func_80803F90_chgameselect(actor->unk50p, 2, B_80808550_chgameselect);
@@ -3531,10 +3531,10 @@ void func_80806800_chgameselect(Actor *actor, s32 *param_1)
 void func_80806834_chgameselect(Actor *actor)
 {
 
-    func_80802AD4_chgameselect(GAMESELECT_DATA(actor)->unk18, 0x18F0, 5, 1, 4);
+    func_80802AD4_chgameselect(GAMESELECT_DATA(actor)->unk18, ASSET_18F0_DIALOG_MULTIPLAYER_GAME_TYPES, 5, 1, 4);
     func_80802D04_chgameselect(GAMESELECT_DATA(actor)->unk18, 1);
     func_808026C8_chgameselect(GAMESELECT_DATA(actor)->unk14, 9);
-    func_80802640_chgameselect(GAMESELECT_DATA(actor)->unkC, 0x18F0, 0);
+    func_80802640_chgameselect(GAMESELECT_DATA(actor)->unkC, ASSET_18F0_DIALOG_MULTIPLAYER_GAME_TYPES, 0);
     GAMESELECT_DATA(actor)->unk0 = 6;
     GAMESELECT_DATA(actor)->unk4 = -1;
 }
@@ -3815,7 +3815,7 @@ void func_8080714C_chgameselect(Actor *actor, s16 (*get_score)(s32), s32 param_2
         if (param_5 && !actor->unk64_19) {
             func_800AA220(ids[i] - 1, B_80808560_chgameselect[2]);
         }
-        func_80803E94_chgameselect(data->unk10[i], 0x18F3,
+        func_80803E94_chgameselect(data->unk10[i], ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT,
                                    (B_80808560_chgameselect[param_2] == 1) ? param_4
                                                                                       : param_3,
                                    3, B_80808560_chgameselect);
@@ -3840,10 +3840,10 @@ void func_808073AC_chgameselect(Actor *actor)
     } else {
         func_8080714C_chgameselect(actor, func_800AA180, 2, 0x20, 0x21, 1, 0);
     }
-    B_80808570_chgameselect[0].a = 0x18E4;
+    B_80808570_chgameselect[0].a = ASSET_18E4_DIALOG_MULTIPLAYER_GAME_NAMES;
     unk_1 = func_800AA148();
     B_80808570_chgameselect[0].b = unk_1 - _gcfrontend_entrypoint_5(3);
-    B_80808570_chgameselect[1].a = 0x18F3;
+    B_80808570_chgameselect[1].a = ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT;
     B_80808570_chgameselect[1].b = 0x14;
     func_80803F90_chgameselect(data->unk20, 2, B_80808570_chgameselect);
     func_80802730_chgameselect(unk_0, data->unk20);
@@ -3858,13 +3858,13 @@ void func_808074C8_chgameselect(Actor *actor)
     unk_0 = GAMESELECT_DATA(actorList_getFromMarker(actor->unk3C))->unk14;
     func_8080714C_chgameselect(actor, func_800AA16C, 1, 0x1E, 0x1F, 0, 1);
     if (func_800AA240()) {
-        func_80802640_chgameselect(unk_0, 0x18F3, 0);
+        func_80802640_chgameselect(unk_0, ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT, 0);
         func_808026C8_chgameselect(unk_0, 0x16);
     } else {
         data = actor_getAdditionalMem(actor, 0);
         B_80808588_chgameselect[0] = func_800AA0C4() + 1;
         B_80808588_chgameselect[1] = func_800AA0D0();
-        func_80803E94_chgameselect(data->unk20, 0x18F3, 0x15, 2,
+        func_80803E94_chgameselect(data->unk20, ASSET_18F3_DIALOG_GAME_FILE_AND_STANDINGS_TEXT, 0x15, 2,
                                    B_80808588_chgameselect);
         func_80802640_chgameselect(unk_0, 0, 0);
         func_80802730_chgameselect(unk_0, data->unk20);

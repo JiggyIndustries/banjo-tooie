@@ -13,22 +13,22 @@ void func_80800688_chjiggytemple(Actor* this, GraphicsBuffers *gfx);
 s32 func_808007F4_chjiggytemple(Actor* this, s32 msg, s32 arg2);
 void func_800B5450_raw(s32);
 
-ActorAnimation D_808008B0_chjiggytemple[3] = {{0.0f, 0, 0}, {16.79f, 0x4C9, 0}, {16.79f, 0x4C9, 0}};
-ActorData D_808008C8_chjiggytemple = {344, 486, 0x937, 1, D_808008B0_chjiggytemple, func_80800034_chjiggytemple, func_80102EC0,
+ActorAnimation D_808008B0_chjiggytemple[3] = {{0.0f, 0, 0}, {16.79f, ASSET_4C9_ANIM_JIGGYWIGGY_DISCIPLE_IDLE, 0}, {16.79f, ASSET_4C9_ANIM_JIGGYWIGGY_DISCIPLE_IDLE, 0}};
+ActorData D_808008C8_chjiggytemple = {344, 486, ASSET_937_MODEL_DISCIPLE_JIGGYWIGGY, 1, D_808008B0_chjiggytemple, func_80800034_chjiggytemple, func_80102EC0,
     actor_draw, 0x3E8, 0, 0.0f, 0, 0, {{0, 296}}, func_808000A8_chjiggytemple,
     NULL, 0, 0, NULL, actor_new, {{-32768, 9218}}, func_808000B0_chjiggytemple,
     NULL};
-subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {FLAG_3ED_DIALOG_IOH_JIGGYWIGGY_DISCIPLE, 300, 0x1505, 0x1506, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
-ActorData D_8080092C_chjiggytemple = {172, 487, 0x968, 1, NULL, _chdoor_update, func_80102EC0, actor_draw, 0,
+subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {FLAG_3ED_DIALOG_IOH_JIGGYWIGGY_DISCIPLE, 300, ASSET_1505_DIALOG_JIGGYWIGGY_DISCIPLE_FIRST_MEET, ASSET_1506_DIALOG_JIGGYWIGGY_DISCIPLE_REPEAT, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
+ActorData D_8080092C_chjiggytemple = {172, 487, ASSET_968_MODEL_IOH_JIGGYWIGGY_TEMPLE_DOOR, 1, NULL, _chdoor_update, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, actor_new,
     {{-32768, 9218}}, func_80800438_chjiggytemple, NULL};
-ActorData D_80800974_chjiggytemple = {344, 1202, 0x81B, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
+ActorData D_80800974_chjiggytemple = {344, 1202, ASSET_81B_MODEL_BEAM, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
     0, 0x4E20, 0.0f, 0, 0, {{2, 1024}}, func_80800784_chjiggytemple, NULL, 0, 0,
     NULL, actor_new, {{-32768, 1026}}, func_808007F4_chjiggytemple, NULL};
 s16 D_808009BC_chjiggytemple[10] = {19, 1651, 32, 2, 22, 13000, 10, 217, 0, 0};
 s16 D_808009D0_chjiggytemple[8] = {19, 1193, 22, 24000, 10, 256, 0, 0};
 s16 D_808009E0_chjiggytemple[34] = {
-    29, 2533, 27, -200, -300, 45, 700, 1200, 11, 130, 190, 50, 0, 22, 514, 36, 51, 89, 21, 0, 76,
+    29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 27, -200, -300, 45, 700, 1200, 11, 130, 190, 50, 0, 22, 514, 36, 51, 89, 21, 0, 76,
     30, 100, 100, 42, 0, 25, 128, 192, 4, 76, 7, 2, 0
 };
 f32 D_80800A24_chjiggytemple[3] = {0.0f, -3.3e+02f, 0.0f};
@@ -68,28 +68,28 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             textId = 0;
             switch (*(s16*)&arg2) {
-                case 0x1505:
-                case 0x1506:
+                case ASSET_1505_DIALOG_JIGGYWIGGY_DISCIPLE_FIRST_MEET:
+                case ASSET_1506_DIALOG_JIGGYWIGGY_DISCIPLE_REPEAT:
                     switch (_sujiggy_entrypoint_17()) {
                         case -1:
-                            textId = 0x1509;
+                            textId = ASSET_1509_DIALOG_JIGGYWIGGY_DISCIPLE_ALL_CHALLENGES_DONE;
                             break;
 
                         case 0:
                             if (_sujiggy_entrypoint_16() == 1) {
-                                textId = 0x154A;
+                                textId = ASSET_154A_DIALOG_JIGGYWIGGY_DISCIPLE_NOT_ENOUGH_JIGGIES_1_MORE;
                             } else {
-                                textId = 0x1508;
+                                textId = ASSET_1508_DIALOG_JIGGYWIGGY_DISCIPLE_NOT_ENOUGH_JIGGIES;
                             }
                             break;
 
                         case 1:
-                            textId = 0x1507;
+                            textId = ASSET_1507_DIALOG_JIGGYWIGGY_DISCIPLE_ENOUGH_JIGGIES;
                             break;
                     }
                     break;
 
-                case 0x1507:
+                case ASSET_1507_DIALOG_JIGGYWIGGY_DISCIPLE_ENOUGH_JIGGIES:
                     if (!flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN)) {
                         flag_setValueTrue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN);
                         _capod_entrypoint_14();

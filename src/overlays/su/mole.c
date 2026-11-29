@@ -311,7 +311,7 @@ s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         case 4:
             if (arg3[(s32)arg0->unk54].titleToShow > 0)
             {
-                _chintrotext_entrypoint_1(0x18BB, arg3[(s32)arg0->unk54].titleToShow - 1, 0, 1);
+                _chintrotext_entrypoint_1(ASSET_18BB_DIALOG_MOVE_TITLES, arg3[(s32)arg0->unk54].titleToShow - 1, 0, 1);
             }
             break;
         case 5:
@@ -484,17 +484,17 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 }
                 break;
             case 16:
-                sumole_entrypoint_17(arg0, 0xDB6, -1, 0);
+                sumole_entrypoint_17(arg0, ASSET_DB6_DIALOG_JAMJARS_MEET, -1, 0);
                 return;
             case 19:
-                sumole_entrypoint_17(arg0, 0xDBE, -1, 0);
+                sumole_entrypoint_17(arg0, ASSET_DBE_DIALOG_JAMJARS_FIRST_LESSON_INTRO, -1, 0);
                 return;
             // Unreached: only state 4 leads here, and nothing sets state 4.
             case 5:
-                sumole_entrypoint_17(arg0, 0xD6C, -1, 0);
+                sumole_entrypoint_17(arg0, ASSET_D6C_DIALOG_JAMJARS_LEARN_MOVE_QUESTION, -1, 0);
                 return;
             case 6:
-                sumole_entrypoint_17(arg0, 0xD6D, -1, 0);
+                sumole_entrypoint_17(arg0, ASSET_D6D_DIALOG_JAMJARS_PLAYER_DECLINED, -1, 0);
                 return;
             case 14:
                 if (sumole_entrypoint_10(arg0, -1) != 0) {
@@ -506,7 +506,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 sumole_entrypoint_17(arg0, arg1[(s32)arg0->unk54].CannotAffordDialog, -1, 0);
                 return;
             case 9:
-                sumole_entrypoint_17(arg0, 0xD6E, -1, 0);
+                sumole_entrypoint_17(arg0, ASSET_D6E_DIALOG_JAMJARS_VISIT_END, -1, 0);
                 return;
             case 18:
                 sumole_entrypoint_11(arg0);
@@ -520,7 +520,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 break;
             case 17:
                 func_8008FBE0(1U);
-                sumole_entrypoint_17(arg0, 0xDB7, -1, 0);
+                sumole_entrypoint_17(arg0, ASSET_DB7_DIALOG_JAMJARS_HEALTH_REFILL, -1, 0);
                 return;
             case 20:
                 var_v1 = activePlayer_getCurrentHealth();
@@ -675,7 +675,7 @@ s32 sumole_entrypoint_15(Actor* arg0, s32 arg1, s32 arg2)
     s16 var_a1;
     s16 sp1E;
 
-    var_a1 = rand_iBounded(0xD7B, 0xD7D);
+    var_a1 = rand_iBounded(ASSET_D7B_DIALOG_JAMJARS_REFUSE_TRANSFORMED_1, ASSET_D7C_DIALOG_JAMJARS_REFUSE_TRANSFORMED_2 + 1);
     switch (arg1)
     {
         case ALLOW_BANJO: //Banjo Moves
@@ -683,7 +683,7 @@ s32 sumole_entrypoint_15(Actor* arg0, s32 arg1, s32 arg2)
             if (func_8010D278() == TRANSFORM_B_KAZOOIE)
             {
                 //Randomize kazooie Refusal message to use for Banjo Move
-                var_a1 = rand_iBounded(0xD71, 0xD73);
+                var_a1 = rand_iBounded(ASSET_D71_DIALOG_JAMJARS_REFUSE_BANJO_MOVE_AS_KAZOOIE_1, ASSET_D72_DIALOG_JAMJARS_REFUSE_BANJO_MOVE_AS_KAZOOIE_2 + 1);
             }
             else
             {
@@ -691,7 +691,7 @@ s32 sumole_entrypoint_15(Actor* arg0, s32 arg1, s32 arg2)
                 if (func_8010D278() == TRANSFORM_1_BK)
                 {
                     //Randomize message saying to get rid of kazooie
-                    var_a1 = rand_iBounded(0xD6F, 0xD71);
+                    var_a1 = rand_iBounded(ASSET_D6F_DIALOG_JAMJARS_REFUSE_BANJO_MOVE_WITH_KAZOOIE_1, ASSET_D70_DIALOG_JAMJARS_REFUSE_BANJO_MOVE_WITH_KAZOOIE_2 + 1);
                 }
             }
             break;
@@ -700,7 +700,7 @@ s32 sumole_entrypoint_15(Actor* arg0, s32 arg1, s32 arg2)
             if (func_8010D278() == TRANSFORM_A_BANJO)
             {
                 //Randomize Banjo Refusal message to use for Kazooie Move
-                var_a1 = rand_iBounded(0xD73, 0xD75);
+                var_a1 = rand_iBounded(ASSET_D73_DIALOG_JAMJARS_REFUSE_KAZOOIE_MOVE_AS_BANJO_1, ASSET_D74_DIALOG_JAMJARS_REFUSE_KAZOOIE_MOVE_AS_BANJO_2 + 1);
             }
             else
             {
@@ -708,7 +708,7 @@ s32 sumole_entrypoint_15(Actor* arg0, s32 arg1, s32 arg2)
                 if (func_8010D278() == TRANSFORM_1_BK)
                 {
                     //Randomize message saying to get rid of Banjo
-                    var_a1 = rand_iBounded(0xD75, 0xD77);
+                    var_a1 = rand_iBounded(ASSET_D75_DIALOG_JAMJARS_REFUSE_KAZOOIE_MOVE_WITH_BANJO_1, ASSET_D76_DIALOG_JAMJARS_REFUSE_KAZOOIE_MOVE_WITH_BANJO_2 + 1);
                 }
             }
             break;
@@ -717,7 +717,7 @@ s32 sumole_entrypoint_15(Actor* arg0, s32 arg1, s32 arg2)
             if (func_8010D278() == TRANSFORM_B_KAZOOIE)
             {
                 //Randomize Kazooie Refusal message to use for BK Move
-                var_a1 = rand_iBounded(0xD79, 0xD7B);
+                var_a1 = rand_iBounded(ASSET_D79_DIALOG_JAMJARS_REFUSE_BK_MOVE_AS_KAZOOIE_1, ASSET_D7A_DIALOG_JAMJARS_REFUSE_BK_MOVE_AS_KAZOOIE_2 + 1);
             }
             else
             {
@@ -725,7 +725,7 @@ s32 sumole_entrypoint_15(Actor* arg0, s32 arg1, s32 arg2)
                 if (func_8010D278() == TRANSFORM_A_BANJO)
                 {
                     //Randomize Banjo Refusal message to use for BK Move
-                    var_a1 = rand_iBounded(0xD77, 0xD79);
+                    var_a1 = rand_iBounded(ASSET_D77_DIALOG_JAMJARS_REFUSE_BK_MOVE_AS_BANJO_1, ASSET_D78_DIALOG_JAMJARS_REFUSE_BK_MOVE_AS_BANJO_2 + 1);
                 }
             }
             break;
@@ -1047,6 +1047,6 @@ void sumole_entrypoint_21(Unk80132ED0* arg0, s32 arg1)
     func_80108944(sp20, sp24);
     if (arg1 != 0)
     {
-        func_80103140(sp20, 0x629U, sp24->unk0->unk16);
+        func_80103140(sp20, ASSET_629_MODEL_MOLEHILL, sp24->unk0->unk16);
     }
 }

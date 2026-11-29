@@ -4,10 +4,10 @@ void func_80800140_chstoneballcoach(Actor* arg0);
 void func_8080035C_chstoneballcoach(Actor* arg0);
 s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_808003A0_chstoneballcoach[3] = {{0.0f, 0, 0}, {4.0f, 123, 0}, {4.0f, 123, 0}};
+ActorAnimation D_808003A0_chstoneballcoach[3] = {{0.0f, 0, 0}, {4.0f, ASSET_7B_ANIM_FRIENDLY_STONY_IDLE, 0}, {4.0f, ASSET_7B_ANIM_FRIENDLY_STONY_IDLE, 0}};
 f32 D_808003B8_chstoneballcoach[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
 f32 D_808003C8_chstoneballcoach[3] = {-1.2e+03f, -3.5e+02f, -3.5e+02f};
-ActorData D_808003D4_chstoneballcoach = {599, 371, 0x676, 1, D_808003A0_chstoneballcoach, func_80800140_chstoneballcoach,
+ActorData D_808003D4_chstoneballcoach = {599, 371, ASSET_676_MODEL_FRIENDLY_STONY, 1, D_808003A0_chstoneballcoach, func_80800140_chstoneballcoach,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_8080035C_chstoneballcoach,
     actor_new, {{-32768, 2}}, func_80800000_chstoneballcoach, NULL};
 
@@ -63,7 +63,7 @@ void func_80800140_chstoneballcoach(Actor* arg0)
         if (activePlayer_includedInTransformMask(0x80)) {
             if (func_8010CAC0(D_808003C8_chstoneballcoach, 0x96)) {
                 if (!flag_getAndSetValue(FLAG_428_DIALOG_MT_MAYAN_KICKBALL_TRAINING_AREA, 1)) {
-                    func_80800090_chstoneballcoach(arg0, 0xF23, 6);
+                    func_80800090_chstoneballcoach(arg0, ASSET_F23_DIALOG_KICKBALL_COACH_TRAINING_AREA, 6);
                 }
             } else if (func_8010CAC0(arg0->position, 200) && func_8008FA60(0x80, 0)) {
                 arg = 6;

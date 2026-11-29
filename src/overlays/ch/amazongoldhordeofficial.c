@@ -43,19 +43,19 @@ f32 D_808011C0_chamazongoldhordeofficial[4] = {2.3e+02f, 1.5e+02f, 1e+02f, 1e+02
 s16 D_808011D0_chamazongoldhordeofficial[8] = {19, 1212, 13, 217, 294, 22, 15000, 0};
 ActorAnimation D_808011E0_chamazongoldhordeofficial[12] = {
     {0.0f, 0, 0},
-    {0.6f, 436, 1},
-    {0.6f, 436, 1},
-    {0.6f, 436, 1},
-    {7.0f, 437, 2},
-    {0.6f, 436, 1},
-    {3.0f, 438, 1},
-    {6.1f, 995, 1},
-    {0.7f, 470, 1},
-    {6.1f, 995, 1},
-    {6.1f, 995, 1},
-    {6.1f, 995, 1},
+    {0.6f, ASSET_1B4_ANIM_CHIEF_BLOATAZIN_WALK, 1},
+    {0.6f, ASSET_1B4_ANIM_CHIEF_BLOATAZIN_WALK, 1},
+    {0.6f, ASSET_1B4_ANIM_CHIEF_BLOATAZIN_WALK, 1},
+    {7.0f, ASSET_1B5_ANIM_CHIEF_BLOATAZIN_UNKNOWN, 2},
+    {0.6f, ASSET_1B4_ANIM_CHIEF_BLOATAZIN_WALK, 1},
+    {3.0f, ASSET_1B6_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
+    {6.1f, ASSET_3E3_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
+    {0.7f, ASSET_1D6_ANIM_CHIEF_BLOATAZIN_UNKNOWN, 1},
+    {6.1f, ASSET_3E3_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
+    {6.1f, ASSET_3E3_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
+    {6.1f, ASSET_3E3_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
 };
-ActorData D_80801240_chamazongoldhordeofficial = {350, 277, 0x66B, 2, D_808011E0_chamazongoldhordeofficial, func_80800150_chamazongoldhordeofficial,
+ActorData D_80801240_chamazongoldhordeofficial = {350, 277, ASSET_66B_MODEL_CHIEF_BLOATAZIN, 2, D_808011E0_chamazongoldhordeofficial, func_80800150_chamazongoldhordeofficial,
     func_80105834, actor_draw, 0, 0, 2.0f, 0, 0, {{0, 352}}, func_80800630_chamazongoldhordeofficial,
     NULL, 0x84, 0, func_8080000C_chamazongoldhordeofficial, actor_new, {{-32768,
     130}}, func_808006F8_chamazongoldhordeofficial, NULL};
@@ -65,10 +65,10 @@ f32 D_808012A0_chamazongoldhordeofficial[7] = {0.3f, 0.368f, 0.444f, 0.52f, 0.6f
 f32 D_808012BC_chamazongoldhordeofficial[5] = {0.365f, 0.45f, 0.535f, 0.62f, -1.0f};
 s16 D_808012D0_chamazongoldhordeofficial[6] = {4, 5, 4, 5, 4, 5};
 f32 D_808012DC_chamazongoldhordeofficial[6] = {0.33f, 0.4f, 0.478f, 0.55f, 0.63f, 0.7f};
-s16 D_808012F4_chamazongoldhordeofficial[4] = {1626, 1627, 1628, -1};
+s16 D_808012F4_chamazongoldhordeofficial[4] = {ASSET_65A_MODEL_CHIEF_BLOATAZIN_PARTICLE_1, ASSET_65B_MODEL_CHIEF_BLOATAZIN_PARTICLE_2, ASSET_65C_MODEL_CHIEF_BLOATAZIN_PARTICLE_3, -1};
 s16 D_808012FC_chamazongoldhordeofficial[20] = {528, 27, -2100, -2100, 42, 768, 768, 768, 768, 21, 2, 2, 7, 2, 5, 0, 4, 153, 0, 0};
-subaddiedialog_UnkStruct0 D_80801324_chamazongoldhordeofficial = {0, 500, 0, 0xF2F, 513, 0xF58, 0, 49, 0, 12, 0, 0, 7};
-subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {FLAG_05A_MT_GOLD_RELIC_RETURNED, 500, 0, 0xF2E, 513, 0x1208, 0, 49, 0, 12, 0, 0, 0};
+subaddiedialog_UnkStruct0 D_80801324_chamazongoldhordeofficial = {0, 500, 0, ASSET_F2F_DIALOG_CHIEF_BLOATAZIN_REMINDER, 513, ASSET_F58_DIALOG_CHIEF_BLOATAZIN_REFUSE, 0, 49, 0, 12, 0, 0, 7};
+subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {FLAG_05A_MT_GOLD_RELIC_RETURNED, 500, 0, ASSET_F2E_DIALOG_CHIEF_BLOATAZIN_THANKS_AGAIN, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 49, 0, 12, 0, 0, 0};
 f32 D_8080135C_chamazongoldhordeofficial[3] = {0.42f, 0.92f, -1.0f};
 f32 D_80801368_chamazongoldhordeofficial[6] = {0.2f, 0.34f, 0.48f, 0.64f, 0.8f, -1.0f};
 s16 D_80801380_chamazongoldhordeofficial[8] = {19, 1554, 13, 268, 294, 0, 0, 0};
@@ -201,7 +201,7 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
             ml_vec3f_add(pos2, arg0->position);
             func_80090768(pos2);
             flag_setValueTrue(FLAG_05A_MT_GOLD_RELIC_RETURNED);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xF2D, 0xE, arg0->position, 0x31);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F2D_DIALOG_CHIEF_BLOATAZIN_RELIC_RETURNED, 0xE, arg0->position, 0x31);
             func_80102424(arg0, 6);
         }
         break;
@@ -267,7 +267,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             if (!flag_getValue(FLAG_59C_MT_TREASURE_CHAMBER_OPEN_TOP) && !_glcutDll_entrypoint_20())
             {
                 _susubgame_entrypoint_5(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 3, 1, 0x2000);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF59, 0xE, arg0->position, 0x31);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F59_DIALOG_CHIEF_BLOATAZIN_OPEN_OTHER_ENTRANCE, 0xE, arg0->position, 0x31);
             }
         }
         else if (func_80800C18_chamazongoldhordeofficial() && activePlayer_getTransformation() == TRANSFORM_1_BK)
@@ -296,7 +296,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
         func_800904C8(0x8D);
         if (arg0->unk70_10 == 9)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xF0D, 0xE, arg0->position, 0x31);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F0D_DIALOG_CHIEF_BLOATAZIN_FIRST_MEET, 0xE, arg0->position, 0x31);
             return TRUE;
         }
         func_80102424(arg0, 0xB);
@@ -358,18 +358,18 @@ void func_80800CD8_chamazongoldhordeofficial(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0xF2D:
+    case ASSET_F2D_DIALOG_CHIEF_BLOATAZIN_RELIC_RETURNED:
         _susubgame_entrypoint_4(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game);
         collectable_spawnItem(JIGGY_5_MT_TREASURE_CHAMBER, TYPE_1_JIGGY, NULL, 1, NULL);
         _capod_entrypoint_13(arg0->unk0, NULL, 4, 0x2830);
         break;
-    case 0xF0D:
-    case 0xF59:
+    case ASSET_F0D_DIALOG_CHIEF_BLOATAZIN_FIRST_MEET:
+    case ASSET_F59_DIALOG_CHIEF_BLOATAZIN_OPEN_OTHER_ENTRANCE:
         _susubgame_entrypoint_4(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game);
         flag_setValueTrue(FLAG_59C_MT_TREASURE_CHAMBER_OPEN_TOP);
         _glcutDll_entrypoint_6(0xB8, 0xD);
         break;
-    case 0xF2E:
+    case ASSET_F2E_DIALOG_CHIEF_BLOATAZIN_THANKS_AGAIN:
         break;
     default:
         func_80800E18_chamazongoldhordeofficial(arg0);

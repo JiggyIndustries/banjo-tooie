@@ -132,7 +132,7 @@ void func_8080027C_bscarry(PlayerState* self)
 void func_8080029C_bscarry(PlayerState* self)
 {
     func_80800208_bscarry(self);
-    baanim_playForDuration_loopSmooth(self, 0x28, 0.8f);
+    baanim_playForDuration_loopSmooth(self, ASSET_28_ANIM_BSCARRY_WALK_SLOW, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     func_8008C9F0(self, 30.0f, 60.0f, 1.8f, 1.2f);
 }
@@ -173,7 +173,7 @@ void func_808003D8_bscarry(PlayerState* self)
 
 void func_808003F8_bscarry(PlayerState* self) {
     func_80800208_bscarry(self);
-    baanim_playForDuration_loopSmooth(self, 0x72, 1.2f);
+    baanim_playForDuration_loopSmooth(self, ASSET_72_ANIM_BSCARRY_IDLE, 1.2f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
@@ -213,7 +213,7 @@ void func_80800500_bscarry(PlayerState* self)
 void func_80800520_bscarry(PlayerState* self)
 {
     func_80800208_bscarry(self);
-    baanim_playForDuration_loopSmooth(self, 0x73, 0.8f);
+    baanim_playForDuration_loopSmooth(self, ASSET_73_ANIM_BSCARRY_WALK, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     func_8008C9F0(self, 60.0f, 300.0f, 0.84f, 0.4f);
 }

@@ -44,18 +44,18 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2);
 
 ActorAnimation D_80801560_cheel[13] = {
     {0.0f, 0, 0},
-    {0.65f, 382, 0},
-    {0.65f, 382, 0},
-    {0.65f, 381, 0},
-    {0.65f, 381, 0},
-    {0.65f, 382, 0},
-    {0.65f, 382, 0},
-    {0.65f, 382, 0},
-    {0.4f, 0x4AB, 2},
-    {0.75f, 0x4AC, 2},
-    {0.75f, 0x4AC, 132},
-    {0.65f, 382, 0},
-    {0.65f, 382, 0},
+    {0.65f, ASSET_17E_ANIM_EEL_SWIM, 0},
+    {0.65f, ASSET_17E_ANIM_EEL_SWIM, 0},
+    {0.65f, ASSET_17D_ANIM_EEL_CHASE, 0},
+    {0.65f, ASSET_17D_ANIM_EEL_CHASE, 0},
+    {0.65f, ASSET_17E_ANIM_EEL_SWIM, 0},
+    {0.65f, ASSET_17E_ANIM_EEL_SWIM, 0},
+    {0.65f, ASSET_17E_ANIM_EEL_SWIM, 0},
+    {0.4f, ASSET_4AB_ANIM_EEL_DIE, 2},
+    {0.75f, ASSET_4AC_ANIM_EEL_DEAD, 2},
+    {0.75f, ASSET_4AC_ANIM_EEL_DEAD, 132},
+    {0.65f, ASSET_17E_ANIM_EEL_SWIM, 0},
+    {0.65f, ASSET_17E_ANIM_EEL_SWIM, 0},
 };
 Unk80107388Entry D_808015C8_cheel[5] = {{1, 0}, {10, 0}, {10, 0}, {11, 0}, {12, 0}};
 s16 D_808015DC_cheel[12] = {19, 1326, 13, 307, 358, 1, 500, 2000, 22, 18000, 0, 0};
@@ -66,7 +66,7 @@ s16 D_80801608_cheel[24] = {
 };
 f32 D_80801638_cheel[3] = {0.0f, 200.0f, 0.0f};
 ActorData D_80801644_cheel = {
-    739, 798, 0x6CB, 1, D_80801560_cheel, func_8080031C_cheel, func_80105834, actor_drawWithPreDrawEvent, 0x1D4C,
+    739, 798, ASSET_6CB_MODEL_EEL, 1, D_80801560_cheel, func_8080031C_cheel, func_80105834, actor_drawWithPreDrawEvent, 0x1D4C,
     0, 0.0f, 0, 0, {{1, 105}}, func_80800128_cheel, func_80108ED0, 224, 0, func_808000B4_cheel,
     actor_new, {{-32672, 3}}, func_80801330_cheel, D_808015C8_cheel
 };
@@ -477,10 +477,10 @@ void func_80800D60_cheel(Actor* arg0)
                 func_800DBEFC(arg0->unk0->unk4, 4, bone);
                 func_800DBEFC(arg0->unk0->unk4, 5, EEL_DATA(arg0)->unk10);
                 func_800BABB8(spark1, arg0->position, 0, 1.0f, D_80801608_cheel);
-                func_800BA3FC(spark1, ASSET_9E7_DARK_BLUE_SPARKLE);
+                func_800BA3FC(spark1, ASSET_9E7_SPRITE_DARK_BLUE_SPARKLE);
                 func_800BA1D0(spark1, arg0->position, EEL_DATA(arg0)->unk10, 4);
                 func_800BABB8(spark2, EEL_DATA(arg0)->unk10, 0, 1.0f, D_80801608_cheel);
-                func_800BA3FC(spark2, ASSET_9E7_DARK_BLUE_SPARKLE);
+                func_800BA3FC(spark2, ASSET_9E7_SPRITE_DARK_BLUE_SPARKLE);
                 func_800BA1D0(spark2, EEL_DATA(arg0)->unk10, bone, 4);
             }
         }

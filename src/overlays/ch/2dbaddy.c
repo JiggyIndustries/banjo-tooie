@@ -24,28 +24,28 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2);
 Unk80107388Entry D_80800970_ch2dbaddy[5] = {{19, 1}, {14, 1}, {13, 1}, {16, 1}, {19, 3}};
 ActorAnimation D_80800984_ch2dbaddy[23] = {
     {0.0f, 0, 0},
-    {5.2f, 896, 1},
-    {5.2f, 896, 1},
-    {1.0f, 892, 1},
-    {1.0f, 892, 1},
-    {1.0f, 892, 1},
-    {1.0f, 892, 1},
+    {5.2f, ASSET_380_ANIM_2D_BADDY_IDLE, 1},
+    {5.2f, ASSET_380_ANIM_2D_BADDY_IDLE, 1},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
     {0.0f, 0, 0},
-    {1.0f, 892, 1},
-    {0.71f, 893, 2},
-    {1.0f, 892, 1},
-    {0.5f, 895, 2},
-    {1.4f, 490, 2},
-    {1.4f, 490, 132},
-    {5.2f, 896, 1},
-    {1.0f, 892, 32},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
+    {0.71f, ASSET_37D_ANIM_2D_BADDY_ATTACK, 2},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
+    {0.5f, ASSET_37F_ANIM_2D_BADDY_OW, 2},
+    {1.4f, ASSET_1EA_ANIM_DIGGER_GROUND_DIE_SHARED, 2},
+    {1.4f, ASSET_1EA_ANIM_DIGGER_GROUND_DIE_SHARED, 132},
+    {5.2f, ASSET_380_ANIM_2D_BADDY_IDLE, 1},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 32},
     {0.0f, 0, 0},
-    {1.25f, 891, 68},
-    {1.0f, 892, 1},
-    {1.25f, 891, 68},
-    {1.25f, 891, 2},
-    {1.0f, 892, 1},
-    {1.12f, 894, 2},
+    {1.25f, ASSET_37B_ANIM_2D_BADDY_APPEAR, 68},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
+    {1.25f, ASSET_37B_ANIM_2D_BADDY_APPEAR, 68},
+    {1.25f, ASSET_37B_ANIM_2D_BADDY_APPEAR, 2},
+    {1.0f, ASSET_37C_ANIM_2D_BADDY_WALK, 1},
+    {1.12f, ASSET_37E_ANIM_2D_BADDY_HIDE, 2},
 };
 FreezyConfig D_80800A3C_ch2dbaddy[8] = {
     {18, 3.6f, 0, 19},
@@ -65,7 +65,7 @@ ActorData D_80800A9C_ch2dbaddy = {
 };
 s16 D_80800AE4_ch2dbaddy[8] = {19, 1312, 13, 243, 268, 24, 0, 0};
 s16 D_80800AF4_ch2dbaddy[6] = {19, 1516, 13, 243, 268, 0};
-s16 D_80800B00_ch2dbaddy[8] = {2072, 2073, 2074, 0, 0, 0, 0, 0};
+s16 D_80800B00_ch2dbaddy[8] = {ASSET_818_MODEL_2D_BADDY_1, ASSET_819_MODEL_2D_BADDY_2, ASSET_81A_MODEL_2D_BADDY_3, 0, 0, 0, 0, 0};
 
 ActorData* ch2dbaddy_entrypoint_0(void)
 {

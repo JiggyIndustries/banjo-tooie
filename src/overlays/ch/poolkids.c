@@ -42,45 +42,45 @@ void func_80800B68_chpoolkids(Actor* arg0);
 s32 func_80800D3C_chpoolkids(Actor* arg0, s32 arg1, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808012B0_chpoolkids[5] = {
-    {1, 4116, 1, 0},
-    {0x601, 4118, 2, 0},
-    {512, 4193, 1, 0},
-    {0x400, 4194, 1, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_1014_DIALOG_PIGGLES_MEET, 1, 0},
+    {0x601, ASSET_1016_DIALOG_PIGGLES_REPEAT, 2, 0},
+    {512, ASSET_1061_DIALOG_PIGGLES_MEET_AS_BANJO, 1, 0},
+    {0x400, ASSET_1062_DIALOG_PIGGLES_MEET_AS_KAZOOIE, 1, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-subaddiedialog_UnkStruct1 D_808012D8_chpoolkids[4] = {{0x201, 4120, 1, 0}, {0x601, 4122, 2, 0}, {0x400, 4197, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
-subaddiedialog_UnkStruct1 D_808012F8_chpoolkids[4] = {{0x201, 4124, 1, 0}, {0x601, 4126, 2, 0}, {0x400, 4199, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_808012D8_chpoolkids[4] = {{0x201, ASSET_1018_DIALOG_PIGGLES_POOL_CLEAN, 1, 0}, {0x601, ASSET_101A_DIALOG_PIGGLES_POOL_CLEAN_REPEAT, 2, 0}, {0x400, ASSET_1065_DIALOG_PIGGLES_POOL_CLEAN_AS_KAZOOIE, 1, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
+subaddiedialog_UnkStruct1 D_808012F8_chpoolkids[4] = {{0x201, ASSET_101C_DIALOG_PIGGLES_POOL_WARM, 1, 0}, {0x601, ASSET_101E_DIALOG_PIGGLES_POOL_WARM_REPEAT, 2, 0}, {0x400, ASSET_1067_DIALOG_PIGGLES_POOL_WARM_AS_KAZOOIE, 1, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 subaddiedialog_UnkStruct1 D_80801318_chpoolkids[5] = {
-    {1, 4117, 1, 0},
-    {0x601, 4119, 2, 0},
-    {512, 4195, 1, 0},
-    {0x400, 4196, 1, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_1015_DIALOG_TROTTY_MEET, 1, 0},
+    {0x601, ASSET_1017_DIALOG_TROTTY_REPEAT, 2, 0},
+    {512, ASSET_1063_DIALOG_TROTTY_MEET_AS_BANJO, 1, 0},
+    {0x400, ASSET_1064_DIALOG_TROTTY_MEET_AS_KAZOOIE, 1, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-subaddiedialog_UnkStruct1 D_80801340_chpoolkids[4] = {{0x401, 4121, 1, 0}, {0x601, 4123, 2, 0}, {512, 4198, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
-subaddiedialog_UnkStruct1 D_80801360_chpoolkids[4] = {{0x401, 4125, 1, 0}, {0x601, 4127, 2, 0}, {512, 4200, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801340_chpoolkids[4] = {{0x401, ASSET_1019_DIALOG_TROTTY_POOL_CLEAN, 1, 0}, {0x601, ASSET_101B_DIALOG_TROTTY_POOL_CLEAN_REPEAT, 2, 0}, {512, ASSET_1066_DIALOG_TROTTY_POOL_CLEAN_AS_BANJO, 1, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801360_chpoolkids[4] = {{0x401, ASSET_101D_DIALOG_TROTTY_POOL_WARM, 1, 0}, {0x601, ASSET_101F_DIALOG_TROTTY_POOL_WARM_REPEAT, 2, 0}, {512, ASSET_1068_DIALOG_TROTTY_POOL_WARM_AS_BANJO, 1, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 ActorAnimation D_80801380_chpoolkids[7] = {
     {0.0f, 0, 0},
-    {11.33f, 697, 0},
-    {11.33f, 697, 0},
-    {11.33f, 697, 0},
-    {11.33f, 697, 0},
-    {11.33f, 697, 0},
-    {10.9f, 704, 0},
+    {11.33f, ASSET_2B9_ANIM_PIGGLES_IDLE, 0},
+    {11.33f, ASSET_2B9_ANIM_PIGGLES_IDLE, 0},
+    {11.33f, ASSET_2B9_ANIM_PIGGLES_IDLE, 0},
+    {11.33f, ASSET_2B9_ANIM_PIGGLES_IDLE, 0},
+    {11.33f, ASSET_2B9_ANIM_PIGGLES_IDLE, 0},
+    {10.9f, ASSET_2C0_ANIM_PIGGLES_SWIM, 0},
 };
 ActorAnimation D_808013B8_chpoolkids[7] = {
     {0.0f, 0, 0},
-    {6.03f, 698, 0},
-    {6.03f, 698, 0},
-    {6.03f, 698, 0},
-    {6.03f, 698, 0},
-    {6.03f, 698, 0},
-    {5.0f, 692, 0},
+    {6.03f, ASSET_2BA_ANIM_TROTTY_IDLE, 0},
+    {6.03f, ASSET_2BA_ANIM_TROTTY_IDLE, 0},
+    {6.03f, ASSET_2BA_ANIM_TROTTY_IDLE, 0},
+    {6.03f, ASSET_2BA_ANIM_TROTTY_IDLE, 0},
+    {6.03f, ASSET_2BA_ANIM_TROTTY_IDLE, 0},
+    {5.0f, ASSET_2B4_ANIM_TROTTY_SWIM, 0},
 };
-ActorData D_808013F0_chpoolkids = {780, 931, 0x7D4, 1, D_80801380_chpoolkids, func_80800058_chpoolkids, func_80105834,
+ActorData D_808013F0_chpoolkids = {780, 931, ASSET_7D4_MODEL_PIGGLES, 1, D_80801380_chpoolkids, func_80800058_chpoolkids, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{128, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
     actor_new, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
-ActorData D_80801438_chpoolkids = {781, 932, 0x7D5, 1, D_808013B8_chpoolkids, func_80800290_chpoolkids, func_80105834,
+ActorData D_80801438_chpoolkids = {781, 932, ASSET_7D5_MODEL_TROTTY, 1, D_808013B8_chpoolkids, func_80800290_chpoolkids, func_80105834,
     actor_draw, 0x7D0, 0, 1.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
     actor_new, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
 ActorData D_80801480_chpoolkids = {813, 973, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
@@ -101,7 +101,7 @@ s16 D_8080156C_chpoolkids[8] = {19, 1026, 13, 243, 268, 22, 24000, 0};
 f32 D_8080157C_chpoolkids[6] = {0.2f, 0.35f, 0.54f, 0.78f, 0.99f, -1.0f};
 s16 D_80801594_chpoolkids[6] = {19, 1580, 22, 18000, 0, 0};
 s16 D_808015A0_chpoolkids[38] = {
-    29, 2525, 27, 450, 550, 45, 200, 250, 11, 40, 80, 10, -10, 22, 1536, 50, 0, 51, 2, 39, -100,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 27, 450, 550, 45, 200, 250, 11, 40, 80, 10, -10, 22, 1536, 50, 0, 51, 2, 39, -100,
     -100, 100, 100, 34, 145, 171, 248, 271, 21, 12, 166, 43, 153, 179, -32766, 282, 0
 };
 f32 D_808015EC_chpoolkids[3] = {-1.53e+04f, 8.2e+03f, -8.2e+03f};
@@ -240,15 +240,15 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         flag2 = flag_getValue(FLAG_167_HFP_DRAINED_HOT_POOL);
         if (flag1 && flag2)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1022, 6, arg0->position, 0xA0);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1022_DIALOG_POOL_KIDS_COMPLETE, 6, arg0->position, 0xA0);
             return 3;
         }
         if (flag1)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1021, 6, arg0->position, 0xA0);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1021_DIALOG_POOL_KIDS_WATER_CLEANED, 6, arg0->position, 0xA0);
             return 3;
         }
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x1020, 6, arg0->position, 0xA0);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1020_DIALOG_POOL_KIDS_WATER_WARMED, 6, arg0->position, 0xA0);
         return 3;
     case EVENT_1F_ACTOR_ONSCREEN:
         model = *(ModelBin**)&arg2;
@@ -344,12 +344,12 @@ void func_808007F0_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x1020:
-    case 0x1021:
+    case ASSET_1020_DIALOG_POOL_KIDS_WATER_WARMED:
+    case ASSET_1021_DIALOG_POOL_KIDS_WATER_CLEANED:
         _capod_entrypoint_14();
         _glcutDll_entrypoint_17();
         return;
-    case 0x1022:
+    case ASSET_1022_DIALOG_POOL_KIDS_COMPLETE:
         func_800D0C78(0x22U, TYPE_1_JIGGY, 0U);
         arg0->unk58 = 4.5f;
         func_80102424(arg0, 3);

@@ -12,7 +12,7 @@ ActorData D_80800240_chhotwatersteam = {344, 1135, 0, 1, NULL, chhotwatersteam_u
     0x9C4, 0, 0.0f, 0, 0, {{0, 5}}, NULL, NULL, 0, 0, func_8080000C_chhotwatersteam,
     actor_new, {{-32768, 1538}}, func_808000C4_chhotwatersteam, NULL};
 s16 D_80800288_chhotwatersteam[28] = {
-    29, 2525, 22, 4608, 45, 20, 40, 27, 250, 350, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 43,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 45, 20, 40, 27, 250, 350, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 43,
     256, 384, 0, 0, 0, 0, 0, 0
 };
 

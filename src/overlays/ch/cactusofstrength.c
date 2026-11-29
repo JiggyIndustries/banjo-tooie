@@ -28,25 +28,25 @@ void func_80800A44_chcactusofstrength(Actor* arg0);
 void func_80800B24_chcactusofstrength(Actor* arg0);
 s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_80800CE0_chcactusofstrength[4] = {{0.0f, 0, 0}, {0.35f, 212, 68}, {0.3f, 212, 2}, {0.25f, 213, 2}};
-ActorData D_80800D00_chcactusofstrength = {395, 313, 0x754, 1, D_80800CE0_chcactusofstrength, func_80800024_chcactusofstrength,
+ActorAnimation D_80800CE0_chcactusofstrength[4] = {{0.0f, 0, 0}, {0.35f, ASSET_D4_ANIM_SWITCH_DOWN, 68}, {0.3f, ASSET_D4_ANIM_SWITCH_DOWN, 2}, {0.25f, ASSET_D5_ANIM_SWITCH_UP, 2}};
+ActorData D_80800D00_chcactusofstrength = {395, 313, ASSET_754_MODEL_WW_CACTUS_OF_STRENGTH_PART_1, 1, D_80800CE0_chcactusofstrength, func_80800024_chcactusofstrength,
     func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
     0, 0, func_80800108_chcactusofstrength, actor_new, {{-32768, 11264}}, func_808001C4_chcactusofstrength,
     NULL};
-ActorData D_80800D48_chcactusofstrength = {397, 315, 0x78E, 1, NULL, func_80800200_chcactusofstrength, func_80105834, actor_draw,
+ActorData D_80800D48_chcactusofstrength = {397, 315, ASSET_78E_MODEL_WW_CACTUS_OF_STRENGTH_PART_2, 1, NULL, func_80800200_chcactusofstrength, func_80105834, actor_draw,
     0x1F4, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003EC_chcactusofstrength,
     actor_new, {{-32768, 1026}}, func_80800440_chcactusofstrength, NULL};
-ActorData D_80800D90_chcactusofstrength = {396, 314, 0x77C, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, actor_draw,
+ActorData D_80800D90_chcactusofstrength = {396, 314, ASSET_77C_MODEL_WW_CACTUS_OF_STRENGTH_PART_3, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800B24_chcactusofstrength,
     actor_new, {{-32768, 11266}}, func_80800B90_chcactusofstrength, NULL};
 s16 D_80800DD8_chcactusofstrength[24] = {
-    29, 2534, 43, 89, 115, 34, 76, 102, 25, 38, 21, 0, 128, 39, -100, -100, 100, 100, 45, 225, 300,
+    29, ASSET_9E6_SPRITE_BROWN_SPARKLE, 43, 89, 115, 34, 76, 102, 25, 38, 21, 0, 128, 39, -100, -100, 100, 100, 45, 225, 300,
     282, 0, 0
 };
 s16 D_80800E08_chcactusofstrength[8] = {19, 1197, 1, 200, 2500, 3, 0, 0};
 s16 D_80800E18_chcactusofstrength[6] = {19, 1306, 22, 28000, 0, 0};
 s16 D_80800E24_chcactusofstrength[32] = {
-    1041, 29, 2525, 43, 1536, 2048, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 150, 250, 32,
+    1041, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 150, 250, 32,
     -29067, 5824, 10, -100, 25, -100, 100, 75, 100, 0, 0
 };
 s16 D_80800E64_chcactusofstrength[6] = {19, 1043, 10, 230, 0, 0};

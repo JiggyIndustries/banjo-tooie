@@ -37,19 +37,19 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800F50_chnewshovel[10] = {
     {0.0f, 0, 0},
-    {0.94f, 440, 68},
-    {0.94f, 440, 66},
-    {0.6f, 441, 66},
-    {0.9f, 442, 2},
-    {3.0f, 443, 2},
-    {0.6f, 441, 66},
-    {0.94f, 440, 68},
+    {0.94f, ASSET_1B8_ANIM_SHOVEL_ALERT, 68},
+    {0.94f, ASSET_1B8_ANIM_SHOVEL_ALERT, 66},
+    {0.6f, ASSET_1B9_ANIM_SHOVEL_MOVE, 66},
+    {0.9f, ASSET_1BA_ANIM_SHOVEL_ATTACK, 2},
+    {3.0f, ASSET_1BB_ANIM_SHOVEL_ATTACK_EXIT, 2},
+    {0.6f, ASSET_1B9_ANIM_SHOVEL_MOVE, 66},
+    {0.94f, ASSET_1B8_ANIM_SHOVEL_ALERT, 68},
     {0.0f, 0, 0},
-    {0.94f, 440, 68},
+    {0.94f, ASSET_1B8_ANIM_SHOVEL_ALERT, 68},
 };
 Unk80107388Entry D_80800FA0_chnewshovel[5] = {{1, 0}, {7, 0}, {7, 0}, {8, 0}, {9, 0}};
 ActorData D_80800FB4_chnewshovel = {
-    10, 282, 0x66F, 1, D_80800F50_chnewshovel, func_8080004C_chnewshovel, func_80102EC0,
+    10, 282, ASSET_66F_MODEL_GGM_SHOVEL, 1, D_80800F50_chnewshovel, func_8080004C_chnewshovel, func_80102EC0,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 0.6f, 0, 0, {{17157, 801}}, func_80800310_chnewshovel, func_80108ED0,
     20, 0, func_8080000C_chnewshovel, actor_new, {{-32736, 5149}}, func_80800330_chnewshovel,
     D_80800FA0_chnewshovel
@@ -62,7 +62,7 @@ Vec2f D_80801034_chnewshovel[3] = {{0.0f, 0.15f}, {0.5f, 1.0f}, {1.0f, 0.15f}};
 Vec2f D_8080104C_chnewshovel[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {0.85f, 0.0f}};
 s16 D_80801064_chnewshovel[8] = {33, 13, 243, 268, 22, 18000, 0, 0};
 s16 D_80801074_chnewshovel[30] = {
-    29, 1700, 22, 4096, 27, -600, -600, 39, -600, -600, 600, 600, 45, 150, 200, 34, 12, 25, 0, 0,
+    29, ASSET_6A4_MODEL_UNKNOWN, 22, 4096, 27, -600, -600, 39, -600, -600, 600, 600, 45, 150, 200, 34, 12, 25, 0, 0,
     43, 153, 204, 21, 0, 179, 14, 10, 15, 0
 };
 FreezyConfig D_808010B0_chnewshovel[2] = {

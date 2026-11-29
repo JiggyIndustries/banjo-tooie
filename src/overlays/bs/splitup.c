@@ -50,7 +50,7 @@ BsScript D_80800740_bssplitup[4] = {
 void bssplitup_entrypoint_0(PlayerState *self) {
     player_setTransformation(self, TRANSFORM_A_BANJO);
     _bapackctrl_entrypoint_5(self, 3);
-    baanim_playForDuration_onceSmooth(self, 0xA2, 2.2f);
+    baanim_playForDuration_onceSmooth(self, ASSET_A2_ANIM_BSSPLITUP_BANJO, 2.2f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     func_8009B94C(self, NULL);
     func_8009BA9C(self, NULL);
@@ -86,7 +86,7 @@ void func_8080012C_bssplitup(PlayerState *self, s32 arg1) {
     self->unk15C.word = arg1;
     switch (arg1) {
         case 1:
-            baanim_playForDuration_onceSmooth(self, 0xA3, 2.2f);
+            baanim_playForDuration_onceSmooth(self, ASSET_A3_ANIM_BSSPLITUP_KAZOOIE, 2.2f);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
             func_8009B94C(self, NULL);
             func_8009BA9C(self, NULL);
@@ -153,7 +153,7 @@ BsScript bssplitup_entrypoint_7(s32 arg0) {
 }
 
 void bssplitup_entrypoint_8(PlayerState *self) {
-    baanim_playForDuration_loopSmooth(self, 0x6F, 5.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_6F_ANIM_BSSTAND_IDLE, 5.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     func_8009B94C(self, NULL);
     func_8009BA9C(self, NULL);
@@ -177,7 +177,7 @@ BsScript bssplitup_entrypoint_11(s32 arg0) {
 }
 
 void bssplitup_entrypoint_12(PlayerState *self) {
-    baanim_playForDuration_once(self, 0x296, 0.8f);
+    baanim_playForDuration_once(self, ASSET_296_ANIM_BSSPLITUP_REJOIN_FRONT, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     func_8009B94C(self, NULL);
     baphysics_set_horizontal_velocity(self, ml_normalizeAngle_f(yaw_get(self) + 180.0f), 800.0f);
@@ -204,7 +204,7 @@ BsScript bssplitup_entrypoint_15(s32 arg0) {
 }
 
 void bssplitup_entrypoint_16(PlayerState *self) {
-    baanim_playForDuration_once(self, 0x292, 0.8f);
+    baanim_playForDuration_once(self, ASSET_292_ANIM_BSSPLITUP_REJOIN_BEHIND, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     func_8009B94C(self, NULL);
     baphysics_set_horizontal_velocity(self, yaw_get(self), 800.0f);

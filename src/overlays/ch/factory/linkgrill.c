@@ -12,20 +12,20 @@ s32 func_80800150_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2);
 void func_808001B0_chfactorylinkgrill(Actor* arg0);
 
 s16 D_80800200_chfactorylinkgrill[34] = {
-    29, 2525, 43, 1536, 2048, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
     40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 0
 };
 s16 D_80800244_chfactorylinkgrill[6] = {19, 1184, 22, 28000, 0, 0};
 ActorData D_80800250_chfactorylinkgrill = {
-    284, 1000, 0x881, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    284, 1000, ASSET_881_MODEL_GRILL_2, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
     3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactorylinkgrill, actor_new, {{-32760,
     11280}}, func_8080006C_chfactorylinkgrill, NULL
 };
-ActorData D_80800298_chfactorylinkgrill = {835, 1009, 0x889, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_80800298_chfactorylinkgrill = {835, 1009, ASSET_889_MODEL_GI_DOOR_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, func_80108ED0, 0, 0,
     func_80800124_chfactorylinkgrill, actor_new, {{-32760, 11282}}, func_80800150_chfactorylinkgrill,
     NULL};
-ActorData D_808002E0_chfactorylinkgrill = {172, 1018, 0x887, 1, D_8011A220, _chdoor_update, func_80105834, actor_draw,
+ActorData D_808002E0_chfactorylinkgrill = {172, 1018, ASSET_887_MODEL_GI_DOOR, 1, D_8011A220, _chdoor_update, func_80105834, actor_draw,
     0x9C4, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808001B0_chfactorylinkgrill,
     actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 

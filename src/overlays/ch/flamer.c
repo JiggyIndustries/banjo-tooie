@@ -156,7 +156,7 @@ void func_80800434_chflamer(Actor* arg0, GraphicsBuffers *gfx)
     f32 scale3[3];
 
     mem = actor_getAdditionalMem(arg0, 0);
-    model = asset_load(0x9CE);
+    model = asset_load(ASSET_9CE_SPRITE_FIRE);
     func_800E2588(1);
     func_800E2594(gfx, model);
     base = ml_map_f(mem->unk1B0, 50.0f, 200.0f, 0.6f, 1.6f) * 0.5f;

@@ -68,46 +68,46 @@ void func_80800BF4_chmineprospector(Actor *param_0);
 s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, s32 param_2);
 
 subaddiedialog_UnkStruct1 D_80800F20_chmineprospector[7] = {
-    {1, 3979, 1, 0},
-    {1, 3981, 2, 0},
-    {512, 4024, 1, 0},
-    {512, 4026, 2, 0},
-    {0x400, 4025, 1, 0},
-    {0x400, 3981, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_F8B_DIALOG_BULLION_BILL_FIRST_MEET, 1, 0},
+    {1, ASSET_F8D_DIALOG_BULLION_BILL_REMINDER, 2, 0},
+    {512, ASSET_FB8_DIALOG_BULLION_BILL_FIRST_MEET_AS_BANJO, 1, 0},
+    {512, ASSET_FBA_DIALOG_BULLION_BILL_REMINDER_AS_BANJO, 2, 0},
+    {0x400, ASSET_FB9_DIALOG_BULLION_BILL_FIRST_MEET_AS_KAZOOIE, 1, 0},
+    {0x400, ASSET_F8D_DIALOG_BULLION_BILL_REMINDER, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 subaddiedialog_UnkStruct1 D_80800F58_chmineprospector[7] = {
-    {1, 3980, 1, 0},
-    {1, 3982, 2, 0},
-    {512, 4027, 1, 0},
-    {512, 4029, 2, 0},
-    {0x400, 4028, 1, 0},
-    {0x400, 4030, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_F8C_DIALOG_BULLION_BILL_FIRST_MEET_DILBERTA_ARRIVED, 1, 0},
+    {1, ASSET_F8E_DIALOG_BULLION_BILL_REMINDER_DILBERTA_ARRIVED, 2, 0},
+    {512, ASSET_FBB_DIALOG_BULLION_BILL_FIRST_MEET_DILBERTA_ARRIVED_AS_BANJO, 1, 0},
+    {512, ASSET_FBD_DIALOG_BULLION_BILL_REMINDER_DILBERTA_ARRIVED_AS_BANJO, 2, 0},
+    {0x400, ASSET_FBC_DIALOG_BULLION_BILL_FIRST_MEET_DILBERTA_ARRIVED_AS_KAZOOIE, 1, 0},
+    {0x400, ASSET_FBE_DIALOG_BULLION_BILL_REMINDER_DILBERTA_ARRIVED_AS_KAZOOIE, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-subaddiedialog_UnkStruct1 D_80800F90_chmineprospector[4] = {{1, 3983, 2, 0}, {512, 3983, 2, 0}, {0x400, 3983, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_80800F90_chmineprospector[4] = {{1, ASSET_F8F_DIALOG_BULLION_BILL_THANKS_AGAIN, 2, 0}, {512, ASSET_F8F_DIALOG_BULLION_BILL_THANKS_AGAIN, 2, 0}, {0x400, ASSET_F8F_DIALOG_BULLION_BILL_THANKS_AGAIN, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 s16 D_80800FB0_chmineprospector[6] = {19, 1252, 13, 192, 204, 0};
 f32 D_80800FBC_chmineprospector[4] = {220.0f, 180.0f, 180.0f, 160.0f};
 ActorAnimation D_80800FCC_chmineprospector[9] = {
     {0.0f, 0, 0},
-    {2.0f, 677, 9},
-    {2.0f, 678, 10},
-    {10.5f, 674, 9},
-    {2.0f, 678, 146},
-    {2.6f, 675, 10},
-    {2.8f, 676, 9},
-    {2.8f, 676, 9},
-    {2.8f, 676, 9},
+    {2.0f, ASSET_2A5_ANIM_BULLION_BILL_IDLE, 9},
+    {2.0f, ASSET_2A6_ANIM_BULLION_BILL_TALK_ENTER, 10},
+    {10.5f, ASSET_2A2_ANIM_BULLION_BILL_TALK, 9},
+    {2.0f, ASSET_2A6_ANIM_BULLION_BILL_TALK_ENTER, 146},
+    {2.6f, ASSET_2A3_ANIM_BULLION_BILL_DILBERTA_RETURNED, 10},
+    {2.8f, ASSET_2A4_ANIM_BULLION_BILL_IDLE_2, 9},
+    {2.8f, ASSET_2A4_ANIM_BULLION_BILL_IDLE_2, 9},
+    {2.8f, ASSET_2A4_ANIM_BULLION_BILL_IDLE_2, 9},
 };
-ActorAnimation D_80801014_chmineprospector[3] = {{0.0f, 0, 0}, {0.3f, 474, 1}, {2.1f, 475, 1}};
-ActorData D_8080102C_chmineprospector = {405, 323, 0x790, 1, D_80800FCC_chmineprospector, func_80800024_chmineprospector,
+ActorAnimation D_80801014_chmineprospector[3] = {{0.0f, 0, 0}, {0.3f, ASSET_1DA_ANIM_DILBERTA_WALK, 1}, {2.1f, ASSET_1DB_ANIM_DILBERTA_UNKNOWN, 1}};
+ActorData D_8080102C_chmineprospector = {405, 323, ASSET_790_MODEL_BULLION_BILL, 1, D_80800FCC_chmineprospector, func_80800024_chmineprospector,
     func_80105834, func_80800340_chmineprospector, 0, 0, 0.0f, 0, 0, {{16384, 290}},
     func_80800E00_chmineprospector, NULL, 0x14, 0, func_8080029C_chmineprospector,
     actor_new, {{-32256, 1426}}, func_80800398_chmineprospector, NULL};
-ActorData D_80801074_chmineprospector = {422, 337, 0x791, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80801074_chmineprospector = {422, 337, ASSET_791_MODEL_GGM_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800DF8_chmineprospector, actor_new,
     {{-32760, 3090}}, NULL, NULL};
-ActorData D_808010BC_chmineprospector = {423, 338, 0x66D, 1, D_80801014_chmineprospector, func_80102EC0, func_80800AF0_chmineprospector,
+ActorData D_808010BC_chmineprospector = {423, 338, ASSET_66D_MODEL_DILBERTA, 1, D_80801014_chmineprospector, func_80102EC0, func_80800AF0_chmineprospector,
     actor_draw, 0, 0, 1.0f, 0, 0, {{16388, 288}}, func_80800E00_chmineprospector,
     NULL, 0, 0, func_80800BF4_chmineprospector, actor_new, {{-32256, 1426}},
     func_80800CD4_chmineprospector, NULL};
@@ -177,7 +177,7 @@ void func_80800024_chmineprospector(Actor *param_0)
         case 5:
             if (func_80101DDC(param_0)) {
                 func_808009B0_chmineprospector(param_0, 3, 1);
-                _subaddiedialog_entrypoint_11(param_0->unk0, 0xF90, 0xE,
+                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_F90_DIALOG_BULLION_BILL_COMPLETE, 0xE,
                                               MINEPROSPECTOR_DATA(param_0)->unk10, 0x3F);
                 func_80102424(param_0, 7);
             }
@@ -328,7 +328,7 @@ void func_808006EC_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
     s32 local_3;
     s32 local_2;
 
-    if (param_1 == 0xF90) {
+    if (param_1 == ASSET_F90_DIALOG_BULLION_BILL_COMPLETE) {
         collectable_spawnItem(JIGGY_10_GGM_DILBERTA, TYPE_1_JIGGY, 0, 1, 0);
         func_80800A64_chmineprospector(param_0, 8, 0x30);
         func_80102424(param_0, 6);
@@ -458,7 +458,7 @@ void func_80800AF0_chmineprospector(Actor *param_0)
         case 1:
             func_80105834(param_0);
             if (func_80105998(param_0, 0.2f)) {
-                _subaddiedialog_entrypoint_11(param_0->unk0, 0xF91, 6, param_0->position, 0x32);
+                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_F91_DIALOG_DILBERTA_GGM_RETURNED, 6, param_0->position, 0x32);
             }
             if (func_80105998(param_0, 0.6f)) {
                 event_sendToActorsOfType(0x143, 0x31, 0);

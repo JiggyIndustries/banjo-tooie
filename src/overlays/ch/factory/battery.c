@@ -70,19 +70,19 @@ s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, s32 param_2);
 Unk80107388Entry D_80801AB0_chfactorybattery[5] = {{6, 0}, {11, 0}, {0, 0}, {0, 0}, {12, 0}};
 ActorAnimation D_80801AC4_chfactorybattery[14] = {
     {0.0f, 0, 0},
-    {0.467f, 0x2CC, 1},
-    {0.467f, 0x2CC, 1},
-    {0.467f, 0x2CC, 1},
-    {0.467f, 0x2CC, 1},
-    {0.467f, 0x2CC, 1},
-    {0.467f, 0x2CB, 1},
-    {0.467f, 0x2CC, 1},
-    {0.467f, 0x2CB, 1},
-    {0.467f, 0x2CC, 1},
-    {0.467f, 0x2CB, 1},
-    {0.467f, 0x2CB, 1},
-    {0.467f, 0x2CB, 1},
-    {0.467f, 0x2CC, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
+    {0.467f, ASSET_2CB_ANIM_GI_BATTERY_WALK, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
+    {0.467f, ASSET_2CB_ANIM_GI_BATTERY_WALK, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
+    {0.467f, ASSET_2CB_ANIM_GI_BATTERY_WALK, 1},
+    {0.467f, ASSET_2CB_ANIM_GI_BATTERY_WALK, 1},
+    {0.467f, ASSET_2CB_ANIM_GI_BATTERY_WALK, 1},
+    {0.467f, ASSET_2CC_ANIM_GI_BATTERY_IDLE, 1},
 };
 TaxiCallbacks D_80801B34_chfactorybattery = {func_808003C0_chfactorybattery, func_8080019C_chfactorybattery};
 BatteryColor D_80801B3C_chfactorybattery = {{200, 200, 200}};
@@ -341,12 +341,12 @@ s16 D_80801B60_chfactorybattery[12] = {19, 1237, 22, 10000, 13, 204, 230, 1, 200
 s16 D_80801B78_chfactorybattery[8] = {19, 1326, 13, 307, 358, 22, 14000, 0};
 Vec2f D_80801B88_chfactorybattery[4] = {{0.0f, 0.0f}, {0.4f, 0.0f}, {0.8f, 1.0f}, {1.0f, 0.0f}};
 ActorData D_80801BA8_chfactorybattery = {
-    292, 652, 0x7E4, 6, D_80801AC4_chfactorybattery, func_80800AB8_chfactorybattery, func_80105834,
+    292, 652, ASSET_7E4_MODEL_GI_BATTERY, 6, D_80801AC4_chfactorybattery, func_80800AB8_chfactorybattery, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.5f, 0, 0, {{132, 357}}, func_808014C0_chfactorybattery,
     func_80108ED0, 0, 0, NULL, actor_new, {{-0x8000, 21509}}, func_80801040_chfactorybattery,
     D_80801AB0_chfactorybattery
 };
-ActorData D_80801BF0_chfactorybattery = {282, 1019, 0x87B, 1, NULL, func_80801728_chfactorybattery, func_80105834, actor_draw,
+ActorData D_80801BF0_chfactorybattery = {282, 1019, ASSET_87B_MODEL_GI_BATTERY_DOOR, 1, NULL, func_80801728_chfactorybattery, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_8080150C_chfactorybattery,
     actor_new, {{-32760, 25618}}, func_80801804_chfactorybattery, NULL};
 
@@ -674,7 +674,7 @@ void func_8080150C_chfactorybattery(Actor *actor)
 {
     switch (map_getCurrent()) {
         case 0x101:
-            func_80103140(actor, 0x87F, 0);
+            func_80103140(actor, ASSET_87F_MODEL_GI_BATTERY_DOOR_FLOOR_1, 0);
             _chdoormake_entrypoint_1(actor, -90.0f, 0x4C, func_80800480_chfactorybattery());
             _chdoormake_entrypoint_9(actor, 0, 6, 0x10);
             break;
@@ -709,12 +709,12 @@ void func_80801728_chfactorybattery(Actor *actor)
     if (!flag_getValue(FLAG_343_DIALOG_GI_BATTERY_DOOR) && func_8010CA74(actor->position, 750) &&
         !flag_getValue(func_80800480_chfactorybattery())) {
         flag_setValueTrue(FLAG_343_DIALOG_GI_BATTERY_DOOR);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x1352, 6, actor->position, 0);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1352_DIALOG_MR_TANNOY_BATTERY_DOOR_NO_POWER, 6, actor->position, 0);
         actor->unk74_30 = 1;
     }
 
     if (!actor->unk74_29 && flag_getValue(func_80800480_chfactorybattery())) {
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x1353, 6, actor->position, 0);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1353_DIALOG_MR_TANNOY_BATTERY_DOOR_POWERED, 6, actor->position, 0);
         actor->unk74_29 = 1;
     }
 
@@ -725,7 +725,7 @@ s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, s32 param_2)
 {
     if (param_1 == 0x95) {
         if (map_getCurrent() == MAP_101_GI_FLOOR_1) {
-            func_80103140(actor, 0x87F, 0);
+            func_80103140(actor, ASSET_87F_MODEL_GI_BATTERY_DOOR_FLOOR_1, 0);
         }
         return _chdoor_eventHandler(actor, param_1, param_2);
     } else {

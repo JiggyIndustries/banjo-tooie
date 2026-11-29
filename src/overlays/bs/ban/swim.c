@@ -88,7 +88,7 @@ void func_808001A8_bsbanswim(PlayerState* self)
 
 void func_808001C8_bsbanswim(PlayerState* self) {
     ability_setUsedWithJingle(ABILITY_USED_3F_SWIM);
-    baanim_playForDuration_onceSmoothStartingAt(self, 0x27D, 1.7f, 0.1f);
+    baanim_playForDuration_onceSmoothStartingAt(self, ASSET_27D_ANIM_BSBANSWIM_DIVE_ENTER, 1.7f, 0.1f);
     func_80800000_bsbanswim(self);
     yaw_setVelocityBounded(self, 500.0f, 5.0f);
     func_80800030_bsbanswim(self);
@@ -164,7 +164,7 @@ void func_8080040C_bsbanswim(PlayerState* self)
 {
     if (func_80800390_bsbanswim(bs_getPreviousState(self)) == 0)
     {
-        baanim_playForDuration_loopSmooth(self, 0x27E, 0.75f);
+        baanim_playForDuration_loopSmooth(self, ASSET_27E_ANIM_BSBANSWIM_DIVE_MOVE, 0.75f);
         func_80800000_bsbanswim(self);
         func_80800030_bsbanswim(self);
         _baswim_entrypoint_10(self, 0.0f);

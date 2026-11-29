@@ -16,24 +16,24 @@ void func_80800024_chcrate(Actor* arg0);
 s32 func_80800064_chcrate(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800410_chcrate = {
-    42, 496, 0x6A2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    42, 496, ASSET_6A2_MODEL_CRATE_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
     2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760, 11280}},
     func_80800064_chcrate, NULL
 };
 ActorData D_80800458_chcrate = {
-    831, 956, 0x6FE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+    831, 956, ASSET_6FE_MODEL_CRATE_2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{16384, 2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760,
     11280}}, func_80800064_chcrate, NULL
 };
 ActorData D_808004A0_chcrate = {
-    42, 962, 0x700, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    42, 962, ASSET_700_MODEL_CRATE_3, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
     2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760, 11280}},
     func_80800064_chcrate, NULL
 };
 s16 D_808004E8_chcrate[8] = {19, 1031, 22, 32000, 13, 192, 217, 0};
 s16 D_808004F8_chcrate[8] = {19, 1035, 22, 28000, 13, 217, 243, 0};
 s16 D_80800508_chcrate[26] = {
-    29, 1699, 20, 6, 0, 45, 450, 550, 27, -600, -400, 34, 128, 153, 76, 102, 30, 20, 20, 31,
+    29, ASSET_6A3_MODEL_UNKNOWN, 20, 6, 0, 45, 450, 550, 27, -600, -400, 34, 128, 153, 76, 102, 30, 20, 20, 31,
     -32640, -32768, 13, 100, 0, 0
 };
 s16 D_8080053C_chcrate[10] = {0, 538, 558, 987, 362, 528, 529, 0, 1190, 489};

@@ -104,7 +104,7 @@ s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, s32 arg);
 
 s16 D_80801E50_chmonsterinterior[4] = {3, 2, 1, 0};
 ActorAnimation D_80801E58_chmonsterinterior[5] = {
-    {0.0f, 0, 0}, {1.0f, 0x361, 0x4A}, {4.0f, 0x362, 9}, {1.0f, 0x361, 0x92}, {1.0f, 0x361, 9},
+    {0.0f, 0, 0}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 0x4A}, {4.0f, ASSET_362_ANIM_GERM_MOVE, 9}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 0x92}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 9},
 };
 ActorData D_80801E80_chmonsterinterior = {344, 1105, 0, 1, NULL, func_808000BC_chmonsterinterior, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080060C_chmonsterinterior, NULL, 0x544, 0,
@@ -126,8 +126,8 @@ ActorData D_80801FA0_chmonsterinterior = {678, 1108, 0xFFFF, 1, NULL, func_80801
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
     0x2C, 0, func_808013D0_chmonsterinterior, actor_new, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
     NULL};
-u16 D_80801FE8_chmonsterinterior[4] = {0x806, 0x804, 0x805, 0};
-u16 D_80801FF0_chmonsterinterior[4] = {0x99F, 0x99E, 0x99D, 0};
+u16 D_80801FE8_chmonsterinterior[4] = {ASSET_806_MODEL_GARBAGE_CREATURE_3, ASSET_804_MODEL_GARBAGE_CREATURE_2, ASSET_805_MODEL_GARBAGE_CREATURE_1, 0};
+u16 D_80801FF0_chmonsterinterior[4] = {ASSET_99F_MODEL_MULTIPLAYER_GERM_3_POINTS, ASSET_99E_MODEL_MULTIPLAYER_GERM_2_POINTS, ASSET_99D_MODEL_MULTIPLAYER_GERM_1_POINT, 0};
 s32 D_80801FF8_chmonsterinterior[3][3] = {{0, 0, 255}, {0, 255, 0}, {255, 0, 0}};
 s16 D_8080201C_chmonsterinterior[10] = {19, 1202, 13, 166, 192, 1, 800, 2200, 0, 0};
 s16 D_80802030_chmonsterinterior[10] = {19, 1551, 13, 243, 268, 1, 800, 2200, 0, 0};
@@ -136,7 +136,7 @@ s16 D_80802044_chmonsterinterior[28] = {
     200, 14, 25, 50, 27, -1000, -800, 0
 };
 s16 D_8080207C_chmonsterinterior[8] = {19, 1055, 24, 13, 243, 268, 0, 0};
-s16 D_8080208C_chmonsterinterior[10] = {2338, 2337, 2336, 0, 0, 0, 0, 0, 0, 0};
+s16 D_8080208C_chmonsterinterior[10] = {ASSET_922_MODEL_GERM_3_POINTS_PIECE, ASSET_921_MODEL_GERM_2_POINTS_PIECE, ASSET_920_MODEL_GERM_1_POINT_PIECE, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chmonsterinterior_entrypoint_0(void)
 {
@@ -215,7 +215,7 @@ void func_808000BC_chmonsterinterior(Actor *actor)
         case 7:
             if (collectable_isCollected(JIGGY_2E_TDL_CHOMPAS_BELLY, TYPE_1_JIGGY)) {
                 func_800F8300(character_getActiveIndex(), 2, 0);
-                data->unk8 = 0xCEB;
+                data->unk8 = ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN;
                 data->unkC = 0x46;
                 func_80101FDC(actor, 4);
             }
@@ -267,16 +267,16 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
                 func_800F7B9C(player, 0x63);
                 func_800F7C58(player, 0x61, 0);
                 _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 0x46, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 0x46, 0, 0xB3);
                 func_800F82D4(character_getActiveIndex(), 2);
             }
             func_80101FDC(actor, 2);
             break;
         case 0x77:
             if (game_isReplayMinigame() != 0) {
-                dialog_id = 0x181A;
+                dialog_id = ASSET_181A_DIALOG_CHOMPASAURUS_BELLY_REPLAY_INTRO;
             } else {
-                dialog_id = 0x17F2;
+                dialog_id = ASSET_17F2_DIALOG_CHOMPASAURUS_BELLY_INTRO;
             }
             _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x46, 0, 0xB3);
             func_800F82D4(character_getActiveIndex(), 2);
@@ -340,21 +340,21 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
     MonsterinteriorMem *data;
     data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x17F2:
-        case 0x181A:
+        case ASSET_17F2_DIALOG_CHOMPASAURUS_BELLY_INTRO:
+        case ASSET_181A_DIALOG_CHOMPASAURUS_BELLY_REPLAY_INTRO:
             if (answer > 0) {
                 _susubgame_entrypoint_6(actor, &data->unk10, 3, 0x20, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17F3, 0x44, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17F3_DIALOG_CHOMPASAURUS_BELLY_INSTRUCTIONS, 0x44, 0, 0xB3);
                 actor_queueSpawnCall(actor, 0);
             } else
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xB3);
             _gcfrontend_entrypoint_9(0x6B);
             break;
-        case 0x17F3:
+        case ASSET_17F3_DIALOG_CHOMPASAURUS_BELLY_INSTRUCTIONS:
             _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xB3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xB3);
             break;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             func_800F82D4(character_getActiveIndex(), 0);
             func_80101FDC(actor, 6);
             if (game_isReplayMinigame()) {
@@ -367,18 +367,18 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
             else
                 actor_queueSpawnCall2(actor, 0xCEB);
             break;
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             actor_queueSpawnCall2(actor, 0xCEC);
             break;
-        case 0x17FA:
+        case ASSET_17FA_DIALOG_CHOMPASAURUS_BELLY_COMPLETE:
             _susubgame_entrypoint_6(actor, &data->unk10, 6, 0x20, 0);
             collectable_spawnItem(JIGGY_2E_TDL_CHOMPAS_BELLY, TYPE_1_JIGGY, 0, 1, 0);
             break;
-        case 0x17F7:
-        case 0x1807:
-        case 0x1808:
-        case 0x1809:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x46, 0, 0xB3);
+        case ASSET_17F7_DIALOG_CHOMPASAURUS_BELLY_NEW_BEST_SCORE:
+        case ASSET_1807_DIALOG_CHOMPASAURUS_BELLY_LOSE:
+        case ASSET_1808_DIALOG_CHOMPASAURUS_BELLY_BELOW_BEST:
+        case ASSET_1809_DIALOG_CHOMPASAURUS_BELLY_MATCH_BEST:
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0xB3);
     }
 }
 
@@ -388,12 +388,12 @@ s32 func_808009C0_chmonsterinterior(Actor *actor, s32 request, s32 arg)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (request) {
-        case 0x17F7:
+        case ASSET_17F7_DIALOG_CHOMPASAURUS_BELLY_NEW_BEST_SCORE:
             return data->unk0;
-        case 0x17F3:
+        case ASSET_17F3_DIALOG_CHOMPASAURUS_BELLY_INSTRUCTIONS:
             return 0x4B;
-        case 0x1808:
-        case 0x181A:
+        case ASSET_1808_DIALOG_CHOMPASAURUS_BELLY_BELOW_BEST:
+        case ASSET_181A_DIALOG_CHOMPASAURUS_BELLY_REPLAY_INTRO:
             return minigameRecords_get(RECORD_85_CHOMPAS_BELLY_SCORE);
     }
     return 0;
@@ -467,21 +467,21 @@ s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg)
     *out_arg = 6;
 
     if (jiggy_earned) {
-        dialog_id = 0x17FA;
+        dialog_id = ASSET_17FA_DIALOG_CHOMPASAURUS_BELLY_COMPLETE;
     } else if (new_best) {
-        dialog_id = 0x17F7;
+        dialog_id = ASSET_17F7_DIALOG_CHOMPASAURUS_BELLY_NEW_BEST_SCORE;
 
     } else if (!game_isReplayMinigame()) {
         if (jiggy_collected) {
             if (record_result == 0)
-                dialog_id = 0x1809;
+                dialog_id = ASSET_1809_DIALOG_CHOMPASAURUS_BELLY_MATCH_BEST;
             else
-                dialog_id = 0x1808;
+                dialog_id = ASSET_1808_DIALOG_CHOMPASAURUS_BELLY_BELOW_BEST;
         } else {
-            dialog_id = 0x1807;
+            dialog_id = ASSET_1807_DIALOG_CHOMPASAURUS_BELLY_LOSE;
         }
     } else {
-        dialog_id = 0xCEB;
+        dialog_id = ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN;
         *out_arg = 0x46;
     }
     return dialog_id;
@@ -515,7 +515,7 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
     switch (state) {
         case 1:
             if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xB3);
                 func_80101FDC(actor, 2);
             }
             break;
@@ -586,11 +586,11 @@ s32 func_80801050_chmonsterinterior(Actor *actor, s32 event, s32 arg)
 void func_80801114_chmonsterinterior(Actor *actor, s32 dialog_id, s32 arg)
 {
     switch (dialog_id) {
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             func_8080068C_chmonsterinterior(actor);
             break;
-        case 0x17F8:
-        case 0x17F9:
+        case ASSET_17F8_DIALOG_CHOMPASAURUS_BELLY_MULTIPLAYER_WIN:
+        case ASSET_17F9_DIALOG_CHOMPASAURUS_BELLY_MULTIPLAYER_DRAW:
             _subaddiemulti_entrypoint_2();
             func_80101FDC(actor, 6);
             _gcfrontend_entrypoint_10();
@@ -599,7 +599,7 @@ void func_80801114_chmonsterinterior(Actor *actor, s32 dialog_id, s32 arg)
 
 s32 func_80801180_chmonsterinterior(Actor *actor, s32 dialog_id, s32 arg)
 {
-    if (dialog_id == 0x17F8) {
+    if (dialog_id == ASSET_17F8_DIALOG_CHOMPASAURUS_BELLY_MULTIPLAYER_WIN) {
         MonsterinteriorMem *data;
         data = actor_getAdditionalMem(actor, 0);
         return data->unk4 + 1;
@@ -646,9 +646,9 @@ void func_808011BC_chmonsterinterior(Actor *actor)
              k++) {
         }
         data->unk4 = k;
-        dialog_id = 0x17F8;
+        dialog_id = ASSET_17F8_DIALOG_CHOMPASAURUS_BELLY_MULTIPLAYER_WIN;
     } else {
-        dialog_id = 0x17F9;
+        dialog_id = ASSET_17F9_DIALOG_CHOMPASAURUS_BELLY_MULTIPLAYER_DRAW;
     }
     _subaddiemulti_entrypoint_1(0, 0);
     func_80101FDC(actor, 4);

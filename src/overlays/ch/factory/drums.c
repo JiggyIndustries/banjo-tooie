@@ -43,15 +43,15 @@ s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg);
 Unk80107388Entry D_80800FE0_chfactorydrums[5] = {{1, 0}, {8, 0}, {8, 0}, {7, 0}, {9, 0}};
 ActorAnimation D_80800FF4_chfactorydrums[10] = {
     {0.0f, 0, 0},
-    {0.467f, 684, 68},
-    {0.467f, 684, 66},
-    {0.287f, 679, 1},
-    {0.467f, 684, 146},
-    {0.66f, 683, 66},
-    {0.66f, 683, 66},
-    {0.66f, 683, 98},
-    {0.467f, 684, 68},
-    {0.467f, 684, 68},
+    {0.467f, ASSET_2AC_ANIM_GI_DRUM_REST, 68},
+    {0.467f, ASSET_2AC_ANIM_GI_DRUM_REST, 66},
+    {0.287f, ASSET_2A7_ANIM_GI_DRUM_WALK, 1},
+    {0.467f, ASSET_2AC_ANIM_GI_DRUM_REST, 146},
+    {0.66f, ASSET_2AB_ANIM_GI_DRUM_ATTACK, 66},
+    {0.66f, ASSET_2AB_ANIM_GI_DRUM_ATTACK, 66},
+    {0.66f, ASSET_2AB_ANIM_GI_DRUM_ATTACK, 98},
+    {0.467f, ASSET_2AC_ANIM_GI_DRUM_REST, 68},
+    {0.467f, ASSET_2AC_ANIM_GI_DRUM_REST, 68},
 };
 FreezyConfig D_80801044_chfactorydrums[5] = {
     {3, 2.4f, 1, 1},
@@ -67,11 +67,11 @@ Vec2f D_808010B0_chfactorydrums[6] = {{0.0f, 0.2f}, {0.15f, 1.0f}, {0.35f, 0.8f}
                                       {0.5f, 0.2f}, {0.65f, 1.0f}, {0.85f, 0.8f}};
 Vec3f D_808010E0_chfactorydrums = {1.1f, -0.0014f, 0.35f};
 s16 D_808010EC_chfactorydrums[36] = {
-    29, 2505, 22, 4096, 43, 384, 768, 34, 128, 256, 1280, 2560, 21, 51, 76, 25, 0, 7, 44, -40, 50,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 22, 4096, 43, 384, 768, 34, 128, 256, 1280, 2560, 21, 51, 76, 25, 0, 7, 44, -40, 50,
     -40, 40, 150, 40, 32, -1, -176, 10, -40, 0, -40, 40, 200, 40, 0
 };
 s16 D_80801134_chfactorydrums[36] = {
-    29, 2512, 22, 4096, 43, 384, 768, 34, 128, 256, 1280, 2560, 21, 51, 76, 25, 0, 7, 44, -40, 50,
+    29, ASSET_9D0_SPRITE_GI_TOXIC_CLOUD, 22, 4096, 43, 384, 768, 34, 128, 256, 1280, 2560, 21, 51, 76, 25, 0, 7, 44, -40, 50,
     -40, 40, 150, 40, 32, 240, 848, 10, -40, 0, -40, 40, 200, 40, 0
 };
 s16 D_8080117C_chfactorydrums[30] = {
@@ -80,16 +80,16 @@ s16 D_8080117C_chfactorydrums[30] = {
 };
 s16 D_808011B8_chfactorydrums[10] = {19, 1224, 22, 24000, 1, 200, 6000, 10, 332, 0};
 s16 D_808011CC_chfactorydrums[30] = {
-    29, 2512, 22, 4096, 43, 384, 512, 34, 128, 256, 1280, 2560, 21, 0, 76, 25, 0, 7, 44, -40, 50,
+    29, ASSET_9D0_SPRITE_GI_TOXIC_CLOUD, 22, 4096, 43, 384, 512, 34, 128, 256, 1280, 2560, 21, 0, 76, 25, 0, 7, 44, -40, 50,
     -40, 40, 150, 40, 32, 240, 848, 0, 0
 };
 s16 D_80801208_chfactorydrums[36] = {
-    29, 2505, 22, 4096, 43, 384, 768, 34, 128, 256, 1280, 2560, 21, 51, 76, 25, 0, 7, 44, -40, 50,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 22, 4096, 43, 384, 768, 34, 128, 256, 1280, 2560, 21, 51, 76, 25, 0, 7, 44, -40, 50,
     -40, 40, 150, 40, 32, -1, -176, 10, -40, 0, -40, 40, 200, 40, 0
 };
 f32 D_80801250_chfactorydrums[3] = {0.0f, 250.0f, 0.0f};
 ActorData D_8080125C_chfactorydrums = {
-    277, 1008, 0x7CF, 1, D_80800FF4_chfactorydrums, chfactorydrums_update, func_80105834,
+    277, 1008, ASSET_7CF_MODEL_GI_DRUM_1, 1, D_80800FF4_chfactorydrums, chfactorydrums_update, func_80105834,
     actor_draw, 0xBB8, 0, 1.5f, 0, 0, {{17285, 545}}, NULL, func_80108ED0, 12, 0,
     func_808003A8_chfactorydrums, actor_new, {{-32766, 21533}}, chfactorydrums_eventHandler,
     D_80800FE0_chfactorydrums
@@ -357,19 +357,19 @@ void chfactorydrums_update(Actor *drum)
 
             func_800BABB8(fx_0, drum->position, drum->position, 1.0f, D_8080117C_chfactorydrums);
 
-            func_800BA670(fx_0, 0x88C);
+            func_800BA670(fx_0, ASSET_88C_MODEL_GI_DRUM_PART_2);
             func_800BA4D0(fx_0, (s16) (drum->position[1] + 35.0f));
             func_800BA22C(fx_0, 2);
 
             func_800BABB8(fx_1, drum->position, drum->position, 1.0f, D_8080117C_chfactorydrums);
 
-            func_800BA670(fx_1, 0x88D);
+            func_800BA670(fx_1, ASSET_88D_MODEL_GI_DRUM_PART_3);
             func_800BA4D0(fx_1, (s16) (drum->position[1] + 35.0f));
             func_800BA22C(fx_1, 2);
 
             func_800BABB8(fx_2, drum->position, drum->position, 1.0f, D_8080117C_chfactorydrums);
 
-            func_800BA670(fx_2, 0x88B);
+            func_800BA670(fx_2, ASSET_88B_MODEL_GI_DRUM_PART_1);
 
             func_800BA544(fx_2, drum->unk74_7 != 0x32 ? _chfactorydrums_entrypoint_0
                                                             : _chfactorydrums_entrypoint_1);
@@ -467,7 +467,7 @@ s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg)
         case 0x95:
             _subaddierouteDll_entrypoint_1(drum);
             if (drum->unk74_7 == 0x32) {
-                func_80103140(drum, 0x7D0, drum->unk0->unk16);
+                func_80103140(drum, ASSET_7D0_MODEL_GI_DRUM_2, drum->unk0->unk16);
             }
             func_80800CD0_chfactorydrums(drum, 1);
             return 1;

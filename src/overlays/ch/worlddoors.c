@@ -16,13 +16,13 @@ void func_80800750_chworlddoors(Actor* arg0);
 s32 func_808006A8_chworlddoors(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800990_chworlddoors[36] = {
-    29, 2533, 27, -800, -600, 45, 800, 1000, 14, 0, 40, 22, 4098, 34, 51, 76, 153, 230, 21, 0, 204,
+    29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 27, -800, -600, 45, 800, 1000, 14, 0, 40, 22, 4098, 34, 51, 76, 153, 230, 21, 0, 204,
     43, 192, 384, 4, 76, 7, 2, 0, 0, -15563, 0, -15600, 0, -15605, 0
 };
 s16 D_808009D8_chworlddoors[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
 s16 D_808009E8_chworlddoors[8] = {19, 1193, 2, 30, 10, 256, 0, 0};
 s32 D_808009F8_chworlddoors[3] = {255, 255, 255};
-ActorData D_80800A04_chworlddoors = {344, 1307, 0x966, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
+ActorData D_80800A04_chworlddoors = {344, 1307, ASSET_966_MODEL_IOH_WORLD_OPENING_UNKNOWN, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, func_80800750_chworlddoors, func_80108ED0, 0,
     0, NULL, actor_new, {{-32704, 1026}}, func_808006A8_chworlddoors, NULL};
 
@@ -244,7 +244,7 @@ void func_80800798_chworlddoors(Actor* arg0, GraphicsBuffers* arg1)
             scale = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0001f, 20.0f);
             alpha = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0f, 255.0f);
             modelRender_setDepthMode(0);
-            modelRender_draw(arg1, DOOR_DATA(arg0)->unk10, arg0->rotation, scale, NULL, asset_load(0x8CB));
+            modelRender_draw(arg1, DOOR_DATA(arg0)->unk10, arg0->rotation, scale, NULL, asset_load(ASSET_8CB_MODEL_WORLD_DOOR_UNKNOWN));
             actor_draw(arg0, arg1);
             func_800B99CC(arg1, alpha, D_808009F8_chworlddoors);
             break;

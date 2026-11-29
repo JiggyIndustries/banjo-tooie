@@ -54,7 +54,7 @@ void cheggproximity_update(Actor *actor);
 void func_80800164_cheggproximity(Actor *actor, GraphicsBuffers *gfx);
 s32 cheggproximity_eventHandler(Actor *actor, s32 msg, s32 param_2);
 
-ActorData D_80800CE0_cheggproximity = {365, 352, 0x9C5, 1, NULL, cheggproximity_update, func_80105834, func_80800164_cheggproximity,
+ActorData D_80800CE0_cheggproximity = {365, 352, ASSET_9C5_SPRITE_PROXIMITY_EGG, 1, NULL, cheggproximity_update, func_80105834, func_80800164_cheggproximity,
     0, 0, 1.0f, 0, 0, {{0, 4}}, _suegg_entrypoint_2, func_80108ED0, 0x4C, 0xAC, _suegg_entrypoint_5,
     actor_new, {{-32768, 16}}, cheggproximity_eventHandler, NULL};
 s16 D_80800D28_cheggproximity[12] = {19, 1630, 22, 14000, 1, 300, 2000, 0, 0, 0, 0, 0};

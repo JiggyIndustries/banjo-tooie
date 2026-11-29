@@ -30,31 +30,31 @@ void func_80800AD4_chcrusher(Actor *arg0);
 
 s16 D_80800B30_chcrusher[12] = {19, 1230, 13, 230, 307, 22, 32000, 1, 500, 5000, 0, 0};
 f32 D_80800B48_chcrusher[3][4] = {{0.5f, 1.0f, 2.0f, 1.0f}, {2.0f, 2.0f, 2.0f, 2.0f}, {1.0f, 2.0f, 0.5f, 2.0f}};
-ActorAnimation D_80800B78_chcrusher[4] = {{0.0f, 0, 0}, {10000000.0f, 135, 0}, {0.8f, 135, 0}, {10000000.0f, 135, 0}};
-ActorData D_80800B98_chcrusher = {606, 378, 0x683, 1, D_80800B78_chcrusher, func_808000D4_chcrusher, func_80105834,
+ActorAnimation D_80800B78_chcrusher[4] = {{0.0f, 0, 0}, {10000000.0f, ASSET_87_ANIM_CRUSHER_ATTACK, 0}, {0.8f, ASSET_87_ANIM_CRUSHER_ATTACK, 0}, {10000000.0f, ASSET_87_ANIM_CRUSHER_ATTACK, 0}};
+ActorData D_80800B98_chcrusher = {606, 378, ASSET_683_MODEL_GGM_CRUSHER, 1, D_80800B78_chcrusher, func_808000D4_chcrusher, func_80105834,
     func_80800068_chcrusher, 0, 0, 0.0f, 0, 0, {{4104, 14}}, func_808005C0_chcrusher,
     NULL, 0, 0, func_808005C8_chcrusher, actor_new, {{-32767, 2}}, func_80800000_chcrusher,
     NULL};
 s16 D_80800BE0_chcrusher[8] = {19, 1244, 22, 20000, 1, 500, 5000, 0};
 s16 D_80800BF0_chcrusher[40] = {
-    2576, 29, 2525, 25, 0, 7, 10, -5, -5, 80, 5, 5, 0, 44, -30, -5, 200, 30, 5, 400, 27, 5, 10, 34,
+    2576, 29, ASSET_9DD_SPRITE_SMOKE_1, 25, 0, 7, 10, -5, -5, 80, 5, 5, 0, 44, -30, -5, 200, 30, 5, 400, 27, 5, 10, 34,
     0, 51, 179, 384, 42, 12, 25, 64, 128, 21, 0, 217, 25602, 40, 115, 0
 };
-ActorData D_80800C40_chcrusher = {608, 380, 0x686, 1, NULL, func_80800734_chcrusher, func_80105834, actor_draw,
+ActorData D_80800C40_chcrusher = {608, 380, ASSET_686_MODEL_GGM_CRUSHING_SHED_ROLLER, 1, NULL, func_80800734_chcrusher, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{136, 1028}}, NULL, func_80108ED0, 0, 0, func_80800838_chcrusher,
     actor_new, {{0, 0}}, func_80800684_chcrusher, NULL};
 Vec3f D_80800C88_chcrusher = {{-2.3e+03f, -5e+01f, -675.0f}};
 Vec3f D_80800C94_chcrusher = {{-2245.0f, 7.2e+02f, -5e+01f}};
 s16 D_80800CA0_chcrusher[8] = {19, 1227, 22, 32000, 1, 500, 5000, 0};
-ActorAnimation D_80800CB0_chcrusher[3] = {{0.0f, 0, 0}, {10000000.0f, 141, 0}, {9.428572f, 141, 0}};
-ActorData D_80800CC8_chcrusher = {607, 379, 0x684, 1, D_80800CB0_chcrusher, func_808008FC_chcrusher, func_80105834,
+ActorAnimation D_80800CB0_chcrusher[3] = {{0.0f, 0, 0}, {10000000.0f, ASSET_8D_ANIM_CRUSHING_SHED_BELT_MOVE, 0}, {9.428572f, ASSET_8D_ANIM_CRUSHING_SHED_BELT_MOVE, 0}};
+ActorData D_80800CC8_chcrusher = {607, 379, ASSET_684_MODEL_GGM_CRUSHING_SHED_BELT, 1, D_80800CB0_chcrusher, func_808008FC_chcrusher, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{8, 1028}}, func_80800ACC_chcrusher, NULL,
     0, 0, func_80800A98_chcrusher, actor_new, {{-32640, 2}}, NULL, NULL};
 s16 D_80800D10_chcrusher[8] = {19, 1229, 22, 18000, 1, 500, 5000, 0};
-ActorData D_80800D20_chcrusher = {8, 381, 0x685, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834, actor_draw,
+ActorData D_80800D20_chcrusher = {8, 381, ASSET_685_MODEL_SWITCH, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{4104, 2060}}, NULL, _chswitch_entrypoint_0, 0, 0, func_80800AD4_chcrusher,
     actor_new, {{-32767, 2048}}, NULL, NULL};
-ActorData D_80800D68_chcrusher = {344, 902, 0x6AC, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+ActorData D_80800D68_chcrusher = {344, 902, ASSET_6AC_MODEL_SHADOW_2, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{2, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 2050}}, NULL, NULL};
 
 s32 func_80800000_chcrusher(Actor* arg0, s32 msg, s32 arg2)

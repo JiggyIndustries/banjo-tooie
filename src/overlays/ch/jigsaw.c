@@ -15,7 +15,7 @@ void func_80800070_chjigsaw(Actor* arg0);
 s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2);
 void func_808006CC_chjigsaw(Actor* arg0);
 
-ActorData D_80800770_chjigsaw = {82, 543, 0x610, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
+ActorData D_80800770_chjigsaw = {82, 543, ASSET_610_MODEL_JIGGY, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
     0xDAC, 0, 0.9f, 0, 0, {{32, 4}}, func_8080017C_chjigsaw, func_80108ED0, 0, 0,
     func_80800070_chjigsaw, actor_new, {{-30720, 28676}}, func_80800518_chjigsaw,
     NULL};
@@ -208,7 +208,7 @@ void func_808006CC_chjigsaw(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    if ((_subaddiedialog_entrypoint_16() != 0) && (_subaddiedialog_entrypoint_11(NULL, 0xD0AU, 0U, arg0->position, 0x6FU) != 0))
+    if ((_subaddiedialog_entrypoint_16() != 0) && (_subaddiedialog_entrypoint_11(NULL, ASSET_D0A_DIALOG_JIGGY_COLLECT_ALL, 0U, arg0->position, 0x6FU) != 0))
     {
         _gcfrontend_entrypoint_9(0x85);
         actor_mark_delete(arg0);

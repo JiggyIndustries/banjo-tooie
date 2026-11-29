@@ -14,13 +14,13 @@ ActorData D_80800494_chjinjovillagecamera1 = {344, 1166, 0, 1, NULL, func_808003
 void func_80800000_chjinjovillagecamera1(Actor* arg0, s32 textId, s32 arg2)
 {
     switch (textId) {
-        case 0x1522:
+        case ASSET_1522_DIALOG_JINJO_JV_RESCUED:
             _glcutDll_entrypoint_17();
             break;
 
-        case 0x1523:
-        case 0x1524:
-        case 0x1565:
+        case ASSET_1523_DIALOG_JINJO_JV_FIRST_FAMILY_COMPLETE:
+        case ASSET_1524_DIALOG_JINJO_JV_RESCUED_FAMILY_COMPLETE:
+        case ASSET_1565_DIALOG_JINJO_JV_FIRST_FAMILY_COMPLETE_WHITE:
             func_80101FDC(arg0, 2);
             arg0->unk58 = 1.5f;
             break;
@@ -63,14 +63,14 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
                 collected = collectable_getNumJinjoCollectedColor(index);
                 if (collected == func_800D129C(index)) {
                     flag_setValueTrue(FLAG_43D_DIALOG_COMPLETE_JINJO_FAMILY);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1524, 4, NULL, _chjinjo_entrypoint_0(index));
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1524_DIALOG_JINJO_JV_RESCUED_FAMILY_COMPLETE, 4, NULL, _chjinjo_entrypoint_0(index));
                     return TRUE;
                 }
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1522, 4, NULL, _chjinjo_entrypoint_0(index));
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1522_DIALOG_JINJO_JV_RESCUED, 4, NULL, _chjinjo_entrypoint_0(index));
                 return TRUE;
             }
             if (!flag_getAndSetValue(FLAG_43D_DIALOG_COMPLETE_JINJO_FAMILY, 1)) {
-                textId = (index == 0) ? 0x1565 : 0x1523;
+                textId = (index == 0) ? ASSET_1565_DIALOG_JINJO_JV_FIRST_FAMILY_COMPLETE_WHITE : ASSET_1523_DIALOG_JINJO_JV_FIRST_FAMILY_COMPLETE;
                 _subaddiedialog_entrypoint_11(arg0->unk0, textId, 4, NULL, _chjinjo_entrypoint_0(index));
                 return TRUE;
             }

@@ -21,18 +21,18 @@ void func_80800700_chtoxicroomprops(Actor* this);
 
 Vec3f D_808009A0_chtoxicroomprops = {{1.22e+03f, 4e+02f, 0.0f}};
 s16 D_808009AC_chtoxicroomprops[26] = {
-    29, 2505, 24, 0, 12, 0, 43, 14, 10, 100, 31, 255, 1024, 6402, 34, 256, 307, 0, 0, 21, 76, 76,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 24, 0, 12, 0, 43, 14, 10, 100, 31, 255, 1024, 6402, 34, 256, 307, 0, 0, 21, 76, 76,
     43, 128, 128, 0
 };
 s16 D_808009E0_chtoxicroomprops[4] = {19, 1204, 0, 0};
-ActorData D_808009E8_chtoxicroomprops = {344, 1004, 0x886, 1, NULL, func_80800000_chtoxicroomprops, func_80105834, actor_draw,
+ActorData D_808009E8_chtoxicroomprops = {344, 1004, ASSET_886_MODEL_GI_EXTRACTOR_FAN, 1, NULL, func_80800000_chtoxicroomprops, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{4224, 11264}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     9218}}, func_8080030C_chtoxicroomprops, NULL};
 ActorData D_80800A30_chtoxicroomprops = {344, 1148, 0, 0, NULL, func_80800670_chtoxicroomprops, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800650_chtoxicroomprops,
     actor_new, {{-32768, 2}}, NULL, NULL};
 s16 D_80800A78_chtoxicroomprops[6] = {19, 1223, 24, 2, 0, 0};
-ActorData D_80800A84_chtoxicroomprops = {344, 1046, 0x830, 1, NULL, func_80800758_chtoxicroomprops, func_80105834, func_8010A730,
+ActorData D_80800A84_chtoxicroomprops = {344, 1046, ASSET_830_MODEL_GI_QUALITY_CONTROL_DOOR, 1, NULL, func_80800758_chtoxicroomprops, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800700_chtoxicroomprops,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 
@@ -54,7 +54,7 @@ void func_80800000_chtoxicroomprops(Actor* this)
             if (!this->unk74_30 && this->rotation[1] == 193.0f) {
                 this->unk74_30 = TRUE;
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(this->unk0, 0x133D, 7, this->position, 0xA3);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_133D_DIALOG_MR_TANNOY_DETOX_COUNTDOWN, 7, this->position, 0xA3);
             }
             if (rand_f() < 0.1f && _subaddiefade_entrypoint_0(other) > 0x50) {
                 pos = D_808009A0_chtoxicroomprops;

@@ -71,23 +71,23 @@ void func_80801300_chfiregen(Actor *actor);
 
 s16 D_80801570_chfiregen[8] = {19, 1205, 13, 230, 281, 24, 0, 0};
 s16 D_80801580_chfiregen[10] = {0x206, 0x13, 0x4B4, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
-ActorAnimation D_80801594_chfiregen[4] = {{0.0f, 0, 0}, {10000000.0f, 472, 0}, {0.4f, 472, 0}, {0.6f, 472, 0}};
-ActorData D_808015B4_chfiregen = {580, 426, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorAnimation D_80801594_chfiregen[4] = {{0.0f, 0, 0}, {10000000.0f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}, {0.4f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}, {0.6f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}};
+ActorData D_808015B4_chfiregen = {580, 426, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_808015FC_chfiregen = {580, 428, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_808015FC_chfiregen = {580, 428, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_80801644_chfiregen = {580, 430, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_80801644_chfiregen = {580, 430, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_8080168C_chfiregen = {580, 432, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_8080168C_chfiregen = {580, 432, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_808016D4_chfiregen = {580, 434, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_808016D4_chfiregen = {580, 434, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_8080171C_chfiregen = {580, 436, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_8080171C_chfiregen = {580, 436, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 s32 D_80801764_chfiregen[2][3] = {{255, 255, 255}, {100, 40, 0}};
@@ -471,7 +471,7 @@ void func_80800B4C_chfiregen(Actor *actor, s32 param_1)
         func_800DBEFC(actor->unk0->unk4, 4, pos);
         pos[1] -= 100.0f;
         emitter = func_800B53A4(param_1);
-        func_800BA3FC(emitter, rand_percentChance(0.7f) ? 0x9DC : 0x9CA);
+        func_800BA3FC(emitter, rand_percentChance(0.7f) ? ASSET_9DC_SPRITE_SMOKE_2 : ASSET_9CA_SPRITE_SMOKE_3);
         func_800BABB8(emitter, pos, NULL, 1.0f, D_80801784_chfiregen);
         func_800BA22C(emitter, param_1);
     }

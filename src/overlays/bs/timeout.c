@@ -14,7 +14,7 @@ BsScript D_80800340_bstimeout[4] = {
 };
 
 void bstimeout_entrypoint_0(PlayerState* self) {
-    baanim_playForDuration_onceSmooth(self, 0x77, 3.2f);
+    baanim_playForDuration_onceSmooth(self, ASSET_77_ANIM_BSTIMEOUT, 3.2f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800A4DA4(self, 0xA);

@@ -111,7 +111,7 @@ void bsmumswim_entrypoint_1(PlayerState *self) {
     func_800A046C(self);
     sp28 = func_800A3298(self);
     anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, ASSET_9D_ANIM_BSMUMSWIM_UNKNOWN);
+    anctrl_setIndex(anim_ctrl, ASSET_9D_ANIM_BSMUMSWIM_IDLE);
     anctrl_setPlaybackType(anim_ctrl, 2);
     anctrl_setDuration(anim_ctrl, 1.2f);
     anctrl_setStart(anim_ctrl, 0.6412f);
@@ -161,7 +161,7 @@ void func_80800498_bsmumswim(PlayerState *self) {
     if (bs_getPreviousState(self) == BS_STATE_F1) {
         func_8008B1C8(anim_ctrl, 0.8f);
     }
-    anctrl_setIndex(anim_ctrl, ASSET_9D_ANIM_BSMUMSWIM_UNKNOWN);
+    anctrl_setIndex(anim_ctrl, ASSET_9D_ANIM_BSMUMSWIM_IDLE);
     anctrl_setDuration(anim_ctrl, 2.8f);
     anctrl_setPlaybackType(anim_ctrl, 2);
     anctrl_start(anim_ctrl);
@@ -223,7 +223,7 @@ void func_80800750_bsmumswim(PlayerState *self) {
     func_80800114_bsmumswim(self);
     anctrl_reset(anim_ctrl);
     func_8008B1C8(anim_ctrl, sp28);
-    anctrl_setIndex(anim_ctrl, ASSET_9C_ANIM_BSMUMSWIM_UNKNOWN);
+    anctrl_setIndex(anim_ctrl, ASSET_9C_ANIM_BSMUMSWIM_MOVE);
     anctrl_setStart(anim_ctrl, 0.8f);
     anctrl_setPlaybackType(anim_ctrl, 2);
     anctrl_start(anim_ctrl);

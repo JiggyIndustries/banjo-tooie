@@ -12,12 +12,12 @@ void func_80800014_chtnthut(Actor* arg0);
 void func_8080000C_chtnthut(Actor *arg0);
 s32 func_808000B0_chtnthut(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800220_chtnthut = {344, 330, 0x6A8, 1, NULL, func_80800014_chtnthut, func_80105834, actor_draw,
+ActorData D_80800220_chtnthut = {344, 330, ASSET_6A8_MODEL_GGM_TNT_HUT, 1, NULL, func_80800014_chtnthut, func_80105834, actor_draw,
     0, 0xBB8, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtnthut,
     actor_new, {{-32768, 11266}}, func_808000B0_chtnthut, NULL};
 s16 D_80800268_chtnthut[56] = {
-    1040, 29, 2525, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20,
-    20, 40, 20, 32, -8537, 29120, 10, -250, 50, -250, 250, 200, 250, 1050, 3856, 29, 1699, 20, 45,
+    1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20,
+    20, 40, 20, 32, -8537, 29120, 10, -250, 50, -250, 250, 200, 250, 1050, 3856, 29, ASSET_6A3_MODEL_UNKNOWN, 20, 45,
     500, 750, 34, 179, 204, 102, 153, 30, 80, 80, 13, 100, 5, -345, 3866, 0
 };
 s16 D_808002D8_chtnthut[12] = {42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, -1};

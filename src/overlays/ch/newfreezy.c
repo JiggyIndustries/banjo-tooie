@@ -73,7 +73,7 @@ s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, s32 arg);
 Vec3f D_80801950_chnewfreezy = {0.577f, 0.577f, 0.577f};
 FreezyQuaternion D_8080195C_chnewfreezy = {{0.0f, 0.0f, 0.0f, 0.0f}};
 Vec3f D_8080196C_chnewfreezy = {{0.0f, 0.0f, 0.0f}};
-ActorData D_80801978_chnewfreezy = {758, 767, 0x75D, 1, NULL, func_808002C0_chnewfreezy, func_80105834, func_808016B4_chnewfreezy,
+ActorData D_80801978_chnewfreezy = {758, 767, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_808002C0_chnewfreezy, func_80105834, func_808016B4_chnewfreezy,
     0, 0, 0.0f, 0, 0, {{18, 32}}, func_80800020_chnewfreezy, func_80108ED0, 0, 8,
     func_80800000_chnewfreezy, actor_new, {{-32768, 8192}}, func_808017FC_chnewfreezy,
     NULL};
@@ -206,7 +206,7 @@ void func_808002C0_chnewfreezy(Actor *actor)
                     }
                     func_800EEBF0(sparkle_pos, unk_1, chunk->scale * 25.0f);
                     ml_vec3f_add(sparkle_pos, chunk->pos);
-                    _fxtwinkle_entrypoint_1(sparkle_pos, ASSET_9E5_LIGHT_BLUE_SPARKLE);
+                    _fxtwinkle_entrypoint_1(sparkle_pos, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE);
                 }
                 break;
             case 1:
@@ -577,9 +577,9 @@ void func_808016B4_chnewfreezy(Actor *actor, GraphicsBuffers *unk_0)
     u32 i;
     if (func_800E3E8C(NEWFREEZY_DATA(actor)->unk10, (f32) actor->unk74_7)) {
         part = actor_getAdditionalMem(actor, 0);
-        models[0] = asset_load(0x74C);
-        models[1] = asset_load(0x74D);
-        models[2] = asset_load(0x74E);
+        models[0] = asset_load(ASSET_74C_MODEL_FREEZY_ICE_CHUNK_1);
+        models[1] = asset_load(ASSET_74D_MODEL_FREEZY_ICE_CHUNK_2);
+        models[2] = asset_load(ASSET_74E_MODEL_FREEZY_ICE_CHUNK_3);
         for (i = 0; i < actor->unk6C_0; i++, part++) {
             if (part->state != 3) {
                 if (_subaddiefade_entrypoint_0(actor) < 255)

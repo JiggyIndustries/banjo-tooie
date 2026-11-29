@@ -13,7 +13,7 @@ ActorData D_808004D0_cheggnormal =
 {
     /*0x0*/ 0x26C,
     /*0x2*/ 0x15A,
-    /*0x4*/ 0x9D7,
+    /*0x4*/ ASSET_9D7_SPRITE_NORMAL_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_80800194_cheggnormal,

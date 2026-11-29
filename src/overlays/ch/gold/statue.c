@@ -9,13 +9,13 @@ s16 D_808008A0_chgoldstatue[12] = {19, 1185, 13, 225, 243, 22, 11000, 1, 2500, 5
 s16 D_808008B8_chgoldstatue[12] = {19, 1586, 13, 140, 166, 22, 8000, 1, 2500, 5000, 0, 0};
 ActorAnimation D_808008D0_chgoldstatue[8] = {
     {0.0f, 0, 0},
-    {13.6f, 493, 68},
-    {13.6f, 493, 68},
-    {13.6f, 493, 2},
-    {13.6f, 493, 2},
-    {7.0f, 494, 2},
-    {7.0f, 494, 2},
-    {7.0f, 494, 1},
+    {13.6f, ASSET_1ED_ANIM_GOLDEN_GOLIATH_RISE, 68},
+    {13.6f, ASSET_1ED_ANIM_GOLDEN_GOLIATH_RISE, 68},
+    {13.6f, ASSET_1ED_ANIM_GOLDEN_GOLIATH_RISE, 2},
+    {13.6f, ASSET_1ED_ANIM_GOLDEN_GOLIATH_RISE, 2},
+    {7.0f, ASSET_1EE_ANIM_BSSTATUE_IDLE, 2},
+    {7.0f, ASSET_1EE_ANIM_BSSTATUE_IDLE, 2},
+    {7.0f, ASSET_1EE_ANIM_BSSTATUE_IDLE, 1},
 };
 
 void func_80800000_chgoldstatue(Actor* arg0)
@@ -58,7 +58,7 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
     switch (arg0->unk70_10) {
         case 2:
             _subaddieDll_entrypoint_4(arg0, 1);
-            func_801032B0(arg0, 0x673, arg0->unk0->unk16);
+            func_801032B0(arg0, ASSET_673_MODEL_GOLDEN_GOLIATH, arg0->unk0->unk16);
             if (!flag_getValue(FLAG_57C_MUMBO_MAGIC_SUMMON_GOLDEN_GOLIATH)) {
                 _capod_entrypoint_13(arg0->unk0, NULL, 2, 0x20);
             } else {
@@ -90,7 +90,7 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
             break;
 
         case 7:
-            func_801032B0(arg0, 0x673, arg0->unk0->unk16);
+            func_801032B0(arg0, ASSET_673_MODEL_GOLDEN_GOLIATH, arg0->unk0->unk16);
             break;
     }
 }
@@ -139,7 +139,7 @@ f32 D_80800940_chgoldstatue[5] = {0.43f, 0.56f, 0.77f, 0.9f, -1.0f};
 f32 D_80800954_chgoldstatue[5] = {0.5f, 0.66f, 0.84f, 0.97f, -1.0f};
 s16 D_80800968_chgoldstatue[10] = {19, 1197, 22, 25000, 10, 153, 1, 2500, 5000, 0};
 s16 D_8080097C_chgoldstatue[10] = {19, 1193, 22, 25000, 10, 256, 1, 2500, 5000, 0};
-ActorData D_80800990_chgoldstatue = {629, 355, 0x83E, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
+ActorData D_80800990_chgoldstatue = {629, 355, ASSET_83E_MODEL_GOLDEN_IDOL_INGROUND, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
     func_808000B4_chgoldstatue, 0x3E8, 0, 0.0f, 0, 0, {{8, 321}}, NULL, NULL, 0,
     0, func_808002C8_chgoldstatue, actor_new, {{-32768, 1026}}, NULL, NULL};
 

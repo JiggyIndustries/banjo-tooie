@@ -8,11 +8,11 @@ s32 func_808005D8_chwallsnakebaddy(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_808006A0_chwallsnakebaddy[8] = {
     {0.0f, 0, 0},
-    {2.2f, 421, 68},
-    {2.2f, 421, 2},
-    {2.2f, 422, 2},
-    {2.7f, 420, 2},
-    {2.7f, 427, 2},
+    {2.2f, ASSET_1A5_ANIM_SNAPDRAGON_ATTACK_LOW, 68},
+    {2.2f, ASSET_1A5_ANIM_SNAPDRAGON_ATTACK_LOW, 2},
+    {2.2f, ASSET_1A6_ANIM_SNAPDRAGON_ATTACK_HIGH, 2},
+    {2.7f, ASSET_1A4_ANIM_SNAPDRAGON_DIE_LOW, 2},
+    {2.7f, ASSET_1AB_ANIM_SNAPDRAGON_DIE_HIGH, 2},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
 };
@@ -21,10 +21,10 @@ s16 D_808006F4_chwallsnakebaddy[6] = {19, 1207, 22, 32000, 0, 0};
 s16 D_80800700_chwallsnakebaddy[8] = {19, 1206, 22, 32000, 13, 243, 268, 0};
 s16 D_80800710_chwallsnakebaddy[8] = {19, 1207, 22, 32760, 10, 204, 0, 0};
 s16 D_80800720_chwallsnakebaddy[24] = {
-    29, 2525, 43, 409, 460, 34, 384, 512, 512, 640, 21, 0, 38, 25, 0, 7, 44, -50, 10, -50, 50, 50,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 409, 460, 34, 384, 512, 512, 640, 21, 0, 38, 25, 0, 7, 44, -50, 10, -50, 50, 50,
     50, 0
 };
-s16 D_80800750_chwallsnakebaddy[6] = {1760, 1761, 1762, 1764, 1763, 0};
+s16 D_80800750_chwallsnakebaddy[6] = {ASSET_6E0_MODEL_SNAPDRAGON_PART_1, ASSET_6E1_MODEL_SNAPDRAGON_PART_2, ASSET_6E2_MODEL_SNAPDRAGON_PART_3, ASSET_6E4_MODEL_SNAPDRAGON_PART_5, ASSET_6E3_MODEL_SNAPDRAGON_PART_4, 0};
 u8 D_8080075C_chwallsnakebaddy[8] = {8, 2, 2, 2, 1, 0, 0, 0};
 s16 D_80800764_chwallsnakebaddy[20] = {43, 512, 640, 45, 350, 450, 39, 200, 200, 400, 400, 27, -1000, -800, 35, 204, 12, 20, 0, 0};
 s16 D_8080078C_chwallsnakebaddy[6] = {12, 100, 32, 18062, 190, 0};
@@ -32,7 +32,7 @@ u8 D_80800798_chwallsnakebaddy[4] = {95, 150, 10, 230};
 s16 D_8080079C_chwallsnakebaddy[6] = {19, 1055, 22, 17000, 0, 0};
 s16 D_808007A8_chwallsnakebaddy[6] = {19, 1045, 22, 17000, 0, 0};
 ActorData D_808007B4_chwallsnakebaddy = {
-    345, 273, 0x666, 1, D_808006A0_chwallsnakebaddy, func_80800000_chwallsnakebaddy, func_80105834,
+    345, 273, ASSET_666_MODEL_SNAPDRAGON, 1, D_808006A0_chwallsnakebaddy, func_80800000_chwallsnakebaddy, func_80105834,
     func_8080027C_chwallsnakebaddy, 0x7D0, 0, 0.0f, 0, 0, {{0, 34}}, NULL, func_80108ED0, 0, 0,
     func_80800650_chwallsnakebaddy, actor_new, {{-32720, 9233}}, func_808005D8_chwallsnakebaddy,
     D_808006E0_chwallsnakebaddy

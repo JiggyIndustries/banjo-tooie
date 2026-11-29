@@ -348,7 +348,7 @@ void func_80800744_bstrexsmall(PlayerState* self) {
     self->unk16C = 250.0f;
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0x148);
+    anctrl_setIndex(temp_v0, ASSET_148_ANIM_BSTREXSMALL_DIE);
     anctrl_setSubrange(temp_v0, 0.0f, 0.12f);
     anctrl_setDuration(temp_v0, 4.5f);
     anctrl_setPlaybackType(temp_v0, 1);
@@ -432,7 +432,7 @@ void func_80800A24_bstrexsmall(PlayerState* self, s32 arg1) {
     {
     case 1:
         anctrl_reset(temp_s0);
-        anctrl_setIndex(temp_s0, 0x1D1);
+        anctrl_setIndex(temp_s0, ASSET_1D1_ANIM_BSTREX_JUMP);
         anctrl_setDuration(temp_s0, 4.0f);
         anctrl_setSubrange(temp_s0, 0.0f, 0.715f);
         anctrl_setPlaybackType(temp_s0, 1);
@@ -520,7 +520,7 @@ void func_80800CA4_bstrexsmall(PlayerState* self, s32 arg1)
     {
     case 1:
         anctrl_reset(temp_a0);
-        anctrl_setIndex(temp_a0, 0x1D1);
+        anctrl_setIndex(temp_a0, ASSET_1D1_ANIM_BSTREX_JUMP);
         anctrl_setDuration(temp_a0, 2.2f);
         anctrl_setSubrange(temp_a0, 0.0f, 0.715f);
         anctrl_setPlaybackType(temp_a0, 1);
@@ -608,7 +608,7 @@ void func_80801004_bstrexsmall(PlayerState* self)
 void func_8080102C_bstrexsmall(PlayerState* self) {
     bstrexsmall_entrypoint_2(self);
     _babounce_entrypoint_4(self, 1);
-    _babounce_entrypoint_5(self, 0x147, 0.69f);
+    _babounce_entrypoint_5(self, ASSET_147_ANIM_BSTREX_OW, 0.69f);
 }
 
 void func_8080106C_bstrexsmall(PlayerState* self) {
@@ -637,7 +637,7 @@ void func_808010E8_bstrexsmall(PlayerState* self)
 void func_80801110_bstrexsmall(PlayerState* self) {
     bstrexsmall_entrypoint_2(self);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0x147, 0.69f);
+    _babounce_entrypoint_5(self, ASSET_147_ANIM_BSTREX_OW, 0.69f);
 }
 
 void func_80801150_bstrexsmall(PlayerState* self) {
@@ -706,7 +706,7 @@ void func_80801294_bstrexsmall(PlayerState* self, s32 arg1) {
         return;
     case 1:
         bstrexsmall_entrypoint_2(self);
-        baanim_playForDuration_onceSmooth(self, 0x1D0, 3.1f);
+        baanim_playForDuration_onceSmooth(self, ASSET_1D0_ANIM_BSTREX_ROAR, 3.1f);
         func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_2_NORMAL);
         yaw_setVelocityBounded(self, 55.0f, 0.8f);
         baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -798,7 +798,7 @@ void func_808015BC_bstrexsmall(PlayerState* self)
 
 void func_808015DC_bstrexsmall(PlayerState* self) {
     bstrexsmall_entrypoint_2(self);
-    baanim_playForDuration_loopSmooth(self, 0x1CF, 0.7f);
+    baanim_playForDuration_loopSmooth(self, ASSET_1CF_ANIM_BSTREX_RUN, 0.7f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 500.0f, 6.5f);
     baanim_setDurationRange(self, 0.1f, 10.0f);
@@ -843,7 +843,7 @@ void func_80801748_bstrexsmall(PlayerState* self)
     }
     anctrl_reset(temp_s0);
     func_8008B1C8(temp_s0, var_f0);
-    anctrl_setIndex(temp_s0, 0x1D2);
+    anctrl_setIndex(temp_s0, ASSET_1D2_ANIM_BSTREX_IDLE);
     anctrl_setDuration(temp_s0, 8.5f);
     anctrl_setStart(temp_s0, 0.13f);
     anctrl_setPlaybackType(temp_s0, 2);
@@ -891,7 +891,7 @@ void func_80801970_bstrexsmall(PlayerState* self)
 void func_80801990_bstrexsmall(PlayerState* self)
 {
     bstrexsmall_entrypoint_2(self);
-    baanim_playForDuration_loopSmooth(self, 0x1CE, 1.2f);
+    baanim_playForDuration_loopSmooth(self, ASSET_1CE_ANIM_BSTREX_WALK, 1.2f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 500.0f, 6.5f);
     baanim_setDurationRange(self, 0.1f, 10.0f);

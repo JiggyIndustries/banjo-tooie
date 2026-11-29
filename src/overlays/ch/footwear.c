@@ -30,32 +30,32 @@ s32 func_80800364_chfootwear(Actor* this, s32 msg, s32 arg2);
 
 FootwearInfo D_808006E0_chfootwear[5] = {{17, 26, 3, 13, 0}, {14, 27, 2, 16, 0}, {38, 43, 3, 14, FLAG_04E_DIALOG_SPRINGY_STEP_SHOES}, {37, 41, 3, 15, FLAG_04F_DIALOG_CLAW_CLAMBER_BOOTS},
     {17, 26, 0, 13, 0}};
-ActorAnimation D_80800714_chfootwear[2] = {{0.0f, 0, 0}, {1.5f, 214, 0}};
-ActorAnimation D_80800724_chfootwear[2] = {{0.0f, 0, 0}, {0.7f, 103, 0}};
-ActorAnimation D_80800734_chfootwear[2] = {{0.0f, 0, 0}, {0.8f, 532, 0}};
-ActorAnimation D_80800744_chfootwear[2] = {{0.0f, 0, 0}, {1.8f, 665, 0}};
+ActorAnimation D_80800714_chfootwear[2] = {{0.0f, 0, 0}, {1.5f, ASSET_D6_ANIM_TURBO_TRAINERS_IDLE, 0}};
+ActorAnimation D_80800724_chfootwear[2] = {{0.0f, 0, 0}, {0.7f, ASSET_67_ANIM_WADING_BOOTS_WALK, 0}};
+ActorAnimation D_80800734_chfootwear[2] = {{0.0f, 0, 0}, {0.8f, ASSET_214_ANIM_SPRINGY_STEP_SHOES_IDLE, 0}};
+ActorAnimation D_80800744_chfootwear[2] = {{0.0f, 0, 0}, {1.8f, ASSET_299_ANIM_CLAW_CLAMBER_BOOTS_IDLE, 0}};
 s16 D_80800754_chfootwear[10] = {19, 1028, 10, 409, 22, 7000, 1, 600, 1500, 0};
 f32 D_80800768_chfootwear[3] = {0.38f, 0.88f, -1.0f};
 s16 D_80800774_chfootwear[10] = {19, 1008, 10, 358, 22, 23000, 1, 600, 1500, 0};
 ActorData D_80800788_chfootwear = {
-    344, 538, 0x617, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
+    344, 538, ASSET_617_MODEL_TURBO_TRAINERS, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
     actor_draw, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, actor_new, {{-32752, 17424}}, func_80800364_chfootwear, NULL
 };
-ActorData D_808007D0_chfootwear = {344, 558, 0x616, 1, D_80800724_chfootwear, func_808000B8_chfootwear, func_80105834,
+ActorData D_808007D0_chfootwear = {344, 558, ASSET_616_MODEL_WADING_BOOTS, 1, D_80800724_chfootwear, func_808000B8_chfootwear, func_80105834,
     actor_draw, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, actor_new, {{-32752, 25616}}, func_80800364_chfootwear,
     NULL};
-ActorData D_80800818_chfootwear = {344, 987, 0x7AA, 1, D_80800734_chfootwear, func_808000B8_chfootwear, func_80105834,
+ActorData D_80800818_chfootwear = {344, 987, ASSET_7AA_MODEL_SPRINGY_STEP_SHOES, 1, D_80800734_chfootwear, func_808000B8_chfootwear, func_80105834,
     actor_draw, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, actor_new, {{-32752, 25680}}, func_80800364_chfootwear,
     NULL};
-ActorData D_80800860_chfootwear = {344, 362, 0x832, 1, D_80800744_chfootwear, func_808000B8_chfootwear, func_80105834,
+ActorData D_80800860_chfootwear = {344, 362, ASSET_832_MODEL_CLAW_CLAMBER_BOOTS, 1, D_80800744_chfootwear, func_808000B8_chfootwear, func_80105834,
     actor_draw, 0x1F4, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, actor_new, {{-32752, 25680}}, func_80800364_chfootwear,
     NULL};
 ActorData D_808008A8_chfootwear = {
-    344, 1137, 0x617, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
+    344, 1137, ASSET_617_MODEL_TURBO_TRAINERS, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
     actor_draw, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chfootwear, actor_new, {{-32752, 17424}}, func_80800364_chfootwear, NULL
 };

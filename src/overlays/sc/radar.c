@@ -59,7 +59,7 @@ void scradar_entrypoint_0(void);
 void scradar_entrypoint_1(Gfx **gfx);
 
 RadarView211 B_80800E50_scradar[4];
-s16 D_80800E30_scradar[6] = {0xB81, 0xB81, 0xB81, 0xB81, 0xB84, 0xB83};
+s16 D_80800E30_scradar[6] = {ASSET_B81_SPRITE_HUD_NORMAL_EGG, ASSET_B81_SPRITE_HUD_NORMAL_EGG, ASSET_B81_SPRITE_HUD_NORMAL_EGG, ASSET_B81_SPRITE_HUD_NORMAL_EGG, ASSET_B84_SPRITE_HUD_GRENADE_EGG, ASSET_B83_SPRITE_HUD_FIRE_EGG};
 u8 D_80800E3C_scradar[10][2] = {0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 0x60, 0x80,
                                 0x70, 0x90, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0};
 

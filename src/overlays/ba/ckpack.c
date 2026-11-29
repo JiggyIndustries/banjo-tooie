@@ -13,7 +13,7 @@ void __babackpack_free(PlayerState *self) {
 void func_8080003C_babackpack(PlayerState *self) {
     self->backpack->anctrl = func_8008AD80(1);
     anctrl_setSmoothTransition(self->backpack->anctrl, 0);
-    anctrl_setIndex(self->backpack->anctrl, 0x21);
+    anctrl_setIndex(self->backpack->anctrl, ASSET_21_ANIM_BABACKPACK_KAZOOIE);
     func_8008B10C(self->backpack->anctrl, baanim_getTimer(self));
     anctrl_setPlaybackType(self->backpack->anctrl, 1);
     anctrl_setDuration(self->backpack->anctrl, 1000.0f);
@@ -174,23 +174,23 @@ void babackpack_set_state(PlayerState *self, BaBackpackState state) {
             break;
 
         case 2:
-            func_8080011C_babackpack(self, 0x621, 1.0f);
+            func_8080011C_babackpack(self, ASSET_621_MODEL_PACK_WHACK, 1.0f);
             break;
 
         case 3:
-            func_8080011C_babackpack(self, 0x625, 0.1f);
+            func_8080011C_babackpack(self, ASSET_625_MODEL_TAXI_PACK, 0.1f);
             break;
 
         case 4:
-            func_8080011C_babackpack(self, 0x60A, 0.1f);
+            func_8080011C_babackpack(self, ASSET_60A_MODEL_SACK_PACK, 0.1f);
             break;
 
         case 5:
-            func_8080011C_babackpack(self, 0x61B, 0.1f);
+            func_8080011C_babackpack(self, ASSET_61B_MODEL_SHACK_PACK, 0.1f);
             break;
 
         case 6:
-            func_8080011C_babackpack(self, 0x831, 0.1f);
+            func_8080011C_babackpack(self, ASSET_831_MODEL_SNOOZE_PACK, 0.1f);
             break;
 
         case 7:

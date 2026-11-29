@@ -1,11 +1,11 @@
 #include "gc/mapsects_lagoonmid.h"
 
 MapSectsSection D_80800230_gcmapsects_lagoonmid[4] = {{{-4.4e+03f, -3.5e+03f, 8.2e+03f}, {-13567.0f, -5.91e+03f, 3.7e+03f}, {2.2e+03f,
-    -1e+02f, 14731.0f}, 7500, 1834, 0}, {{3.5e+03f, -5.6e+03f, 2.6e+03f}, {-397.0f,
-    -7843.0f, -2428.0f}, {6558.0f, -3053.0f, 7587.0f}, 7500, 1840, 0}, {{3.5e+03f,
+    -1e+02f, 14731.0f}, 7500, ASSET_72A_MODEL_JRL_ATLANTIS_SECTION_1_OPA, 0}, {{3.5e+03f, -5.6e+03f, 2.6e+03f}, {-397.0f,
+    -7843.0f, -2428.0f}, {6558.0f, -3053.0f, 7587.0f}, 7500, ASSET_730_MODEL_JRL_ATLANTIS_SECTION_2_OPA, 0}, {{3.5e+03f,
     -6e+03f, 1.02e+04f}, {1806.0f, -6485.0f, 7554.0f}, {4588.0f, -4579.0f, 12675.0f},
-    7500, 1837, 0}, {{-1.69e+04f, -8e+02f, 9.4e+03f}, {-19355.0f, -3666.0f, 7359.0f},
-    {-11455.0f, 1631.0f, 11719.0f}, -160, 1843, 1847}};
+    7500, ASSET_72D_MODEL_JRL_ATLANTIS_SECTION_3_OPA, 0}, {{-1.69e+04f, -8e+02f, 9.4e+03f}, {-19355.0f, -3666.0f, 7359.0f},
+    {-11455.0f, 1631.0f, 11719.0f}, -160, ASSET_733_MODEL_JRL_ATLANTIS_SECTION_4_OPA, ASSET_737_MODEL_JRL_ATLANTIS_SECTION_4_XLU}};
 s16 D_808002E0_gcmapsects_lagoonmid[3][2] = {{0, 2}, {0, 3}, {2, 1}};
 s16 D_808002EC_gcmapsects_lagoonmid[4] = {0, 3, 1, 2};
 f32 D_808002F4_gcmapsects_lagoonmid[3] = {-9044.0f, 5982.0f, -3273.0f};

@@ -12,9 +12,9 @@ void func_808000D4_chfoodwarn(Actor* arg0);
 void func_8080003C_chfoodwarn(Actor* arg0);
 s32 func_808001F4_chfoodwarn(Actor* arg0, s32 msg, s32 arg2);
 
-subaddiedialog_UnkStruct0 D_80800270_chfoodwarn = {0, 0x5DC, 0x10E9, 0x10EA, 1, 0x10EA, 0, 34, 0, 12, 1, 250, 0};
-subaddiedialog_UnkStruct0 D_8080028C_chfoodwarn = {0, 0x5DC, 0, 0x10EA, 1, 0x10EA, 0, 34, 0, 12, 0, 250, 0};
-ActorData D_808002A8_chfoodwarn = {344, 1215, 0x8DC, 1, NULL, func_808000D4_chfoodwarn, func_80105834, actor_draw,
+subaddiedialog_UnkStruct0 D_80800270_chfoodwarn = {0, 0x5DC, ASSET_10E9_DIALOG_GRUNTY_WW_NO_FOOD_SIGN, ASSET_10EA_DIALOG_GRUNTY_WW_NO_FOOD_SIGN_REPEAT, 1, ASSET_10EA_DIALOG_GRUNTY_WW_NO_FOOD_SIGN_REPEAT, 0, 34, 0, 12, 1, 250, 0};
+subaddiedialog_UnkStruct0 D_8080028C_chfoodwarn = {0, 0x5DC, 0, ASSET_10EA_DIALOG_GRUNTY_WW_NO_FOOD_SIGN_REPEAT, 1, ASSET_10EA_DIALOG_GRUNTY_WW_NO_FOOD_SIGN_REPEAT, 0, 34, 0, 12, 0, 250, 0};
+ActorData D_808002A8_chfoodwarn = {344, 1215, ASSET_8DC_MODEL_NO_FOOD_SIGN, 1, NULL, func_808000D4_chfoodwarn, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2049}}, NULL, NULL, 0, 0, func_8080003C_chfoodwarn,
     actor_new, {{-32768, 9234}}, func_808001F4_chfoodwarn, NULL};
 

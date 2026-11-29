@@ -309,24 +309,24 @@ void func_8080061C_chdodgemcontrol(Actor *args, int dialog_id, int flags)
 {
     flags |= 6;
     switch (dialog_id) {
-        case 0x10D9:
-        case 0x10DA:
+        case ASSET_10D9_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_WINNER:
+        case ASSET_10DA_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_DRAW:
             comusic_playTrack(0x10);
             func_800FDC28(0);
             break;
-        case 0x10D4:
-        case 0x10D5:
-        case 0x10D6:
-        case 0x10EC:
-        case 0x10EE:
-        case 0x10F0:
+        case ASSET_10D4_DIALOG_GRUNTY_WW_DODGEMS_1V1_WIN:
+        case ASSET_10D5_DIALOG_GRUNTY_WW_DODGEMS_2V1_WIN:
+        case ASSET_10D6_DIALOG_GRUNTY_WW_DODGEMS_3V1_WIN:
+        case ASSET_10EC_DIALOG_GRUNTY_WW_DODGEMS_1V1_NEW_BEST_SCORE:
+        case ASSET_10EE_DIALOG_GRUNTY_WW_DODGEMS_2V1_NEW_BEST_SCORE:
+        case ASSET_10F0_DIALOG_GRUNTY_WW_DODGEMS_3V1_NEW_BEST_SCORE:
             comusic_playTrack(0x16);
             func_800FDC28(0);
             break;
-        case 0x10D7:
-        case 0x10ED:
-        case 0x10EF:
-        case 0x10F1:
+        case ASSET_10D7_DIALOG_GRUNTY_WW_DODGEMS_LOSE:
+        case ASSET_10ED_DIALOG_GRUNTY_WW_DODGEMS_1V1_BEST_SCORE_NOT_BEATEN:
+        case ASSET_10EF_DIALOG_GRUNTY_WW_DODGEMS_2V1_BEST_SCORE_NOT_BEATEN:
+        case ASSET_10F1_DIALOG_GRUNTY_WW_DODGEMS_3V1_BEST_SCORE_NOT_BEATEN:
             comusic_playTrack(0x17);
             func_800FDC28(0);
     }
@@ -341,15 +341,15 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x10D9:
-        case 0x10DA:
+        case ASSET_10D9_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_WINNER:
+        case ASSET_10DA_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_DRAW:
             _gcfrontend_entrypoint_10();
             return;
-        case 0x10FC:
-            func_8080061C_chdodgemcontrol(actor, 0x10D3, 0);
+        case ASSET_10FC_DIALOG_GRUNTY_WW_DODGEMS_INTRO:
+            func_8080061C_chdodgemcontrol(actor, ASSET_10D3_DIALOG_GRUNTY_WW_DODGEMS_START, 0);
             return;
-        case 0x10D3:
-        case 0x10EB:
+        case ASSET_10D3_DIALOG_GRUNTY_WW_DODGEMS_START:
+        case ASSET_10EB_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_START:
             time = func_808005CC_chdodgemcontrol(actor->unk79_4);
             func_800CE8D8(0, (f32) time, func_808005CC_chdodgemcontrol(actor->unk79_4));
             func_800CE88C(0, 1);
@@ -357,20 +357,20 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
             actor->unk70_10 = 3;
             func_800FDC28(12);
             return;
-        case 0x10D4:
+        case ASSET_10D4_DIALOG_GRUNTY_WW_DODGEMS_1V1_WIN:
             flag_setValue(FLAG_0A9_WW_DODGEMS_1V1_WON, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
-        case 0x10D5:
+        case ASSET_10D5_DIALOG_GRUNTY_WW_DODGEMS_2V1_WIN:
             flag_setValue(FLAG_0AA_WW_DODGEMS_2V1_WON, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
-        case 0x10D6:
+        case ASSET_10D6_DIALOG_GRUNTY_WW_DODGEMS_3V1_WIN:
             flag_setValue(FLAG_0B0_WW_DODGEMS_3V1_WON, 1);
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
 
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (game_isReplayMinigame()) {
                 if (choice == 1) {
                     _gcfrontend_entrypoint_11();
@@ -387,18 +387,18 @@ void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
 
             _gcgoto_entrypoint_1(0xDD, 5);
             return;
-        case 0x10D7:
-        case 0x10EC:
-        case 0x10ED:
-        case 0x10EE:
-        case 0x10EF:
-        case 0x10F0:
-        case 0x10F1:
-            func_8080061C_chdodgemcontrol(actor, 0xCEB, 0x40);
+        case ASSET_10D7_DIALOG_GRUNTY_WW_DODGEMS_LOSE:
+        case ASSET_10EC_DIALOG_GRUNTY_WW_DODGEMS_1V1_NEW_BEST_SCORE:
+        case ASSET_10ED_DIALOG_GRUNTY_WW_DODGEMS_1V1_BEST_SCORE_NOT_BEATEN:
+        case ASSET_10EE_DIALOG_GRUNTY_WW_DODGEMS_2V1_NEW_BEST_SCORE:
+        case ASSET_10EF_DIALOG_GRUNTY_WW_DODGEMS_2V1_BEST_SCORE_NOT_BEATEN:
+        case ASSET_10F0_DIALOG_GRUNTY_WW_DODGEMS_3V1_NEW_BEST_SCORE:
+        case ASSET_10F1_DIALOG_GRUNTY_WW_DODGEMS_3V1_BEST_SCORE_NOT_BEATEN:
+            func_8080061C_chdodgemcontrol(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x40);
             return;
-        case 0x10BB:
-        case 0x10BC:
-        case 0x10BD:
+        case ASSET_10BB_DIALOG_DODGEM_CAR_TAUNT_1:
+        case ASSET_10BC_DIALOG_DODGEM_CAR_TAUNT_3:
+        case ASSET_10BD_DIALOG_DODGEM_CAR_TAUNT_2:
             data->unkC4 = 1;
     }
 }
@@ -487,27 +487,27 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
             break;
         case 0x30:
             switch (((s16 *) &msg_data)[0]) {
-                case 0x10FC:
+                case ASSET_10FC_DIALOG_GRUNTY_WW_DODGEMS_INTRO:
                     if (((s16 *) &msg_data)[1] == 0) {
                         return func_808008EC_chdodgemcontrol(actor);
                     }
                     return func_808005CC_chdodgemcontrol(actor->unk79_4);
-                case 0x10D9:
+                case ASSET_10D9_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_WINNER:
                     return data->unkC1;
-                case 0x10D4:
-                case 0x10D5:
-                case 0x10D6:
-                case 0x10EC:
-                case 0x10EE:
-                case 0x10F0:
+                case ASSET_10D4_DIALOG_GRUNTY_WW_DODGEMS_1V1_WIN:
+                case ASSET_10D5_DIALOG_GRUNTY_WW_DODGEMS_2V1_WIN:
+                case ASSET_10D6_DIALOG_GRUNTY_WW_DODGEMS_3V1_WIN:
+                case ASSET_10EC_DIALOG_GRUNTY_WW_DODGEMS_1V1_NEW_BEST_SCORE:
+                case ASSET_10EE_DIALOG_GRUNTY_WW_DODGEMS_2V1_NEW_BEST_SCORE:
+                case ASSET_10F0_DIALOG_GRUNTY_WW_DODGEMS_3V1_NEW_BEST_SCORE:
                     return data->unk10[0];
-                case 0x10ED:
+                case ASSET_10ED_DIALOG_GRUNTY_WW_DODGEMS_1V1_BEST_SCORE_NOT_BEATEN:
                     return minigameRecords_get(RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE);
-                case 0x10EF:
+                case ASSET_10EF_DIALOG_GRUNTY_WW_DODGEMS_2V1_BEST_SCORE_NOT_BEATEN:
                     return minigameRecords_get(RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE);
-                case 0x10F1:
+                case ASSET_10F1_DIALOG_GRUNTY_WW_DODGEMS_3V1_BEST_SCORE_NOT_BEATEN:
                     return minigameRecords_get(RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE);
-                case 0x10D7:
+                case ASSET_10D7_DIALOG_GRUNTY_WW_DODGEMS_LOSE:
                     return func_808008EC_chdodgemcontrol(actor);
             }
             break;
@@ -543,45 +543,45 @@ void func_80800CA0_chdodgemcontrol(Actor *actor)
         switch (actor->unk79_4) {
             case 0:
                 dialog_id =
-                    minigameRecords_submit(0, RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE, data->unk10[0]) == 1 ? 0x10EC : 0x10ED;
+                    minigameRecords_submit(0, RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE, data->unk10[0]) == 1 ? ASSET_10EC_DIALOG_GRUNTY_WW_DODGEMS_1V1_NEW_BEST_SCORE : ASSET_10ED_DIALOG_GRUNTY_WW_DODGEMS_1V1_BEST_SCORE_NOT_BEATEN;
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
                 break;
             case 1:
                 dialog_id =
-                    minigameRecords_submit(0, RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE, data->unk10[0]) == 1 ? 0x10EE : 0x10EF;
+                    minigameRecords_submit(0, RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE, data->unk10[0]) == 1 ? ASSET_10EE_DIALOG_GRUNTY_WW_DODGEMS_2V1_NEW_BEST_SCORE : ASSET_10EF_DIALOG_GRUNTY_WW_DODGEMS_2V1_BEST_SCORE_NOT_BEATEN;
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
                 break;
             case 2:
                 dialog_id =
-                    minigameRecords_submit(0, RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE, data->unk10[0]) == 1 ? 0x10F0 : 0x10F1;
+                    minigameRecords_submit(0, RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE, data->unk10[0]) == 1 ? ASSET_10F0_DIALOG_GRUNTY_WW_DODGEMS_3V1_NEW_BEST_SCORE : ASSET_10F1_DIALOG_GRUNTY_WW_DODGEMS_3V1_BEST_SCORE_NOT_BEATEN;
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
         }
     } else {
         switch (actor->unk79_4) {
             case 0:
                 if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
-                    dialog_id = 0x10D4;
+                    dialog_id = ASSET_10D4_DIALOG_GRUNTY_WW_DODGEMS_1V1_WIN;
                     minigameRecords_submit(0, RECORD_8A_DODGEMS_CHALLENGE_1V1_SCORE, data->unk10[0]);
                 } else {
-                    dialog_id = 0x10D7;
+                    dialog_id = ASSET_10D7_DIALOG_GRUNTY_WW_DODGEMS_LOSE;
                 }
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
                 break;
             case 1:
                 if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
-                    dialog_id = 0x10D5;
+                    dialog_id = ASSET_10D5_DIALOG_GRUNTY_WW_DODGEMS_2V1_WIN;
                     minigameRecords_submit(0, RECORD_8B_DODGEMS_CHALLENGE_2V1_SCORE, data->unk10[0]);
                 } else {
-                    dialog_id = 0x10D7;
+                    dialog_id = ASSET_10D7_DIALOG_GRUNTY_WW_DODGEMS_LOSE;
                 }
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
                 break;
             case 2:
                 if (data->unk10[0] >= func_808008EC_chdodgemcontrol(actor)) {
-                    dialog_id = 0x10D6;
+                    dialog_id = ASSET_10D6_DIALOG_GRUNTY_WW_DODGEMS_3V1_WIN;
                     minigameRecords_submit(0, RECORD_8C_DODGEMS_CHALLENGE_3V1_SCORE, data->unk10[0]);
                 } else {
-                    dialog_id = 0x10D7;
+                    dialog_id = ASSET_10D7_DIALOG_GRUNTY_WW_DODGEMS_LOSE;
                 }
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
                 break;
@@ -596,11 +596,11 @@ void func_80800CA0_chdodgemcontrol(Actor *actor)
                     }
                 }
                 if (winner) {
-                    dialog_id = 0x10D9;
+                    dialog_id = ASSET_10D9_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_WINNER;
                     data->unkC1 = winner;
                     comusic_playTrack(0x16);
                 } else {
-                    dialog_id = 0x10DA;
+                    dialog_id = ASSET_10DA_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_DRAW;
                     comusic_playTrack(0x17);
                 }
                 func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
@@ -668,7 +668,7 @@ void func_80801258_chdodgemcontrol(s32 index, f32 *out_pos)
     ml_vec3f_copy(out_pos, table.local_0[index]);
 }
 
-ActorAnimation D_80804E58_chdodgemcontrol[4] = {{0.0f, 0, 0}, {0.54f, 864, 0}, {0.54f, 864, 0}, {0.54f, 864, 0}};
+ActorAnimation D_80804E58_chdodgemcontrol[4] = {{0.0f, 0, 0}, {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0}, {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0}, {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0}};
 s16 D_80804E78_chdodgemcontrol[22] = {
     22, 4608, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
 };
@@ -677,25 +677,25 @@ DodgemColor D_80804EB4_chdodgemcontrol = {{0, 0, 0}};
 DodgemColor D_80804EC0_chdodgemcontrol = {{0, 0, 0}};
 s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
 u16 D_80804ED4_chdodgemcontrol[4] = {0x7C7, 0x7C6, 0x7C5, 0x0};
-ActorData D_80804EDC_chdodgemcontrol = {508, 895, 0x7C5, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
+ActorData D_80804EDC_chdodgemcontrol = {508, 895, ASSET_7C5_MODEL_TWINKLY_BLUE, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{2, 4}}, func_80801F00_chdodgemcontrol, NULL,
     0, 0, func_80801F2C_chdodgemcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_80804F24_chdodgemcontrol[8] = {
     {0.0f, 0, 0},
-    {10000000.0f, 261, 0},
-    {10000000.0f, 261, 0},
-    {10000000.0f, 261, 0},
-    {10000000.0f, 261, 0},
-    {3.33f, 270, 1},
-    {4.0f, 271, 1},
-    {4.0f, 272, 1},
+    {10000000.0f, ASSET_105_ANIM_DODGEM_CAR_IDLE, 0},
+    {10000000.0f, ASSET_105_ANIM_DODGEM_CAR_IDLE, 0},
+    {10000000.0f, ASSET_105_ANIM_DODGEM_CAR_IDLE, 0},
+    {10000000.0f, ASSET_105_ANIM_DODGEM_CAR_IDLE, 0},
+    {3.33f, ASSET_10E_ANIM_DODGEM_CAR_1_IDLE, 1},
+    {4.0f, ASSET_10F_ANIM_DODGEM_CAR_3_IDLE, 1},
+    {4.0f, ASSET_110_ANIM_DODGEM_CAR_2_IDLE, 1},
 };
 s32 D_80804F64_chdodgemcontrol[4] = {0x4, 0x1, 0x3, 0x2};
 f32 D_80804F74_chdodgemcontrol[4] = {0.1483f, 0.3f, 0.468f, -1.0f};
 f32 D_80804F84_chdodgemcontrol[4] = {0.07f, 0.24f, 0.4f, -1.0f};
 f32 D_80804F94_chdodgemcontrol[3] = {0.08f, 0.88f, -1.0f};
 Vec3f D_80804FA0_chdodgemcontrol = {0.0f, 0.0f, 0.0f};
-ActorData D_80804FAC_chdodgemcontrol = {714, 773, 0x6BA, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
+ActorData D_80804FAC_chdodgemcontrol = {714, 773, ASSET_6BA_MODEL_WW_DODGEM_CAR, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 4}}, func_8080455C_chdodgemcontrol, NULL,
     0x20, 0, func_8080440C_chdodgemcontrol, actor_new, {{-32768, 2}}, func_8080207C_chdodgemcontrol,
     NULL};
@@ -704,7 +704,7 @@ void func_808012C8_chdodgemcontrol(Actor *actor, s32 flag)
 {
     if (flag || game_isReplayMinigame()) {
         actor->unk64_19 = 1;
-        _chintrotext_entrypoint_1(0x18B1, actor->unk79_4 + 0x12, 0, 0);
+        _chintrotext_entrypoint_1(ASSET_18B1_DIALOG_WW_MAP_NAMES, actor->unk79_4 + 0x12, 0, 0);
     } else {
         actor->unk64_19 = 0;
         _chintrotext_entrypoint_2(1);
@@ -816,9 +816,9 @@ void func_8080160C_chdodgemcontrol(Actor *actor)
             }
             func_800BF744(1, 0);
             if (actor->unk79_4 == 3) {
-                dialog_id = 0x10EB;
+                dialog_id = ASSET_10EB_DIALOG_GRUNTY_WW_DODGEMS_MULTIPLAYER_START;
             } else {
-                dialog_id = !actor->unk64_19 ? 0x10FC : 0x10D3;
+                dialog_id = !actor->unk64_19 ? ASSET_10FC_DIALOG_GRUNTY_WW_DODGEMS_INTRO : ASSET_10D3_DIALOG_GRUNTY_WW_DODGEMS_START;
             }
             func_8080061C_chdodgemcontrol(actor, dialog_id, 0);
             actor->unk70_10 = 2;
@@ -1214,14 +1214,14 @@ void func_80802720_chdodgemcontrol(Actor *param_0)
 {
     AnimCtrl *local_0;
     local_0 = func_80104248(param_0);
-    anctrl_setIndex(local_0, 0x105);
+    anctrl_setIndex(local_0, ASSET_105_ANIM_DODGEM_CAR_IDLE);
     func_80101CDC(param_0, 10000000.0f);
     func_808026D0_chdodgemcontrol(param_0);
 }
 
 void func_80802764_chdodgemcontrol(Actor *this)
 {
-    anctrl_setIndex(func_80104248(this), 0x10B);
+    anctrl_setIndex(func_80104248(this), ASSET_10B_ANIM_DODGEM_CAR_HIT_FRONT);
     func_80101CDC(this, 0.9f);
     func_808026D0_chdodgemcontrol(this);
     if (this->unk64_20) {
@@ -1231,7 +1231,7 @@ void func_80802764_chdodgemcontrol(Actor *this)
 
 void func_808027C4_chdodgemcontrol(Actor *param_0)
 {
-    anctrl_setIndex(func_80104248(param_0), 0x108);
+    anctrl_setIndex(func_80104248(param_0), ASSET_108_ANIM_DODGEM_CAR_HIT_BACK);
     func_80101CDC(param_0, 0.9f);
     func_808026D0_chdodgemcontrol(param_0);
     if (param_0->unk64_20) {
@@ -1241,7 +1241,7 @@ void func_808027C4_chdodgemcontrol(Actor *param_0)
 
 void func_80802824_chdodgemcontrol(Actor *param_0)
 {
-    anctrl_setIndex(func_80104248(param_0), 0x109);
+    anctrl_setIndex(func_80104248(param_0), ASSET_109_ANIM_DODGEM_CAR_HIT_LEFT);
     func_80101CDC(param_0, 0.9f);
     func_808026D0_chdodgemcontrol(param_0);
     if (param_0->unk64_20) {
@@ -1251,7 +1251,7 @@ void func_80802824_chdodgemcontrol(Actor *param_0)
 
 void func_80802884_chdodgemcontrol(Actor *this)
 {
-    anctrl_setIndex(func_80104248(this), 0x10A);
+    anctrl_setIndex(func_80104248(this), ASSET_10A_ANIM_DODGEM_CAR_HIT_RIGHT);
     func_80101CDC(this, 0.9f);
     func_808026D0_chdodgemcontrol(this);
     if (this->unk64_20) {
@@ -1279,7 +1279,7 @@ void func_808028E4_chdodgemcontrol(Actor *param_0)
     if (local_0 > 10.0f) {
         switch (func_801022E4(param_0)) {
             case 0x105:
-                anctrl_setIndex(func_80104248(param_0), 0x106);
+                anctrl_setIndex(func_80104248(param_0), ASSET_106_ANIM_DODGEM_CAR_TURN_RIGHT);
                 func_80101CDC(param_0, 0.5f);
                 anctrl_setPlaybackType(func_80104248(param_0), 1);
                 func_8008B188(func_80104248(param_0), 1);
@@ -1306,7 +1306,7 @@ void func_808028E4_chdodgemcontrol(Actor *param_0)
     } else if (local_0 < -10.0f) {
         switch (func_801022E4(param_0)) {
             case 0x105:
-                anctrl_setIndex(func_80104248(param_0), 0x107);
+                anctrl_setIndex(func_80104248(param_0), ASSET_107_ANIM_DODGEM_CAR_TURN_LEFT);
                 func_80101CDC(param_0, 0.5f);
                 anctrl_setPlaybackType(func_80104248(param_0), 1);
                 func_8008B188(func_80104248(param_0), 1);
@@ -1841,15 +1841,15 @@ void func_808042A4_chdodgemcontrol(Unk80132ED0 *param_0, s32 param_1)
         case 2:
             switch (local_0->unk6C_0) {
                 case 1:
-                    _subaddiedialog_entrypoint_11(local_0->unk3C, 0x10BB, 4, local_0->position,
+                    _subaddiedialog_entrypoint_11(local_0->unk3C, ASSET_10BB_DIALOG_DODGEM_CAR_TAUNT_1, 4, local_0->position,
                                                   0x78);
                     break;
                 case 2:
-                    _subaddiedialog_entrypoint_11(local_0->unk3C, 0x10BD, 4, local_0->position,
+                    _subaddiedialog_entrypoint_11(local_0->unk3C, ASSET_10BD_DIALOG_DODGEM_CAR_TAUNT_2, 4, local_0->position,
                                                   0x78);
                     break;
                 case 3:
-                    _subaddiedialog_entrypoint_11(local_0->unk3C, 0x10BC, 4, local_0->position,
+                    _subaddiedialog_entrypoint_11(local_0->unk3C, ASSET_10BC_DIALOG_DODGEM_CAR_TAUNT_3, 4, local_0->position,
                                                   0x78);
             }
         case 3:
@@ -1887,7 +1887,7 @@ void func_8080440C_chdodgemcontrol(Actor *param_0)
         case 2:
             switch (param_0->unk6C_0) {
                 case 0:
-                    func_80103140(param_0, 0x828, param_0->unk0->unk16);
+                    func_80103140(param_0, ASSET_828_MODEL_WW_DODGEM_CAR_PLAYER, param_0->unk0->unk16);
                     func_800904F4(0x27, param_0->unk0);
                     func_800904C8(0x74);
                     param_0->unk64_20 = 1;

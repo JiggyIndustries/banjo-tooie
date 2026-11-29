@@ -96,15 +96,15 @@ s16 D_80800F54_chfireicestorm[10] = {19, 1537, 10, 217, 24, 1, 1000, 5000, 0, 0}
 s16 D_80800F68_chfireicestorm[10] = {19, 1464, 24, 1, 1250, 2500, 13, 307, 332, 0};
 s16 D_80800F7C_chfireicestorm[12] = {19, 1543, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0, 0};
 s16 D_80800F94_chfireicestorm[28] = {
-    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 140, 140, 27, 300, 300, 24,
+    29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 140, 140, 27, 300, 300, 24,
     0, 0, 6400, 6400, 23, 128, 0
 };
 s16 D_80800FCC_chfireicestorm[24] = {
-    29, 2525, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 140, 140, 27, 300, 300, 23,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 140, 140, 27, 300, 300, 23,
     128, 0, 0
 };
 s16 D_80800FFC_chfireicestorm[26] = {
-    29, 2528, 22, 4608, 14, 96, 96, 21, 25, 153, 34, 256, 256, 102, 102, 39, -400, 400, -800, 800,
+    29, ASSET_9E0_SPRITE_BLUE_SPARKLE, 22, 4608, 14, 96, 96, 21, 25, 153, 34, 256, 256, 102, 102, 39, -400, 400, -800, 800,
     43, 76, 128, 0, 0, 0
 };
 
@@ -165,9 +165,9 @@ void func_808001CC_chfireicestorm(Actor *actor)
             case 1:
                 if (timer_reachedZero_dupe(&actor->unk58) && _subaddiedialog_entrypoint_16()) {
                     if (actor->unk64_20) {
-                        dialog_id = 0x12D0;
+                        dialog_id = ASSET_12D0_DIALOG_CHILLY_WILLY_INTRO;
                     } else {
-                        dialog_id = 0x12CF;
+                        dialog_id = ASSET_12CF_DIALOG_CHILLI_BILLI_INTRO;
                     }
                     if (func_80800980_chfireicestorm(actor, dialog_id, 4)) {
                         func_80800940_chfireicestorm(actor);
@@ -207,10 +207,10 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
     switch (msg) {
         case 0x2E:
             switch (*(s16 *) &arg) {
-                case 0x12CF:
+                case ASSET_12CF_DIALOG_CHILLI_BILLI_INTRO:
                     flag_setValueTrue(FLAG_43F_DIALOG_HFP_CHILLI_BILLI_INTRO);
                     break;
-                case 0x12D0:
+                case ASSET_12D0_DIALOG_CHILLY_WILLY_INTRO:
                     flag_setValueTrue(FLAG_43E_DIALOG_HFP_CHILLY_WILLY_INTRO);
                     break;
             }
@@ -308,7 +308,7 @@ Actor *func_80800608_chfireicestorm(Actor *actor)
     ml_vec3f_set_length(FIREICESTORM2_DATA(rock)->unk10, rand_fBounded(2750.0f, 3250.0f));
     ml_vec3f_assign_value(FIREICESTORM2_DATA(rock)->unk0, rand_fBounded(50.0f, 100.0f), 0.0f,
                   rand_fBounded(5.0f, 10.0f));
-    func_80103140(rock, actor->unk64_20 ? 0x814 : 0x815,
+    func_80103140(rock, actor->unk64_20 ? ASSET_814_MODEL_HFP_ICE_ROCK : ASSET_815_MODEL_HFP_FIRE_ROCK,
                   rock->unk0->unk16);
     func_8010D930(4, rock->unk70_0, spawn_pos,
                   rock->unk64_20
@@ -336,7 +336,7 @@ Actor *func_808007EC_chfireicestorm(Actor *actor)
     ml_vec3f_set_length(FIREICESTORM3_DATA(rock)->unk10, 2000.0f);
     ml_vec3f_assign_value(FIREICESTORM3_DATA(rock)->unk0, rand_fBounded(50.0f, 100.0f), 0.0f,
                   rand_fBounded(5.0f, 10.0f));
-    func_80103140(rock, 0x815, rock->unk0->unk16);
+    func_80103140(rock, ASSET_815_MODEL_HFP_FIRE_ROCK, rock->unk0->unk16);
     if (!rock->unk64_19)
         func_8010D930(4, rock->unk70_0, start_pos,
                       D_80800E80_chfireicestorm);

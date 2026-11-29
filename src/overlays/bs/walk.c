@@ -160,7 +160,7 @@ void bswalk_entrypoint_3(PlayerState* self)
         sp28 = 0.0f;
     }
     anctrl_reset(temp_s0);
-    anctrl_setIndex(temp_s0, 2);
+    anctrl_setIndex(temp_s0, ASSET_2_ANIM_BSWALK_CREEP);
     anctrl_setDuration(temp_s0, 0.43f);
     anctrl_setStart(temp_s0, sp28);
     anctrl_setPlaybackType(temp_s0, 2);
@@ -271,7 +271,7 @@ void bswalk_entrypoint_6(PlayerState* self)
         sp28 = 0.0f;
     }
     anctrl_reset(temp_s0);
-    anctrl_setIndex(temp_s0, 3);
+    anctrl_setIndex(temp_s0, ASSET_3_ANIM_BSWALK);
     anctrl_setDuration(temp_s0, 0.43f);
     anctrl_setStart(temp_s0, sp28);
     anctrl_setPlaybackType(temp_s0, 2);
@@ -389,7 +389,7 @@ void bswalk_entrypoint_10(PlayerState* self)
         sp28 = func_8008C0C8(func_8008AEDC(temp_s0));
     }
     anctrl_reset(temp_s0);
-    anctrl_setIndex(temp_s0, 0xC);
+    anctrl_setIndex(temp_s0, ASSET_C_ANIM_BSWALK_RUN);
     anctrl_setDuration(temp_s0, 0.66f);
     func_8008B1C8(temp_s0, 0.14f);
     anctrl_setStart(temp_s0, sp28);
@@ -518,7 +518,7 @@ void bswalk_entrypoint_14(PlayerState* self)
     }
     anctrl_reset(sp34);
     anctrl_setSmoothTransition(sp34, sp2C);
-    anctrl_setIndex(sp34, 0xC);
+    anctrl_setIndex(sp34, ASSET_C_ANIM_BSWALK_RUN);
     anctrl_setDuration(sp34, 0.66f);
     func_8008B1C8(sp34, 0.1f);
     anctrl_setStart(sp34, sp30);
@@ -645,7 +645,7 @@ void bswalk_entrypoint_18(PlayerState *arg0)
 
 void bswalk_entrypoint_19(PlayerState* self)
 {
-    baanim_playForDuration_loopSmooth(self, 0xB, 0.43f);
+    baanim_playForDuration_loopSmooth(self, ASSET_B_ANIM_BSWALK_MUD, 0.43f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 150.0f, 1.2f, 0.9f);
@@ -704,11 +704,11 @@ void bswalk_entrypoint_22(PlayerState* self, f32 arg1)
 {
     if (arg1 < 150.0f)
     {
-        func_8009FF44(self, 3, 80.0f, 150.0f, 1.3f, 0.6f);
+        func_8009FF44(self, ASSET_3_ANIM_BSWALK, 80.0f, 150.0f, 1.3f, 0.6f);
         return;
     }
     else
     {
-        func_8009FF44(self, 0xC, 225.0f, 500.0f, 0.54f, 0.44f);
+        func_8009FF44(self, ASSET_C_ANIM_BSWALK_RUN, 225.0f, 500.0f, 0.54f, 0.44f);
     }
 }

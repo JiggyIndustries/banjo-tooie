@@ -30,16 +30,16 @@ s32 func_808002E0_chcrystalbaddie(Actor* arg0, s32 msg, s32 arg2);
 Unk80107388Entry D_80800610_chcrystalbaddie[5] = {{1, 0}, {5, 0}, {5, 0}, {6, 0}, {7, 0}};
 ActorAnimation D_80800624_chcrystalbaddie[8] = {
     {0.0f, 0, 0},
-    {0.6f, 909, 68},
-    {0.6f, 909, 74},
-    {0.56f, 910, 0x401},
-    {0.6f, 909, 146},
+    {0.6f, ASSET_38D_ANIM_CRYSTAL_BADDY_APPEAR, 68},
+    {0.6f, ASSET_38D_ANIM_CRYSTAL_BADDY_APPEAR, 74},
+    {0.56f, ASSET_38E_ANIM_CRYSTAL_BADDY_MOVE, 0x401},
+    {0.6f, ASSET_38D_ANIM_CRYSTAL_BADDY_APPEAR, 146},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {0.6f, 909, 68},
+    {0.6f, ASSET_38D_ANIM_CRYSTAL_BADDY_APPEAR, 68},
 };
 ActorData D_80800664_chcrystalbaddie = {
-    772, 1062, 0x88F, 1, D_80800624_chcrystalbaddie, func_80800054_chcrystalbaddie, func_80105834,
+    772, 1062, ASSET_88F_MODEL_CRYSTAL_BADDY, 1, D_80800624_chcrystalbaddie, func_80800054_chcrystalbaddie, func_80105834,
     func_8080038C_chcrystalbaddie, 0x7D0, 0, 0.0f, 0, 0, {{17028, 289}},
     func_80800384_chcrystalbaddie, func_80108ED0, 16, 0, func_8080000C_chcrystalbaddie,
     actor_new, {{-32720, 20509}}, func_808002E0_chcrystalbaddie, D_80800610_chcrystalbaddie
@@ -47,7 +47,7 @@ ActorData D_80800664_chcrystalbaddie = {
 s16 D_808006AC_chcrystalbaddie[8] = {19, 1513, 13, 396, 422, 22, 14000, 0};
 s16 D_808006BC_chcrystalbaddie[8] = {19, 1165, 13, 243, 268, 22, 28000, 0};
 s16 D_808006CC_chcrystalbaddie[26] = {
-    29, 2525, 45, 100, 200, 11, 30, 40, -20, 80, 34, 307, 358, 512, 614, 21, 25, 204, 43, 256, 384,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 45, 100, 200, 11, 30, 40, -20, 80, 34, 307, 358, 512, 614, 21, 25, 204, 43, 256, 384,
     0, 0, 0, 0, 0
 };
 

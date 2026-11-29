@@ -29,10 +29,10 @@ s32 func_808003E0_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800718_chhotwaterpoolbits(Actor* arg0);
 void func_808006BC_chhotwaterpoolbits(Actor* arg0);
 
-ActorData D_80800930_chhotwaterpoolbits = {825, 1063, 0x7B8, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800930_chhotwaterpoolbits = {825, 1063, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, func_80108ED0, 0, 0, func_80800030_chhotwaterpoolbits,
     actor_new, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, NULL};
-ActorData D_80800978_chhotwaterpoolbits = {172, 1064, 0x947, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800978_chhotwaterpoolbits = {172, 1064, ASSET_947_MODEL_HFP_HOT_POOL_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, FLAG_167_HFP_DRAINED_HOT_POOL, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800124_chhotwaterpoolbits,
     actor_new, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, NULL};
 ActorData D_808009C0_chhotwaterpoolbits = {344, 1081, 0, 1, NULL, func_8080024C_chhotwaterpoolbits, func_80102EC0, func_8010A730,
@@ -45,7 +45,7 @@ s32 D_80800A50_chhotwaterpoolbits[3] = {255, 120, 120};
 s32 D_80800A5C_chhotwaterpoolbits[3] = {255, 255, 255};
 s16 D_80800A68_chhotwaterpoolbits[16] = {19, 1386, 24, 10, 192, 12, 0, 2304, 192, 268, 21, 51, 2380, 128, 0, 0};
 s16 D_80800A88_chhotwaterpoolbits[28] = {
-    3088, 29, 2525, 45, 1000, 1200, 11, 0, 20, 0, 0, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 42,
+    3088, 29, ASSET_9DD_SPRITE_SMOKE_1, 45, 1000, 1200, 11, 0, 20, 0, 0, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 42,
     0, 10, 140, 166, 15, 0, 0
 };
 s16 D_80800AC0_chhotwaterpoolbits[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
@@ -83,7 +83,7 @@ s32 func_80800078_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case 7:
             if (!flag_getValue(FLAG_31B_HFP_WATER_COOLED)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x12B0, 0xF, arg0->position, 0);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B0_DIALOG_HOT_POOL_WATER_TOO_HOT, 0xF, arg0->position, 0);
             } else {
                 event_sendToActorsOfType(0x428, msg, 0);
                 event_sendToActorsOfType(0x439, 0xA, 0x427);

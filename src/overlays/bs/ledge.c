@@ -177,7 +177,7 @@ void func_80800540_bsledge(PlayerState* self) {
     enum asset_e var_a1;
 
     func_80800238_bsledge(self);
-    var_a1 = self->unk15C.word < 0 ? ASSET_1E_ANIM_BSLEDGE_UNKNOWN : ASSET_D_ANIM_BSLEDGE_UNKNOWN;
+    var_a1 = self->unk15C.word < 0 ? ASSET_1E_ANIM_BSLEDGE_ATTACK_LEFT : ASSET_D_ANIM_BSLEDGE_ATTACK_RIGHT;
     baanim_playForDuration_onceSmooth(self, var_a1, 1.3f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
     func_80800488_bsledge(self, 0);
@@ -234,7 +234,7 @@ void func_8080072C_bsledge(PlayerState *self) {
 
 void func_80800764_bsledge(PlayerState *self) {
     func_80800238_bsledge(self);
-    baanim_playForDuration_onceSmooth(self, ASSET_12_ANIM_BSLEDGE_UNKNOWN, 1.7f);
+    baanim_playForDuration_onceSmooth(self, ASSET_12_ANIM_BSLEDGE_CLIMB, 1.7f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_7_FREEZE);
     func_800961AC(self, 8);
     _batranslate_entrypoint_3(self, 2);
@@ -269,7 +269,7 @@ void func_808008D4_bsledge(PlayerState *self) {
 
 void func_808008F4_bsledge(PlayerState *self) {
     func_80800238_bsledge(self);
-    baanim_playForDuration_onceSmooth(self, ASSET_13_ANIM_BSLEDGE_UNKNOWN, 0.8f);
+    baanim_playForDuration_onceSmooth(self, ASSET_13_ANIM_BSLEDGE_ENTER, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
     func_80800488_bsledge(self, 0);
     if (bs_getPreviousState(self) == BS_STATE_2F_FALL) {
@@ -310,7 +310,7 @@ BsScript bsledge_entrypoint_2(s32 idx) {
 }
 
 AssetId func_80800AA0_bsledge(PlayerState* self) {
-    return self->unk15C.word < 0 ? ASSET_51_ANIM_BSLEDGE_UNKNOWN: ASSET_6_ANIM_BSLEDGE_UNKNOWN;
+    return self->unk15C.word < 0 ? ASSET_51_ANIM_BSLEDGE_MOVE_LEFT: ASSET_6_ANIM_BSLEDGE_MOVE_RIGHT;
 }
 
 void func_80800AC0_bsledge(PlayerState* self) {
@@ -410,22 +410,22 @@ void func_80800D78_bsledge(PlayerState* self, s32 arg1)
     {
     case 1:
         func_800A0CF4(self, 0);
-        baanim_playForDuration_onceSmooth(self, 0x52, 1.8f);
+        baanim_playForDuration_onceSmooth(self, ASSET_52_ANIM_BSLEDGE_IDLE, 1.8f);
         if (!func_8008E0E8(self))
         {
             _bapackctrl_entrypoint_5(self, 5);
         }
         break;
     case 2:
-        baanim_playForDuration_onceSmooth(self, 0x55, 4.5f);
+        baanim_playForDuration_onceSmooth(self, ASSET_55_ANIM_BSLEDGE_IDLE_2, 4.5f);
         return;
     case 3:
         func_800A0CF4(self, 1);
-        baanim_playForDuration_onceSmooth(self, 0x56, 5.0f);
+        baanim_playForDuration_onceSmooth(self, ASSET_56_ANIM_BSLEDGE_IDLE_3, 5.0f);
         return;
     case 4:
         func_800A0CF4(self, 1);
-        baanim_playForDuration_onceSmooth(self, 0x52, 2.0f);
+        baanim_playForDuration_onceSmooth(self, ASSET_52_ANIM_BSLEDGE_IDLE, 2.0f);
         break;
     case 0:
     default:

@@ -8,7 +8,7 @@ void func_80800194_chweldarbossdoors(Actor* arg0);
 ActorData D_80800270_chweldarbossdoors = {172, 833, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, func_80800140_chweldarbossdoors,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800018_chweldarbossdoors,
     actor_new, {{-32760, 9234}}, func_808000E0_chweldarbossdoors, NULL};
-ActorData D_808002B8_chweldarbossdoors = {172, 1073, 0x880, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808002B8_chweldarbossdoors = {172, 1073, ASSET_880_MODEL_GI_BASEMENT_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800194_chweldarbossdoors,
     actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 

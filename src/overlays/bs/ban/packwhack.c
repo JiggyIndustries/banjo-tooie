@@ -5,7 +5,7 @@ extern void _bsbanpackwhack_entrypoint_1(PlayerState *);
 extern void _bsbanpackwhack_entrypoint_2(PlayerState *);
 
 s16 D_808004D0_bsbanpackwhack[30] = {
-    29, 1570, 30722, 44, 0, 20, 0, 0, 20, 0, 21, 0, 2, 38, 0, 400, 0, 0, 400, 0, 34, 512, 512, 256,
+    29, ASSET_622_MODEL_UNKNOWN, 30722, 44, 0, 20, 0, 0, 20, 0, 21, 0, 2, 38, 0, 400, 0, 0, 400, 0, 34, 512, 512, 256,
     256, 43, 51, 51, 0, 0
 };
 BsScript D_8080050C_bsbanpackwhack[4] = {_bsbanpackwhack_entrypoint_0, _bsbanpackwhack_entrypoint_1, _bsbanpackwhack_entrypoint_2,
@@ -31,7 +31,7 @@ void bsbanpackwhack_entrypoint_0(PlayerState *self) {
 }
 
 void bsbanpackwhack_entrypoint_1(PlayerState *self) {
-    baanim_playForDuration_onceSmooth(self, 0xAF, 1.7f);
+    baanim_playForDuration_onceSmooth(self, ASSET_AF_ANIM_BSBANPACKWHACK, 1.7f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     self->unk16C = baphysics_get_target_horizontal_velocity(self);
     if (player_isStable(self)) {

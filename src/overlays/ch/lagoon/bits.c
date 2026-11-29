@@ -17,36 +17,36 @@ void func_808000AC_chlagoonbits(Actor* arg0);
 void func_80800108_chlagoonbits(Actor* arg0);
 
 s16 D_808007D0_chlagoonbits[26] = {
-    29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32568,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32568,
     -16192, 14, 80, 100, 0
 };
-ActorData D_80800804_chlagoonbits = {408, 870, 0x75F, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800804_chlagoonbits = {408, 870, ASSET_75F_MODEL_JRL_ATLANTIS_BREAKABLE_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_0CE_JRL_ATLANTIS_BREAKABLE_1_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800048_chlagoonbits,
     actor_new, {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_8080084C_chlagoonbits = {770, 871, 0x761, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_8080084C_chlagoonbits = {770, 871, ASSET_761_MODEL_JRL_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800050_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_80800894_chlagoonbits = {770, 872, 0x761, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800894_chlagoonbits = {770, 872, ASSET_761_MODEL_JRL_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800050_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_808008DC_chlagoonbits = {771, 873, 0x762, 1, NULL, func_808001F4_chlagoonbits, func_80105834, actor_draw,
+ActorData D_808008DC_chlagoonbits = {771, 873, ASSET_762_MODEL_JRL_DRILLABLE, 1, NULL, func_808001F4_chlagoonbits, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_0CD_JRL_DRILLABLE_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808000A4_chlagoonbits,
     actor_new, {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_80800924_chlagoonbits = {769, 876, 0x786, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800924_chlagoonbits = {769, 876, ASSET_786_MODEL_JRL_MONUMENT, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808000AC_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_8080096C_chlagoonbits = {761, 877, 0x765, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_8080096C_chlagoonbits = {761, 877, ASSET_765_MODEL_JRL_SUNKEN_SHIP_JINJO_BOX, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80800108_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
 s16 D_808009B4_chlagoonbits[12] = {27, 19, 1268, 10, 204, 22, 28000, 1, 1250, 2500, 0, 0};
 s16 D_808009CC_chlagoonbits[12] = {27, 19, 1224, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
 s16 D_808009E4_chlagoonbits[12] = {27, 19, 1224, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
 s16 D_808009FC_chlagoonbits[26] = {
-    29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32576,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32576,
     -16192, 14, 80, 100, 0
 };
 s16 D_80800A30_chlagoonbits[26] = {
-    29, 2525, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, 30860,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, 30860,
     -32576, 14, 80, 100, 0
 };
 s16 D_80800A64_chlagoonbits[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};

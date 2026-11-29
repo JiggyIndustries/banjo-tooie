@@ -16,11 +16,11 @@ void func_8080057C_chicekeydoor(Actor* arg0, GraphicsBuffers* arg1);
 s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800920_chicekeydoor[8] = {19, 1197, 10, 256, 22, 28000, 0, 0};
-ActorData D_80800930_chicekeydoor = {344, 1298, 0x965, 2, NULL, func_80800000_chicekeydoor, func_80105834, func_8080057C_chicekeydoor,
+ActorData D_80800930_chicekeydoor = {344, 1298, ASSET_965_MODEL_HFP_ICE_KEY_DOOR, 2, NULL, func_80800000_chicekeydoor, func_80105834, func_8080057C_chicekeydoor,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2113}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, func_80800318_chicekeydoor, NULL};
 s16 D_80800978_chicekeydoor[44] = {
-    29, 2528, 27, -800, -600, 45, 200, 350, 14, 0, 80, 22, 4098, 39, 0, 300, 0, 500, 34, 76, 76, 89,
+    29, ASSET_9E0_SPRITE_BLUE_SPARKLE, 27, -800, -600, 45, 200, 350, 14, 0, 80, 22, 4098, 39, 0, 300, 0, 500, 34, 76, 76, 89,
     128, 21, 0, 204, 43, 384, 768, 4, 153, 7, 4, 49, -75, -50, 0, 0, 0, 0, 0, 0, 0, 0
 };
 

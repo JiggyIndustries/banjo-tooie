@@ -90,18 +90,18 @@ s32 func_80801A50_chfantasyeyeball(Actor *actor, s32 event, s32 param);
 
 ActorAnimation D_80801E30_chfantasyeyeball[13] = {
     {0.0f, 0, 0},
-    {0.86f, 915, 73},
-    {1.067f, 918, 74},
-    {0.86f, 919, 73},
-    {0.9f, 922, 74},
-    {0.9f, 920, 74},
-    {0.86f, 915, 74},
-    {1.208f, 917, 74},
-    {1.208f, 917, 134},
-    {1.208f, 917, 134},
-    {1.208f, 921, 74},
-    {1.208f, 921, 134},
-    {1.208f, 921, 134},
+    {0.86f, ASSET_393_ANIM_EYEBALLUS_JIGGIUM_PLANT_IDLE, 73},
+    {1.067f, ASSET_396_ANIM_EYEBALLUS_JIGGIUM_PLANT_ALERT, 74},
+    {0.86f, ASSET_397_ANIM_EYEBALLUS_JIGGIUM_PLANT_ALERT_IDLE, 73},
+    {0.9f, ASSET_39A_ANIM_EYEBALLUS_JIGGIUM_PLANT_ALERT_EXIT, 74},
+    {0.9f, ASSET_398_ANIM_EYEBALLUS_JIGGIUM_PLANT_ATTACK, 74},
+    {0.86f, ASSET_393_ANIM_EYEBALLUS_JIGGIUM_PLANT_IDLE, 74},
+    {1.208f, ASSET_395_ANIM_EYEBALLUS_JIGGIUM_PLANT_DIE, 74},
+    {1.208f, ASSET_395_ANIM_EYEBALLUS_JIGGIUM_PLANT_DIE, 134},
+    {1.208f, ASSET_395_ANIM_EYEBALLUS_JIGGIUM_PLANT_DIE, 134},
+    {1.208f, ASSET_399_ANIM_EYEBALLUS_JIGGIUM_PLANT_ALERT_DIE, 74},
+    {1.208f, ASSET_399_ANIM_EYEBALLUS_JIGGIUM_PLANT_ALERT_DIE, 134},
+    {1.208f, ASSET_399_ANIM_EYEBALLUS_JIGGIUM_PLANT_ALERT_DIE, 134},
 };
 FreezyConfig D_80801E98_chfantasyeyeball[7] = {
     {43, 2.0f, 1, 18},
@@ -116,7 +116,7 @@ s16 D_80801EEC_chfantasyeyeball[30] = {
     22, 5510, 14, 50, 100, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 256, 512, 39,
     0, -400, 0, 400, 49, -50, -100, 794, 0
 };
-ActorData D_80801F28_chfantasyeyeball = {271, 1154, 0x893, 1, D_80801E30_chfantasyeyeball, func_808000D8_chfantasyeyeball,
+ActorData D_80801F28_chfantasyeyeball = {271, 1154, ASSET_893_MODEL_EYEBALLUS_JIGGIUM_PLANT, 1, D_80801E30_chfantasyeyeball, func_808000D8_chfantasyeyeball,
     func_80105834, actor_drawWithPreDrawEvent, 0x1B58, 0, 0.0f, 0, 0, {{130, 608}}, NULL, func_80108ED0,
     8, 0, func_80800000_chfantasyeyeball, actor_new, {{-31742, 28676}}, func_80800B68_chfantasyeyeball,
     NULL};
@@ -129,7 +129,7 @@ s16 D_80801FC0_chfantasyeyeball[36] = {
     784, 22, 5510, 14, 30, 30, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 128, 256,
     39, 0, -400, 0, 400, 47, 76, 38, 0, 0, 38, 0, 40, 0, 0
 };
-ActorData D_80802008_chfantasyeyeball = {272, 1155, 0x894, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80802008_chfantasyeyeball = {272, 1155, ASSET_894_MODEL_EYEBALLUS_JIGGIUM_PLANT_SEED, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{128, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 0}}, func_80801A50_chfantasyeyeball, NULL};
 
@@ -391,7 +391,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
             }
             if (!flag_getValue(FLAG2_6D4_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR)) {
                 flag_setValueTrue(FLAG2_6D4_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x141A, 0xF, actor->position, 0x22);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141A_DIALOG_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR, 0xF, actor->position, 0x22);
             }
             break;
         case 3:
@@ -401,7 +401,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
         case 10:
             if (actor->unk64_20 && !flag_getValue(FLAG2_6D5_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_HIT)) {
                 flag_setValueTrue(FLAG2_6D5_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_HIT);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x141B, 0xF, actor->position, 0x22);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141B_DIALOG_EYEBALLUS_JIGGIUM_PLANT_HIT, 0xF, actor->position, 0x22);
             }
             sfx_playFadeShorthand(0xB31B5DB8, actor->position, 0x1B5801F4);
             if (actor->unk64_20) {
@@ -426,7 +426,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
                     func_80800F78_chfantasyeyeball(actor, actorList_getFromMarker(partner_id));
                 } else if (!flag_getValue(FLAG2_6BD_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED)) {
                     flag_setValueTrue(FLAG2_6BD_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED);
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x141C, 0xF, actor->position,
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141C_DIALOG_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED, 0xF, actor->position,
                                                   0x22);
                 }
             }
@@ -516,8 +516,8 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
             modelRender_setAppendageVisibility(3, 1);
             return 1;
         case 0x2E:
-            if (((s16 *) &param)[0] == 0x141A || ((s16 *) &param)[0] == 0x141B ||
-                ((s16 *) &param)[0] == 0x141C) {
+            if (((s16 *) &param)[0] == ASSET_141A_DIALOG_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR || ((s16 *) &param)[0] == ASSET_141B_DIALOG_EYEBALLUS_JIGGIUM_PLANT_HIT ||
+                ((s16 *) &param)[0] == ASSET_141C_DIALOG_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED) {
                 actor->unk64_19 = 0;
             }
             return 1;

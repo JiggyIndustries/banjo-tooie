@@ -38,7 +38,7 @@ void bskazjump_entrypoint_0(PlayerState *self) {
     self->unk164.word = baflag_isTrue(self, BA_FLAG_2_ON_SPRING_PAD);
     self->unk160.word = 0;
     anctrl_reset(animCtrl);
-    anctrl_setIndex(animCtrl, ASSET_A9_ANIM_BSKAZJUMP_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_A9_ANIM_BSKAZJUMP);
     anctrl_setDuration(animCtrl, 1.9);
     func_8008B1C8(animCtrl, 0.134);
     anctrl_setStart(animCtrl, 0.3);
@@ -161,11 +161,11 @@ void func_808004C4_bskazjump(PlayerState *self, s32 arg1) {
     animCtrl = baanim_getAnimCtrlPtr(self);
     switch (arg1) {
         case 1:
-            baanim_playForDuration_loopSmooth(self, 0x13B, 0.4);
+            baanim_playForDuration_loopSmooth(self, ASSET_13B_ANIM_BSKAZJUMP_FALL, 0.4);
             break;
         case 2:
             anctrl_reset(animCtrl);
-            anctrl_setIndex(animCtrl, ASSET_A9_ANIM_BSKAZJUMP_UNKNOWN);
+            anctrl_setIndex(animCtrl, ASSET_A9_ANIM_BSKAZJUMP);
             anctrl_setStart(animCtrl, 0.6922);
             anctrl_setDuration(animCtrl, 2);
             anctrl_setPlaybackType(animCtrl, 1);
@@ -260,7 +260,7 @@ void bskazjump_entrypoint_8(PlayerState *self) {
     animCtrl = baanim_getAnimCtrlPtr(self);
     _bskaz_entrypoint_1(self);
     anctrl_reset(animCtrl);
-    anctrl_setIndex(animCtrl, ASSET_A9_ANIM_BSKAZJUMP_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_A9_ANIM_BSKAZJUMP);
     func_8008B1C8(animCtrl, 0.3);
     anctrl_setDuration(animCtrl, 1.9);
     anctrl_setStart(animCtrl, 0.6667);
@@ -321,7 +321,7 @@ void bskazjump_entrypoint_12(PlayerState *self) {
 
 void bskazjump_entrypoint_13(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    baanim_playForDuration_loop(self, 0x13C, 0.4);
+    baanim_playForDuration_loop(self, ASSET_13C_ANIM_BSKAZJUMP_TUMBLE, 0.4);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     func_80093360(self, 60);
     if (bafalldamage_get_state(self) == 1) {

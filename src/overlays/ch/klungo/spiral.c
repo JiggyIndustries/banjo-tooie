@@ -11,8 +11,8 @@ void func_8080000C_chklungospiral(Actor* arg0);
 s32 chklungospiral_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_808005F0_chklungospiral[4] = {1.8e+02f, 2e+02f, 2e+02f, 1.3e+02f};
-ActorAnimation D_80800600_chklungospiral[4] = {{0.0f, 0, 0}, {7.67f, 604, 1}, {7.67f, 604, 1}, {0.7f, 612, 1}};
-ActorData D_80800620_chklungospiral = {344, 1260, 0x707, 1, D_80800600_chklungospiral, func_80102EC0, func_80800060_chklungospiral,
+ActorAnimation D_80800600_chklungospiral[4] = {{0.0f, 0, 0}, {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1}, {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1}, {0.7f, ASSET_264_ANIM_KLUNGO_WALK, 1}};
+ActorData D_80800620_chklungospiral = {344, 1260, ASSET_707_MODEL_KLUNGO, 1, D_80800600_chklungospiral, func_80102EC0, func_80800060_chklungospiral,
     actor_drawWithPreDrawEvent, 0, 0, 2.0f, FLAG_03C_KLUNGO_INTRO_CUTSCENE, 0, {{16388, 288}}, NULL, NULL, 0, 0, func_8080000C_chklungospiral,
     actor_new, {{-32768, 5142}}, chklungospiral_eventHandler, NULL};
 f32 D_80800668_chklungospiral[3] = {0.0f, 0.5f, -1.0f};
@@ -69,7 +69,7 @@ s32 chklungospiral_eventHandler(Actor* arg0, s32 msg, s32 arg2)
         case 0xB:
             if (arg2 == 0xF) {
                 func_808002FC_chklungospiral(arg0, 3, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1638, 0xE, NULL, 0xAB);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1638_DIALOG_KLUNGO_INTRO_CUTSCENE, 0xE, NULL, 0xAB);
                 return 4;
             }
             return 3;

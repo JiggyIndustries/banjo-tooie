@@ -30,7 +30,7 @@ void func_80800014_chkingjinjobits(Actor* arg0)
             if (func_8010D23C() && func_8010C500(arg0)) {
                 flag_setValueTrue(FLAG_367_JIGGYWIGGY_TEMPLE_OVER_THERE_CUTSCENE);
                 // Flags 0x44 include 0x40, so L+R+B can't skip it.
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1537, 0x44, 0, 0x97);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1537_DIALOG_JIGGYWIGGY_TEMPLE_INTRO, 0x44, 0, 0x97);
                 _capod_entrypoint_13(arg0->unk0, 0, 9, 0x10);
                 func_80101FDC(arg0, 1);
             }
@@ -139,7 +139,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
                     flags = 0x2900;
                 }
                 _capod_entrypoint_13(arg0->unk0, 0, 0x4B, flags);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x154D, 0x44, 0, 0xAE);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_154D_DIALOG_KING_JINGALING_PALACE_INTRO, 0x44, 0, 0xAE);
                 keep = TRUE;
             } else if (!func_800DB9B0() && !lifeSapped && !towerFinished && map_getCurrentExit() == 1 && collected) {
                 player = character_getActiveIndex();
@@ -148,7 +148,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
                 func_800F49A8(player, 1);
                 func_800F49D4(player, actor_sendGotoDone, arg0->unk0);
                 func_800F4A58(player, record.position, 200.0f);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x154C, 0x44, 0, 0xAE);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_154C_DIALOG_LEAVE_KING_JINGALING_PALACE, 0x44, 0, 0xAE);
                 func_80101FDC(arg0, 3);
                 _capod_entrypoint_13(arg0->unk0, 0, 0x4C, 0x2030);
                 keep = TRUE;
@@ -170,7 +170,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
         case 0x14E:
             if (!collected && !func_800DB9B0() && !flag_getAndSetValue(FLAG2_67D_DIALOG_JV_KING_JINGALING_EMPTY_HOUSE, 1)) {
                 keep = TRUE;
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1536, 0xE, 0, 0xAE);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1536_DIALOG_KING_JINGALING_EMPTY_HOUSE, 0xE, 0, 0xAE);
             }
             break;
 
@@ -207,7 +207,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
                 _capod_entrypoint_8(1);
                 _gcdialogcamera_entrypoint_8();
                 _capod_entrypoint_7(5, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x14D7, 0xC, 0, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_14D7_DIALOG_BANJO_CK_GUN_CHAMBER_AFTER_CREDITS, 0xC, 0, 0x22);
                 func_80101FDC(arg0, 8);
             }
             break;
@@ -220,15 +220,15 @@ void func_80800354_chkingjinjobits(Actor* arg0)
 void func_80800744_chkingjinjobits(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1) {
-        case 0x1536:
+        case ASSET_1536_DIALOG_KING_JINGALING_EMPTY_HOUSE:
             _glcutDll_entrypoint_6(MAP_142_JV_JINJO_VILLAGE, 0x66);
             break;
 
-        case 0x154C:
+        case ASSET_154C_DIALOG_LEAVE_KING_JINGALING_PALACE:
             arg0->unk64_19 = TRUE;
             break;
 
-        case 0x14D7:
+        case ASSET_14D7_DIALOG_BANJO_CK_GUN_CHAMBER_AFTER_CREDITS:
             _capod_entrypoint_3(0);
             actor_mark_delete(arg0);
             break;

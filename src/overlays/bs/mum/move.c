@@ -52,7 +52,7 @@ void func_80800068_bsmummove(PlayerState *self) {
         }
     }
     anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, ASSET_B4_ANIM_BSMUMMOVE_UNKNOWN);
+    anctrl_setIndex(anim_ctrl, ASSET_B4_ANIM_BSMUMMOVE_RUN);
     anctrl_setDuration(anim_ctrl, 0.66f);
     func_8008B1C8(anim_ctrl, 0.1f);
     anctrl_setStart(anim_ctrl, anim_start);
@@ -124,7 +124,7 @@ void func_80800338_bsmummove(PlayerState *self) {
         anim_start = 0.0f;
     }
     anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, ASSET_B3_ANIM_BSMUMMOVE_UNKNOWN);
+    anctrl_setIndex(anim_ctrl, ASSET_B3_ANIM_BSMUMMOVE_WALK);
     anctrl_setDuration(anim_ctrl, 0.43f);
     anctrl_setStart(anim_ctrl, anim_start);
     anctrl_setPlaybackType(anim_ctrl, 2);

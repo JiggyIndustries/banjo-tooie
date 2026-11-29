@@ -26,14 +26,14 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800B70_chflowerbaddie[9] = {
     {0.0f, 0, 0},
-    {1.9f, 925, 1},
-    {1.9f, 926, 2},
-    {0.83f, 927, 769},
-    {0.75f, 928, 2},
-    {0.96f, 929, 2},
-    {1.9f, 925, 1},
+    {1.9f, ASSET_39D_ANIM_FLOWER_BADDY_IDLE, 1},
+    {1.9f, ASSET_39E_ANIM_FLOWER_BADDY_ALERT, 2},
+    {0.83f, ASSET_39F_ANIM_FLOWER_BADDY_CHASE, 769},
+    {0.75f, ASSET_3A0_ANIM_FLOWER_BADDY_CHASE_EXIT, 2},
+    {0.96f, ASSET_3A1_ANIM_FLOWER_BADDY_OW, 2},
+    {1.9f, ASSET_39D_ANIM_FLOWER_BADDY_IDLE, 1},
     {0.0f, 0, 0},
-    {1.9f, 925, 1},
+    {1.9f, ASSET_39D_ANIM_FLOWER_BADDY_IDLE, 1},
 };
 Unk80107388Entry D_80800BB8_chflowerbaddie[5] = {{1, 0}, {6, 0}, {6, 0}, {7, 0}, {8, 0}};
 FreezyConfig D_80800BCC_chflowerbaddie[6] = {
@@ -45,7 +45,7 @@ FreezyConfig D_80800BCC_chflowerbaddie[6] = {
     {73, 1.8f, 0, 74},
 };
 ActorData D_80800C14_chflowerbaddie = {
-    425, 1131, 0x895, 1, D_80800B70_chflowerbaddie, func_8080005C_chflowerbaddie, func_80105834,
+    425, 1131, ASSET_895_MODEL_FLOWER_BADDY, 1, D_80800B70_chflowerbaddie, func_8080005C_chflowerbaddie, func_80105834,
     func_80800610_chflowerbaddie, 0x7D0, 0, 0.6f, 0, 0, {{773, 545}}, NULL, func_80108ED0, 16, 0,
     func_8080000C_chflowerbaddie, actor_new, {{-32734, 21533}}, func_80800380_chflowerbaddie,
     D_80800BB8_chflowerbaddie
@@ -56,7 +56,7 @@ f32 D_80800C80_chflowerbaddie[5] = {0.56f, 0.68f, 0.79f, 0.89f, -1.0f};
 f32 D_80800C94_chflowerbaddie[5] = {0.0f, 0.25f, 0.5f, 0.75f, -1.0f};
 Vec2f D_80800CA8_chflowerbaddie[3] = {{0.0f, 1.0f}, {0.5f, 0.2f}, {1.0f, 1.0f}};
 s16 D_80800CC0_chflowerbaddie[6] = {19, 1156, 13, 243, 268, 0};
-s16 D_80800CCC_chflowerbaddie[18] = {29, 2525, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 45, 50, 100, 0, 0};
+s16 D_80800CCC_chflowerbaddie[18] = {29, ASSET_9DD_SPRITE_SMOKE_1, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 45, 50, 100, 0, 0};
 s16 D_80800CF0_chflowerbaddie[10] = {43, 358, 409, 14, 30, 60, 32, -128, -66, 0};
 s16 D_80800D04_chflowerbaddie[10] = {43, 409, 460, 14, 60, 100, 32, -32576, -66, 0};
 s16 D_80800D18_chflowerbaddie[8] = {43, 307, 358, 32, -1, 16608, 0, 0};

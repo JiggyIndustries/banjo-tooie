@@ -27,7 +27,7 @@ void bsbshock_entrypoint_0(PlayerState* self) {
 
     sp34 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(sp34);
-    anctrl_setIndex(sp34, 0x48);
+    anctrl_setIndex(sp34, ASSET_48_ANIM_BSBSHOCK_CHARGE);
     func_8008B1C8(sp34, 0.4f);
     anctrl_setDuration(sp34, 4.2f);
     anctrl_setSubrange(sp34, 0.0f, 0.1061f);
@@ -176,7 +176,7 @@ void bsbshock_entrypoint_4(PlayerState* self)
     sp34 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(sp34);
     anctrl_setSmoothTransition(sp34, 0);
-    anctrl_setIndex(sp34, 0x49);
+    anctrl_setIndex(sp34, ASSET_49_ANIM_BSBSHOCK_JUMP);
     anctrl_setDuration(sp34, 0.8f);
     anctrl_setStart(sp34, 0.6739f);
     anctrl_setSubrange(sp34, 0.0f, 1.0f);

@@ -11,7 +11,7 @@ typedef struct {
 void func_80800000_chfaircoin(Actor* arg0);
 
 s16 D_80800150_chfaircoin[6] = {19, 1008, 22, 28000, 0, 0};
-ActorData D_8080015C_chfaircoin = {632, 358, 0x7D2, 1, NULL, func_80800000_chfaircoin, func_80105834, actor_draw,
+ActorData D_8080015C_chfaircoin = {632, 358, ASSET_7D2_MODEL_WW_COIN, 1, NULL, func_80800000_chfaircoin, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 

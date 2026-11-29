@@ -18,12 +18,12 @@ void func_80800000_bskazhatch(PlayerState *self, s32 arg1) {
         case 3:
             break;
         case 1:
-            baanim_playForDuration_onceSmooth(self, ASSET_13F_ANIM_KAZHATCH_UNKNOWN, 2.5);
+            baanim_playForDuration_onceSmooth(self, ASSET_13F_ANIM_BSKAZHATCH, 2.5);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
             baphysics_set_target_horizontal_velocity(self, 0);
             break;
         case 2:
-            baanim_playForDuration_onceSmooth(self, ASSET_140_ANIM_KAZHATCH_UNKNOWN, 3);
+            baanim_playForDuration_onceSmooth(self, ASSET_140_ANIM_BSKAZHATCH_EGG, 3);
             break;
     }
     self->unk15C.bytes[0] = (s8)arg1;

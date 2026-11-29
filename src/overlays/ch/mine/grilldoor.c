@@ -4,7 +4,7 @@ void func_80800144_chminegrilldoor(Actor* arg0);
 void func_80800000_chminegrilldoor(Actor* arg0);
 s32 func_80800068_chminegrilldoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800190_chminegrilldoor = {172, 1218, 0x96B, 1, NULL, func_80800144_chminegrilldoor, func_80105834, actor_draw,
+ActorData D_80800190_chminegrilldoor = {172, 1218, ASSET_96B_MODEL_IOH_CLIFF_TOP_GRILL_DOOR, 1, NULL, func_80800144_chminegrilldoor, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, FLAG_43B_IOH_CLIFF_TOP_GATE_OPEN, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chminegrilldoor,
     actor_new, {{-32768, 9218}}, func_80800068_chminegrilldoor, NULL};
 

@@ -11,8 +11,8 @@ s16 D_80800690_chswappy[30] = {
     43, 102, 128, 44, 0, 50, 0, 0, 100, 0, 39, -200, -200, 200, 200, 34, 76, 102, 38, 51, 21, 51,
     179, 22, 4, 51, 2, 282, 0, 0
 };
-u16 D_808006CC_chswappy[4] = {0x9E4, 0x9E0, 0x9E2, 0};
-ActorData D_808006D4_chswappy = {618, 344, 0x6FB, 1, NULL, func_80800108_chswappy, func_80105834, func_808003DC_chswappy,
+u16 D_808006CC_chswappy[4] = {ASSET_9E4_SPRITE_RED_SPARKLE, ASSET_9E0_SPRITE_BLUE_SPARKLE, ASSET_9E2_SPRITE_GOLD_SPARKLE, 0};
+ActorData D_808006D4_chswappy = {618, 344, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800108_chswappy, func_80105834, func_808003DC_chswappy,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800000_chswappy,
     actor_new, {{-32768, 17408}}, func_80800300_chswappy, NULL};
 
@@ -158,7 +158,7 @@ void chswappy_entrypoint_0(Actor* this, s32 arg1)
     if (this->unk7C_12) {
         if (arg1) {
             handle = func_800B5BE4(0x1D);
-            func_800BA3FC(handle, ASSET_9DE_WHITE_SPARKLE);
+            func_800BA3FC(handle, ASSET_9DE_SPRITE_WHITE_SPARKLE);
         } else {
             i = rand_iBounded(0, 3);
             handle = func_800B5BE4(i + 0x1E);

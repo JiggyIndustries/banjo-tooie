@@ -10,13 +10,13 @@ s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_808002F0_chbeehive[8] = {19, 1035, 10, 256, 22, 28000, 0, 0};
 s16 D_80800300_chbeehive[8] = {19, 1031, 10, 256, 22, 28000, 0, 0};
-ActorAnimation D_80800310_chbeehive[2] = {{0.0f, 0, 0}, {0.65f, 84, 1}};
+ActorAnimation D_80800310_chbeehive[2] = {{0.0f, 0, 0}, {0.65f, ASSET_54_ANIM_BEEHIVE_IDLE, 1}};
 s16 D_80800320_chbeehive[34] = {
-    29, 2505, 22, 568, 21, 19, 102, 32, -1286, -1416, 30, 10, 20, 44, 0, 20, 0, 0, 50, 0, 43, 307,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 22, 568, 21, 19, 102, 32, -1286, -1416, 30, 10, 20, 44, 0, 20, 0, 0, 50, 0, 43, 307,
     358, 34, 512, 640, 1024, 1152, 24, 0, 0, 128, 128, 0
 };
 f32 D_80800364_chbeehive[4] = {0.45f, 0.55f, 0.6f, -1.0f};
-ActorData D_80800374_chbeehive = {80, 529, 0x615, 1, D_80800310_chbeehive, func_80800078_chbeehive, func_80105834,
+ActorData D_80800374_chbeehive = {80, 529, ASSET_615_MODEL_BEEHIVE, 1, D_80800310_chbeehive, func_80800078_chbeehive, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 0.0f, 0, 0, {{16896, -30456}}, NULL, func_80108ED0,
     0, 0, func_80800000_chbeehive, actor_new, {{-32728, 12308}}, func_80800268_chbeehive,
     NULL};

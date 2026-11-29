@@ -82,9 +82,9 @@ void func_80800000_bskazwingwhack(PlayerState *self, f32 arg1[3], f32 arg2, f32 
     player_getCoords(self, sp30);
     func_800BA77C(temp_s0, 0, ml_normalizeAngle_f(func_800F1DF4(sp30, arg1) + arg2), arg3);
     if (bs_getDragonKazooieState() != 0) {
-        func_800BA670(temp_s0, 0x619);
+        func_800BA670(temp_s0, ASSET_619_MODEL_DRAGON_KAZOOIE_WING_WHACK_PARTICLE);
     } else {
-        func_800BA670(temp_s0, 0x618);
+        func_800BA670(temp_s0, ASSET_618_MODEL_WING_WHACK_PARTICLE);
     }
     func_800BABB8(temp_s0, arg1, NULL, 1.0f, D_80800A80_bskazwingwhack);
 }
@@ -101,7 +101,7 @@ void func_808000DC_bskazwingwhack(PlayerState *self) {
 
 void func_80800148_bskazwingwhack(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    baanim_playForDuration_onceSmooth(self, 0x138, 1.25f);
+    baanim_playForDuration_onceSmooth(self, ASSET_138_ANIM_BSKAZWINGWHACK_MOVING, 1.25f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(self, 400.0f, 7.5f);
     baflag_set(self, BA_FLAG_36);
@@ -173,7 +173,7 @@ void func_808004A8_bskazwingwhack(PlayerState *self) {
 
 void func_808004DC_bskazwingwhack(PlayerState *self) {
     _bskaz_entrypoint_1(self);
-    baanim_playForDuration_onceSmooth(self, ASSET_137_ANIM_BSKAZWINGWHACK_UNKNOWN, 1.5f);
+    baanim_playForDuration_onceSmooth(self, ASSET_137_ANIM_BSKAZWINGWHACK_STILL, 1.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     func_8009BA9C(self, NULL);

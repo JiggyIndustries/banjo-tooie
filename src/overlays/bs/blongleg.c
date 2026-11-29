@@ -153,7 +153,7 @@ void func_808002D8_bsblongleg(PlayerState* self)
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     anctrl_reset(anim_ctrl);
     anctrl_setSmoothTransition(anim_ctrl, 0);
-    anctrl_setIndex(anim_ctrl, 0x40);
+    anctrl_setIndex(anim_ctrl, ASSET_40_ANIM_BSLONGLEG_ENTER_FROM_BTROT);
     anctrl_setDuration(anim_ctrl, 1.0f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
@@ -170,7 +170,7 @@ void func_80800378_bsblongleg(PlayerState* self)
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     anctrl_reset(anim_ctrl);
     anctrl_setSmoothTransition(anim_ctrl, 0);
-    anctrl_setIndex(anim_ctrl, 0x16);
+    anctrl_setIndex(anim_ctrl, ASSET_16_ANIM_BSBTROT_ENTER);
     anctrl_setDuration(anim_ctrl, 0.5f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
@@ -238,7 +238,7 @@ BsScript bsblongleg_entrypoint_3(s32 arg0)
 
 void bsblongleg_entrypoint_4(PlayerState* self)
 {
-    baanim_playForDuration_loopSmooth(self, 0x41, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_41_ANIM_BSLONGLEG_IDLE, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800931AC(self, 2);
@@ -299,7 +299,7 @@ void bsblongleg_entrypoint_8(PlayerState* self)
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0x42);
+    anctrl_setIndex(temp_v0, ASSET_42_ANIM_BSLONGLEG_WALK);
     anctrl_setPlaybackType(temp_v0, 2);
     anctrl_start(temp_v0);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
@@ -367,7 +367,7 @@ void func_80800994_bsblongleg(PlayerState* self)
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
     func_8008B188(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0x40);
+    anctrl_setIndex(temp_v0, ASSET_40_ANIM_BSLONGLEG_ENTER_FROM_BTROT);
     anctrl_setDuration(temp_v0, 0.4f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
@@ -381,7 +381,7 @@ void func_80800A18_bsblongleg(PlayerState* self)
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 7);
+    anctrl_setIndex(temp_v0, ASSET_7_ANIM_BSBTROT_EXIT);
     anctrl_setDuration(temp_v0, 0.3f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
@@ -449,7 +449,7 @@ void bsblongleg_entrypoint_16(PlayerState* self)
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     self->unk16C = 0.14f;
     anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, 0x3D);
+    anctrl_setIndex(anim_ctrl, ASSET_3D_ANIM_BSLONGLEG_JUMP);
     func_8008B1C8(anim_ctrl, 0.134f);
     anctrl_setDuration(anim_ctrl, 1.0f);
     anctrl_setStart(anim_ctrl, self->unk16C);
@@ -553,7 +553,7 @@ void bsblongleg_entrypoint_20(PlayerState* self)
 
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, 0x3D);
+    anctrl_setIndex(anim_ctrl, ASSET_3D_ANIM_BSLONGLEG_JUMP);
     anctrl_setPlaybackType(anim_ctrl, 3);
     anctrl_setStart(anim_ctrl, 0.0865f);
     anctrl_start(anim_ctrl);

@@ -176,40 +176,40 @@ s16 D_80805474_chdragonbrothers[10] = {19, 1539, 13, 243, 268, 24, 1, 5000, 1000
 s16 D_80805488_chdragonbrothers[8] = {19, 1228, 22, 12000, 1, 2500, 5000, 0};
 ActorAnimation D_80805498_chdragonbrothers[24] = {
     {0.0f, 0, 0},
-    {12.0f, 0x4B6, 1},
-    {12.0f, 0x4B6, 1},
-    {1.0f, 836, 68},
-    {12.0f, 0x4B6, 1},
-    {5.125f, 836, 66},
-    {12.0f, 0x4B6, 1},
-    {1.167f, 860, 65},
-    {1.291f, 820, 66},
-    {1.167f, 860, 65},
-    {1.167f, 860, 65},
-    {0.833f, 821, 66},
-    {0.833f, 821, 2},
-    {0.833f, 822, 65},
-    {1.04f, 834, 66},
-    {12.0f, 838, 65},
-    {1.316f, 835, 66},
-    {0.66f, 823, 65},
-    {0.57f, 839, 66},
-    {3.23f, 849, 66},
-    {11.3f, 850, 66},
-    {9.67f, 851, 65},
-    {3.0f, 863, 66},
-    {0.53f, 824, 577},
+    {12.0f, ASSET_4B6_ANIM_DRAGON_BROTHER_IDLE, 1},
+    {12.0f, ASSET_4B6_ANIM_DRAGON_BROTHER_IDLE, 1},
+    {1.0f, ASSET_344_ANIM_DRAGON_BROTHER_ENTER, 68},
+    {12.0f, ASSET_4B6_ANIM_DRAGON_BROTHER_IDLE, 1},
+    {5.125f, ASSET_344_ANIM_DRAGON_BROTHER_ENTER, 66},
+    {12.0f, ASSET_4B6_ANIM_DRAGON_BROTHER_IDLE, 1},
+    {1.167f, ASSET_35C_ANIM_DRAGON_BROTHER_IDLE, 65},
+    {1.291f, ASSET_334_ANIM_DRAGON_BROTHER_UNKNOWN, 66},
+    {1.167f, ASSET_35C_ANIM_DRAGON_BROTHER_IDLE, 65},
+    {1.167f, ASSET_35C_ANIM_DRAGON_BROTHER_IDLE, 65},
+    {0.833f, ASSET_335_ANIM_DRAGON_BROTHER_HIT, 66},
+    {0.833f, ASSET_335_ANIM_DRAGON_BROTHER_HIT, 2},
+    {0.833f, ASSET_336_ANIM_DRAGON_BROTHER_UNKNOWN, 65},
+    {1.04f, ASSET_342_ANIM_DRAGON_BROTHER_SWEEP_ENTER, 66},
+    {12.0f, ASSET_346_ANIM_DRAGON_BROTHER_TALK, 65},
+    {1.316f, ASSET_343_ANIM_DRAGON_BROTHER_SWEEP_START, 66},
+    {0.66f, ASSET_337_ANIM_DRAGON_BROTHER_UNKNOWN, 65},
+    {0.57f, ASSET_347_ANIM_DRAGON_BROTHER_SWEEP_END, 66},
+    {3.23f, ASSET_351_ANIM_DRAGON_BROTHER_DEFEATED, 66},
+    {11.3f, ASSET_352_ANIM_DRAGON_BROTHER_DEFEATED_TALK, 66},
+    {9.67f, ASSET_353_ANIM_DRAGON_BROTHER_DEFEATED_TALK_LOOP, 65},
+    {3.0f, ASSET_35F_ANIM_DRAGON_BROTHER_LEAVE, 66},
+    {0.53f, ASSET_338_ANIM_DRAGON_BROTHER_UNKNOWN, 577},
 };
 s16 D_80805558_chdragonbrothers[12] = {19, 1540, 13, 243, 268, 22, 32767, 1, 8000, 10000, 0, 0};
 f32 D_80805570_chdragonbrothers[3] = {0.0f, 0.0f, 3.1e+03f};
 f32 D_8080557C_chdragonbrothers[3] = {0.0f, 2.5e+02f, 0.0f};
 s16 D_80805588_chdragonbrothers[28] = {
-    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 600, 24,
+    29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 600, 24,
     0, 0, 6400, 6400, 23, 128, 0
 };
 s16 D_808055C0_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
 s16 D_808055DC_chdragonbrothers[22] = {
-    29, 2525, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 43, 64, 166, 27, 300, 600, 23, 128, 0, 0
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 43, 64, 166, 27, 300, 600, 23, 128, 0, 0
 };
 Vec3f D_80805608_chdragonbrothers = {0.0f, 1.5e+03f, 1.4e+02f};
 Vec3f D_80805614_chdragonbrothers = {0.0f, 0.0f, 3.1e+03f};
@@ -221,74 +221,74 @@ f32 D_8080565C_chdragonbrothers[3] = {0.0f, 0.0f, 2960.0f};
 f32 D_80805668_chdragonbrothers[4] = {0.05f, 0.2f, 0.27f, -1.0f};
 s16 D_80805678_chdragonbrothers[14] = {19, 1538, 518, 7, 22, 18000, 14, 243, 268, 64, 1, 5000, 7500, 0};
 f32 D_80805694_chdragonbrothers[5] = {0.03f, 0.31f, 0.57f, 0.83f, -1.0f};
-ActorData D_808056A8_chdragonbrothers = {46, 887, 0x7FC, 3, D_80805498_chdragonbrothers, func_80802574_chdragonbrothers,
+ActorData D_808056A8_chdragonbrothers = {46, 887, ASSET_7FC_MODEL_CHILLI_BILLI, 3, D_80805498_chdragonbrothers, func_80802574_chdragonbrothers,
     func_80105834, func_808034DC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 1388}},
     func_808003D8_chdragonbrothers, func_80108EE8, 0x68, 0, func_80800070_chdragonbrothers,
     actor_new, {{-32736, 2}}, func_80801D40_chdragonbrothers, NULL};
 ActorAnimation D_808056F0_chdragonbrothers[10] = {
     {0.0f, 0, 0},
-    {0.9375f, 818, 68},
-    {0.9375f, 818, 68},
-    {0.9375f, 818, 74},
-    {0.5f, 819, 68},
-    {0.15f, 819, 2},
-    {0.9375f, 818, 146},
-    {0.9375f, 818, 146},
-    {0.9375f, 818, 68},
-    {0.9375f, 818, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 74},
+    {0.5f, ASSET_333_ANIM_HFP_EGG_POD_LAUNCH, 68},
+    {0.15f, ASSET_333_ANIM_HFP_EGG_POD_LAUNCH, 2},
+    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 146},
+    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 146},
+    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
 };
 Vec3f D_80805740_chdragonbrothers = {0.0f, 264.0f, -118.0f};
-ActorData D_8080574C_chdragonbrothers = {47, 888, 0x801, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
+ActorData D_8080574C_chdragonbrothers = {47, 888, ASSET_801_MODEL_HFP_EGG_POD, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
     func_80105834, func_80803EFC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 3140}},
     func_808036E4_chdragonbrothers, func_80108ED0, 0, 0, func_80803574_chdragonbrothers,
     actor_new, {{0, 0}}, func_80803DC4_chdragonbrothers, NULL};
 s16 D_80805794_chdragonbrothers[10] = {19, 1464, 24, 1, 1250, 2500, 13, 307, 332, 0};
 s16 D_808057A8_chdragonbrothers[28] = {
-    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
+    29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
     0, 0, 6400, 6400, 23, 128, 0
 };
 s16 D_808057E0_chdragonbrothers[24] = {
-    29, 2525, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 23,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 23,
     128, 0, 0
 };
 s16 D_80805810_chdragonbrothers[24] = {
-    29, 2528, 22, 4608, 14, 96, 96, 21, 25, 153, 34, 256, 256, 102, 102, 39, -400, 400, -800, 800,
+    29, ASSET_9E0_SPRITE_BLUE_SPARKLE, 22, 4608, 14, 96, 96, 21, 25, 153, 34, 256, 256, 102, 102, 39, -400, 400, -800, 800,
     43, 76, 153, 0
 };
 s16 D_80805840_chdragonbrothers[24] = {
-    29, 2525, 22, 4608, 14, 50, 150, 21, 64, 166, 34, 409, 512, 307, 409, 43, 64, 268, 23, 128, 45,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 14, 50, 150, 21, 64, 166, 34, 409, 512, 307, 409, 43, 64, 268, 23, 128, 45,
     100, 300, 0
 };
 s16 D_80805870_chdragonbrothers[28] = {
-    29, 2525, 22, 4608, 14, 50, 150, 21, 64, 166, 34, 409, 512, 307, 409, 43, 64, 268, 23, 128, 45,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 14, 50, 150, 21, 64, 166, 34, 409, 512, 307, 409, 43, 64, 268, 23, 128, 45,
     100, 300, 31, 16448, 16384, 0, 0
 };
-ActorData D_808058A8_chdragonbrothers = {48, 889, 0x815, 1, NULL, func_808040A8_chdragonbrothers, func_80105834, func_80804318_chdragonbrothers,
+ActorData D_808058A8_chdragonbrothers = {48, 889, ASSET_815_MODEL_HFP_FIRE_ROCK, 1, NULL, func_808040A8_chdragonbrothers, func_80105834, func_80804318_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 4100}}, func_808040A0_chdragonbrothers, func_80108EE8,
     0, 0, func_80803F4C_chdragonbrothers, actor_new, {{0, 0}}, func_80804350_chdragonbrothers,
     NULL};
-s16 D_808058F0_chdragonbrothers[8] = {0x0, 0x9D7, 0x9C1, 0x9C0, 0x9C2, 0x9C3, 0x9C4, 0x0};
+s16 D_808058F0_chdragonbrothers[8] = {0x0, ASSET_9D7_SPRITE_NORMAL_EGG, ASSET_9C1_SPRITE_FIRE_EGG, ASSET_9C0_SPRITE_ICE_EGG, ASSET_9C2_SPRITE_GRENADE_EGG, ASSET_9C3_SPRITE_GOLDEN_EGG, ASSET_9C4_SPRITE_CLOCKWORK_EGG, 0x0};
 s16 D_80805900_chdragonbrothers[12] = {19, 1031, 13, 294, 320, 22, 18000, 1, 10000, 15000, 0, 0};
 s16 D_80805918_chdragonbrothers[36] = {
-    1808, 29, 2518, 21, 2, 153, 22, 512, 30, 50, 50, 14, 110, 120, 38, 0, 0, -100, 0, 0, 100, 25, 1,
+    1808, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 153, 22, 512, 30, 50, 50, 14, 110, 120, 38, 0, 0, -100, 0, 0, 100, 25, 1,
     1, 34, 153, 204, 409, 512, 42, 10, 10, 128, 140, 15, 0
 };
 s16 D_80805960_chdragonbrothers[36] = {
-    1296, 29, 2518, 21, 2, 153, 22, 512, 30, 50, 50, 14, 30, 60, 38, 0, 0, -100, 0, 0, 100, 25, 0,
+    1296, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 153, 22, 512, 30, 50, 50, 14, 30, 60, 38, 0, 0, -100, 0, 0, 100, 25, 0,
     0, 34, 153, 204, 512, 716, 42, 8, 8, 102, 102, 15, 0
 };
 s16 D_808059A8_chdragonbrothers[24] = {
-    272, 29, 2518, 21, 2, 204, 22, 512, 30, 50, 50, 25, 0, 0, 34, 204, 204, 896, 896, 43, 89, 89,
+    272, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 204, 22, 512, 30, 50, 50, 25, 0, 0, 34, 204, 204, 896, 896, 43, 89, 89,
     282, 0
 };
 s16 D_808059D8_chdragonbrothers[10] = {19, 1043, 22, 26000, 13, 243, 268, 2, 0, 0};
 s16 D_808059EC_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
-ActorData D_80805A08_chdragonbrothers = {49, 890, 0x9D7, 1, NULL, func_80804AA4_chdragonbrothers, func_80105834, func_80804C90_chdragonbrothers,
+ActorData D_80805A08_chdragonbrothers = {49, 890, ASSET_9D7_SPRITE_NORMAL_EGG, 1, NULL, func_80804AA4_chdragonbrothers, func_80105834, func_80804C90_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 1028}}, func_808048A4_chdragonbrothers, NULL, 0x14, 0,
     func_8080449C_chdragonbrothers, actor_new, {{-32768, 2}}, func_80804C6C_chdragonbrothers,
     NULL};
 f32 D_80805A50_chdragonbrothers[3] = {414.0f, -460.0f, 3400.0f};
-ActorData D_80805A5C_chdragonbrothers = {51, 891, 0x8D8, 3, NULL, func_80804E1C_chdragonbrothers, func_80105834, actor_draw,
+ActorData D_80805A5C_chdragonbrothers = {51, 891, ASSET_8D8_MODEL_HFP_ARCH_GRILL, 3, NULL, func_80804E1C_chdragonbrothers, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{10, 3076}}, func_80804DB0_chdragonbrothers, NULL, 0, 0, func_80804CD0_chdragonbrothers,
     actor_new, {{-32768, 2050}}, NULL, NULL};
 
@@ -320,7 +320,7 @@ void func_80800070_chdragonbrothers(Actor *actor)
         actor->unk7A_8 = 1;
     }
     if (actor->unk7A_8) {
-        func_801032B0(actor, 0x7FD, actor->unk0->unk16);
+        func_801032B0(actor, ASSET_7FD_MODEL_CHILLY_WILLY, actor->unk0->unk16);
     }
     for (i = 0; i < 4; i++) {
         data->unk0[i] = 0;
@@ -661,26 +661,26 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
             if (actor->unk7A_8) {
                 if (!flag_getAndSetValue(FLAG_1D3_HAS_ENTERED_CHILLY_WILLY_FIGHT, 1)) {
                     if (flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED)) {
-                        intro_dialog = 0x129C;
+                        intro_dialog = ASSET_129C_DIALOG_CHILLY_WILLY_FIGHT_ENTER_BROTHER_DEFEATED;
                     } else if (flag_getValue(FLAG_1D4_HAS_ENTERED_CHILLI_BILLI_FIGHT)) {
-                        intro_dialog = 0x129A;
+                        intro_dialog = ASSET_129A_DIALOG_CHILLY_WILLY_FIGHT_ENTER_BROTHER_MET;
                     } else {
-                        intro_dialog = 0x1296;
+                        intro_dialog = ASSET_1296_DIALOG_CHILLY_WILLY_FIGHT_ENTER;
                     }
                 } else {
-                    intro_dialog = 0x1298;
+                    intro_dialog = ASSET_1298_DIALOG_CHILLY_WILLY_FIGHT_ENTER_AGAIN;
                 }
             } else {
                 if (!flag_getAndSetValue(FLAG_1D4_HAS_ENTERED_CHILLI_BILLI_FIGHT, 1)) {
                     if (flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) {
-                        intro_dialog = 0x129D;
+                        intro_dialog = ASSET_129D_DIALOG_CHILLI_BILLI_FIGHT_ENTER_BROTHER_DEFEATED;
                     } else if (flag_getValue(FLAG_1D3_HAS_ENTERED_CHILLY_WILLY_FIGHT)) {
-                        intro_dialog = 0x129B;
+                        intro_dialog = ASSET_129B_DIALOG_CHILLI_BILLI_FIGHT_ENTER_BROTHER_MET;
                     } else {
-                        intro_dialog = 0x1297;
+                        intro_dialog = ASSET_1297_DIALOG_CHILLI_BILLI_FIGHT_ENTER;
                     }
                 } else {
-                    intro_dialog = 0x1299;
+                    intro_dialog = ASSET_1299_DIALOG_CHILLI_BILLI_FIGHT_ENTER_AGAIN;
                 }
             }
             if (intro_dialog) {
@@ -693,22 +693,22 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
             func_80800A80_chdragonbrothers(actor, 2, 0x420, NULL);
             break;
         case 6:
-            func_80800D20_chdragonbrothers(actor, actor->unk7A_8 ? 0x12A5 : 0x12A6, 1);
+            func_80800D20_chdragonbrothers(actor, actor->unk7A_8 ? ASSET_12A5_DIALOG_CHILLY_WILLY_FIRST_ATTACK : ASSET_12A6_DIALOG_CHILLI_BILLI_FIRST_ATTACK, 1);
             func_8080098C_chdragonbrothers(actor, 2, 1);
             break;
         case 3:
             if (actor->unk7A_8) {
                 if (flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED)) {
                     flag_setValueTrue(FLAG_1D2_HFP_CHILLY_WILLY_DEFEATED_LAST);
-                    outro_dialog = 0x12A3;
+                    outro_dialog = ASSET_12A3_DIALOG_CHILLY_WILLY_DEFEATED_LAST;
                 } else {
-                    outro_dialog = 0x12A1;
+                    outro_dialog = ASSET_12A1_DIALOG_CHILLY_WILLY_DEFEATED;
                 }
             } else if (flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) {
                 flag_setValueFalse(FLAG_1D2_HFP_CHILLY_WILLY_DEFEATED_LAST);
-                outro_dialog = 0x12A4;
+                outro_dialog = ASSET_12A4_DIALOG_CHILLI_BILLI_DEFEATED_LAST;
             } else {
-                outro_dialog = 0x12A2;
+                outro_dialog = ASSET_12A2_DIALOG_CHILLI_BILLI_DEFEATED;
             }
             func_8080098C_chdragonbrothers(actor, 2, 1);
             func_80800D20_chdragonbrothers(actor, outro_dialog, 1);
@@ -730,7 +730,7 @@ void func_80800D98_chdragonbrothers(Actor *actor, s32 state)
             break;
         case 13:
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
-            func_80800D20_chdragonbrothers(actor, actor->unk7A_8 ? 0x12AE : 0x12AF, 1);
+            func_80800D20_chdragonbrothers(actor, actor->unk7A_8 ? ASSET_12AE_DIALOG_CHILLY_WILLY_FIRST_HIT : ASSET_12AF_DIALOG_CHILLI_BILLI_FIRST_HIT, 1);
             break;
         case 14:
         case 15:
@@ -824,10 +824,10 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
             func_800FDC28(1);
             if (actor->unk7A_8) {
                 if (!flag_getValue(FLAG_1D3_HAS_ENTERED_CHILLY_WILLY_FIGHT)) {
-                    _chintrotext_entrypoint_1(0x18B9, 9, 1, 0);
+                    _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 9, 1, 0);
                 }
             } else if (!flag_getValue(FLAG_1D4_HAS_ENTERED_CHILLI_BILLI_FIGHT)) {
-                _chintrotext_entrypoint_1(0x18B9, 10, 1, 0);
+                _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 10, 1, 0);
             }
             break;
         case 6:
@@ -925,7 +925,7 @@ void func_808012B4_chdragonbrothers(Actor *actor, s32 state)
             func_80800A80_chdragonbrothers(actor, 0x18, 0x420, NULL);
             break;
         case 23:
-            func_80800D20_chdragonbrothers(actor, actor->unk7A_8 ? 0x12CA : 0x12CB, 1);
+            func_80800D20_chdragonbrothers(actor, actor->unk7A_8 ? ASSET_12CA_DIALOG_CHILLY_WILLY_LEAVES : ASSET_12CB_DIALOG_CHILLI_BILLI_LEAVES, 1);
             delta[1] = 1500.0f;
             func_800EFCD8(delta, actor->rotation[1], -600.0f);
             ml_vec3f_add(actor->position, delta);
@@ -1083,7 +1083,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            func_80800D20_chdragonbrothers(actor, 0xCEB, 0x40);
+            func_80800D20_chdragonbrothers(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x40);
             break;
         case 0x9F:
             func_800FDC28(0);
@@ -1118,11 +1118,11 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                 case 13:
                     if (actor->unk7A_8) {
                         if (!flag_getAndSetValue(FLAG_1D7_DIALOG_HFP_CHILLY_WILLY_WRONG_EGG, 1)) {
-                            func_80800D20_chdragonbrothers(actor, 0x129E, 1);
+                            func_80800D20_chdragonbrothers(actor, ASSET_129E_DIALOG_CHILLY_WILLY_WRONG_EGG, 1);
                         }
                     } else {
                         if (!flag_getAndSetValue(FLAG_1D8_DIALOG_HFP_CHILLI_BILLI_WRONG_EGG, 1)) {
-                            func_80800D20_chdragonbrothers(actor, 0x129F, 1);
+                            func_80800D20_chdragonbrothers(actor, ASSET_129F_DIALOG_CHILLI_BILLI_WRONG_EGG, 1);
                         }
                     }
             }
@@ -1157,7 +1157,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         }
         case 0x2E: {
             msg_words = (s16 *) &msg_data;
-            if (msg_words[0] == 0xCEB) {
+            if (msg_words[0] == ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN) {
                 if (msg_words[1] == 1) {
                     _gcfrontend_entrypoint_11();
                 } else {
@@ -1170,14 +1170,14 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                     return 1;
                 case 1:
                     switch (msg_words[0]) {
-                        case 0x1296:
-                        case 0x1297:
-                        case 0x1298:
-                        case 0x1299:
-                        case 0x129A:
-                        case 0x129B:
-                        case 0x129C:
-                        case 0x129D:
+                        case ASSET_1296_DIALOG_CHILLY_WILLY_FIGHT_ENTER:
+                        case ASSET_1297_DIALOG_CHILLI_BILLI_FIGHT_ENTER:
+                        case ASSET_1298_DIALOG_CHILLY_WILLY_FIGHT_ENTER_AGAIN:
+                        case ASSET_1299_DIALOG_CHILLI_BILLI_FIGHT_ENTER_AGAIN:
+                        case ASSET_129A_DIALOG_CHILLY_WILLY_FIGHT_ENTER_BROTHER_MET:
+                        case ASSET_129B_DIALOG_CHILLI_BILLI_FIGHT_ENTER_BROTHER_MET:
+                        case ASSET_129C_DIALOG_CHILLY_WILLY_FIGHT_ENTER_BROTHER_DEFEATED:
+                        case ASSET_129D_DIALOG_CHILLI_BILLI_FIGHT_ENTER_BROTHER_DEFEATED:
                             if (actor->unk7A_8) {
                                 func_800FDC28(8);
                             } else {
@@ -1193,17 +1193,17 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                     return 1;
                 case 3:
                     switch (msg_words[0]) {
-                        case 0x12A1:
-                        case 0x12A2:
+                        case ASSET_12A1_DIALOG_CHILLY_WILLY_DEFEATED:
+                        case ASSET_12A2_DIALOG_CHILLI_BILLI_DEFEATED:
                             func_808012B4_chdragonbrothers(actor, 0x16);
-                        case 0x12A3:
-                        case 0x12A4:
+                        case ASSET_12A3_DIALOG_CHILLY_WILLY_DEFEATED_LAST:
+                        case ASSET_12A4_DIALOG_CHILLI_BILLI_DEFEATED_LAST:
                             goto dialog_done;
                         default:
                             return 1;
                     }
                 case 6:
-                    if (msg_words[0] == 0x12A5 || msg_words[0] == 0x12A6) {
+                    if (msg_words[0] == ASSET_12A5_DIALOG_CHILLY_WILLY_FIRST_ATTACK || msg_words[0] == ASSET_12A6_DIALOG_CHILLI_BILLI_FIRST_ATTACK) {
                         func_808012B4_chdragonbrothers(actor, 16);
                         func_80800B34_chdragonbrothers(actor, 1);
                         func_80800B9C_chdragonbrothers(dragon_data, 0, actor->position);
@@ -1211,7 +1211,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                     break;
                 case 12:
                 case 13:
-                    if (msg_words[0] == 0x12AE || msg_words[0] == 0x12AF) {
+                    if (msg_words[0] == ASSET_12AE_DIALOG_CHILLY_WILLY_FIRST_HIT || msg_words[0] == ASSET_12AF_DIALOG_CHILLI_BILLI_FIRST_HIT) {
                         func_80800B34_chdragonbrothers(actor, 1);
                         func_80800B9C_chdragonbrothers(dragon_data, 0, actor->position);
                         break;
@@ -1364,13 +1364,13 @@ void func_80802574_chdragonbrothers(Actor *actor)
         if (data->unk5C == 2 && !flag_getValue(FLAG_406_DIALOG_HFP_CHILLY_WILLY_FIRST_HIT)) {
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
             data->unk5C = 10;
-            func_800C067C(0x129E);
+            func_800C067C(ASSET_129E_DIALOG_CHILLY_WILLY_WRONG_EGG);
         }
     } else {
         if (data->unk5C == 3 && !flag_getValue(FLAG_407_DIALOG_HFP_CHILLI_BILLI_FIRST_HIT)) {
             func_80800B9C_chdragonbrothers(data, 1, actor->position);
             data->unk5C = 10;
-            func_800C067C(0x129F);
+            func_800C067C(ASSET_129F_DIALOG_CHILLI_BILLI_WRONG_EGG);
         }
     }
 
@@ -1951,7 +1951,7 @@ void func_80803F4C_chdragonbrothers(Actor *actor)
     else
         actor->unk7A_8 = 1;
     if (actor->unk7A_8)
-        func_801032B0(actor, 0x814, actor->unk0->unk16);
+        func_801032B0(actor, ASSET_814_MODEL_HFP_ICE_ROCK, actor->unk0->unk16);
     DRAGONBROTHERS4_DATA(actor)->unk0[0] = rand_fBounded(50.0f, 100.0f);
     DRAGONBROTHERS4_DATA(actor)->unk0[1] = rand_fBounded(5.0f, 10.0f);
     DRAGONBROTHERS4_DATA(actor)->unk0[2] = rand_fBounded(5.0f, 10.0f);

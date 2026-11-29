@@ -11,10 +11,10 @@ s32 func_808003EC_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800170_chpodiumbankaz(Actor* arg0);
 s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800500_chpodiumbankaz = {617, 343, 0x7E2, 1, NULL, func_808000B8_chpodiumbankaz, func_80105834, actor_draw,
+ActorData D_80800500_chpodiumbankaz = {617, 343, ASSET_7E2_MODEL_SPLIT_UP_PAD_BANJO, 1, NULL, func_808000B8_chpodiumbankaz, func_80105834, actor_draw,
     0x1F4, 0, 0.0f, 0, 0, {{16384, 2068}}, NULL, func_80108ED0, 0, 0, func_80800000_chpodiumbankaz,
     actor_new, {{-32760, 9234}}, func_808003EC_chpodiumbankaz, NULL};
-ActorData D_80800548_chpodiumbankaz = {616, 342, 0x7E1, 1, NULL, func_80800170_chpodiumbankaz, func_80105834, actor_draw,
+ActorData D_80800548_chpodiumbankaz = {616, 342, ASSET_7E1_MODEL_KAZOOIE_SPLIT_UP_PAD, 1, NULL, func_80800170_chpodiumbankaz, func_80105834, actor_draw,
     0x1F4, 0, 0.0f, 0, 0, {{16384, 2068}}, NULL, func_80108ED0, 0, 0, func_80800000_chpodiumbankaz,
     actor_new, {{-32760, 9234}}, func_80800464_chpodiumbankaz, NULL};
 
@@ -34,7 +34,7 @@ void func_80800044_chpodiumbankaz(Actor* arg0)
 {
     if (!flag_getValue(FLAG_4F4_DIALOG_SPLIT_UP_PAD)
         && _subaddiedialog_entrypoint_1(arg0->position, 0xFA, 0)
-        && _subaddiedialog_entrypoint_11(arg0->unk0, 0xD82, 0xE, arg0->position, 0))
+        && _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_D82_DIALOG_SPLIT_UP_PAD_MEET, 0xE, arg0->position, 0))
     {
         flag_setValueTrue(FLAG_4F4_DIALOG_SPLIT_UP_PAD);
     }

@@ -23,7 +23,7 @@ f32 D_80800994_chpowerhut[3] = {0.0f, 9e+01f, 0.0f};
 s16 D_808009A0_chpowerhut[10] = {19, 1326, 13, 294, 320, 24, 1, 1500, 8000, 0};
 s16 D_808009B4_chpowerhut[6] = {19, 1553, 24, 2, 0, 0};
 s16 D_808009C0_chpowerhut[32] = {
-    29, 2525, 14, 30, 40, 45, 150, 250, 32, -16129, -16192, 49, -40, -40, 22, 4616, 34, 204, 256,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 14, 30, 40, 45, 150, 250, 32, -16129, -16192, 49, -40, -40, 22, 4616, 34, 204, 256,
     409, 460, 21, 25, 153, 43, 307, 409, 0, 0, 0, 0, 0
 };
 
@@ -87,7 +87,7 @@ void chpowerhut_entrypoint_2(Actor* arg0, GraphicsBuffers* gfx)
             modelRender_setAppendageVisibility(i + 1, (sel == i) ? TRUE : FALSE);
         }
         modelRender_setDepthMode(2);
-        func_800DE448(POWERHUT_DATA(arg0)->unk0, D_80800988_chpowerhut, 2.5f, NULL, asset_load(0x742));
+        func_800DE448(POWERHUT_DATA(arg0)->unk0, D_80800988_chpowerhut, 2.5f, NULL, asset_load(ASSET_742_MODEL_WW_POWER_HUT_UNKNOWN));
     }
 }
 

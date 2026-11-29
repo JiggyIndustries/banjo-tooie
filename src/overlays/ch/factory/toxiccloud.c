@@ -85,28 +85,28 @@ FreezyConfig D_80801434_chfactorytoxiccloud[2] = {
 };
 ActorAnimation D_8080144C_chfactorytoxiccloud[8] = {
     {0.0f, 0, 0},
-    {1.0f, 617, 1},
-    {2.0f, 617, 1},
-    {1.0f, 617, 1},
-    {1.0f, 617, 1},
-    {1.0f, 617, 33},
-    {1.0f, 617, 1},
-    {1.0f, 617, 1},
+    {1.0f, ASSET_269_ANIM_GI_TOXIC_CLOUD_IDLE, 1},
+    {2.0f, ASSET_269_ANIM_GI_TOXIC_CLOUD_IDLE, 1},
+    {1.0f, ASSET_269_ANIM_GI_TOXIC_CLOUD_IDLE, 1},
+    {1.0f, ASSET_269_ANIM_GI_TOXIC_CLOUD_IDLE, 1},
+    {1.0f, ASSET_269_ANIM_GI_TOXIC_CLOUD_IDLE, 33},
+    {1.0f, ASSET_269_ANIM_GI_TOXIC_CLOUD_IDLE, 1},
+    {1.0f, ASSET_269_ANIM_GI_TOXIC_CLOUD_IDLE, 1},
 };
 s16 D_8080148C_chfactorytoxiccloud[34] = {
-    29, 2512, 22, 8, 24, 0, 15, 0, 35, 14, 0, 50, 43, 192, 256, 34, 102, 128, 384, 512, 21, 115,
+    29, ASSET_9D0_SPRITE_GI_TOXIC_CLOUD, 22, 8, 24, 0, 15, 0, 35, 14, 0, 50, 43, 192, 256, 34, 102, 128, 384, 512, 21, 115,
     153, 32, 2815, 828, 44, -50, -50, -50, 50, 0, 50, 0
 };
 CloudOffsets301 D_808014D0_chfactorytoxiccloud = {0.0f,   -9e+01f, 0.0f,    0.0f, 0.0f,   9e+01f,
                                                   45.0f,  -45.0f,  9e+01f,  0.0f, 45.0f,  45.0f,
                                                   -45.0f, -45.0f,  -9e+01f, 0.0f, -45.0f, 45.0f};
 s16 D_80801518_chfactorytoxiccloud[34] = {
-    29, 2512, 22, 8, 24, 0, 15, 0, 35, 14, 0, 50, 43, 245, 396, 34, 51, 192, 563, 640, 21, 89, 153,
+    29, ASSET_9D0_SPRITE_GI_TOXIC_CLOUD, 22, 8, 24, 0, 15, 0, 35, 14, 0, 50, 43, 245, 396, 34, 51, 192, 563, 640, 21, 89, 153,
     32, 2815, 848, 44, -100, 100, -100, 100, 200, 100, 0
 };
 f32 D_8080155C_chfactorytoxiccloud[3] = {0.0f, 100.0f, 0.0f};
 ActorData D_80801568_chfactorytoxiccloud = {
-    278, 1023, 0x709, 2, D_8080144C_chfactorytoxiccloud, chfactorytoxiccloud_update,
+    278, 1023, ASSET_709_MODEL_GI_TOXIC_CLOUD, 2, D_8080144C_chfactorytoxiccloud, chfactorytoxiccloud_update,
     func_80105834, func_80800C7C_chfactorytoxiccloud, 0xFA0, 0, 0.0f, 0, 0, {{162, 609}}, NULL,
     func_80108ED0, 324, 0, func_80800000_chfactorytoxiccloud, actor_new, {{-32736, 21517}},
     chfactorytoxiccloud_eventHandler, D_80801420_chfactorytoxiccloud
@@ -445,7 +445,7 @@ void func_80800C7C_chfactorytoxiccloud(Actor *actor, GraphicsBuffers *param_1)
 
     actor_draw(actor, param_1);
     if (actor->unk7C_12) {
-        sprite = asset_load(0x9D0);
+        sprite = asset_load(ASSET_9D0_SPRITE_GI_TOXIC_CLOUD);
         particles = actor_getAdditionalMem(actor, 0);
         actor_data = FACTORYTOXICCLOUD_DATA(actor)->unk0;
         _subaddieskeleton_entrypoint_1(actor, 4, actor_data);

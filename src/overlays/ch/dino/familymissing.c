@@ -10,19 +10,19 @@ void func_80800000_chdinofamilymissing(Actor* arg0);
 
 ActorAnimation D_80800660_chdinofamilymissing[8] = {
     {0.0f, 0, 0},
-    {0.5f, 332, 1},
-    {0.35f, 332, 1},
-    {2.2f, 0x3F8, 1},
-    {2.2f, 0x3F8, 1},
-    {2.2f, 0x3F8, 1},
-    {2.2f, 0x3F8, 1},
-    {2.2f, 0x3F8, 1},
+    {0.5f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 1},
+    {0.35f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
 };
 s16 D_808006A0_chdinofamilymissing[6] = {19, 1100, 10, 179, 0, 0};
 Vec2f D_808006AC_chdinofamilymissing[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 1.0f}, {0.75f, 0.75f}};
 f32 D_808006CC_chdinofamilymissing[4] = {2e+02f, 1e+02f, 2e+02f, 1e+02f};
 ActorData D_808006DC_chdinofamilymissing = {
-    299, 659, 0x6CC, 1, D_80800660_chdinofamilymissing, func_80800104_chdinofamilymissing,
+    299, 659, ASSET_6CC_MODEL_SCRUT, 1, D_80800660_chdinofamilymissing, func_80800104_chdinofamilymissing,
     func_80800104_chdinofamilymissing, actor_drawWithPreDrawEvent, 0x1388, 0, 2.0f, 0, 0, {{132, 256}}, NULL,
     NULL, 0, 0, func_80800000_chdinofamilymissing, actor_new, {{-0x8000, 21510}},
     func_808004A4_chdinofamilymissing, NULL
@@ -78,7 +78,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
         func_80105834(arg0);
         if (func_80105998(arg0, 0.15f))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17CD, 0xF, arg0->position, 0x39);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17CD_DIALOG_SCRUT_RETURNING_HOME, 0xF, arg0->position, 0x39);
         }
         if (func_80105A5C(arg0))
         {
@@ -115,7 +115,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
         _sudeflect_entrypoint_1(arg0->position, arg0->scale * 235.0f, 0.0f, arg0->scale * 179.0f, 0x1E);
         if (_subaddiedialog_entrypoint_4(arg0->position, 600, 0))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17CE, 0xF, arg0->position, 0x39);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17CE_DIALOG_SCRUT_HOME, 0xF, arg0->position, 0x39);
         }
         break;
     }
@@ -166,7 +166,7 @@ s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
             return func_80800324_chdinofamilymissing(actor, msg_arg);
         case 0x1F:
             actor_predrawMethod(actor);
-            if (D_80800660_chdinofamilymissing[actor->unk70_10].anim_index == 0x14D) {
+            if (D_80800660_chdinofamilymissing[actor->unk70_10].anim_index == ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE) {
                 modelRender_setAppendageVisibility(3, 1);
                 return 1;
             }

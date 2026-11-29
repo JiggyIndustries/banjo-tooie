@@ -51,12 +51,12 @@ void func_80800EC8_chminisubgame(Actor* arg0);
 Prop* B_80801590_chminisubgame[1];
 u8 B_80801590_chminisubgame_tail[4];
 u8 B_80801590_chminisubgame_tail1[232];
-MiniSubConfig D_80801400_chminisubgame[3] = {{0x76E, {200, 300}, {70, 70}, 50}, {0x76F, {200, 300}, {70, 70}, 75}, {0x770, {200,
+MiniSubConfig D_80801400_chminisubgame[3] = {{ASSET_76E_MODEL_MINI_SUB_CHALLENGE_MINE_RED, {200, 300}, {70, 70}, 50}, {ASSET_76F_MODEL_MINI_SUB_CHALLENGE_MINE_GREEN, {200, 300}, {70, 70}, 75}, {ASSET_770_MODEL_MINI_SUB_CHALLENGE_MINE_BLUE, {200,
     300}, {70, 70}, 100}};
 ActorData D_80801424_chminisubgame = {344, 1197, 0, 1, NULL, func_808000C8_chminisubgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800430_chminisubgame, NULL, 0x324, 0, func_80800018_chminisubgame,
     actor_new, {{-32768, 9218}}, func_80800484_chminisubgame, NULL};
-ActorData D_8080146C_chminisubgame = {455, 1198, 0x76E, 3, NULL, func_80800EC8_chminisubgame, func_80105834, actor_draw,
+ActorData D_8080146C_chminisubgame = {455, 1198, ASSET_76E_MODEL_MINI_SUB_CHALLENGE_MINE_RED, 3, NULL, func_80800EC8_chminisubgame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 260}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 0}}, func_80801058_chminisubgame, NULL};
 s16 D_808014B4_chminisubgame[30] = {
@@ -64,11 +64,11 @@ s16 D_808014B4_chminisubgame[30] = {
     -100, -200, 39, 200, 200, 400, 400, 0, 0
 };
 s16 D_808014F0_chminisubgame[34] = {
-    1808, 29, 2518, 21, 2, 153, 22, 4608, 14, 220, 240, 38, 0, 0, -100, 0, 0, 100, 25, 1, 1, 34,
+    1808, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 153, 22, 4608, 14, 220, 240, 38, 0, 0, -100, 0, 0, 100, 25, 1, 1, 34,
     307, 409, 819, 1024, 42, 10, 10, 128, 140, 15, 0, 0
 };
 s16 D_80801534_chminisubgame[34] = {
-    1296, 29, 2518, 21, 2, 153, 22, 4608, 14, 60, 120, 38, 0, 0, -100, 0, 0, 100, 25, 0, 0, 34, 307,
+    1296, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 153, 22, 4608, 14, 60, 120, 38, 0, 0, -100, 0, 0, 100, 25, 0, 0, 34, 307,
     409, 1024, 1433, 42, 8, 8, 102, 102, 15, 0, 0
 };
 s16 D_80801578_chminisubgame[12] = {19, 1043, 27, 24, 1, 1000, 6000, 0, 0, 0, 0, 0};
@@ -189,7 +189,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                 mem2 = actor_getAdditionalMem(arg0, 0);
                 func_80090708(2);
                 _susubgame_entrypoint_5(arg0, &mem2->game, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xCEB, 0x46, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, 0x22);
                 func_80101FDC(arg0, 3);
             }
             break;
@@ -228,16 +228,16 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             flag_setValueTrue(JRL_SEA_BOTTOM_CAVERN_SPECIFIC_FLAG_0_MINI_SUB_SHOOTOUT_INTRO_ACTIVE);
             if (game_isReplayMinigame()) {
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1049, 6, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1049_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_INTRO, 6, NULL, 0x22);
                 return TRUE;
             }
             if (flag_getValue(FLAG2_6E5_JRL_MINI_SUB_CHALLENGE_PLAYED)) {
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x102D, 6, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN, 6, NULL, 0x22);
                 return TRUE;
             }
             _susubgame_entrypoint_6(arg0, &mem->game, 5, 0x20, NULL);
-            _subaddiedialog_entrypoint_11(arg0->unk0, !collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) ? 0x102C : 0x102D, 6, NULL, 0x22);
+            _subaddiedialog_entrypoint_11(arg0->unk0, !collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) ? ASSET_102C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INTRO : ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN, 6, NULL, 0x22);
             return TRUE;
 
         case 0x3D:
@@ -278,14 +278,14 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
 
         case 0x30:
             switch (((s16*)&arg2)[0]) {
-                case 0x1032:
+                case ASSET_1032_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_LOSE:
                     return MINISUBGAME_DATA(arg0)->score;
 
-                case 0x102C:
+                case ASSET_102C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INTRO:
                     return 60;
 
-                case 0x1033:
-                case 0x104C:
+                case ASSET_1033_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_BEST_SCORE_NOT_BEATEN:
+                case ASSET_104C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_HIGH_SCORE_NOT_BEATEN:
                     if (((s16*)&arg2)[1] == 0) {
                         return MINISUBGAME_DATA(arg0)->score;
                     }
@@ -331,7 +331,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             func_800BF99C(0, 0x5AA, 1);
             event_sendToActorsOfType(0x4AE, EVENT_3E_ACTOR_TOUCHED, 0);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xCEB, 0x46, NULL, 0x22);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, 0x22);
             func_80101FDC(arg0, 3);
             break;
 
@@ -383,38 +383,38 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
     sp2C = 4;
     next = 0;
     switch (textId) {
-        case 0x102C:
-        case 0x102D:
-        case 0x1049:
+        case ASSET_102C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INTRO:
+        case ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN:
+        case ASSET_1049_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_INTRO:
             _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
             if (flag_getValue(FLAG2_6E5_JRL_MINI_SUB_CHALLENGE_PLAYED) || game_isReplayMinigame()) {
-                next = 0xCEC;
+                next = ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN;
             } else {
-                next = 0x102E;
+                next = ASSET_102E_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INSTRUCTIONS_QUESTION;
                 sp2C = 0x46;
             }
             break;
 
-        case 0x102E:
+        case ASSET_102E_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INSTRUCTIONS_QUESTION:
             if (arg2 == 1) {
-                next = 0x102F;
+                next = ASSET_102F_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INSTRUCTIONS;
                 sp2C = 0x46;
                 _susubgame_entrypoint_6(arg0, &mem->game, 0xD, 0x20, NULL);
             } else {
-                next = 0xCEC;
+                next = ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN;
             }
             break;
 
-        case 0x102F:
+        case ASSET_102F_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INSTRUCTIONS:
             if (arg0->unk3C) {
                 event_sendToActorByMarker(arg0->unk3C, EVENT_3E_ACTOR_TOUCHED, 0);
                 arg0->unk3C = NULL;
             }
-            next = 0xCEC;
+            next = ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN;
             _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
             break;
 
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             _susubgame_entrypoint_4(arg0, &mem->game);
             MINISUBGAME_DATA(arg0)->count = 0;
             MINISUBGAME_DATA(arg0)->score = 0;
@@ -431,23 +431,23 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
             func_800BF99C(0, 0x5AA, 0);
             break;
 
-        case 0x1030:
+        case ASSET_1030_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_WIN:
             collectable_spawnItem(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY, NULL, 1, NULL);
             _susubgame_entrypoint_6(arg0, &mem->game, 1, 0, NULL);
             break;
 
-        case 0x1031:
-        case 0x1032:
-        case 0x1033:
-        case 0x1034:
-        case 0x104A:
-        case 0x104B:
-        case 0x104C:
-            next = 0xCEB;
+        case ASSET_1031_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_NEW_BEST_SCORE:
+        case ASSET_1032_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_LOSE:
+        case ASSET_1033_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_BEST_SCORE_NOT_BEATEN:
+        case ASSET_1034_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_NO_POINTS:
+        case ASSET_104A_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_NEW_HIGH_SCORE:
+        case ASSET_104B_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_HIGH_SCORE_EQUALED:
+        case ASSET_104C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_HIGH_SCORE_NOT_BEATEN:
+            next = ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN;
             sp2C = 0x46;
             break;
 
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (game_isReplayMinigame()) {
                 if (arg2 == 1) {
                     _gcfrontend_entrypoint_11();

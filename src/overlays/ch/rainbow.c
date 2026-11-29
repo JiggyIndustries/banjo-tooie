@@ -370,7 +370,7 @@ void func_80800EB4_chrainbow(Actor* this, GraphicsBuffers* arg1)
     }
 }
 
-ActorData D_80801010_chrainbow = {357, 1038, 0x8CE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
+ActorData D_80801010_chrainbow = {357, 1038, ASSET_8CE_MODEL_RAINBOW_BRIDGE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
     0, 0x4E20, 0.0f, 0, 0, {{2, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chrainbow,
     actor_new, {{-32768, 1026}}, func_80800D88_chrainbow, NULL};
 

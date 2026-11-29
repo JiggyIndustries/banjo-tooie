@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-#include "ba/assets.h"
+#include "assets.h"
 
 struct BoneTransformList;
 

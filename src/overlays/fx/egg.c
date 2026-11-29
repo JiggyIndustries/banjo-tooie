@@ -12,7 +12,7 @@ void func_808000F8_fxegg(Emitter *, f32*, AssetId, f32);
 void func_808001CC_fxegg(Emitter *, f32*, f32);
 void func_80800410_fxegg(Emitter *, f32*, f32*, AssetId, f32);
 
-FxEggEntry D_80800550_fxegg[6] = {{1, 1553, 5}, {2, 1819, 38}, {3, 1822, 40}, {5, 1818, 37}, {7, 1820, 39}, {0, 0, 0}};
+FxEggEntry D_80800550_fxegg[6] = {{1, ASSET_611_MODEL_NORMAL_EGG_SHARD, 5}, {2, ASSET_71B_MODEL_FIRE_EGG_SHARD, 38}, {3, ASSET_71E_MODEL_ICE_EGG_SHARD, 40}, {5, ASSET_71A_MODEL_CLOCKWORK_EGG_SHARD, 37}, {7, ASSET_71C_MODEL_GOLDEN_EGG_SHARD, 39}, {0, 0, 0}};
 s16 D_80800574_fxegg[30] = {
     22, 1024, 34, 819, 1024, 51, 51, 39, 400, 400, 800, 800, 42, 0, 2, 384, 384, 44, -200, 200,
     -200, 200, 400, 200, 12, 40, 27, -800, -800, 0
@@ -21,7 +21,7 @@ s16 D_808005B0_fxegg[20] = {
     12, 32, 21, 25, 51, 34, 256, 256, 102, 102, 39, 400, 400, 800, 800, 43, 40, 40, 282, 0
 };
 s16 D_808005D8_fxegg[30] = {
-    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
+    29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
     0, 0, 6400, 6400, 23, 128, 282, 0, 0
 };
 s16 D_80800614_fxegg[14] = {21, 0, 51, 34, 409, 512, 716, 921, 43, 153, 179, 282, 0, 0};
@@ -78,7 +78,7 @@ Emitter *fxegg_entrypoint_1(f32* arg0, f32 arg1)
 {
     Emitter *temp_v0;
     temp_v0 = func_800B5BE4(0xC);
-    func_808000F8_fxegg(temp_v0, arg0, ASSET_9E5_LIGHT_BLUE_SPARKLE, arg1);
+    func_808000F8_fxegg(temp_v0, arg0, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, arg1);
     return temp_v0;
 }
 
@@ -87,7 +87,7 @@ Emitter *fxegg_entrypoint_2(f32* arg0, f32 arg1)
     Emitter *temp_v0;
 
     temp_v0 = func_800B5BE4(0xB);
-    func_808000F8_fxegg(temp_v0, arg0, ASSET_9E0_BLUE_SPARKLE, arg1);
+    func_808000F8_fxegg(temp_v0, arg0, ASSET_9E0_SPRITE_BLUE_SPARKLE, arg1);
     return temp_v0;
 }
 
@@ -109,7 +109,7 @@ Emitter *fxegg_entrypoint_4(f32* arg0, f32 arg1)
 {
     Emitter *temp_v0;
     temp_v0 = func_800B5BE4(0x21);
-    func_808000F8_fxegg(temp_v0, arg0, ASSET_9E4_RED_SPARKLE, arg1);
+    func_808000F8_fxegg(temp_v0, arg0, ASSET_9E4_SPRITE_RED_SPARKLE, arg1);
     return temp_v0;
 }
 
@@ -134,7 +134,7 @@ Emitter *fxegg_entrypoint_6(f32* arg0, f32 arg1, f32* arg2)
 
     temp_v0 = func_800B5BE4(0x17);
     func_800BA930(temp_v0, arg2[0], arg2[1], arg2[2], arg2[0], arg2[1], arg2[2]);
-    func_800BA3FC(temp_v0, ASSET_9E2_GOLD_SPARKLE);
+    func_800BA3FC(temp_v0, ASSET_9E2_SPRITE_GOLD_SPARKLE);
     func_800BABB8(temp_v0, arg0, NULL, arg1, D_80800630_fxegg);
     return temp_v0;
 }
@@ -148,10 +148,10 @@ void func_80800410_fxegg(Emitter *arg0, f32* arg1, f32* arg2, AssetId arg3, f32 
 
 void fxegg_entrypoint_7(f32* arg0, f32* arg1, f32 arg2)
 {
-    func_80800410_fxegg(func_800B5BE4(0xB), arg0, arg1, ASSET_9E0_BLUE_SPARKLE, arg2);
+    func_80800410_fxegg(func_800B5BE4(0xB), arg0, arg1, ASSET_9E0_SPRITE_BLUE_SPARKLE, arg2);
 }
 
 void fxegg_entrypoint_8(f32* arg0, f32* arg1, f32 arg2)
 {
-    func_80800410_fxegg(func_800B5BE4(0xC), arg0, arg1, ASSET_9E5_LIGHT_BLUE_SPARKLE, arg2);
+    func_80800410_fxegg(func_800B5BE4(0xC), arg0, arg1, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, arg2);
 }

@@ -103,7 +103,7 @@ typedef struct Emitter {
 
 #include "core2/1E8DFA0.h"
 #include "core2/1EC8070.h"
-#include "ba/assets.h"
+#include "assets.h"
 
 struct IdWater;
 

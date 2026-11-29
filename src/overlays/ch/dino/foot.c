@@ -18,14 +18,14 @@ s32 func_808002A8_chdinofoot(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_808007E0_chdinofoot[7] = {
     {0.0f, 0, 0},
-    {1.183f, 362, 68},
-    {1.183f, 362, 68},
-    {1.183f, 362, 68},
-    {1.183f, 362, 2},
-    {1.183f, 362, 68},
-    {1.183f, 362, 2},
+    {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 68},
+    {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 68},
+    {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 68},
+    {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 2},
+    {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 68},
+    {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 2},
 };
-ActorData D_80800818_chdinofoot = {757, 866, 0x6D3, 1, D_808007E0_chdinofoot, func_80800084_chdinofoot, func_80105834,
+ActorData D_80800818_chdinofoot = {757, 866, ASSET_6D3_MODEL_STOMPONADON, 1, D_808007E0_chdinofoot, func_80800084_chdinofoot, func_80105834,
     func_80800310_chdinofoot, 0, 0, 0.0f, 0, 0, {{0, 1056}}, NULL, func_80108ED0,
     0, 0, func_8080000C_chdinofoot, actor_new, {{-32640, 1168}}, func_808002A8_chdinofoot,
     NULL};
@@ -33,7 +33,7 @@ Vec2f D_80800860_chdinofoot[4] = {{0.0f, 0.0f}, {0.2f, 1.0f}, {0.9f, 1.0f}, {1.0
 s16 D_80800880_chdinofoot[8] = {19, 1358, 24, 13, 192, 217, 2, 0};
 s16 D_80800890_chdinofoot[8] = {19, 1390, 24, 13, 153, 204, 2, 0};
 s16 D_808008A0_chdinofoot[40] = {
-    29, 2525, 43, 512, 640, 34, 768, 1024, 1536, 2048, 21, 25, 153, 25, 0, 7, 39, -100, -100, 100,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 640, 34, 768, 1024, 1536, 2048, 21, 25, 153, 25, 0, 7, 39, -100, -100, 100,
     100, 45, 200, 300, 31, -14186, 25600, 11, 200, 400, 100, 50, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
@@ -66,7 +66,7 @@ void func_80800084_chdinofoot(Actor* arg0)
             break;
         case 2:
             if (timer_reachedZero_dupe(&arg0->unk58)) {
-                _chintrotext_entrypoint_1(0x18B9, 7, 1, 0);
+                _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 7, 1, 0);
                 func_80102424(arg0, 4);
                 actor_enableCollision(arg0);
             }

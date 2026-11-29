@@ -196,57 +196,57 @@ void func_8080000C_chklungo(Actor *actor);
 s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg);
 
 KlungoFight D_808038A0_chklungo[3] = {
-    {MAP_141_SM_DIGGER_TUNNEL, FLAG_0C1_HAS_ENTERED_KLUNGO_1_FIGHT, 0x20, 0x707,
+    {MAP_141_SM_DIGGER_TUNNEL, FLAG_0C1_HAS_ENTERED_KLUNGO_1_FIGHT, 0x20, ASSET_707_MODEL_KLUNGO,
      {{0x12, 0x10030}, {-1, 0}, {2, 0x30}, {5, 0x10438}, {8, 0x438},
       {4, 0x438}, {0x14, 0x438}, {0xA, 0x438}, {0xC, 0x30}, {5, 0x438}},
-     1.2f, 0.0f, 15.0f, 20.0f, 3.0f, 4.0f, 300.0f, 0x1622, 0x1623, 0x1627, 0x1635, 4000, {222, 167, 113, 192}},
-    {MAP_15B_IOH_ANOTHER_DIGGER_TUNNEL, FLAG_1BA_HAS_ENTERED_KLUNGO_2_FIGHT, 0x21, 0x90C,
+     1.2f, 0.0f, 15.0f, 20.0f, 3.0f, 4.0f, 300.0f, ASSET_1622_DIALOG_KLUNGO_FIGHT_1_INTRO, ASSET_1623_DIALOG_KLUNGO_FIGHT_1_RETRY, ASSET_1627_DIALOG_KLUNGO_FIGHT_1_DEFEATED, ASSET_1635_DIALOG_KLUNGO_FIGHT_1_LEAVE, 4000, {222, 167, 113, 192}},
+    {MAP_15B_IOH_ANOTHER_DIGGER_TUNNEL, FLAG_1BA_HAS_ENTERED_KLUNGO_2_FIGHT, 0x21, ASSET_90C_MODEL_KLUNGO_FIGHT_2,
      {{0x11, 0x10030}, {-1, 0}, {2, 0x30}, {5, 0x10438}, {8, 0x438},
       {4, 0x438}, {0x14, 0x438}, {0xA, 0x438}, {0xC, 0x30}, {5, 0x438}},
-     1.0f, 0.4f, 15.0f, 20.0f, 2.0f, 3.0f, 400.0f, 0x1628, 0x1629, 0x162A, 0x1636, 3000, {222, 167, 113, 192}},
-    {MAP_15E_CK_GATEHOUSE, FLAG_0B7_HAS_ENTERED_KLUNGO_3_FIGHT, 0x22, 0x90D,
+     1.0f, 0.4f, 15.0f, 20.0f, 2.0f, 3.0f, 400.0f, ASSET_1628_DIALOG_KLUNGO_FIGHT_2_INTRO, ASSET_1629_DIALOG_KLUNGO_FIGHT_2_RETRY, ASSET_162A_DIALOG_KLUNGO_FIGHT_2_DEFEATED, ASSET_1636_DIALOG_KLUNGO_FIGHT_2_LEAVE, 3000, {222, 167, 113, 192}},
+    {MAP_15E_CK_GATEHOUSE, FLAG_0B7_HAS_ENTERED_KLUNGO_3_FIGHT, 0x22, ASSET_90D_MODEL_KLUNGO_FIGHT_3,
      {{0x12, 0x10030}, {0x14, 0x10031}, {2, 0x30}, {3, 0x10438}, {5, 0x438},
       {7, 0x438}, {0xB, 0x438}, {0xD, 0x438}, {0xF, 0x30}, {3, 0x438}},
-     0.8f, 0.8f, 15.0f, 20.0f, 1.0f, 2.0f, 500.0f, 0x162B, 0x162C, 0x162D, 0x1637, 2500, {128, 192, 192, 192}}};
+     0.8f, 0.8f, 15.0f, 20.0f, 1.0f, 2.0f, 500.0f, ASSET_162B_DIALOG_KLUNGO_FIGHT_3_INTRO, ASSET_162C_DIALOG_KLUNGO_FIGHT_3_RETRY, ASSET_162D_DIALOG_KLUNGO_FIGHT_3_DEFEATED, ASSET_1637_DIALOG_KLUNGO_FIGHT_3_LEAVE, 2500, {128, 192, 192, 192}}};
 s16 D_80803A2C_chklungo[8] = {19, 1556, 13, 179, 204, 24, 2, 0};
 f32 D_80803A3C_chklungo[4] = {180.0f, 250.0f, 275.0f, 100.0f};
 ActorAnimation D_80803A4C_chklungo[36] = {
     {0.0f, 0, 0},
-    {7.67f, 604, 1},
-    {0.5f, 0x4B2, 1},
-    {0.5f, 0x4B2, 1},
-    {0.6f, 0x4B3, 2},
-    {7.67f, 604, 1},
-    {7.67f, 604, 1},
-    {7.67f, 604, 1},
-    {7.67f, 604, 1},
-    {5.47f, 605, 2},
-    {7.67f, 604, 1},
-    {2.5f, 606, 2},
-    {7.67f, 615, 1},
-    {1.2f, 607, 2},
-    {0.43f, 608, 2},
-    {1.5f, 616, 2},
-    {7.67f, 604, 1},
-    {0.7f, 612, 1},
-    {0.43f, 614, 2},
-    {0.7f, 612, 1},
-    {7.67f, 604, 1},
-    {1.23f, 613, 66},
-    {1.23f, 618, 66},
-    {0.7f, 612, 0x401},
-    {0.43f, 614, 2},
-    {7.67f, 604, 0x401},
-    {7.67f, 604, 0x401},
-    {7.67f, 604, 1},
-    {1.17f, 609, 1},
-    {3.03f, 610, 2},
-    {3.03f, 610, 132},
-    {3.03f, 610, 132},
-    {0.5f, 611, 2},
-    {7.67f, 604, 1},
-    {7.67f, 604, 1},
-    {0.7f, 612, 1},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {0.5f, ASSET_4B2_ANIM_KLUNGO_FALL, 1},
+    {0.5f, ASSET_4B2_ANIM_KLUNGO_FALL, 1},
+    {0.6f, ASSET_4B3_ANIM_KLUNGO_LAND, 2},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {5.47f, ASSET_25D_ANIM_KLUNGO_DRINK_POTION, 2},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {2.5f, ASSET_25E_ANIM_KLUNGO_GROW, 2},
+    {7.67f, ASSET_267_ANIM_KLUNGO_GROWN_IDLE, 1},
+    {1.2f, ASSET_25F_ANIM_KLUNGO_GROWN_JUMP, 2},
+    {0.43f, ASSET_260_ANIM_KLUNGO_GROWN_HIT, 2},
+    {1.5f, ASSET_268_ANIM_KLUNGO_SHRINK, 2},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {0.7f, ASSET_264_ANIM_KLUNGO_WALK, 1},
+    {0.43f, ASSET_266_ANIM_KLUNGO_HIT, 2},
+    {0.7f, ASSET_264_ANIM_KLUNGO_WALK, 1},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {1.23f, ASSET_265_ANIM_KLUNGO_CLONE_LEFT, 66},
+    {1.23f, ASSET_26A_ANIM_KLUNGO_CLONE_RIGHT, 66},
+    {0.7f, ASSET_264_ANIM_KLUNGO_WALK, 0x401},
+    {0.43f, ASSET_266_ANIM_KLUNGO_HIT, 2},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 0x401},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 0x401},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {1.17f, ASSET_261_ANIM_KLUNGO_THROW, 1},
+    {3.03f, ASSET_262_ANIM_KLUNGO_DEFEATED, 2},
+    {3.03f, ASSET_262_ANIM_KLUNGO_DEFEATED, 132},
+    {3.03f, ASSET_262_ANIM_KLUNGO_DEFEATED, 132},
+    {0.5f, ASSET_263_ANIM_KLUNGO_UNKNOWN, 2},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
+    {0.7f, ASSET_264_ANIM_KLUNGO_WALK, 1},
 };
 ActorData D_80803B6C_chklungo = {179, 1054, 0xFFFF, 1, D_80803A4C_chklungo, func_808002D0_chklungo, func_8080101C_chklungo,
     func_808011B4_chklungo, 0, 0, 2.0f, 0, 0, {{4, 1377}}, func_8080162C_chklungo,
@@ -270,7 +270,7 @@ s16 D_80803C98_chklungo[8] = {19, 1272, 13, 192, 217, 24, 2, 0};
 s16 D_80803CA8_chklungo[8] = {19, 1261, 13, 192, 217, 2, 0, 0};
 s16 D_80803CB8_chklungo[4] = {19, 1047, 2, 0};
 s16 D_80803CC0_chklungo[26] = {
-    29, 2525, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
     45, 250, 350, 282, 0
 };
 s16 D_80803CF4_chklungo[8] = {19, 1043, 24, 13, 192, 217, 2, 0};
@@ -295,7 +295,7 @@ void func_8080000C_chklungo(Actor *actor)
         return;
     }
     if (_glcutDll_entrypoint_20() != 0) {
-        func_801032B0(actor, 0x90C, 0);
+        func_801032B0(actor, ASSET_90C_MODEL_KLUNGO_FIGHT_2, 0);
         func_80801964_chklungo(actor, 0xA);
         return;
     }
@@ -339,7 +339,7 @@ void func_8080000C_chklungo(Actor *actor)
         }
         if (game_isReplayMinigame() != 0) {
             if (state->unk8 == 2) {
-                func_80803158_chklungo(actor, 0x1633, 0x44);
+                func_80803158_chklungo(actor, ASSET_1633_DIALOG_KLUNGO_FIGHT_3_EMPTY_ROOM, 0x44);
                 func_80801964_chklungo(actor, 2);
             }
             func_80801964_chklungo(actor, 5);
@@ -392,7 +392,7 @@ void func_808002D0_chklungo(Actor *actor)
 
             if (func_8010CA74(actor->position, D_808038A0_chklungo[state->unk8].unk7C)) {
                 if (character_includedInTransformMask(character_getActiveIndex(), 1)) {
-                    func_80803158_chklungo(actor, 0x1633, 0x44);
+                    func_80803158_chklungo(actor, ASSET_1633_DIALOG_KLUNGO_FIGHT_3_EMPTY_ROOM, 0x44);
                     func_80801964_chklungo(actor, 5);
                 }
             }
@@ -467,15 +467,15 @@ void func_808002D0_chklungo(Actor *actor)
                 switch (state->unk10) {
                     case 1:
                         func_80801964_chklungo(actor, 0xB);
-                        func_80803158_chklungo(actor, 0x1624, 4);
+                        func_80803158_chklungo(actor, ASSET_1624_DIALOG_KLUNGO_GROWTH_POTION, 4);
                         break;
                     case 2:
                         func_80801964_chklungo(actor, 0x10);
-                        func_80803158_chklungo(actor, 0x1625, 4);
+                        func_80803158_chklungo(actor, ASSET_1625_DIALOG_KLUNGO_INVISIBILITY_POTION, 4);
                         break;
                     case 3:
                         func_80801964_chklungo(actor, 0x14);
-                        func_80803158_chklungo(actor, 0x1626, 4);
+                        func_80803158_chklungo(actor, ASSET_1626_DIALOG_KLUNGO_CLONE_POTION, 4);
                 }
             }
             break;
@@ -910,7 +910,7 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
             }
             if (state->unk28 == 0) {
                 state->unk28 = 1;
-                func_80803158_chklungo(actor, 0x1631, 0x44);
+                func_80803158_chklungo(actor, ASSET_1631_DIALOG_KLUNGO_INVISIBILITY_TAUNT, 0x44);
             }
             func_80801964_chklungo(actor, 0x1A);
             break;
@@ -966,7 +966,7 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
             if (state->unk1A || !game_isReplayMinigame()) {
                 return 0;
             }
-            func_80803158_chklungo(actor, 0xCEB, 0x4E);
+            func_80803158_chklungo(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4E);
             break;
         case 0x9F:
             if (state->unk1A) {
@@ -1042,7 +1042,7 @@ void func_80801744_chklungo(Actor *actor, s32 dialog_id, s32 choice)
             func_80801964_chklungo(actor, 28);
             break;
         case 0x1633:
-            func_80803158_chklungo(actor, 0x1634, 0x4E);
+            func_80803158_chklungo(actor, ASSET_1634_DIALOG_KLUNGO_FIGHT_3_APPEAR, 0x4E);
             func_808025CC_chklungo(actor, 1);
             func_80801964_chklungo(actor, 3);
             break;
@@ -1157,7 +1157,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
             break;
 
         case 7:
-            _chintrotext_entrypoint_1(0x18B9, data->unk8 + 0xB, 1, 0);
+            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, data->unk8 + 0xB, 1, 0);
             break;
 
         case 9:
@@ -1218,7 +1218,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
 
         case 15:
             if (prev_state != 0xE && data->unk26 == 0) {
-                func_80803158_chklungo(actor, 0x1632, 0x44);
+                func_80803158_chklungo(actor, ASSET_1632_DIALOG_KLUNGO_POTION_WEAR_OFF, 0x44);
 
                 data->unk26 = 1;
             }
@@ -1307,7 +1307,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
                 func_80801964_chklungo(actor, 0x1B);
                 func_808025CC_chklungo(actor, 9);
 
-                func_80803158_chklungo(actor, 0x162F, 0xE);
+                func_80803158_chklungo(actor, ASSET_162F_DIALOG_KLUNGO_MAGIC_SHIELD, 0xE);
 
                 actor_queueSpawnCall(actor, 1);
 
@@ -1772,7 +1772,7 @@ void func_80802F58_chklungo(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80803D28_chklungo);
     if ((data->unk24 == 0) && (gcdialog_hasCurrentTextId() == 0)) {
-        func_80803158_chklungo(actor, 0x1630, 0x44);
+        func_80803158_chklungo(actor, ASSET_1630_DIALOG_KLUNGO_INVISIBILITY_GIVE_AWAY, 0x44);
         data->unk24 = 1;
     }
 }

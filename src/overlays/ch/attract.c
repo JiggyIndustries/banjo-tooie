@@ -21,10 +21,10 @@ void func_8080000C_chattract(Actor *arg0);
 s32 func_808002AC_chattract(Actor* arg0, s32 msg, s32 arg2);
 
 s32 B_80800540_chattract;
-ActorAnimation D_80800440_chattract[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.6f, 644, 74}, {0.0f, 0, 0}, {1.1f, 646, 74}};
-AttractInfo D_80800468_chattract[5] = {{0, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0.0f, 0}, {0x8A8, 1, 1, 2.5f, 0.0f, 0.14f, 152,
-    94, 0.0f, 1}, {0x85A, 0, 1, 5.0f, 2.0f, 0.2f, 152, 171, 0.0f, 0}, {0x859, 1,
-    0, 0.0f, 0.0f, 0.1f, 274, 198, 2.8e+02f, 0}, {0x85B, 0, 1, 5.0f, 2.0f, 0.2f,
+ActorAnimation D_80800440_chattract[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.6f, ASSET_284_ANIM_PRESS_START_SIGN_SPAWN, 74}, {0.0f, 0, 0}, {1.1f, ASSET_286_ANIM_NO_CONTROLLER_SIGN_SPAWN, 74}};
+AttractInfo D_80800468_chattract[5] = {{0, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0.0f, 0}, {ASSET_8A8_MODEL_BANJO_TOOIE_SIGN, 1, 1, 2.5f, 0.0f, 0.14f, 152,
+    94, 0.0f, 1}, {ASSET_85A_MODEL_PRESS_START_SIGN, 0, 1, 5.0f, 2.0f, 0.2f, 152, 171, 0.0f, 0}, {ASSET_859_MODEL_ATTRACT_MODE_UNKNOWN, 1,
+    0, 0.0f, 0.0f, 0.1f, 274, 198, 2.8e+02f, 0}, {ASSET_85B_MODEL_NO_CONTROLLER_SIGN, 0, 1, 5.0f, 2.0f, 0.2f,
     152, 171, 0.0f, 0}};
 ActorData D_808004F4_chattract = {344, 1205, 0, 2, D_80800440_chattract, func_80800014_chattract, func_80102EC0, func_80800204_chattract,
     0, 0, 0.0f, 0, 0, {{2112, 1028}}, NULL, NULL, 0, 0, func_8080000C_chattract,

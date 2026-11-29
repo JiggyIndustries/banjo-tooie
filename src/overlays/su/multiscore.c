@@ -38,7 +38,7 @@ void sumultiscore_entrypoint_10(MultiScoreBoard *board, s32 player);
 void sumultiscore_entrypoint_11(MultiScoreBoard *board, s32 player, s32 slot, f32 value);
 void sumultiscore_entrypoint_12(MultiScoreBoard *board, GraphicsBuffers *gfx, s32 value);
 
-s32 D_808014B0_sumultiscore[8] = {0x0, 0xB81, 0xB83, 0xB82, 0xB84, 0xB85, 0x9C5, 0x9C3};
+s32 D_808014B0_sumultiscore[8] = {0x0, ASSET_B81_SPRITE_HUD_NORMAL_EGG, ASSET_B83_SPRITE_HUD_FIRE_EGG, ASSET_B82_SPRITE_HUD_ICE_EGG, ASSET_B84_SPRITE_HUD_GRENADE_EGG, ASSET_B85_SPRITE_HUD_CLOCKWORK_EGG, ASSET_9C5_SPRITE_PROXIMITY_EGG, ASSET_9C3_SPRITE_GOLDEN_EGG};
 
 // Insertion sort of keys, descending; values move along.
 void sumultiscore_entrypoint_0(s32 *keys, s32 *values, s32 count)
@@ -188,7 +188,7 @@ void sumultiscore_entrypoint_4(MultiScoreBoard *board, u32 kind, s32 type, s32 v
                 card->alpha = 0;
                 break;
             case 1:
-                card->sprite = 0xB4D;
+                card->sprite = ASSET_B4D_SPRITE_HUD_HEALTH;
                 card->scale = 0.4f;
                 break;
             case 2:
@@ -196,21 +196,21 @@ void sumultiscore_entrypoint_4(MultiScoreBoard *board, u32 kind, s32 type, s32 v
                 func_80801340_sumultiscore(card, i);
                 break;
             case 3:
-                card->sprite = 0xB81;
+                card->sprite = ASSET_B81_SPRITE_HUD_NORMAL_EGG;
                 card->scale = 0.5f;
                 break;
             case 4:
-                card->sprite = 0xC14;
+                card->sprite = ASSET_C14_SPRITE_HUD_CLOCKWORK_KAZOOIE;
                 card->scale = 0.5f;
                 break;
             case 6:
-                card->sprite = 0xB89;
+                card->sprite = ASSET_B89_SPRITE_BANJO_TALK;
                 card->scale = 0.75f;
                 card->text_pos[0] = 10;
                 card->offset_x -= 5;
                 break;
             case 7:
-                card->sprite = 0xB8B;
+                card->sprite = ASSET_B8B_SPRITE_KAZOOIE_TALK;
                 card->scale = 0.75f;
                 card->offset_x -= 5;
                 break;
@@ -480,26 +480,26 @@ void func_80801340_sumultiscore(MultiScoreCard *state, s32 player)
 {
     switch (_gcstatusDll_entrypoint_13(player)) {
         default:
-            state->sprite = 0xB50; state->text_pos[0] += 10;
+            state->sprite = ASSET_B50_SPRITE_HUD_MULTIPLAYER_PLAYER_1; state->text_pos[0] += 10;
             state->scale = 0.5f;
             break;
         case 2:
-            state->sprite = 0xBD9;
+            state->sprite = ASSET_BD9_SPRITE_MUMBO_TALK;
             state->scale = 0.6f;
             state->offset_x -= 5;
             break;
         case 3:
-            state->sprite = 0xBD0;
+            state->sprite = ASSET_BD0_SPRITE_YELLOW_JINJO_TALK;
             state->scale = 0.6f;
             state->offset_x -= 5;
             break;
         case 4:
-            state->sprite = 0xBAB;
+            state->sprite = ASSET_BAB_SPRITE_JAMJARS_TALK;
             state->scale = 0.7f;
             state->offset_x -= 7;
             break;
         case 5:
-            state->sprite = 0xBA2;
+            state->sprite = ASSET_BA2_SPRITE_GRUNTY_TALK;
             state->scale = 0.6f;
             state->offset_x -= 6;
     }

@@ -130,7 +130,7 @@ void func_80800234_bskazstilt(PlayerState *self) {
 
 void bskazstilt_entrypoint_0(PlayerState *self) {
     func_8080013C_bskazstilt(self);
-    baanim_playForDuration_once(self, ASSET_27F_ANIM_BSKAZSTILT_UNKNOWN, 1.0f);
+    baanim_playForDuration_once(self, ASSET_27F_ANIM_BSKAZSTILT_ENTER, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     bastatetimer_set(self, BA_STATE_TIMER_ID_2_LONGLEG, func_800A3394(self));
@@ -164,7 +164,7 @@ BsScript bskazstilt_entrypoint_3(s32 idx) {
 }
 
 void bskazstilt_entrypoint_4(PlayerState *self) {
-    baanim_playForDuration_loopSmooth(self, ASSET_149_ABIM_BSKAZSTILT_UNKNOWN, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_149_ANIM_BSKAZSTILT_IDLE, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8080013C_bskazstilt(self);
@@ -216,7 +216,7 @@ BsScript bskazstilt_entrypoint_7(s32 idx) {
 }
 
 void bskazstilt_entrypoint_8(PlayerState *self) {
-    baanim_playForDuration_loopSmooth(self, 0x280, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_280_ANIM_BSKAZSTILT_WALK, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     func_8008C9F0(self, 80.0f, 500.0f, 1.0f, 0.8f);
 }
@@ -282,7 +282,7 @@ void bskazstilt_entrypoint_12(PlayerState *self) {
     anctrl_reset(animCtrl);
     anctrl_setSmoothTransition(animCtrl, 0);
     func_8008B188(animCtrl, 0);
-    anctrl_setIndex(animCtrl, ASSET_27F_ANIM_BSKAZSTILT_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_27F_ANIM_BSKAZSTILT_ENTER);
     anctrl_setDuration(animCtrl, 0.4f);
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_start(animCtrl);
@@ -332,7 +332,7 @@ void bskazstilt_entrypoint_16(PlayerState *self) {
     animCtrl3 = baanim_getAnimCtrlPtr(self);
     self->unk16C = 0.14f;
     anctrl_reset(animCtrl3);
-    anctrl_setIndex(animCtrl3, ASSET_14A_ANIM_BSKAZSTILT_UNKNOWN);
+    anctrl_setIndex(animCtrl3, ASSET_14A_ANIM_BSKAZSTILT_JUMP);
     func_8008B1C8(animCtrl3, 0.134f);
     anctrl_setDuration(animCtrl3, 1.0f);
     anctrl_setStart(animCtrl3, self->unk16C);
@@ -444,7 +444,7 @@ void bskazstilt_entrypoint_20(PlayerState *self) {
     temp_s1 = baanim_getAnimCtrlPtr(self);
     func_8080013C_bskazstilt(self);
     anctrl_reset(temp_s1);
-    anctrl_setIndex(temp_s1, ASSET_14A_ANIM_BSKAZSTILT_UNKNOWN);
+    anctrl_setIndex(temp_s1, ASSET_14A_ANIM_BSKAZSTILT_JUMP);
     anctrl_setPlaybackType(temp_s1, 3);
     anctrl_setStart(temp_s1, 0.0865f);
     anctrl_start(temp_s1);

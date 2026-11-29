@@ -12,17 +12,17 @@ BsScript D_808007C0_bskazcrouch[4] = {
 };
 
 void func_80800000_bskazcrouch(PlayerState *self) {
-    baanim_playForDuration_loopSmooth(self, ASSET_28F_ANIM_BSKAZCROUCH_UNKNOWN, 0.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_28F_ANIM_BSKAZCROUCH_TURN, 0.5f);
     self->unk15C.word = 4;
 }
 
 void func_80800034_bskazcrouch(PlayerState *self) {
-    baanim_playForDuration_onceSmooth(self, ASSET_141_ANIM_BSKAZCROUCH_UNKNOWN, 3.5f);
+    baanim_playForDuration_onceSmooth(self, ASSET_141_ANIM_BSKAZCROUCH_NOINPUT, 3.5f);
     self->unk15C.word = 2;
 }
 
 void func_80800068_bskazcrouch(PlayerState *self) {
-    baanim_playForDuration_onceSmoothStartingAt(self, ASSET_28F_ANIM_BSKAZCROUCH_UNKNOWN, 0.5f, 0.9999f);
+    baanim_playForDuration_onceSmoothStartingAt(self, ASSET_28F_ANIM_BSKAZCROUCH_TURN, 0.5f, 0.9999f);
     _batimer_set(self, 2, 2.0f);
     self->unk15C.word = 1;
 }
@@ -77,7 +77,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
         animStart = 0.8;
     }
     anctrl_reset(animCtrl);
-    anctrl_setIndex(animCtrl, ASSET_A8_ANIM_BSKAZCROUCH_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_A8_ANIM_BSKAZCROUCH_ENTER);
     anctrl_setDuration(animCtrl, 0.5);
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_setStart(animCtrl, animStart);

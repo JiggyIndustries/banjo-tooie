@@ -44,35 +44,35 @@ ActorAnimation D_80801280_chterryegg[8] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {5.5f, 468, 1},
-    {5.5f, 468, 1},
-    {0.96f, 469, 2},
+    {5.5f, ASSET_1D4_ANIM_EGG_IDLE, 1},
+    {5.5f, ASSET_1D4_ANIM_EGG_IDLE, 1},
+    {0.96f, ASSET_1D5_ANIM_EGG_HATCH, 2},
     {0.0f, 0, 0},
 };
 ActorAnimation D_808012C0_chterryegg[13] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {1.5f, 505, 2},
-    {3.93f, 507, 1},
-    {8.6f, 506, 1},
-    {0.4f, 360, 1},
-    {8.6f, 506, 1},
-    {8.6f, 506, 1},
-    {8.6f, 506, 1},
-    {3.93f, 507, 1},
-    {8.6f, 506, 1},
-    {3.93f, 507, 1},
-    {8.6f, 506, 1},
+    {1.5f, ASSET_1F9_ANIM_TERRY_BABY_HATCH, 2},
+    {3.93f, ASSET_1FB_ANIM_TERRY_BABY_UNKNOWN, 1},
+    {8.6f, ASSET_1FA_ANIM_TERRY_BABY_IDLE, 1},
+    {0.4f, ASSET_168_ANIM_TERRY_BABY_FLY, 1},
+    {8.6f, ASSET_1FA_ANIM_TERRY_BABY_IDLE, 1},
+    {8.6f, ASSET_1FA_ANIM_TERRY_BABY_IDLE, 1},
+    {8.6f, ASSET_1FA_ANIM_TERRY_BABY_IDLE, 1},
+    {3.93f, ASSET_1FB_ANIM_TERRY_BABY_UNKNOWN, 1},
+    {8.6f, ASSET_1FA_ANIM_TERRY_BABY_IDLE, 1},
+    {3.93f, ASSET_1FB_ANIM_TERRY_BABY_UNKNOWN, 1},
+    {8.6f, ASSET_1FA_ANIM_TERRY_BABY_IDLE, 1},
 };
-ActorData D_80801328_chterryegg = {786, 938, 0x702, 1, D_80801280_chterryegg, func_808000A8_chterryegg, func_80105834,
-    actor_drawWithPreDrawEvent, 0x3E8, 0, 0.8f, 0, 0x7BD, {{16384, 2056}}, NULL, NULL, 0, 0x810,
+ActorData D_80801328_chterryegg = {786, 938, ASSET_702_MODEL_TERRY_EGG, 1, D_80801280_chterryegg, func_808000A8_chterryegg, func_80105834,
+    actor_drawWithPreDrawEvent, 0x3E8, 0, 0.8f, 0, ASSET_7BD_PALETTE_TERRY_EGG_1, {{16384, 2056}}, NULL, NULL, 0, 0x810,
     func_80800030_chterryegg, actor_new, {{-32255, 9218}}, func_8080023C_chterryegg,
     NULL};
-ActorData D_80801370_chterryegg = {158, 982, 0x703, 1, D_808012C0_chterryegg, func_808005C4_chterryegg, func_808009B4_chterryegg,
+ActorData D_80801370_chterryegg = {158, 982, ASSET_703_MODEL_TERRY_BABY_2, 1, D_808012C0_chterryegg, func_808005C4_chterryegg, func_808009B4_chterryegg,
     actor_draw, 0x7D0, 0, 0.4f, 0, 0, {{16388, 260}}, NULL, func_80108ED0, 4,
     0, func_8080057C_chterryegg, actor_new, {{-32768, 16}}, func_80800A2C_chterryegg,
     NULL};
-ActorData D_808013B8_chterryegg = {158, 983, 0x703, 11, D_808012C0_chterryegg, func_80800C48_chterryegg, func_80105834,
+ActorData D_808013B8_chterryegg = {158, 983, ASSET_703_MODEL_TERRY_BABY_2, 11, D_808012C0_chterryegg, func_80800C48_chterryegg, func_80105834,
     actor_draw, 0x7D0, 0, 0.4f, 0, 0, {{20608, 8448}}, NULL, NULL, 0, 0, NULL,
     actor_new, {{-32256, 9234}}, func_80800C70_chterryegg, NULL};
 s16 D_80801400_chterryegg[8] = {19, 1023, 13, 294, 320, 22, 12000, 0};
@@ -125,7 +125,7 @@ void func_808000A8_chterryegg(Actor* arg0)
     case 3:
         if ((arg0->unk7C_12) && (timer_reachedZero(&arg0->unk58) != 0))
         {
-            _subaddiepalette_entrypoint_2(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BE, 2.5f);
+            _subaddiepalette_entrypoint_2(arg0, actor_getAdditionalMem(arg0, 1U), ASSET_7BE_PALETTE_TERRY_EGG_2, 2.5f);
             func_80102424(arg0, 4);
             arg0->unk58 = 2.5f;
         }
@@ -182,11 +182,11 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         {
             if (flag_getAndSetValue(FLAG_039_DIALOG_TDL_TERRYS_EGG, 1) == 0)
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x180BU, 0xEU, NULL, 0x57U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_180B_DIALOG_TERRY_HATCH_EGG, 0xEU, NULL, 0x57U);
             }
             else
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x180CU, 0xFU, NULL, 0x57U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_180C_DIALOG_TERRY_HATCH_EGG_REPEAT, 0xFU, NULL, 0x57U);
             }
             func_80102424(arg0, 2);
         }
@@ -211,7 +211,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
     case 0x95:
         if (_glcutDll_entrypoint_19(0x33U) != 0)
         {
-            _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BD);
+            _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), ASSET_7BD_PALETTE_TERRY_EGG_1);
             func_80102424(arg0, 3);
             _subaddieDll_entrypoint_4(arg0, 1U);
             arg0->unk58 = 3.0f;
@@ -220,12 +220,12 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         else if (flag_getValue(FLAG_0E5_TDL_TERRY_DEFEATED) != 0)
         {
             func_80102424(arg0, 5);
-            _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BE);
+            _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), ASSET_7BE_PALETTE_TERRY_EGG_2);
             TERRYEGG_DATA(arg0)->unk10 = 0.0f;
         }
         else
         {
-            _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), 0x7BD);
+            _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), ASSET_7BD_PALETTE_TERRY_EGG_1);
             TERRYEGG_DATA(arg0)->unk10 = 255.0f;
         }
         _subaddiefind_entrypoint_7(arg0, 0x3D6, 0x64);
@@ -268,7 +268,7 @@ void func_808005C4_chterryegg(Actor *actor)
             if (func_80101DDC(actor)) {
                 func_800F82D4(character_getActiveIndex(), 0);
                 if (func_808010DC_chterryegg() == k0) {
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x17FE, 0xF, actor->position, 0);
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17FE_DIALOG_TERRY_BIG_BABY, 0xF, actor->position, 0);
                     flag_setMultipleValue(FLAG_361_TDL_TERRYS_BIG_BABY, actor->unk74_7 - 0x31, 3);
                     func_80102424(actor, 4);
                     actor_enableCollision(actor);
@@ -277,7 +277,7 @@ void func_808005C4_chterryegg(Actor *actor)
                     flag_setValueTrue(actor->unk74_7 - 0x32 + FLAG_175_TDL_TERRY_EGG_1_RETURNED);
                     func_800CB698(actor->unk74_7 - 0x2B, 6);
                     func_80102424(actor, 5);
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x17E1, 0x44, actor->position, 0);
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17E1_DIALOG_TERRY_BABY_RETURNED, 0x44, actor->position, 0);
                     _subaddieDll_entrypoint_4(actor, 1);
                     if (spline->unk0 != -1) {
                         _capod_entrypoint_13(actor->unk0, 0, D_80801268_chterryegg[actor->unk74_7 - 0x32], 0x31);
@@ -407,7 +407,7 @@ s32 func_80800A2C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_80800BD0_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if ((arg1 != 0x17E1) && (arg1 == 0x17FE))
+    if ((arg1 != ASSET_17E1_DIALOG_TERRY_BABY_RETURNED) && (arg1 == ASSET_17FE_DIALOG_TERRY_BIG_BABY))
     {
         func_80102424(arg0, 6);
     }
@@ -478,7 +478,7 @@ s32 func_80800E0C_chterryegg(s32 arg0, f32 *arg1, f32* arg2)
         func_80800D88_chterryegg(arg0, arg2);
         return 2;
     }
-    gcdialog_showDialog(0x17E0, 1, NULL, NULL, 0, 0, 0);
+    gcdialog_showDialog(ASSET_17E0_DIALOG_TERRY_BABY_LEFT_OUTSIDE_NEST, 1, NULL, NULL, 0, 0, 0);
     return 1;
 }
 

@@ -36,7 +36,7 @@ void func_80801B30_bswasher(PlayerState* self);
 void func_80801BA4_bswasher(PlayerState* self);
 
 s16 D_80801D60_bswasher[88] = {
-    29, 2524, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 384, 409, 512, 640,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 384, 409, 512, 640,
     22, 4096, 24, 0, 3, 0, 0, 43, 384, 409, 33, 0, 0, 0, 10, -80, 60, 0, -80, 60, 0, 282, 43, 409,
     435, 33, 0, 0, 90, 10, 80, 60, 0, 80, 60, 0, 282, 43, 435, 460, 33, 0, 0, 180, 10, 0, 60, -80,
     0, 60, -80, 282, 43, 460, 486, 33, 0, 0, 270, 10, 0, 60, 80, 0, 60, 80, 282, 0
@@ -234,7 +234,7 @@ void func_8080042C_bswasher(PlayerState* self, s32 arg1) {
         sp24 = baanim_getAnimCtrlPtr(self);
         anctrl_reset(sp24);
         anctrl_setSmoothTransition(sp24, 0);
-        anctrl_setIndex(sp24, 0x32);
+        anctrl_setIndex(sp24, ASSET_32_ANIM_BSWASHER_DIE);
         anctrl_setSubrange(sp24, 0.0f, 0.2541f);
         anctrl_setDuration(sp24, 2.5f);
         anctrl_setPlaybackType(sp24, 1);
@@ -360,7 +360,7 @@ void func_808008F4_bswasher(PlayerState* self)
     func_808001A8_bswasher(self);
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0x355);
+    anctrl_setIndex(temp_v0, ASSET_355_ANIM_BSWASHER_JUMP);
     anctrl_setStart(temp_v0, 0.5036f);
     anctrl_setDuration(temp_v0, 0.7f);
     anctrl_setPlaybackType(temp_v0, 3);
@@ -430,7 +430,7 @@ void func_80800B08_bswasher(PlayerState* self) {
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0x355);
+    anctrl_setIndex(temp_v0, ASSET_355_ANIM_BSWASHER_JUMP);
     anctrl_setSubrange(temp_v0, 0.0f, 0.5f);
     anctrl_setDuration(temp_v0, 1.0f);
     anctrl_setStart(temp_v0, 0.15f);
@@ -565,7 +565,7 @@ void func_8080100C_bswasher(PlayerState* self)
 
 void func_80801034_bswasher(PlayerState* self) {
     func_808001A8_bswasher(self);
-    baanim_playForDuration_loopSmooth(self, 0x359, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_359_ANIM_BSWASHER_WALK, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 900.0f, 0.7f, 0.3f);
@@ -612,7 +612,7 @@ void func_808011B4_bswasher(PlayerState* self)
 
 void func_808011DC_bswasher(PlayerState* self) {
     func_808001A8_bswasher(self);
-    _baspin_entrypoint_2(self, 0x358, 1.8f, 2, 0);
+    _baspin_entrypoint_2(self, ASSET_358_ANIM_BSWASHER_OW, 1.8f, 2, 0);
 }
 
 void func_80801218_bswasher(PlayerState* self) {
@@ -642,7 +642,7 @@ void func_80801294_bswasher(PlayerState* self)
 void func_808012BC_bswasher(PlayerState* self) {
     func_808001A8_bswasher(self);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0x358, 0.5128f);
+    _babounce_entrypoint_5(self, ASSET_358_ANIM_BSWASHER_OW, 0.5128f);
     func_8008B10C(baanim_getAnimCtrlPtr(self), 0.1026f);
 }
 
@@ -698,7 +698,7 @@ void func_8080142C_bswasher(PlayerState* self)
 
 void func_80801454_bswasher(PlayerState* self) {
     func_808001A8_bswasher(self);
-    baanim_playForDuration_loopSmooth(self, 0x356, 3.9f);
+    baanim_playForDuration_loopSmooth(self, ASSET_356_ANIM_BSWASHER_IDLE, 3.9f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_2_NORMAL);
     func_808000BC_bswasher(self);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -752,7 +752,7 @@ void func_808015EC_bswasher(PlayerState* self, u32 arg1)
     case 0:
         break;
     case 1:
-        baanim_playForDuration_onceSmooth(self, 0x354, 6.7f);
+        baanim_playForDuration_onceSmooth(self, ASSET_354_ANIM_BSWASHER_WASH, 6.7f);
         func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 2, BA_PHYSICS_2_NORMAL);
         func_808000BC_bswasher(self);
         yaw_setIdeal(self, yaw_get(self));
@@ -872,7 +872,7 @@ void func_80801B10_bswasher(PlayerState* self)
 
 void func_80801B30_bswasher(PlayerState* self) {
     func_808001A8_bswasher(self);
-    baanim_playForDuration_onceSmooth(self, 0x357, 0.8f);
+    baanim_playForDuration_onceSmooth(self, ASSET_357_ANIM_BSWASHER_SHOOT, 0.8f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 2, BA_PHYSICS_2_NORMAL);
     func_808000BC_bswasher(self);
     yaw_setIdeal(self, yaw_get(self));

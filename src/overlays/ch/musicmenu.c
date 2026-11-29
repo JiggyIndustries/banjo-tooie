@@ -89,20 +89,20 @@ MusicMenuEntry D_80801458_chmusicmenu[9] = {
 };
 ActorAnimation D_8080147C_chmusicmenu[15] = {
     {0.0f, 0, 0},
-    {3.5f, 438, 1},
-    {3.2f, 47, 1},
-    {1.0f, 133, 1},
-    {0.75f, 143, 1},
-    {1.0f, 343, 1},
-    {1.35f, 346, 1},
-    {4.15f, 364, 257},
-    {2.0f, 365, 1},
-    {4.0f, 379, 257},
-    {4.7f, 393, 1},
-    {5.0f, 487, 1},
-    {3.25f, 723, 1},
-    {1.5f, 762, 1},
-    {5.5f, 812, 1},
+    {3.5f, ASSET_1B6_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
+    {3.2f, ASSET_2F_ANIM_JINJO_HELP, 1},
+    {1.0f, ASSET_85_ANIM_CANARY_MARY_TURN, 1},
+    {0.75f, ASSET_8F_ANIM_UNKNOWN, 1},
+    {1.0f, ASSET_157_ANIM_MERRY_MAGGIE_MOVE, 1},
+    {1.35f, ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED, 1},
+    {4.15f, ASSET_16C_ANIM_CHRIS_P_BACON_UNKNOWN, 257},
+    {2.0f, ASSET_16D_ANIM_CHRIS_P_BACON_HIT_SHARED, 1},
+    {4.0f, ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED, 257},
+    {4.7f, ASSET_189_ANIM_TIPTUP_UNKNOWN_SHARED, 1},
+    {5.0f, ASSET_1E7_ANIM_DIGGER_GROUND_IDLE, 1},
+    {3.25f, ASSET_2D3_ANIM_OOGLE_BOOGLE_2_DANCE, 1},
+    {1.5f, ASSET_2FA_ANIM_SABREMAN_HIT, 1},
+    {5.5f, ASSET_32C_ANIM_ALIEN_KID_IDLE, 1},
 };
 MusicMenuConfig D_808014F4_chmusicmenu[12] = {{D_80801300_chmusicmenu, 5, 0xF}, {D_80801314_chmusicmenu, 6, 0x31}, {D_8080132C_chmusicmenu,
     7, 0x3F}, {D_80801348_chmusicmenu, 7, 0x50}, {D_80801364_chmusicmenu, 0xB, 0x6E},
@@ -199,13 +199,13 @@ void func_8080021C_chmusicmenu(Actor* arg0, NewOptionMenu* arg1)
 }
 
 static f32 D_8080155C_chmusicmenu_rest[6] = {-500.0f, 0.0f, -2000.0f, -320.0f, 250.0f, -1650.0f};
-ActorData D_8080157C_chmusicmenu = {344, 421, 0x99C, 6, NULL, func_80800DA4_chmusicmenu, func_80105834, func_80800F98_chmusicmenu,
+ActorData D_8080157C_chmusicmenu = {344, 421, ASSET_99C_MODEL_JRL_JUKEBOX, 6, NULL, func_80800DA4_chmusicmenu, func_80105834, func_80800F98_chmusicmenu,
     0, 0, 0.0f, 0, 0, {{0, 3073}}, func_80800F50_chmusicmenu, NULL, 0, 0, func_80800CBC_chmusicmenu,
     actor_new, {{-32768, 9218}}, func_80801040_chmusicmenu, NULL};
-ActorData D_808015C4_chmusicmenu = {344, 1329, 0x9A3, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+ActorData D_808015C4_chmusicmenu = {344, 1329, ASSET_9A3_MODEL_JRL_JUKEBOX_UNKNOWN, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{0, 6152}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 11266}}, NULL,
     NULL};
-ActorData D_8080160C_chmusicmenu = {344, 1332, 0x6D6, 1, D_8080147C_chmusicmenu, NULL, func_80105834, actor_draw,
+ActorData D_8080160C_chmusicmenu = {344, 1332, ASSET_6D6_MODEL_JOLLY_ROGER, 1, D_8080147C_chmusicmenu, NULL, func_80105834, actor_draw,
     0, 0, 1.2f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32256,
     11522}}, func_808010C4_chmusicmenu, NULL};
 
@@ -367,7 +367,7 @@ void func_80800930_chmusicmenu(Actor* arg0, s32 arg1)
     func_80102424(arg0, arg1);
     switch (arg0->unk70_10) {
         case 1:
-            _gcnewoption_entrypoint_4(arg0, 1, &_gcnewoption_entrypoint_35, 0, 0x1850);
+            _gcnewoption_entrypoint_4(arg0, 1, &_gcnewoption_entrypoint_35, 0, ASSET_1850_DIALOG_JUKEBOX_WORLD_MENU);
             option = actor_getAdditionalMem(arg0, 1);
             _gcnewoption_entrypoint_40(option, 0x41, 0x22, 0x20, 0.8f, 1.0f);
             _gcnewoption_entrypoint_8(option, 5);
@@ -469,7 +469,7 @@ void func_80800DA4_chmusicmenu(Actor* arg0)
             break;
         case 7:
             if (func_8010C500(arg0)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1048, 0xF, arg0->position, 0x6F);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1048_DIALOG_JOLLY_ROGER_JUKEBOX_BROKEN, 0xF, arg0->position, 0x6F);
                 flag_setValueTrue(FLAG_344_DIALOG_JRL_JUKEBOX_IS_BROKEN);
                 func_80800930_chmusicmenu(arg0, 6);
             }

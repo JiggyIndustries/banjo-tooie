@@ -42,22 +42,22 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, s32 arg);
 f32 B_80800F70_chdinofamilysmall[5][3];
 ActorAnimation D_80800E90_chdinofamilysmall[11] = {
     {0.0f, 0, 0},
-    {5.0f, 0x14D, 1},
-    {5.0f, 0x14D, 1},
-    {5.0f, 0x14D, 1},
-    {5.0f, 0x14D, 1},
-    {5.0f, 0x14D, 1},
-    {5.0f, 0x14D, 1},
-    {2.2f, 0x3F8, 0x41},
-    {2.2f, 0x3F8, 1},
-    {2.2f, 0x3F8, 1},
-    {2.2f, 0x3F8, 1},
+    {5.0f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 1},
+    {5.0f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 1},
+    {5.0f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 1},
+    {5.0f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 1},
+    {5.0f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 1},
+    {5.0f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 0x41},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
 };
 s16 D_80800EE8_chdinofamilysmall[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 6000, 0};
 s16 D_80800EFC_chdinofamilysmall[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 f32 D_80800F10_chdinofamilysmall[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800F20_chdinofamilysmall = {
-    298, 658, 0x89A, 2, D_80800E90_chdinofamilysmall, func_80800090_chdinofamilysmall,
+    298, 658, ASSET_89A_MODEL_SCRIT, 2, D_80800E90_chdinofamilysmall, func_80800090_chdinofamilysmall,
     func_80105834, func_80800C10_chdinofamilysmall, 0x1388, 0, 2.0f, 0, 0, {{128, 256}}, NULL, NULL,
     0, 0, func_80800000_chdinofamilysmall, actor_new, {{-0x8000, 21510}},
     func_80800AF4_chdinofamilysmall, NULL
@@ -91,7 +91,7 @@ void func_80800090_chdinofamilysmall(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (_subaddiedialog_entrypoint_4(actor->position, 0x258, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17CB, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CB_DIALOG_SCRIT_SMALL, 0xF, actor->position, 0x39);
             }
             _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,
                                     actor->scale * 179.0f, 0x1E);
@@ -206,7 +206,7 @@ void func_80800090_chdinofamilysmall(Actor *actor)
             break;
         case 9:
             if (_subaddiedialog_entrypoint_4(actor->position, 0x258, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17CC, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CC_DIALOG_SCRIT_ENLARGED, 0xF, actor->position, 0x39);
             }
             _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,
                                     actor->scale * 179.0f, 0x1E);
@@ -287,7 +287,7 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, s32 arg)
             return 3;
         case 0x1F:
             actor_predrawMethod(actor);
-            if (D_80800E90_chdinofamilysmall[actor->unk70_10].anim_index == 0x14D)
+            if (D_80800E90_chdinofamilysmall[actor->unk70_10].anim_index == ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE)
                 modelRender_setAppendageVisibility(3, 1);
             else {
                 modelRender_setAppendageVisibility(1, 0);

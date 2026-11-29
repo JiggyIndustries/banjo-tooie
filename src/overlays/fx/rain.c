@@ -56,7 +56,7 @@ void fxrain_entrypoint_1(FxRain* this)
     FxRainDrop* end;
     FxRainDrop* drop;
 
-    model = asset_load(0x9EC);
+    model = asset_load(ASSET_9EC_MODEL_RAIN_DROP);
     begin = vector_begin(this->drops);
     end = vector_end(this->drops);
     for (drop = begin; drop < end; drop++)

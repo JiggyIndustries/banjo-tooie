@@ -8,24 +8,24 @@ s32 func_808000E0_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2);
 s32 func_80800398_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800400_chLagoonInnBlockedWall[54] = {
-    1552, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
-    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, 1696, 20, 45, 400, 600, 27,
+    1552, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
+    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, ASSET_6A0_MODEL_UNKNOWN, 20, 45, 400, 600, 27,
     -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 6426, 0, 0
 };
 s16 D_8080046C_chLagoonInnBlockedWall[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
-ActorData D_80800480_chLagoonInnBlockedWall = {172, 1160, 0x8EF, 1, NULL, func_80800000_chLagoonInnBlockedWall, func_80105834,
+ActorData D_80800480_chLagoonInnBlockedWall = {172, 1160, ASSET_8EF_MODEL_JRL_INN_BLOCKED_WALL, 1, NULL, func_80800000_chLagoonInnBlockedWall, func_80105834,
     actor_draw, 0, 0, 0.0f, FLAG_3A9_JRL_SECRET_WALL_DESTROYED, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0,
     func_808000C0_chLagoonInnBlockedWall, actor_new, {{-32760, 11266}}, func_808000E0_chLagoonInnBlockedWall,
     NULL};
 s16 D_808004C8_chLagoonInnBlockedWall[38] = {
     44, -420, 410, -420, 480, 860, 480, 27, -1200, -1000, 30, -20, 20, 36, 53, 99, 42, 0, 2, 204,
-    307, 21, 0, 89, 22, 4, 29, 2538, 25, 1, 6, 39, -300, -300, 300, 300, 0, 0
+    307, 21, 0, 89, 22, 4, 29, ASSET_9EA_SPRITE_DARK_ORANGE_SPARKLE, 25, 1, 6, 39, -300, -300, 300, 300, 0, 0
 };
 s16 D_80800514_chLagoonInnBlockedWall[10] = {19, 1043, 13, 230, 256, 1, 1000, 6500, 0, 0};
-s16 D_80800528_chLagoonInnBlockedWall[18] = {12, 80, 35, 768, 43, 384, 422, 21, 179, 204, 29, 2491, 24, 0, 9, 3072, 3072, 0};
-s16 D_8080054C_chLagoonInnBlockedWall[18] = {29, 1699, 20, 45, 600, 800, 34, 102, 128, 51, 76, 30, 20, 20, 13, 60, 0, 0};
+s16 D_80800528_chLagoonInnBlockedWall[18] = {12, 80, 35, 768, 43, 384, 422, 21, 179, 204, 29, ASSET_9BB_SPRITE_PROP_UNKNOWN, 24, 0, 9, 3072, 3072, 0};
+s16 D_8080054C_chLagoonInnBlockedWall[18] = {29, ASSET_6A3_MODEL_UNKNOWN, 20, 45, 600, 800, 34, 102, 128, 51, 76, 30, 20, 20, 13, 60, 0, 0};
 ActorData D_80800570_chLagoonInnBlockedWall = {
-    886, 1169, 0x6AA, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_3A9_JRL_SECRET_WALL_DESTROYED, 0, {{0,
+    886, 1169, ASSET_6AA_MODEL_JRL_SECRET_WALL, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_3A9_JRL_SECRET_WALL_DESTROYED, 0, {{0,
     2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32760, 11264}},
     func_80800398_chLagoonInnBlockedWall, NULL
 };

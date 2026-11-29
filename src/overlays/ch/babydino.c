@@ -11,28 +11,28 @@ void func_8080000C_chbabydino(Actor* arg0);
 s32 func_808002AC_chbabydino(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_80800700_chbabydino[5] = {
-    {1, 4220, 1, 0},
+    {1, ASSET_107C_DIALOG_SCRUT_WW_MEET, 1, 0},
     {0x601, -1, 2, 0},
-    {512, 4372, 1, 0},
-    {0x400, 4373, 1, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {512, ASSET_1114_DIALOG_SCRUT_WW_MEET_AS_BANJO, 1, 0},
+    {0x400, ASSET_1115_DIALOG_SCRUT_WW_MEET_AS_KAZOOIE, 1, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 ActorAnimation D_80800728_chbabydino[9] = {
     {0.0f, 0, 0},
-    {6.5f, 333, 0},
-    {6.5f, 333, 0},
-    {0.45f, 332, 0},
-    {0.45f, 332, 0},
-    {6.5f, 333, 0},
-    {0.45f, 332, 0},
-    {0.45f, 332, 0},
-    {6.5f, 333, 0},
+    {6.5f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 0},
+    {6.5f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 0},
+    {0.45f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 0},
+    {0.45f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 0},
+    {6.5f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 0},
+    {0.45f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 0},
+    {0.45f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 0},
+    {6.5f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 0},
 };
-ActorData D_80800770_chbabydino = {393, 312, 0x6CC, 1, D_80800728_chbabydino, func_8080011C_chbabydino, func_8080011C_chbabydino,
+ActorData D_80800770_chbabydino = {393, 312, ASSET_6CC_MODEL_SCRUT, 1, D_80800728_chbabydino, func_8080011C_chbabydino, func_8080011C_chbabydino,
     actor_drawWithPreDrawEvent, 0, 0, 2.5f, 0, 0, {{16388, 288}}, func_8080028C_chbabydino, NULL,
     0, 0, func_8080000C_chbabydino, actor_new, {{-32768, 1106}}, func_808002AC_chbabydino,
     NULL};
-subaddiedialog_UnkStruct0 D_808007B8_chbabydino = {0, 700, 0, 0x1081, 0x601, 0x120B, 0, 57, 0, 12, 0, 0, 1};
+subaddiedialog_UnkStruct0 D_808007B8_chbabydino = {0, 700, 0, ASSET_1081_DIALOG_SCRUT_ON_CHUFFY, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, 57, 0, 12, 0, 0, 1};
 subaddiedialog_UnkStruct2 D_808007D4_chbabydino = {FLAG_089_DIALOG_WW_SCRUT, 0, 700, 57, 0, 12, 0, 0, 1};
 
 ActorData* chbabydino_entrypoint_0(void)
@@ -166,7 +166,7 @@ void func_808003BC_chbabydino(Actor* arg0, s32 arg1, s32 arg2)
         _capod_entrypoint_22();
         arg0->unk64_19 = 0;
     }
-    if (arg1 != 0x107E && arg1 != 0x1080) {
+    if (arg1 != ASSET_107E_DIALOG_SCRUT_WW_FREED && arg1 != ASSET_1080_DIALOG_SCRUT_WW_TRAIN_ARRIVED) {
         func_80102424(arg0, flag_getValue(FLAG_588_WW_SCRUT_ON_CHUFFY) ? 5 : 2);
     }
 }
@@ -184,10 +184,10 @@ void func_80800448_chbabydino(Actor* arg0)
             if (flag_getValue(FLAG_4EE_TRAIN_PARKED_IN_WW)) {
                 func_80102424(arg0, 3);
                 _subaddieDll_entrypoint_4(arg0, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x107E, 0xC, NULL, 0x39);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107E_DIALOG_SCRUT_WW_FREED, 0xC, NULL, 0x39);
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x31);
             } else {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x107F, 0xE, NULL, 0x39);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107F_DIALOG_SCRUT_WW_FREED_NO_TRAIN, 0xE, NULL, 0x39);
                 func_80102424(arg0, 1);
                 talk = TRUE;
             }
@@ -220,7 +220,7 @@ s32 func_808005F0_chbabydino(Actor* arg0, s32 arg1)
             if (_glcutDll_entrypoint_19(0x1F)) {
                 func_80102424(arg0, 3);
                 _subaddieDll_entrypoint_4(arg0, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1080, 0xC, NULL, 0x39);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1080_DIALOG_SCRUT_WW_TRAIN_ARRIVED, 0xC, NULL, 0x39);
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x2821);
                 return TRUE;
             }

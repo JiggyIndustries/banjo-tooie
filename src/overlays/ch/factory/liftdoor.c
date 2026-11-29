@@ -9,11 +9,11 @@ void func_80800018_chfactoryliftdoor(Actor* arg0);
 void func_8080008C_chfactoryliftdoor(Actor* arg0);
 s32 func_808000F0_chfactoryliftdoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800140_chfactoryliftdoor = {172, 952, 0x748, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800140_chfactoryliftdoor = {172, 952, ASSET_748_MODEL_GI_LIFT_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800018_chfactoryliftdoor,
     actor_new, {{-32760, 11346}}, _chdoor_eventHandler, NULL};
 ActorData D_80800188_chfactoryliftdoor = {
-    169, 953, 0x749, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834, actor_draw,
+    169, 953, ASSET_749_MODEL_SWITCH_UNKNOWN, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_0, 0, 0,
     func_8080008C_chfactoryliftdoor, actor_new, {{-32760, 11280}},
     func_808000F0_chfactoryliftdoor, NULL

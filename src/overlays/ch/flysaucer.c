@@ -176,8 +176,8 @@ FlyEvent D_80804514_chflysaucer[18] = {
     {0xDFFF, 1, 0, 2.2f}, {0xF332, 4, 1, 0.0f},
 };
 ActorAnimation D_808045A4_chflysaucer[7] = {
-    {0.0f, 0, 0}, {2.1f, 0x91, 0x41}, {4.08f, 0x92, 0x42}, {0.83f, 0x93, 0x41},
-    {0.83f, 0x93, 1}, {0.83f, 0x93, 1}, {2.1f, 0x91, 0x41},
+    {0.0f, 0, 0}, {2.1f, ASSET_91_ANIM_SAUCER_OF_PERIL_IDLE, 0x41}, {4.08f, ASSET_92_ANIM_SAUCER_OF_PERIL_START, 0x42}, {0.83f, ASSET_93_ANIM_SAUCER_OF_PERIL_ACTIVE, 0x41},
+    {0.83f, ASSET_93_ANIM_SAUCER_OF_PERIL_ACTIVE, 1}, {0.83f, ASSET_93_ANIM_SAUCER_OF_PERIL_ACTIVE, 1}, {2.1f, ASSET_91_ANIM_SAUCER_OF_PERIL_IDLE, 0x41},
 };
 s16 D_808045DC_chflysaucer[6] = {0x5B, 0xF, 0x8, 0x14, 0x4E, 0x0};
 s16 D_808045E8_chflysaucer[8] = {-0x1, 0x64, 0x19, 0x6E, 0x1B, 0x6A, -0x1, -0x1};
@@ -189,15 +189,15 @@ s16 D_80804634_chflysaucer[10] = {0x206, 0x13, 0x4E0, 0x16, 0x2710, 0x1, 0xC8, 0
 s16 D_80804648_chflysaucer[10] = {0x206, 0x13, 0x672, 0x16,  0x7530,
                                       0x1D,  0x1,  0xC8,  0x7D0, 0x0};
 f32 D_8080465C_chflysaucer[3] = {0.8f, 0.75f, 0.85f};
-ActorData D_80804668_chflysaucer = {514, 674, 0x690, 1, D_808045A4_chflysaucer, func_808024E0_chflysaucer, func_80105834,
+ActorData D_80804668_chflysaucer = {514, 674, ASSET_690_MODEL_SAUCER_OF_PERIL, 1, D_808045A4_chflysaucer, func_808024E0_chflysaucer, func_80105834,
     func_808035C4_chflysaucer, 0x9C4, 0, 2.4f, 0, 0, {{8, 36}}, func_80803150_chflysaucer,
     NULL, 0x30, 0, func_80802ED8_chflysaucer, actor_new, {{-31744, 2}}, (s32 (*)(Actor *, s32, s32)) func_8080185C_chflysaucer,
     NULL};
 s32 D_808046B0_chflysaucer[5] = {0x2, 0x1, 0x0, 0x1, 0x2};
 s32 D_808046C4_chflysaucer[6] = {0x50, 0x28, 0x0, -0x28, -0x50, -0x1};
 s16 D_808046DC_chflysaucer[20] = {22, 4608, 21, 0, 204, 43, 115, 140, 34, 76, 89, 38, 51, 45, 400, 600, 14, 10, 20, 0};
-s16 D_80804704_chflysaucer[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
-ActorData D_8080470C_chflysaucer = {516, 676, 0x825, 1, NULL, func_80803C3C_chflysaucer, func_80105834, actor_draw,
+s16 D_80804704_chflysaucer[4] = {ASSET_9E4_SPRITE_RED_SPARKLE, ASSET_9E8_SPRITE_DARK_GREEN_SPARKLE, ASSET_9E0_SPRITE_BLUE_SPARKLE, 0x0};
+ActorData D_8080470C_chflysaucer = {516, 676, ASSET_825_MODEL_WW_SAUCER_OF_PERIL_TARGET_1, 1, NULL, func_80803C3C_chflysaucer, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803BE8_chflysaucer, func_80108ED0, 0, 0, func_80803B60_chflysaucer,
     actor_new, {{0, 0}}, func_80803D30_chflysaucer, NULL};
 
@@ -505,7 +505,7 @@ void func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
                     param_0->unk74_20 = 1;
                     func_8010FD38(func_8008FFE8(), 0.0f);
                     local_1 = func_80104200(local_0->unk0);
-                    anctrl_setIndex(local_1, 0x486);
+                    anctrl_setIndex(local_1, ASSET_486_ANIM_SAUCER_OF_PERIL_RIDE);
                     anctrl_setDuration(local_1, 1.0f);
                     anctrl_setPlaybackType(local_1, 3);
                     anctrl_start(local_1);
@@ -524,8 +524,8 @@ void func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
                         func_8010FD38(func_8008FFE8(), 75.0f);
                         local_2 = func_80104200(local_0->unk2);
                         local_3 = func_80104200(local_0->unk0);
-                        anctrl_setIndex(local_2, 0x484);
-                        anctrl_setIndex(local_3, 0x489);
+                        anctrl_setIndex(local_2, ASSET_484_ANIM_SAUCER_OF_PERIL_RIDER_LEFT);
+                        anctrl_setIndex(local_3, ASSET_489_ANIM_SAUCER_OF_PERIL_LEFT);
                         anctrl_setPlaybackType(local_2, 3);
                         anctrl_start(local_2);
                         anctrl_setPlaybackType(local_3, 3);
@@ -687,25 +687,25 @@ void func_8080105C_chflysaucer(Actor *param_0, s32 param_1, u32 param_2)
     }
 
     switch (param_1) {
-        case 0x10C6:;
-        case 0x10C7:
-        case 0x10C8:;
-        case 0x10C9:
-        case 0x10E2:;
-        case 0x10E3:
-        case 0x10E4:;
-        case 0x10E5:
-        case 0x10E6:;
-        case 0x10E7:
-        case 0x10E8:
+        case ASSET_10C6_DIALOG_SAUCER_OF_PERIL_SCORE_TOO_LOW:;
+        case ASSET_10C7_DIALOG_SAUCER_OF_PERIL_SCORE_TOO_LOW_REPEAT:
+        case ASSET_10C8_DIALOG_SAUCER_OF_PERIL_WIN_JIGGY:;
+        case ASSET_10C9_DIALOG_SAUCER_OF_PERIL_WIN_CHEATO_PAGE:
+        case ASSET_10E2_DIALOG_SAUCER_OF_PERIL_BEST_SCORE_NOT_BEATEN:;
+        case ASSET_10E3_DIALOG_SAUCER_OF_PERIL_BEST_SCORE_NOT_BEATEN_REPEAT:
+        case ASSET_10E4_DIALOG_SAUCER_OF_PERIL_NEW_BEST_SCORE:;
+        case ASSET_10E5_DIALOG_SAUCER_OF_PERIL_WIN_BOTH_PRIZES_1:
+        case ASSET_10E6_DIALOG_SAUCER_OF_PERIL_WIN_BOTH_PRIZES_2:;
+        case ASSET_10E7_DIALOG_SAUCER_OF_PERIL_MORE_PRIZES_LEFT:
+        case ASSET_10E8_DIALOG_SAUCER_OF_PERIL_ALL_PRIZES_WON:
             func_80800388_chflysaucer(param_0, 2, 1);
             break;
-        case 0x10DB:;
-        case 0x10DD:
+        case ASSET_10DB_DIALOG_SAUCER_OF_PERIL_OPEN:;
+        case ASSET_10DD_DIALOG_SAUCER_OF_PERIL_CLOSED:
             func_80800388_chflysaucer(param_0, 4, 0);
             break;
-        case 0x10DC:;
-        case 0x10DE:
+        case ASSET_10DC_DIALOG_SAUCER_OF_PERIL_OPEN_REPEAT:;
+        case ASSET_10DE_DIALOG_SAUCER_OF_PERIL_CLOSED_REPEAT:
             func_80800388_chflysaucer(param_0, 2, 1);
     }
 
@@ -718,9 +718,9 @@ void func_80801130_chflysaucer(Actor *param_0)
     switch (func_80800E48_chflysaucer(param_0)) {
         case 0:
             if (!flag_getAndSetValue(FLAG_415_DIALOG_WW_SAUCER_OF_PERIL_SCORE_TOO_LOW, 1)) {
-                func_8080105C_chflysaucer(param_0, 0x10C6, 1);
+                func_8080105C_chflysaucer(param_0, ASSET_10C6_DIALOG_SAUCER_OF_PERIL_SCORE_TOO_LOW, 1);
             } else {
-                func_8080105C_chflysaucer(param_0, 0x10C7, 1);
+                func_8080105C_chflysaucer(param_0, ASSET_10C7_DIALOG_SAUCER_OF_PERIL_SCORE_TOO_LOW_REPEAT, 1);
             }
             break;
 
@@ -741,14 +741,14 @@ void func_80801130_chflysaucer(Actor *param_0)
 
         case 4:
             minigameRecords_submit(0, RECORD_8D_SAUCER_OF_PERIL_RIDE_SCORE, D_801275C8);
-            func_8080105C_chflysaucer(param_0, 0x10E4, 1);
+            func_8080105C_chflysaucer(param_0, ASSET_10E4_DIALOG_SAUCER_OF_PERIL_NEW_BEST_SCORE, 1);
             break;
 
         case 5:
             if (!flag_getAndSetValue(FLAG_416_DIALOG_WW_SAUCER_OF_PERIL_BEST_SCORE_NOT_BEATEN, 1)) {
-                func_8080105C_chflysaucer(param_0, 0x10E2, 1);
+                func_8080105C_chflysaucer(param_0, ASSET_10E2_DIALOG_SAUCER_OF_PERIL_BEST_SCORE_NOT_BEATEN, 1);
             } else {
-                func_8080105C_chflysaucer(param_0, 0x10E3, 1);
+                func_8080105C_chflysaucer(param_0, ASSET_10E3_DIALOG_SAUCER_OF_PERIL_BEST_SCORE_NOT_BEATEN_REPEAT, 1);
             }
     }
 }
@@ -782,13 +782,13 @@ void func_808012A4_chflysaucer(Actor *param_0, s32 param_1)
             func_80800F98_chflysaucer(param_0);
             break;
         case 7:
-            func_8080105C_chflysaucer(param_0, 0x10C8, 1);
+            func_8080105C_chflysaucer(param_0, ASSET_10C8_DIALOG_SAUCER_OF_PERIL_WIN_JIGGY, 1);
             break;
         case 8:
-            func_8080105C_chflysaucer(param_0, 0x10C9, 1);
+            func_8080105C_chflysaucer(param_0, ASSET_10C9_DIALOG_SAUCER_OF_PERIL_WIN_CHEATO_PAGE, 1);
             break;
         case 9:
-            func_8080105C_chflysaucer(param_0, 0x10E5, 1);
+            func_8080105C_chflysaucer(param_0, ASSET_10E5_DIALOG_SAUCER_OF_PERIL_WIN_BOTH_PRIZES_1, 1);
             break;
     }
 }
@@ -800,7 +800,7 @@ void func_808013B4_chflysaucer(Actor *param_0)
     temp_v0 = func_80104200(((FlysaucerMem *) actor_getAdditionalMem(param_0, 0))->unk2);
     anctrl_reset(temp_v0);
     anctrl_setPlaybackType(temp_v0, 3);
-    anctrl_setIndex(temp_v0, 0x481);
+    anctrl_setIndex(temp_v0, ASSET_481_ANIM_BSRIDE_SAUCER_OF_PERIL);
     anctrl_setDuration(temp_v0, 1.0f);
     func_8008B188(temp_v0, 1);
     anctrl_start(temp_v0);
@@ -813,7 +813,7 @@ void func_80801428_chflysaucer(Actor *param_0)
     temp_v0 = func_80104200(((FlysaucerMem *) actor_getAdditionalMem(param_0, 0))->unk0);
     anctrl_reset(temp_v0);
     anctrl_setPlaybackType(temp_v0, 3);
-    anctrl_setIndex(temp_v0, 0x486);
+    anctrl_setIndex(temp_v0, ASSET_486_ANIM_SAUCER_OF_PERIL_RIDE);
     anctrl_setDuration(temp_v0, 1.0f);
     func_8008B188(temp_v0, 1);
     anctrl_start(temp_v0);
@@ -840,7 +840,7 @@ void chflysaucer_entrypoint_0(Unk80132ED0 *param_0, f32 param_1)
 
     if (local_0->unk0 != 0) {
         local_1 = func_80104200(local_0->unk0);
-        if (anctrl_getIndex(local_1) == 0x486) {
+        if (anctrl_getIndex(local_1) == ASSET_486_ANIM_SAUCER_OF_PERIL_RIDE) {
             func_8008B10C(local_1, param_1);
         }
     }
@@ -886,15 +886,15 @@ void func_80801568_chflysaucer(Actor *param_0, s32 param_1)
             case 4:
                 if (!game_isReplayMinigame() && (!collectable_isSpawned(JIGGY_18_WW_SAUCER_OF_PERIL, TYPE_1_JIGGY) || !collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO))) {
                     if (!flag_getAndSetValue(FLAG_417_DIALOG_WW_SAUCER_OF_PERIL_INSTRUCTIONS, 1)) {
-                        func_8080105C_chflysaucer(param_0, 0x10C5, 1);
+                        func_8080105C_chflysaucer(param_0, ASSET_10C5_DIALOG_SAUCER_OF_PERIL_INSTRUCTIONS, 1);
                         _gcfrontend_entrypoint_9(0x69);
                     } else {
-                        func_8080105C_chflysaucer(param_0, 0x1102, 1);
+                        func_8080105C_chflysaucer(param_0, ASSET_1102_DIALOG_SAUCER_OF_PERIL_WW_INSTRUCTIONS_REFRESHER, 1);
                     }
                     return;
                 }
                 if (!flag_getAndSetValue(FLAG_418_DIALOG_WW_SAUCER_OF_PERIL_INSTRUCTIONS_PRIZES_WON, 1)) {
-                    func_8080105C_chflysaucer(param_0, 0x10E1, 1);
+                    func_8080105C_chflysaucer(param_0, ASSET_10E1_DIALOG_SAUCER_OF_PERIL_INSTRUCTIONS_PRIZES_WON, 1);
                     return;
                 }
                 func_808004F0_chflysaucer(param_0);
@@ -988,7 +988,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                     case 0x10E3:
                     case 0x10E4:
                         if (game_isReplayMinigame()) {
-                            func_8080105C_chflysaucer(param_0, 0xCEB, 0x40);
+                            func_8080105C_chflysaucer(param_0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x40);
                             break;
                         }
                     default:
@@ -1007,9 +1007,9 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                             case 0x10C5:
                             case 0x1102:
                                 if (!collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO)) {
-                                    func_8080105C_chflysaucer(param_0, 0x1103, 1);
+                                    func_8080105C_chflysaucer(param_0, ASSET_1103_DIALOG_SAUCER_OF_PERIL_WW_PRIZE_SCORES, 1);
                                 } else {
-                                    func_8080105C_chflysaucer(param_0, 0x1104, 1);
+                                    func_8080105C_chflysaucer(param_0, ASSET_1104_DIALOG_SAUCER_OF_PERIL_WW_FIRST_PRIZE_SCORE, 1);
                                 }
                                 break;
                             case 0x1103:
@@ -1086,13 +1086,13 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                 case 0x70:
                     switch (local_0->unk25) {
                         case 9:
-                            func_8080105C_chflysaucer(param_0, 0x10E6, 1);
+                            func_8080105C_chflysaucer(param_0, ASSET_10E6_DIALOG_SAUCER_OF_PERIL_WIN_BOTH_PRIZES_2, 1);
                             return 4;
                         case 8:
                             if (collectable_isSpawned(JIGGY_18_WW_SAUCER_OF_PERIL, TYPE_1_JIGGY)) {
-                                func_8080105C_chflysaucer(param_0, 0x10E8, 1);
+                                func_8080105C_chflysaucer(param_0, ASSET_10E8_DIALOG_SAUCER_OF_PERIL_ALL_PRIZES_WON, 1);
                             } else {
-                                func_8080105C_chflysaucer(param_0, 0x10E7, 1);
+                                func_8080105C_chflysaucer(param_0, ASSET_10E7_DIALOG_SAUCER_OF_PERIL_MORE_PRIZES_LEFT, 1);
                             }
                             return 4;
                     }
@@ -1103,13 +1103,13 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
                     switch (local_0->unk25) {
                         case 7:
                             if (collectable_isSpawned(CHEATO_PAGE_9_WW_SAUCER_OF_PERIL, TYPE_4_CHEATO)) {
-                                func_8080105C_chflysaucer(param_0, 0x10E8, 1);
+                                func_8080105C_chflysaucer(param_0, ASSET_10E8_DIALOG_SAUCER_OF_PERIL_ALL_PRIZES_WON, 1);
                             } else {
-                                func_8080105C_chflysaucer(param_0, 0x10E7, 1);
+                                func_8080105C_chflysaucer(param_0, ASSET_10E7_DIALOG_SAUCER_OF_PERIL_MORE_PRIZES_LEFT, 1);
                             }
                             return 4;
                         case 9:
-                            func_8080105C_chflysaucer(param_0, 0x10E8, 1);
+                            func_8080105C_chflysaucer(param_0, ASSET_10E8_DIALOG_SAUCER_OF_PERIL_ALL_PRIZES_WON, 1);
                             return 4;
                     }
             }
@@ -1153,7 +1153,7 @@ void func_80801E98_chflysaucer(Actor *actor)
             if (!flag_getValue(FLAG_414_DIALOG_WW_SAUCER_OF_PERIL_OPEN)) {
                 if (func_8008FA2C(1, 0)) {
                     flag_setValueTrue(FLAG_414_DIALOG_WW_SAUCER_OF_PERIL_OPEN);
-                    func_8080105C_chflysaucer(actor, 0x10DB, 1);
+                    func_8080105C_chflysaucer(actor, ASSET_10DB_DIALOG_SAUCER_OF_PERIL_OPEN, 1);
                 }
                 return;
             }
@@ -1165,12 +1165,12 @@ void func_80801E98_chflysaucer(Actor *actor)
             if (func_8010CAC0(check_pos, 120))
                 func_808012A4_chflysaucer(actor, 5);
             else if (func_8008FA60(1, 0) && controller_getHeldFrames(0, 1) == 1)
-                func_8080105C_chflysaucer(actor, 0x10DC, 1);
+                func_8080105C_chflysaucer(actor, ASSET_10DC_DIALOG_SAUCER_OF_PERIL_OPEN_REPEAT, 1);
         } else {
             if (!flag_getAndSetValue(FLAG_413_DIALOG_WW_SAUCER_OF_PERIL_CLOSED, 1))
-                func_8080105C_chflysaucer(actor, 0x10DD, 1);
+                func_8080105C_chflysaucer(actor, ASSET_10DD_DIALOG_SAUCER_OF_PERIL_CLOSED, 1);
             else if (controller_getHeldFrames(0, 1) == 1)
-                func_8080105C_chflysaucer(actor, 0x10DE, 1);
+                func_8080105C_chflysaucer(actor, ASSET_10DE_DIALOG_SAUCER_OF_PERIL_CLOSED_REPEAT, 1);
         }
     }
 }
@@ -1281,20 +1281,20 @@ void func_80802290_chflysaucer(Actor *actor)
                 case 0:
                     break;
                 case 3:
-                    anctrl_setIndex(anim_a, 0x484);
-                    anctrl_setIndex(anim_b, 0x489);
+                    anctrl_setIndex(anim_a, ASSET_484_ANIM_SAUCER_OF_PERIL_RIDER_LEFT);
+                    anctrl_setIndex(anim_b, ASSET_489_ANIM_SAUCER_OF_PERIL_LEFT);
                     break;
                 case 4:
-                    anctrl_setIndex(anim_a, 0x485);
-                    anctrl_setIndex(anim_b, 0x48A);
+                    anctrl_setIndex(anim_a, ASSET_485_ANIM_SAUCER_OF_PERIL_RIDER_RIGHT);
+                    anctrl_setIndex(anim_b, ASSET_48A_ANIM_SAUCER_OF_PERIL_RIGHT);
                     break;
                 case 1:
-                    anctrl_setIndex(anim_a, 0x482);
-                    anctrl_setIndex(anim_b, 0x487);
+                    anctrl_setIndex(anim_a, ASSET_482_ANIM_SAUCER_OF_PERIL_RIDER_DOWN);
+                    anctrl_setIndex(anim_b, ASSET_487_ANIM_SAUCER_OF_PERIL_DOWN);
                     break;
                 case 2:
-                    anctrl_setIndex(anim_a, 0x483);
-                    anctrl_setIndex(anim_b, 0x488);
+                    anctrl_setIndex(anim_a, ASSET_483_ANIM_SAUCER_OF_PERIL_RIDER_UP);
+                    anctrl_setIndex(anim_b, ASSET_488_ANIM_SAUCER_OF_PERIL_UP);
             }
             if (dir != 0) {
                 anctrl_setPlaybackType(anim_a, 1);
@@ -1678,10 +1678,10 @@ void func_8080329C_chflysaucer(Actor *actor, f32 *pos, f32 *rot, GraphicsBuffers
         AnimCtrl *anim_c;
 
         data = actor_getAdditionalMem(actor, 0);
-        shadow_a = asset_load(0x829);
-        shadow_b = asset_load(0x82A);
-        func_800D70F8(0x829, 1);
-        func_800D70F8(0x82A, 1);
+        shadow_a = asset_load(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN);
+        shadow_b = asset_load(ASSET_82A_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN);
+        func_800D70F8(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 1);
+        func_800D70F8(ASSET_82A_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 1);
         height = func_80803224_chflysaucer(actor);
         data->unk1C = height;
         ml_vec3f_copy(offset.f, rot);
@@ -1725,8 +1725,8 @@ void func_8080329C_chflysaucer(Actor *actor, f32 *pos, f32 *rot, GraphicsBuffers
             modelRender_setDepthMode(actor->unk7A_14);
             func_800DE448(pos_c, offset.f, actor->scale * 0.95f, NULL, shadow_a);
         }
-        func_800D70F8(0x829, 0);
-        func_800D70F8(0x82A, 0);
+        func_800D70F8(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 0);
+        func_800D70F8(ASSET_82A_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 0);
     }
 
 void func_808035C4_chflysaucer(Actor *actor, GraphicsBuffers *gfx)
@@ -1875,10 +1875,10 @@ void func_80803B60_chflysaucer(Actor *actor)
     {
         switch (actor->unk79_4) {
             case 1:
-                func_80103140(actor, 0x826, actor->unk0->unk16);
+                func_80103140(actor, ASSET_826_MODEL_WW_SAUCER_OF_PERIL_TARGET_2, actor->unk0->unk16);
                 break;
             case 2:
-                func_80103140(actor, 0x827, actor->unk0->unk16);
+                func_80103140(actor, ASSET_827_MODEL_WW_SAUCER_OF_PERIL_TARGET_3, actor->unk0->unk16);
         }
         actor->scale = 0.3f;
         FLYSAUCER2_DATA(actor)->unkC = 100000000.0f;

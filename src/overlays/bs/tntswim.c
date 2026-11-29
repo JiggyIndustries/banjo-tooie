@@ -82,7 +82,7 @@ void func_80800200_bstntswim(PlayerState* self) {
     func_8009BC5C(self, 2.0f);
     func_800A046C(self);
     sp2C = func_800A3298(self);
-    baanim_playForDuration_loopSmooth(self, 0xE7, 6.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_E7_ANIM_BSTNTSWIM_IDLE, 6.5f);
     velocity = ml_map_f(sp2C, 40.0f, 1000.0f, -300.0f, -1200.0f);
     self->unk16C = velocity;
     baphysics_set_vertical_velocity(self, velocity);
@@ -123,7 +123,7 @@ BsScript bstntswim_entrypoint_0(BsScriptType type) {
 
 void func_8080042C_bstntswim(PlayerState* self) {
     func_80800114_bstntswim(self);
-    baanim_playForDuration_loopSmooth(self, 0xE7, 6.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_E7_ANIM_BSTNTSWIM_IDLE, 6.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 500.0f, 5.0f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -171,7 +171,7 @@ BsScript bstntswim_entrypoint_1(BsScriptType type) {
 
 void func_80800630_bstntswim(PlayerState* self) {
     func_80800114_bstntswim(self);
-    baanim_playForDuration_loopSmooth(self, 0xE8, 0.8f);
+    baanim_playForDuration_loopSmooth(self, ASSET_E8_ANIM_BSTNTSWIM_MOVE, 0.8f);
     func_8008CA4C(self, BAANIM_UPDATE_2_SCALE_HORZ);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 200.0f, 0.8f, 0.45f);

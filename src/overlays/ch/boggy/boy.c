@@ -40,29 +40,29 @@ void func_808007F4_chboggyboy(Actor* arg0);
 void func_8080000C_chboggyboy(Actor* arg0);
 s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-subaddiedialog_UnkStruct1 D_80800C00_chboggyboy[3] = {{0x601, 4232, 1, 0}, {0x601, 4233, 2, 0}, {0xFFFEDFFF, 4642, 3, 0}};
+subaddiedialog_UnkStruct1 D_80800C00_chboggyboy[3] = {{0x601, ASSET_1088_DIALOG_MOGGY_WW_MEET, 1, 0}, {0x601, ASSET_1089_DIALOG_MOGGY_WW_REPEAT, 2, 0}, {0xFFFEDFFF, ASSET_1222_DIALOG_BOGGY_KIDS_WW_REFUSE_TRANSFORMATION, 3, 0}};
 s16 D_80800C18_chboggyboy[6] = {19, 1316, 10, 204, 0, 0};
 s16 D_80800C24_chboggyboy[6] = {19, 1317, 13, 243, 268, 0};
 ActorAnimation D_80800C30_chboggyboy[17] = {
     {0.0f, 0, 0},
-    {4.3f, 578, 1},
-    {0.65f, 579, 1},
-    {0.65f, 579, 1},
-    {4.3f, 578, 1},
-    {0.65f, 579, 1},
-    {0.65f, 579, 1},
-    {0.65f, 579, 1},
-    {4.3f, 578, 1},
-    {4.3f, 578, 1},
-    {4.3f, 578, 1},
-    {4.3f, 578, 1},
-    {4.3f, 578, 1},
-    {4.3f, 578, 1},
-    {0.8f, 183, 2},
-    {4.3f, 578, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {0.65f, ASSET_243_ANIM_MOGGY_WALK, 1},
+    {0.65f, ASSET_243_ANIM_MOGGY_WALK, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {0.65f, ASSET_243_ANIM_MOGGY_WALK, 1},
+    {0.65f, ASSET_243_ANIM_MOGGY_WALK, 1},
+    {0.65f, ASSET_243_ANIM_MOGGY_WALK, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
+    {0.8f, ASSET_B7_ANIM_BSMUM_OW, 2},
+    {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
     {0.0f, 0, 0},
 };
-ActorData D_80800CB8_chboggyboy = {402, 320, 0x759, 1, D_80800C30_chboggyboy, chboggyboy_update, func_8080086C_chboggyboy,
+ActorData D_80800CB8_chboggyboy = {402, 320, ASSET_759_MODEL_MOGGY, 1, D_80800C30_chboggyboy, chboggyboy_update, func_8080086C_chboggyboy,
     actor_draw, 0x9C4, 0, 1.0f, FLAG_08C_WW_MOGGY_RETURNED, 0, {{16388, 288}}, func_808007F4_chboggyboy,
     func_80108ED0, 0x24, 0, func_8080000C_chboggyboy, actor_new, {{-32752, 20500}},
     chboggyboy_eventHandler, NULL};
@@ -277,7 +277,7 @@ void func_808006C4_chboggyboy(Actor* arg0, s32 arg1, s32 arg2)
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (arg1) {
-        case 0x108A:
+        case ASSET_108A_DIALOG_MOGGY_WW_HIT:
             flag_setValueTrue(FLAG_08C_WW_MOGGY_RETURNED);
             event_sendToActorsOfType(0x13F, 0x23, 0);
             func_80102424(arg0, 5);
@@ -285,8 +285,8 @@ void func_808006C4_chboggyboy(Actor* arg0, s32 arg1, s32 arg2)
             func_808009F4_chboggyboy(arg0);
             break;
 
-        case 0x1098:
-        case 0x1099:
+        case ASSET_1098_DIALOG_MRS_BOGGY_WW_KID_RETURNED:
+        case ASSET_1099_DIALOG_MRS_BOGGY_WW_LAST_KID_RETURNED:
             mem->unk14_13 = FALSE;
             break;
 
@@ -357,7 +357,7 @@ void func_80800978_chboggyboy(Actor* arg0, s32 arg1)
     BoggyBoyMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    _subaddiedialog_entrypoint_11(arg0->unk0, 0x108A, 0xE, arg0->position, 0x3B);
+    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108A_DIALOG_MOGGY_WW_HIT, 0xE, arg0->position, 0x3B);
     func_80102424(arg0, 0xE);
     actor_disableCollision(arg0);
     mem->unk14_15 = TRUE;
@@ -366,7 +366,7 @@ void func_80800978_chboggyboy(Actor* arg0, s32 arg1)
 
 void func_808009F4_chboggyboy(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_11(arg0->unk0, (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) ? 0x1099 : 0x1098, 0xF, arg0->position, 0x3B);
+    _subaddiedialog_entrypoint_11(arg0->unk0, (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) ? ASSET_1099_DIALOG_MRS_BOGGY_WW_LAST_KID_RETURNED : ASSET_1098_DIALOG_MRS_BOGGY_WW_KID_RETURNED, 0xF, arg0->position, 0x3B);
     ((BoggyBoyMem*)actor_getAdditionalMem(arg0, 0))->unk14_13 = TRUE;
 }
 

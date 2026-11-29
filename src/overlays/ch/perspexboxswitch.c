@@ -4,7 +4,7 @@
 void func_80800080_chperspexboxswitch(Actor* arg0);
 s32 func_80800000_chperspexboxswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000D0_chperspexboxswitch = {835, 1217, 0x7B8, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_808000D0_chperspexboxswitch = {835, 1217, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, _chswitch_entrypoint_2,
     0, 0, func_80800080_chperspexboxswitch, actor_new, {{-32760, 11282}}, func_80800000_chperspexboxswitch,
     NULL};

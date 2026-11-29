@@ -9,17 +9,17 @@ void func_808002C4_chbilldrillboulder(Actor* arg0);
 s32 func_808003F0_chbilldrillboulder(Actor *actor, s32 msg, s32 msg_data);
 
 ActorData D_80800540_chbilldrillboulder = {
-    343, 271, 0x682, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
+    343, 271, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C4_chbilldrillboulder,
     actor_new, {{-32760, 11280}}, func_808003F0_chbilldrillboulder, NULL
 };
 ActorData D_80800588_chbilldrillboulder = {
-    343, 802, 0x793, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
+    343, 802, ASSET_793_MODEL_BILL_DRILL_BOULDER_2, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C4_chbilldrillboulder,
     actor_new, {{-32760, 11280}}, func_808003F0_chbilldrillboulder, NULL
 };
 ActorData D_808005D0_chbilldrillboulder = {
-    343, 975, 0x682, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
+    343, 975, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C4_chbilldrillboulder,
     actor_new, {{-32760, 11280}}, func_808003F0_chbilldrillboulder, NULL
 };

@@ -8,7 +8,7 @@ void func_80800000_chfog(Actor* this);
 void func_80800020_chfog(Actor* this);
 s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_80800A90_chfog = {604, 376, 0x68C, 1, NULL, func_8080032C_chfog, func_80105834, func_80800174_chfog,
+ActorData D_80800A90_chfog = {604, 376, ASSET_68C_MODEL_FOG, 1, NULL, func_8080032C_chfog, func_80105834, func_80800174_chfog,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, func_80800000_chfog, NULL, 0, 0, func_80800020_chfog,
     actor_new, {{-32768, 1026}}, func_808009F0_chfog, NULL};
 

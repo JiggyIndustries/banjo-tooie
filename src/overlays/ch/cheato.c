@@ -32,17 +32,17 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2);
 f32 D_80800E50_chcheato[4] = {3.2e+02f, 2.5e+02f, 2.2e+02f, 1.2e+02f};
 ActorAnimation D_80800E60_chcheato[7] = {
     {0.0f, 0, 0},
-    {0.8f, 544, 0},
-    {0.8f, 544, 0},
-    {0.8f, 544, 0},
-    {0.8f, 544, 0},
-    {0.8f, 544, 0},
-    {0.8f, 544, 0},
+    {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
+    {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
+    {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
+    {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
+    {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
+    {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
 };
-ActorData D_80800E98_chcheato = {390, 309, 0x787, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
+ActorData D_80800E98_chcheato = {390, 309, ASSET_787_MODEL_CHEATO, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
     func_8080035C_chcheato, 0, 0, 2.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0x14, func_8080000C_chcheato,
     actor_new, {{-32768, 1154}}, func_80800204_chcheato, NULL};
-subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {FLAG_068_DIALOG_CHEATO, 350, 0x1142, 0, 0x201, 0x1208, 0, 55, 0, 14, 8, 0, 2};
+subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {FLAG_068_DIALOG_CHEATO, 350, ASSET_1142_DIALOG_CHEATO_MEET, 0, 0x201, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 55, 0, 14, 8, 0, 2};
 extern s16 D_80800F08_chcheato[];
 
 ActorData* chcheato_entrypoint_0(void) {
@@ -81,7 +81,7 @@ void func_80800068_chcheato(Actor* arg0)
         if (_subaddieitem_entrypoint_3(arg0, sp34, actor_getAdditionalMem(arg0, 1U)) != 0)
         {
             func_80102424(arg0, 2);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x115DU, 0xEU, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_115D_DIALOG_CHEATO_PAGES_RECEIVED, 0xEU, arg0->position, 0x37U);
             return;
         }
         break;
@@ -116,7 +116,7 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         if (arg2 == 1)
         {
             arg0->unk64_19 = 1;
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1143U, 4U, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1143_DIALOG_CHEATO_PAGE_MEET, 4U, arg0->position, 0x37U);
             _capod_entrypoint_13(arg0->unk0, NULL, 1U, 0x830U);
         }
         break;
@@ -173,14 +173,14 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0x1144:
+    case ASSET_1144_DIALOG_CHEATO_HAS_ENOUGH_PAGES:
         _subaddieitem_entrypoint_2(actor_getAdditionalMem(arg0, 1U));
         func_80102424(arg0, 3);
         return;
-    case 0x115D:
+    case ASSET_115D_DIALOG_CHEATO_PAGES_RECEIVED:
         _subaddiedialog_entrypoint_11(arg0->unk0, func_80800888_chcheato(), 0xEU, arg0->position, 0x37U);
         return;
-    case 0x1142:
+    case ASSET_1142_DIALOG_CHEATO_MEET:
         if (inventory_getValue(ITEM_4A_CHEATO_PAGE) != 0)
         {
             sp2C = 0xE;
@@ -192,7 +192,7 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 1);
         func_80800CC0_chcheato(arg0);
         return;
-    case 0x1145:
+    case ASSET_1145_DIALOG_CHEATO_NOT_ENOUGH_PAGES:
         if (func_80800C0C_chcheato() != 0)
         {
             func_80102424(arg0, 4);
@@ -201,10 +201,10 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 1);
         func_80800CC0_chcheato(arg0);
         return;
-    case 0x1147:
+    case ASSET_1147_DIALOG_CHEATO_ALL_CHEATS_GIVEN:
         func_80102424(arg0, 4);
         return;
-    case 0x1148:
+    case ASSET_1148_DIALOG_CHEATO_CODE_CHAMBER_CLUE:
         flag_setValueTrue(FLAG_069_CHEATO_CODE_CHAMBER_CLUE_GIVEN);
         if (func_80800C0C_chcheato() != 0)
         {
@@ -214,11 +214,11 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 1);
         func_80800CC0_chcheato(arg0);
         return;
-    case 0x114B:
-    case 0x114C:
-    case 0x114D:
-    case 0x114E:
-    case 0x114F:
+    case ASSET_114B_DIALOG_CHEATO_GIVE_CHEAT_FEATHERS:
+    case ASSET_114C_DIALOG_CHEATO_GIVE_CHEAT_EGGS:
+    case ASSET_114D_DIALOG_CHEATO_GIVE_CHEAT_FALLPROOF:
+    case ASSET_114E_DIALOG_CHEATO_GIVE_CHEAT_HONEYBACK:
+    case ASSET_114F_DIALOG_CHEATO_GIVE_CHEAT_JUKEBOX:
         if ((inventory_getValue(ITEM_4A_CHEATO_PAGE) >= 5) && (func_80800BB8_chcheato() != -1))
         {
             _subaddieitem_entrypoint_2(actor_getAdditionalMem(arg0, 1U));
@@ -227,16 +227,16 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         }
         if (flag_getValue(FLAG_069_CHEATO_CODE_CHAMBER_CLUE_GIVEN) == 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1148U, 0xEU, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1148_DIALOG_CHEATO_CODE_CHAMBER_CLUE, 0xEU, arg0->position, 0x37U);
             return;
         }
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x115EU, 0xEU, arg0->position, 0x37U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_115E_DIALOG_CHEATO_NO_MORE_CHEATS_FOR_NOW, 0xEU, arg0->position, 0x37U);
         return;
-    case 0x1143:
+    case ASSET_1143_DIALOG_CHEATO_PAGE_MEET:
         _capod_entrypoint_14();
         _glcutDll_entrypoint_17();
         return;
-    case 0x115E:
+    case ASSET_115E_DIALOG_CHEATO_NO_MORE_CHEATS_FOR_NOW:
         func_80102424(arg0, 4);
         return;
     default:
@@ -295,16 +295,16 @@ s32 func_80800824_chcheato(s32* arg0)
     sp1C = inventory_getValue(ITEM_4A_CHEATO_PAGE);
     if (func_80800BB8_chcheato() == -1)
     {
-        return 0x1147;
+        return ASSET_1147_DIALOG_CHEATO_ALL_CHEATS_GIVEN;
     }
 
     if (sp1C < 5)
     {
         *arg0 |= 1;
-        return 0x1145;
+        return ASSET_1145_DIALOG_CHEATO_NOT_ENOUGH_PAGES;
 
     }
-    return 0x1144;
+    return ASSET_1144_DIALOG_CHEATO_HAS_ENOUGH_PAGES;
 }
 
 s32 func_80800888_chcheato(void)
@@ -386,7 +386,7 @@ void func_80800B00_chcheato(Actor* arg0)
     NewOptionMenu* temp_s0;
 
     sp2C = func_80800C0C_chcheato();
-    _gcnewoption_entrypoint_4(arg0, 0U, (void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, 0x1849);
+    _gcnewoption_entrypoint_4(arg0, 0U, (void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, ASSET_1849_DIALOG_CHEATO_CODE_MENU);
     temp_s0 = actor_getAdditionalMem(arg0, 0U);
     _gcnewoption_entrypoint_8(temp_s0, ml_min_i(5, sp2C));
     _gcnewoption_entrypoint_9(temp_s0, sp2C);

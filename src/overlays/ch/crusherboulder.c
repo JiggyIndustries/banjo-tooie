@@ -389,21 +389,21 @@ void func_80800F38_chcrusherboulder(Actor* arg0)
 
 s16 D_808013EC_chcrusherboulder[8] = {19, 1234, 22, 32000, 1, 500, 5000, 0};
 s16 D_808013FC_chcrusherboulder[32] = {
-    784, 29, 1672, 10, 0, -100, -50, 0, 100, 50, 27, -1000, -2000, 39, -360, -360, 360, 360, 34,
+    784, 29, ASSET_688_MODEL_UNKNOWN, 10, 0, -100, -50, 0, 100, 50, 27, -1000, -2000, 39, -360, -360, 360, 360, 34,
     640, 1536, 1280, 896, 21, 0, 384, 22, 4, 7, 1, 0, 0
 };
 s16 D_8080143C_chcrusherboulder[10] = {46, -25, 90, 400, 25, 120, 800, 794, 0, 0};
 s16 D_80801450_chcrusherboulder[10] = {46, -25, 60, 400, 25, 90, 800, 794, 0, 0};
 f32 D_80801464_chcrusherboulder[3] = {-5000.0f, 950.0f, -6000.0f};
 s16 D_80801470_chcrusherboulder[38] = {
-    29, 1672, 10, -50, -50, -50, 50, 50, 50, 46, -25, -35, 1500, 25, 35, 2000, 27, -2000, -4000, 39,
+    29, ASSET_688_MODEL_UNKNOWN, 10, -50, -50, -50, 50, 50, 50, 46, -25, -35, 1500, 25, 35, 2000, 27, -2000, -4000, 39,
     -360, -360, 360, 360, 34, 640, 1536, 1280, 896, 21, 0, 384, 22, 4, 7, 1, 0, 0
 };
 s16 D_808014BC_chcrusherboulder[24] = {
     272, 25, 1, 6, 10, 150, -300, -100, 250, 100, 100, 27, 50, 100, 34, 384, 640, 128, 384, 21, 0,
     384, -9214, 0
 };
-ActorData D_808014EC_chcrusherboulder = {610, 382, 0x687, 1, NULL, func_808009C0_chcrusherboulder, func_808009C0_chcrusherboulder,
+ActorData D_808014EC_chcrusherboulder = {610, 382, ASSET_687_MODEL_GGM_JIGGY_BOULDER, 1, NULL, func_808009C0_chcrusherboulder, func_808009C0_chcrusherboulder,
     func_80800000_chcrusherboulder, 0xFA0, 0, 0.0f, 0, 0, {{8200, 4}}, func_80800ED0_chcrusherboulder,
     NULL, 0, 0, func_80800D3C_chcrusherboulder, actor_new, {{-32760, 2}}, func_80801184_chcrusherboulder,
     NULL};
@@ -426,7 +426,7 @@ void func_80801128_chcrusherboulder(f32* pos, f32 arg1)
     Emitter *id;
 
     id = func_800BABB8(0, pos, NULL, 1.0f, D_808014BC_chcrusherboulder);
-    func_800BA3FC(id, 0x9DD);
+    func_800BA3FC(id, ASSET_9DD_SPRITE_SMOKE_1);
     func_800BA22C(id, 1);
 }
 

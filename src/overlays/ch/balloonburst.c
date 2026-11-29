@@ -96,16 +96,16 @@ ActorData D_80801CD0_chballoonburst = {690, 848, 0xFFFF, 1, NULL, func_808015D4_
     actor_new, {{-32736, 128}}, func_808017A4_chballoonburst, NULL};
 s16 D_80801D18_chballoonburst[8] = {19, 1275, 24, 1, 2000, 5000, 0, 0};
 s16 D_80801D28_chballoonburst[26] = {
-    275, 29, 2530, 22, 4096, 21, 0, 179, 43, 307, 409, 34, 76, 89, 38, 51, 14, 10, 20, 45, 1200,
+    275, 29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 22, 4096, 21, 0, 179, 43, 307, 409, 34, 76, 89, 38, 51, 14, 10, 20, 45, 1200,
     1500, 27, -100, -200, 0
 };
 s16 D_80801D5C_chballoonburst[30] = {
     275, 22, 4096, 21, 0, 204, 43, 307, 409, 34, 256, 256, 102, 153, 14, 10, 20, 45, 1200, 1500, 27,
     -100, -200, 39, 200, 200, 400, 400, 0, 0
 };
-s16 D_80801D98_chballoonburst[18] = {29, 2525, 43, 512, 640, 34, 768, 896, 2048, 2560, 21, 0, 38, 25, 0, 7, 0, 0};
+s16 D_80801D98_chballoonburst[18] = {29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 640, 34, 768, 896, 2048, 2560, 21, 0, 38, 25, 0, 7, 0, 0};
 s16 D_80801DBC_chballoonburst[26] = {
-    275, 29, 2533, 27, 200, 800, 11, 120, 140, 100, 0, 35, 153, 43, 307, 358, 21, 0, 140, 22, 4608,
+    275, 29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 27, 200, 800, 11, 120, 140, 100, 0, 35, 153, 43, 307, 358, 21, 0, 140, 22, 4608,
     30, -80, -80, 0, 0
 };
 s16 D_80801DF0_chballoonburst[6] = {19, 1005, 1, 1000, 2500, 0};
@@ -194,7 +194,7 @@ s32 func_808001FC_chballoonburst(Actor *actor, s32 event, s32 arg)
                 _capod_entrypoint_19(actorList_getFromMarker(actor->unk3C)->position);
             return 3;
         case 0x32:
-            _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? 0x1118 : 0x10BE, 0x46, 0,
+            _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? ASSET_1118_DIALOG_GRUNTY_WW_BALLOON_BURST_REPLAY_INTRO : ASSET_10BE_DIALOG_GRUNTY_WW_BALLOON_BURST_INTRO, 0x46, 0,
                                           0x22);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
@@ -217,37 +217,37 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x10BE:
+        case ASSET_10BE_DIALOG_GRUNTY_WW_BALLOON_BURST_INTRO:
 
-        case 0x1118:
+        case ASSET_1118_DIALOG_GRUNTY_WW_BALLOON_BURST_REPLAY_INTRO:
             if (choice > 0) {
                 flag_setValueTrue(WW_BALLOON_BURST_SPECIFIC_FLAG_0_RULES_ACTIVE);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x10BF, 0x44, 0, 0x22);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_10BF_DIALOG_GRUNTY_WW_BALLOON_BURST_INSTRUCTIONS, 0x44, 0, 0x22);
                 actor_queueSpawnCall(actor, 0);
             } else {
                 _plcamera_entrypoint_8(character_getActiveIndex());
                 _susubgame_entrypoint_5(actor, &state->unk18, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0x22);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0x22);
             }
             _gcfrontend_entrypoint_9(0x68);
             return;
 
-        case 0x10BF:
+        case ASSET_10BF_DIALOG_GRUNTY_WW_BALLOON_BURST_INSTRUCTIONS:
             _susubgame_entrypoint_5(actor, &state->unk18, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0x22);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0x22);
             return;
 
-        case 0x10C0:
+        case ASSET_10C0_DIALOG_GRUNTY_WW_BALLOON_BURST_NEW_BEST_SCORE:
 
-        case 0x10F8:
+        case ASSET_10F8_DIALOG_GRUNTY_WW_BALLOON_BURST_LOSE:
 
-        case 0x10F9:
+        case ASSET_10F9_DIALOG_GRUNTY_WW_BALLOON_BURST_BEST_SCORE_NOT_BEATEN:
 
-        case 0x10FA:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x46, 0, 0x22);
+        case ASSET_10FA_DIALOG_GRUNTY_WW_BALLOON_BURST_BEST_SCORE_EQUALED:
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x22);
             return;
 
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             player = character_getActiveIndex();
             func_800F82D4(player, 0);
             func_80101FDC(actor, 6);
@@ -268,12 +268,12 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
             func_800F7C58(player, 0x5D, 0);
             return;
 
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             _susubgame_entrypoint_4(actor, &state->unk18);
             func_80800970_chballoonburst(actor, 0);
             return;
 
-        case 0x10D2:
+        case ASSET_10D2_DIALOG_GRUNTY_WW_BALLOON_BURST_WIN:
             _susubgame_entrypoint_4(actor, &state->unk18);
             func_800F82D4(character_getActiveIndex(), 0);
             _glcutDll_entrypoint_6(0xE1, 0x22);
@@ -285,12 +285,12 @@ u32 func_8080066C_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
     u32 result;
 
     switch (dialog_id) {
-        case 0x10BE:
+        case ASSET_10BE_DIALOG_GRUNTY_WW_BALLOON_BURST_INTRO:
             return choice == 0 ? actor->unk74_7 : 0x32;
-        case 0x10C0:
-        case 0x10F9:
+        case ASSET_10C0_DIALOG_GRUNTY_WW_BALLOON_BURST_NEW_BEST_SCORE:
+        case ASSET_10F9_DIALOG_GRUNTY_WW_BALLOON_BURST_BEST_SCORE_NOT_BEATEN:
             return minigameRecords_get(RECORD_80_BALLOON_BURST_SCORE);
-        case 0x1118:
+        case ASSET_1118_DIALOG_GRUNTY_WW_BALLOON_BURST_REPLAY_INTRO:
             if (choice == 0) {
                 result = actor->unk74_7;
             } else {
@@ -335,7 +335,7 @@ void func_80800790_chballoonburst(Actor *actor)
             _susubgame_entrypoint_6(actor, &state->unk18, 0, 0x20, 0);
         } else {
             _susubgame_entrypoint_5(actor, &state->unk18, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 5, 0, 0x22);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 5, 0, 0x22);
             func_800F82D4(player, 2);
         }
         func_800F7C58(player, 0x5D, 1);
@@ -344,7 +344,7 @@ void func_80800790_chballoonburst(Actor *actor)
     }
     func_800F8300(player, 2, 0);
     _susubgame_entrypoint_5(actor, &state->unk18, 5, 1, 0);
-    _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x46, 0, 0x22);
+    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x22);
 }
 
 void func_808008F0_chballoonburst(Actor *actor)
@@ -403,20 +403,20 @@ s32 func_80800A7C_chballoonburst(Actor *actor, s32 *dialog_arg)
     comusic_playTrack((earns_jiggy || is_record) ? 0x16 : 0x17);
     *dialog_arg = 6;
     if (earns_jiggy) {
-        dialog_id = 0x10D2;
+        dialog_id = ASSET_10D2_DIALOG_GRUNTY_WW_BALLOON_BURST_WIN;
     } else if (is_record) {
-        dialog_id = 0x10C0;
+        dialog_id = ASSET_10C0_DIALOG_GRUNTY_WW_BALLOON_BURST_NEW_BEST_SCORE;
     } else if (!game_isReplayMinigame()) {
         if (has_jiggy) {
             if (record_result == 0)
-                dialog_id = 0x10FA;
+                dialog_id = ASSET_10FA_DIALOG_GRUNTY_WW_BALLOON_BURST_BEST_SCORE_EQUALED;
             else
-                dialog_id = 0x10F9;
+                dialog_id = ASSET_10F9_DIALOG_GRUNTY_WW_BALLOON_BURST_BEST_SCORE_NOT_BEATEN;
         } else {
-            dialog_id = 0x10F8;
+            dialog_id = ASSET_10F8_DIALOG_GRUNTY_WW_BALLOON_BURST_LOSE;
         }
     } else {
-        dialog_id = 0xCEB;
+        dialog_id = ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN;
         *dialog_arg = 0x46;
     }
     return dialog_id;
@@ -465,17 +465,17 @@ void func_80800BE8_chballoonburst(Actor *actor, s32 forced_color)
     switch (color) {
         case 0:
             func_80102424(balloon, 4);
-            func_801032B0(balloon, 0x78C, 0);
+            func_801032B0(balloon, ASSET_78C_MODEL_BALLOON_1, 0);
             balloon->unk54 = 350.0f;
             break;
         case 1:
             func_80102424(balloon, 3);
-            func_801032B0(balloon, 0x78D, 0);
+            func_801032B0(balloon, ASSET_78D_MODEL_BALLOON_2, 0);
             balloon->unk54 = 300.0f;
             break;
         case 2:
             func_80102424(balloon, 2);
-            func_801032B0(balloon, 0x796, 0);
+            func_801032B0(balloon, ASSET_796_MODEL_BALLOON_3, 0);
             balloon->unk54 = 250.0f;
     }
     balloon->unk3C = actor->unk0;
@@ -510,7 +510,7 @@ void func_80800F4C_chballoonburst(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0x22);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0x22);
                 func_80101FDC(actor, 2);
             }
             return;
@@ -568,11 +568,11 @@ void func_808011A8_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
     s32 i;
 
     switch (dialog_id) {
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             func_80800970_chballoonburst(actor, 1);
             return;
-        case 0x10CF:;
-        case 0x10D0:
+        case ASSET_10CF_DIALOG_GRUNTY_WW_BALLOON_BURST_MULTIPLAYER_WINNER:;
+        case ASSET_10D0_DIALOG_GRUNTY_WW_BALLOON_BURST_MULTIPLAYER_DRAW:
             i = 0;
             if (_gcstatusDll_entrypoint_11() > 0) {
                 do {
@@ -588,7 +588,7 @@ void func_808011A8_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
 
 s32 func_80801254_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
 {
-    if (dialog_id == 0x10cf) {
+    if (dialog_id == ASSET_10CF_DIALOG_GRUNTY_WW_BALLOON_BURST_MULTIPLAYER_WINNER) {
         BalloonburstMem *state;
         state = actor_getAdditionalMem(actor, 0);
         return state->unk8 + 1;
@@ -657,9 +657,9 @@ void func_80801338_chballoonburst(Actor *actor)
              k++) {
         }
         state->unk8 = k;
-        dialog_id = 0x10CF;
+        dialog_id = ASSET_10CF_DIALOG_GRUNTY_WW_BALLOON_BURST_MULTIPLAYER_WINNER;
     } else {
-        dialog_id = 0x10D0;
+        dialog_id = ASSET_10D0_DIALOG_GRUNTY_WW_BALLOON_BURST_MULTIPLAYER_DRAW;
     }
     _subaddiemulti_entrypoint_1(0, 0);
     state->unk10 = dialog_id;
@@ -792,16 +792,16 @@ void func_80801948_chballoonburst(Actor *actor)
         func_8010D930(1, actor->unk70_0, actor->position,
                       D_80801D18_chballoonburst);
         if (actor->unk64_20) {
-            func_80801A50_chballoonburst(actor, 0x771, 2);
-            func_80801A50_chballoonburst(actor, 0x772, 3);
-            func_80801A50_chballoonburst(actor, 0x773, 4);
+            func_80801A50_chballoonburst(actor, ASSET_771_MODEL_BALLOON_PART_1, 2);
+            func_80801A50_chballoonburst(actor, ASSET_772_MODEL_BALLOON_PART_2, 3);
+            func_80801A50_chballoonburst(actor, ASSET_773_MODEL_BALLOON_PART_3, 4);
             func_80801ABC_chballoonburst(actor);
             func_80801A10_chballoonburst(actor);
             return;
         }
-        func_80801A50_chballoonburst(actor, 0x771, 2);
-        func_80801A50_chballoonburst(actor, 0x772, 2);
-        func_80801A50_chballoonburst(actor, 0x773, 2);
+        func_80801A50_chballoonburst(actor, ASSET_771_MODEL_BALLOON_PART_1, 2);
+        func_80801A50_chballoonburst(actor, ASSET_772_MODEL_BALLOON_PART_2, 2);
+        func_80801A50_chballoonburst(actor, ASSET_773_MODEL_BALLOON_PART_3, 2);
     }
 
 void func_80801A10_chballoonburst(Actor *actor)

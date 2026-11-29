@@ -16,7 +16,7 @@ ActorData D_808003F4_chhoneycarrier=
 {
     /*0x0*/ 0x53,
     /*0x2*/ PROP_220_HONEYCOMB_REAL,
-    /*0x4*/ 0x612,
+    /*0x4*/ ASSET_612_MODEL_EMPTY_HONEYCOMB,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_80800260_chhoneycarrier,

@@ -5,7 +5,7 @@ void func_808003D4_chjujubagfx(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800174_chjujubagfx(Actor* arg0);
 void func_80800100_chjujubagfx(Actor* arg0);
 
-ActorData D_80800470_chjujubagfx = {702, 761, 0x63F, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
+ActorData D_80800470_chjujubagfx = {702, 761, ASSET_63F_MODEL_JUJU_BAG_FX, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
     0x1388, 0, 0.0f, 0, 0, {{0, 4}}, func_80800174_chjujubagfx, NULL, 0, 0, func_80800100_chjujubagfx,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -21,7 +21,7 @@ void func_8080000C_chjujubagfx(Actor* arg0, s32 arg1)
     func_80101FDC(arg0, arg1);
     switch (arg1) {
         case 2:
-            _sumumbofx_entrypoint_0(arg0, 1, 10, 0x9E4);
+            _sumumbofx_entrypoint_0(arg0, 1, 10, ASSET_9E4_SPRITE_RED_SPARKLE);
             fx = actor_getAdditionalMem(arg0, 1);
             _sumumbofx_entrypoint_2(fx);
             _sumumbofx_entrypoint_24(fx, 0.15f);

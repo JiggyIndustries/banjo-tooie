@@ -21,25 +21,25 @@ s16 D_80800B38_chmoley[10] = {19, 1619, 22, 28000, 1, 500, 2500, 32, 0, 0};
 s16 D_80800B4C_chmoley[10] = {19, 1657, 10, 307, 22, 18000, 1, 1500, 2500, 0};
 ActorAnimation D_80800B60_chmoley[14] = {
     {0.0f, 0, 0},
-    {1.7f, 702, 68},
-    {1.7f, 702, 2},
-    {1.6f, 705, 2},
-    {4.7f, 703, 2},
-    {0.7f, 700, 1},
-    {1.3f, 699, 2},
-    {0.8f, 706, 2},
-    {0.9f, 707, 2},
-    {4.0f, 708, 1},
-    {9.5f, 712, 1},
-    {6.0f, 713, 2},
-    {4.0f, 708, 1},
-    {9.5f, 712, 513},
+    {1.7f, ASSET_2BE_ANIM_JAMJARS_ENTER, 68},
+    {1.7f, ASSET_2BE_ANIM_JAMJARS_ENTER, 2},
+    {1.6f, ASSET_2C1_ANIM_JAMJARS_EXIT, 2},
+    {4.7f, ASSET_2BF_ANIM_JAMJARS_IDLE_2, 2},
+    {0.7f, ASSET_2BC_ANIM_JAMJARS_UNKNOWN, 1},
+    {1.3f, ASSET_2BB_ANIM_JAMJARS_DISMISS, 2},
+    {0.8f, ASSET_2C2_ANIM_JAMJARS_ENTER_2, 2},
+    {0.9f, ASSET_2C3_ANIM_JAMJARS_EXIT_3, 2},
+    {4.0f, ASSET_2C4_ANIM_JAMJARS_IDLE_3, 1},
+    {9.5f, ASSET_2C8_ANIM_JAMJARS_IDLE, 1},
+    {6.0f, ASSET_2C9_ANIM_JAMJARS_EXIT_2, 2},
+    {4.0f, ASSET_2C4_ANIM_JAMJARS_IDLE_3, 1},
+    {9.5f, ASSET_2C8_ANIM_JAMJARS_IDLE, 513},
 };
 f32 D_80800BD0_chmoley[4] = {1.5e+02f, 65.0f, 65.0f, 25.0f};
 MoleyAnimationTriggers D_80800BE0_chmoley = {{0.6999f, 0.7399f, 0.7699f, -1.0f}};
 MoleyAnimationTriggers D_80800BF0_chmoley = {{0.8799f, 0.8999f, 0.9175f, -1.0f}};
 MoleyAnimationTriggers D_80800C00_chmoley = {{0.1899f, 0.2399f, 0.2699f, -1.0f}};
-ActorData D_80800C10_chmoley = {183, 399, 0x7D6, 1, D_80800B60_chmoley, func_80800274_chmoley, func_80105834, func_808000AC_chmoley,
+ActorData D_80800C10_chmoley = {183, 399, ASSET_7D6_MODEL_JAMJARS, 1, D_80800B60_chmoley, func_80800274_chmoley, func_80105834, func_808000AC_chmoley,
     0x9C4, 0, 0.0f, 0, 0, {{0, 332}}, func_8080088C_chmoley, NULL, 0, 0, func_808008C0_chmoley,
     actor_new, {{-32768, 8194}}, func_80800000_chmoley, NULL};
 
@@ -182,7 +182,7 @@ void func_80800274_chmoley(Actor *actor)
             break;
         case 6:
             if (func_80101E14(actor, 0.0f)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xDBD, 4, actor->position, 0x6F);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_DBD_DIALOG_JAMJARS_DISMISSED, 4, actor->position, 0x6F);
             } else if (func_80101DDC(actor)) {
                 if (rand_percentChance(0.09999084473f)) {
                     _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 11);

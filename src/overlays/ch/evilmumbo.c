@@ -89,27 +89,27 @@ s32 func_80803C88_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2);
 
 ActorAnimation D_80804090_chevilmumbo[22] = {
     {0.0f, 0, 0},
-    {3.0f, 431, 1},
-    {3.0f, 431, 1},
-    {4.0f, 432, 2},
-    {6.833f, 769, 1},
-    {3.96f, 206, 2},
-    {1.8f, 207, 514},
-    {2.5f, 878, 1},
-    {0.7f, 159, 66},
-    {2.5f, 878, 1},
-    {3.375f, 876, 66},
-    {1.45f, 877, 68},
-    {1.45f, 877, 66},
-    {2.5f, 878, 1},
-    {1.25f, 887, 66},
-    {3.75f, 888, 1},
-    {3.375f, 889, 66},
-    {2.5f, 878, 1},
-    {1.96f, 0x480, 1},
-    {1.96f, 0x480, 1},
-    {2.5f, 878, 1},
-    {2.5f, 878, 1},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {4.0f, ASSET_1B0_ANIM_MUMBO_WAKE, 2},
+    {6.833f, ASSET_301_ANIM_MUMBO_IDLE_2, 1},
+    {3.96f, ASSET_CE_ANIM_MUMBO_UNKNOWN, 2},
+    {1.8f, ASSET_CF_ANIM_MUMBO_UNKNOWN, 514},
+    {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
+    {0.7f, ASSET_9F_ANIM_BSMUMATTACK, 66},
+    {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
+    {3.375f, ASSET_36C_ANIM_MINGY_JONGO_DISAPPEAR, 66},
+    {1.45f, ASSET_36D_ANIM_MINGY_JONGO_APPEAR, 68},
+    {1.45f, ASSET_36D_ANIM_MINGY_JONGO_APPEAR, 66},
+    {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
+    {1.25f, ASSET_377_ANIM_MINGY_JONGO_OW, 66},
+    {3.75f, ASSET_378_ANIM_MINGY_JONGO_DEFEATED, 1},
+    {3.375f, ASSET_379_ANIM_MINGY_JONGO_DIE, 66},
+    {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
+    {1.96f, ASSET_480_ANIM_MINGY_JONGO_UNKNOWN, 1},
+    {1.96f, ASSET_480_ANIM_MINGY_JONGO_UNKNOWN, 1},
+    {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
+    {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
 };
 s16 D_80804140_chevilmumbo[6] = {19, 1535, 22, 28000, 0, 0};
 s16 D_8080414C_chevilmumbo[8] = {19, 1533, 13, 243, 268, 22, 18000, 0};
@@ -135,19 +135,19 @@ f32 D_8080427C_chevilmumbo[3] = {0.0f, -3e+01f, -275.0f};
 f32 D_80804288_chevilmumbo[3] = {0.0f, 67.0f, -4.4e+02f};
 f32 D_80804294_chevilmumbo[3] = {0.0f, -68.0f, -75.0f};
 s16 D_808042A0_chevilmumbo[24] = {
-    2064, 29, 2525, 27, -550, -650, 32, 16639, 16639, 34, 25, 35, 40, 51, 21, 0, 230, 42,
+    2064, 29, ASSET_9DD_SPRITE_SMOKE_1, 27, -550, -650, 32, 16639, 16639, 34, 25, 35, 40, 51, 21, 0, 230, 42,
     0, 10, 512, 640, 0, 0
 };
 s16 D_808042D0_chevilmumbo[18] = {
-    272, 29, 2077, 43, 1024, 1152, 34, 128, 179, 2560, 3840, 21, 25, 128, 51, 3, 0, 0
+    272, 29, ASSET_81D_MODEL_CCL_PARTICLE_UNKNOWN, 43, 1024, 1152, 34, 128, 179, 2560, 3840, 21, 25, 128, 51, 3, 0, 0
 };
 s16 D_808042F4_chevilmumbo[8] = {19, 1055, 24, 13, 166, 192, 0, 0};
 s16 D_80804304_chevilmumbo[36] = {
-    29, 2537, 22, 512, 21, 0, 153, 43, 230, 384, 34, 25, 76, 12, 25, 11, 40, 60,
+    29, ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, 22, 512, 21, 0, 153, 43, 230, 384, 34, 25, 76, 12, 25, 11, 40, 60,
     25, 75, 27, -400, -500, 39, -250, -250, 250, 250, 46, -45, 0, 350, -45, 359, 350, 0
 };
 s16 D_8080434C_chevilmumbo[30] = {
-    29, 2537, 22, 512, 21, 0, 153, 43, 102, 166, 34, 25, 76, 12, 25, 11, 20, 20,
+    29, ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, 22, 512, 21, 0, 153, 43, 102, 166, 34, 25, 76, 12, 25, 11, 20, 20,
     50, 155, 27, -800, -350, 39, -250, -250, 250, 250, 0, 0
 };
 f32 D_80804388_chevilmumbo[4] = {0.4798f, 0.52f, 0.56f, -1.0f};
@@ -168,24 +168,24 @@ s16 D_80804434_chevilmumbo[2] = {18, -1};
 s16 D_80804438_chevilmumbo[2] = {1, -1};
 s16 D_8080443C_chevilmumbo[2] = {18, -1};
 s16 D_80804440_chevilmumbo[16] = {1, 18, 24, 26, 20, 10, 12, 6, 14, 8, 16, 28, 22, 30, 61, -1};
-ActorData D_80804460_chevilmumbo = {91, 892, 0x665, 1, D_80804090_chevilmumbo, func_8080129C_chevilmumbo, func_80105834,
+ActorData D_80804460_chevilmumbo = {91, 892, ASSET_665_MODEL_MUMBO, 1, D_80804090_chevilmumbo, func_8080129C_chevilmumbo, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 356}}, func_808023E8_chevilmumbo, func_80108ED0,
     0x98, 0, func_8080241C_chevilmumbo, actor_new, {{-32768, 1024}}, func_80802618_chevilmumbo,
     NULL};
 s16 D_808044A8_chevilmumbo[30] = {
-    29, 2537, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27, -150, -100, 39, -200,
+    29, ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, 22, 512, 21, 0, 153, 43, 192, 256, 34, 204, 256, 64, 89, 45, 100, 200, 14, 40, 60, 27, -150, -100, 39, -200,
     -200, 200, 200, 0
 };
 s32 D_808044E4_chevilmumbo[3] = {0xFF, 0x60, 0xFF};
-ActorData D_808044F0_chevilmumbo = {92, 893, 0x69D, 1, NULL, func_808030AC_chevilmumbo, func_80105834, func_808035A8_chevilmumbo,
+ActorData D_808044F0_chevilmumbo = {92, 893, ASSET_69D_MODEL_MINGY_JONGO_SPELL, 1, NULL, func_808030AC_chevilmumbo, func_80105834, func_808035A8_chevilmumbo,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, func_80803358_chevilmumbo, func_80108ED0, 0, 0,
     func_80803388_chevilmumbo, actor_new, {{0, 0}}, func_808034C8_chevilmumbo,
     NULL};
 f32 D_80804538_chevilmumbo[3] = {661.0f, 0.0f, 310.0f};
-ActorData D_80804544_chevilmumbo = {93, 894, 0x823, 1, NULL, func_80803700_chevilmumbo, func_80105834, actor_draw,
+ActorData D_80804544_chevilmumbo = {93, 894, ASSET_823_MODEL_CCL_UNKNOWN, 1, NULL, func_80803700_chevilmumbo, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, func_80803918_chevilmumbo, NULL, 0, 0, func_80803920_chevilmumbo,
     actor_new, {{-32768, 2}}, func_8080395C_chevilmumbo, NULL};
-ActorData D_8080458C_chevilmumbo = {344, 896, 0x6B6, 1, NULL, func_80803B50_chevilmumbo, func_80105834, func_8080398C_chevilmumbo,
+ActorData D_8080458C_chevilmumbo = {344, 896, ASSET_6B6_MODEL_WAND_GLOW, 1, NULL, func_80803B50_chevilmumbo, func_80105834, func_8080398C_chevilmumbo,
     0x7D0, 0, 0.0f, 0, 0, {{2, 4}}, func_80803B48_chevilmumbo, NULL, 0, 0, func_80803B28_chevilmumbo,
     actor_new, {{-32768, 2}}, func_80803C88_chevilmumbo, NULL};
 
@@ -313,7 +313,7 @@ void func_80800354_chevilmumbo(Actor* arg0, s16 arg1, s32 arg2)
     {
         var_v0 = arg2;
     }
-    if (arg1 == 0xCEB)
+    if (arg1 == ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN)
     {
         var_a1 = 0x46;
     }
@@ -354,7 +354,7 @@ void func_808003DC_chevilmumbo(Actor* arg0, s32 arg1)
             func_808001F4_chevilmumbo(arg0, 7, 0x20, NULL);
             return;
         case 10:
-            func_80800354_chevilmumbo(arg0, 0x11E0, 0);
+            func_80800354_chevilmumbo(arg0, ASSET_11E0_DIALOG_MINGY_JONGO_REVEAL, 0);
             return;
         case 6:
             flag_setValueTrue(FLAG3_A33_UNKNOWN);
@@ -366,7 +366,7 @@ void func_808003DC_chevilmumbo(Actor* arg0, s32 arg1)
         default:
             return;
         case 8:
-            func_80800354_chevilmumbo(arg0, 0x11E3, 0);
+            func_80800354_chevilmumbo(arg0, ASSET_11E3_DIALOG_MINGY_JONGO_NO_ESCAPE, 0);
             return;
         case 4:
             actor_disableCollision(arg0);
@@ -420,7 +420,7 @@ void func_80800670_chevilmumbo(Actor* actor)
 
 void func_80800774_chevilmumbo(Actor* actor)
 {
-    func_801032B0(actor, 0x816, actor->unk0->unk16);
+    func_801032B0(actor, ASSET_816_MODEL_MINGY_JONGO, actor->unk0->unk16);
     actor->unk64_20 = 1;
     _suexpression_entrypoint_4(actor_getAdditionalMem(actor, 1U), 0x77);
 }
@@ -435,7 +435,7 @@ void func_808007C4_chevilmumbo(Actor* arg0, s32 arg1)
         case 6:
             func_80800774_chevilmumbo(arg0);
             arg0->unk6C_0 = 0;
-            _chintrotext_entrypoint_1(0x18B9, 8, 1, 0);
+            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 8, 1, 0);
             func_800FDC28(1U);
             break;
         case 4:
@@ -528,7 +528,7 @@ void func_808007C4_chevilmumbo(Actor* arg0, s32 arg1)
             return;
         case 18:
             func_808001F4_chevilmumbo(arg0, 0xD, 0x30, NULL);
-            func_80800354_chevilmumbo(arg0, 0x11E5, 0);
+            func_80800354_chevilmumbo(arg0, ASSET_11E5_DIALOG_MINGY_JONGO_DISGUISE_RUINED, 0);
             return;
         case 12:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80804140_chevilmumbo);
@@ -546,7 +546,7 @@ void func_808007C4_chevilmumbo(Actor* arg0, s32 arg1)
             func_80090734(2, arg0->position);
             sp2C->unk92 = 0;
             func_80800144_chevilmumbo(arg0, 3, 1);
-            func_80800354_chevilmumbo(arg0, 0x11E1, 0);
+            func_80800354_chevilmumbo(arg0, ASSET_11E1_DIALOG_MINGY_JONGO_DEFEAT, 0);
             arg0->unk50 = arg0->rotation[1];
             EVILMUMBO_DATA(arg0)->unkC = 4.5f;
             return;
@@ -894,7 +894,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
             if (func_80101E14(actor, 0.999f)) {
                 actor->unk74_0 = 1;
 
-                func_80800354_chevilmumbo(actor, 0x11DF, 0);
+                func_80800354_chevilmumbo(actor, ASSET_11DF_DIALOG_MINGY_JONGO_DISGUISED_MEET, 0);
                 func_80800144_chevilmumbo(actor, 3, 1);
                 func_808007C4_chevilmumbo(actor, 4);
             }
@@ -927,7 +927,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
 
                     func_808001F4_chevilmumbo(actor, 0xB, 0x20, 0);
 
-                    func_80800354_chevilmumbo(actor, 0x11E2, 0);
+                    func_80800354_chevilmumbo(actor, ASSET_11E2_DIALOG_MINGY_JONGO_RETURN, 0);
 
                     flag_setValueTrue(FLAG3_A33_UNKNOWN);
                 }
@@ -1314,7 +1314,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                 return 0;
             }
 
-            func_80800354_chevilmumbo(actor, 0xCEB, 0);
+            func_80800354_chevilmumbo(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0);
 
             break;
 
@@ -1324,11 +1324,11 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
         case 0x2E:
             switch (((s16 *) &event_data)[0]) {
-                case 0x11DF:
+                case ASSET_11DF_DIALOG_MINGY_JONGO_DISGUISED_MEET:
                     func_808007C4_chevilmumbo(actor, 5);
                     break;
 
-                case 0x11E2:
+                case ASSET_11E2_DIALOG_MINGY_JONGO_RETURN:
                     state->unk92 = 1;
                     func_80800ECC_chevilmumbo(actor, 1);
                     func_80090708(0);
@@ -1336,30 +1336,30 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                     func_808000BC_chevilmumbo(actor);
                     break;
 
-                case 0x11E0:
+                case ASSET_11E0_DIALOG_MINGY_JONGO_REVEAL:
                     actor->unk64_19 = 1;
                     state->unk92 = 1;
                     func_808003DC_chevilmumbo(actor, 6);
                     break;
 
-                case 0x11E1:
+                case ASSET_11E1_DIALOG_MINGY_JONGO_DEFEAT:
                     func_80800144_chevilmumbo(actor, 2, 1);
                     func_808003DC_chevilmumbo(actor, 0);
                     func_808007C4_chevilmumbo(actor, 0x10);
                     func_808001F4_chevilmumbo(actor, 0x11, 0x20, 0);
                     break;
 
-                case 0x11E3:
+                case ASSET_11E3_DIALOG_MINGY_JONGO_NO_ESCAPE:
                     func_800A51C0();
                     func_808003DC_chevilmumbo(actor, 0);
                     func_808000BC_chevilmumbo(actor);
                     break;
 
-                case 0x11E5:
+                case ASSET_11E5_DIALOG_MINGY_JONGO_DISGUISE_RUINED:
                     func_808000BC_chevilmumbo(actor);
                     func_808007C4_chevilmumbo(actor, 0xA);
                     break;
-                case 0xCEB:
+                case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
                     if (((s16 *) &event_data)[1] == 1) {
                         _gcfrontend_entrypoint_11();
                     } else {
@@ -1522,7 +1522,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                     break;
 
                 case 7:
-                    _chexploder_entrypoint_16(exploder, 0x697);
+                    _chexploder_entrypoint_16(exploder, ASSET_697_MODEL_MINGY_JONGO_HEAD);
                     _chexploder_entrypoint_10(exploder, D_8080443C_chevilmumbo);
                     _chexploder_entrypoint_15(exploder, 2, 0.4f);
                     _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);
@@ -1763,7 +1763,7 @@ void func_808035A8_chevilmumbo(Actor* arg0, GraphicsBuffers *arg1)
     arg0->rotation[0] = -arg0->rotation[0];
     func_80101970(arg0);
     modelRender_setDepthMode(2);
-    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x69E));
+    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_69E_MODEL_MINGY_JONGO_SPELL_PART));
     actor_drawWithPreDrawEvent(arg0, arg1);
     arg0->rotation[0] = -arg0->rotation[0];
 }

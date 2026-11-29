@@ -25,14 +25,14 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg);
 
 ActorAnimation D_808010B0_chnastycavemen[7] = {
     {0.0f, 0, 0},
-    {3.1f, 753, 1},
-    {2.4f, 754, 2},
-    {3.3f, 755, 1},
-    {3.5f, 756, 2},
-    {0.66f, 752, 1},
-    {3.5f, 756, 1},
+    {3.1f, ASSET_2F1_ANIM_UNGA_BUNGA_RELIC_GUARD_IDLE, 1},
+    {2.4f, ASSET_2F2_ANIM_UNGA_BUNGA_ALERT, 2},
+    {3.3f, ASSET_2F3_ANIM_UNGA_BUNGA_THROW_OUT, 1},
+    {3.5f, ASSET_2F4_ANIM_UNGA_BUNGA_RELIC_GONE, 2},
+    {0.66f, ASSET_2F0_ANIM_UNGA_BUNGA_RUN, 1},
+    {3.5f, ASSET_2F4_ANIM_UNGA_BUNGA_RELIC_GONE, 1},
 };
-ActorData D_808010E8_chnastycavemen = {478, 474, 0x7EE, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
+ActorData D_808010E8_chnastycavemen = {478, 474, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
     func_80800B10_chnastycavemen, 0, 0, 0.0f, 0, 0, {{4, 1056}}, NULL, NULL, 0x58,
     0, NULL, actor_new, {{-31744, 21522}}, func_808009BC_chnastycavemen, NULL};
 s16 D_80801130_chnastycavemen[4] = {19, 1462, 0, 0};
@@ -44,8 +44,8 @@ f32 D_80801164_chnastycavemen[4] = {0.6f, 0.74f, 0.88f, -1.0f};
 s16 D_80801174_chnastycavemen[4] = {19, 1047, 0, 0};
 f32 D_8080117C_chnastycavemen[4] = {0.2385f, 0.358f, 0.3946f, -1.0f};
 s16 D_8080118C_chnastycavemen[4] = {19, 1047, 0, 0};
-ActorAnimation D_80801194_chnastycavemen[5] = {{0.0f, 0, 0}, {3.7f, 757, 0}, {3.7f, 757, 0}, {0.6333333f, 758, 0}, {3.7f, 757, 0}};
-ActorData D_808011BC_chnastycavemen = {344, 475, 0x7EE, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
+ActorAnimation D_80801194_chnastycavemen[5] = {{0.0f, 0, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}, {0.6333333f, ASSET_2F6_ANIM_UNGA_BUNGA_WALK, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}};
+ActorData D_808011BC_chnastycavemen = {344, 475, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
     func_80800E68_chnastycavemen, 0xBB8, 0, 1.0f, 0, 0, {{4, 32}}, func_8080103C_chnastycavemen,
     NULL, 0, 0, NULL, actor_new, {{-32768, 17426}}, func_80800E90_chnastycavemen,
     NULL};
@@ -156,21 +156,21 @@ void func_80800268_chnastycavemen(Actor* arg0, s32 arg1, s32 arg2)
 
         case 4:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801130_chnastycavemen);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EE, 8, arg0->position, 0x96);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EE_DIALOG_UNGA_BUNGA_RELIC_GONE, 8, arg0->position, 0x96);
             break;
 
         case 3:
             if (activePlayer_getTransformation() == TRANSFORM_B_KAZOOIE)
             {
-                textId = 0x1805;
+                textId = ASSET_1805_DIALOG_UNGA_BUNGA_GET_OUT_AS_KAZOOIE;
             }
             else if (func_80800060_chnastycavemen())
             {
-                textId = 0x17DB;
+                textId = ASSET_17DB_DIALOG_UNGA_BUNGA_THROW_OUT_RELIC;
             }
             else
             {
-                textId = 0x17DA;
+                textId = ASSET_17DA_DIALOG_UNGA_BUNGA_THROW_OUT;
             }
             _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0x6C, arg0->position, 0x96);
             break;
@@ -397,15 +397,15 @@ void func_80800BE0_chnastycavemen(Actor* arg0)
             {
                 if (func_80800060_chnastycavemen())
                 {
-                    textId = 0x17EF;
+                    textId = ASSET_17EF_DIALOG_UNGA_BUNGA_STOP_RELIC_THEFT;
                 }
                 else if (func_8008FF6C() == 0xF)
                 {
-                    textId = 0x17F0;
+                    textId = ASSET_17F0_DIALOG_UNGA_BUNGA_REFUSE_SILLY_SHOES;
                 }
                 else
                 {
-                    textId = 0x17F1;
+                    textId = ASSET_17F1_DIALOG_UNGA_BUNGA_LET_IN;
                 }
                 _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0xA, arg0->position, 0x96);
                 func_80102424(arg0, 2);
@@ -434,15 +434,15 @@ void func_80800BE0_chnastycavemen(Actor* arg0)
                 msgId = 0;
                 if (func_80800060_chnastycavemen())
                 {
-                    msgId = 0x17EF;
+                    msgId = ASSET_17EF_DIALOG_UNGA_BUNGA_STOP_RELIC_THEFT;
                 }
                 else if (func_8008FF6C() == 0xF)
                 {
-                    msgId = 0x17F0;
+                    msgId = ASSET_17F0_DIALOG_UNGA_BUNGA_REFUSE_SILLY_SHOES;
                 }
                 else if (_subaddiedialog_entrypoint_5(arg0->position, 400, 0x2D, 0))
                 {
-                    msgId = 0x1804;
+                    msgId = ASSET_1804_DIALOG_UNGA_BUNGA_TALK;
                 }
                 if (msgId)
                 {
@@ -486,7 +486,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
             break;
         case 0x2E:
             dialog_id = ((s16 *) &msg_arg)[0];
-            if (dialog_id == 0x17EF || dialog_id == 0x17F0) {
+            if (dialog_id == ASSET_17EF_DIALOG_UNGA_BUNGA_STOP_RELIC_THEFT || dialog_id == ASSET_17F0_DIALOG_UNGA_BUNGA_REFUSE_SILLY_SHOES) {
                 func_8080010C_chnastycavemen(actor);
             } else {
                 func_80090708(2);

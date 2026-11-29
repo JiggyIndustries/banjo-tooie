@@ -15,7 +15,7 @@ void sccustom_banjo_entrypoint_0(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y
     s32 coords[2];
     s32 current;
 
-    sprite = asset_load(0xB4D);
+    sprite = asset_load(ASSET_B4D_SPRITE_HUD_HEALTH);
     width = _scinfobar_entrypoint_11(id);
     scale = _scinfobar_entrypoint_18(id);
     current = _scinfobar_entrypoint_19(id);
@@ -72,7 +72,7 @@ void sccustom_banjo_entrypoint_1(GraphicsBuffers* gfx, Infobar *id, s32 x, s32 y
     s32 coords[2];
     s32 filled;
 
-    sprite = asset_load(0x9DA);
+    sprite = asset_load(ASSET_9DA_SPRITE_WATER_DROP);
     width = _scinfobar_entrypoint_11(id);
     scale = _scinfobar_entrypoint_18(id);
     filled = func_800CF6B0();

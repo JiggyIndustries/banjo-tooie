@@ -8,8 +8,8 @@ void func_80800144_chmole_maya(Actor *arg0);
 void func_8080014C_chmole_maya(Actor* actor);
 s32 func_80800180_chmole_maya(Actor* actor, s32 eventId, s32 arg2);
 
-MoveData D_808001E0_chmole_maya[3] = {{1, 0xD44, 3394, 0xD43, 20, 0xFF, 0x23, 0xE, 0}, {1, 0xD47, 3397, 0xD46, 21, 0xFF,
-    0x1E, 0xF, 0}, {1, 0xD4A, 3400, 0xD49, 22, 0xFF, 0x19, 0x10, 0}};
+MoveData D_808001E0_chmole_maya[3] = {{1, ASSET_D44_DIALOG_JAMJARS_GRIP_GRAB_NOT_ENOUGH_NOTES, ASSET_D42_DIALOG_JAMJARS_GRIP_GRAB_LEARN, ASSET_D43_DIALOG_JAMJARS_GRIP_GRAB_REFRESHER, 20, 0xFF, 0x23, 0xE, 0}, {1, ASSET_D47_DIALOG_JAMJARS_BREEGULL_BLASTER_NOT_ENOUGH_NOTES, ASSET_D45_DIALOG_JAMJARS_BREEGULL_BLASTER_LEARN, ASSET_D46_DIALOG_JAMJARS_BREEGULL_BLASTER_REFRESHER, 21, 0xFF,
+    0x1E, 0xF, 0}, {1, ASSET_D4A_DIALOG_JAMJARS_EGG_AIM_NOT_ENOUGH_NOTES, ASSET_D48_DIALOG_JAMJARS_EGG_AIM_LEARN, ASSET_D49_DIALOG_JAMJARS_EGG_AIM_REFRESHER, 22, 0xFF, 0x19, 0x10, 0}};
 ActorData D_80800210_chmole_maya = {746, 423, 0, 1, NULL, func_80800090_chmole_maya, NULL, func_8010A730, 0x1F4, 0,
     0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_80800024_chmole_maya, actor_new,
     {{-32768, 8706}}, func_80800000_chmole_maya, NULL};
@@ -45,7 +45,7 @@ void func_808000C0_chmole_maya(Actor* actor)
     {
         actor->unk7C_14 = 0;
         flag_setValueTrue(FLAG_506_JAMJARS_CUTSCENE);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0xDBFU, 0xCU, actor->position, 0x6FU);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_DBF_DIALOG_JAMJARS_MT_CALL_OVER, 0xCU, actor->position, 0x6FU);
         _capod_entrypoint_13(actor->unk0, NULL, 0xBU, 0x20U);
     }
 }

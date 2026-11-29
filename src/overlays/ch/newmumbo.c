@@ -34,25 +34,25 @@ f32 D_80801A00_chnewmumbo[3] = {0.0f, 67.0f, -4.4e+02f};
 f32 D_80801A0C_chnewmumbo[3] = {0.0f, -68.0f, -1e+02f};
 ActorAnimation D_80801A18_chnewmumbo[20] = {
     {0.0f, 0, 0},
-    {3.0f, 431, 1},
-    {3.0f, 431, 1},
-    {6.833f, 769, 1},
-    {6.03f, 181, 1},
-    {3.0f, 431, 1},
-    {4.0f, 432, 2},
-    {1.5f, 433, 2},
-    {3.83f, 434, 1},
-    {3.11f, 253, 2},
-    {6.833f, 769, 1},
-    {6.833f, 769, 1},
-    {6.833f, 769, 1},
-    {1.4f, 435, 2},
-    {3.0f, 431, 1},
-    {3.0f, 431, 1},
-    {3.0f, 431, 1},
-    {3.96f, 206, 2},
-    {1.8f, 207, 514},
-    {6.03f, 181, 1},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {6.833f, ASSET_301_ANIM_MUMBO_IDLE_2, 1},
+    {6.03f, ASSET_B5_ANIM_BSMUMSTILL_IDLE, 1},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {4.0f, ASSET_1B0_ANIM_MUMBO_WAKE, 2},
+    {1.5f, ASSET_1B1_ANIM_MUMBO_TALK_ENTER, 2},
+    {3.83f, ASSET_1B2_ANIM_MUMBO_TALK, 1},
+    {3.11f, ASSET_FD_ANIM_MUMBO_RETURN, 2},
+    {6.833f, ASSET_301_ANIM_MUMBO_IDLE_2, 1},
+    {6.833f, ASSET_301_ANIM_MUMBO_IDLE_2, 1},
+    {6.833f, ASSET_301_ANIM_MUMBO_IDLE_2, 1},
+    {1.4f, ASSET_1B3_ANIM_MUMBO_TAKE_GLOWBO, 2},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {3.0f, ASSET_1AF_ANIM_MUMBO_SLEEP, 1},
+    {3.96f, ASSET_CE_ANIM_MUMBO_UNKNOWN, 2},
+    {1.8f, ASSET_CF_ANIM_MUMBO_UNKNOWN, 514},
+    {6.03f, ASSET_B5_ANIM_BSMUMSTILL_IDLE, 1},
 };
 f32 D_80801AB8_chnewmumbo[4] = {305.0f, 235.0f, 235.0f, 135.0f};
 f32 D_80801AC8_chnewmumbo[3] = {0.0f, 0.0f, -4e+02f};
@@ -173,21 +173,21 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			arg0->unk74_0 = 1;
 			if (flag_getAndSetValue(FLAG_07D_DIALOG_MUMBO, 1) == 0)
 			{
-				func_808000DC_chnewmumbo(arg0, 0x11D6U, 7U);
+				func_808000DC_chnewmumbo(arg0, ASSET_11D6_DIALOG_MUMBO_MEET, 7U);
 			}
 			else
 			{
-				func_808000DC_chnewmumbo(arg0, 0x11E4U, 7U);
+				func_808000DC_chnewmumbo(arg0, ASSET_11E4_DIALOG_MUMBO_RETURN, 7U);
 			}
 			_suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1U), 60.0f, 0.0f);
 			return;
 		case 8:
 			if (inventory_getValue(ITEM_48_GLOWBO) > 0)
 			{
-				func_808000DC_chnewmumbo(arg0, 0x11D7U, 0x46U);
+				func_808000DC_chnewmumbo(arg0, ASSET_11D7_DIALOG_MUMBO_HAS_GLOWBO, 0x46U);
 				return;
 			}
-			func_808000DC_chnewmumbo(arg0, 0x11DAU, 7U);
+			func_808000DC_chnewmumbo(arg0, ASSET_11DA_DIALOG_MUMBO_NO_GLOWBO, 7U);
 			return;
 		case 18:
 			temp_v1->unk1 = 0;
@@ -205,7 +205,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			if (flag_getAndSetValue(FLAG_429_DIALOG_MUMBO_USED, 1) == 0)
 			{
 				func_80800000_chnewmumbo(arg0, 5, 1);
-				func_808000DC_chnewmumbo(arg0, 0x11E6U, 0xFU);
+				func_808000DC_chnewmumbo(arg0, ASSET_11E6_DIALOG_MUMBO_USED, 0xFU);
 				return;
 			}
 			break;
@@ -238,7 +238,7 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 				{
 					func_8080073C_chnewmumbo(arg0, 1);
 					func_80800000_chnewmumbo(arg0, 2, 1U);
-					func_808000DC_chnewmumbo(arg0, 0x11DBU, 0x4EU);
+					func_808000DC_chnewmumbo(arg0, ASSET_11DB_DIALOG_MUMBO_HELP_AGAIN, 0x4EU);
 				}
 				else
 				{
@@ -249,7 +249,7 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 				break;
 			case 4:                                     /* switch 2 */
 				func_80800000_chnewmumbo(arg0, 2, 1U);
-				func_808000DC_chnewmumbo(arg0, 0x11DBU, 0x4EU);
+				func_808000DC_chnewmumbo(arg0, ASSET_11DB_DIALOG_MUMBO_HELP_AGAIN, 0x4EU);
 				break;
 			}
 			break;
@@ -430,7 +430,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
                         _subaddiedialog_entrypoint_6(actor->position, (s32) actor->rotation[1],
                                                      750, 90, 6)) {
                         func_80800000_chnewmumbo(actor, 2, 1);
-                        func_808000DC_chnewmumbo(actor, 0x11EB, 0xF);
+                        func_808000DC_chnewmumbo(actor, ASSET_11EB_DIALOG_MUMBO_REFUSE_SPLIT_UP, 0xF);
                     }
             }
             break;
@@ -503,7 +503,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
                     case 0x200:
                     case 0x400:
                         func_808007B0_chnewmumbo(actor);
-                        func_808000DC_chnewmumbo(actor, 0x11EB, 0xF);
+                        func_808000DC_chnewmumbo(actor, ASSET_11EB_DIALOG_MUMBO_REFUSE_SPLIT_UP, 0xF);
                         func_80800264_chnewmumbo(actor, 0xB);
                         return;
                     default:
@@ -689,7 +689,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
                         _subaddiedialog_entrypoint_6(actor->position, (s32) actor->rotation[1],
                                                      750, 90, 6)) {
                         func_80800000_chnewmumbo(actor, 2, 1);
-                        func_808000DC_chnewmumbo(actor, 0x11EB, 0xF);
+                        func_808000DC_chnewmumbo(actor, ASSET_11EB_DIALOG_MUMBO_REFUSE_SPLIT_UP, 0xF);
                     }
             }
     }
@@ -699,7 +699,7 @@ f32 D_80801AE0_chnewmumbo[4] = {0.4798f, 0.52f, 0.56f, -1.0f};
 f32 D_80801AF0_chnewmumbo[3] = {0.2805f, 0.46f, -1.0f};
 f32 D_80801AFC_chnewmumbo[3] = {-65.0f, 5e+01f, -544.0f};
 f32 D_80801B08_chnewmumbo[3] = {65.0f, 7e+01f, -4.1e+02f};
-ActorData D_80801B14_chnewmumbo = {549, 400, 0x665, 1, D_80801A18_chnewmumbo, func_8080092C_chnewmumbo, func_80105834,
+ActorData D_80801B14_chnewmumbo = {549, 400, ASSET_665_MODEL_MUMBO, 1, D_80801A18_chnewmumbo, func_8080092C_chnewmumbo, func_80105834,
     func_808007FC_chnewmumbo, 0, 0, 0.0f, 0, 0, {{8200, 356}}, func_8080172C_chnewmumbo,
     NULL, 0x28, 0, func_80801760_chnewmumbo, actor_new, {{-32768, 2}}, func_808004E8_chnewmumbo,
     NULL};
@@ -712,31 +712,31 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 	arg0->unk74_30 = 0;
 	switch (arg1)
 	{
-	case 0x11D7:
+	case ASSET_11D7_DIALOG_MUMBO_HAS_GLOWBO:
 		if (arg2 > 0)
 		{
-			func_808000DC_chnewmumbo(arg0, 0x11D8U, 7U);
+			func_808000DC_chnewmumbo(arg0, ASSET_11D8_DIALOG_MUMBO_GLOWBO_ACCEPTED, 7U);
 			return;
 		}
-		func_808000DC_chnewmumbo(arg0, 0x11D9U, 7U);
+		func_808000DC_chnewmumbo(arg0, ASSET_11D9_DIALOG_MUMBO_GLOWBO_DECLINED, 7U);
 		return;
-	case 0x11D9:                                    /* switch 1 */
+	case ASSET_11D9_DIALOG_MUMBO_GLOWBO_DECLINED:                                    /* switch 1 */
 		ml_vec3f_copy(NEWMUMBO_DATA(arg0)->unk0, arg0->position);
 		func_808007B0_chnewmumbo(arg0);
 		func_80800264_chnewmumbo(arg0, 0xA);
 		return;
-	case 0x11DA:                                    /* switch 1 */
+	case ASSET_11DA_DIALOG_MUMBO_NO_GLOWBO:                                    /* switch 1 */
 		ml_vec3f_copy(NEWMUMBO_DATA(arg0)->unk0, arg0->position);
 		func_808007B0_chnewmumbo(arg0);
 		func_80800264_chnewmumbo(arg0, 0xA);
 		return;
-	case 0x11D8:                                    /* switch 1 */
+	case ASSET_11D8_DIALOG_MUMBO_GLOWBO_ACCEPTED:                                    /* switch 1 */
 		temp_v0->unk3 = 1;
 		return;
-	case 0x11EB:                                    /* switch 1 */
+	case ASSET_11EB_DIALOG_MUMBO_REFUSE_SPLIT_UP:                                    /* switch 1 */
 		func_8080009C_chnewmumbo(arg0);
 		return;
-	case 0x11DB:
+	case ASSET_11DB_DIALOG_MUMBO_HELP_AGAIN:
 		switch (arg0->unk70_10)
 		{
 		case 4:
@@ -745,7 +745,7 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 				func_80800878_chnewmumbo(arg0);
 				return;
 			}
-			func_808000DC_chnewmumbo(arg0, 0x11EAU, 0xFU);
+			func_808000DC_chnewmumbo(arg0, ASSET_11EA_DIALOG_MUMBO_HELP_AGAIN_DECLINED, 0xFU);
 			return;
 		case 3:
 
@@ -759,9 +759,9 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 		default:
 			return;
 		}
-		func_808000DC_chnewmumbo(arg0, 0x11EAU, 0xFU);
+		func_808000DC_chnewmumbo(arg0, ASSET_11EA_DIALOG_MUMBO_HELP_AGAIN_DECLINED, 0xFU);
 		return;
-	case 0x11EA:
+	case ASSET_11EA_DIALOG_MUMBO_HELP_AGAIN_DECLINED:
 		switch (arg0->unk70_10)
 		{
 		case 3:
@@ -775,7 +775,7 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 			return;
 		}
 		break;
-	case 0x11E6:
+	case ASSET_11E6_DIALOG_MUMBO_USED:
 		func_8080009C_chnewmumbo(arg0);
 		break;
 	}

@@ -24,12 +24,12 @@ void func_80800018_chklungodoors(Actor* arg0);
 s32 func_80800300_chklungodoors(Actor* arg0, s32 msg, s32 arg2);
 
 /* SM and IoH digger tunnels, CK gatehouse (force field) */
-KlungoDoorInfo D_80800490_chklungodoors[3] = {{321, 500, 1.5f, 0x7AE, 0x7AE, 0x318, 0, 2}, {347, 500, 1.25f, 0x7AE, 0x7AE, 0x319,
-    0, 2}, {350, 350, 1.0f, 0x94D, 0x94C, 0x31A, 1, 0xB}};
-ActorData D_808004C0_chklungodoors = {172, 1055, 0x7AE, 4, NULL, func_80800234_chklungodoors, func_80105834, actor_draw,
+KlungoDoorInfo D_80800490_chklungodoors[3] = {{321, 500, 1.5f, ASSET_7AE_MODEL_KLUNGO_FIGHT_DOOR, ASSET_7AE_MODEL_KLUNGO_FIGHT_DOOR, 0x318, 0, 2}, {347, 500, 1.25f, ASSET_7AE_MODEL_KLUNGO_FIGHT_DOOR, ASSET_7AE_MODEL_KLUNGO_FIGHT_DOOR, 0x319,
+    0, 2}, {350, 350, 1.0f, ASSET_94D_MODEL_CK_GATEHOUSE_FORCE_FIELD_2, ASSET_94C_MODEL_CK_GATEHOUSE_FORCE_FIELD_1, 0x31A, 1, 0xB}};
+ActorData D_808004C0_chklungodoors = {172, 1055, ASSET_7AE_MODEL_KLUNGO_FIGHT_DOOR, 4, NULL, func_80800234_chklungodoors, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800018_chklungodoors,
     actor_new, {{-32760, 11266}}, func_80800300_chklungodoors, NULL};
-ActorData D_80800508_chklungodoors = {172, 1056, 0x7AE, 1, NULL, func_80800234_chklungodoors, func_80105834, actor_draw,
+ActorData D_80800508_chklungodoors = {172, 1056, ASSET_7AE_MODEL_KLUNGO_FIGHT_DOOR, 1, NULL, func_80800234_chklungodoors, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800018_chklungodoors,
     actor_new, {{-32760, 11266}}, func_80800300_chklungodoors, NULL};
 s16 D_80800550_chklungodoors[16] = {19, 1463, 1, 200, 2000, 10, 358, 22, 32000, 0, 0, 0, 0, 0, 0, 0};

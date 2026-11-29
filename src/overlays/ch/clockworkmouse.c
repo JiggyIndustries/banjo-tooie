@@ -18,29 +18,29 @@ s16 D_80803964_chclockworkmouse[10] = {19, 1023, 13, 204, 230, 25, 16000, 18000,
 s16 D_80803978_chclockworkmouse[6] = {19, 1028, 22, 20000, 0, 0};
 ActorAnimation D_80803984_chclockworkmouse[24] = {
     {0.0f, 0, 0},
-    {6.0f, 128, 1},
-    {6.0f, 128, 1},
-    {6.0f, 128, 1},
-    {6.0f, 128, 1},
-    {0.4f, 125, 1},
-    {0.4f, 125, 1},
-    {0.4f, 125, 1},
-    {0.4f, 125, 1},
-    {1.0f, 137, 1},
-    {2.0f, 138, 66},
-    {1.0f, 133, 1},
-    {1.0f, 137, 1},
-    {2.0f, 138, 66},
-    {1.0f, 133, 1},
-    {1.0f, 133, 1},
-    {0.4f, 125, 1},
-    {6.0f, 128, 1},
-    {0.4f, 125, 1},
-    {0.4f, 125, 1},
-    {0.4f, 125, 1},
-    {1.0f, 137, 1},
-    {2.0f, 138, 66},
-    {6.0f, 128, 1},
+    {6.0f, ASSET_80_ANIM_CANARY_MARY_IDLE, 1},
+    {6.0f, ASSET_80_ANIM_CANARY_MARY_IDLE, 1},
+    {6.0f, ASSET_80_ANIM_CANARY_MARY_IDLE, 1},
+    {6.0f, ASSET_80_ANIM_CANARY_MARY_IDLE, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {1.0f, ASSET_89_ANIM_CANARY_MARY_FALL, 1},
+    {2.0f, ASSET_8A_ANIM_CANARY_MARY_LAND, 66},
+    {1.0f, ASSET_85_ANIM_CANARY_MARY_TURN, 1},
+    {1.0f, ASSET_89_ANIM_CANARY_MARY_FALL, 1},
+    {2.0f, ASSET_8A_ANIM_CANARY_MARY_LAND, 66},
+    {1.0f, ASSET_85_ANIM_CANARY_MARY_TURN, 1},
+    {1.0f, ASSET_85_ANIM_CANARY_MARY_TURN, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {6.0f, ASSET_80_ANIM_CANARY_MARY_IDLE, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {0.4f, ASSET_7D_ANIM_CANARY_MARY_MOVE, 1},
+    {1.0f, ASSET_89_ANIM_CANARY_MARY_FALL, 1},
+    {2.0f, ASSET_8A_ANIM_CANARY_MARY_LAND, 66},
+    {6.0f, ASSET_80_ANIM_CANARY_MARY_IDLE, 1},
 };
 Unk80803CD8 D_80803A44_chclockworkmouse[9] = {
     {{15.0f, -25.0f, 0.0f}, 700.0f, 0, 0},
@@ -473,7 +473,7 @@ void func_80800D14_chclockworkmouse(Actor* actor, s32 arg1) {
         func_800F4CC0(character_getActiveIndex());
         break;
     case 23:
-        func_80103140(actor, 0x8A0, actor->unk0->unk16);
+        func_80103140(actor, ASSET_8A0_MODEL_CLOCKWORK_MOUSE_1, actor->unk0->unk16);
         break;
     }
     func_80102424(actor, arg1);
@@ -733,7 +733,7 @@ void func_80801588_chclockworkmouse(Actor* actor) {
     }
 }
 
-ActorData D_80803E48_chclockworkmouse = {344, 369, 0x8A0, 17, NULL, func_80801588_chclockworkmouse, func_80801588_chclockworkmouse,
+ActorData D_80803E48_chclockworkmouse = {344, 369, ASSET_8A0_MODEL_CLOCKWORK_MOUSE_1, 17, NULL, func_80801588_chclockworkmouse, func_80801588_chclockworkmouse,
     func_80801CFC_chclockworkmouse, 0x5DC, 0, 0.0f, 0, 0, {{8, 36}}, func_80801848_chclockworkmouse,
     NULL, 0x120, 0, func_808018BC_chclockworkmouse, actor_new, {{-32768, 2}},
     func_80801BF0_chclockworkmouse, NULL};
@@ -743,7 +743,7 @@ f32 D_80803EB0_chclockworkmouse[3] = {0.0f, 0.5f, -1.0f};
 f32 D_80803EBC_chclockworkmouse[5] = {0.65f, 0.75f, 0.8f, 0.85f, -1.0f};
 f32 D_80803ED0_chclockworkmouse[4] = {140.0f, 217.0f, 217.0f, 0.0f};
 f32 D_80803EE0_chclockworkmouse[4] = {217.0f, 217.0f, 217.0f, 108.5f};
-ActorData D_80803EF0_chclockworkmouse = {344, 899, 0x67B, 17, D_80803984_chclockworkmouse, func_80802CC8_chclockworkmouse,
+ActorData D_80803EF0_chclockworkmouse = {344, 899, ASSET_67B_MODEL_CANARY_MARY, 17, D_80803984_chclockworkmouse, func_80802CC8_chclockworkmouse,
     func_80802CC8_chclockworkmouse, func_8080364C_chclockworkmouse, 0x9C4, 0x2710,
     0.0f, 0, 0, {{136, 1380}}, func_80802170_chclockworkmouse, NULL, 0x10, 0, func_80801FC8_chclockworkmouse,
     actor_new, {{-31744, 2}}, func_808032F8_chclockworkmouse, NULL};
@@ -772,13 +772,13 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
     sp24->unkFA = 0;
     sp24->unk4 = 0.0f;
     if ((collectable_isSpawned(CHEATO_PAGE_4_GGM_CANARY_MARY, TYPE_4_CHEATO) == 0) || (collectable_isSpawned(CHEATO_PAGE_16_CCL_CANARY_MARY, TYPE_4_CHEATO) != 0)) {
-        func_80103140(actor, 0x8A1, actor->unk0->unk16);
+        func_80103140(actor, ASSET_8A1_MODEL_CLOCKWORK_MOUSE_2, actor->unk0->unk16);
         return;
     }
     switch (func_80800000_chclockworkmouse()) {
     case 0:
         if (flag_getValue(FLAG_504_CCL_CANARY_MARY_ARRIVED) == 0) {
-            func_80103140(actor, 0x8A1, actor->unk0->unk16);
+            func_80103140(actor, ASSET_8A1_MODEL_CLOCKWORK_MOUSE_2, actor->unk0->unk16);
         }
         break;
     case 1:
@@ -798,7 +798,7 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
         }
         ml_vec3s_to_vec3f(&sp24->unk114, prop->position);
         if ((actor->unk64_19) && (func_80800090_chclockworkmouse() == 2)) {
-            func_80103140(actor, 0x8A1, actor->unk0->unk16);
+            func_80103140(actor, ASSET_8A1_MODEL_CLOCKWORK_MOUSE_2, actor->unk0->unk16);
         }
         break;
     }
@@ -855,10 +855,10 @@ s32 func_80801BF0_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
         sp18 = 0;
         switch (arg2) {
         case 23:
-            sp18 = 0x142B;
+            sp18 = ASSET_142B_DIALOG_CANARY_MARY_CCL_PAGE_RACE_OFFER;
             break;
         case 25:
-            sp18 = 0x142F;
+            sp18 = ASSET_142F_DIALOG_CANARY_MARY_CCL_GOODBYE;
             break;
         }
         if (sp18 != 0) {
@@ -883,7 +883,7 @@ void func_80801CFC_chclockworkmouse(Actor* actor, GraphicsBuffers *arg1) {
 
     actor_drawWithPreDrawEvent(actor, arg1);
     if (actor->unk7C_12) {
-        imageStruct = asset_load(ASSET_9E2_GOLD_SPARKLE);
+        imageStruct = asset_load(ASSET_9E2_SPRITE_GOLD_SPARKLE);
         temp_s4 = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
         func_800E2588(2);
         func_800E2594(arg1, imageStruct);
@@ -1037,7 +1037,7 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         break;
     case 5:
         func_808008DC_chclockworkmouse(sp2C, 4, 5, sp2C->unk0);
-        func_80801B44_chclockworkmouse(actor, 0xCEC, 3);
+        func_80801B44_chclockworkmouse(actor, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 3);
         func_801058C4(actor, sp28->unkC.shorts[0], CLOCKWORK_DATA(actor)->unkC, 0);
         break;
     case 6:
@@ -1074,9 +1074,9 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         break;
     case 16:
         if (collectable_isSpawned(JIGGY_4A_CCL_CANARY_MARY, TYPE_1_JIGGY) != 0) {
-            sp24 = 0x142D;
+            sp24 = ASSET_142D_DIALOG_CANARY_MARY_CCL_PAGE_RACE_TOO_SLOW;
         } else {
-            sp24 = 0x1429;
+            sp24 = ASSET_1429_DIALOG_CANARY_MARY_CCL_JIGGY_RACE_TOO_SLOW;
         }
         func_8080079C_chclockworkmouse(sp2C, actor, 3, 1);
         func_80801B44_chclockworkmouse(actor, sp24, 3);
@@ -1092,16 +1092,16 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         switch (temp_v0) {                          /* switch 2; irregular */
         case 1:                                     /* switch 2 */
             if (collectable_isSpawned(JIGGY_4A_CCL_CANARY_MARY, TYPE_1_JIGGY) != 0) {
-                sp20 = 0x142C;
+                sp20 = ASSET_142C_DIALOG_CANARY_MARY_CCL_WINS_PAGE_RACE;
             } else {
-                sp20 = 0x1428;
+                sp20 = ASSET_1428_DIALOG_CANARY_MARY_CCL_WINS_JIGGY_RACE;
             }
             break;
         case 2:                                     /* switch 2 */
             if (collectable_isSpawned(JIGGY_4A_CCL_CANARY_MARY, TYPE_1_JIGGY) != 0) {
-                sp20 = 0x142E;
+                sp20 = ASSET_142E_DIALOG_CANARY_MARY_CCL_PLAYER_WINS_PAGE_RACE;
             } else {
-                sp20 = 0x142A;
+                sp20 = ASSET_142A_DIALOG_CANARY_MARY_CCL_PLAYER_WINS_JIGGY_RACE;
             }
             break;
         }
@@ -1319,14 +1319,14 @@ void func_80802CC8_chclockworkmouse(Actor* arg0) {
         } else if (!(arg0->unk74_30) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (_subaddiedialog_entrypoint_3(arg0->position, arg0->rotation[1], 0xC8, 0x46, 6) != 0)) {
             flag_setValueTrue(FLAG_42B_DIALOG_CCL_CANARY_MARY);
             func_8080079C_chclockworkmouse(sp34, arg0, 2, 0);
-            func_80801B44_chclockworkmouse(arg0, 0x1426, 0xB);
+            func_80801B44_chclockworkmouse(arg0, ASSET_1426_DIALOG_CANARY_MARY_CCL_MEET, 0xB);
         }
         break;
     case 2:
         func_80802BCC_chclockworkmouse(arg0);
         func_80802A48_chclockworkmouse(arg0);
         if (!arg0->unk74_30 && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (_subaddiedialog_entrypoint_6(arg0->position, arg0->rotation[1], 0xC8, 0x46, 6) != 0)) {
-            func_80801B44_chclockworkmouse(arg0, arg0->unk64_19 ? 0x1436 : 0x1427 , 0xB);
+            func_80801B44_chclockworkmouse(arg0, arg0->unk64_19 ? ASSET_1436_DIALOG_CANARY_MARY_CCL_PAGE_RACE_REMINDER : ASSET_1427_DIALOG_CANARY_MARY_CCL_RACE_REMINDER , 0xB);
         }
         break;
     case 5:

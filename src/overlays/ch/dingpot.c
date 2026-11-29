@@ -10,14 +10,14 @@ void func_8080000C_chdingpot(Actor* arg0);
 s32 func_8080021C_chdingpot(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808004B0_chdingpot[5] = {
-    {1, 3305, 1, 0},
-    {0x601, 3306, 2, 0},
-    {512, 3336, 1, 0},
-    {0x400, 3337, 1, 0},
-    {0xFFFEDFFF, 4623, 3, 0},
+    {1, ASSET_CE9_DIALOG_DINGPOT_MEET, 1, 0},
+    {0x601, ASSET_CEA_DIALOG_DINGPOT_RETURN, 2, 0},
+    {512, ASSET_D08_DIALOG_DINGPOT_MEET_AS_BANJO, 1, 0},
+    {0x400, ASSET_D09_DIALOG_DINGPOT_MEET_AS_KAZOOIE, 1, 0},
+    {0xFFFEDFFF, ASSET_120F_DIALOG_NPC_REFUSE_STRANGER, 3, 0},
 };
-ActorAnimation D_808004D8_chdingpot[5] = {{0.0f, 0, 0}, {6.4f, 688, 1}, {6.4f, 688, 1}, {3.4f, 689, 2}, {1.0f, 690, 2}};
-ActorData D_80800500_chdingpot = {815, 977, 0x7A7, 1, D_808004D8_chdingpot, func_80800040_chdingpot, func_80105834,
+ActorAnimation D_808004D8_chdingpot[5] = {{0.0f, 0, 0}, {6.4f, ASSET_2B0_ANIM_DINGPOT_IDLE, 1}, {6.4f, ASSET_2B0_ANIM_DINGPOT_IDLE, 1}, {3.4f, ASSET_2B1_ANIM_DINGPOT_PLAYER_INSIDE, 2}, {1.0f, ASSET_2B2_ANIM_DINGPOT_LAUNCH, 2}};
+ActorData D_80800500_chdingpot = {815, 977, ASSET_7A7_MODEL_DINGPOT, 1, D_808004D8_chdingpot, func_80800040_chdingpot, func_80105834,
     actor_draw, 0x9C4, 0, 4.0f, 0, 0, {{0, 2312}}, NULL, NULL, 0, 0, func_8080000C_chdingpot,
     actor_new, {{-32768, 1026}}, func_8080021C_chdingpot, NULL};
 f32 D_80800548_chdingpot[8] = {0.571f, 0.608f, 0.645f, 0.685f, 0.716f, 0.75f, 0.791f, -1.0f};

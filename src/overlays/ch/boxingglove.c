@@ -22,11 +22,11 @@ void func_80800168_chboxingglove(Actor* arg0);
 void func_808001CC_chboxingglove(Actor* arg0);
 void func_808002AC_chboxingglove(Actor* arg0);
 
-ActorAnimation D_808006E0_chboxingglove[5] = {{0.0f, 0, 0}, {1.5f, 523, 68}, {1.5f, 523, 68}, {1.5f, 523, 2}, {1.5f, 523, 68}};
-ActorData D_80800708_chboxingglove = {436, 318, 0x776, 1, D_808006E0_chboxingglove, func_80800018_chboxingglove, func_80105834,
+ActorAnimation D_808006E0_chboxingglove[5] = {{0.0f, 0, 0}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 68}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 68}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 2}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 68}};
+ActorData D_80800708_chboxingglove = {436, 318, ASSET_776_MODEL_WW_BOXING_GLOVE, 1, D_808006E0_chboxingglove, func_80800018_chboxingglove, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{769, 36}}, NULL, NULL, 0x40, 0, func_80800168_chboxingglove,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80800750_chboxingglove = {429, 878, 0x629, 1, NULL, func_808001CC_chboxingglove, func_80105834, actor_draw,
+ActorData D_80800750_chboxingglove = {429, 878, ASSET_629_MODEL_MOLEHILL, 1, NULL, func_808001CC_chboxingglove, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_808002AC_chboxingglove,
     actor_new, {{-32768, 2}}, NULL, NULL};
 s16 D_80800798_chboxingglove[4] = {19, 1234, 0, 0};

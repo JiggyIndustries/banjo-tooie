@@ -127,7 +127,7 @@ void bsclimb_entrypoint_0(PlayerState* self) {
 		yaw_applyIdeal(self);
 	}
 	ability_setUsedWithJingle(ABILITY_USED_40_CLIMB);
-	baanim_playForDuration_loopSmooth(self, 0xB2, 2.64f);
+	baanim_playForDuration_loopSmooth(self, ASSET_B2_ANIM_BSCLIMB_IDLE_2, 2.64f);
 	func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
 	func_808000E8_bsclimb(self);
 	self->unk160.word = 1;
@@ -147,13 +147,13 @@ void bsclimb_entrypoint_1(PlayerState* self) {
 	case 0:
 		self->unk16C -= time_getDelta();
 		if (self->unk16C <= 0.0f) {
-			baanim_playForDuration_onceSmooth(self, 0xB1, 2.96f);
+			baanim_playForDuration_onceSmooth(self, ASSET_B1_ANIM_BSCLIMB_IDLE_1, 2.96f);
 			self->unk15C.word = 1;
 		}
 		break;
 	case 1:
 		if (anctrl_isStopped(sp20) != 0) {
-			baanim_playForDuration_loopSmooth(self, 0xB2, 2.64f);
+			baanim_playForDuration_loopSmooth(self, ASSET_B2_ANIM_BSCLIMB_IDLE_2, 2.64f);
 			func_80800258_bsclimb(self, 3.0f, 4.0f);
 			self->unk15C.word = 0;
 		}
@@ -183,7 +183,7 @@ BsScript bsclimb_entrypoint_3(s32 arg0) {
 }
 
 void bsclimb_entrypoint_4(PlayerState* self) {
-	baanim_playForDuration_loopSmooth(self, 0xA, 0.9f);
+	baanim_playForDuration_loopSmooth(self, ASSET_A_ANIM_BSCLIMB_MOVE, 0.9f);
 	func_8008CA4C(self, BAANIM_UPDATE_3_SCALE_VERT);
 	baanim_setDurationRange(self, 0.3f, 1.5f);
 	func_8008C9F0(self, 100.0f, 300.0f, 0.6f, 0.4f);
@@ -237,7 +237,7 @@ BsScript bsclimb_entrypoint_7(s32 arg0) {
 }
 
 void bsclimb_entrypoint_8(PlayerState* self) {
-	baanim_playForDuration_loopSmooth(self, 0xB2, 2.64f);
+	baanim_playForDuration_loopSmooth(self, ASSET_B2_ANIM_BSCLIMB_IDLE_2, 2.64f);
 	func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
 	func_808000E8_bsclimb(self);
 	baphysics_set_type(self, BA_PHYSICS_7_FREEZE);

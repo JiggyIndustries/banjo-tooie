@@ -128,42 +128,42 @@ s16 D_80802DA0_changlerboss[6] = {19, 1506, 24, 2, 0, 0};
 s16 D_80802DAC_changlerboss[8] = {19, 1506, 24, 13, 204, 230, 2, 0};
 ActorAnimation D_80802DBC_changlerboss[31] = {
     {0.0f, 0, 0},
-    {2.7f, 0x3EB, 1},
-    {2.0f, 0x3EC, 2},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 830, 1},
-    {1.5f, 831, 2},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 816, 1},
-    {2.0f, 830, 2},
-    {2.0f, 816, 1},
-    {2.0f, 830, 66},
-    {2.0f, 830, 1},
-    {2.0f, 816, 1},
-    {2.0f, 830, 1},
-    {1.5f, 831, 2},
-    {2.0f, 816, 1},
-    {9.2f, 832, 2},
-    {2.0f, 833, 1},
-    {2.0f, 833, 1},
-    {2.0f, 833, 1},
-    {2.0f, 816, 1},
-    {2.0f, 0x3EC, 2},
-    {2.0f, 816, 1},
+    {2.7f, ASSET_3EB_ANIM_LORD_WOO_FAK_FAK_IDLE, 1},
+    {2.0f, ASSET_3EC_ANIM_LORD_WOO_FAK_FAK_ENTER, 2},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_33E_ANIM_LORD_WOO_FAK_FAK_ATTACK, 1},
+    {1.5f, ASSET_33F_ANIM_LORD_WOO_FAK_FAK_HIT, 2},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_33E_ANIM_LORD_WOO_FAK_FAK_ATTACK, 2},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_33E_ANIM_LORD_WOO_FAK_FAK_ATTACK, 66},
+    {2.0f, ASSET_33E_ANIM_LORD_WOO_FAK_FAK_ATTACK, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_33E_ANIM_LORD_WOO_FAK_FAK_ATTACK, 1},
+    {1.5f, ASSET_33F_ANIM_LORD_WOO_FAK_FAK_HIT, 2},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {9.2f, ASSET_340_ANIM_LORD_WOO_FAK_FAK_DEFEATED, 2},
+    {2.0f, ASSET_341_ANIM_LORD_WOO_FAK_FAK_DEFEATED_IDLE, 1},
+    {2.0f, ASSET_341_ANIM_LORD_WOO_FAK_FAK_DEFEATED_IDLE, 1},
+    {2.0f, ASSET_341_ANIM_LORD_WOO_FAK_FAK_DEFEATED_IDLE, 1},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
+    {2.0f, ASSET_3EC_ANIM_LORD_WOO_FAK_FAK_ENTER, 2},
+    {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
 };
-ActorData D_80802EB4_changlerboss = {2, 1117, 0x7F9, 1, D_80802DBC_changlerboss, func_808002E0_changlerboss, func_80105834,
+ActorData D_80802EB4_changlerboss = {2, 1117, ASSET_7F9_MODEL_LORD_WOO_FAK_FAK, 1, D_80802DBC_changlerboss, func_808002E0_changlerboss, func_80105834,
     func_80800FEC_changlerboss, 0, 0x752F, 0.0f, 0, 0, {{0, 1128}}, NULL, func_80108ED0,
     0x130, 0, func_80800018_changlerboss, actor_new, {{-32543, 1026}}, func_80800B7C_changlerboss,
     NULL};
-ActorData D_80802EFC_changlerboss = {344, 1118, 0x7FB, 1, NULL, func_80802888_changlerboss, func_80105834, actor_draw,
+ActorData D_80802EFC_changlerboss = {344, 1118, ASSET_7FB_MODEL_FLARE, 1, NULL, func_80802888_changlerboss, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, NULL, NULL, 0, 0, func_80802844_changlerboss,
     actor_new, {{-32768, 2}}, func_80802A90_changlerboss, NULL};
 s16 D_80802F44_changlerboss[6] = {19, 1682, 24, 2, 0, 0};
@@ -178,12 +178,12 @@ s16 D_80802F8C_changlerboss[6][3][3] = {
     0x17, -0x1, 0x0,  0x18, -0x1, 0x0,  0x19, -0x1, 0x0,  0x1A, -0x1, 0x0};
 s16 D_80802FF8_changlerboss[8] = {19, 1021, 13, 166, 192, 2, 0, 0};
 s16 D_80803008_changlerboss[38] = {
-    29, 2521, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 43, 384,
+    29, ASSET_9D9_SPRITE_BUBBLE, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 43, 384,
     1152, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0, 0
 };
 s16 D_80803054_changlerboss[6] = {0x4, 0x5, 0x6, 0x7, 0x8, 0x9};
 s16 D_80803060_changlerboss[28] = {
-    29, 2515, 34, 204, 256, 25, 38, 22, 8704, 45, 800, 1000, 21, 0, 192, 14, 20, 80, 43, 320, 448,
+    29, ASSET_9D3_SPRITE_PARTICLE_UNKNOWN, 34, 204, 256, 25, 38, 22, 8704, 45, 800, 1000, 21, 0, 192, 14, 20, 80, 43, 320, 448,
     48, 240, 27, 150, 200, 0, 0
 };
 s32 D_80803098_changlerboss[6] = {0xFF, 0xFF, 0x60, 0x0, 0x0, 0x0};
@@ -245,7 +245,7 @@ void func_80800018_changlerboss(Actor *actor)
         func_808012E0_changlerboss(actor, 4);
         func_800F608C(player, 1);
         func_800F8294(player, data->unkD4.position);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x1028, 0x106,
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1028_DIALOG_LORD_WOO_FAK_FAK_RETRY, 0x106,
                                       actor->position, 0xB4);
         func_808021E4_changlerboss(actor, 0x12, 0x30);
         data->unk12A = 1;
@@ -308,7 +308,7 @@ void func_808002E0_changlerboss(Actor *actor)
                 if (data->unk12E == 0) {
                     data->unk12E = 1;
 
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x103E, 0x144,
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_103E_DIALOG_KAZOOIE_JRL_WOO_FAK_FAK_JIGGY_SPOTTED, 0x144,
                                                   actor->position, 0xB4);
                 }
             }
@@ -337,7 +337,7 @@ void func_808002E0_changlerboss(Actor *actor)
             if (anim_done) {
                 func_808012E0_changlerboss(actor, 4);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1027, 0x106,
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1027_DIALOG_LORD_WOO_FAK_FAK_MEET, 0x106,
                                               actor->position, 0xB4);
 
                 func_808021E4_changlerboss(actor, 0xA, 0x30);
@@ -400,7 +400,7 @@ void func_808002E0_changlerboss(Actor *actor)
                         func_808012E0_changlerboss(actor, 0xB);
                         break;
                     case 5:
-                        _subaddiedialog_entrypoint_11(actor->unk0, 0x102A, 0x106,
+                        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_102A_DIALOG_LORD_WOO_FAK_FAK_FIRST_BOIL_HIT, 0x106,
                                                       actor->position, 0xB4);
 
                         func_808012E0_changlerboss(actor, 0xA);
@@ -552,7 +552,7 @@ void func_808002E0_changlerboss(Actor *actor)
                 data->unk12F = 1;
 
                 if (data->unk96 == 5) {
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x1036, 0x106,
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1036_DIALOG_LORD_WOO_FAK_FAK_FIRST_EYE_HIT, 0x106,
                                                   actor->position, 0xB4);
 
                     func_808012E0_changlerboss(actor, 0x17);
@@ -674,7 +674,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x146, actor->position, 0xB4);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0xB4);
             break;
         case 0x9F:
             func_800FDC28(0);
@@ -820,7 +820,7 @@ void func_808012E0_changlerboss(Actor *actor, s32 state)
             func_80102424(actorList_getFromMarker(data->local_3), 2);
             return;
         case 3:
-            _chintrotext_entrypoint_1(0x18B9, 5, 1, 0);
+            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 5, 1, 0);
             actor->unk58 = 4.0f;
             return;
         case 5:
@@ -856,7 +856,7 @@ void func_808012E0_changlerboss(Actor *actor, s32 state)
             func_800D2770(0xFE, 0);
             return;
         case 12:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x102B, 0x106, actor->position, 0xB4);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_102B_DIALOG_LORD_WOO_FAK_FAK_BOILS_DESTROYED, 0x106, actor->position, 0xB4);
             return;
         case 17:
             actor->unk58 = 2.0f;
@@ -877,7 +877,7 @@ void func_808012E0_changlerboss(Actor *actor, s32 state)
             func_808021E4_changlerboss(actor, 22, 56);
             return;
         case 25:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x1029, 0x106, actor->position, 0xB4);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1029_DIALOG_LORD_WOO_FAK_FAK_DEFEAT, 0x106, actor->position, 0xB4);
             return;
         case 26:
             func_80109FE8(actor, 1);
@@ -935,8 +935,8 @@ void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x1027:
-        case 0x1028:
+        case ASSET_1027_DIALOG_LORD_WOO_FAK_FAK_MEET:
+        case ASSET_1028_DIALOG_LORD_WOO_FAK_FAK_RETRY:
             func_800FDC28(5);
             func_80802288_changlerboss(actor);
             _plcamera_entrypoint_8(character_getActiveIndex());
@@ -945,7 +945,7 @@ void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice)
             func_808016A8_changlerboss(actor);
             func_808012E0_changlerboss(actor, 6);
             return;
-        case 0x1029:
+        case ASSET_1029_DIALOG_LORD_WOO_FAK_FAK_DEFEAT:
             func_808012E0_changlerboss(actor, 0x1A);
             if (game_isReplayMinigame()) {
                 func_80802288_changlerboss(actor);
@@ -955,35 +955,35 @@ void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice)
             actor_queueSpawnCall(actor, 3);
             flag_setValueTrue(FLAG_377_JRL_LORD_WOO_FAK_FAK_DEFEATED);
             return;
-        case 0x102B:
+        case ASSET_102B_DIALOG_LORD_WOO_FAK_FAK_BOILS_DESTROYED:
             func_80802288_changlerboss(actor);
             data->unk92 = 1;
             func_808012E0_changlerboss(actor, 14);
             return;
-        case 0x102A:
+        case ASSET_102A_DIALOG_LORD_WOO_FAK_FAK_FIRST_BOIL_HIT:
             func_80802288_changlerboss(actor);
             func_808016A8_changlerboss(actor);
             func_808012E0_changlerboss(actor, 6);
             func_80109FE8(actor, 1);
             return;
-        case 0x1036:
+        case ASSET_1036_DIALOG_LORD_WOO_FAK_FAK_FIRST_EYE_HIT:
             func_80802288_changlerboss(actor);
             func_808012E0_changlerboss(actor, 19);
             func_80109FE8(actor, 1);
             return;
-        case 0x1037:
-        case 0x1038:
-        case 0x1039:
-        case 0x103A:
-        case 0x103B:
-        case 0x103C:
-        case 0x103D:
+        case ASSET_1037_DIALOG_LORD_WOO_FAK_FAK_AFTER_DEFEAT_1:
+        case ASSET_1038_DIALOG_LORD_WOO_FAK_FAK_AFTER_DEFEAT_2:
+        case ASSET_1039_DIALOG_LORD_WOO_FAK_FAK_AFTER_DEFEAT_3:
+        case ASSET_103A_DIALOG_LORD_WOO_FAK_FAK_AFTER_DEFEAT_4:
+        case ASSET_103B_DIALOG_LORD_WOO_FAK_FAK_HIT_AFTER_DEFEAT_1:
+        case ASSET_103C_DIALOG_LORD_WOO_FAK_FAK_HIT_AFTER_DEFEAT_2:
+        case ASSET_103D_DIALOG_LORD_WOO_FAK_FAK_HIT_AFTER_DEFEAT_3:
             func_808012E0_changlerboss(actor, 26);
             return;
-        case 0x103E:
+        case ASSET_103E_DIALOG_KAZOOIE_JRL_WOO_FAK_FAK_JIGGY_SPOTTED:
             data->unk12D = 1;
             return;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (choice > 0) {
                 _gcfrontend_entrypoint_11();
             } else {

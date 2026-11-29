@@ -13,7 +13,7 @@ ActorData D_808003E0_cheggice =
 {
     /*0x0*/ 0x26E,
     /*0x2*/ 0x15C,
-    /*0x4*/ 0x9C0,
+    /*0x4*/ ASSET_9C0_SPRITE_ICE_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_80800114_cheggice,

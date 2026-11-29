@@ -66,7 +66,7 @@ f32 D_8080155C_chcredits = 0.0f;
 f32 D_80801560_chcredits[2][3] = {{357.9f, 0.16f, 0.0f}, {0.15f, 0.16f, 0.0f}};
 f32 D_80801578_chcredits[2][3] = {{-9.29f, 635.68f, 224.39f}, {-3.29f, 568.34f, -99.52f}};
 s32 D_80801590_chcredits[3] = {0, 0, 0};
-ActorData D_8080159C_chcredits = {344, 372, 0x9A0, 1, NULL, func_80800800_chcredits, func_80105834, func_80801108_chcredits,
+ActorData D_8080159C_chcredits = {344, 372, ASSET_9A0_MODEL_TOWER_OF_TRAGEDY_UNKNOWN, 1, NULL, func_80800800_chcredits, func_80105834, func_80801108_chcredits,
     0, 0, 0.0f, 0, 0, {{64, 1028}}, func_80800BCC_chcredits, NULL, 0x280, 0, func_80800BD4_chcredits,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -444,7 +444,7 @@ void func_80800C84_chcredits(Actor* arg0, GraphicsBuffers* arg1)
     }
     if (scale > 0.0f) {
         modelRender_setDepthMode(1);
-        modelRender_draw(arg1, D_80801548_chcredits, D_80801554_chcredits, scale, NULL, asset_load(0x9A1));
+        modelRender_draw(arg1, D_80801548_chcredits, D_80801554_chcredits, scale, NULL, asset_load(ASSET_9A1_MODEL_TOWER_OF_TRAGEDY_SIGN));
     }
     actor_draw(arg0, arg1);
     viewport_restoreState();

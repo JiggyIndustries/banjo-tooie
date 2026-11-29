@@ -28,7 +28,7 @@ void __bsbanbflip_set_substate(PlayerState *self, BanjoStateId next_state) {
         case 1:
             anctrl_reset(anctrl);
             anctrl_setSmoothTransition(anctrl, 0);
-            anctrl_setIndex(anctrl, ASSET_27B_ANIM_BANBFLIP);
+            anctrl_setIndex(anctrl, ASSET_27B_ANIM_BSBANBFLIP);
             anctrl_setDuration(anctrl, 2.3f);
             anctrl_setSubrange(anctrl, 0.0f, 0.7866f);
             anctrl_setStart(anctrl, 0.0f);

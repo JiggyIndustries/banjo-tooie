@@ -16,8 +16,8 @@ JigsawBitContEntry D_808009A8_chjigsawbitcont[1] = {{17, 3, 0.5f, 2.5f, FLAG_40F
 ActorData D_808009B8_chjigsawbitcont = {612, 384, 0, 1, NULL, func_80800214_chjigsawbitcont, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0x28, 0, func_808002E4_chjigsawbitcont,
     actor_new, {{-32768, 514}}, func_80800084_chjigsawbitcont, NULL};
-s16 D_80800A00_chjigsawbitcont[20] = {29, 2530, 12, 20, 34, 76, 102, 25, 12, 42, 0, 2, 128, 192, 21, 0, 2, 22, 4, 0};
-ActorData D_80800A28_chjigsawbitcont = {611, 383, 0x6A5, 1, NULL, func_808006D8_chjigsawbitcont, func_80105834, actor_draw,
+s16 D_80800A00_chjigsawbitcont[20] = {29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 12, 20, 34, 76, 102, 25, 12, 42, 0, 2, 128, 192, 21, 0, 2, 22, 4, 0};
+ActorData D_80800A28_chjigsawbitcont = {611, 383, ASSET_6A5_MODEL_GGM_JIGGY_BOULDER_PIECE, 1, NULL, func_808006D8_chjigsawbitcont, func_80105834, actor_draw,
     0x5DC, 0, 0.8f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800868_chjigsawbitcont,
     actor_new, {{-32768, 2}}, NULL, NULL};
 

@@ -16,7 +16,7 @@ typedef struct {
     /* 0x4 */ s32 offset;
 } FontGlyph;
 
-FontEntry D_8011B560[4] = {{3105, 8, NULL}, {3106, 0x10, NULL}, {3104, 0x10, NULL}, {3107, 6, NULL}};
+FontEntry D_8011B560[4] = {{ASSET_C21_SPRITE_FONT_0, 8, NULL}, {ASSET_C22_SPRITE_FONT_1, 0x10, NULL}, {3104, 0x10, NULL}, {ASSET_C23_SPRITE_FONT_3, 6, NULL}};
 // Charset of the custom encoding; the index is the glyph number.
 char D_8011B580[] = "0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ@%?()<>\".;-!/'";
 // TU-NOTE: the .rodata of this file starts with these constants; each is a 16-byte object whose zero words belong

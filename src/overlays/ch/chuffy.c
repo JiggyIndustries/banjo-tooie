@@ -130,16 +130,16 @@ s16 D_808023C8_chchuffy[10] = {19, 1217, 10, 102, 22, 32000, 1, 500, 5000, 0};
 s16 D_808023DC_chchuffy[8] = {518, 19, 1257, 7, 1, 500, 8000, 0};
 ActorAnimation D_808023EC_chchuffy[9] = {
     {0.0f, 0, 0},
-    {14.0f, 151, 68},
-    {14.0f, 151, 68},
-    {14.0f, 151, 74},
-    {14.0f, 153, 68},
-    {14.0f, 153, 580},
-    {14.0f, 153, 68},
-    {14.0f, 153, 74},
-    {14.0f, 154, 74},
+    {14.0f, ASSET_97_ANIM_CHUFFY_LEVITATE, 68},
+    {14.0f, ASSET_97_ANIM_CHUFFY_LEVITATE, 68},
+    {14.0f, ASSET_97_ANIM_CHUFFY_LEVITATE, 74},
+    {14.0f, ASSET_99_ANIM_CHUFFY_DEPART, 68},
+    {14.0f, ASSET_99_ANIM_CHUFFY_DEPART, 580},
+    {14.0f, ASSET_99_ANIM_CHUFFY_DEPART, 68},
+    {14.0f, ASSET_99_ANIM_CHUFFY_DEPART, 74},
+    {14.0f, ASSET_9A_ANIM_CHUFFY_ARRIVE, 74},
 };
-ActorData D_80802434_chchuffy = {517, 677, 0x6A9, 1, D_808023EC_chchuffy, func_808009CC_chchuffy, func_80105834,
+ActorData D_80802434_chchuffy = {517, 677, ASSET_6A9_MODEL_CHUFFY, 1, D_808023EC_chchuffy, func_808009CC_chchuffy, func_80105834,
     func_808019A4_chchuffy, 0, 0, 0.0f, 0, 0, {{136, 1124}}, func_80801C78_chchuffy,
     func_80108EE8, 0x2AC, 0, func_80801B8C_chchuffy, actor_new, {{-32640, 2}},
     func_80800864_chchuffy, NULL};
@@ -167,15 +167,15 @@ ChuffyEffectColor D_8080257C_chchuffy = {{0x0, 0xFF, 0x0}};
 Vec3f D_80802588_chchuffy = {{0.0f, 0.0f, 0.0f}};
 Vec3f D_80802594_chchuffy = {{0.0f, 0.0f, 0.0f}};
 s16 D_808025A0_chchuffy[34] = {
-    29, 2525, 25, 0, 7, 10, -25, -50, -5, -5, 25, 5, 44, -55, 300, -25, -15, 600, 25, 27, 10, 20,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 25, 0, 7, 10, -25, -50, -5, -5, 25, 5, 44, -55, 300, -25, -15, 600, 25, 27, 10, 20,
     34, 128, 384, 1024, 1280, 42, 12, 192, 384, 640, 25602, 0
 };
 s16 D_808025E4_chchuffy[38] = {
-    29, 2525, 25, 0, 7, 10, -5, -5, 80, 5, 5, 0, 44, -60, 200, -60, 60, 400, 60, 27, 5, 10, 34, 128,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 25, 0, 7, 10, -5, -5, 80, 5, 5, 0, 44, -60, 200, -60, 60, 400, 60, 27, 5, 10, 34, 128,
     512, 1024, 1280, 42, 12, 192, 384, 640, 21, 0, 217, 25602, 0, 0
 };
 s16 D_80802630_chchuffy[38] = {
-    29, 2525, 25, 0, 7, 10, -5, -5, 80, 5, 5, 0, 44, -60, 200, -60, 60, 400, 60, 27, 5, 10, 34, 128,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 25, 0, 7, 10, -5, -5, 80, 5, 5, 0, 44, -60, 200, -60, 60, 400, 60, 27, 5, 10, 34, 128,
     768, 1536, 2048, 42, 12, 192, 384, 640, 21, 0, 217, 25602, 0, 0
 };
 s16 D_8080267C_chchuffy[10] = {0x206, 0x13, 0x4DC, 0x7, 0x16, 0x0, 0x1, 0x1F4, 0x1388, 0x0};
@@ -352,7 +352,7 @@ void func_80800524_chchuffy(Actor *actor)
     ChuffyMem *init;
     s32 i;
     init = actor_getAdditionalMem(actor, 0);
-    init->unk2A8 = 0x9DD;
+    init->unk2A8 = ASSET_9DD_SPRITE_SMOKE_1;
     for (i = 0; i < 10; i++) {
         func_80800410_chchuffy(actor, i);
     }
@@ -432,7 +432,7 @@ s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info)
                             if (activePlayer_includedInTransformMask(1))
                                 _gcsectionskip_entrypoint_1(0, 0, 0, 1, 0);
                             else if (!actor->unk74_30)
-                                func_80800818_chchuffy(actor, 0x121E, 0);
+                                func_80800818_chchuffy(actor, ASSET_121E_DIALOG_CHUFFY_REFUSE_SPLIT_UP, 0);
                             break;
                         case 2:
                             door->unk64_19 = 1;
@@ -475,7 +475,7 @@ void func_808009CC_chchuffy(Actor *actor)
             flag_setValueTrue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED);
             flag_setValueTrue(FLAG_4ED_TRAIN_PARKED_IN_GGM);
             linked = actorList_getFromMarker(actor->unk3C);
-            func_80103140(linked, 0x87A, linked->unk0->unk16);
+            func_80103140(linked, ASSET_87A_MODEL_CHUFFY_CAB_DOOR_RAISED, linked->unk0->unk16);
             actor_enableCollision(linked);
             if (func_80101E14(actor, 0.73f) || func_80101E14(actor, 0.75f)) {
                 func_800E1610(2, 100.0f, 0.65f, data->unk20);
@@ -963,7 +963,7 @@ s32 func_80801FA4_chchuffy(Actor *actor, s32 event, s32 info)
 
     switch (event) {
         case 0x95:
-            model_id = flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED) ? 0x87A : 0x879;
+            model_id = flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED) ? ASSET_87A_MODEL_CHUFFY_CAB_DOOR_RAISED : ASSET_879_MODEL_CHUFFY_CAB_DOOR;
             func_80103140(actor, (u16) model_id, actor->unk0->unk16);
             actor_setCollision(actor, flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED));
             break;

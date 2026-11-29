@@ -30,17 +30,17 @@ void func_80800DD8_bssnowball(PlayerState* self);
 void func_80800E4C_bssnowball(PlayerState* self);
 
 s16 D_80800F30_bssnowball[42] = {
-    29, 2403, 22, 2, 21, 0, 253, 30, 30, 30, 46, -92, 0, 800, -92, 359, 800, 27, -1500, -1500, 3,
+    29, ASSET_963_MODEL_TRANSFORMATION_DEATH_PIECE, 22, 2, 21, 0, 253, 30, 30, 30, 46, -92, 0, 800, -92, 359, 800, 27, -1500, -1500, 3,
     1047, 14000, 8, 230, 281, 4, 179, 7, 15, 43, 1280, 1280, 38, 900, 200, 0, 900, 200, 0, 0, 0
 };
 s16 D_80800F84_bssnowball[82] = {
-    29, 2400, 22, 2, 11, 30, 50, 80, 30, 21, 0, 179, 27, -1500, -1500, 4, 153, 7, 6, 43, 896, 972,
+    29, ASSET_960_MODEL_SNOWBALL_DEATH_PIECE, 22, 2, 11, 30, 50, 80, 30, 21, 0, 179, 27, -1500, -1500, 4, 153, 7, 6, 43, 896, 972,
     38, -500, -500, -500, 500, 500, 500, 46, -60, 0, 200, -40, 359, 400, 34, 640, 691, 640, 640,
     1050, 46, -70, 0, 400, -60, 359, 450, 34, 384, 435, 384, 384, 1562, 46, -85, 0, 700, -75, 359,
     850, 34, 256, 307, 256, 256, 4122, 46, -85, 0, 800, -20, 359, 1100, 34, 153, 256, 204, 204,
     6170, 0
 };
-s16 D_80801028_bssnowball[22] = {29, 2518, 21, 0, 76, 22, 4096, 30, 30, 30, 25, 0, 0, 34, 256, 256, 1024, 1024, 43, 128, 128, 0};
+s16 D_80801028_bssnowball[22] = {29, ASSET_9D6_SPRITE_EXPLOSION, 21, 0, 76, 22, 4096, 30, 30, 30, 25, 0, 0, 34, 256, 256, 1024, 1024, 43, 128, 128, 0};
 BsScript D_80801054_bssnowball[4] = {
     func_808003B0_bssnowball,
     func_808003D8_bssnowball,
@@ -255,7 +255,7 @@ void func_8080056C_bssnowball(PlayerState* self) {
 
 void func_808005A4_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0x5F, 10.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_5F_ANIM_BSSNOWBALL_MOVE, 10.0f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
     anctrl_setPlaybackType(baanim_getAnimCtrlPtr(self), 3);
     func_80800164_bssnowball(self);
@@ -288,7 +288,7 @@ void func_808006BC_bssnowball(PlayerState* self) {
     f32 sp2C;
 
     bssnowball_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0x5F, 10.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_5F_ANIM_BSSNOWBALL_MOVE, 10.0f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
     anctrl_setPlaybackType(baanim_getAnimCtrlPtr(self), 3);
     func_80800164_bssnowball(self);
@@ -347,7 +347,7 @@ void func_80800910_bssnowball(PlayerState* self)
 
 void func_80800930_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0x5F, 10.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_5F_ANIM_BSSNOWBALL_MOVE, 10.0f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
     anctrl_setPlaybackType(baanim_getAnimCtrlPtr(self), 3);
     func_80800164_bssnowball(self);
@@ -404,7 +404,7 @@ void func_80800B70_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
     self->unk164.bytes[1] = 1;
     _basnowball_entrypoint_10(self);
-    _baspin_entrypoint_2(self, 0x5E, 1.8f, 3, 0);
+    _baspin_entrypoint_2(self, ASSET_5E_ANIM_BSSNOWBALL_IDLE, 1.8f, 3, 0);
 }
 
 void func_80800BBC_bssnowball(PlayerState* self) {
@@ -431,7 +431,7 @@ void func_80800C18_bssnowball(PlayerState* self)
 void func_80800C40_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0x5E, 0.5128f);
+    _babounce_entrypoint_5(self, ASSET_5E_ANIM_BSSNOWBALL_IDLE, 0.5128f);
     func_8008B10C(baanim_getAnimCtrlPtr(self), 0.1026f);
 }
 
@@ -487,7 +487,7 @@ void func_80800DB0_bssnowball(PlayerState* self)
 
 void func_80800DD8_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0x5E, 1.2f);
+    baanim_playForDuration_loopSmooth(self, ASSET_5E_ANIM_BSSNOWBALL_IDLE, 1.2f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_2_NORMAL);
     func_80800164_bssnowball(self);
     baphysics_set_target_horizontal_velocity(self, 0.0f);

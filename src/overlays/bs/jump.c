@@ -78,7 +78,7 @@ void bsjump_entrypoint_0(PlayerState* self)
 	}
 	self->unk160.word = bs_stateHasFlag(self, sp38, 1);
 	anctrl_reset(sp3C);
-	anctrl_setIndex(sp3C, 8);
+	anctrl_setIndex(sp3C, ASSET_8_ANIM_BSJUMP);
 	anctrl_setDuration(sp3C, 1.9f);
 	func_8008B1C8(sp3C, 0.134f);
 	anctrl_setStart(sp3C, 0.3f);
@@ -264,7 +264,7 @@ void bsjump_entrypoint_4(PlayerState* self)
 		baphysics_set_vertical_velocity(self, 700.0f);
 	}
 	anctrl_reset(temp_s0);
-	anctrl_setIndex(temp_s0, 0xB0);
+	anctrl_setIndex(temp_s0, ASSET_B0_ANIM_BSJUMP_FALL);
 	func_8008B1C8(temp_s0, 0.3f);
 	anctrl_setDuration(temp_s0, 0.38f);
 	anctrl_start(temp_s0);
@@ -297,7 +297,7 @@ void bsjump_entrypoint_5(PlayerState* self)
 		if (func_8008DF8C(self, 0x5A) != 0)
 		{
 			anctrl_reset(sp30);
-			anctrl_setIndex(sp30, 8);
+			anctrl_setIndex(sp30, ASSET_8_ANIM_BSJUMP);
 			anctrl_setStart(sp30, 0.6667f);
 			anctrl_setDuration(sp30, 2.0f);
 			anctrl_setPlaybackType(sp30, 1);
@@ -371,7 +371,7 @@ void bsjump_entrypoint_8(PlayerState* arg0)
 	temp_s0 = baanim_getAnimCtrlPtr(arg0);
 	player_exitPoleClimb(arg0);
 	anctrl_reset(temp_s0);
-	anctrl_setIndex(temp_s0, 8);
+	anctrl_setIndex(temp_s0, ASSET_8_ANIM_BSJUMP);
 	anctrl_setDuration(temp_s0, 1.9f);
 	func_8008B1C8(temp_s0, 0.134f);
 	anctrl_setStart(temp_s0, 0.3f);
@@ -471,7 +471,7 @@ void bsjump_entrypoint_12(PlayerState* arg0)
 	}
 	anctrl_reset(temp_s0);
 	anctrl_setSmoothTransition(temp_s0, sp20);
-	anctrl_setIndex(temp_s0, 8);
+	anctrl_setIndex(temp_s0, ASSET_8_ANIM_BSJUMP);
 	func_8008B1C8(temp_s0, 0.3f);
 	anctrl_setDuration(temp_s0, 1.9f);
 	anctrl_setStart(temp_s0, 0.6667f);
@@ -534,7 +534,7 @@ s32 bsjump_entrypoint_16(PlayerState* self)
 
 void bsjump_entrypoint_17(PlayerState* self)
 {
-	baanim_playForDuration_loop(self, 0x68, 0.35f);
+	baanim_playForDuration_loop(self, ASSET_68_ANIM_BSJUMP_TUMBLE, 0.35f);
 	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
 	func_80093360(self, 60.0f);
 	if (bafalldamage_get_state(self) == 1)

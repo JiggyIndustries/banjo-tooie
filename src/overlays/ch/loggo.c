@@ -14,20 +14,20 @@ void func_808004F8_chloggo(Actor* this);
 s32 func_80800528_chloggo(Actor* this, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808005E0_chloggo[6] = {
-    {1, 4929, 1, 0},
-    {0x401, 4930, 2, 0},
-    {512, 4993, 1, 0},
-    {512, 4995, 2, 0},
-    {0x400, 4994, 1, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_1341_DIALOG_LOGGO_FIRST_MEET, 1, 0},
+    {0x401, ASSET_1342_DIALOG_LOGGO_REPEAT, 2, 0},
+    {512, ASSET_1381_DIALOG_LOGGO_FIRST_MEET_AS_BANJO, 1, 0},
+    {512, ASSET_1383_DIALOG_LOGGO_REPEAT_AS_BANJO, 2, 0},
+    {0x400, ASSET_1382_DIALOG_LOGGO_FIRST_MEET_AS_KAZOOIE, 1, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-subaddiedialog_UnkStruct1 D_80800610_chloggo[2] = {{0x601, 4968, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
-ActorAnimation D_80800620_chloggo[5] = {{0.0f, 0, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}, {0.8f, 568, 0}};
-ActorData D_80800648_chloggo = {173, 1077, 0x63E, 1, D_80800620_chloggo, func_808000AC_chloggo, func_80105834, actor_draw,
+subaddiedialog_UnkStruct1 D_80800610_chloggo[2] = {{0x601, ASSET_1368_DIALOG_LOGGO_DONE, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
+ActorAnimation D_80800620_chloggo[5] = {{0.0f, 0, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}};
+ActorData D_80800648_chloggo = {173, 1077, ASSET_63E_MODEL_LOGGO, 1, D_80800620_chloggo, func_808000AC_chloggo, func_80105834, actor_draw,
     0, 0, 2.5f, 0, 0, {{16384, 2316}}, NULL, func_80108ED0, 0, 0, func_80800018_chloggo,
     actor_new, {{-32768, 9362}}, func_808001B8_chloggo, NULL};
 ActorData D_80800690_chloggo = {
-    342, 1078, 0x7AF, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_181_GI_LOGGO_TOILET_DOOR_BLOWN_OPEN, 0,
+    342, 1078, ASSET_7AF_MODEL_GI_LOGGO_TOILET_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_181_GI_LOGGO_TOILET_DOOR_BLOWN_OPEN, 0,
     {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808004F8_chloggo, actor_new, {{-32760,
     10256}}, func_80800528_chloggo, NULL
 };
@@ -89,15 +89,15 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (((s16*)&arg2)[0]) {
-                case 0x1343:
-                case 0x1380:
+                case ASSET_1343_DIALOG_LOGGO_UNBLOCKED_1:
+                case ASSET_1380_DIALOG_LOGGO_UNBLOCKED_2:
                     collectable_spawnItem(CHEATO_PAGE_10_GI_LOGGO, TYPE_4_CHEATO, LOGGO_DATA(this)->spawnPosition, 1, NULL);
                     _subaddieaudioquick_entrypoint_2(this, this->position, D_808006E8_chloggo);
                     _capod_entrypoint_14();
                     _capod_entrypoint_13(this->unk0, NULL, 6, 0x2030);
                     break;
 
-                case 0x1367:
+                case ASSET_1367_DIALOG_LOGGO_CHEATO_PAGE:
                     _capod_entrypoint_14();
                     func_80102424(this, 1);
                     break;
@@ -126,7 +126,7 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2)
 
         case 0xB:
             if (arg2 == 6) {
-                _subaddiedialog_entrypoint_11(this->unk0, 0x1367, 6, this->position, 0xAD);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1367_DIALOG_LOGGO_CHEATO_PAGE, 6, this->position, 0xAD);
             }
             return 3;
 
@@ -151,9 +151,9 @@ void func_80800398_chloggo(Actor* this)
     ml_translateAngleDist(pos, this->rotation[1] - 40.0f, 200.0f);
     func_800F77E8(chr, pos);
     if (character_includedInTransformMask(chr, 0x201)) {
-        text = 0x1343;
+        text = ASSET_1343_DIALOG_LOGGO_UNBLOCKED_1;
     } else {
-        text = 0x1380;
+        text = ASSET_1380_DIALOG_LOGGO_UNBLOCKED_2;
     }
     _subaddiedialog_entrypoint_11(this->unk0, text, 6, this->position, 0xAD);
     func_80102424(this, 2);

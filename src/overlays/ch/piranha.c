@@ -59,14 +59,14 @@ void func_80800000_chpiranha(Actor *actor);
 void func_80800280_chpiranha(Actor *actor);
 s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2);
 
-s16 D_80801B10_chpiranha[40] = {29, 1594, 22, 2, 4, 128, 7, 3, 8, 204, 256, 3, 1047, 10000, 42, 0, 2, 512, 640, 21, 0, 166, 27, -1800, -1800, 35, 64, 39, -600, -600, 600, 600, 44, -300, 750, -300, 300, 900, 300, 0};
-ActorData D_80801B60_chpiranha = {705, 764, 0x73F, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+s16 D_80801B10_chpiranha[40] = {29, ASSET_63A_MODEL_BEE, 22, 2, 4, 128, 7, 3, 8, 204, 256, 3, 1047, 10000, 42, 0, 2, 512, 640, 21, 0, 166, 27, -1800, -1800, 35, 64, 39, -600, -600, 600, 600, 44, -300, 750, -300, 300, 900, 300, 0};
+ActorData D_80801B60_chpiranha = {705, 764, ASSET_73F_MODEL_FISH_1, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
-ActorData D_80801BA8_chpiranha = {706, 765, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+ActorData D_80801BA8_chpiranha = {706, 765, ASSET_73F_MODEL_FISH_1, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
-ActorData D_80801BF0_chpiranha = {707, 766, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+ActorData D_80801BF0_chpiranha = {707, 766, ASSET_73F_MODEL_FISH_1, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 
@@ -101,7 +101,7 @@ void func_8080003C_chpiranha(Actor *actor, GraphicsBuffers *param_1)
         func_800DE448(pos, rot, 0.075f, 0, model);
         school->drawn |= func_800DF350();
         if (i < 10) {
-            shadow_model = asset_load(0x637);
+            shadow_model = asset_load(ASSET_637_MODEL_SHADOW_1);
             if (shadow_model) {
                 pos[1] = school->floor_y + 6.0f;
                 modelRender_setAlpha(192);

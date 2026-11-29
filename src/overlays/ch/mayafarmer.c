@@ -32,7 +32,7 @@ void func_808009A0_chmayafarmer(Actor* arg0);
 void func_80800B9C_chmayafarmer(Actor* arg0);
 s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_808011E0_chmayafarmer[6] = {{0.0f, 0, 0}, {0.75f, 407, 1}, {0.75f, 407, 1}, {6.9f, 413, 2}, {0.9f, 408, 1}, {0.9f, 408, 1}};
+ActorAnimation D_808011E0_chmayafarmer[6] = {{0.0f, 0, 0}, {0.75f, ASSET_197_ANIM_BOVINA_IDLE, 1}, {0.75f, ASSET_197_ANIM_BOVINA_IDLE, 1}, {6.9f, ASSET_19D_ANIM_BOVINA_UNKNOWN, 2}, {0.9f, ASSET_198_ANIM_BOVINA_WIN, 1}, {0.9f, ASSET_198_ANIM_BOVINA_WIN, 1}};
 s16 D_80801210_chmayafarmer[8] = {19, 1023, 13, 204, 358, 22, 22000, 0};
 s16 D_80801220_chmayafarmer[8] = {19, 1026, 10, 409, 22, 16000, 0, 0};
 s16 D_80801230_chmayafarmer[6] = {19, 1203, 22, 22000, 0, 0};
@@ -40,13 +40,13 @@ s16 D_8080123C_chmayafarmer[8] = {19, 1055, 10, 358, 22, 22000, 0, 0};
 f32 D_8080124C_chmayafarmer[4] = {625.0f, 375.0f, 2.5e+02f, 3.5e+02f};
 f32 D_8080125C_chmayafarmer[4] = {7.5e+02f, 375.0f, 2.5e+02f, 2.5e+02f};
 f32 D_8080126C_chmayafarmer[3] = {3369.0f, 3e+03f, -5688.0f};
-ActorData D_80801278_chmayafarmer = {560, 411, 0x660, 1, D_808011E0_chmayafarmer, func_80800540_chmayafarmer, NULL, actor_draw,
+ActorData D_80801278_chmayafarmer = {560, 411, ASSET_660_MODEL_BOVINA, 1, D_808011E0_chmayafarmer, func_80800540_chmayafarmer, NULL, actor_draw,
     0xDAC, 0, 5.3333335f, 0, 0, {{128, 352}}, func_80800520_chmayafarmer, NULL, 0,
     0, func_8080085C_chmayafarmer, actor_new, {{-31232, 25730}}, func_80800228_chmayafarmer,
     NULL};
-ActorAnimation D_808012C0_chmayafarmer[5] = {{0.0f, 0, 0}, {0.75f, 414, 1}, {0.75f, 414, 1}, {0.4f, 415, 65}, {0.9f, 416, 66}};
+ActorAnimation D_808012C0_chmayafarmer[5] = {{0.0f, 0, 0}, {0.75f, ASSET_19E_ANIM_GLOBBLE_FLY, 1}, {0.75f, ASSET_19E_ANIM_GLOBBLE_FLY, 1}, {0.4f, ASSET_19F_ANIM_GLOBBLE_HIT, 65}, {0.9f, ASSET_1A0_ANIM_GLOBBLE_DIE, 66}};
 s16 D_808012E8_chmayafarmer[10] = {19, 1179, 22, 5000, 14, 230, 281, 384, 0, 0};
-ActorData D_808012FC_chmayafarmer = {701, 760, 0x662, 1, D_808012C0_chmayafarmer, func_808009A0_chmayafarmer, func_80105834,
+ActorData D_808012FC_chmayafarmer = {701, 760, ASSET_662_MODEL_GLOBBLE, 1, D_808012C0_chmayafarmer, func_808009A0_chmayafarmer, func_80105834,
     actor_draw, 0xBB8, 0, 0.0f, 0, 0, {{32, 13}}, NULL, func_80108ED0, 0, 0, func_80800B9C_chmayafarmer,
     actor_new, {{-32224, 16512}}, func_808008F8_chmayafarmer, NULL};
 
@@ -105,7 +105,7 @@ void func_808001CC_chmayafarmer(Actor* arg0, s32 arg1)
     if (arg0->unk70_10 == 4)
     {
         func_800FC660(0x10);
-        func_80800180_chmayafarmer(arg0, 0xF07, 0xB);
+        func_80800180_chmayafarmer(arg0, ASSET_F07_DIALOG_BOVINA_COMPLETE, 0xB);
         arg0->unk58 = 0.0f;
     }
 }
@@ -132,18 +132,18 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
         arg0->unk74_30 = 0;
         switch (((s16*)&arg2)[0])
         {
-        case 0xF07:
+        case ASSET_F07_DIALOG_BOVINA_COMPLETE:
             func_800C01A8(100, 0);
             func_808000B0_chmayafarmer(arg0, 4, 0x2010, arg0->unk0);
             collectable_spawnItem(JIGGY_4_MT_BOVINA, TYPE_1_JIGGY, NULL, 1, NULL);
             break;
-        case 0xF06:
+        case ASSET_F06_DIALOG_BOVINA_FIRST_MEET:
             func_80800138_chmayafarmer(arg0);
             break;
         }
         break;
     case 0x2F:
-        if (((s16*)&arg2)[0] == 0xF06 && !func_800C07F4())
+        if (((s16*)&arg2)[0] == ASSET_F06_DIALOG_BOVINA_FIRST_MEET && !func_800C07F4())
         {
             flag_setValueTrue(MT_SPECIFIC_FLAG_5_BOVINA_FLY_CAMERA_REQUESTED);
         }
@@ -210,11 +210,11 @@ void func_80800540_chmayafarmer(Actor* arg0)
         if (_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x15E, 0x46, 6) && !flag_getAndSetValue(FLAG_04D_DIALOG_MT_BOVINA, 1))
         {
             func_80800000_chmayafarmer(arg0, 2, 0);
-            func_80800180_chmayafarmer(arg0, 0xF06, 0xB);
+            func_80800180_chmayafarmer(arg0, ASSET_F06_DIALOG_BOVINA_FIRST_MEET, 0xB);
         }
         else if (_subaddiedialog_entrypoint_6(arg0->position, (s32)arg0->rotation[1], 0x15E, 0x46, 6))
         {
-            func_80800180_chmayafarmer(arg0, 0xF08, 0xB);
+            func_80800180_chmayafarmer(arg0, ASSET_F08_DIALOG_BOVINA_REMINDER, 0xB);
         }
     }
     switch (arg0->unk70_10)

@@ -8,7 +8,7 @@ typedef struct {
 void func_808001B8_chping(Actor* arg0);
 void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1);
 
-ActorData D_80800410_chping = {635, 361, 0x6DF, 1, NULL, func_808001B8_chping, func_80105834, func_80800000_chping,
+ActorData D_80800410_chping = {635, 361, ASSET_6DF_MODEL_SUBMARINE_PING, 1, NULL, func_808001B8_chping, func_80105834, func_80800000_chping,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 8, 0, NULL, actor_new, {{0,
     0}}, NULL, NULL};
 

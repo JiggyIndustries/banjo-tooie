@@ -147,8 +147,8 @@ int func_80802690_chboilerboss(Actor *actor, s32 dialog_id, s32 dialog_arg);
 void func_80800304_chboilerboss(Actor* arg0);
 
 f32 D_80802AA0_chboilerboss[4] = {380.0f, 600.0f, 200.0f, 180.0f};
-s16 D_80802AB0_chboilerboss[14] = {29, 1938, 20, 34, 46, 64, 38, 43, 45, 400, 600, 12, 75, 0};
-s16 D_80802ACC_chboilerboss[30] = {29, 2525, 22, 512, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204,
+s16 D_80802AB0_chboilerboss[14] = {29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 34, 46, 64, 38, 43, 45, 400, 600, 12, 75, 0};
+s16 D_80802ACC_chboilerboss[30] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204,
                                    25, 0, 7, 44, 0, 100, 0, 0, 200, 0, 0, 0};
 s16 D_80802B08_chboilerboss[6] = {19, 1272, 24, 2, 0, 0};
 s16 D_80802B14_chboilerboss[6] = {19, 1205, 24, 2, 0, 0};
@@ -160,55 +160,55 @@ f32 D_80802B58_chboilerboss = 6e+02f;
 BoilerPair D_80802B5C_chboilerboss[4] = {14.0f, 16.0f, 12.0f, 14.0f, 1e+01f, 12.0f, 8.0f, 1e+01f};
 ActorAnimation D_80802B7C_chboilerboss[18] = {
     {0.0f, 0, 0},
-    {1.0f, 197, 68},
-    {4.6f, 197, 2},
-    {1.7f, 709, 2},
-    {1.2f, 710, 1},
-    {0.75f, 198, 1},
-    {0.75f, 199, 2},
-    {3.0f, 195, 2},
-    {3.0f, 194, 2},
-    {3.0f, 191, 2},
-    {3.0f, 196, 2},
-    {1.2f, 710, 1},
+    {1.0f, ASSET_C5_ANIM_OLD_KING_COAL_INTRO, 68},
+    {4.6f, ASSET_C5_ANIM_OLD_KING_COAL_INTRO, 2},
+    {1.7f, ASSET_2C5_ANIM_OLD_KING_COAL_INTRO_2, 2},
+    {1.2f, ASSET_2C6_ANIM_OLD_KING_COAL_IDLE, 1},
+    {0.75f, ASSET_C6_ANIM_OLD_KING_COAL_WALK, 1},
+    {0.75f, ASSET_C7_ANIM_OLD_KING_COAL_HIT, 2},
+    {3.0f, ASSET_C3_ANIM_OLD_KING_COAL_DAMAGED, 2},
+    {3.0f, ASSET_C2_ANIM_OLD_KING_COAL_DAMAGED_2, 2},
+    {3.0f, ASSET_BF_ANIM_OLD_KING_COAL_DAMAGED_3, 2},
+    {3.0f, ASSET_C4_ANIM_OLD_KING_COAL_STOKE, 2},
+    {1.2f, ASSET_2C6_ANIM_OLD_KING_COAL_IDLE, 1},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {1.5f, 193, 2},
-    {1.5f, 192, 2},
-    {1.6f, 190, 2},
-    {1.2f, 710, 1},
+    {1.5f, ASSET_C1_ANIM_OLD_KING_COAL_LEFT_ARM_UNKNOWN, 2},
+    {1.5f, ASSET_C0_ANIM_OLD_KING_COAL_RIGHT_ARM_UNKNOWN, 2},
+    {1.6f, ASSET_BE_ANIM_OLD_KING_COAL_HEAD_UNKNOWN, 2},
+    {1.2f, ASSET_2C6_ANIM_OLD_KING_COAL_IDLE, 1},
 };
-ActorData D_80802C0C_chboilerboss = {7, 280, 0x650, 1, D_80802B7C_chboilerboss, func_80102EC0, func_80800324_chboilerboss,
+ActorData D_80802C0C_chboilerboss = {7, 280, ASSET_650_MODEL_OLD_KING_COAL, 1, D_80802B7C_chboilerboss, func_80102EC0, func_80800324_chboilerboss,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{1, 5480}}, func_80800304_chboilerboss, func_80108ED0,
     0x80, 0, func_80800030_chboilerboss, actor_new, {{-32768, 1058}}, func_808008B0_chboilerboss,
     NULL};
-ActorData D_80802C54_chboilerboss = {43, 547, 0x64D, 14, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+ActorData D_80802C54_chboilerboss = {43, 547, ASSET_64D_MODEL_OLD_KING_COAL_LEFT_ARM, 14, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80802C9C_chboilerboss = {44, 548, 0x64C, 15, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+ActorData D_80802C9C_chboilerboss = {44, 548, ASSET_64C_MODEL_OLD_KING_COAL_RIGHT_ARM, 15, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80802CE4_chboilerboss = {45, 549, 0x64F, 16, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+ActorData D_80802CE4_chboilerboss = {45, 549, ASSET_64F_MODEL_OLD_KING_COAL_HEAD, 16, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
     actor_new, {{-32768, 2}}, NULL, NULL};
 s16 D_80802D2C_chboilerboss[6] = {19, 1271, 24, 2, 0, 0};
-s16 D_80802D38_chboilerboss[20] = {29, 1938, 20, 34, 46, 64, 38, 43, 45, 400, 600, 10, -150, 20, -150, 150, 20, 150, 0, 0};
+s16 D_80802D38_chboilerboss[20] = {29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 34, 46, 64, 38, 43, 45, 400, 600, 10, -150, 20, -150, 150, 20, 150, 0, 0};
 s16 D_80802D60_chboilerboss[4] = {19, 1193, 2, 0};
 s16 D_80802D68_chboilerboss[16] = {44, 0, 50, 0, 0, 100, 0, 10, -150, 0, -150, 150, 0, 150, 282, 0};
-s16 D_80802D88_chboilerboss[14] = {4112, 29, 1938, 20, 34, 46, 64, 25, 38, 45, 400, 600, 0, 0};
+s16 D_80802D88_chboilerboss[14] = {4112, 29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 34, 46, 64, 25, 38, 45, 400, 600, 0, 0};
 s16 D_80802DA4_chboilerboss[6] = {11, 45, 55, 10, 0, 0};
 s16 D_80802DB0_chboilerboss[6] = {11, 100, 130, 50, 30, 0};
 s16 D_80802DBC_chboilerboss[34] = {
-    29, 2525, 22, 512, 32, -26986, -26956, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204, 25, 0, 7,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 32, -26986, -26956, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204, 25, 0, 7,
     44, 0, 50, 0, 0, 100, 0, 11, 180, 180, 10, -5, 0
 };
 s16 D_80802E00_chboilerboss[34] = {
-    29, 2525, 22, 512, 32, -26986, -26956, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204, 25, 0, 7,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 32, -26986, -26956, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204, 25, 0, 7,
     44, 0, 50, 0, 0, 100, 0, 11, 100, 100, 10, -5, 0
 };
-s16 D_80802E44_chboilerboss[20] = {29, 1938, 20, 5, 30, 43, 307, 384, 34, 46, 64, 38, 43, 45, 200, 400, 14, 35, 45, 0};
+s16 D_80802E44_chboilerboss[20] = {29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 5, 30, 43, 307, 384, 34, 46, 64, 38, 43, 45, 200, 400, 14, 35, 45, 0};
 s16 D_80802E6C_chboilerboss[28] = {
-    29, 2525, 22, 512, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204, 25, 0, 7,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204, 25, 0, 7,
     45, 100, 200, 14, 10, 20, 0
 };
 s16 D_80802EA4_chboilerboss[6] = {19, 1273, 24, 2, 0, 0};
@@ -217,8 +217,8 @@ f32 D_80802EC4_chboilerboss[3] = {0.35f, 0.7f, -1.0f};
 f32 D_80802ED0_chboilerboss[5] = {0.3f, 0.5f, 0.67f, 0.75f, -1.0f};
 s16 D_80802EE4_chboilerboss[10] = {19, 1244, 22, 15000, 21, 0, 768, 51, 20, 0};
 s16 D_80802EF8_chboilerboss[52] = {
-    2064, 29, 2525, 22, 512, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 45, 160,
-    200, 32, -16192, -16256, 10, -200, 75, -200, 200, 150, 200, 2074, 4112, 29, 1938, 20, 45, 900,
+    2064, 29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 45, 160,
+    200, 32, -16192, -16256, 10, -200, 75, -200, 200, 150, 200, 2074, 4112, 29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 45, 900,
     1100, 34, 76, 102, 51, 64, 30, 20, 20, 13, 75, 4122, 0
 };
 s16 D_80802F60_chboilerboss[8] = {19, 1043, 24, 2, 0, 0, 0, 0};
@@ -284,7 +284,7 @@ void func_80800030_chboilerboss(Actor *actor)
         func_800F608C(player, 1);
         func_800F8294(player, boss->unk68[1]);
         func_800F497C(player);
-        func_8080238C_chboilerboss(actor, 0xF9E, 0x10F);
+        func_8080238C_chboilerboss(actor, ASSET_F9E_DIALOG_OLD_KING_COAL_GGM_RETURN, 0x10F);
         func_80800F34_chboilerboss(actor, 4);
         func_808024B8_chboilerboss(actor);
         func_80802730_chboilerboss(actor, 2, 1);
@@ -298,7 +298,7 @@ void func_80800030_chboilerboss(Actor *actor)
     func_800F49D4(player, &actor_sendGotoDone, actor->unk0);
     func_800F4A58(player, boss->unk68[1], 300.0f);
     _chintrotext_entrypoint_2(1);
-    func_8080238C_chboilerboss(actor, 0xFA8, 0x40);
+    func_8080238C_chboilerboss(actor, ASSET_FA8_DIALOG_OLD_KING_COAL_GGM_ARENA_ENTER, 0x40);
     func_808027E4_chboilerboss(actor, 0x13, 0x20, 0);
 }
 
@@ -340,7 +340,7 @@ void func_80800324_chboilerboss(Actor *actor)
         case 3:
             if (func_80101DDC(actor)) {
                 func_800F82D4(character_getActiveIndex(), 0);
-                func_8080238C_chboilerboss(actor, 0xF97, 0x10E);
+                func_8080238C_chboilerboss(actor, ASSET_F97_DIALOG_OLD_KING_COAL_GGM_INTRO, 0x10E);
                 func_80800F34_chboilerboss(actor, 4);
             }
             break;
@@ -518,7 +518,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
                 return 0;
             }
 
-            func_8080238C_chboilerboss(actor, 0xCEB, 0x4A);
+            func_8080238C_chboilerboss(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4A);
             return 1;
 
         case 0x9F:
@@ -610,7 +610,7 @@ void func_80800E90_chboilerboss(Actor *actor, Unk80132ED0 *src)
         func_800CE88C(0, 0);
     }
     ((BoilerBossMem *) actor_getAdditionalMem(actor, 0))->phase = 0;
-    func_8080238C_chboilerboss(actor, 0xF98, 2);
+    func_8080238C_chboilerboss(actor, ASSET_F98_DIALOG_OLD_KING_COAL_GGM_DEFEAT, 2);
     func_808027E4_chboilerboss(actor, 0x1F, 0x430, 0);
     func_80800F34_chboilerboss(actor, 0xB);
     actor_disableCollision(actor);
@@ -632,17 +632,17 @@ void func_80800F34_chboilerboss(Actor *actor, s32 phase)
     switch (phase) {
         case 7:
             func_808027E4_chboilerboss(actor, 2, 0x30, 0);
-            func_8080238C_chboilerboss(actor, 0xF99, 0x40);
+            func_8080238C_chboilerboss(actor, ASSET_F99_DIALOG_OLD_KING_COAL_GGM_DAMAGED_1, 0x40);
             func_80109FE8(actor, 0);
             break;
         case 8:
             func_808027E4_chboilerboss(actor, 4, 0x30, 0);
-            func_8080238C_chboilerboss(actor, 0xF9A, 0x40);
+            func_8080238C_chboilerboss(actor, ASSET_F9A_DIALOG_OLD_KING_COAL_GGM_DAMAGED_2, 0x40);
             func_80109FE8(actor, 0);
             break;
         case 9:
             func_808027E4_chboilerboss(actor, 6, 0x30, 0);
-            func_8080238C_chboilerboss(actor, 0xF9B, 0x40);
+            func_8080238C_chboilerboss(actor, ASSET_F9B_DIALOG_OLD_KING_COAL_GGM_DAMAGED_3, 0x40);
             func_80109FE8(actor, 0);
             break;
         case 5:
@@ -656,7 +656,7 @@ void func_80800F34_chboilerboss(Actor *actor, s32 phase)
             func_800187B4(0, 1.6f, 0.25f, 2.0f);
             func_808024B8_chboilerboss(actor);
             func_808027E4_chboilerboss(actor, 0, 0x20, 0);
-            _chintrotext_entrypoint_1(0x18B9, 0, 1, 0);
+            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 0, 1, 0);
             boss->unk60 = 1;
             break;
         case 6:
@@ -753,7 +753,7 @@ void func_808013C4_chboilerboss(Actor *actor)
     if (boss->phase != 3 && boss->timer == 0.0f && !gcdialog_hasCurrentTextId()) {
         func_80800F34_chboilerboss(actor, 10);
         if (!boss->used) {
-            func_8080238C_chboilerboss(actor, 0xF9C, 0);
+            func_8080238C_chboilerboss(actor, ASSET_F9C_DIALOG_OLD_KING_COAL_GGM_HEAT_UP, 0);
             boss->used++;
         }
     }
@@ -964,18 +964,18 @@ void func_80801D80_chboilerboss(Actor *actor, s32 text_id, s32 choice)
     BoilerSpawnWord1506 spawn_y;
 
     switch (text_id) {
-        case 0xF97:
-        case 0xF9E:
+        case ASSET_F97_DIALOG_OLD_KING_COAL_GGM_INTRO:
+        case ASSET_F9E_DIALOG_OLD_KING_COAL_GGM_RETURN:
             func_80802414_chboilerboss(actor);
             break;
-        case 0xF99:
-        case 0xF9A:
-        case 0xF9B:
+        case ASSET_F99_DIALOG_OLD_KING_COAL_GGM_DAMAGED_1:
+        case ASSET_F9A_DIALOG_OLD_KING_COAL_GGM_DAMAGED_2:
+        case ASSET_F9B_DIALOG_OLD_KING_COAL_GGM_DAMAGED_3:
             func_80109FE8(actor, 1);
             func_808026F0_chboilerboss(actor);
             func_808024DC_chboilerboss(actor);
             break;
-        case 0xF98:
+        case ASSET_F98_DIALOG_OLD_KING_COAL_GGM_DEFEAT:
             spawn_y.local_0 = actor->position[1] + 200.0f;
             _chbaddiesetup_entrypoint_5(
                 (void (*)()) _chbaddiesetup_entrypoint_10, 5, *(s32 *) &actor->position[0], spawn_y.local_1,
@@ -985,7 +985,7 @@ void func_80801D80_chboilerboss(Actor *actor, s32 text_id, s32 choice)
             func_800FDC28(0);
             func_80800F34_chboilerboss(actor, 12);
             break;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (choice > 0)
                 _gcfrontend_entrypoint_11();
             else
@@ -1077,7 +1077,7 @@ void func_80802114_chboilerboss(Actor *actor)
                 boss->phase = 3;
                 sfx_playCommandList(0, D_80802EE4_chboilerboss);
                 func_80800F34_chboilerboss(actor, 0xA);
-                func_8080238C_chboilerboss(actor, 0xF9D, 0);
+                func_8080238C_chboilerboss(actor, ASSET_F9D_DIALOG_OLD_KING_COAL_GGM_MAXIMUM_TEMPERATURE, 0);
             }
     }
 }

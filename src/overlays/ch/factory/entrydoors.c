@@ -13,17 +13,17 @@ void func_808001A0_chfactoryentrydoors(Actor* arg0);
 void func_8080014C_chfactoryentrydoors(Actor* arg0);
 s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808002B0_chfactoryentrydoors = {172, 1163, 0x971, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808002B0_chfactoryentrydoors = {172, 1163, ASSET_971_MODEL_IOH_GI_DOOR_ENTRANCE_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactoryentrydoors,
     actor_new, {{-32768, 9218}}, func_808000CC_chfactoryentrydoors, NULL};
 s16 D_808002F8_chfactoryentrydoors[76] = {
-    1296, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
-    -22617, -22592, 10, -100, 25, -100, 100, 75, 100, 1306, 272, 29, 2419, 27, -800, -700, 46, 215,
+    1296, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
+    -22617, -22592, 10, -100, 25, -100, 100, 75, 100, 1306, 272, 29, ASSET_973_MODEL_NO_ENTRY_SIGN, 27, -800, -700, 46, 215,
     300, 800, 245, 330, 1000, 22, 2, 33, 230, 0, 0, 39, 300, 300, 300, 300, 37, 256, 256, 21, 0,
     230, 43, 2560, 2560, 4, 166, 7, 6, 3, 1047, 15000, 8, 230, 256, 282, 0
 };
 s16 D_80800390_chfactoryentrydoors[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
-ActorData D_808003A0_chfactoryentrydoors = {344, 1243, 0x973, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, actor_draw,
+ActorData D_808003A0_chfactoryentrydoors = {344, 1243, ASSET_973_MODEL_NO_ENTRY_SIGN, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_397_GI_OPEN, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080014C_chfactoryentrydoors,
     actor_new, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, NULL};
 
@@ -56,7 +56,7 @@ s32 func_808000CC_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2)
     s32 id;
 
     if (msg == 0x95) {
-        id = (arg0->unk74_7 == 0x33) ? 0x971 : 0x972;
+        id = (arg0->unk74_7 == 0x33) ? ASSET_971_MODEL_IOH_GI_DOOR_ENTRANCE_1 : ASSET_972_MODEL_IOH_GI_DOOR_ENTRANCE_2;
         func_80103140(arg0, (u16)id, arg0->unk0->unk16);
     }
     return _chdoor_eventHandler(arg0, msg, arg2);

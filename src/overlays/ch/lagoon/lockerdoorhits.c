@@ -7,11 +7,11 @@ void func_80800000_chlagoonlockerdoorhits(Actor* arg0);
 s32 chlagoonlockerdoorhits_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_808003A0_chlagoonlockerdoorhits[22] = {
-    6416, 29, 2299, 20, 45, 400, 600, 27, -800, -600, 34, 435, 460, 435, 435, 30, 50, 70, 13, 75,
+    6416, 29, ASSET_8FB_MODEL_JRL_LOCKER_DOOR_PIECE, 20, 45, 400, 600, 27, -800, -600, 34, 435, 460, 435, 435, 30, 50, 70, 13, 75,
     6426, 0
 };
 s16 D_808003CC_chlagoonlockerdoorhits[12] = {19, 1043, 27, 10, 230, 22, 32760, 1, 1250, 2500, 0, 0};
-u16 D_808003E4_chlagoonlockerdoorhits[10] = {0x8E4, 0x8E5, 0x8E6, 0x8E7, 0x8E8, 0x8E9, 0x8EA, 0x8EB, 0x8EC, 0};
+u16 D_808003E4_chlagoonlockerdoorhits[10] = {ASSET_8E4_MODEL_JRL_LOCKER_DOOR_1, ASSET_8E5_MODEL_JRL_LOCKER_DOOR_2, ASSET_8E6_MODEL_JRL_LOCKER_DOOR_3, ASSET_8E7_MODEL_JRL_LOCKER_DOOR_4, ASSET_8E8_MODEL_JRL_LOCKER_DOOR_5, ASSET_8E9_MODEL_JRL_LOCKER_DOOR_6, ASSET_8EA_MODEL_JRL_LOCKER_DOOR_7, ASSET_8EB_MODEL_JRL_LOCKER_DOOR_8, ASSET_8EC_MODEL_JRL_LOCKER_DOOR_9, 0};
 s16 D_808003F8_chlagoonlockerdoorhits[28] = {17, 0, 25, 5, 0, 10, -13, -3, 9, -31, -11, 10, -23, -11, -11, -5, -6, -3, 6, -4,
     -9, 21, -4, -8, 0, -10, -27, 0};
 u8 D_80800430_chlagoonlockerdoorhits[44] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xA, 0xB, 0xC, 0xD, 0xE, 4, 1, 7, 3, 8, 2, 0xB, 5, 0xA,

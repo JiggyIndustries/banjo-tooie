@@ -29,7 +29,7 @@ ChuffyContEntry D_80800B20_chchuffycont[7] = {{215, FLAG_4ED_TRAIN_PARKED_IN_GGM
     170}, {298, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY, FLAG2_6BB_TRAIN_DESTINATION_HFP_ICY, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED, 71}};
 s16 D_80800B68_chchuffycont[8] = {19, 1257, 22, 20000, 1, 500, 5000, 0};
 f32 D_80800B78_chchuffycont[3] = {0.0f, 0.0f, -1.5e+03f};
-ActorData D_80800B84_chchuffycont = {518, 678, 0x903, 1, NULL, func_808002C4_chchuffycont, func_80105834, func_80800768_chchuffycont,
+ActorData D_80800B84_chchuffycont = {518, 678, ASSET_903_MODEL_CHUFFY_TRAIN_CONTROL_PAD, 1, NULL, func_808002C4_chchuffycont, func_80105834, func_80800768_chchuffycont,
     0, 0, 0.0f, 0, 0, {{10, 6148}}, NULL, NULL, 0, 0, func_80800440_chchuffycont,
     actor_new, {{-32768, 1026}}, func_808001F8_chchuffycont, NULL};
 
@@ -46,20 +46,20 @@ void func_80800000_chchuffycont(Actor* arg0, s32 state)
     func_80102424(arg0, state);
     switch (arg0->unk70_10) {
         case 2:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xF96, 0xE, arg0->position, 0x42);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F96_DIALOG_OLD_KING_COAL_GGM_TRAIN_REFUSE, 0xE, arg0->position, 0x42);
             break;
 
         case 3:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xD80, 0xE, arg0->position, 0x42);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_D80_DIALOG_OLD_KING_COAL_NO_STATIONS_OPEN, 0xE, arg0->position, 0x42);
             break;
 
         case 6:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C5, 0xE, arg0->position, 0x42);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C5_DIALOG_OLD_KING_COAL_HFP_REFUSE_ICY_SIDE, 0xE, arg0->position, 0x42);
             break;
 
         case 5:
             count = func_8080070C_chchuffycont(arg0);
-            _gcnewoption_entrypoint_4(arg0, 1, &_gcnewoption_entrypoint_35, 0, 0x184B);
+            _gcnewoption_entrypoint_4(arg0, 1, &_gcnewoption_entrypoint_35, 0, ASSET_184B_DIALOG_CHUFFY_DESTINATION_MENU);
             option = actor_getAdditionalMem(arg0, 1);
             func_80090708(2);
             _gcnewoption_entrypoint_8(option, (count > 5) ? 5 : count);
@@ -118,7 +118,7 @@ void func_808002C4_chchuffycont(Actor* arg0)
     switch (arg0->unk70_10) {
         case 1:
             if (!flag_getValue(FLAG2_66D_DIALOG_GGM_OLD_KING_COAL_TRAIN_CONTROL_PAD) && !flag_getValue(FLAG_086_GGM_OLD_KING_COAL_DEFEATED) && func_8010CAC0(arg0->position, 0xFA)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xFAC, 0xE, NULL, 0x42);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_FAC_DIALOG_OLD_KING_COAL_GGM_TRAIN_CONTROL_PAD, 0xE, NULL, 0x42);
                 flag_setValueTrue(FLAG2_66D_DIALOG_GGM_OLD_KING_COAL_TRAIN_CONTROL_PAD);
             }
             if (arg0->unk64_19 && _subaddiedialog_entrypoint_4(arg0->position, 100, 0)) {

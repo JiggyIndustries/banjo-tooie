@@ -54,26 +54,26 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg);
 void func_808006EC_chlavagargoyle(Actor *actor);
 s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, s32 arg);
 
-ActorAnimation D_80800CF0_chlavagargoyle[5] = {{0.0f, 0, 0}, {1.0f, 0x434, 68}, {1.0f, 0x434, 10}, {1.0f, 0x434, 68}, {1.0f, 0x434, 68}};
+ActorAnimation D_80800CF0_chlavagargoyle[5] = {{0.0f, 0, 0}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 68}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 10}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 68}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 68}};
 Unk80107388Entry D_80800D18_chlavagargoyle[5] = {{2, 0}, {3, 0}, {3, 3}, {4, 0}, {1, 0}};
 s16 D_80800D2C_chlavagargoyle[8] = {19, 1009, 22, 25000, 10, 256, 0, 0};
 s16 D_80800D3C_chlavagargoyle[32] = {
-    29, 2525, 43, 256, 640, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 256, 640, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -30841, -30816, 10, -100, 25, -100, 100, 75, 100, 0
 };
 ActorData D_80800D7C_chlavagargoyle = {
-    269, 1025, 0x900, 1, D_80800CF0_chlavagargoyle, func_80800054_chlavagargoyle, func_80105834,
+    269, 1025, ASSET_900_MODEL_GARGOYLE, 1, D_80800CF0_chlavagargoyle, func_80800054_chlavagargoyle, func_80105834,
     actor_draw, 0x1F40, 0, 0.0f, 0, 0, {{128, 544}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chlavagargoyle, actor_new, {{-32734, 17425}}, func_80800394_chlavagargoyle,
     D_80800D18_chlavagargoyle
 };
 s16 D_80800DC4_chlavagargoyle[6] = {19, 1155, 10, 256, 0, 0};
 s16 D_80800DD0_chlavagargoyle[28] = {
-    29, 2510, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
+    29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
     0, 0, 6400, 6400, 23, 128, 0
 };
 s16 D_80800E08_chlavagargoyle[30] = {
-    29, 2506, 22, 4096, 50, 2, 21, 25, 243, 34, 128, 256, 0, 0, 43, 256, 256, 27, 500, 500, 24, 0,
+    29, ASSET_9CA_SPRITE_SMOKE_3, 22, 4096, 50, 2, 21, 25, 243, 34, 128, 256, 0, 0, 43, 256, 256, 27, 500, 500, 24, 0,
     11, 3840, 3840, 31, -24416, -24576, 0, 0
 };
 
@@ -289,18 +289,18 @@ void func_8080099C_chlavagargoyle(Actor *actor, f32 *pos)
 }
 
 s16 D_80800E50_chlavagargoyle[36] = {
-    29, 2192, 7, 2, 4, 128, 22, 5510, 43, 512, 640, 45, 250, 500, 27, -1000, -800, 35, 115, 39,
+    29, ASSET_890_MODEL_HFP_GARGOYLE_FIREBALL, 7, 2, 4, 128, 22, 5510, 43, 512, 640, 45, 250, 500, 27, -1000, -800, 35, 115, 39,
     -400, -400, 400, 400, 21, 0, 204, 14, 1, 10, 49, -10, 0, 51, 1, 0
 };
 s16 D_80800E98_chlavagargoyle[32] = {
-    29, 2525, 43, 512, 640, 22, 4096, 34, 128, 256, 1152, 1536, 21, 89, 89, 25, 0, 7, 44, -100, 100,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 640, 22, 4096, 34, 128, 256, 1152, 1536, 21, 89, 89, 25, 0, 7, 44, -100, 100,
     -100, 100, 200, 100, 32, -28291, 25770, 14, 1, 10, 0
 };
 s16 D_80800ED8_chlavagargoyle[36] = {
-    29, 2510, 22, 4608, 50, 2, 21, 76, 230, 34, 102, 102, 25, 25, 43, 192, 192, 27, 400, 400, 24, 0,
+    29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 76, 230, 34, 102, 102, 25, 25, 43, 192, 192, 27, 400, 400, 24, 0,
     0, 3840, 3840, 23, 128, 44, 0, 100, 0, 0, 200, 0, 0, 0
 };
-ActorData D_80800F20_chlavagargoyle = {266, 1026, 0x890, 1, NULL, func_808006EC_chlavagargoyle, func_80105834, actor_draw,
+ActorData D_80800F20_chlavagargoyle = {266, 1026, ASSET_890_MODEL_HFP_GARGOYLE_FIREBALL, 1, NULL, func_808006EC_chlavagargoyle, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800A2C_chlavagargoyle, NULL};
 

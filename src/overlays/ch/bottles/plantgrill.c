@@ -5,7 +5,7 @@ extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_8080000C_chbottlesplantgrill(Actor* arg0);
 
-ActorData D_808000F0_chbottlesplantgrill = {172, 1258, 0x781, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808000F0_chbottlesplantgrill = {172, 1258, ASSET_781_MODEL_JV_GRILL, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chbottlesplantgrill,
     actor_new, {{-32760, 9218}}, _chdoor_eventHandler, NULL};
 

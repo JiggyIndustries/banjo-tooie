@@ -13,7 +13,7 @@ ActorData D_808003F0_chegggolden =
 {
     /*0x0*/ 0x26C,
     /*0x2*/ 0x15F,
-    /*0x4*/ 0x9C3,
+    /*0x4*/ ASSET_9C3_SPRITE_GOLDEN_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_80800110_chegggolden,

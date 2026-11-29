@@ -37,7 +37,7 @@ void func_80800000_chquicksandbaddy(Actor* arg0);
 
 ActorAnimation D_808012A0_chquicksandbaddy[8] = {
     {0.0f, 0x0, 0x0},    {0.0f, 0x0, 0x0}, {0.0f, 0x0, 0x0},    {0.0f, 0x0, 0x0},
-    {4.5f, 0x1E4, 0x4A}, {0.0f, 0x0, 0x0}, {4.5f, 0x1E4, 0x4A}, {4.5f, 0x1E4, 0xA},
+    {4.5f, ASSET_1E4_ANIM_DRAGUNDA_ATTACK, 0x4A}, {0.0f, 0x0, 0x0}, {4.5f, ASSET_1E4_ANIM_DRAGUNDA_ATTACK, 0x4A}, {4.5f, ASSET_1E4_ANIM_DRAGUNDA_ATTACK, 0xA},
 };
 s16 D_808012E0_chquicksandbaddy[8] = {19, 1180, 10, 256, 22, 30000, 0, 0};
 s16 D_808012F0_chquicksandbaddy[8] = {19, 1489, 10, 358, 22, 32000, 0, 0};
@@ -46,15 +46,15 @@ f32 D_80801310_chquicksandbaddy[4] = {0.17f, 0.29f, 0.44f, -1.0f};
 QuicksandSoundEvent D_80801320_chquicksandbaddy[10] = {0.0f,  1.0f,  0.4f, 0.95f, 0.8f,  0.9f, 1.2f,
                                                        0.85f, 1.6f,  0.8f, 2.0f,  0.75f, 2.4f, 0.7f,
                                                        2.5f,  -2.0f, 2.8f, 0.65f, 5.5f,  -1.0f};
-s16 D_80801370_chquicksandbaddy[16] = {29, 2523, 22, 4097, 43, 640, 768, 21, 64, 192, 34, 128, 128, 384, 512, 0};
+s16 D_80801370_chquicksandbaddy[16] = {29, ASSET_9DB_SPRITE_RIPPLE, 22, 4097, 43, 640, 768, 21, 64, 192, 34, 128, 128, 384, 512, 0};
 u8 D_80801390_chquicksandbaddy[4] = {0, 0, 0, 0x8C};
 s16 D_80801394_chquicksandbaddy[32] = {
-    29, 2521, 27, -1000, -900, 45, 300, 400, 22, 4096, 35, 30, 21, 12, 230, 43, 1024, 1024, 47, 128,
+    29, ASSET_9D9_SPRITE_BUBBLE, 27, -1000, -900, 45, 300, 400, 22, 4096, 35, 30, 21, 12, 230, 43, 1024, 1024, 47, 128,
     128, 0, 51, 89, 0, 153, 49, -10, 0, 7, 1, 0
 };
 u8 D_808013D4_chquicksandbaddy[4] = {0, 0, 0, 0xFF};
 ActorData D_808013D8_chquicksandbaddy = {
-    344, 495, 0x66E, 1, D_808012A0_chquicksandbaddy, func_80800140_chquicksandbaddy, func_80105834,
+    344, 495, ASSET_66E_MODEL_DRAGUNDA, 1, D_808012A0_chquicksandbaddy, func_80800140_chquicksandbaddy, func_80105834,
     actor_draw, 0x1F40, 0, 0.0f, 0, 0, {{0, 33}}, NULL, NULL, 0, 0,
     func_80800000_chquicksandbaddy, actor_new, {{-0x8000, 25602}}, NULL, NULL
 };
@@ -274,7 +274,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             break;
     }
 
-    if (D_808012A0_chquicksandbaddy[actor->unk70_10].anim_index == 0x1E4) {
+    if (D_808012A0_chquicksandbaddy[actor->unk70_10].anim_index == ASSET_1E4_ANIM_DRAGUNDA_ATTACK) {
         actor->unk64_16 = 1;
         if (func_80101E14(actor, 0.07f) || func_80101E14(actor, 0.92f)) {
             f32 ground_y;

@@ -14,8 +14,8 @@ s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2);
 s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32* normal, s32 flags);
 
 s16 D_808008C0_choctopus[6] = {19, 1323, 2, 24, 0, 0};
-ActorAnimation D_808008CC_choctopus[5] = {{0.0f, 0, 0}, {1.0f, 370, 1}, {1.0f, 370, 1}, {1.0f, 370, 32}, {1.0f, 370, 1}};
-ActorData D_808008F4_choctopus = {753, 862, 0x6D0, 1, D_808008CC_choctopus, func_80800054_choctopus, func_80105834,
+ActorAnimation D_808008CC_choctopus[5] = {{0.0f, 0, 0}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 32}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}};
+ActorData D_808008F4_choctopus = {753, 862, ASSET_6D0_MODEL_JRL_OCTOPUS, 1, D_808008CC_choctopus, func_80800054_choctopus, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0x157C, 0.0f, 0, 0, {{0, 1320}}, func_80800210_choctopus, func_80108ED0,
     0, 0, func_8080000C_choctopus, actor_new, {{-32720, 9218}}, func_80800348_choctopus,
     NULL};

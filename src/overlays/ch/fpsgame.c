@@ -471,7 +471,7 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
                                        (data >> 16) & 0xFFFF);
             return 1;
         case 0x2E:
-            if (((s16 *) &data)[0] == 0xCEC) {
+            if (((s16 *) &data)[0] == ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN) {
                 func_80800CF8_chfpsgame(actor, 2);
             }
             break;
@@ -594,7 +594,7 @@ void func_80800FF4_chfpsgame(Actor *actor)
     switch (ctrl->state) {
         case 0:
             if (func_800C954C() == 0) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 0x22, 0, 0x6F);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 0x22, 0, 0x6F);
                 func_80800CF8_chfpsgame(actor, 1);
             }
 
@@ -895,7 +895,7 @@ void func_80801B30_chfpsgame(Actor *actor, GraphicsBuffers *dl)
         frac -= whole;
         _fxdialog_entrypoint_1(0x8F, 0x72);
         _fxdialog_entrypoint_2(0.75f);
-        _fxdialog_entrypoint_4(dl, 0xB4F, (s32) (frac * 20.0f), 0.0f, 0.0f,
+        _fxdialog_entrypoint_4(dl, ASSET_B4F_SPRITE_HUD_GRUNTY_TIMER, (s32) (frac * 20.0f), 0.0f, 0.0f,
                                hud->unk559, 0);
         graphics_resetTextParams();
         graphics_setTextAlpha(hud->unk559);

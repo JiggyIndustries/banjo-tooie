@@ -65,7 +65,7 @@ void func_808009BC_chklungophial(Actor *actor, GraphicsBuffers *gfx);
 void func_80800820_chklungophial(Actor *arg0);
 s32 func_80800980_chklungophial(Actor *actor, s32 msg, s32 unused);
 
-ActorData D_80800C30_chklungophial = {818, 1058, 0x708, 1, NULL, func_80800204_chklungophial, func_80105834, actor_draw,
+ActorData D_80800C30_chklungophial = {818, 1058, ASSET_708_MODEL_KLUNGO_POTION, 1, NULL, func_80800204_chklungophial, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{0, 68}}, NULL, func_80108ED0, 0x14, 0, func_80800018_chklungophial,
     actor_new, {{0, 0}}, func_8080038C_chklungophial, NULL};
 ActorData D_80800C78_chklungophial = {819, 1059, 0xFFFF, 1, NULL, func_80800828_chklungophial, func_80105834, func_808009BC_chklungophial,
@@ -74,15 +74,15 @@ ActorData D_80800C78_chklungophial = {819, 1059, 0xFFFF, 1, NULL, func_80800828_
 s32 D_80800CC0_chklungophial[3] = {255, 255, 128};
 s16 D_80800CCC_chklungophial[8] = {19, 1537, 13, 243, 268, 2, 0, 0};
 s16 D_80800CDC_chklungophial[30] = {
-    29, 1968, 22, 1414, 43, 307, 409, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34,
+    29, ASSET_7B0_MODEL_KLUNGO_POTION_SHARD, 22, 1414, 43, 307, 409, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34,
     256, 307, 128, 153, 21, 0, 204, 14, 30, 50, 0
 };
 s16 D_80800D18_chklungophial[8] = {19, 1165, 24, 13, 345, 371, 0, 0};
-s16 D_80800D28_chklungophial[20] = {29, 2525, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 43, 307, 358, 32, -1, 16608, 0};
+s16 D_80800D28_chklungophial[20] = {29, ASSET_9DD_SPRITE_SMOKE_1, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 43, 307, 358, 32, -1, 16608, 0};
 s16 D_80800D50_chklungophial[14] = {19, 1244, 13, 256, 281, 21, 38, 128, 102, 1, 800, 3500, 0, 0};
-s16 D_80800D6C_chklungophial[18] = {272, 29, 2081, 43, 512, 640, 34, 384, 512, 1152, 1280, 21, 0, 128, 51, 3, 0, 0};
+s16 D_80800D6C_chklungophial[18] = {272, 29, ASSET_821_MODEL_PARTICLE_UNKNOWN, 43, 512, 640, 34, 384, 512, 1152, 1280, 21, 0, 128, 51, 3, 0, 0};
 s16 D_80800D90_chklungophial[30] = {
-    1040, 29, 2525, 27, 150, 175, 11, 20, 40, 0, 0, 32, -1, -16288, 34, 102, 128, 153, 179, 21, 0,
+    1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 27, 150, 175, 11, 20, 40, 0, 0, 32, -1, -16288, 34, 102, 128, 153, 179, 21, 0,
     153, 42, 0, 10, 256, 384, 15, 0, 0
 };
 s16 D_80800DCC_chklungophial[10] = {19, 1055, 24, 13, 166, 192, 0, 0, 0, 0};
@@ -319,7 +319,7 @@ void func_808009BC_chklungophial(Actor *actor, GraphicsBuffers *gfx)
     entry = data->entries;
     actor->unk7C_12 = 1;
     if (data->count) {
-        sprite = asset_load(0x9CF);
+        sprite = asset_load(ASSET_9CF_SPRITE_KLUNGO_PHIAL_TRAIL);
         func_800E2588(1);
         func_800E2594(gfx, sprite);
         func_800E24D8(1);

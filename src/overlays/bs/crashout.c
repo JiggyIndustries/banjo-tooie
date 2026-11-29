@@ -30,7 +30,7 @@ void func_808000B0_bscrashout(PlayerState* self, s32 arg1)
     switch (arg1)
     {
         case 1:
-            baanim_playForDuration_onceSmooth(self, 0x3E, 1.4f);
+            baanim_playForDuration_onceSmooth(self, ASSET_3E_ANIM_BSBFLY_BEAK_BOMB_CRASH, 1.4f);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_3_LOCKED_ROTATION);
             baphysics_set_target_yaw(self, yaw_getIdeal(self));
             baphysics_set_target_horizontal_velocity(self, self->unk16C);
@@ -38,7 +38,7 @@ void func_808000B0_bscrashout(PlayerState* self, s32 arg1)
             return;
         case 2:
             func_800951B4(self);
-            baanim_playForDuration_onceSmooth(self, 0xD2, 2.25f);
+            baanim_playForDuration_onceSmooth(self, ASSET_D2_ANIM_BSSPLAT, 2.25f);
             return;
         case 3:
             func_800A0180(self);

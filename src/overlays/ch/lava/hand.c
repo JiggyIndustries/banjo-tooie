@@ -49,32 +49,32 @@ void func_80800E0C_chlavahand(Actor *this);
 
 ActorAnimation D_808012C0_chlavahand[10] = {
     {0.0f, 0, 0},
-    {2.2f, 0x423, 68},
-    {2.2f, 0x423, 66},
-    {2.2f, 0x4B4, 66},
-    {1.2f, 0x424, 66},
-    {1.2f, 0x4B5, 66},
-    {1.2f, 0x424, 132},
-    {1.2f, 0x4B5, 132},
-    {1.2f, 0x424, 132},
-    {2.2f, 0x423, 68},
+    {2.2f, ASSET_423_ANIM_HOTHAND_ATTACK, 68},
+    {2.2f, ASSET_423_ANIM_HOTHAND_ATTACK, 66},
+    {2.2f, ASSET_4B4_ANIM_HOTHAND_3_APPEAR, 66},
+    {1.2f, ASSET_424_ANIM_HOTHAND_DIE, 66},
+    {1.2f, ASSET_4B5_ANIM_HOTHAND_3_DIE, 66},
+    {1.2f, ASSET_424_ANIM_HOTHAND_DIE, 132},
+    {1.2f, ASSET_4B5_ANIM_HOTHAND_3_DIE, 132},
+    {1.2f, ASSET_424_ANIM_HOTHAND_DIE, 132},
+    {2.2f, ASSET_423_ANIM_HOTHAND_ATTACK, 68},
 };
 Unk80107388Entry D_80801310_chlavahand[5] = {{1, 0}, {6, 0}, {6, 3}, {8, 0}, {9, 0}};
 s16 D_80801324_chlavahand[6] = {19, 1155, 10, 256, 0, 0};
 s16 D_80801330_chlavahand[56] = {
-    272, 29, 2524, 24, 0, 19, 1536, 2560, 27, 450, 600, 32, -27026, 23240, 34, 51, 51, 512, 768, 21,
-    102, 115, 42, 256, 256, 512, 640, 22, 4112, 282, 272, 29, 2343, 27, 450, 600, 32, -27026, 23295,
+    272, 29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 19, 1536, 2560, 27, 450, 600, 32, -27026, 23240, 34, 51, 51, 512, 768, 21,
+    102, 115, 42, 256, 256, 512, 640, 22, 4112, 282, 272, 29, ASSET_927_MODEL_HOTHAND_FLAME_1, 27, 450, 600, 32, -27026, 23295,
     34, 256, 512, 0, 0, 21, 25, 25, 43, 256, 384, 7, 1, 22, 4112, 282, 0
 };
 s32 D_808013A0_chlavahand[12] = {0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
                                  0x30, 0x31, 0x32, 0x33, 0x34, 0x35};
 ActorData D_808013D0_chlavahand = {
-    265, 1001, 0x925, 1, D_808012C0_chlavahand, func_80800124_chlavahand, func_80105834,
+    265, 1001, ASSET_925_MODEL_HOTHAND_2, 1, D_808012C0_chlavahand, func_80800124_chlavahand, func_80105834,
     func_80800D8C_chlavahand, 0x5DC, 0, 0.0f, 0, 0, {{2, 104}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chlavahand, actor_new, {{-32736, 1025}}, func_80800AAC_chlavahand,
     D_80801310_chlavahand
 };
-ActorData D_80801418_chlavahand = {344, 1024, 0x927, 1, NULL, func_80800E0C_chlavahand, func_80105834, func_8010A730,
+ActorData D_80801418_chlavahand = {344, 1024, ASSET_927_MODEL_HOTHAND_FLAME_1, 1, NULL, func_80800E0C_chlavahand, func_80105834, func_8010A730,
     0x5DC, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
@@ -95,10 +95,10 @@ void func_80800024_chlavahand(Actor *actor)
     character_getCoords(character_getActiveIndex(), player_pos);
     side = func_800F1F0C(actor->position, player_pos, actor->rotation[1]);
     if (side >= -90.0f && side <= 0.0f) {
-        func_80103140(actor, 0x925, actor->unk0->unk16);
+        func_80103140(actor, ASSET_925_MODEL_HOTHAND_2, actor->unk0->unk16);
         func_80102424(actor, 2);
     } else if (side <= 90.0f && side > 0.0f) {
-        func_80103140(actor, 0x92C, actor->unk0->unk16);
+        func_80103140(actor, ASSET_92C_MODEL_HOTHAND_3, actor->unk0->unk16);
         func_80102424(actor, 3);
     }
     actor_enableCollision(actor);
@@ -325,12 +325,12 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data)
     switch (event) {
         case 0x3D:
             child = func_80108528(0x400, actor->position, 0, &actor);
-            func_80103140(child, 0x927, 0);
+            func_80103140(child, ASSET_927_MODEL_HOTHAND_FLAME_1, 0);
             child->unk3C = actor->unk0;
             actor->unk3C = child->unk0;
             child->unk50s = actor->unk0->unk12_1;
             child = func_80108528(0x400, actor->position, 0, &actor);
-            func_80103140(child, 0x926, 0);
+            func_80103140(child, ASSET_926_MODEL_HOTHAND_FLAME_2, 0);
             child->unk3C = actor->unk0;
             child->unk50s = actor->unk0->unk12_1;
             child->unk7C = actor->unk7C;
@@ -431,7 +431,7 @@ void func_80800FB4_chlavahand(Actor *actor, GraphicsBuffers *gfx)
     model = asset_load(actor->unk0->unk14);
     skeleton = actorList_getFromMarker(actor->unk3C);
     actor_predrawMethod(actor);
-    if (actor->unk0->unk14 == 0x927) {
+    if (actor->unk0->unk14 == ASSET_927_MODEL_HOTHAND_FLAME_1) {
         func_808011BC_chlavahand(skeleton, gfx, model,0x2A, actor->scale,
                                  actor->alpha, actor->unk7A_14);
         func_808011BC_chlavahand(skeleton, gfx, model,0x2C, actor->scale,

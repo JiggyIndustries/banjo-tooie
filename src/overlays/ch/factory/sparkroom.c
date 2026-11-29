@@ -223,12 +223,12 @@ void func_808006D0_chfactorysparkroom(Actor *actor, f32 blend)
 }
 
 SparkRoomColor D_808010FC_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-ActorData D_80801108_chfactorysparkroom = {344, 1043, 0x6B9, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
+ActorData D_80801108_chfactorysparkroom = {344, 1043, ASSET_6B9_MODEL_CABLE_SPARK, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800D30_chfactorysparkroom, func_80108ED0,
     0x210, 0, func_80800000_chfactorysparkroom, actor_new, {{-32768, 1024}},
     func_80800D90_chfactorysparkroom, NULL};
 Vec3f D_80801150_chfactorysparkroom = {{-2500.0f, 0.0f, 0.0f}};
-ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_8080115C_chfactorysparkroom = {835, 1005, ASSET_883_MODEL_GI_EXTRACTOR_FAN_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
     actor_new, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
 
@@ -281,7 +281,7 @@ void func_80800838_chfactorysparkroom(Actor *actor, GraphicsBuffers *param_1)
         }
     }
     if ((actor->unk74_7 / 10.0f) * 0.3f < actor->unk54) {
-        arc_model = asset_load(0x6B9);
+        arc_model = asset_load(ASSET_6B9_MODEL_CABLE_SPARK);
         for (i = 0; i < 10; i++) {
             player = character_getActiveIndex();
             func_800F5A2C(player, i, bone_pos);
@@ -405,7 +405,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
                     return 1;
                 }
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1365, 7, actor->position, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1365_DIALOG_MR_TANNOY_ECONOMY_DETOX, 7, actor->position, 0xA3);
                 flag_setValueFalse(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
                 actor_queueSpawnCall(actor, 0);
                 return 1;
@@ -414,7 +414,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
             if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED) && !actor->unk74_30) {
                 actor->unk74_30 = 1;
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x133C, 7, actor->position, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_133C_DIALOG_MR_TANNOY_EXTRACTOR_FAN_NOT_REQUIRED, 7, actor->position, 0xA3);
             }
 
             return 1;

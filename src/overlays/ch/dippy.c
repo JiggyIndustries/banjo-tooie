@@ -34,40 +34,40 @@ s16 D_80801480_chdippy[8] = {19, 1226, 2, 24, 13, 115, 140, 0};
 s16 D_80801490_chdippy[8] = {19, 1226, 2, 24, 13, 153, 179, 0};
 s16 D_808014A0_chdippy[8] = {19, 1361, 2, 24, 13, 204, 230, 0};
 s16 D_808014B0_chdippy[20] = {
-    29, 2523, 22, 1, 43, 179, 179, 21, 0, 179, 34, 204, 204, 460, 486, 31, -1, -512,
+    29, ASSET_9DB_SPRITE_RIPPLE, 22, 1, 43, 179, 179, 21, 0, 179, 34, 204, 204, 460, 486, 31, -1, -512,
     0, 0
 };
 s16 D_808014D8_chdippy[20] = {
-    29, 2547, 32, -1, -332, 34, 102, 128, 51, 76, 27, -3500, -3500, 7, 1, 43, 2560, 2560,
+    29, ASSET_9F3_MODEL_WATER_DROP, 32, -1, -332, 34, 102, 128, 51, 76, 27, -3500, -3500, 7, 1, 43, 2560, 2560,
     0, 0
 };
 ActorAnimation D_80801500_chdippy[16] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {16.0f, 727, 2},
-    {4.0f, 729, 2},
-    {8.3f, 728, 1},
-    {3.5f, 730, 2},
-    {1.6f, 734, 2},
-    {5.7f, 732, 1},
-    {3.6f, 733, 2},
-    {7.1f, 731, 2},
-    {1.6f, 734, 2},
-    {4.8f, 735, 1},
-    {1.6f, 736, 2},
-    {1.6f, 734, 2},
-    {5.7f, 732, 1},
+    {16.0f, ASSET_2D7_ANIM_DIPPY_ENTER, 2},
+    {4.0f, ASSET_2D9_ANIM_DIPPY_ENTER_2, 2},
+    {8.3f, ASSET_2D8_ANIM_DIPPY_TALK, 1},
+    {3.5f, ASSET_2DA_ANIM_DIPPY_EXIT, 2},
+    {1.6f, ASSET_2DE_ANIM_DIPPY_ENTER_3, 2},
+    {5.7f, ASSET_2DC_ANIM_DIPPY_TALK_2, 1},
+    {3.6f, ASSET_2DD_ANIM_DIPPY_EXIT_2, 2},
+    {7.1f, ASSET_2DB_ANIM_DIPPY_DRINK, 2},
+    {1.6f, ASSET_2DE_ANIM_DIPPY_ENTER_3, 2},
+    {4.8f, ASSET_2DF_ANIM_DIPPY_TALK_3, 1},
+    {1.6f, ASSET_2E0_ANIM_DIPPY_EXIT_3, 2},
+    {1.6f, ASSET_2DE_ANIM_DIPPY_ENTER_3, 2},
+    {5.7f, ASSET_2DC_ANIM_DIPPY_TALK_2, 1},
 };
-ActorData D_80801580_chdippy = {832, 1069, 0x7E9, 5, D_80801500_chdippy, func_808000D8_chdippy, func_80105834, actor_draw,
+ActorData D_80801580_chdippy = {832, 1069, ASSET_7E9_MODEL_DIPPY, 5, D_80801500_chdippy, func_808000D8_chdippy, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 1096}}, NULL, NULL, 0, 0, func_80800018_chdippy,
     actor_new, {{-32768, 1026}}, func_80800374_chdippy, NULL};
-ActorData D_808015C8_chdippy = {344, 1089, 0x8DF, 2, NULL, func_80800D9C_chdippy, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808015C8_chdippy = {344, 1089, ASSET_8DF_MODEL_TDL_DIPPYS_POOL_FILL, 2, NULL, func_80800D9C_chdippy, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{2, 7232}}, NULL, NULL, 0, 0, func_80800D84_chdippy, actor_new,
     {{-32768, 9218}}, func_80801110_chdippy, NULL};
 s16 D_80801610_chdippy[8] = {19, 1300, 2, 24, 13, 51, 76, 0};
 s16 D_80801620_chdippy[22] = {
-    29, 2525, 22, 512, 43, 460, 563, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 43, 460, 563, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7,
     31, -8537, 28928, 0
 };
 s16 D_8080164C_chdippy[8] = {19, 1072, 2, 13, 128, 153, 0, 0};
@@ -81,7 +81,7 @@ f32 D_808016C4_chdippy[6] = {0.24f, 0.36f, 0.62f, 0.7f, 0.8f, -1.0f};
 f32 D_808016DC_chdippy[3] = {0.47f, 0.92f, -1.0f};
 u8 D_808016E8_chdippy[4][2] = {{1, 0}, {0, 3}, {2, 3}, {0, 0}};
 s16 D_808016F0_chdippy[34] = {
-    29, 2525, 22, 4624, 24, 0, 7, 7680, 7680, 45, 200, 300, 11, 180, 180, 30, -10, 34,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4624, 24, 0, 7, 7680, 7680, 45, 200, 300, 11, 180, 180, 30, -10, 34,
     460, 563, 204, 256, -16382, 21, 25, 153, 43, 307, 358, 27, 200, 300, 0, 0
 };
 s16 D_80801734_chdippy[12] = {19, 1363, 13, 256, 358, 22, 18000, 1, 0, 10000, 0, 0};
@@ -135,12 +135,12 @@ void func_808000D8_chdippy(Actor* arg0)
     case 3:
         if (func_80101E14(arg0, 0.6f) != 0)
         {
-            _chintrotext_entrypoint_1(0x18B9, 0xE, 1, 0);
+            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 0xE, 1, 0);
         }
         func_80800800_chdippy(arg0);
         if (func_80101DDC(arg0) != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17E9, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17E9_DIALOG_DIPPY_FIRST_MEET, 6, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 5);
             return;
         }
@@ -155,7 +155,7 @@ void func_808000D8_chdippy(Actor* arg0)
                 func_80800654_chdippy(arg0, 0xA);
                 return;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EA, 7, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EA_DIALOG_DIPPY_REMINDER, 7, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 5);
             return;
         }
@@ -172,7 +172,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_80800990_chdippy(arg0);
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EB, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EB_DIALOG_DIPPY_POOL_FILLED, 6, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 8);
             return;
         }
@@ -189,7 +189,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_808009D8_chdippy(arg0);
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EC, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EC_DIALOG_DIPPY_COMPLETE, 6, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 8);
             return;
         }
@@ -197,7 +197,7 @@ void func_808000D8_chdippy(Actor* arg0)
     case 11:
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17ED, 7, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17ED_DIALOG_DIPPY_DONE, 7, arg0->position, 0xAC);
             func_80800654_chdippy(arg0, 0xC);
             return;
         }
@@ -261,20 +261,20 @@ void func_8080047C_chdippy(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x17E9:
+    case ASSET_17E9_DIALOG_DIPPY_FIRST_MEET:
         func_80800654_chdippy(arg0, 6);
         return;
-    case 0x17EA:
+    case ASSET_17EA_DIALOG_DIPPY_REMINDER:
         func_80800654_chdippy(arg0, 6);
         return;
-    case 0x17EB:
+    case ASSET_17EB_DIALOG_DIPPY_POOL_FILLED:
         func_80800654_chdippy(arg0, 0xA);
         return;
-    case 0x17EC:
+    case ASSET_17EC_DIALOG_DIPPY_COMPLETE:
         func_800D0C78(0x2AU, TYPE_1_JIGGY, 0U);
         func_80800654_chdippy(arg0, 9);
         return;
-    case 0x17ED:
+    case ASSET_17ED_DIALOG_DIPPY_DONE:
         func_80800654_chdippy(arg0, 0xD);
     default:
         return;

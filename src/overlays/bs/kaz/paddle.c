@@ -109,7 +109,7 @@ void func_80800190_bskazpaddle(PlayerState *self) {
     func_800A046C(self);
     sp28 = func_800A3298(self);
     anctrl_reset(animCtrl);
-    anctrl_setIndex(animCtrl, ASSET_139_ANIM_BSKAZPADDLE_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_139_ANIM_BSKAZPADDLE);
     anctrl_setPlaybackType(animCtrl, 2);
     anctrl_setDuration(animCtrl, 1.2);
     anctrl_setStart(animCtrl, 0.6412);
@@ -164,7 +164,7 @@ void func_80800448_bskazpaddle(PlayerState *self) {
 
 void func_80800468_bskazpaddle(PlayerState *self) {
     func_80800068_bskazpaddle(self);
-    baanim_playForDuration_loopSmooth(self, ASSET_139_ANIM_BSKAZPADDLE_UNKNOWN, 0.7);
+    baanim_playForDuration_loopSmooth(self, ASSET_139_ANIM_BSKAZPADDLE, 0.7);
     func_8008CA4C(self, BAANIM_UPDATE_2_SCALE_HORZ);
     baanim_setDurationRange(self, 0.3, 1.5);
     func_8008C9F0(self, 30, 350, 1, 0.5f);
@@ -218,7 +218,7 @@ void func_80800664_bskazpaddle(PlayerState *self) {
 
 void func_8080068C_bskazpaddle(PlayerState *self) {
     func_80800068_bskazpaddle(self);
-    baanim_playForDuration_loopSmooth(self, ASSET_139_ANIM_BSKAZPADDLE_UNKNOWN, 2.8);
+    baanim_playForDuration_loopSmooth(self, ASSET_139_ANIM_BSKAZPADDLE, 2.8);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 500, 5);
     baphysics_set_target_horizontal_velocity(self, 0);

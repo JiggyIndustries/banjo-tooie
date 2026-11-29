@@ -28,7 +28,7 @@ s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2);
 
 s32 D_80800B70_chcablespark[2][3] = {{192, 192, 255}, {128, 128, 160}};
 ActorData D_80800B88_chcablespark = {
-    676, 829, 0x6B9, 1, NULL, func_8080000C_chcablespark, func_80105834, func_8080040C_chcablespark,
+    676, 829, ASSET_6B9_MODEL_CABLE_SPARK, 1, NULL, func_8080000C_chcablespark, func_80105834, func_8080040C_chcablespark,
     0x708, 0, 0.0f, 0, 0, {{0, 0}}, func_808002BC_chcablespark, NULL, 0, 0,
     func_8080024C_chcablespark, actor_new, {{-0x8000, 25603}}, func_808002E8_chcablespark, NULL
 };
@@ -151,7 +151,7 @@ void func_8080040C_chcablespark(Actor* arg0, GraphicsBuffers* arg1)
     arg0->unk64_20 = (s32)arg0->unk64_20 ^ 1;
     modelRender_setDepthMode(1);
     modelRender_setAppendageVisibility(4, func_80800828_chcablespark(arg0) ? 1 : 2);
-    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x6BC));
+    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_6BC_MODEL_CABLE_SPARK_PART_2));
     arg0->unk7C_12 = func_800DF350();
     if (arg0->unk70_10 == 3) {
         func_80800590_chcablespark(arg0, rotation);
@@ -161,7 +161,7 @@ void func_8080040C_chcablespark(Actor* arg0, GraphicsBuffers* arg1)
         if (func_800E88E4(CABLESPARK_DATA(arg0)->unk0) == 1 && arg0->unk64_20 && arg0->unk7C_12) {
             viewport_getRotation_vec3f(rotation);
             modelRender_setDepthMode(0);
-            func_800DE448(arg0->position, rotation, arg0->scale, NULL, asset_load(0x6BB));
+            func_800DE448(arg0->position, rotation, arg0->scale, NULL, asset_load(ASSET_6BB_MODEL_CABLE_SPARK_PART_1));
         }
     }
 }

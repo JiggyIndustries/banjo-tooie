@@ -38,15 +38,15 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2);
 
 Vec3f D_80800F00_chtoxicroombits = {{-4e+02f, 4e+02f, 2e+03f}};
 s16 D_80800F0C_chtoxicroombits[36] = {
-    29, 2525, 43, 2048, 3072, 34, 512, 640, 2048, 2560, 21, 12, 153, 25, 0, 7, 44, 0, 0, -200, 0,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 2048, 3072, 34, 512, 640, 2048, 2560, 21, 12, 153, 25, 0, 7, 44, 0, 0, -200, 0,
     100, -100, 32, -24416, -24448, 10, -20, -50, -20, 20, 50, 20, 22, 4, 0
 };
 s16 D_80800F54_chtoxicroombits[38] = {
-    29, 2525, 43, 1280, 1792, 34, 512, 640, 5120, 7680, 21, 12, 153, 25, 0, 7, 44, 0, 0, -200, 0,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1280, 1792, 34, 512, 640, 5120, 7680, 21, 12, 153, 25, 0, 7, 44, 0, 0, -200, 0,
     100, -100, 31, 255, 2560, 20482, 10, -20, -50, -20, 20, 50, 20, 22, 4, 0, 0
 };
 s16 D_80800FA0_chtoxicroombits[8] = {19, 1184, 22, 28000, 1, 200, 6000, 0};
-ActorData D_80800FB0_chtoxicroombits = {270, 1002, 0x884, 1, NULL, NULL, func_80105834, func_808001D4_chtoxicroombits, 0,
+ActorData D_80800FB0_chtoxicroombits = {270, 1002, ASSET_884_MODEL_GI_QUALITY_CONTROL_TOXIC_TARGET, 1, NULL, NULL, func_80105834, func_808001D4_chtoxicroombits, 0,
     0, 0.0f, 0, 0, {{8320, 68}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2048}}, func_80800000_chtoxicroombits, NULL};
 ToxicRoomBitsEntry D_80800FF8_chtoxicroombits[6] = {{4, 0x4B}, {3, 0x44}, {2, 0x3D}, {2, 0x36}, {1, 0x2F}, {1, 0x28}};
@@ -61,7 +61,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
     switch (msg) {
         case 0x40:
             _subaddieaudioquick_entrypoint_2(this, this->position, D_80800FA0_chtoxicroombits);
-            if (this->unk0->unk14 == 0x884) {
+            if (this->unk0->unk14 == ASSET_884_MODEL_GI_QUALITY_CONTROL_TOXIC_TARGET) {
                 func_800BBCB8(this->position, NULL, 1.0f, 5, D_80800F54_chtoxicroombits);
                 if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                     flag_setValueTrue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
@@ -108,7 +108,7 @@ void func_808001D4_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
     this->position[1] = ml_cos_deg(t * 360.0f * 18.0f) * 3.0f + 395.0f;
     this->rotation[0] = ml_cos_deg(t * 360.0f * 18.0f);
     actor_draw(this, gfx);
-    if (this->unk7C_12 && this->unk0->unk14 == 0x885) {
+    if (this->unk7C_12 && this->unk0->unk14 == ASSET_885_MODEL_GI_QUALITY_CONTROL_TARGET) {
         viewport_getPosition_vec3f(vec);
         if (vec[0] < -400.0f) {
             _subaddieskeleton_entrypoint_2(this->unk0, 5, pos);
@@ -124,7 +124,7 @@ void func_808001D4_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
         }
         ml_vec3f_assign_value(vec, 1.0f - dist, 1.0f - dist, 1.0f);
         func_800E2588(1);
-        func_800E2AA4(gfx, asset_load(0x9DE), 0, 0, pos, vec);
+        func_800E2AA4(gfx, asset_load(ASSET_9DE_SPRITE_WHITE_SPARKLE), 0, 0, pos, vec);
     }
 }
 
@@ -263,7 +263,7 @@ void func_80800A2C_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
         pos[1] = ml_cos_deg(t * 360.0f * 18.0f) * 3.0f + 395.0f;
         rot.f[0] = ml_cos_deg(t * 360.0f * 18.0f);
         modelRender_setDepthMode(1);
-        modelRender_draw(gfx, pos, rot.f, 1.0f, NULL, asset_load(0x882));
+        modelRender_draw(gfx, pos, rot.f, 1.0f, NULL, asset_load(ASSET_882_MODEL_GI_QUALITY_CONTROL_BELT));
         pos[2] += 250.0f;
     }
 }
@@ -302,7 +302,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             } else {
                 if (!flag_getValue(FLAG2_6AB_DIALOG_GI_MR_TANNOY_TOXIC_GAS_ALERT)) {
                     _chmrtannoy_entrypoint_0();
-                    _subaddiedialog_entrypoint_11(this->unk0, 0x133E, 7, this->position, 0xA3);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_133E_DIALOG_MR_TANNOY_TOXIC_GAS_ALERT, 7, this->position, 0xA3);
                     flag_setValueTrue(FLAG2_6AB_DIALOG_GI_MR_TANNOY_TOXIC_GAS_ALERT);
                 } else {
                     hudtimer_pushWaterType(4);
@@ -325,7 +325,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             return 3;
 
         case 0x2E:
-            if (*(s16*)&arg2 == 0x133E) {
+            if (*(s16*)&arg2 == ASSET_133E_DIALOG_MR_TANNOY_TOXIC_GAS_ALERT) {
                 hudtimer_pushWaterType(4);
             }
             return TRUE;
@@ -334,10 +334,10 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             actor = actor_spawnWithYaw_f32(0x3EA, D_80801028_chtoxicroombits, 0xB4);
             func_80109F08(actor, 0x40);
             if (arg2 >= 100) {
-                func_80103140(actor, 0x885, actor->unk0->unk16);
+                func_80103140(actor, ASSET_885_MODEL_GI_QUALITY_CONTROL_TARGET, actor->unk0->unk16);
                 arg2 -= 100;
             } else {
-                func_80103140(actor, 0x884, actor->unk0->unk16);
+                func_80103140(actor, ASSET_884_MODEL_GI_QUALITY_CONTROL_TOXIC_TARGET, actor->unk0->unk16);
             }
             actor->position[2] -= ml_map_f(arg2, 0.0f, 16.0f, 0.0f, 4000.0f);
             return TRUE;

@@ -14,7 +14,7 @@ s16 D_80800840_chtorpedo[58] = {
     45, 80, 90, 43, 128, 256, 34, 61, 64, 74, 89, 2074, 0, 0
 };
 s16 D_808008B4_chtorpedo[32] = {
-    1552, 29, 2518, 21, 25, 153, 50, 2, 22, 4096, 30, 30, 30, 14, 50, 60, 25, 0, 0, 34, 153, 204,
+    1552, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 25, 153, 50, 2, 22, 4096, 30, 30, 30, 14, 50, 60, 25, 0, 0, 34, 153, 204,
     384, 512, 42, 8, 8, 179, 179, 15, 0, 0
 };
 s16 D_808008F4_chtorpedo[18] = {43, 102, 140, 34, 12, 12, 28, 28, 44, -40, -40, -40, 40, 40, 40, 282, 0, 0};
@@ -23,7 +23,7 @@ s16 D_80800918_chtorpedo[28] = {
     -40, 40, 40, 40, 282, 0, 0
 };
 s32 D_80800950_chtorpedo[3] = {0xFF, 0xC0, 0x40};
-ActorData D_8080095C_chtorpedo = {634, 360, 0x627, 1, NULL, func_808003DC_chtorpedo, func_80105834, actor_draw,
+ActorData D_8080095C_chtorpedo = {634, 360, ASSET_627_MODEL_SUBMARINE_TORPEDO, 1, NULL, func_808003DC_chtorpedo, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800394_chtorpedo, func_80108ED0, 0x34, 0,
     NULL, actor_new, {{0, 0}}, func_80800720_chtorpedo, NULL};
 

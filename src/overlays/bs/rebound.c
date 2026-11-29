@@ -13,7 +13,7 @@ BsScript D_80800120_bsrebound[4] = {
 
 void func_80800000_bsrebound(PlayerState *self) {
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0xF, 0.5823f);
+    _babounce_entrypoint_5(self, ASSET_F_ANIM_BSREBOUND, 0.5823f);
 }
 
 void func_80800038_bsrebound(PlayerState *self) {

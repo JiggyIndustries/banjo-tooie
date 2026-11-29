@@ -50,19 +50,19 @@ void func_80800224_chstonepillar(Actor* arg0);
 void func_808001FC_chstonepillar(Actor* arg0);
 s32 func_80800390_chstonepillar(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_808013F0_chstonepillar = {415, 302, 0x649, 1, NULL, func_80800018_chstonepillar, func_80105834, func_808003F4_chstonepillar,
+ActorData D_808013F0_chstonepillar = {415, 302, ASSET_649_MODEL_MT_PRISON_COMPOUND_STONE_PILLAR, 1, NULL, func_80800018_chstonepillar, func_80105834, func_808003F4_chstonepillar,
     0, 0, 0.0f, 0, 0, {{0, 3074}}, NULL, NULL, 0x3C, 0, func_80800520_chstonepillar,
     actor_new, {{-32768, 8194}}, func_8080031C_chstonepillar, NULL};
-ActorData D_80801438_chstonepillar = {416, 303, 0x64A, 1, NULL, func_80800224_chstonepillar, func_80105834, actor_draw,
+ActorData D_80801438_chstonepillar = {416, 303, ASSET_64A_MODEL_MT_COLUMNS_VAULT_STONE_PILLAR, 1, NULL, func_80800224_chstonepillar, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0x3C, 0, func_808001FC_chstonepillar,
     actor_new, {{-32760, 8192}}, func_80800390_chstonepillar, NULL};
 s16 D_80801480_chstonepillar[6] = {4, 6, 8, 10, 0, 0};
 s16 D_8080148C_chstonepillar[6] = {19, 1001, 22, 18000, 2, 0};
 s16 D_80801498_chstonepillar[16] = {
-    29, 2505, 21, 38, 204, 24, 0, 0, 3584, 3584, 35, 256, 43, 256, 256, 0
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 21, 38, 204, 24, 0, 0, 3584, 3584, 35, 256, 43, 256, 256, 0
 };
 s16 D_808014B8_chstonepillar[28] = {
-    29, 2505, 35, 192, 32, 28260, 20672, 21, 38, 204, 24, 0, 0, 3584, 3584, 43, 76, 128, 11, 180,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 35, 192, 32, 28260, 20672, 21, 38, 204, 24, 0, 0, 3584, 3584, 43, 76, 128, 11, 180,
     200, 0, 0, 45, 175, 250, 0, 0
 };
 s16 D_808014F0_chstonepillar[8] = {19, 1193, 22, 32000, 20, 0, 0, 0};

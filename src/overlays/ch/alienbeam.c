@@ -13,7 +13,7 @@ void func_8080015C_chalienbeam(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chalienbeam(Actor* arg0);
 s32 func_80800110_chalienbeam(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001A0_chalienbeam = {344, 1126, 0x81B, 1, NULL, func_80800088_chalienbeam, func_80105834, func_8080015C_chalienbeam,
+ActorData D_808001A0_chalienbeam = {344, 1126, ASSET_81B_MODEL_BEAM, 1, NULL, func_80800088_chalienbeam, func_80105834, func_8080015C_chalienbeam,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, NULL, NULL, 0, 0, func_8080000C_chalienbeam, actor_new,
     {{-32768, 2}}, func_80800110_chalienbeam, NULL};
 

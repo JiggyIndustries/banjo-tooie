@@ -8,10 +8,10 @@ void func_80800018_chflysaucerdoor(Actor* arg0);
 void func_80800140_chflysaucerdoor(Actor *arg0);
 s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800160_chflysaucerdoor = {721, 780, 0x76A, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0x5DC,
+ActorData D_80800160_chflysaucerdoor = {721, 780, ASSET_76A_MODEL_WW_SAUCER_OF_PERIL_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0x5DC,
     0, 0.0f, FLAG_0B3_WW_SAUCER_OF_PERIL_DOOR_OPEN, 0, {{8, 3076}}, NULL, NULL, 0, 0, func_80800018_chflysaucerdoor,
     actor_new, {{-32768, 8194}}, _chdoor_eventHandler, NULL};
-ActorData D_808001A8_chflysaucerdoor = {722, 781, 0x685, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
+ActorData D_808001A8_chflysaucerdoor = {722, 781, ASSET_685_MODEL_SWITCH, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_0, 0,
     0, func_80800140_chflysaucerdoor, actor_new, {{-32768, 11264}}, func_8080006C_chflysaucerdoor,
     NULL};

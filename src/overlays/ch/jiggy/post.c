@@ -4,7 +4,7 @@ void func_80800068_chjiggypost(Actor* arg0);
 void func_8080000C_chjiggypost(Actor *arg0);
 s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800380_chjiggypost = {344, 1199, 0x977, 1, NULL, func_80800068_chjiggypost, func_80102EC0, actor_draw,
+ActorData D_80800380_chjiggypost = {344, 1199, ASSET_977_MODEL_JIGGY_COST_SIGN, 1, NULL, func_80800068_chjiggypost, func_80102EC0, actor_draw,
     0xFA, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chjiggypost,
     actor_new, {{-32760, 9298}}, func_808002DC_chjiggypost, NULL};
 f32 D_808003C8_chjiggypost[6] = {260.0f, 175.0f, 175.0f, 75.0f, 0.0f, 0.0f};
@@ -23,7 +23,7 @@ void func_80800014_chjiggypost(Actor* arg0, s32 arg1)
 {
     u8 var_a2;
 
-    if (arg1 == 0x1515)
+    if (arg1 == ASSET_1515_DIALOG_JIGGYWIGGY_ALTAR_ENOUGH_JIGGIES)
     {
         var_a2 = 0x4E;
     }
@@ -59,29 +59,29 @@ void func_80800068_chjiggypost(Actor* arg0)
     {
         if (flag_getValue(FLAG_4E8_DIALOG_ALTAR_OF_KNOWLEDGE) == 0)
         {
-            func_80800014_chjiggypost(arg0, 0x1512);
+            func_80800014_chjiggypost(arg0, ASSET_1512_DIALOG_JIGGYWIGGY_ALTAR_OF_KNOWLEDGE_INTRO);
             return;
         }
         if (_subaddiedialog_entrypoint_5(arg0->position, 0xFAU, 0x3CU, 0U) != 0)
         {
             if ((((s32)arg0->unk74_7) - 0x33) < _sujiggy_entrypoint_0())
             {
-                temp = 0x1517;
+                temp = ASSET_1517_DIALOG_JIGGYWIGGY_ALTAR_DOOR_ALREADY_OPEN;
             }
             else if (cheat_isActive(0xB) != 0)
             {
-                temp = 0x155A;
+                temp = ASSET_155A_DIALOG_JIGGYWIGGY_ALTAR_DOOR_OPENED_BY_CHEAT;
             }
             else
             {
 
                 if (_sujiggy_entrypoint_2(arg0->unk74_7 - 0x33) == 1)
                 {
-                    temp = 0x1513;
+                    temp = ASSET_1513_DIALOG_JIGGYWIGGY_ALTAR_DOOR_NEEDS_1_JIGGY;
                 }
                 else
                 {
-                    temp = 0x1514;
+                    temp = ASSET_1514_DIALOG_JIGGYWIGGY_ALTAR_DOOR_NEEDS_JIGGIES;
                 }
             }
             func_80800014_chjiggypost(arg0, temp);
@@ -103,15 +103,15 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
             {
                 if (activePlayer_getTransformation() == TRANSFORM_1_BK)
                 {
-                    var_a1 = 0x1515;
+                    var_a1 = ASSET_1515_DIALOG_JIGGYWIGGY_ALTAR_ENOUGH_JIGGIES;
                 }
                 else {
-                    var_a1 = 0x152E;
+                    var_a1 = ASSET_152E_DIALOG_JIGGYWIGGY_ALTAR_NEED_BEAR_AND_BIRD;
                 }
             }
             else
             {
-                var_a1 = 0x1516;
+                var_a1 = ASSET_1516_DIALOG_JIGGYWIGGY_ALTAR_NOT_ENOUGH_JIGGIES;
             }
             func_80800014_chjiggypost(arg0, var_a1);
         }

@@ -31,45 +31,45 @@ void func_80800DE8_chpawnbroker(Actor* arg0);
 void func_80800E34_chpawnbroker(Actor *arg0);
 
 subaddiedialog_UnkStruct1 D_80800ED0_chpawnbroker[7] = {
-    {1, 4067, 1, 0},
-    {1, 4068, 2, 0},
-    {512, 4183, 1, 0},
-    {512, 4068, 2, 0},
-    {0x400, 4184, 1, 0},
-    {0x400, 4068, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_FE3_DIALOG_PAWNO_FIRST_MEET, 1, 0},
+    {1, ASSET_FE4_DIALOG_PAWNO_JIGGY_REMINDER, 2, 0},
+    {512, ASSET_1057_DIALOG_PAWNO_MEET_AS_BANJO, 1, 0},
+    {512, ASSET_FE4_DIALOG_PAWNO_JIGGY_REMINDER, 2, 0},
+    {0x400, ASSET_1058_DIALOG_PAWNO_MEET_AS_KAZOOIE, 1, 0},
+    {0x400, ASSET_FE4_DIALOG_PAWNO_JIGGY_REMINDER, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 subaddiedialog_UnkStruct1 D_80800F08_chpawnbroker[7] = {
-    {1, 4069, 1, 0},
-    {1, 4070, 2, 0},
-    {512, 4185, 1, 0},
-    {512, 4187, 2, 0},
-    {0x400, 4186, 1, 0},
-    {0x400, 4070, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_FE5_DIALOG_PAWNO_CHEATO_PAGE_OFFER, 1, 0},
+    {1, ASSET_FE6_DIALOG_PAWNO_CHEATO_PAGE_REMINDER, 2, 0},
+    {512, ASSET_1059_DIALOG_PAWNO_CHEATO_PAGE_OFFER_AS_BANJO, 1, 0},
+    {512, ASSET_105B_DIALOG_PAWNO_CHEATO_PAGE_REPEAT_AS_BANJO, 2, 0},
+    {0x400, ASSET_105A_DIALOG_PAWNO_CHEATO_PAGE_OFFER_AS_KAZOOIE, 1, 0},
+    {0x400, ASSET_FE6_DIALOG_PAWNO_CHEATO_PAGE_REMINDER, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-subaddiedialog_UnkStruct1 D_80800F40_chpawnbroker[4] = {{1, 4075, 2, 0}, {512, 4188, 2, 0}, {0x400, 4189, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_80800F40_chpawnbroker[4] = {{1, ASSET_FEB_DIALOG_PAWNO_SOLD_OUT, 2, 0}, {512, ASSET_105C_DIALOG_PAWNO_SOLD_OUT_AS_BANJO, 2, 0}, {0x400, ASSET_105D_DIALOG_PAWNO_SOLD_OUT_AS_KAZOOIE, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 f32 D_80800F60_chpawnbroker[4] = {2.5e+02f, 1.5e+02f, 1.5e+02f, 1.5e+02f};
 ActorAnimation D_80800F70_chpawnbroker[9] = {
     {0.0f, 0, 0},
-    {7.85f, 277, 1},
-    {7.85f, 277, 1},
-    {7.85f, 277, 1},
-    {8.83f, 279, 2},
-    {7.85f, 277, 1},
-    {7.85f, 277, 1},
-    {8.83f, 279, 2},
-    {7.85f, 277, 1},
+    {7.85f, ASSET_115_ANIM_PAWNO_IDLE, 1},
+    {7.85f, ASSET_115_ANIM_PAWNO_IDLE, 1},
+    {7.85f, ASSET_115_ANIM_PAWNO_IDLE, 1},
+    {8.83f, ASSET_117_ANIM_PAWNO_SELL, 2},
+    {7.85f, ASSET_115_ANIM_PAWNO_IDLE, 1},
+    {7.85f, ASSET_115_ANIM_PAWNO_IDLE, 1},
+    {8.83f, ASSET_117_ANIM_PAWNO_SELL, 2},
+    {7.85f, ASSET_115_ANIM_PAWNO_IDLE, 1},
 };
-ActorAnimation D_80800FB8_chpawnbroker[3] = {{0.0f, 0, 0}, {8.83f, 280, 68}, {8.83f, 280, 2}};
-ActorData D_80800FD0_chpawnbroker = {692, 850, 0x6C3, 2, D_80800F70_chpawnbroker, func_80800024_chpawnbroker, func_80105834,
+ActorAnimation D_80800FB8_chpawnbroker[3] = {{0.0f, 0, 0}, {8.83f, ASSET_118_ANIM_PAWNOS_REGISTER_SELL, 68}, {8.83f, ASSET_118_ANIM_PAWNOS_REGISTER_SELL, 2}};
+ActorData D_80800FD0_chpawnbroker = {692, 850, ASSET_6C3_MODEL_PAWNO, 2, D_80800F70_chpawnbroker, func_80800024_chpawnbroker, func_80105834,
     actor_draw, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800514_chpawnbroker, NULL,
     0x14, 0, func_80800320_chpawnbroker, actor_new, {{-32256, 9346}}, func_80800534_chpawnbroker,
     NULL};
-ActorData D_80801018_chpawnbroker = {693, 851, 0x757, 1, NULL, func_80800C70_chpawnbroker, func_80105834, actor_draw,
+ActorData D_80801018_chpawnbroker = {693, 851, ASSET_757_MODEL_JRL_PAWNOS_GLASS_CABINET, 1, NULL, func_80800C70_chpawnbroker, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 2052}}, NULL, NULL, 0, 0, func_80800CB4_chpawnbroker,
     actor_new, {{-32768, 9346}}, func_80800D5C_chpawnbroker, NULL};
-ActorData D_80801060_chpawnbroker = {694, 852, 0x6C4, 1, D_80800FB8_chpawnbroker, func_80800DE8_chpawnbroker, func_80105834,
+ActorData D_80801060_chpawnbroker = {694, 852, ASSET_6C4_MODEL_PAWNOS_REGISTER, 1, D_80800FB8_chpawnbroker, func_80800DE8_chpawnbroker, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800E34_chpawnbroker,
     actor_new, {{-32768, 8194}}, NULL, NULL};
 subaddiedialog_UnkStruct2 D_808010A8_chpawnbroker = {0, 0, 480, 83, 0, 12, 38, 50, 1};
@@ -80,7 +80,7 @@ s16 D_808010D8_chpawnbroker[6] = {19, 1380, 13, 243, 268, 0};
 s16 D_808010E4_chpawnbroker[6] = {19, 1381, 13, 243, 268, 0};
 f32 D_808010F0_chpawnbroker[4] = {0.18f, 0.28f, 0.36f, -1.0f};
 s16 D_80801100_chpawnbroker[26] = {
-    29, 1880, 20, 43, 204, 307, 45, 500, 600, 27, -1000, -800, 34, 307, 358, 153, 204, 30, 30, 40, 14,
+    29, ASSET_758_MODEL_JRL_PAWNOS_GLASS_CABINET_SHARD, 20, 43, 204, 307, 45, 500, 600, 27, -1000, -800, 34, 307, 358, 153, 204, 30, 30, 40, 14,
     50, 60, 5, 0, 0
 };
 s16 D_80801134_chpawnbroker[8] = {19, 1165, 24, 1, 1250, 2500, 0, 0};
@@ -175,7 +175,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
             if (_subaddieitem_entrypoint_3(arg0, temp, actor_getAdditionalMem(arg0, 0U)) != 0)
             {
                 //Start Sale Complete Dialog
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xFE8U, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_FE8_DIALOG_PAWNO_PURCHASE_COMPLETE, 0xEU, arg0->position, 0x53U);
                 func_80102424(arg0, 1);
                 return;
             }
@@ -359,18 +359,18 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
 
     switch (dialogEnded)
     {
-        case 0xFE4:
-        case 0xFE6:
-        case 0x105B:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0xFEAU, 0x4EU, arg0->position, 0x53U);
+        case ASSET_FE4_DIALOG_PAWNO_JIGGY_REMINDER:
+        case ASSET_FE6_DIALOG_PAWNO_CHEATO_PAGE_REMINDER:
+        case ASSET_105B_DIALOG_PAWNO_CHEATO_PAGE_REPEAT_AS_BANJO:
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_FEA_DIALOG_PAWNO_PURCHASE_QUESTION, 0x4EU, arg0->position, 0x53U);
             return;
-        case 0xFEA:
+        case ASSET_FEA_DIALOG_PAWNO_PURCHASE_QUESTION:
             if (flag_getValue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
             {
                 SecondSaleResponse = func_80800C00_chpawnbroker(5, choiceResult);
                 _subaddiedialog_entrypoint_11(arg0->unk0, SecondSaleResponse, 0xEU, arg0->position, 0x53U);
                 //If we are going through with the sale
-                if (SecondSaleResponse == 0x1040)
+                if (SecondSaleResponse == ASSET_1040_DIALOG_PAWNO_PAY)
                 {
                     arg0->unk64_20 = 0;
                 }
@@ -380,19 +380,19 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
                 FirstSaleResponse = func_80800C00_chpawnbroker(20, choiceResult);
                 _subaddiedialog_entrypoint_11(arg0->unk0, FirstSaleResponse, 0xEU, arg0->position, 0x53U);
                 //If we are going through with the sale
-                if (FirstSaleResponse == 0x1040)
+                if (FirstSaleResponse == ASSET_1040_DIALOG_PAWNO_PAY)
                 {
                     arg0->unk64_20 = 1;
                 }
             }
             return;
         //Let's see some gold
-        case 0x1040:
+        case ASSET_1040_DIALOG_PAWNO_PAY:
             _subaddieitem_entrypoint_2(actor_getAdditionalMem(arg0, 0U));
             func_80102424(arg0, 3);
             return;
         //Pleasure doing business
-        case 0xFE8:
+        case ASSET_FE8_DIALOG_PAWNO_PURCHASE_COMPLETE:
             if (arg0->unk64_20 != 0)
             {
                 //Sell First Item
@@ -506,16 +506,16 @@ s32 func_80800C00_chpawnbroker(s32 NumDoubloons, s32 SaleConfirmation)
             if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK) != 0)
             {
                 //Sure
-                return 0x1040;
+                return ASSET_1040_DIALOG_PAWNO_PAY;
             }
             //Not Correct Transformation
-            return 0x1225;
+            return ASSET_1225_DIALOG_NPC_JRL_REFUSE_PAY_WITH_EGGS;
         }
         //Cannot Afford it
-        return 0xFE9;
+        return ASSET_FE9_DIALOG_PAWNO_NOT_ENOUGH_DOUBLOONS;
     }
     //Player Declined to sell
-    return 0xFE7;
+    return ASSET_FE7_DIALOG_PAWNO_PURCHASE_DECLINED;
 }
 
 //Glass Cabinet Update

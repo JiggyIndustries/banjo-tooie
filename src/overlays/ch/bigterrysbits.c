@@ -11,13 +11,13 @@ void func_80800130_chbigterrysbits(Actor* arg0);
 s32 func_808001A8_chbigterrysbits(Actor* arg0, s32 msg, s32 arg2);
 void func_8080029C_chbigterrysbits(Actor* arg0);
 
-ActorData D_80800380_chbigterrysbits = {172, 1121, 0x7C4, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800380_chbigterrysbits = {172, 1121, ASSET_7C4_MODEL_GRILL_1, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x752F, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800024_chbigterrysbits,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_808003C8_chbigterrysbits = {767, 869, 0x753, 1, NULL, func_80800160_chbigterrysbits, func_80105834, actor_draw,
+ActorData D_808003C8_chbigterrysbits = {767, 869, ASSET_753_MODEL_TDL_TERRYS_NEST_CRACKED_STONE, 1, NULL, func_80800160_chbigterrysbits, func_80105834, actor_draw,
     0, 0x752F, 0.0f, FLAG_173_TDL_TERRYS_NEST_CRACKED_STONE_BROKEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800130_chbigterrysbits,
     actor_new, {{-32768, 11264}}, func_808001A8_chbigterrysbits, NULL};
-ActorData D_80800410_chbigterrysbits = {172, 1129, 0x7C4, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800410_chbigterrysbits = {172, 1129, ASSET_7C4_MODEL_GRILL_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x752F, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080029C_chbigterrysbits,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 s16 D_80800458_chbigterrysbits[12] = {19, 1268, 10, 204, 22, 28000, 1, 1250, 8000, 0, 0, 0};

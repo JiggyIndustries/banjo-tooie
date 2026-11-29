@@ -51,7 +51,7 @@ CallbackTable D_80800CB0_sucoasterhit = {
     func_808001C8_sucoasterhit, func_80800294_sucoasterhit, NULL};
 s16 D_80800CC4_sucoasterhit[12] = {19, 1047, 13, 268, 294, 22, 26000, 1, 800, 5000, 0, 0};
 s16 D_80800CDC_sucoasterhit[6] = {0x206, 0x1, 0x4E2, 0x9C4, 0x7, 0x0};
-s16 D_80800CE8_sucoasterhit[22] = {29, 2509, 21, 0, 76, 34, 25, 38, 76, 89, 22, 4096, 24, 0, 4, 7680, 8960, 43, 64, 89, 0, 0};
+s16 D_80800CE8_sucoasterhit[22] = {29, ASSET_9CD_SPRITE_ELECTRICITY, 21, 0, 76, 34, 25, 38, 76, 89, 22, 4096, 24, 0, 4, 7680, 8960, 43, 64, 89, 0, 0};
 s16 D_80800D14_sucoasterhit[14] = {45, 175, 250, 23, 128, 282, 0, 0, 0, 0, 0, 0, 0, 0};
 
 CallbackTable *sucoasterhit_entrypoint_0(void)

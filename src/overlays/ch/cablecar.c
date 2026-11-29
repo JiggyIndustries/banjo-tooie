@@ -35,10 +35,10 @@ void func_808002E0_chcablecar(Actor* arg0);
 s32 func_80800424_chcablecar(Actor* arg0, s32 msg, s32 arg2);
 void func_80800E30_chcablecar(Actor* arg0);
 
-ActorData D_80800EB0_chcablecar = {677, 830, 0x77D, 1, NULL, func_80800018_chcablecar, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80800EB0_chcablecar = {677, 830, ASSET_77D_MODEL_WW_CABLE_CAR, 1, NULL, func_80800018_chcablecar, func_80105834, actor_drawWithPreDrawEvent,
     0x9C4, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0x44, 0, func_808002E0_chcablecar,
     actor_new, {{-32768, 17410}}, func_80800424_chcablecar, NULL};
-ActorData D_80800EF8_chcablecar = {835, 831, 0x77F, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800EF8_chcablecar = {835, 831, ASSET_77F_MODEL_WW_CABLE_CAR_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 18444}}, NULL, NULL, 0, 0, func_80800E30_chcablecar, actor_new,
     {{-32768, 10242}}, _chswitch_entrypoint_10, NULL};
 f32 D_80800F40_chcablecar[3] = {0.35f, 0.85f, -1.0f};
@@ -392,7 +392,7 @@ s32 func_80800BD0_chcablecar(Actor* arg0)
         return FALSE;
     }
     if (!flag_getValue(FLAG2_67F_DIALOG_WW_GRUNTY_CABLE_CAR_INSTRUCTIONS)) {
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x10BA, 0xE, NULL, 0x22);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10BA_DIALOG_GRUNTY_WW_CABLE_CAR_INSTRUCTIONS, 0xE, NULL, 0x22);
         func_80101FDC(arg0, 7);
         flag_setValueTrue(FLAG2_67F_DIALOG_WW_GRUNTY_CABLE_CAR_INSTRUCTIONS);
         return FALSE;
@@ -407,7 +407,7 @@ s32 func_80800BD0_chcablecar(Actor* arg0)
         return FALSE;
     }
     if (character_getTransform(player) != TRANSFORM_1_BK) {
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x10B9, 0xF, NULL, 0x22);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10B9_DIALOG_GRUNTY_WW_CABLE_CAR_NEED_TWO_RIDERS, 0xF, NULL, 0x22);
         func_80101FDC(arg0, 7);
         return FALSE;
     }

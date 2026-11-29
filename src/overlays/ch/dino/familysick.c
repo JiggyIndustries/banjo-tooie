@@ -41,34 +41,34 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg);
 TaxiCallbacks D_80800E60_chdinofamilysick = {func_80800368_chdinofamilysick, func_8080030C_chdinofamilysick};
 ActorAnimation D_80800E68_chdinofamilysick[6] = {
     {0.0f, 0, 0},
-    {8.4f, 0x3F7, 1},
-    {8.4f, 0x3F7, 1},
-    {8.4f, 0x3F7, 1},
-    {8.4f, 0x3F7, 1},
-    {8.4f, 0x3F7, 1},
+    {8.4f, ASSET_3F7_ANIM_SCRAT_SICK_IDLE, 1},
+    {8.4f, ASSET_3F7_ANIM_SCRAT_SICK_IDLE, 1},
+    {8.4f, ASSET_3F7_ANIM_SCRAT_SICK_IDLE, 1},
+    {8.4f, ASSET_3F7_ANIM_SCRAT_SICK_IDLE, 1},
+    {8.4f, ASSET_3F7_ANIM_SCRAT_SICK_IDLE, 1},
 };
 f32 D_80800E98_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800EA8_chdinofamilysick = {
-    297, 657, 0x89B, 1, D_80800E68_chdinofamilysick, func_8080000C_chdinofamilysick, func_80105834,
+    297, 657, ASSET_89B_MODEL_SCRAT, 1, D_80800E68_chdinofamilysick, func_8080000C_chdinofamilysick, func_80105834,
     actor_drawWithPreDrawEvent, 0x1388, 0, 2.0f, 0, 0, {{132, 288}}, NULL, func_80108ED0, 0, 0, NULL,
     actor_new, {{-0x8000, 21508}}, func_808003B0_chdinofamilysick, NULL
 };
 ActorAnimation D_80800EF0_chdinofamilysick[8] = {
     {0.0f, 0, 0},
-    {8.4f, 0x3F7, 1},
-    {8.4f, 0x3F7, 1},
-    {2.2f, 0x3F8, 1},
-    {0.5f, 332, 1},
-    {0.35f, 332, 1},
-    {2.2f, 0x3F8, 1},
-    {2.2f, 0x3F8, 1},
+    {8.4f, ASSET_3F7_ANIM_SCRAT_SICK_IDLE, 1},
+    {8.4f, ASSET_3F7_ANIM_SCRAT_SICK_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {0.5f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 1},
+    {0.35f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
+    {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
 };
 Mass64DinoColor D_80800F30_chdinofamilysick = {0x0, 0xFF, 0x0};
 Mass64DinoColor D_80800F3C_chdinofamilysick = {0xFF, 0xFF, 0xFF};
 Vec2f D_80800F48_chdinofamilysick[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 1.0f}, {0.75f, 0.75f}};
 f32 D_80800F68_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800F78_chdinofamilysick = {
-    344, 1325, 0x89B, 1, D_80800EF0_chdinofamilysick, func_80800768_chdinofamilysick,
+    344, 1325, ASSET_89B_MODEL_SCRAT, 1, D_80800EF0_chdinofamilysick, func_80800768_chdinofamilysick,
     func_80800768_chdinofamilysick, actor_drawWithPreDrawEvent, 0x7D0, 0, 2.0f, 0, 0, {{132, 288}}, NULL,
     func_80108ED0, 0, 0, func_808005F8_chdinofamilysick, actor_new, {{-0x8000, 21510}},
     func_80800AB0_chdinofamilysick, NULL
@@ -89,7 +89,7 @@ void func_8080000C_chdinofamilysick(Actor *actor)
         case 1:
             pos = actor->position;
             if (_subaddiedialog_entrypoint_4(pos, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17C7, 15, pos, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C7_DIALOG_SCRAT_SICK, 15, pos, 0x39);
             }
             _sudeflect_entrypoint_1(pos, actor->scale * 235.0f, 0.0f, actor->scale * 179.0f,
                                     30);
@@ -115,7 +115,7 @@ void func_8080000C_chdinofamilysick(Actor *actor)
             // Matching: extra pointer to the local, needed for the match.
             pos_ref = &pos;
             if (_subaddiedialog_entrypoint_4(pos, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17C8, 15, *pos_ref, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C8_DIALOG_SCRAT_STILL_SICK, 15, *pos_ref, 0x39);
             }
             _sudeflect_entrypoint_1(pos, actor->scale * 235.0f, 0.0f, actor->scale * 179.0f,
                                     30);
@@ -289,7 +289,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (_subaddiedialog_entrypoint_4(actor->position, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17C8, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C8_DIALOG_SCRAT_STILL_SICK, 0xF, actor->position, 0x39);
             }
             break;
         case 2:
@@ -301,7 +301,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
             break;
         case 3:
             if (_subaddiedialog_entrypoint_4(actor->position, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17C9, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C9_DIALOG_SCRAT_HEALED_1, 0xF, actor->position, 0x39);
             }
             _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,
                                     actor->scale * 179.0f, 30);
@@ -312,7 +312,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
                 actorMarker_mark_delete(actor->unk0);
             } else {
                 if (func_80105998(actor, 0.15f)) {
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x180D, 0xF, actor->position,
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_180D_DIALOG_SCRAT_HEALED_2, 0xF, actor->position,
                                                   0x39);
                 }
                 func_80800A1C_chdinofamilysick(actor);
@@ -330,7 +330,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
             break;
         case 6:
             if (_subaddiedialog_entrypoint_4(actor->position, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17CA, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CA_DIALOG_SCRAT_HOME_HEALED, 0xF, actor->position, 0x39);
             }
     }
     _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,

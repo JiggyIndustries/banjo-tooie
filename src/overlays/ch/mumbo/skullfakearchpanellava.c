@@ -7,17 +7,17 @@ s32 func_8080008C_chmumboskullfakearchpanellava(Actor* arg0, s32 msg, s32 arg2);
 void func_8080012C_chmumboskullfakearchpanellava(Actor* arg0);
 
 s16 D_80800160_chmumboskullfakearchpanellava[54] = {
-    1552, 29, 2525, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
-    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, 1696, 20, 45, 400, 600, 27,
+    1552, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
+    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, ASSET_6A0_MODEL_UNKNOWN, 20, 45, 400, 600, 27,
     -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 6426, 0, 0
 };
 s16 D_808001CC_chmumboskullfakearchpanellava[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_808001E0_chmumboskullfakearchpanellava = {
-    172, 640, 0x8E2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{4096,
+    172, 640, ASSET_8E2_MODEL_MUMBOS_SKULL_FAKE_ARCH_PANEL, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{4096,
     2048}}, NULL, func_80108ED0, 0, 0, func_80800054_chmumboskullfakearchpanellava, actor_new,
     {{-32760, 11264}}, func_8080008C_chmumboskullfakearchpanellava, NULL
 };
-ActorData D_80800228_chmumboskullfakearchpanellava = {172, 1173, 0x8E3, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+ActorData D_80800228_chmumboskullfakearchpanellava = {172, 1173, ASSET_8E3_MODEL_MUMBOS_SKULL_ARCH_PANEL, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{4096, 3072}}, NULL, NULL, 0, 0, func_8080012C_chmumboskullfakearchpanellava,
     actor_new, {{-32760, 11266}}, NULL, NULL};
 

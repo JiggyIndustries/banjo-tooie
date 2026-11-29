@@ -9,7 +9,7 @@ s32 func_80800140_chjadestatue(Actor* arg0, s32 arg1, s32 arg2);
 void func_808002A4_chjadestatue(Actor* arg0);
 void func_8080026C_chjadestatue(Actor* arg0);
 
-ActorData D_80800310_chjadestatue = {344, 691, 0x913, 1, NULL, func_80800098_chjadestatue, func_80105834, func_80800104_chjadestatue,
+ActorData D_80800310_chjadestatue = {344, 691, ASSET_913_MODEL_MT_JADE_TOTEM, 1, NULL, func_80800098_chjadestatue, func_80105834, func_80800104_chjadestatue,
     0, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chjadestatue,
     actor_new, {{-32768, 9232}}, func_80800140_chjadestatue, NULL};
 ActorData D_80800358_chjadestatue = {344, 1340, 0, 1, NULL, func_808002A4_chjadestatue, func_80105834, actor_draw,

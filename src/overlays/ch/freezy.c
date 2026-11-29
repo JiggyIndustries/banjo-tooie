@@ -10,7 +10,7 @@ void func_80800080_chfreezy(Actor* this);
 void func_8080000C_chfreezy(Actor* this);
 s32 func_80800190_chfreezy(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_80800700_chfreezy = {758, 867, 0x75D, 1, NULL, func_80800080_chfreezy, func_80105834, actor_draw,
+ActorData D_80800700_chfreezy = {758, 867, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_80800080_chfreezy, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16, 0}}, NULL, func_80108ED0, 0, 8, func_8080000C_chfreezy,
     actor_new, {{-32736, 0}}, func_80800190_chfreezy, NULL};
 s16 D_80800748_chfreezy[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 0, 0, 0};
@@ -178,7 +178,7 @@ void func_80800538_chfreezy(Actor* this)
     }
     func_800EEBF0(offset, rot, this->scale * 100.0f);
     ml_vec3f_sum(pos, this->position, offset);
-    _fxtwinkle_entrypoint_1(pos, ASSET_9E5_LIGHT_BLUE_SPARKLE);
+    _fxtwinkle_entrypoint_1(pos, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE);
     this->unk6C_0 = time_secondsToFrames(rand_fBounded(0.5f, 0.8f));
 }
 

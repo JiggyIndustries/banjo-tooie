@@ -8,7 +8,7 @@ void func_808001D4_chklungoforcefield(Actor* arg0);
 void func_8080000C_chklungoforcefield(Actor* arg0);
 s32 chklungoforcefield_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800400_chklungoforcefield = {180, 1057, 0x822, 1, NULL, chklungoforcefield_update, func_80105834, func_80800288_chklungoforcefield,
+ActorData D_80800400_chklungoforcefield = {180, 1057, ASSET_822_MODEL_KLUNGO_FORCE_FIELD, 1, NULL, chklungoforcefield_update, func_80105834, func_80800288_chklungoforcefield,
     0, 0, 0.0f, 0, 0, {{16, 1028}}, func_808001D4_chklungoforcefield, func_80108ED0,
     0, 0, func_8080000C_chklungoforcefield, actor_new, {{-32768, 8192}}, chklungoforcefield_eventHandler,
     NULL};

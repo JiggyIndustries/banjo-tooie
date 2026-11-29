@@ -70,110 +70,110 @@ void func_80801604_chnicecavemen(Actor *actor);
 s32 func_808016E8_chnicecavemen(Actor *actor, s32 event, CaveEvent60 arg);
 
 subaddiedialog_UnkStruct1 D_80801810_chnicecavemen[7] = {
-    {1, 6095, 1, 0},
-    {1, 6096, 2, 0},
-    {512, 6160, 1, 0},
-    {512, 6096, 2, 0},
-    {0x400, 6159, 1, 0},
-    {0x400, 6096, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_17CF_DIALOG_OOGLE_BOOGLE_FIRST_MEET, 1, 0},
+    {1, ASSET_17D0_DIALOG_OOGLE_BOOGLE_REMINDER, 2, 0},
+    {512, ASSET_1810_DIALOG_OOGLE_BOOGLE_MEET_AS_BANJO, 1, 0},
+    {512, ASSET_17D0_DIALOG_OOGLE_BOOGLE_REMINDER, 2, 0},
+    {0x400, ASSET_180F_DIALOG_OOGLE_BOOGLE_MEET_AS_KAZOOIE, 1, 0},
+    {0x400, ASSET_17D0_DIALOG_OOGLE_BOOGLE_REMINDER, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 subaddiedialog_UnkStruct1 D_80801848_chnicecavemen[7] = {
-    {1, 6097, 1, 0},
-    {1, 6098, 2, 0},
-    {512, 6097, 1, 0},
-    {512, 6098, 2, 0},
-    {0x400, 6097, 1, 0},
-    {0x400, 6098, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_17D1_DIALOG_OOGLE_BOOGLE_FED_NEED_HEAT, 1, 0},
+    {1, ASSET_17D2_DIALOG_OOGLE_BOOGLE_FED_NEED_HEAT_REMINDER, 2, 0},
+    {512, ASSET_17D1_DIALOG_OOGLE_BOOGLE_FED_NEED_HEAT, 1, 0},
+    {512, ASSET_17D2_DIALOG_OOGLE_BOOGLE_FED_NEED_HEAT_REMINDER, 2, 0},
+    {0x400, ASSET_17D1_DIALOG_OOGLE_BOOGLE_FED_NEED_HEAT, 1, 0},
+    {0x400, ASSET_17D2_DIALOG_OOGLE_BOOGLE_FED_NEED_HEAT_REMINDER, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 subaddiedialog_UnkStruct1 D_80801880_chnicecavemen[7] = {
-    {1, 6099, 1, 0},
-    {1, 6100, 2, 0},
-    {512, 6099, 1, 0},
-    {512, 6100, 2, 0},
-    {0x400, 6099, 1, 0},
-    {0x400, 6100, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_17D3_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD, 1, 0},
+    {1, ASSET_17D4_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD_REMINDER, 2, 0},
+    {512, ASSET_17D3_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD, 1, 0},
+    {512, ASSET_17D4_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD_REMINDER, 2, 0},
+    {0x400, ASSET_17D3_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD, 1, 0},
+    {0x400, ASSET_17D4_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD_REMINDER, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-subaddiedialog_UnkStruct1 D_808018B8_chnicecavemen[4] = {{1, 6105, 2, 0}, {512, 6105, 2, 0}, {0x400, 6105, 2, 0}, {0xFFFEDFFF, 4619, 3, 0}};
+subaddiedialog_UnkStruct1 D_808018B8_chnicecavemen[4] = {{1, ASSET_17D9_DIALOG_OOGLE_BOOGLE_ALL_HAPPY, 2, 0}, {512, ASSET_17D9_DIALOG_OOGLE_BOOGLE_ALL_HAPPY, 2, 0}, {0x400, ASSET_17D9_DIALOG_OOGLE_BOOGLE_ALL_HAPPY, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 f32 D_808018D8_chnicecavemen[4] = {130.0f, 120.0f, 120.0f, 60.0f};
-s16 D_808018E8_chnicecavemen[18] = {29, 2024, 43, 1382, 1382, 34, 512, 512, 1920, 1920, 21, 0, 192, 30, 4, 4, 0, 0};
+s16 D_808018E8_chnicecavemen[18] = {29, ASSET_7E8_MODEL_TDL_PARTICLE_UNKNOWN, 43, 1382, 1382, 34, 512, 512, 1920, 1920, 21, 0, 192, 30, 4, 4, 0, 0};
 ActorAnimation D_8080190C_chnicecavemen[14] = {
     {0.0f, 0, 0},
-    {6.5f, 717, 1},
-    {6.5f, 717, 1},
-    {6.02f, 738, 1},
-    {3.73f, 726, 1},
-    {6.5f, 717, 1},
-    {6.02f, 738, 1},
-    {3.7f, 720, 2},
-    {6.5f, 717, 1},
-    {6.5f, 717, 1},
-    {6.02f, 738, 1},
-    {0.43f, 725, 2},
-    {3.73f, 726, 1},
-    {3.73f, 726, 1},
+    {6.5f, ASSET_2CD_ANIM_OOGLE_BOOGLE_1_IDLE, 1},
+    {6.5f, ASSET_2CD_ANIM_OOGLE_BOOGLE_1_IDLE, 1},
+    {6.02f, ASSET_2E2_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
+    {3.73f, ASSET_2D6_ANIM_OOGLE_BOOGLE_1_DANCE, 1},
+    {6.5f, ASSET_2CD_ANIM_OOGLE_BOOGLE_1_IDLE, 1},
+    {6.02f, ASSET_2E2_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
+    {3.7f, ASSET_2D0_ANIM_OOGLE_BOOGLE_1_EAT, 2},
+    {6.5f, ASSET_2CD_ANIM_OOGLE_BOOGLE_1_IDLE, 1},
+    {6.5f, ASSET_2CD_ANIM_OOGLE_BOOGLE_1_IDLE, 1},
+    {6.02f, ASSET_2E2_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
+    {0.43f, ASSET_2D5_ANIM_OOGLE_BOOGLE_DANCE_ENTER, 2},
+    {3.73f, ASSET_2D6_ANIM_OOGLE_BOOGLE_1_DANCE, 1},
+    {3.73f, ASSET_2D6_ANIM_OOGLE_BOOGLE_1_DANCE, 1},
 };
 ActorAnimation D_8080197C_chnicecavemen[14] = {
     {0.0f, 0, 0},
-    {8.45f, 719, 1},
-    {8.45f, 719, 1},
-    {6.15f, 737, 1},
-    {3.95f, 724, 1},
-    {8.45f, 719, 1},
-    {6.15f, 737, 1},
-    {3.7f, 722, 2},
-    {8.45f, 719, 1},
-    {8.45f, 719, 1},
-    {6.15f, 737, 1},
+    {8.45f, ASSET_2CF_ANIM_OOGLE_BOOGLE_3_IDLE, 1},
+    {8.45f, ASSET_2CF_ANIM_OOGLE_BOOGLE_3_IDLE, 1},
+    {6.15f, ASSET_2E1_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
+    {3.95f, ASSET_2D4_ANIM_OOGLE_BOOGLE_3_DANCE, 1},
+    {8.45f, ASSET_2CF_ANIM_OOGLE_BOOGLE_3_IDLE, 1},
+    {6.15f, ASSET_2E1_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
+    {3.7f, ASSET_2D2_ANIM_OOGLE_BOOGLE_3_EAT, 2},
+    {8.45f, ASSET_2CF_ANIM_OOGLE_BOOGLE_3_IDLE, 1},
+    {8.45f, ASSET_2CF_ANIM_OOGLE_BOOGLE_3_IDLE, 1},
+    {6.15f, ASSET_2E1_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
     {0.0f, 0, 1},
-    {3.95f, 724, 1},
-    {3.95f, 724, 1},
+    {3.95f, ASSET_2D4_ANIM_OOGLE_BOOGLE_3_DANCE, 1},
+    {3.95f, ASSET_2D4_ANIM_OOGLE_BOOGLE_3_DANCE, 1},
 };
 ActorAnimation D_808019EC_chnicecavemen[14] = {
     {0.0f, 0, 0},
-    {7.33f, 718, 1},
-    {7.33f, 718, 1},
-    {6.02f, 738, 1},
-    {2.6f, 723, 1},
-    {7.33f, 718, 1},
-    {6.02f, 738, 1},
-    {3.7f, 721, 2},
-    {7.33f, 718, 1},
-    {7.33f, 718, 1},
-    {6.02f, 738, 1},
+    {7.33f, ASSET_2CE_ANIM_OOGLE_BOOGLE_2_IDLE, 1},
+    {7.33f, ASSET_2CE_ANIM_OOGLE_BOOGLE_2_IDLE, 1},
+    {6.02f, ASSET_2E2_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
+    {2.6f, ASSET_2D3_ANIM_OOGLE_BOOGLE_2_DANCE, 1},
+    {7.33f, ASSET_2CE_ANIM_OOGLE_BOOGLE_2_IDLE, 1},
+    {6.02f, ASSET_2E2_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
+    {3.7f, ASSET_2D1_ANIM_OOGLE_BOOGLE_2_EAT, 2},
+    {7.33f, ASSET_2CE_ANIM_OOGLE_BOOGLE_2_IDLE, 1},
+    {7.33f, ASSET_2CE_ANIM_OOGLE_BOOGLE_2_IDLE, 1},
+    {6.02f, ASSET_2E2_ANIM_OOGLE_BOOGLE_WARM_IDLE, 1},
     {0.0f, 0, 1},
-    {2.6f, 723, 1},
-    {2.6f, 723, 1},
+    {2.6f, ASSET_2D3_ANIM_OOGLE_BOOGLE_2_DANCE, 1},
+    {2.6f, ASSET_2D3_ANIM_OOGLE_BOOGLE_2_DANCE, 1},
 };
-ActorData D_80801A5C_chnicecavemen = {783, 934, 0x7E5, 1, D_8080190C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+ActorData D_80801A5C_chnicecavemen = {783, 934, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_8080190C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
     NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
-ActorData D_80801AA4_chnicecavemen = {783, 1067, 0x7E5, 1, D_808019EC_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+ActorData D_80801AA4_chnicecavemen = {783, 1067, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_808019EC_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
     NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
-ActorData D_80801AEC_chnicecavemen = {783, 1068, 0x7E5, 1, D_8080197C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+ActorData D_80801AEC_chnicecavemen = {783, 1068, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_8080197C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
     NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
 ActorData D_80801B34_chnicecavemen = {
-    784, 936, 0x6FB, 1, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xFA0,
+    784, 936, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xFA0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80801604_chnicecavemen, actor_new,
     {{-0x8000, 25600}}, (s32 (*)(Actor *, s32, s32)) func_808016E8_chnicecavemen, NULL
 };
 subaddiedialog_UnkStruct2 D_80801B7C_chnicecavemen = {FLAG_16F_DIALOG_TDL_OOGLE_BOOGLES, 0, 300, 162, 0, 12, 6, 60, 0};
 CavemenSnd D_80801B8C_chnicecavemen = {0.64f, 0.72f, 0.78f, 0.85f, 0.92f, 0.99f, -1.0f};
 s16 D_80801BA8_chnicecavemen[12] = {19, 1178, 14, 307, 332, 38, 22, 20000, 1, 300, 1800, 0};
-s16 D_80801BC0_chnicecavemen[22] = {1040, 29, 2525, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
+s16 D_80801BC0_chnicecavemen[22] = {1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
 s16 D_80801BEC_chnicecavemen[24] = {
-    29, 2525, 31, -8537, 28928, 34, 51, 64, 76, 89, 21, 51, 179, 45, 20, 30, 43, 204, 256, 14, 8,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 31, -8537, 28928, 34, 51, 64, 76, 89, 21, 51, 179, 45, 20, 30, 43, 204, 256, 14, 8,
     10, 0, 0
 };
 s16 D_80801C1C_chnicecavemen[34] = {
-    29, 1700, 22, 4482, 27, -200, -300, 39, -600, -600, 600, 600, 45, 120, 140, 34, 7, 10, 3, 5, 43,
+    29, ASSET_6A4_MODEL_UNKNOWN, 22, 4482, 27, -200, -300, 39, -600, -600, 600, 600, 45, 120, 140, 34, 7, 10, 3, 5, 43,
     358, 460, 21, 0, 179, 4, 102, 7, 2, 14, 5, 10, 0
 };
 s16 D_80801C60_chnicecavemen[12] = {19, 1026, 22, 24000, 13, 243, 268, 1, 300, 1800, 0, 0};
@@ -281,7 +281,7 @@ void func_80800128_chnicecavemen(Actor *actor)
                         func_800F82D4(character_getActiveIndex(), 0);
                         data->unk824 = 0;
                     }
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x17D7, 14, actor->position,
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D7_DIALOG_OOGLE_BOOGLE_FED, 14, actor->position,
                                                   0xA2);
                     func_80800AB8_chnicecavemen(actor,
                                                 flag_getValue(actor->actorData[4]) ? 4 : 2);
@@ -337,9 +337,9 @@ s32 func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg)
                     func_800F7F98(character_getActiveIndex(), 0);
                     if (!func_80800C6C_chnicecavemen(actor)) {
                         if (flag_getValue(actor->actorData[5]))
-                            dialog_id = 0x17D9;
+                            dialog_id = ASSET_17D9_DIALOG_OOGLE_BOOGLE_ALL_HAPPY;
                         else
-                            dialog_id = 0x17D4;
+                            dialog_id = ASSET_17D4_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD_REMINDER;
                         func_80801464_chnicecavemen(actor, 3, 1);
                         _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE,
                                                       actor->position, 0xA2);
@@ -347,9 +347,9 @@ s32 func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg)
                     return 4;
                 case 1:
                     if (character_includedInTransformMask(character_getActiveIndex(), 0x400))
-                        item_dialog_id = 0x1811;
+                        item_dialog_id = ASSET_1811_DIALOG_OOGLE_BOOGLE_CHOCOLATE_AS_KAZOOIE;
                     else
-                        item_dialog_id = 0x17FD;
+                        item_dialog_id = ASSET_17FD_DIALOG_OOGLE_BOOGLE_JIGGY_TEETH_MARKS;
                     func_80801464_chnicecavemen(actor, 3, 1);
                     _subaddiedialog_entrypoint_11(actor->unk0, item_dialog_id, 0xE, actor->position,
                                                   0xA2);
@@ -422,8 +422,8 @@ void func_8080077C_chnicecavemen(Actor *actor, s32 dialog_id, s32 choice)
     s32 next_state;
 
     switch (dialog_id) {
-        case 0x17D5:
-        case 0x1803:
+        case ASSET_17D5_DIALOG_OOGLE_BOOGLE_ASK_FOR_BURGER:
+        case ASSET_1803_DIALOG_OOGLE_BOOGLE_ASK_FRIES:
             if (choice > 0) {
                 data = actor_getAdditionalMem(actor, 0);
                 func_800FC660(0xE);
@@ -431,21 +431,21 @@ void func_8080077C_chnicecavemen(Actor *actor, s32 dialog_id, s32 choice)
                 _subaddieitem_entrypoint_0(&data->item, actor->actorData[6], -1, 1);
                 _subaddieitem_entrypoint_2(&data->item);
             } else {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17D6, 15, actor->position, 0xA2);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D6_DIALOG_OOGLE_BOOGLE_FOOD_REFUSED, 15, actor->position, 0xA2);
             }
             break;
-        case 0x17D7:
+        case ASSET_17D7_DIALOG_OOGLE_BOOGLE_FED:
             if (!func_80800BF8_chnicecavemen(actor)) {
                 func_80801428_chnicecavemen(actor);
             }
             func_80800AB8_chnicecavemen(actor, flag_getValue(actor->actorData[4]) ? 12 : 9);
             break;
-        case 0x17D8:
+        case ASSET_17D8_DIALOG_OOGLE_BOOGLE_TRIBE_COMPLETE:
             func_80801508_chnicecavemen(actor, 1, 0x30);
             collectable_spawnItem(JIGGY_2D_TDL_OOGLE_BOOGLE_TRIBE, TYPE_1_JIGGY, NULL, 1, NULL);
             break;
-        case 0x17FD:
-        case 0x1811:
+        case ASSET_17FD_DIALOG_OOGLE_BOOGLE_JIGGY_TEETH_MARKS:
+        case ASSET_1811_DIALOG_OOGLE_BOOGLE_CHOCOLATE_AS_KAZOOIE:
             func_80801428_chnicecavemen(actor);
             func_80800AB8_chnicecavemen(actor, 12);
             break;
@@ -529,7 +529,7 @@ void func_80800AB8_chnicecavemen(Actor *actor, s32 state)
             }
             func_80801508_chnicecavemen(actor, food_flag, 0x28);
             func_800F7F98(character_getActiveIndex(), 1);
-            if (_subaddiepalette_entrypoint_2(actor, &data->palette, 0x7E7, 3.0f) != 0) {
+            if (_subaddiepalette_entrypoint_2(actor, &data->palette, ASSET_7E7_PALETTE_OOGLE_BOOGLE_WARM, 3.0f) != 0) {
                 func_800BBCB8(actor->position, 0, 1.0f, 1,
                               D_808018E8_chnicecavemen);
             }
@@ -556,7 +556,7 @@ int func_80800C6C_chnicecavemen(Actor *actor)
 {
     if (func_80800BF8_chnicecavemen(actor)) {
         func_80102424(actor, 4);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x17D8, 0xE, actor->position, 0xA2);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D8_DIALOG_OOGLE_BOOGLE_TRIBE_COMPLETE, 0xE, actor->position, 0xA2);
         return 1;
     }
     return 0;
@@ -692,9 +692,9 @@ void func_80801200_chnicecavemen(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
 
     if ((flag_getValue(actor->actorData[4]) != 0) || (_glcutDll_entrypoint_20() != 0)) {
-        palette_id = 0x7E7;
+        palette_id = ASSET_7E7_PALETTE_OOGLE_BOOGLE_WARM;
     } else {
-        palette_id = 0x7E6;
+        palette_id = ASSET_7E6_PALETTE_OOGLE_BOOGLE_COLD;
     }
     _subaddiepalette_entrypoint_0(actor, &data->palette, palette_id & 0xFFFF);
 }
@@ -720,7 +720,7 @@ s32 func_8080126C_chnicecavemen(Actor *actor)
     } else if (!character_getInventByProp(player, actor->actorData[6])) {
         actor->actorData[6] = actor->actorData[6] == 0x3CA ? 0x3CB : 0x3CA;
     }
-    return actor->actorData[6] == 0x3CA ? 0x17D5 : 0x1803;
+    return actor->actorData[6] == 0x3CA ? ASSET_17D5_DIALOG_OOGLE_BOOGLE_ASK_FOR_BURGER : ASSET_1803_DIALOG_OOGLE_BOOGLE_ASK_FRIES;
 }
 
 s32 func_8080134C_chnicecavemen(Actor *actor, subaddiedialog_UnkStruct2 *dialog, subaddiedialog_UnkStruct1 *lines, s32 line_count, s32 camera_id)

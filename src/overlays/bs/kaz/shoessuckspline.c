@@ -102,7 +102,7 @@ BsScript bskazshoessuckspline_entrypoint_4(s32 idx) {
 void bskazshoessuckspline_entrypoint_5(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     func_808000A4_bskazshoessuckspline(self);
-    baanim_playForDuration_loopSmooth(self, ASSET_A4_ANIM_BSKAZSHOESSUCKSPLINE, 6.5);
+    baanim_playForDuration_loopSmooth(self, ASSET_A4_ANIM_BSKAZSTILL_IDLE, 6.5);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 9, 0x12);
     baphysics_set_target_horizontal_velocity(self, 0);
 }

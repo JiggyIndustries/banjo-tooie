@@ -15,7 +15,7 @@ void func_808000E4_chstatictorch(Actor *arg0);
 s32 func_80800180_chstatictorch(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800230_chstatictorch[12] = {19, 1155, 22, 10000, 14, 307, 368, 384, 1, 500, 1500, 0};
-ActorData D_80800248_chstatictorch = {526, 686, 0x674, 1, NULL, func_80800090_chstatictorch, func_80105834, func_80800000_chstatictorch,
+ActorData D_80800248_chstatictorch = {526, 686, ASSET_674_MODEL_ENEMY_TORCH, 1, NULL, func_80800090_chstatictorch, func_80105834, func_80800000_chstatictorch,
     0, 0, 0.0f, 0, 0, {{0, 35}}, func_808000EC_chstatictorch, NULL, 0, 0, func_808000E4_chstatictorch,
     actor_new, {{0, 0}}, func_80800180_chstatictorch, NULL};
 
@@ -62,7 +62,7 @@ s32 func_80800180_chstatictorch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
-            _suflamefx_entrypoint_0(arg0, 1, 0xF, 0x9EB);
+            _suflamefx_entrypoint_0(arg0, 1, 0xF, ASSET_9EB_SPRITE_RED_CIRCLE);
             _suflamefx_entrypoint_7(actor_getAdditionalMem(arg0, 1), arg0->position, 0.4f, 0.5f, 11.0f, 3, 0.95f);
             break;
 

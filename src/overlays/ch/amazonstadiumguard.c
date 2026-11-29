@@ -23,25 +23,25 @@ s32 func_80800328_chamazonstadiumguard(Actor* arg0, s32 msg, s32 arg2);
 f32 D_808006B0_chamazonstadiumguard[2] = {-6221.0f, -5709.0f};
 ActorAnimation D_808006B8_chamazonstadiumguard[9] = {
     {0.0f, 0, 0},
-    {7.0f, 409, 0},
-    {1.1f, 410, 74},
-    {4.0f, 411, 73},
-    {4.0f, 411, 0},
-    {3.0f, 412, 74},
-    {7.0f, 409, 585},
-    {7.0f, 409, 0},
-    {7.0f, 409, 0},
+    {7.0f, ASSET_199_ANIM_OFFICER_UNOGOPAZ_IDLE, 0},
+    {1.1f, ASSET_19A_ANIM_OFFICER_UNOGOPAZ_ALERT, 74},
+    {4.0f, ASSET_19B_ANIM_OFFICER_UNOGOPAZ_UNKNOWN, 73},
+    {4.0f, ASSET_19B_ANIM_OFFICER_UNOGOPAZ_UNKNOWN, 0},
+    {3.0f, ASSET_19C_ANIM_OFFICER_UNOGOPAZ_MOVE, 74},
+    {7.0f, ASSET_199_ANIM_OFFICER_UNOGOPAZ_IDLE, 585},
+    {7.0f, ASSET_199_ANIM_OFFICER_UNOGOPAZ_IDLE, 0},
+    {7.0f, ASSET_199_ANIM_OFFICER_UNOGOPAZ_IDLE, 0},
 };
-ActorData D_80800700_chamazonstadiumguard = {351, 278, 0x661, 1, D_808006B8_chamazonstadiumguard, func_80800028_chamazonstadiumguard,
+ActorData D_80800700_chamazonstadiumguard = {351, 278, ASSET_661_MODEL_OFFICER_UNOGOPAZ, 1, D_808006B8_chamazonstadiumguard, func_80800028_chamazonstadiumguard,
     func_80105834, actor_draw, 0x1F40, 0, 0.0f, 0, 0, {{0, 352}}, func_808002F4_chamazonstadiumguard,
     NULL, 0, 0, func_8080000C_chamazonstadiumguard, actor_new, {{-31232, 25858}},
     func_80800328_chamazonstadiumguard, NULL};
 f32 D_80800748_chamazonstadiumguard[3] = {-2e+02f, -1e+02f, -5.5e+02f};
 f32 D_80800754_chamazonstadiumguard[3] = {2e+02f, 4.5e+02f, -5e+01f};
 f32 D_80800760_chamazonstadiumguard[4] = {2.3e+02f, 1.6e+02f, 1e+02f, 1e+02f};
-subaddiedialog_UnkStruct0 D_80800770_chamazonstadiumguard = {FLAG_059_DIALOG_MT_OFFICER_UNOGOPAZ_AS_STONY, 300, 0xF0A, 0, 0xFFFFFFFF, 0, 0, 48, 0, 14, 0, 0, 4};
-subaddiedialog_UnkStruct0 D_8080078C_chamazonstadiumguard = {FLAG_058_DIALOG_MT_OFFICER_UNOGOPAZ, 300, 0xF09, 0xF0B, 513, 0x120E, 0, 48, 0, 14, 0, 0, 4};
-subaddiedialog_UnkStruct0 D_808007A8_chamazonstadiumguard = {0, 300, 0, 0xF0C, 128, 0, 0, 48, 0, 14, 0, 0, 7};
+subaddiedialog_UnkStruct0 D_80800770_chamazonstadiumguard = {FLAG_059_DIALOG_MT_OFFICER_UNOGOPAZ_AS_STONY, 300, ASSET_F0A_DIALOG_OFFICER_UNOGOPAZ_MEET_AS_STONY, 0, 0xFFFFFFFF, 0, 0, 48, 0, 14, 0, 0, 4};
+subaddiedialog_UnkStruct0 D_8080078C_chamazonstadiumguard = {FLAG_058_DIALOG_MT_OFFICER_UNOGOPAZ, 300, ASSET_F09_DIALOG_OFFICER_UNOGOPAZ_FIRST_MEET, ASSET_F0B_DIALOG_OFFICER_UNOGOPAZ_REMINDER, 513, ASSET_120E_DIALOG_NPC_REFUSE_ENTRY, 0, 48, 0, 14, 0, 0, 4};
+subaddiedialog_UnkStruct0 D_808007A8_chamazonstadiumguard = {0, 300, 0, ASSET_F0C_DIALOG_OFFICER_UNOGOPAZ_REMINDER_AS_STONY, 128, 0, 0, 48, 0, 14, 0, 0, 7};
 s16 D_808007C4_chamazonstadiumguard[6] = {19, 1380, 13, 243, 268, 0};
 f32 D_808007D0_chamazonstadiumguard[4] = {0.68f, 0.8f, 0.92f, -1.0f};
 
@@ -203,18 +203,18 @@ void func_80800488_chamazonstadiumguard(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-        case 0xF0A:
+        case ASSET_F0A_DIALOG_OFFICER_UNOGOPAZ_MEET_AS_STONY:
             func_800C01A8(100, 0);
             _capod_entrypoint_13(arg0->unk0, NULL, 0x24, 0x2010);
             func_80102424(arg0, 5);
             break;
 
-        case 0xF0C:
+        case ASSET_F0C_DIALOG_OFFICER_UNOGOPAZ_REMINDER_AS_STONY:
             func_80102424(arg0, 6);
             break;
 
-        case 0xF09:
-        case 0xF0B:
+        case ASSET_F09_DIALOG_OFFICER_UNOGOPAZ_FIRST_MEET:
+        case ASSET_F0B_DIALOG_OFFICER_UNOGOPAZ_REMINDER:
             func_80102424(arg0, 3);
             break;
     }

@@ -23,28 +23,28 @@ s32 func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2);
 void func_808002F0_chhellterskelter(Actor* arg0);
 void func_808002E8_chhellterskelter(Actor *arg0);
 
-ActorAnimation D_808007B0_chhellterskelter[3] = {{0.0f, 0, 0}, {10.53f, 256, 0x400}, {10.53f, 256, 0}};
+ActorAnimation D_808007B0_chhellterskelter[3] = {{0.0f, 0, 0}, {10.53f, ASSET_100_ANIM_HOTHEAD_CHASE, 0x400}, {10.53f, ASSET_100_ANIM_HOTHEAD_CHASE, 0}};
 ActorData D_808007C8_chhellterskelter = {672, 825, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800024_chhellterskelter,
     actor_new, {{-32768, 1538}}, func_80800158_chhellterskelter, NULL};
-ActorData D_80800810_chhellterskelter = {835, 827, 0x752, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800810_chhellterskelter = {835, 827, ASSET_752_MODEL_SHOCK_PAD_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800274_chhellterskelter,
     actor_new, {{-32768, 11266}}, func_80800294_chhellterskelter, NULL};
-ActorData D_80800858_chhellterskelter = {673, 826, 0x6B8, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
+ActorData D_80800858_chhellterskelter = {673, 826, ASSET_6B8_MODEL_HOTHEAD, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
     actor_draw, 0, 0, 0.0f, 0, 0, {{2, 4384}}, NULL, func_80108ED0, 0, 0, func_808002E8_chhellterskelter,
     actor_new, {{-32768, 1024}}, NULL, NULL};
 s16 D_808008A0_chhellterskelter[6] = {19, 1596, 13, 243, 268, 0};
 s16 D_808008AC_chhellterskelter[10] = {19, 1040, 13, 192, 217, 24, 1, 300, 1200, 0};
 s16 D_808008C0_chhellterskelter[26] = {
-    29, 2525, 27, 150, 250, 32, -16192, -16257, 22, 8, 34, 153, 179, 217, 230, 21, 0, 128, 30, 5,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 27, 150, 250, 32, -16192, -16257, 22, 8, 34, 153, 179, 217, 230, 21, 0, 128, 30, 5,
     10, 43, 192, 307, 0, 0
 };
 s16 D_808008F4_chhellterskelter[24] = {
-    29, 2515, 20, 22, 0, 7, 1, 22, 4096, 45, 400, 600, 34, 25, 51, 12, 25, 11, 10, 40, 10, -10, 0, 0
+    29, ASSET_9D3_SPRITE_PARTICLE_UNKNOWN, 20, 22, 0, 7, 1, 22, 4096, 45, 400, 600, 34, 25, 51, 12, 25, 11, 10, 40, 10, -10, 0, 0
 };
 s16 D_80800924_chhellterskelter[10] = {19, 1551, 13, 243, 268, 1, 500, 2000, 0, 0};
 s16 D_80800938_chhellterskelter[30] = {
-    2064, 29, 2525, 45, 600, 800, 11, 20, 50, 10, 0, 31, -16192, -16384, 34, 153, 256, 512, 640, 21,
+    2064, 29, ASSET_9DD_SPRITE_SMOKE_1, 45, 600, 800, 11, 20, 50, 10, 0, 31, -16192, -16384, 34, 153, 256, 512, 640, 21,
     0, 153, 42, 0, 10, 204, 256, 15, 0, 0
 };
 s16 D_80800974_chhellterskelter[14] = {19, 1244, 13, 204, 230, 21, 128, 102, 51, 1, 500, 2000, 0, 0};

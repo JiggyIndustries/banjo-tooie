@@ -37,13 +37,13 @@ void func_808017A0_bsvan(PlayerState* self);
 void func_80801890_bsvan(PlayerState* self);
 
 s16 D_80801B90_bsvan[88] = {
-    29, 2524, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 384, 409, 640, 768,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 384, 409, 640, 768,
     22, 4096, 24, 0, 3, 0, 0, 43, 384, 409, 33, 0, 0, 0, 10, -80, 60, 0, -80, 60, 0, 282, 43, 409,
     435, 33, 0, 0, 90, 10, 80, 60, 0, 80, 60, 0, 282, 43, 435, 460, 33, 0, 0, 180, 10, 0, 60, -80,
     0, 60, -80, 282, 43, 460, 486, 33, 0, 0, 270, 10, 0, 60, 80, 0, 60, 80, 282, 0
 };
 s16 D_80801C40_bsvan[38] = {
-    29, 2524, 10, 0, 0, 0, 0, 0, 0, 44, -20, 250, -20, 20, 350, 20, 21, 20, 102, 32, -3856, -4016,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 10, 0, 0, 0, 0, 0, 0, 44, -20, 250, -20, 20, 350, 20, 21, 20, 102, 32, -3856, -4016,
     34, 51, 102, 204, 307, 22, 4096, 24, 0, 6, 0, 0, 43, 153, 179, 0
 };
 BsScript D_80801C8C_bsvan[4] = {
@@ -95,7 +95,7 @@ BsScript D_80801CFC_bsvan[4] = {
     _bsvan_entrypoint_8
 };
 s16 D_80801D0C_bsvan[50] = {
-    29, 2524, 21, 20, 102, 22, 4096, 10, 0, 0, 0, 0, 0, 0, 34, 25, 51, 179, 204, 32, -14136, -176,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 21, 20, 102, 22, 4096, 10, 0, 0, 0, 0, 0, 0, 34, 25, 51, 179, 204, 32, -14136, -176,
     24, 0, 2, 0, 0, 43, 204, 230, 282, 34, 51, 76, 307, 332, 32, -3856, -4016, 24, 3, 6, 0, 0, 43,
     281, 307, 282, 0, 0
 };
@@ -251,7 +251,7 @@ void func_80800520_bsvan(PlayerState* self) {
     _basudie_entrypoint_2(self, 250.0f, 420.0f, -1200.0f);
     anctrl_reset(temp_s0);
     anctrl_setSmoothTransition(temp_s0, 0);
-    anctrl_setIndex(temp_s0, 0xD7);
+    anctrl_setIndex(temp_s0, ASSET_D7_ANIM_BSDIE_BANJO);
     anctrl_setSubrange(temp_s0, 0.0f, 0.3966f);
     anctrl_setDuration(temp_s0, 1.7f);
     anctrl_setPlaybackType(temp_s0, 1);
@@ -338,7 +338,7 @@ void func_80800824_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0xED);
+    anctrl_setIndex(temp_v0, ASSET_ED_ANIM_BSVAN_JUMP);
     anctrl_setStart(temp_v0, 0.359f);
     anctrl_setDuration(temp_v0, 0.7f);
     anctrl_setPlaybackType(temp_v0, 3);
@@ -413,7 +413,7 @@ void func_80800A5C_bsvan(PlayerState* self)
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0xED);
+    anctrl_setIndex(temp_v0, ASSET_ED_ANIM_BSVAN_JUMP);
     anctrl_setSubrange(temp_v0, 0.0f, 0.359f);
     anctrl_setDuration(temp_v0, 1.0f);
     anctrl_setStart(temp_v0, 0.15f);
@@ -548,7 +548,7 @@ void func_80800F50_bsvan(PlayerState* self)
 
 void func_80800F70_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0xEC, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_EC_ANIM_BSVAN_MOVE, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 900.0f, 1.0f, 0.4f);
@@ -598,7 +598,7 @@ void func_80801118_bsvan(PlayerState* self)
 void func_80801140_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
     _babounce_entrypoint_4(self, 1);
-    _babounce_entrypoint_5(self, 0xEF, 0.5128f);
+    _babounce_entrypoint_5(self, ASSET_EF_ANIM_BSVAN_OW, 0.5128f);
     func_8008B10C(baanim_getAnimCtrlPtr(self), 0.1026f);
 }
 
@@ -631,7 +631,7 @@ void func_80801224_bsvan(PlayerState* self)
 void func_8080124C_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0xEF, 0.5128f);
+    _babounce_entrypoint_5(self, ASSET_EF_ANIM_BSVAN_OW, 0.5128f);
     func_8008B10C(baanim_getAnimCtrlPtr(self), 0.1026f);
 }
 
@@ -688,7 +688,7 @@ void func_808013BC_bsvan(PlayerState* self)
 
 void func_808013E4_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0xEE, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_EE_ANIM_BSVAN_IDLE, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -750,7 +750,7 @@ void func_8080164C_bsvan(PlayerState* self, s32 arg1) {
         yaw_setIdeal(self, func_800F1DF4(sp24, self->bsvan->unk4) + 180.0f);
         break;
     case 2:
-        baanim_playForDuration_onceSmooth(self, 0xF1, 1.2f);
+        baanim_playForDuration_onceSmooth(self, ASSET_F1_ANIM_BSVAN_PAY_ENTER, 1.2f);
         break;
     case 3:
         if (self->unk15C.word == 2)
@@ -763,7 +763,7 @@ void func_8080164C_bsvan(PlayerState* self, s32 arg1) {
         }
         break;
     case 4:
-        baanim_playForDuration_onceSmooth(self, 0xF2, 1.3f);
+        baanim_playForDuration_onceSmooth(self, ASSET_F2_ANIM_BSVAN_PAY_EXIT, 1.3f);
         break;
     case 5:
         yaw_setIdeal(self, func_800F1DF4(sp24, self->bsvan->unk4));
@@ -779,7 +779,7 @@ void func_80801770_bsvan(PlayerState* self) {
 
 void func_808017A0_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0xEE, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_EE_ANIM_BSVAN_IDLE, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     self->unk15C.word = 0;

@@ -16,11 +16,11 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2);
 f32 D_80800610_chcanarymarycage[3] = {0.0f, 0.0f, 1592.0f};
 f32 D_8080061C_chcanarymarycage[3] = {145.0f, -16.0f, 3.9e+02f};
 s16 D_80800628_chcanarymarycage[32] = {
-    29, 2524, 25, 1, 6, 8962, 10, -150, -200, -150, 150, 50, 150, 44, -80, 96, -80, 80, 216, 80, 34,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 25, 1, 6, 8962, 10, -150, -200, -150, 150, 50, 150, 44, -80, 96, -80, 80, 216, 80, 34,
     512, 1024, 512, 768, 43, 1024, 1792, 22, 4, 0, 0
 };
 s16 D_80800668_chcanarymarycage[6] = {19, 1224, 22, 32000, 0, 0};
-ActorData D_80800674_chcanarymarycage = {602, 374, 0x67D, 1, NULL, func_8080018C_chcanarymarycage, func_80105834, func_8010A730,
+ActorData D_80800674_chcanarymarycage = {602, 374, ASSET_67D_MODEL_CANARY_MARY_CAGE, 1, NULL, func_8080018C_chcanarymarycage, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{8, 3076}}, func_808002E0_chcanarymarycage, func_80108ED0,
     8, 0, func_80800284_chcanarymarycage, actor_new, {{-32768, 8192}}, func_80800410_chcanarymarycage,
     NULL};

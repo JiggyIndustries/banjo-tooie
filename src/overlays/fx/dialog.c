@@ -50,7 +50,7 @@ void fxdialog_entrypoint_3(GraphicsBuffers* arg0, f32 arg1, s32 arg2, s32 arg3)
     modelRender_setBoneTransformList(temp_v0);
     modelRender_setAlpha(arg3);
     // a4 is declared as u8 -> probably needs to be a void * or f32 * / f32[2] more specifically?
-    modelRender_drawOnScreen(arg0, &B_80800290_fxdialog.unk0, arg2 * 90.0f, B_80800290_fxdialog.unk10, sp40, 0U, asset_load(0x9F1));
+    modelRender_drawOnScreen(arg0, &B_80800290_fxdialog.unk0, arg2 * 90.0f, B_80800290_fxdialog.unk10, sp40, 0U, asset_load(ASSET_9F1_MODEL_DIALOG_BOX));
 }
 
 void fxdialog_entrypoint_4(GraphicsBuffers* arg0, s32 icon, s32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6)

@@ -22,26 +22,26 @@ s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorAnimation D_808003C0_chdinocoaster[21] = {
     {0.0f, 0, 0},
-    {8.33f, 0x401, 1},
-    {8.33f, 0x401, 1},
-    {1.0f, 0x407, 1},
-    {1.4f, 0x403, 1},
-    {1.0f, 0x407, 1},
-    {1.0f, 0x407, 1},
-    {0.71f, 0x402, 2},
-    {1.4f, 0x403, 1},
-    {1.13f, 0x404, 2},
-    {1.4f, 0x403, 1},
-    {0.53f, 0x405, 2},
-    {1.21f, 0x406, 2},
-    {1.21f, 0x406, 132},
-    {8.33f, 0x401, 1},
-    {1.4f, 0x403, 32},
+    {8.33f, ASSET_401_ANIM_DINO_COASTER_IDLE, 1},
+    {8.33f, ASSET_401_ANIM_DINO_COASTER_IDLE, 1},
+    {1.0f, ASSET_407_ANIM_DINO_COASTER_WALK, 1},
+    {1.4f, ASSET_403_ANIM_DINO_COASTER_RUN, 1},
+    {1.0f, ASSET_407_ANIM_DINO_COASTER_WALK, 1},
+    {1.0f, ASSET_407_ANIM_DINO_COASTER_WALK, 1},
+    {0.71f, ASSET_402_ANIM_DINO_COASTER_ALERT, 2},
+    {1.4f, ASSET_403_ANIM_DINO_COASTER_RUN, 1},
+    {1.13f, ASSET_404_ANIM_DINO_COASTER_ATTACK, 2},
+    {1.4f, ASSET_403_ANIM_DINO_COASTER_RUN, 1},
+    {0.53f, ASSET_405_ANIM_DINO_COASTER_OW, 2},
+    {1.21f, ASSET_406_ANIM_DINO_COASTER_DIE, 2},
+    {1.21f, ASSET_406_ANIM_DINO_COASTER_DIE, 132},
+    {8.33f, ASSET_401_ANIM_DINO_COASTER_IDLE, 1},
+    {1.4f, ASSET_403_ANIM_DINO_COASTER_RUN, 32},
     {0.0f, 0, 0},
-    {8.33f, 0x401, 1},
-    {1.4f, 0x403, 1},
-    {8.33f, 0x401, 1},
-    {1.0f, 0x407, 1},
+    {8.33f, ASSET_401_ANIM_DINO_COASTER_IDLE, 1},
+    {1.4f, ASSET_403_ANIM_DINO_COASTER_RUN, 1},
+    {8.33f, ASSET_401_ANIM_DINO_COASTER_IDLE, 1},
+    {1.0f, ASSET_407_ANIM_DINO_COASTER_WALK, 1},
 };
 FreezyConfig D_80800468_chdinocoaster[10] = {
     {42, 1.1f, 0, 1},
@@ -55,11 +55,11 @@ FreezyConfig D_80800468_chdinocoaster[10] = {
     {72, 1.5f, 2, 1},
     {78, 1.2f, 2, 1},
 };
-ActorData D_808004E0_chdinocoaster = {766, 923, 0x706, 1, D_808003C0_chdinocoaster, func_80800064_chdinocoaster, func_80105834,
+ActorData D_808004E0_chdinocoaster = {766, 923, ASSET_706_MODEL_TDL_ENEMY_UNKNOWN, 1, D_808003C0_chdinocoaster, func_80800064_chdinocoaster, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.5f, 0, 0, {{17285, 801}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chdinocoaster, actor_new,
     {{-31694, 20509}}, func_808001C8_chdinocoaster, D_80124550};
-subaddiedialog_UnkStruct0 D_80800528_chdinocoaster = {FLAG_0E7_DIALOG_TDL_T_REX_ROAR, 500, 0x17B8, 0x17B9, 0x20000, 0, 0, 88, 0, 14, 0, 0, 19};
+subaddiedialog_UnkStruct0 D_80800528_chdinocoaster = {FLAG_0E7_DIALOG_TDL_T_REX_ROAR, 500, ASSET_17B8_DIALOG_T_REX_ROAR_LEARN, ASSET_17B9_DIALOG_T_REX_ROAR_REFRESHER, 0x20000, 0, 0, 88, 0, 14, 0, 0, 19};
 f32 D_80800544_chdinocoaster[7] = {1.2e+02f, 8e+01f, 1.6e+02f, 2e+01f, 0.0f, 0.0f, 0.0f};
 
 ActorData* chdinocoaster_entrypoint_0(void)
@@ -126,7 +126,7 @@ s32 func_808001C8_chdinocoaster(Actor* arg0, s32 arg1, s32 arg2)
 		case EVENT_2E_ACTOR_DIALOG_ENDED:
 			func_80101FDC(arg0, 0x14U);
 			actor_enableCollision(arg0);
-			if (split[0] == 0x17B8)
+			if (split[0] == ASSET_17B8_DIALOG_T_REX_ROAR_LEARN)
 			{
 				func_8009032C(0x20);
 			}

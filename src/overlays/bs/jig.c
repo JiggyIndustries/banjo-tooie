@@ -28,7 +28,7 @@ void bsjig_entrypoint_1(PlayerState* self)
     sp2C = baanim_getAnimCtrlPtr(self);
     anctrl_reset(sp2C);
     anctrl_setSmoothTransition(sp2C, 0);
-    anctrl_setIndex(sp2C, 0x2E);
+    anctrl_setIndex(sp2C, ASSET_2E_ANIM_BSJIG_JIGGY);
     anctrl_setDuration(sp2C, 4.3f);
     anctrl_setPlaybackType(sp2C, 1);
     anctrl_start(sp2C);
@@ -146,7 +146,7 @@ void bsjig_entrypoint_9(PlayerState* self)
     self->unk164.word = bs_getPreviousState(self) == BS_STATE_44_JIG_JIGGY;
     baflag_clear(self, BA_FLAG_1A);
     anctrl_reset(temp_s1);
-    anctrl_setIndex(temp_s1, 0x282);
+    anctrl_setIndex(temp_s1, ASSET_282_ANIM_BSJIG_NOTEDOOR);
     anctrl_setDuration(temp_s1, 3.6f);
     anctrl_setPlaybackType(temp_s1, 1);
     anctrl_start(temp_s1);

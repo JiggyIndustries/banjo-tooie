@@ -10,17 +10,17 @@ BsScript D_80800990_bscrouch[4] = {
 };
 
 void func_80800000_bscrouch(PlayerState* self) {
-    baanim_playForDuration_loopSmooth(self, 0x10C, 0.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_10C_ANIM_BSCROUCH_IDLE, 0.5f);
     self->unk15C.word = 4;
 }
 
 void func_80800034_bscrouch(PlayerState* self) {
-    baanim_playForDuration_onceSmooth(self, 0x116, 2.0f);
+    baanim_playForDuration_onceSmooth(self, ASSET_116_ANIM_BSCROUCH_NOINPUT, 2.0f);
     self->unk15C.word = 2;
 }
 
 void func_80800068_bscrouch(PlayerState* self) {
-    baanim_playForDuration_onceSmoothStartingAt(self, 0x10C, 0.5f, 0.9999f);
+    baanim_playForDuration_onceSmoothStartingAt(self, ASSET_10C_ANIM_BSCROUCH_IDLE, 0.5f, 0.9999f);
     _batimer_set(self, 2, 2.0f);
     self->unk15C.word = 1;
 }
@@ -53,7 +53,7 @@ void bscrouch_entrypoint_0(PlayerState* self) {
     }
 
     anctrl_reset(sp3C);
-    anctrl_setIndex(sp3C, 1);
+    anctrl_setIndex(sp3C, ASSET_1_ANIM_BSCROUCH_ENTER);
     anctrl_setDuration(sp3C, 0.5f);
     anctrl_setPlaybackType(sp3C, 1);
     anctrl_setStart(sp3C, sp2C);

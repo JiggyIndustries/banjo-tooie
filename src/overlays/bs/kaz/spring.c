@@ -34,7 +34,7 @@ void func_80800064_bskazspring(PlayerState *self, s32 arg1) {
             baphysics_reset_terminal_velocity(self);
             break;
         case 1:
-            baanim_playForDuration_onceSmooth(self, ASSET_142_ANIM_BSKAZSPRING_UNKNOWN, 1.4);
+            baanim_playForDuration_onceSmooth(self, ASSET_142_ANIM_BSKAZSPRING_JUMP, 1.4);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
             baphysics_set_target_horizontal_velocity(self, baphysics_get_target_horizontal_velocity(self) * 0.7f);
             baphysics_set_gravity(self, -1200);
@@ -60,7 +60,7 @@ void func_80800064_bskazspring(PlayerState *self, s32 arg1) {
             func_8009DF18(self, 0x45A5, 1, 22000);
             break;
         case 3:
-            baanim_playForDuration_loopSmooth(self, ASSET_288_ANIM_BSKAZFLY_UNKNOWN, 00.18);
+            baanim_playForDuration_loopSmooth(self, ASSET_288_ANIM_BSKAZFLY_BEAK_BOMB_END, 00.18);
             break;
     }
 

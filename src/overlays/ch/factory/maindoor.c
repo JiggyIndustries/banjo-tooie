@@ -18,13 +18,13 @@ s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_808004C0_chfactorymaindoor[6] = {19, 1456, 24, 10, 307, 0};
 s16 D_808004CC_chfactorymaindoor[4] = {19, 1223, 24, 0};
-ActorData D_808004D4_chfactorymaindoor = {285, 1016, 0x87C, 1, NULL, func_80800078_chfactorymaindoor, func_80105834, actor_draw,
+ActorData D_808004D4_chfactorymaindoor = {285, 1016, ASSET_87C_MODEL_GI_ENTRANCE_DOOR, 1, NULL, func_80800078_chfactorymaindoor, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactorymaindoor,
     actor_new, {{-32760, 9218}}, func_808001F0_chfactorymaindoor, NULL};
-ActorData D_8080051C_chfactorymaindoor = {283, 1017, 0x7B9, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_8080051C_chfactorymaindoor = {283, 1017, ASSET_7B9_MODEL_KAZOOIE_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800344_chfactorymaindoor,
     actor_new, {{-32760, 11282}}, func_808003A8_chfactorymaindoor, NULL};
-ActorData D_80800564_chfactorymaindoor = {835, 1242, 0x889, 1, D_8011A220, _chswitch_entrypoint_4, func_80105834,
+ActorData D_80800564_chfactorymaindoor = {835, 1242, ASSET_889_MODEL_GI_DOOR_SWITCH, 1, D_8011A220, _chswitch_entrypoint_4, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_8080041C_chfactorymaindoor,
     actor_new, {{-32760, 11282}}, func_8080043C_chfactorymaindoor, NULL};
 
@@ -122,7 +122,7 @@ void func_80800344_chfactorymaindoor(Actor* arg0)
 s32 func_808003A8_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x95 && arg0->unk74_7 == 0x32) {
-        func_80103140(arg0, 0x7B8, arg0->unk0->unk16);
+        func_80103140(arg0, ASSET_7B8_MODEL_BANJO_SWITCH, arg0->unk0->unk16);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }

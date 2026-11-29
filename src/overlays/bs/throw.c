@@ -12,7 +12,7 @@ void bsthrow_entrypoint_0(PlayerState* self) {
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0x11B);
+    anctrl_setIndex(temp_v0, ASSET_11B_ANIM_BSTHROW);
     anctrl_setDuration(temp_v0, 1.0f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);

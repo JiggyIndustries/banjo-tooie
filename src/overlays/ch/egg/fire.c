@@ -15,7 +15,7 @@ ActorData D_808003BC_cheggfire =
 {
     /*0x0*/ 0x26D,
     /*0x2*/ 0x15B,
-    /*0x4*/ 0x9C1,
+    /*0x4*/ ASSET_9C1_SPRITE_FIRE_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808000B8_cheggfire,

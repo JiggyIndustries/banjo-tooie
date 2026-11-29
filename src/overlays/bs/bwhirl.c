@@ -26,7 +26,7 @@ extern void _bsbwhirl_entrypoint_26(PlayerState *);
 s32 D_80800F50_bsbwhirl = 0xE0;
 s32 D_80800F54_bsbwhirl[2] = {0xE0, 0xAA};
 s16 D_80800F5C_bsbwhirl[30] = {
-    29, 2530, 10, -10, 50, -10, 10, 85, 10, 21, 2, 153, 34, 76, 76, 25, 25, 39, 0, 380, 0, 440, 43,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 10, -10, 50, -10, 10, 85, 10, 21, 2, 153, 34, 76, 76, 25, 25, 39, 0, 380, 0, 440, 43,
     153, 153, 27, -700, -700, 0, 0
 };
 BsScript D_80800F98_bsbwhirl[4] = {
@@ -221,7 +221,7 @@ void func_80800430_bsbwhirl(PlayerState* self, BanjoStateId* arg1)
 
 void bsbwhirl_entrypoint_0(PlayerState* self)
 {
-    baanim_playForDuration_once(self, 0x22, 0.5f);
+    baanim_playForDuration_once(self, ASSET_22_ANIM_BSWHIRL_EXIT, 0.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     bastick_setZoneMax(self, 0, 0.03f);
@@ -261,7 +261,7 @@ BsScript bsbwhirl_entrypoint_3(s32 arg0)
 }
 
 void bsbwhirl_entrypoint_4(PlayerState* self) {
-    baanim_playForDuration_loopSmooth(self, 0x23, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_23_ANIM_BSWONDERWING_IDLE, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
 }
@@ -293,7 +293,7 @@ BsScript bsbwhirl_entrypoint_7(s32 arg0) {
 }
 
 void bsbwhirl_entrypoint_8(PlayerState* self) {
-    baanim_playForDuration_loopSmooth(self, 0x11, 0.53f);
+    baanim_playForDuration_loopSmooth(self, ASSET_11_ANIM_BSWHIRL_WALK, 0.53f);
     func_8008C9F0(self, 80.0f, 425.0f, 0.56f, 0.4f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
 }
@@ -342,7 +342,7 @@ void bsbwhirl_entrypoint_12(PlayerState* self) {
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0x1B);
+    anctrl_setIndex(temp_v0, ASSET_1B_ANIM_BSWHIRL_JUMP);
     anctrl_setDuration(temp_v0, 0.8f);
     func_8008B1C8(temp_v0, 0.134f);
     anctrl_setStart(temp_v0, 0.14f);
@@ -437,7 +437,7 @@ void bsbwhirl_entrypoint_16(PlayerState* self) {
     anctrl_reset(temp_v0);
     anctrl_setSmoothTransition(temp_v0, 0);
     func_8008B188(temp_v0, 0);
-    anctrl_setIndex(temp_v0, 0x22);
+    anctrl_setIndex(temp_v0, ASSET_22_ANIM_BSWHIRL_EXIT);
     anctrl_setDuration(temp_v0, 0.5f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);

@@ -31,14 +31,14 @@ DrillFieldSpot D_808008D0_chfantasydrillfield[8] = {{{4845.53f, 2.54e+03f, -5329
     25.0f}, {{4477.09f, 2.54e+03f, -6476.48f}, 6e+01f}, {{5202.73f, 2.54e+03f, -6440.36f},
     -2e+01f}};
 s16 D_80800950_chfantasydrillfield[28] = {
-    29, 2345, 20, 22, 4102, 45, 600, 800, 43, 256, 512, 27, -1000, -800, 34, 256, 204, 192, 192, 7,
+    29, ASSET_929_MODEL_CCL_DIRT_PILE_PIECE, 20, 22, 4102, 45, 600, 800, 43, 256, 512, 27, -1000, -800, 34, 256, 204, 192, 192, 7,
     2, 13, 100, 49, -50, -25, 0, 0
 };
 s16 D_80800988_chfantasydrillfield[30] = {
-    29, 2525, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -8537, 29120, 13, 100, 49, -50, -25, 0
 };
-ActorData D_808009C4_chfantasydrillfield = {852, 1034, 0x82C, 1, NULL, chfantasydrillfield_update, func_80105834, actor_draw,
+ActorData D_808009C4_chfantasydrillfield = {852, 1034, ASSET_82C_MODEL_CCL_DIRT_PILE, 1, NULL, chfantasydrillfield_update, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080048C_chfantasydrillfield,
     actor_new, {{-32768, 9216}}, chfantasydrillfield_eventHandler, NULL};
 

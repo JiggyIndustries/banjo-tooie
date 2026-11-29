@@ -44,28 +44,28 @@ void func_80800978_chboggyfatboy(Actor* arg0);
 s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 TaxiCallbacks D_80801120_chboggyfatboy = {func_80800BA0_chboggyfatboy, func_80800B38_chboggyfatboy};
-subaddiedialog_UnkStruct1 D_80801128_chboggyfatboy[4] = {{0x201, -1, 1, 0}, {0x601, -2, 2, 0}, {0x400, 4368, 1, 0}, {0xFFFEDFFF, 4642, 3, 0}};
+subaddiedialog_UnkStruct1 D_80801128_chboggyfatboy[4] = {{0x201, -1, 1, 0}, {0x601, -2, 2, 0}, {0x400, ASSET_1110_DIALOG_GROGGY_WW_MEET_AS_KAZOOIE, 1, 0}, {0xFFFEDFFF, ASSET_1222_DIALOG_BOGGY_KIDS_WW_REFUSE_TRANSFORMATION, 3, 0}};
 s16 D_80801148_chboggyfatboy[6] = {19, 1316, 10, 204, 0, 0};
 ActorAnimation D_80801154_chboggyfatboy[17] = {
     {0.0f, 0, 0},
-    {4.9f, 582, 1},
-    {0.75f, 583, 1},
-    {0.75f, 583, 1},
-    {4.9f, 582, 1},
-    {0.75f, 583, 1},
-    {0.75f, 583, 1},
-    {0.75f, 583, 1},
-    {4.9f, 582, 1},
-    {4.9f, 582, 1},
-    {4.9f, 582, 1},
-    {4.9f, 582, 1},
-    {4.9f, 582, 1},
-    {4.9f, 582, 1},
-    {5.0f, 584, 2},
-    {4.9f, 582, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {0.75f, ASSET_247_ANIM_GROGGY_WALK, 1},
+    {0.75f, ASSET_247_ANIM_GROGGY_WALK, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {0.75f, ASSET_247_ANIM_GROGGY_WALK, 1},
+    {0.75f, ASSET_247_ANIM_GROGGY_WALK, 1},
+    {0.75f, ASSET_247_ANIM_GROGGY_WALK, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
+    {5.0f, ASSET_248_ANIM_GROGGY_UNKNOWN, 2},
+    {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
     {0.0f, 0, 0},
 };
-ActorData D_808011DC_chboggyfatboy = {404, 322, 0x75B, 1, D_80801154_chboggyfatboy, chboggyfatboy_update, func_8080052C_chboggyfatboy,
+ActorData D_808011DC_chboggyfatboy = {404, 322, ASSET_75B_MODEL_GROGGY, 1, D_80801154_chboggyfatboy, chboggyfatboy_update, func_8080052C_chboggyfatboy,
     actor_draw, 0x9C4, 0, 2.0f, 0, 0, {{16388, 356}}, func_80800978_chboggyfatboy,
     func_80108ED0, 0x24, 0, NULL, actor_new, {{-32752, 20500}}, chboggyfatboy_eventHandler,
     NULL};
@@ -74,7 +74,7 @@ f32 D_80801234_chboggyfatboy[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};
 s16 D_80801244_chboggyfatboy[6] = {19, 1188, 10, 320, 0, 0};
 s16 D_80801250_chboggyfatboy[6] = {19, 1047, 13, 230, 281, 0};
 s16 D_8080125C_chboggyfatboy[4] = {19, 1038, 0, 0};
-s16 D_80801264_chboggyfatboy[22] = {29, 2531, 21, 25, 153, 34, 56, 66, 35, 46, 43, 102, 128, 45, 300, 400, 11, 20, 30, 10, 0, 0};
+s16 D_80801264_chboggyfatboy[22] = {29, ASSET_9E3_SPRITE_ORANGE_SPARKLE, 21, 25, 153, 34, 56, 66, 35, 46, 43, 102, 128, 45, 300, 400, 11, 20, 30, 10, 0, 0};
 f32 D_80801290_chboggyfatboy[4] = {0.12f, 0.27f, 0.4f, -1.0f};
 s16 D_808012A0_chboggyfatboy[6] = {1344, 1067, 1368, 1369, 1367, 0};
 f32 D_808012AC_chboggyfatboy[4] = {0.6f, 0.72f, 0.86f, -1.0f};
@@ -196,7 +196,7 @@ void chboggyfatboy_update(Actor *actor)
             break;
         case 15:
             if (_subaddieitem_entrypoint_3(actor, 0, &fatboy_data->unkC)) {
-                dialog_id = character_includedInTransformMask(character_getActiveIndex(), 0x200) ? 0x1111 : 0x1095;
+                dialog_id = character_includedInTransformMask(character_getActiveIndex(), 0x200) ? ASSET_1111_DIALOG_GROGGY_WW_FED_AS_BANJO : ASSET_1095_DIALOG_GROGGY_WW_FED;
                 flag_setValueTrue(FLAG_0BB_WW_GROGGY_FED);
                 _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position, 0x3B);
                 func_80102424(actor, 4);
@@ -299,21 +299,21 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (arg1) {
-        case 0x1093:
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x108B, 0x4E, arg0->position, 0x3D);
+        case ASSET_1093_DIALOG_GROGGY_WW_SEES_BURGERS:
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108B_DIALOG_BOGGY_KIDS_WW_GIVE_FOOD_QUESTION, 0x4E, arg0->position, 0x3D);
             break;
 
-        case 0x1095:
-        case 0x1111:
+        case ASSET_1095_DIALOG_GROGGY_WW_FED:
+        case ASSET_1111_DIALOG_GROGGY_WW_FED_AS_BANJO:
             func_80102424(arg0, 1);
             break;
 
-        case 0x108B:
+        case ASSET_108B_DIALOG_BOGGY_KIDS_WW_GIVE_FOOD_QUESTION:
             if (arg2 > 0) {
                 func_80102424(arg0, 0xF);
                 _subaddieitem_entrypoint_2(&mem->unkC);
             } else {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1094, 0xE, arg0->position, 0x3D);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1094_DIALOG_GROGGY_WW_BURGER_REFUSED, 0xE, arg0->position, 0x3D);
             }
             break;
 
@@ -321,7 +321,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
             if (_subaddiedialog_entrypoint_9(arg0, arg1, D_80801128_chboggyfatboy, 4) == 1) {
                 flag_setValueTrue(FLAG_0BA_DIALOG_WW_GROGGY);
                 if (func_80800FE0_chboggyfatboy(0x3CA)) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1093, 0xE, arg0->position, 0x3D);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1093_DIALOG_GROGGY_WW_SEES_BURGERS, 0xE, arg0->position, 0x3D);
                 } else {
                     func_800C01A8(0x64, 0);
                     func_800C0850();
@@ -405,7 +405,7 @@ s32 func_80800BA0_chboggyfatboy(s32 arg0, f32* arg1, f32* arg2)
         ml_translateAngleDist(arg2, other->rotation[1] - 45.0f, 180.0f);
         return 2;
     }
-    gcdialog_showDialog(0x1097, 1, NULL, NULL, 0, 0, 0);
+    gcdialog_showDialog(ASSET_1097_DIALOG_GROGGY_WW_WRONG_PLACE, 1, NULL, NULL, 0, 0, 0);
     return 1;
 }
 

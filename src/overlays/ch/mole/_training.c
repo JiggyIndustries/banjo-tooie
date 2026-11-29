@@ -37,23 +37,23 @@ MoleTrainingEntry D_80800E30_chmole_training[27] = {
     {-1, -1, -1, -1},
     {-1, -1, -1, -1},
     {-1, -1, -1, -1},
-    {0xD59, 0xD59, 0xA, 0x3C},
-    {0xD5A, 0xD5A, 0x5, 0x40},
-    {0xD5D, 0xD5D, 0xD, 0x45},
-    {0xD62, 0xD62, -1, -1},
-    {0xD5B, 0xD5B, -1, -1},
-    {0xD5C, 0xD5C, -1, -1},
-    {0xD60, 0xD60, -1, -1},
-    {0xD61, 0xD61, -1, -1},
-    {0xD5E, 0xD5E, -1, -1},
-    {0xD5F, 0xD5F, -1, -1},
-    {0xD52, 0xD52, -1, -1},
-    {0xD53, 0xD53, -1, -1},
-    {0xD54, 0xD54, -1, -1},
-    {0xD55, 0xD55, -1, -1},
-    {0xD56, 0xD56, -1, -1},
-    {0xD57, 0xD57, -1, -1},
-    {0xD58, 0xD58, -1, -1},
+    {0xD59, ASSET_D59_DIALOG_BOTTLES_BASIC_JUMP_REFRESHER, 0xA, 0x3C},
+    {0xD5A, ASSET_D5A_DIALOG_BOTTLES_CLIMB_REFRESHER, 0x5, 0x40},
+    {0xD5D, ASSET_D5D_DIALOG_BOTTLES_SHOCK_JUMP_REFRESHER, 0xD, 0x45},
+    {0xD62, ASSET_D62_DIALOG_BOTTLES_CAMERA_CONTROL_REFRESHER, -1, -1},
+    {0xD5B, ASSET_D5B_DIALOG_BOTTLES_BEAK_BARGE_REFRESHER, -1, -1},
+    {0xD5C, ASSET_D5C_DIALOG_BOTTLES_BEAK_BUSTER_REFRESHER, -1, -1},
+    {0xD60, ASSET_D60_DIALOG_BOTTLES_FLY_REFRESHER, -1, -1},
+    {0xD61, ASSET_D61_DIALOG_BOTTLES_BEAK_BOMB_REFRESHER, -1, -1},
+    {0xD5E, ASSET_D5E_DIALOG_BOTTLES_SURFACE_SWIM_AND_DIVE_REFRESHER, -1, -1},
+    {0xD5F, ASSET_D5F_DIALOG_BOTTLES_SWIM_UNDERWATER_REFRESHER, -1, -1},
+    {0xD52, ASSET_D52_DIALOG_BOTTLES_BASIC_MOVEMENT_REFRESHER, -1, -1},
+    {0xD53, ASSET_D53_DIALOG_BOTTLES_TURBO_TRAINERS_REFRESHER, -1, -1},
+    {0xD54, ASSET_D54_DIALOG_BOTTLES_WADING_BOOTS_REFRESHER, -1, -1},
+    {0xD55, ASSET_D55_DIALOG_BOTTLES_BASIC_ATTACK_REFRESHER, -1, -1},
+    {0xD56, ASSET_D56_DIALOG_BOTTLES_EGG_FIRING_REFRESHER, -1, -1},
+    {0xD57, ASSET_D57_DIALOG_BOTTLES_WONDERWING_REFRESHER, -1, -1},
+    {0xD58, ASSET_D58_DIALOG_BOTTLES_TALON_TROT_REFRESHER, -1, -1},
 };
 s16 D_80800F08_chmole_training[4] = {0xA, 0x15, 0x16, 0x0};
 s16 D_80800F10_chmole_training[4] = {0xB, 0xC, 0x1A, 0x0};
@@ -278,7 +278,7 @@ void func_80800988_chmole_training(Actor *actor, s32 unk_1, s32 count)
 {
     NewOptionMenu *menu;
 
-    _gcnewoption_entrypoint_4(actor, 0, _chmole_training_entrypoint_0, 0, 0x184A);
+    _gcnewoption_entrypoint_4(actor, 0, _chmole_training_entrypoint_0, 0, ASSET_184A_DIALOG_BOTTLES_TRAINING_MENU);
     menu = actor_getAdditionalMem(actor, 0);
     _gcnewoption_entrypoint_8(menu, unk_1);
     _gcnewoption_entrypoint_9(menu, count);

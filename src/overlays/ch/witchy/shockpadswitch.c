@@ -12,7 +12,7 @@ extern ActorAnimation D_8011A270[];
 void func_8080000C_chwitchyshockpadswitch(Actor* arg0);
 s32 func_80800094_chwitchyshockpadswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800170_chwitchyshockpadswitch = {835, 1255, 0x752, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800170_chwitchyshockpadswitch = {835, 1255, ASSET_752_MODEL_SHOCK_PAD_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080000C_chwitchyshockpadswitch,
     actor_new, {{-32768, 11266}}, func_80800094_chwitchyshockpadswitch, NULL};
 

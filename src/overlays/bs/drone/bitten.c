@@ -175,10 +175,10 @@ void bsdronebitten_entrypoint_9(PlayerState* self) {
             {
             case TRANSFORM_1_BK:
             case TRANSFORM_A_BANJO:
-                func_808004C4_bsdronebitten(self, 0xD2, 2.25f);
+                func_808004C4_bsdronebitten(self, ASSET_D2_ANIM_BSSPLAT, 2.25f);
                 break;
             case TRANSFORM_B_KAZOOIE:
-                func_808004C4_bsdronebitten(self, ASSET_11E_ANIM_BSKAZFLY_UNKNOWN, 1.6f);
+                func_808004C4_bsdronebitten(self, ASSET_11E_ANIM_BSKAZFLY_SPLAT, 1.6f);
                 break;
             default:
                 nextState = func_80800478_bsdronebitten(self, 0);

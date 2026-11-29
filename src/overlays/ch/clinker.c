@@ -51,20 +51,20 @@ void func_80801004_chclinker(Actor *arg0);
 void func_80800FFC_chclinker(Actor *arg0);
 s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_808013F0_chclinker[3] = {{0.0f, 0, 0}, {1.3f, 795, 0}, {1.3f, 795, 0}};
+ActorAnimation D_808013F0_chclinker[3] = {{0.0f, 0, 0}, {1.3f, ASSET_31B_ANIM_CLINKER_IDLE, 0}, {1.3f, ASSET_31B_ANIM_CLINKER_IDLE, 0}};
 s16 D_80801408_chclinker[8] = {19, 1597, 1, 300, 2000, 22, 28000, 0};
 s16 D_80801418_chclinker[22] = {
-    29, 2505, 31, -32704, 0, 24, 0, 0, 3840, 3840, 22, 16, 37, 448, 448, 43, 307, 309, 21, 0, 102, 0
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 31, -32704, 0, 24, 0, 0, 3840, 3840, 22, 16, 37, 448, 448, 43, 307, 309, 21, 0, 102, 0
 };
 s16 D_80801444_chclinker[36] = {
-    2064, 29, 2126, 1, 0, -150, 0, 0, -300, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -500, -500, 500,
+    2064, 29, ASSET_84E_MODEL_CLINKER_PART, 1, 0, -150, 0, 0, -300, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -500, -500, 500,
     500, 36, 256, 512, 21, 0, 194, 43, 194, 320, 4, 102, 7, 2, 0
 };
 s16 D_8080148C_chclinker[36] = {
-    1040, 29, 2126, 1, 0, -200, 0, 0, -400, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -250, -250, 250,
+    1040, 29, ASSET_84E_MODEL_CLINKER_PART, 1, 0, -200, 0, 0, -400, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -250, -250, 250,
     250, 36, 128, 192, 21, 0, 194, 43, 256, 386, 4, 102, 7, 2, 0
 };
-ActorData D_808014D4_chclinker = {364, 705, 0x84D, 1, D_808013F0_chclinker, func_80800088_chclinker, func_80105834,
+ActorData D_808014D4_chclinker = {364, 705, ASSET_84D_MODEL_CLINKER_ENEMY, 1, D_808013F0_chclinker, func_80800088_chclinker, func_80105834,
     func_80800368_chclinker, 0x5DC, 0, 0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0,
     0xC, 0, func_80800000_chclinker, actor_new, {{-32768, 9216}}, func_808002B0_chclinker,
     NULL};
@@ -334,7 +334,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
 
         case 4:
             coMusicPlayer_playMusic(0x10, -1);
-            func_80800BDC_chclinker(arg0, 0x1372);
+            func_80800BDC_chclinker(arg0, ASSET_1372_DIALOG_MR_TANNOY_CLINKERS_CAVERN_WIN);
             if (func_800CEAA8(0)) {
                 func_800CE88C(0, 0);
             }
@@ -358,7 +358,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
 
         case 3:
             actor_queueSpawnCall(arg0, 0);
-            func_80800BDC_chclinker(arg0, 0x1371);
+            func_80800BDC_chclinker(arg0, ASSET_1371_DIALOG_MR_TANNOY_CLINKERS_CAVERN_LOSE);
             break;
 
         case 9:
@@ -367,7 +367,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
             func_800F7B9C(player, 0x8F);
             func_800F7B9C(player, 0x62);
             func_800F7C58(player, 0x61, 0);
-            func_80800BDC_chclinker(arg0, minigameRecords_get(RECORD_94_CLINKERS_CAVERN_TIME) ? 0x137C : 0xCEC);
+            func_80800BDC_chclinker(arg0, minigameRecords_get(RECORD_94_CLINKERS_CAVERN_TIME) ? ASSET_137C_DIALOG_MR_TANNOY_CLINKERS_CAVERN_TIME_TO_BEAT : ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN);
             func_800F7F98(character_getActiveIndex(), 1);
             break;
 
@@ -380,15 +380,15 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
         case 7:
             switch (minigameRecords_submit(1, RECORD_94_CLINKERS_CAVERN_TIME, mem->time)) {
                 case -1:
-                    textId = 0x137F;
+                    textId = ASSET_137F_DIALOG_MR_TANNOY_CLINKERS_CAVERN_RECORD_NOT_BEATEN;
                     break;
 
                 case 0:
-                    textId = 0x137E;
+                    textId = ASSET_137E_DIALOG_MR_TANNOY_CLINKERS_CAVERN_RECORD_EQUALED;
                     break;
 
                 case 1:
-                    textId = 0x137D;
+                    textId = ASSET_137D_DIALOG_MR_TANNOY_CLINKERS_CAVERN_NEW_RECORD;
                     break;
             }
             coMusicPlayer_playMusic(0x10, -1);
@@ -396,7 +396,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
             break;
 
         case 8:
-            func_80800BDC_chclinker(arg0, 0xCEB);
+            func_80800BDC_chclinker(arg0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN);
             break;
     }
     func_80101FDC(arg0, state);
@@ -407,26 +407,26 @@ s32 func_80800BDC_chclinker(Actor* arg0, s32 textId)
     s32 arg2;
 
     switch (textId) {
-        case 0x1372:
+        case ASSET_1372_DIALOG_MR_TANNOY_CLINKERS_CAVERN_WIN:
         default:
             arg2 = 0x22;
             func_800F7F98(character_getActiveIndex(), 1);
             break;
 
-        case 0x1371:
+        case ASSET_1371_DIALOG_MR_TANNOY_CLINKERS_CAVERN_LOSE:
             arg2 = 0x23;
             break;
 
-        case 0x1373:
+        case ASSET_1373_DIALOG_MR_TANNOY_CLINKERS_CAVERN_CLINKERS_LEFT:
             arg2 = 7;
             break;
 
-        case 0xCEC:
-        case 0x137C:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
+        case ASSET_137C_DIALOG_MR_TANNOY_CLINKERS_CAVERN_TIME_TO_BEAT:
             arg2 = 0x23;
             break;
 
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             arg2 = 0x144;
             break;
     }
@@ -454,29 +454,29 @@ s32 func_80800C9C_chclinker(Actor* arg0, s32 textId, s32 arg2)
 void func_80800D24_chclinker(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (gcdialog_getCurrentTextId()) {
-        case 0x1371:
+        case ASSET_1371_DIALOG_MR_TANNOY_CLINKERS_CAVERN_LOSE:
             break;
 
-        case 0x1372:
+        case ASSET_1372_DIALOG_MR_TANNOY_CLINKERS_CAVERN_WIN:
             _glcutDll_entrypoint_6(0x187, 0x87);
             break;
 
-        case 0x137C:
-            func_80800BDC_chclinker(arg0, 0xCEC);
+        case ASSET_137C_DIALOG_MR_TANNOY_CLINKERS_CAVERN_TIME_TO_BEAT:
+            func_80800BDC_chclinker(arg0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN);
             break;
 
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             func_800F7F98(character_getActiveIndex(), 0);
             func_808008E0_chclinker(arg0, 6);
             break;
 
-        case 0x137D:
-        case 0x137E:
-        case 0x137F:
+        case ASSET_137D_DIALOG_MR_TANNOY_CLINKERS_CAVERN_NEW_RECORD:
+        case ASSET_137E_DIALOG_MR_TANNOY_CLINKERS_CAVERN_RECORD_EQUALED:
+        case ASSET_137F_DIALOG_MR_TANNOY_CLINKERS_CAVERN_RECORD_NOT_BEATEN:
             func_808008E0_chclinker(arg0, 8);
             break;
 
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (arg2 > 0) {
                 _gcfrontend_entrypoint_11();
             } else {
@@ -598,7 +598,7 @@ s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2)
                 func_800F7B9C(character_getActiveIndex(), 0x73);
                 func_80101FDC(arg0, 1);
                 if (!collectable_isSpawned(JIGGY_35_GI_CLINKERS_CAVERN, TYPE_1_JIGGY)) {
-                    func_80800BDC_chclinker(arg0, 0x1373);
+                    func_80800BDC_chclinker(arg0, ASSET_1373_DIALOG_MR_TANNOY_CLINKERS_CAVERN_CLINKERS_LEFT);
                 }
             }
             return 3;

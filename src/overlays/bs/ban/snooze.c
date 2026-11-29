@@ -119,7 +119,7 @@ void func_8080019C_bsbansnooze(PlayerState* self) {
 
 void func_808001FC_bsbansnooze(PlayerState* self) {
     self->unk15C.bytes[1] = 0;
-    baanim_playForDuration_onceSmooth(self, 0x276, 1.5f);
+    baanim_playForDuration_onceSmooth(self, ASSET_276_ANIM_BSBANSNOOZE_ENTER, 1.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009DE38(self, 0x583, 1.0f);
@@ -162,7 +162,7 @@ void func_8080037C_bsbansnooze(PlayerState* self)
 
 void func_8080039C_bsbansnooze(PlayerState* self) {
     func_80800098_bsbansnooze(self);
-    baanim_playForDuration_onceSmooth(self, 0x279, 1.6f);
+    baanim_playForDuration_onceSmooth(self, ASSET_279_ANIM_BSBANSNOOZE_EXIT, 1.6f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009DF94(self, 0x58D, 1.0f, 0x7530);
@@ -196,7 +196,7 @@ void func_808004C0_bsbansnooze(PlayerState* self)
 
 void func_808004E0_bsbansnooze(PlayerState* self) {
     func_80800098_bsbansnooze(self);
-    baanim_playForDuration_loopSmooth(self, 0x278, 0.7f);
+    baanim_playForDuration_loopSmooth(self, ASSET_278_ANIM_BSBANSNOOZE_WALK, 0.7f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_E_UNKNOWN);
     yaw_setVelocityBounded(self, 100.0f, 3.5f);
     baanim_setDurationRange(self, 0.1f, 5.0f);
@@ -291,7 +291,7 @@ void func_80800794_bsbansnooze(PlayerState* self) {
     temp_s0 = baanim_getAnimCtrlPtr(self);
     func_80800098_bsbansnooze(self);
     anctrl_reset(temp_s0);
-    anctrl_setIndex(temp_s0, 0x277);
+    anctrl_setIndex(temp_s0, ASSET_277_ANIM_BSBANSNOOZE_IDLE);
     anctrl_setDuration(temp_s0, 2.0f);
     func_8008B1C8(temp_s0, 0.6f);
     anctrl_setPlaybackType(temp_s0, 2);

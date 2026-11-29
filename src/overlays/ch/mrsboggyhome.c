@@ -7,9 +7,9 @@ void func_808000D0_chmrsboggyhome(Actor* arg0);
 void func_8080000C_chmrsboggyhome(Actor* arg0);
 s32 func_808000F0_chmrsboggyhome(Actor* arg0, s32 msg, s32 arg2);
 
-subaddiedialog_UnkStruct1 D_808001B0_chmrsboggyhome[4] = {{513, 4795, 1, 0}, {0x601, 4796, 2, 0}, {0x400, 4795, 1, 0}, {0xFFFEDFFF, 4619, 3, 0}};
-ActorAnimation D_808001D0_chmrsboggyhome[4] = {{0.0f, 0, 0}, {2.1f, 0x3EE, 0}, {2.1f, 0x3EE, 0}, {2.1f, 0x3EE, 1}};
-ActorData D_808001F0_chmrsboggyhome = {344, 1072, 0x6B7, 1, D_808001D0_chmrsboggyhome, func_8080005C_chmrsboggyhome, func_80105834,
+subaddiedialog_UnkStruct1 D_808001B0_chmrsboggyhome[4] = {{513, ASSET_12BB_DIALOG_MRS_BOGGY_HFP_MEET, 1, 0}, {0x601, ASSET_12BC_DIALOG_MRS_BOGGY_HFP_RETURN, 2, 0}, {0x400, ASSET_12BB_DIALOG_MRS_BOGGY_HFP_MEET, 1, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
+ActorAnimation D_808001D0_chmrsboggyhome[4] = {{0.0f, 0, 0}, {2.1f, ASSET_3EE_ANIM_MRS_BOGGY_IDLE_KIDS_RETURNED, 0}, {2.1f, ASSET_3EE_ANIM_MRS_BOGGY_IDLE_KIDS_RETURNED, 0}, {2.1f, ASSET_3EE_ANIM_MRS_BOGGY_IDLE_KIDS_RETURNED, 1}};
+ActorData D_808001F0_chmrsboggyhome = {344, 1072, ASSET_6B7_MODEL_MRS_BOGGY, 1, D_808001D0_chmrsboggyhome, func_8080005C_chmrsboggyhome, func_80105834,
     actor_draw, 0, 0, 1.75f, 0, 0, {{0, 288}}, func_808000D0_chmrsboggyhome, NULL,
     0, 0, func_8080000C_chmrsboggyhome, actor_new, {{-32768, 1026}}, func_808000F0_chmrsboggyhome,
     NULL};

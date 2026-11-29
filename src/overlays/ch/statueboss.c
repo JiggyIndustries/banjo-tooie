@@ -135,34 +135,34 @@ s16 D_8080265C_chstatueboss[6] = {0x35, 0x41, 0x40, 0x50, 0x51, 0x4F};
 s16 D_80802668_chstatueboss[4] = {19, 1196, 2, 0};
 ActorAnimation D_80802670_chstatueboss[27] = {
     {0.0f, 0, 0},
-    {2.5f, 777, 68},
-    {2.5f, 777, 68},
-    {2.5f, 777, 2},
-    {3.6f, 778, 1},
-    {5.0f, 771, 514},
-    {3.6f, 772, 1},
-    {1.2f, 773, 68},
-    {1.2f, 773, 2},
-    {3.6f, 800, 1},
-    {3.6f, 772, 1},
-    {1.1f, 774, 68},
-    {1.1f, 774, 2},
-    {3.6f, 801, 1},
-    {3.6f, 800, 1},
-    {1.0f, 775, 68},
-    {1.0f, 775, 2},
-    {3.6f, 802, 1},
-    {3.6f, 801, 1},
-    {1.0f, 776, 68},
-    {1.0f, 776, 2},
-    {3.6f, 778, 1},
-    {3.6f, 802, 1},
-    {3.6f, 778, 1},
-    {3.3f, 779, 2},
+    {2.5f, ASSET_309_ANIM_TARGITZAN_INTRO, 68},
+    {2.5f, ASSET_309_ANIM_TARGITZAN_INTRO, 68},
+    {2.5f, ASSET_309_ANIM_TARGITZAN_INTRO, 2},
+    {3.6f, ASSET_30A_ANIM_TARGITZAN_IDLE, 1},
+    {5.0f, ASSET_303_ANIM_TARGITZAN_INTRO_2, 514},
+    {3.6f, ASSET_304_ANIM_TARGITZAN_IDLE_2, 1},
+    {1.2f, ASSET_305_ANIM_TARGITZAN_LOSE_SECTION_1, 68},
+    {1.2f, ASSET_305_ANIM_TARGITZAN_LOSE_SECTION_1, 2},
+    {3.6f, ASSET_320_ANIM_TARGITZAN_SPIN_1, 1},
+    {3.6f, ASSET_304_ANIM_TARGITZAN_IDLE_2, 1},
+    {1.1f, ASSET_306_ANIM_TARGITZAN_LOSE_SECTION_2, 68},
+    {1.1f, ASSET_306_ANIM_TARGITZAN_LOSE_SECTION_2, 2},
+    {3.6f, ASSET_321_ANIM_TARGITZAN_SPIN_2, 1},
+    {3.6f, ASSET_320_ANIM_TARGITZAN_SPIN_1, 1},
+    {1.0f, ASSET_307_ANIM_TARGITZAN_LOSE_SECTION_3, 68},
+    {1.0f, ASSET_307_ANIM_TARGITZAN_LOSE_SECTION_3, 2},
+    {3.6f, ASSET_322_ANIM_TARGITZAN_SPIN_3, 1},
+    {3.6f, ASSET_321_ANIM_TARGITZAN_SPIN_2, 1},
+    {1.0f, ASSET_308_ANIM_TARGITZAN_LOSE_SECTION_4, 68},
+    {1.0f, ASSET_308_ANIM_TARGITZAN_LOSE_SECTION_4, 2},
+    {3.6f, ASSET_30A_ANIM_TARGITZAN_IDLE, 1},
+    {3.6f, ASSET_322_ANIM_TARGITZAN_SPIN_3, 1},
+    {3.6f, ASSET_30A_ANIM_TARGITZAN_IDLE, 1},
+    {3.3f, ASSET_30B_ANIM_TARGITZAN_DIE, 2},
     {0.0f, 0, 0},
-    {3.6f, 772, 1},
+    {3.6f, ASSET_304_ANIM_TARGITZAN_IDLE_2, 1},
 };
-ActorData D_80802748_chstatueboss = {444, 1095, 0x7F4, 1, D_80802670_chstatueboss, func_80800298_chstatueboss, func_80105834,
+ActorData D_80802748_chstatueboss = {444, 1095, ASSET_7F4_MODEL_TARGITZAN, 1, D_80802670_chstatueboss, func_80800298_chstatueboss, func_80105834,
     func_80800B74_chstatueboss, 0, 0x752F, 0.0f, 0, 0, {{0, 1376}}, NULL, func_80108ED0,
     0x1D4, 0, func_8080000C_chstatueboss, actor_new, {{-32640, 1026}}, func_80800934_chstatueboss,
     NULL};
@@ -180,7 +180,7 @@ StatueAudioValues D_80802830_chstatueboss = {{32000.0f, 30000.0f, 28000.0f, 2600
 s16 D_80802844_chstatueboss[6] = {19, 1210, 2, 29, 30, 0};
 s16 D_80802850_chstatueboss[6] = {19, 1273, 10, 192, 2, 0};
 s16 D_8080285C_chstatueboss[28] = {
-    29, 2525, 43, 768, 1024, 34, 640, 896, 1152, 1408, 21, 0, 153, 25, 0, 7, 45, 100, 150, 31,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 640, 896, 1152, 1408, 21, 0, 153, 25, 0, 7, 45, 100, 150, 31,
     -8537, 28928, 11, 150, 200, 100, 10, 0
 };
 s16 D_80802894_chstatueboss[6] = {19, 1043, 24, 2, 0, 0};
@@ -240,7 +240,7 @@ void func_8080000C_chstatueboss(Actor *actor)
     func_800F8294(unk_0, data->unkF4.position);
     func_800F497C(unk_0);
     func_80800DA8_chstatueboss(actor, 6);
-    _subaddiedialog_entrypoint_11(actor->unk0, 0xF41, 6, actor->position, 0xB2);
+    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F41_DIALOG_TARGITZAN_RETURN, 6, actor->position, 0xB2);
     actor_queueSpawnCall(actor, 3);
     actor_queueSpawnCall(actor, 4);
     data->unk1CC = 1;
@@ -288,7 +288,7 @@ void func_80800298_chstatueboss(Actor *actor)
                 if (data->unk1D0 == 0) {
                     data->unk1D0 = 1;
 
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0xF43, 0x44, actor->position,
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F43_DIALOG_TARGITZAN_ARENA_ENTER, 0x44, actor->position,
                                                   0xB2);
                 }
             }
@@ -308,7 +308,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801A6C_chstatueboss(actor, 0.35f);
 
             if (func_80101DDC(actor)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xF33, 6, actor->position, 0xB2);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F33_DIALOG_TARGITZAN_INTRO_1, 6, actor->position, 0xB2);
 
                 func_80800DA8_chstatueboss(actor, 4);
             }
@@ -327,7 +327,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801AC4_chstatueboss(actor, unk_1);
 
             if (func_80101DDC(actor)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xF34, 6, actor->position, 0xB2);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F34_DIALOG_TARGITZAN_INTRO_2, 6, actor->position, 0xB2);
 
                 func_80800DA8_chstatueboss(actor, 6);
             }
@@ -543,7 +543,7 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x146, actor->position, 0xB2);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0xB2);
             break;
         case 0x9F:
             func_800FDC28(0);
@@ -640,7 +640,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             for (i = 0; i != 4; i++) {
                 func_80801640_chstatueboss(actor, i, 1);
             }
-            _chintrotext_entrypoint_1(0x18B9, 4, 1, 0);
+            _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 4, 1, 0);
             func_80801E24_chstatueboss(actor, 6, 48);
             event_sendToActorsOfType(0x449, 7, 0);
             actor_queueSpawnCall(actor, 4);
@@ -664,7 +664,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
                                      actor->scale, 0);
             return;
         case 9:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xF35, 6, actor->position, 0xB2);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F35_DIALOG_TARGITZAN_FIRST_SECTION_DESTROYED, 6, actor->position, 0xB2);
             func_80801E24_chstatueboss(actor, 10, 48);
         case 13:
         case 17:
@@ -690,7 +690,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             return;
         case 23:
             func_80801E24_chstatueboss(actor, 20, 48);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xF36, 6, actor->position, 0xB2);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F36_DIALOG_TARGITZAN_DEFEAT, 6, actor->position, 0xB2);
             return;
         case 24:
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808027C8_chstatueboss);
@@ -709,26 +709,26 @@ void func_808010A0_chstatueboss(Actor *actor, s32 dialog_id, s32 arg)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0xF33:
+        case ASSET_F33_DIALOG_TARGITZAN_INTRO_1:
             func_80800DA8_chstatueboss(actor, 5);
             break;
-        case 0xF41:
+        case ASSET_F41_DIALOG_TARGITZAN_RETURN:
             func_80800DA8_chstatueboss(actor, 7);
             break;
-        case 0xF34:
+        case ASSET_F34_DIALOG_TARGITZAN_INTRO_2:
             func_80800DA8_chstatueboss(actor, 7);
             break;
-        case 0xF36:
+        case ASSET_F36_DIALOG_TARGITZAN_DEFEAT:
             func_80801E90_chstatueboss(actor);
             func_80800DA8_chstatueboss(actor, 24);
             break;
-        case 0xF43:
+        case ASSET_F43_DIALOG_TARGITZAN_ARENA_ENTER:
             data->unk1CF = 1;
             break;
-        case 0xF35:
+        case ASSET_F35_DIALOG_TARGITZAN_FIRST_SECTION_DESTROYED:
             func_80801E90_chstatueboss(actor);
             break;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             if (arg > 0)
                 _gcfrontend_entrypoint_11();
             else

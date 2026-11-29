@@ -6,13 +6,13 @@ void func_80800420_chstinger(Actor* this);
 void func_8080025C_chstinger(Actor *arg0);
 s32 func_80800774_chstinger(Actor* this, s32 msg, s32 arg2);
 
-s16 D_808007D0_chstinger[22] = {29, 2532, 34, 76, 76, 5, 5, 39, 0, 0, 800, 800, 43, 76, 76, 14, 15, 40, 27, -800, -800, 0};
+s16 D_808007D0_chstinger[22] = {29, ASSET_9E4_SPRITE_RED_SPARKLE, 34, 76, 76, 5, 5, 39, 0, 0, 800, 800, 43, 76, 76, 14, 15, 40, 27, -800, -800, 0};
 s16 D_808007FC_chstinger[36] = {
-    29, 2524, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 128, 153, 332, 409,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -3856, -4016, 34, 128, 153, 332, 409,
     22, 4096, 24, 0, 3, 0, 0, 43, 230, 256, 33, 0, 0, 0, 282, 0
 };
-s16 D_80800844_chstinger[22] = {29, 2532, 21, 25, 76, 22, 4096, 34, 204, 204, 7, 7, 39, 0, 800, 0, 800, 43, 38, 38, 0, 0};
-ActorData D_80800870_chstinger = {639, 367, 0x837, 1, NULL, func_80800420_chstinger, func_80105834, actor_draw,
+s16 D_80800844_chstinger[22] = {29, ASSET_9E4_SPRITE_RED_SPARKLE, 21, 25, 76, 22, 4096, 34, 204, 204, 7, 7, 39, 0, 800, 0, 800, 43, 38, 38, 0, 0};
+ActorData D_80800870_chstinger = {639, 367, ASSET_837_MODEL_BEE_STINGER, 1, NULL, func_80800420_chstinger, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_8080025C_chstinger, func_80108ED0, 0x2C, 0,
     NULL, actor_new, {{-32768, 8192}}, func_80800774_chstinger, NULL};
 

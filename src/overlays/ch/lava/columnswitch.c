@@ -5,7 +5,7 @@ extern ActorAnimation D_8011A270[];
 void func_8080003C_chlavacolumnswitch(Actor* arg0);
 s32 chlavacolumnswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800080_chlavacolumnswitch = {835, 638, 0x8D6, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800080_chlavacolumnswitch = {835, 638, ASSET_8D6_MODEL_HFP_LAVA_SIDE_COLUMN_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080003C_chlavacolumnswitch,
     actor_new, {{-32760, 11266}}, chlavacolumnswitch_eventHandler, NULL};
 

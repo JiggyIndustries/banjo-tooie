@@ -23,25 +23,25 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorAnimation D_80800CC0_chgoldfish[12] = {
     {0.0f, 0, 0},
-    {2.0f, 439, 73},
-    {2.0f, 439, 73},
-    {0.5f, 439, 73},
-    {0.5f, 439, 73},
+    {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
+    {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
+    {0.5f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
+    {0.5f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {2.0f, 439, 73},
-    {2.0f, 439, 73},
-    {2.0f, 439, 73},
-    {2.0f, 439, 73},
-    {2.0f, 439, 73},
+    {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
+    {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
+    {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
+    {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
+    {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
 };
-subaddiedialog_UnkStruct0 D_80800D20_chgoldfish = {FLAG_33F_DIALOG_SM_ROYSTEN, 400, 0x15BE, 0x15C1, 513, 0x1208, 0, 103, 0, 14, 2, 60, 0};
+subaddiedialog_UnkStruct0 D_80800D20_chgoldfish = {FLAG_33F_DIALOG_SM_ROYSTEN, 400, ASSET_15BE_DIALOG_ROYSTEN_FIRST_MEET, ASSET_15C1_DIALOG_ROYSTEN_REPEAT, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 103, 0, 14, 2, 60, 0};
 f32 D_80800D3C_chgoldfish[4] = {5e+01f, 5e+01f, 5e+01f, 0.0f};
 s16 D_80800D4C_chgoldfish[36] = {
-    29, 2526, 21, 25, 28, 10, -12, 0, -12, 12, 2, 12, 27, -400, -800, 34, 51, 64, 12, 12, 44, -20,
+    29, ASSET_9DE_SPRITE_WHITE_SPARKLE, 21, 25, 28, 10, -12, 0, -12, 12, 2, 12, 27, -400, -800, 34, 51, 64, 12, 12, 44, -20,
     50, -20, 20, 250, 20, 39, 400, 400, 800, 800, 43, 102, 128, 0
 };
-ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, chgoldfish_update, func_80105834,
+ActorData D_80800D94_chgoldfish = {268, 1007, ASSET_6FA_MODEL_ROYSTEN, 1, D_80800CC0_chgoldfish, chgoldfish_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
     actor_new, {{-32768, 1024}}, func_808004AC_chgoldfish, NULL};
 
@@ -93,7 +93,7 @@ void chgoldfish_update(Actor *actor)
         case 2:
             if (!flag_getValue(FLAG_1DA_DIALOG_SM_ROYSTEN_BOULDER_BROKEN)) {
                 flag_setValueTrue(FLAG_1DA_DIALOG_SM_ROYSTEN_BOULDER_BROKEN);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x15BF, 0xE, actor->position, 0x67);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15BF_DIALOG_ROYSTEN_BOULDER_BROKEN, 0xE, actor->position, 0x67);
             }
 
             return;
@@ -138,7 +138,7 @@ void chgoldfish_update(Actor *actor)
 
             if (timer_reachedZero_dupe(&actor->unk58)) {
                 actor->unk58 = 40.0f;
-                _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0x15C2, 0x15C5), 0xE,
+                _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_15C2_DIALOG_ROYSTEN_CARRIED_1, ASSET_15C4_DIALOG_ROYSTEN_CARRIED_3 + 1), 0xE,
                                               actor->position, 0x67);
             }
 
@@ -187,10 +187,10 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 		case EVENT_2E_ACTOR_DIALOG_ENDED:
 			switch (split0)
 			{
-			case 0x15BF:
+			case ASSET_15BF_DIALOG_ROYSTEN_BOULDER_BROKEN:
 				func_808005F0_chgoldfish(arg0, 3);
 				break;
-			case 0x15C0:
+			case ASSET_15C0_DIALOG_ROYSTEN_COMPLETE:
 				ability_setValueWithEvent(ABILITY_30_FAST_SWIMMING, !flag_getValue(FLAG2_648_ANTI_TAMPER_ROYSTEN_1));
 				func_808005F0_chgoldfish(arg0, 0xA);
 				break;
@@ -202,7 +202,7 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 
 			switch (split0)
 			{
-			case 0x15C0:
+			case ASSET_15C0_DIALOG_ROYSTEN_COMPLETE:
 				if (split2 == 1 && flag_getValue(FLAG2_649_ANTI_TAMPER_ROYSTEN_2))
 				{
 					hudtimer_increaseAirMaxCount();
@@ -293,7 +293,7 @@ void func_808005F0_chgoldfish(Actor *actor, s32 state)
             func_80102424(actor, 8);
             return;
         case 9:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x15C0, 0x4E, actor->position, 0x67);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15C0_DIALOG_ROYSTEN_COMPLETE, 0x4E, actor->position, 0x67);
             func_80102424(actor, 9);
             return;
         case 10:

@@ -20,11 +20,11 @@ Vec3f D_808010E0_chwumbawigwam = {{0.0f, 4e+03f, 1.85e+03f}};
 s16 D_808010EC_chwumbawigwam[10] = {19, 1053, 10, 89, 22, 28000, 1, 3000, 6000, 0};
 s16 D_80801100_chwumbawigwam[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 s16 D_80801114_chwumbawigwam[34] = {
-    29, 1696, 27, -700, -600, 44, -700, 0, -700, 700, 0, 700, 14, 60, 60, 22, 1026, 39, 700, 700,
+    29, ASSET_6A0_MODEL_UNKNOWN, 27, -700, -600, 44, -700, 0, -700, 700, 0, 700, 14, 60, 60, 22, 1026, 39, 700, 700,
     1000, 1000, 36, 192, 256, 43, 1280, 1536, 4, 102, 7, 3, 0, 0
 };
 s16 D_80801158_chwumbawigwam[10] = {19, 1054, 10, 256, 1, 3000, 6000, 22, 28000, 0};
-ActorData D_8080116C_chwumbawigwam = {344, 653, 0x6F2, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
+ActorData D_8080116C_chwumbawigwam = {344, 653, ASSET_6F2_MODEL_WUMBAS_WIGWAM, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chwumbawigwam,
     actor_new, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, NULL};
 

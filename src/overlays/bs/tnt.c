@@ -42,23 +42,23 @@ void func_8080217C_bstnt(PlayerState* self);
 
 s16 D_80802230_bstnt[6] = {774, 19, 1287, 17, 0, 0};
 s16 D_8080223C_bstnt[36] = {
-    29, 2530, 27, -2000, -1200, 44, -200, 450, -200, 200, 800, 200, 22, 4096, 39, 0, 200, 0, 240,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -2000, -1200, 44, -200, 450, -200, 200, 800, 200, 22, 4096, 39, 0, 200, 0, 240,
     34, 38, 38, 28, 28, 21, 0, 204, 43, 332, 435, 4, 179, 7, 2, 0, 0
 };
 s16 D_80802284_bstnt[36] = {
-    29, 2530, 27, -2000, -1200, 44, -400, 250, -400, 400, 400, 400, 22, 4096, 39, 0, 200, 0, 240,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -2000, -1200, 44, -400, 250, -400, 400, 400, 400, 22, 4096, 39, 0, 200, 0, 240,
     34, 38, 38, 28, 28, 21, 0, 204, 43, 332, 435, 4, 153, 7, 2, 0, 0
 };
 s16 D_808022CC_bstnt[24] = {
-    29, 2524, 24, 0, 0, 256, 256, 21, 0, 25, 32, -8537, 29148, 30, 40, 40, 34, 128, 128, 256, 256,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 0, 256, 256, 21, 0, 25, 32, -8537, 29148, 30, 40, 40, 34, 128, 128, 256, 256,
     22, 4096, 0
 };
 s16 D_808022FC_bstnt[22] = {
-    29, 2518, 21, 25, 76, 22, 4096, 30, 30, 30, 25, 0, 0, 34, 256, 256, 1024, 1024, 43, 256, 256,
+    29, ASSET_9D6_SPRITE_EXPLOSION, 21, 25, 76, 22, 4096, 30, 30, 30, 25, 0, 0, 34, 256, 256, 1024, 1024, 43, 256, 256,
     0
 };
 s16 D_80802328_bstnt[80] = {
-    29, 2524, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -8537, 29008, 34, 256, 384, 512, 768,
+    29, ASSET_9DC_SPRITE_SMOKE_2, 44, -40, 50, -40, 40, 100, 40, 21, 20, 102, 32, -8537, 29008, 34, 256, 384, 512, 768,
     22, 4096, 24, 0, 3, 0, 0, 43, 716, 972, 33, 0, 0, 0, 10, -100, 40, 0, -100, 40, 0, 282, 33, 0,
     0, 90, 10, 100, 40, 0, 100, 40, 0, 282, 33, 0, 0, 180, 10, 0, 40, -100, 0, 40, -100, 282, 33,
     0, 0, 270, 10, 0, 40, 100, 0, 40, 100, 282, 0, 0
@@ -80,19 +80,19 @@ BsScript D_80802408_bstnt[4] = {
     _bstnt_entrypoint_10
 };
 s16 D_80802418_bstnt[42] = {
-    29, 2402, 22, 2, 21, 0, 179, 30, 30, 30, 46, -88, 0, 700, -88, 359, 700, 27, -1500, -1500, 3,
+    29, ASSET_962_MODEL_DETONATOR_DEATH_PIECE_2, 22, 2, 21, 0, 179, 30, 30, 30, 46, -88, 0, 700, -88, 359, 700, 27, -1500, -1500, 3,
     1035, 14000, 8, 230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0, 0
 };
 s16 D_8080246C_bstnt[38] = {
-    29, 2403, 22, 2, 21, 0, 179, 30, 30, 30, 46, -85, 0, 650, -85, 359, 650, 27, -1500, -1500, 8,
+    29, ASSET_963_MODEL_TRANSFORMATION_DEATH_PIECE, 22, 2, 21, 0, 179, 30, 30, 30, 46, -85, 0, 650, -85, 359, 650, 27, -1500, -1500, 8,
     230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0
 };
 s16 D_808024B8_bstnt[38] = {
-    29, 2404, 22, 2, 21, 0, 179, 30, 30, 30, 46, -80, 0, 600, -80, 359, 600, 27, -1500, -1500, 8,
+    29, ASSET_964_MODEL_DETONATOR_DEATH_PIECE_3, 22, 2, 21, 0, 179, 30, 30, 30, 46, -80, 0, 600, -80, 359, 600, 27, -1500, -1500, 8,
     230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0
 };
 s16 D_80802504_bstnt[36] = {
-    29, 2401, 11, 30, 50, 80, 30, 21, 0, 179, 46, -60, 0, 200, -40, 359, 400, 27, -1500, -1500, 4,
+    29, ASSET_961_MODEL_DETONATOR_DEATH_PIECE_1, 11, 30, 50, 80, 30, 21, 0, 179, 46, -60, 0, 200, -40, 359, 400, 27, -1500, -1500, 4,
     153, 7, 3, 43, 512, 640, 38, -200, -200, -200, 200, 200, 200, 0, 0
 };
 BsScript D_8080254C_bstnt[4] = {
@@ -331,7 +331,7 @@ void func_808007EC_bstnt(PlayerState* self, s32 arg1) {
 	self->unk15C.word = arg1;
 	switch (arg1) {                                 /* irregular */
 	case 1:
-		baanim_playForDuration_onceSmooth(self, 0xE6, 1.5f);
+		baanim_playForDuration_onceSmooth(self, ASSET_E6_ANIM_BSTNT_ATTACK, 1.5f);
 		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
 		baphysics_set_target_horizontal_velocity(self, 0.0f);
 		func_808000D4_bstnt(self, 10.0f);
@@ -428,7 +428,7 @@ void func_80800B60_bstnt(PlayerState* self, s32 arg1) {
 	self->unk15C.word = arg1;
 	switch (arg1) {
 	case 1:
-		baanim_playForDuration_onceSmooth(self, 0xE2, 0.7f);
+		baanim_playForDuration_onceSmooth(self, ASSET_E2_ANIM_BSTNT_JUMP, 0.7f);
 		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_0_NONE);
 		event_sendToActorByMarker(self->unk164.object, 6, 0);
 		event_getVec3(sp2C);
@@ -441,7 +441,7 @@ void func_80800B60_bstnt(PlayerState* self, s32 arg1) {
 		_bamovegoto_entrypoint_13(self);
 		return;
 	case 2:
-		baanim_playForDuration_onceSmooth(self, 0xE3, 3.4f);
+		baanim_playForDuration_onceSmooth(self, ASSET_E3_ANIM_BSTNT_PLUNGER, 3.4f);
 		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
 		baphysics_set_target_horizontal_velocity(self, 0.0f);
 		func_8008F880(self->unk164.object, sp2C);
@@ -611,7 +611,7 @@ void func_80801258_bstnt(PlayerState* self) {
 	bstnt_entrypoint_3(self);
 	temp_v0 = baanim_getAnimCtrlPtr(self);
 	anctrl_reset(temp_v0);
-	anctrl_setIndex(temp_v0, 0xE5);
+	anctrl_setIndex(temp_v0, ASSET_E5_ANIM_BSTNT_IDLE);
 	anctrl_setStart(temp_v0, 0.5036f);
 	anctrl_setDuration(temp_v0, 0.7f);
 	anctrl_setPlaybackType(temp_v0, 3);
@@ -698,7 +698,7 @@ void func_8080150C_bstnt(PlayerState* self) {
 	sp34 = baanim_getAnimCtrlPtr(self);
 	anctrl_reset(sp34);
 	anctrl_setSmoothTransition(sp34, 0);
-	anctrl_setIndex(sp34, 0xE2);
+	anctrl_setIndex(sp34, ASSET_E2_ANIM_BSTNT_JUMP);
 	anctrl_setSubrange(sp34, 0.0f, 0.4008f);
 	anctrl_setDuration(sp34, 1.0f);
 	anctrl_setPlaybackType(sp34, 1);
@@ -832,7 +832,7 @@ void func_80801980_bstnt(PlayerState* self, u32 arg1) {
 		sp34 = ml_map_f(temp_f0, 30.0f, 600.0f, 0.35f, 0.7f);
 		sp30 = ml_map_f(sp38, 30.0f, 600.0f, 346.75f, 693.5f);
 		anctrl_reset(sp3C);
-		anctrl_setIndex(sp3C, 0xE2);
+		anctrl_setIndex(sp3C, ASSET_E2_ANIM_BSTNT_JUMP);
 		anctrl_setSubrange(sp3C, 0.0f, 0.4008f);
 		anctrl_setDuration(sp3C, sp34);
 		anctrl_setPlaybackType(sp3C, 1);
@@ -939,7 +939,7 @@ BsScript bstnt_entrypoint_11(s32 arg0) {
 void func_80801E60_bstnt(PlayerState* self) {
 	bstnt_entrypoint_3(self);
 	_babounce_entrypoint_4(self, 1);
-	_babounce_entrypoint_5(self, 0xE9, 0.4082f);
+	_babounce_entrypoint_5(self, ASSET_E9_ANIM_BSTNT_OW, 0.4082f);
 }
 
 void func_80801EA0_bstnt(PlayerState* self) {
@@ -972,7 +972,7 @@ BsScript bstnt_entrypoint_12(s32 arg0) {
 void func_80801F5C_bstnt(PlayerState* self) {
 	bstnt_entrypoint_3(self);
 	_babounce_entrypoint_4(self, 2);
-	_babounce_entrypoint_5(self, 0xE9, 0.4082f);
+	_babounce_entrypoint_5(self, ASSET_E9_ANIM_BSTNT_OW, 0.4082f);
 }
 
 void func_80801F9C_bstnt(PlayerState* self) {
@@ -1034,7 +1034,7 @@ void func_808020EC_bstnt(PlayerState* self)
 
 void func_80802114_bstnt(PlayerState* self) {
 	bstnt_entrypoint_3(self);
-	baanim_playForDuration_loopSmooth(self, 0xE5, 6.5f);
+	baanim_playForDuration_loopSmooth(self, ASSET_E5_ANIM_BSTNT_IDLE, 6.5f);
 	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
 	baphysics_set_target_horizontal_velocity(self, 0.0f);
 	func_800909CC(self);

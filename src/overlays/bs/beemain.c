@@ -82,7 +82,7 @@ void func_80800058_bsbeemain(PlayerState* self) {
 
 void func_808000C0_bsbeemain(PlayerState* self) {
     _bsbee_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0x1DE, 3.0f); // ASSET_1DE_ANIM_BEE_IDLE
+    baanim_playForDuration_loopSmooth(self, ASSET_1DE_ANIM_BEE_IDLE, 3.0f); // ASSET_1DE_ANIM_BEE_IDLE
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_800909CC(self);
@@ -127,7 +127,7 @@ BsScript bsbeemain_entrypoint_0(s32 arg0) {
 
 void func_80800238_bsbeemain(PlayerState* self) {
     _bsbee_entrypoint_1(self);
-    baanim_playForDuration_loopSmooth(self, 0x1DD, 0.38f); // ASSET_1DD_ANIM_BEE_WALK
+    baanim_playForDuration_loopSmooth(self, ASSET_1DD_ANIM_BEE_WALK, 0.38f); // ASSET_1DD_ANIM_BEE_WALK
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     func_8008C9F0(self, 30.0f, 375.0f, 0.6f, 0.4f);
     func_800909CC(self);
@@ -177,7 +177,7 @@ void func_808003F0_bsbeemain(PlayerState* self) {
     _bsbee_entrypoint_1(self);
     anctrl_reset(anim_ctrl);
     anctrl_setSmoothTransition(anim_ctrl, 0);
-    anctrl_setIndex(anim_ctrl, 0x1E2);
+    anctrl_setIndex(anim_ctrl, ASSET_1E2_ANIM_BEE_JUMP);
     anctrl_setSubrange(anim_ctrl, 0.0f, 0.34f);
     anctrl_setStart(anim_ctrl, 0.1f);
     anctrl_setDuration(anim_ctrl, 1.2f);
@@ -276,7 +276,7 @@ void func_808007C4_bsbeemain(PlayerState* self) {
     temp_s0 = baanim_getAnimCtrlPtr(self);
     _bsbee_entrypoint_1(self);
     anctrl_reset(temp_s0);
-    anctrl_setIndex(temp_s0, 0x1E2);
+    anctrl_setIndex(temp_s0, ASSET_1E2_ANIM_BEE_JUMP);
     anctrl_setStart(temp_s0, 0.34f);
     anctrl_setDuration(temp_s0, 8.0f);
     anctrl_setSubrange(temp_s0, 0.0f, 0.51f);
@@ -364,7 +364,7 @@ void bsbeemain_entrypoint_5(PlayerState* self)
 {
     _bsbee_entrypoint_1(self);
     _babounce_entrypoint_4(self, 1);
-    _babounce_entrypoint_5(self, 0x1E0, 0.7518f);
+    _babounce_entrypoint_5(self, ASSET_1E0_ANIM_BEE_OW, 0.7518f);
 }
 
 void bsbeemain_entrypoint_6(PlayerState* self)
@@ -394,7 +394,7 @@ void func_80800B90_bsbeemain(PlayerState* self)
 {
     _bsbee_entrypoint_1(self);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_5(self, 0x1E0, 0.7518f);
+    _babounce_entrypoint_5(self, ASSET_1E0_ANIM_BEE_OW, 0.7518f);
 }
 
 void func_80800BD0_bsbeemain(PlayerState* self)
@@ -436,7 +436,7 @@ void func_80800C28_bsbeemain(PlayerState* self)
     _bsbee_entrypoint_1(self);
     anctrl_reset(anim_ctrl);
     anctrl_setSmoothTransition(anim_ctrl, 0);
-    anctrl_setIndex(anim_ctrl, 0x1E1); // ASSET_1E1_ANIM_BEE_DIE
+    anctrl_setIndex(anim_ctrl, ASSET_1E1_ANIM_BEE_DIE); // ASSET_1E1_ANIM_BEE_DIE
     anctrl_setSubrange(anim_ctrl, 0.0f, 0.3966f);
     anctrl_setDuration(anim_ctrl, 1.7f);
     anctrl_setPlaybackType(anim_ctrl, 1);

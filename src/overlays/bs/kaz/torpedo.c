@@ -63,15 +63,15 @@ BsScript D_808017E4_bskaztorpedo[4] = {
     func_80099AA8
 };
 s16 D_808017F4_bskaztorpedo[24] = {
-    29, 2532, 14, 5, 10, 21, 25, 128, 34, 33, 35, 12, 12, 39, 400, 400, 800, 800, 43, 128, 153, 794,
+    29, ASSET_9E4_SPRITE_RED_SPARKLE, 14, 5, 10, 21, 25, 128, 34, 33, 35, 12, 12, 39, 400, 400, 800, 800, 43, 128, 153, 794,
     0, 0
 };
 s16 D_80801824_bskaztorpedo[24] = {
-    29, 2532, 14, 15, 25, 21, 0, 153, 34, 25, 30, 12, 12, 39, 400, 400, 800, 800, 43, 76, 102, 1562,
+    29, ASSET_9E4_SPRITE_RED_SPARKLE, 14, 15, 25, 21, 0, 153, 34, 25, 30, 12, 12, 39, 400, 400, 800, 800, 43, 76, 102, 1562,
     0, 0
 };
 s16 D_80801854_bskaztorpedo[24] = {
-    29, 2532, 14, 30, 40, 21, 0, 153, 34, 12, 15, 7, 7, 39, 400, 400, 800, 800, 43, 25, 76, 3610, 0,
+    29, ASSET_9E4_SPRITE_RED_SPARKLE, 14, 30, 40, 21, 0, 153, 34, 12, 15, 7, 7, 39, 400, 400, 800, 800, 43, 25, 76, 3610, 0,
     0
 };
 BsScript D_80801884_bskaztorpedo[4] = {
@@ -364,7 +364,7 @@ void func_80800AF0_bskaztorpedo(PlayerState *self) {
 
 void func_80800B34_bskaztorpedo(PlayerState *self) {
     func_808005F0_bskaztorpedo(self);
-    baanim_playForDuration_onceSmoothStartingAt(self, 0x133, 1.5f, 0.2308f);
+    baanim_playForDuration_onceSmoothStartingAt(self, ASSET_133_ANIM_BSKAZTORPEDO_ENTER, 1.5f, 0.2308f);
     func_8080009C_bskaztorpedo(self);
     func_8009B94C(self, 0);
     func_8009BA9C(self, 0);
@@ -393,7 +393,7 @@ void func_80800BF8_bskaztorpedo(PlayerState *self) {
 void func_80800C20_bskaztorpedo(PlayerState *self) {
     func_808005F0_bskaztorpedo(self);
     func_8080009C_bskaztorpedo(self);
-    baanim_playForDuration_loopSmooth(self, 0x132, 1.0f);
+    baanim_playForDuration_loopSmooth(self, ASSET_132_ANIM_BSKAZTORPEDO, 1.0f);
     baanim_setDurationRange(self, 0.3f, 10.0f);
     func_8008C9F0(self, 150.0f, 1500.0f, 1.0f, 0.3f);
     func_8008CA4C(self, BAANIM_UPDATE_2_SCALE_HORZ);
@@ -481,7 +481,7 @@ void func_80800EE8_bskaztorpedo(PlayerState *self) {
 
 void func_80800F08_bskaztorpedo(PlayerState *self) {
     func_808005F0_bskaztorpedo(self);
-    baanim_playForDuration_loopSmooth(self, 0x135, 0.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_135_ANIM_BSKAZTORPEDO_RETURN, 0.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_0_NONE);
     func_800961AC(self, 6);
     _bamovegoto_entrypoint_0(self);
@@ -552,7 +552,7 @@ void func_8080123C_bskaztorpedo(PlayerState *self) {
 
 void func_80801268_bskaztorpedo(PlayerState *self) {
     func_808005F0_bskaztorpedo(self);
-    baanim_playForDuration_onceSmoothStartingAt(self, 0x132, 0.3f, 0.5f);
+    baanim_playForDuration_onceSmoothStartingAt(self, ASSET_132_ANIM_BSKAZTORPEDO, 0.3f, 0.5f);
     anctrl_setPlaybackType(baanim_getAnimCtrlPtr(self), 3);
     func_8080009C_bskaztorpedo(self);
     baflag_set(self, 0x35);
@@ -589,7 +589,7 @@ void func_80801380_bskaztorpedo(PlayerState *self) {
 void func_808013B4_bskaztorpedo(PlayerState *self) {
     func_808005F0_bskaztorpedo(self);
     _bakaztorpedo_entrypoint_6(self, 4);
-    _baspin_entrypoint_2(self, 0x134, 1.8f, 0, 1);
+    _baspin_entrypoint_2(self, ASSET_134_ANIM_BSKAZTORPEDO_OW, 1.8f, 0, 1);
 }
 
 void func_80801400_bskaztorpedo(PlayerState *self) {
@@ -630,7 +630,7 @@ void func_808014F8_bskaztorpedo(PlayerState *self) {
     func_808005F0_bskaztorpedo(self);
     _bakaztorpedo_entrypoint_6(self, 4);
     _bareact_entrypoint_1(self, func_80099A58(self));
-    baanim_playForDuration_once(self, 0x134, 1.1f);
+    baanim_playForDuration_once(self, ASSET_134_ANIM_BSKAZTORPEDO_OW, 1.1f);
     func_8009DA40(self);
     player_getCoords(self, sp40);
     func_800A32C4(self, sp34);

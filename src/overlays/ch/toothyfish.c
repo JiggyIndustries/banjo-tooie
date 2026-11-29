@@ -58,28 +58,28 @@ s16 D_808017AC_chtoothyfish[12] = {19, 1350, 13, 204, 230, 22, 32000, 1, 4000, 7
 s16 D_808017C4_chtoothyfish[12] = {19, 1351, 13, 204, 230, 22, 32000, 1, 4000, 7500, 0, 0};
 ActorAnimation D_808017DC_chtoothyfish[7] = {
     {0.0f, 0, 0},
-    {2.0f, 281, 1},
-    {1.2f, 250, 66},
-    {1.5f, 250, 66},
-    {2.0f, 282, 1},
-    {2.0f, 282, 1},
-    {2.0f, 282, 1},
+    {2.0f, ASSET_119_ANIM_BIG_FISH_SWIM, 1},
+    {1.2f, ASSET_FA_ANIM_BIG_FISH_HIT, 66},
+    {1.5f, ASSET_FA_ANIM_BIG_FISH_HIT, 66},
+    {2.0f, ASSET_11A_ANIM_BIG_FISH_MOUTH_OPEN, 1},
+    {2.0f, ASSET_11A_ANIM_BIG_FISH_MOUTH_OPEN, 1},
+    {2.0f, ASSET_11A_ANIM_BIG_FISH_MOUTH_OPEN, 1},
 };
 s16 D_80801814_chtoothyfish[34] = {
-    29, 2521, 22, 4100, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 43, 384, 1152, 32,
+    29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 43, 384, 1152, 32,
     -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0
 };
 f32 D_80801858_chtoothyfish[3] = {0.17f, 0.68f, -1.0f};
 f32 D_80801864_chtoothyfish[3] = {0.43f, 0.91f, -1.0f};
-ActorData D_80801870_chtoothyfish = {724, 783, 0x6C5, 1, D_808017DC_chtoothyfish, func_808004A4_chtoothyfish, func_808004A4_chtoothyfish,
+ActorData D_80801870_chtoothyfish = {724, 783, ASSET_6C5_MODEL_JRL_BIG_FISH, 1, D_808017DC_chtoothyfish, func_808004A4_chtoothyfish, func_808004A4_chtoothyfish,
     actor_drawWithPreDrawEvent, 0x2EE0, 0x2AF8, 0.0f, 0, 0, {{0, 3176}}, func_80800470_chtoothyfish,
     func_80108ED0, 0x40, 0, func_80800000_chtoothyfish, actor_new, {{0, 0}},
     func_80800B68_chtoothyfish, NULL};
 s16 D_808018B8_chtoothyfish[46] = {
-    29, 2521, 22, 4100, 44, 0, 100, 0, 0, 200, 0, 11, 15, 30, 15, 0, 1, 0, 35, 0, 0, 50, 0, 27, 150,
+    29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 44, 0, 100, 0, 0, 200, 0, 11, 15, 30, 15, 0, 1, 0, 35, 0, 0, 50, 0, 27, 150,
     200, 7, 1, 21, 0, 204, 43, 384, 640, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0
 };
-ActorData D_80801914_chtoothyfish = {725, 784, 0x73A, 1, NULL, func_8080106C_chtoothyfish, func_80105834, actor_draw,
+ActorData D_80801914_chtoothyfish = {725, 784, ASSET_73A_MODEL_JRL_BIG_FISH_TOOTH_1, 1, NULL, func_8080106C_chtoothyfish, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, func_80800EDC_chtoothyfish, NULL, 0, 0, func_80800E04_chtoothyfish,
     actor_new, {{-32768, 2}}, NULL, NULL};
 

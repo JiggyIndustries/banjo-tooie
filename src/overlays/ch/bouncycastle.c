@@ -13,18 +13,18 @@ s32 func_80800774_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 void func_80800828_chbouncycastle(Actor *arg0);
 s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_80800910_chbouncycastle[4] = {{0.0f, 0, 0}, {7.0f, 274, 68}, {7.0f, 274, 10}, {7.0f, 274, 132}};
-ActorData D_80800930_chbouncycastle = {686, 844, 0x6BD, 1, D_80800910_chbouncycastle, func_80800254_chbouncycastle, func_80105834,
+ActorAnimation D_80800910_chbouncycastle[4] = {{0.0f, 0, 0}, {7.0f, ASSET_112_ANIM_INFLATABLE_CASTLE_INFLATE, 68}, {7.0f, ASSET_112_ANIM_INFLATABLE_CASTLE_INFLATE, 10}, {7.0f, ASSET_112_ANIM_INFLATABLE_CASTLE_INFLATE, 132}};
+ActorData D_80800930_chbouncycastle = {686, 844, ASSET_6BD_MODEL_WW_INFLATABLE_CASTLE, 1, D_80800910_chbouncycastle, func_80800254_chbouncycastle, func_80105834,
     func_80800198_chbouncycastle, 0, 0, 0.0f, 0, 0, {{0, 7176}}, NULL, NULL, 0x1C,
     0, func_8080045C_chbouncycastle, actor_new, {{-32768, 9218}}, func_80800308_chbouncycastle,
     NULL};
 ActorData D_80800978_chbouncycastle = {691, 849, 0, 1, NULL, func_808006C4_chbouncycastle, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800670_chbouncycastle, actor_new,
     {{-32768, 1538}}, func_80800774_chbouncycastle, NULL};
-ActorData D_808009C0_chbouncycastle = {172, 967, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+ActorData D_808009C0_chbouncycastle = {172, 967, ASSET_7A0_MODEL_WW_CRAZY_CASTLE_LOBBY_BARRIER, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, actor_new,
     {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
-ActorData D_80800A08_chbouncycastle = {172, 968, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+ActorData D_80800A08_chbouncycastle = {172, 968, ASSET_7A0_MODEL_WW_CRAZY_CASTLE_LOBBY_BARRIER, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, actor_new,
     {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
 s16 D_80800A50_chbouncycastle[6] = {19, 1274, 24, 2, 17, 0};

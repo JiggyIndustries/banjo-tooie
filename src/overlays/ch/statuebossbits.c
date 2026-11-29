@@ -17,25 +17,25 @@ void func_808002CC_chstatuebossbits(Actor* this);
 s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2);
 void func_8080064C_chstatuebossbits(Actor* this);
 
-ActorData D_808006F0_chstatuebossbits = {353, 1096, 0x664, 1, NULL, func_80800038_chstatuebossbits, func_80105834, actor_draw,
+ActorData D_808006F0_chstatuebossbits = {353, 1096, ASSET_664_MODEL_MT_DART, 1, NULL, func_80800038_chstatuebossbits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800030_chstatuebossbits,
     actor_new, {{-32704, 0}}, func_80800224_chstatuebossbits, NULL};
-ActorData D_80800738_chstatuebossbits = {674, 1097, 0x7C2, 2, NULL, func_80800360_chstatuebossbits, func_80105834, func_8080040C_chstatuebossbits,
+ActorData D_80800738_chstatuebossbits = {674, 1097, ASSET_7C2_MODEL_TARGITZAN_DART_BARRIER, 2, NULL, func_80800360_chstatuebossbits, func_80105834, func_8080040C_chstatuebossbits,
     0, 0, 0.0f, FLAG_36F_MT_TARGITZAN_DEFEATED, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_808002CC_chstatuebossbits,
     actor_new, {{-32760, 3074}}, func_808004D8_chstatuebossbits, NULL};
-ActorData D_80800780_chstatuebossbits = {172, 1104, 0x83F, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800780_chstatuebossbits = {172, 1104, ASSET_83F_MODEL_MT_TARGITZAN_TEMPLE_BOSS_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, FLAG_36F_MT_TARGITZAN_DEFEATED, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080064C_chstatuebossbits,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_808007C8_chstatuebossbits = {344, 1103, 0x7C3, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+ActorData D_808007C8_chstatuebossbits = {344, 1103, ASSET_7C3_MODEL_TARGITZAN_COLLISION, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 3072}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 3074}}, NULL,
     NULL};
 s16 D_80800810_chstatuebossbits[30] = {
-    22, 4, 29, 2505, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
+    22, 4, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
     -50, 50, 100, 50, 14, 5, 10, 0, 0
 };
 s16 D_8080084C_chstatuebossbits[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
 s16 D_8080085C_chstatuebossbits[4] = {19, 1268, 24, 0};
-s16 D_80800864_chstatuebossbits[22] = {29, 1618, 20, 45, 400, 600, 27, -800, -600, 34, 38, 51, 20, 25, 14, 20, 30, 5, 0, 0, 0, 0};
+s16 D_80800864_chstatuebossbits[22] = {29, ASSET_652_MODEL_UNKNOWN, 20, 45, 400, 600, 27, -800, -600, 34, 38, 51, 20, 25, 14, 20, 30, 5, 0, 0, 0, 0};
 
 ActorData* chstatuebossbits_entrypoint_0(void)
 {

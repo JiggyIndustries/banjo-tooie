@@ -64,7 +64,7 @@ s32 chbubble_entrypoint_0(GraphicsBuffers *ctx, f32 *world_pos, f32 *size, f32 s
     gDPSetCombineLERP(gfx++, TEXEL1, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
     gDPSetRenderMode(gfx++, G_RM_PASS, G_RM_ZB_XLU_SURF2);
     // Bubble texture asset 0x9CC.
-    func_800AF614(&gfx, asset_load(0x9CC), 0, 0, 0, 0, 0, &tex_w, &tex_h);
+    func_800AF614(&gfx, asset_load(ASSET_9CC_SPRITE_REFRACTIVE_BUBBLE_MASK), 0, 0, 0, 0, 0, &tex_w, &tex_h);
     // Copy 32x32 of the framebuffer behind the bubble.
     framebuffer = framebuffer_getCurrent();
     gDPSetTextureImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 304, OS_K0_TO_PHYSICAL((u8 *) framebuffer + ((y * 304) << 1) + ((x & 0xFFFC) << 1)));
@@ -90,7 +90,7 @@ s32 chbubble_entrypoint_0(GraphicsBuffers *ctx, f32 *world_pos, f32 *size, f32 s
     gSPVertex(gfx++, verts, 8, 0);
     gSP2Triangles(gfx++, 0, 1, 3, 0, 0, 3, 2, 0);
     // Bubble texture asset 0x9CB.
-    func_800AF614(&gfx, asset_load(0x9CB), 0, 0, 0, 2, 2, &tex_w, &tex_h);
+    func_800AF614(&gfx, asset_load(ASSET_9CB_SPRITE_REFRACTIVE_BUBBLE), 0, 0, 0, 2, 2, &tex_w, &tex_h);
     gDPPipeSync(gfx++);
     gDPSetCombineLERP(gfx++, TEXEL0, PRIMITIVE, TEXEL0, PRIMITIVE, TEXEL0, 0, SHADE, 0, COMBINED, 0, SHADE, 0, 0, 0, 0, COMBINED);
     gDPSetPrimColor(gfx++, 0, 0, 0x50, 0xF0, 0xFF, 0xFF);

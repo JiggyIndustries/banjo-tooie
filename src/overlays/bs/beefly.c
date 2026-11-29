@@ -3,10 +3,10 @@
 /* .code */
 
 s16 D_80800DC0_bsbeefly[20] = {
-    29, 2530, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800, 43, 128, 128, 0, 0
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 21, 25, 153, 34, 102, 89, 25, 25, 39, 400, 400, 800, 800, 43, 128, 128, 0, 0
 };
 s16 D_80800DE8_bsbeefly[24] = {
-    29, 2528, 14, 20, 45, 21, 25, 153, 34, 102, 128, 20, 20, 39, 400, 400, 800, 800, 43, 115, 115,
+    29, ASSET_9E0_SPRITE_BLUE_SPARKLE, 14, 20, 45, 21, 25, 153, 34, 102, 128, 20, 20, 39, 400, 400, 800, 800, 43, 115, 115,
     538, 0, 0
 };
 BsScript D_80800E18_bsbeefly[4] = {
@@ -64,7 +64,7 @@ void func_808000A4_bsbeefly(PlayerState* self) {
 
 void func_8080010C_bsbeefly(PlayerState* self) {
     _bsbee_entrypoint_1(self);
-    baanim_playForDuration_once(self, 0x1DF, 1.5f);
+    baanim_playForDuration_once(self, ASSET_1DF_ANIM_BSBEEFLY_ENTER, 1.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -96,7 +96,7 @@ void func_808001C4_bsbeefly(PlayerState* self)
         case 1:
             func_80800000_bsbeefly(self);
             if (anctrl_isStopped(anim_ctrl)) {
-                baanim_playForDuration_loopSmooth(self, 0x1DC, 0.38f);
+                baanim_playForDuration_loopSmooth(self, ASSET_1DC_ANIM_BEE_FLY, 0.38f);
             }
             if (baphysics_get_vertical_velocity(self) < 0.0f) {
                 next_state = 0x8C;
@@ -188,7 +188,7 @@ void func_80800600_bsbeefly(PlayerState* self) {
 
     _bsbee_entrypoint_1(self);
     sp34 = bs_getPreviousState(self);
-    baanim_playForDuration_loopSmooth(self, 0x1DC, 0.38f);
+    baanim_playForDuration_loopSmooth(self, ASSET_1DC_ANIM_BEE_FLY, 0.38f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     if (baflag_isTrue(self, BA_FLAG_9) != 0) {
         baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -357,7 +357,7 @@ void func_80800C2C_bsbeefly(PlayerState* self)
 void func_80800C5C_bsbeefly(PlayerState* self) {
     _bsbee_entrypoint_1(self);
     func_8080039C_bsbeefly(self);
-    _bafly_entrypoint_16(self, 0x1E0, 1.0f);
+    _bafly_entrypoint_16(self, ASSET_1E0_ANIM_BEE_OW, 1.0f);
 }
 
 void func_80800C94_bsbeefly(PlayerState* self) {
@@ -382,7 +382,7 @@ void func_80800CE0_bsbeefly(PlayerState* self)
 void func_80800D10_bsbeefly(PlayerState* self) {
     _bsbee_entrypoint_1(self);
     func_8080039C_bsbeefly(self);
-    _bafly_entrypoint_13(self, 1, 0xD3, 1.2f);
+    _bafly_entrypoint_13(self, 1, ASSET_D3_ANIM_BSBFLY_BEAK_BOMB_REBOUND, 1.2f);
 }
 
 void func_80800D50_bsbeefly(PlayerState* self) {

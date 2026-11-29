@@ -18,30 +18,30 @@ void func_80800018_chmrsicecube(Actor* arg0);
 s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808008F0_chmrsicecube[4] = {
-    {0x401, 4716, 1, 0},
-    {0x601, 4717, 2, 0},
-    {512, 4824, 1, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {0x401, ASSET_126C_DIALOG_MILDRED_ICE_CUBE_MEET, 1, 0},
+    {0x601, ASSET_126D_DIALOG_MILDRED_ICE_CUBE_RETURN, 2, 0},
+    {512, ASSET_12D8_DIALOG_MILDRED_ICE_CUBE_MEET_AS_BANJO, 1, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 u16 D_80800910_chmrsicecube[17][2] = {{0x1F4, 0x1E}, {0x229, 3}, {0x136, 0x1E}, {0x4A6, 6}, {0x1C9, 0x15}, {0x1CA, 0x16},
     {0x1CB, 0x16}, {0x1CC, 0x17}, {0x1CE, 0x16}, {0x1CF, 0x16}, {0x1D7, 0x1E}, {0x211,
     6}, {0x19C, 0}, {0x1D8, 0x1E}, {0x1E9, 6}, {0x210, 1}, {0x2B0, 1}};
 ActorAnimation D_80800954_chmrsicecube[9] = {
     {0.0f, 0, 0},
-    {1.3f, 0x4A8, 68},
-    {1.3f, 0x4A8, 68},
-    {1.3f, 0x4A8, 2},
-    {1.3f, 0x4A9, 1},
-    {1.3f, 0x4A8, 146},
-    {1.3f, 0x4A8, 68},
-    {1.3f, 0x4A8, 2},
-    {1.3f, 0x4A9, 1},
+    {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 68},
+    {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 68},
+    {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 2},
+    {1.3f, ASSET_4A9_ANIM_ICE_CUBE_UNKNOWN, 1},
+    {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 146},
+    {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 68},
+    {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 2},
+    {1.3f, ASSET_4A9_ANIM_ICE_CUBE_UNKNOWN, 1},
 };
-ActorData D_8080099C_chmrsicecube = {167, 993, 0x916, 2, D_80800954_chmrsicecube, func_808000BC_chmrsicecube, func_80105834,
+ActorData D_8080099C_chmrsicecube = {167, 993, ASSET_916_MODEL_MILDRED_ICE_CUBE, 2, D_80800954_chmrsicecube, func_808000BC_chmrsicecube, func_80105834,
     func_808003BC_chmrsicecube, 0x3E8, 0, 0.0f, 0, 0, {{0, 2336}}, NULL, func_80108ED0,
     0xC, 0, func_80800018_chmrsicecube, actor_new, {{-32640, 25602}}, func_80800260_chmrsicecube,
     NULL};
-ActorData D_808009E4_chmrsicecube = {168, 994, 0x7AC, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
+ActorData D_808009E4_chmrsicecube = {168, 994, ASSET_7AC_MODEL_HFP_ICE_CUBE, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
     0, 0, 0.0f, 0, 0, {{0, 2176}}, NULL, func_80108ED0, 0xC, 0, func_80800018_chmrsicecube,
     actor_new, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
@@ -50,7 +50,7 @@ subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {FLAG_1C5_DIALOG_HFP_MILDRED
 s16 D_80800A54_chmrsicecube[8] = {19, 1176, 24, 10, 422, 32, 0, 0};
 s16 D_80800A64_chmrsicecube[8] = {19, 1165, 24, 13, 307, 332, 0, 0};
 s16 D_80800A74_chmrsicecube[34] = {
-    29, 1886, 22, 5510, 43, 640, 768, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34, 640,
+    29, ASSET_75E_MODEL_ICE_SHARD, 22, 5510, 43, 640, 768, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34, 640,
     1024, 256, 384, 21, 0, 204, 14, 80, 120, 7, 2, 4, 102, 0
 };
 s16 D_80800AB8_chmrsicecube[12] = {19, 1151, 13, 243, 268, 0, 0, 0, 0, 0, 0, 0};
@@ -302,7 +302,7 @@ void func_808006C4_chmrsicecube(Actor* arg0)
     temp_v1 = arg0->actorData[4];
     if (!temp_v1)
     {
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x12D3U, 0x44U, NULL, 0xA7U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12D3_DIALOG_MILDRED_ICE_CUBE_DEFEAT, 0x44U, NULL, 0xA7U);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800A54_chmrsicecube);
         flag_setValueTrue(FLAG_378_HFP_MILDRED_ICE_CUBE_DEFEATED);
     }

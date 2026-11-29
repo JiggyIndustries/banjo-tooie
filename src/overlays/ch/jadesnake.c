@@ -22,20 +22,20 @@ s16 D_80800958_chjadesnake[6] = {19, 1310, 22, 24000, 0, 0};
 s16 D_80800964_chjadesnake[6] = {33, 13, 294, 320, 0, 0};
 ActorAnimation D_80800970_chjadesnake[10] = {
     {0.0f, 0, 0},
-    {9.0f, 403, 1},
-    {1.4f, 404, 2},
-    {8.0f, 405, 1},
-    {5.36f, 406, 2},
-    {8.0f, 405, 1},
-    {8.0f, 405, 1},
-    {5.36f, 406, 2},
-    {5.36f, 406, 2},
-    {8.0f, 405, 1},
+    {9.0f, ASSET_193_ANIM_SSSLUMBER_SLEEP, 1},
+    {1.4f, ASSET_194_ANIM_SSSLUMBER_WAKE, 2},
+    {8.0f, ASSET_195_ANIM_SSSLUMBER_IDLE, 1},
+    {5.36f, ASSET_196_ANIM_SSSLUMBER_SLEEP_ENTER, 2},
+    {8.0f, ASSET_195_ANIM_SSSLUMBER_IDLE, 1},
+    {8.0f, ASSET_195_ANIM_SSSLUMBER_IDLE, 1},
+    {5.36f, ASSET_196_ANIM_SSSLUMBER_SLEEP_ENTER, 2},
+    {5.36f, ASSET_196_ANIM_SSSLUMBER_SLEEP_ENTER, 2},
+    {8.0f, ASSET_195_ANIM_SSSLUMBER_IDLE, 1},
 };
 f32 D_808009C0_chjadesnake[7] = {0.1f, 0.25f, 0.4f, 0.55f, 0.75f, 0.9f, -1.0f};
 f32 D_808009DC_chjadesnake[2] = {0.64f, -1.0f};
 f32 D_808009E4_chjadesnake[4] = {3.8e+02f, 0.0f, 2.7e+02f, 0.0f};
-ActorData D_808009F4_chjadesnake = {340, 268, 0x65F, 1, D_80800970_chjadesnake, func_80800150_chjadesnake, func_80105834,
+ActorData D_808009F4_chjadesnake = {340, 268, ASSET_65F_MODEL_SSSLUMBER, 1, D_80800970_chjadesnake, func_80800150_chjadesnake, func_80105834,
     func_80800770_chjadesnake, 0, 0, 0.0f, 0, 0, {{8, 46}}, NULL, func_80108ED0,
     0, 0, func_80800000_chjadesnake, actor_new, {{-32768, 8192}}, func_808007DC_chjadesnake,
     NULL};
@@ -145,7 +145,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_434_DIALOG_MT_SSSLUMBER);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3CU, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F3C_DIALOG_SSSLUMBER_FIRST_MEET, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 5);
             }
         }
@@ -182,7 +182,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_435_DIALOG_MT_SSSLUMBER_BACK_TO_SLEEP);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3DU, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F3D_DIALOG_SSSLUMBER_BACK_TO_SLEEP, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 7);
             }
         }
@@ -251,9 +251,9 @@ void func_80800150_chjadesnake(Actor* arg0)
 
 void func_80800728_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 != 0xF3C)
+    if (arg1 != ASSET_F3C_DIALOG_SSSLUMBER_FIRST_MEET)
     {
-        if (arg1 == 0xF3D)
+        if (arg1 == ASSET_F3D_DIALOG_SSSLUMBER_BACK_TO_SLEEP)
         {
             func_80102424(arg0, 8);
         }

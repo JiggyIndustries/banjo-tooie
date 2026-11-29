@@ -14,7 +14,7 @@ void func_8080000C_chhellterskeltermouth(Actor* arg0);
 void func_808001BC_chhellterskeltermouth(Actor* arg0);
 s32 func_80800258_chhellterskeltermouth(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chhellterskeltermouth = {426, 832, 0x77E, 1, NULL, func_8080000C_chhellterskeltermouth, func_80105834, actor_draw,
+ActorData D_80800330_chhellterskeltermouth = {426, 832, ASSET_77E_MODEL_WW_INFERNO_MOUTH, 1, NULL, func_8080000C_chhellterskeltermouth, func_80105834, actor_draw,
     0xDAC, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_808001BC_chhellterskeltermouth,
     actor_new, {{-32768, 9218}}, func_80800258_chhellterskeltermouth, NULL};
 s16 D_80800378_chhellterskeltermouth[6] = {19, 1228, 13, 166, 192, 0};

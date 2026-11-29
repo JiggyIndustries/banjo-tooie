@@ -19,48 +19,48 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorAnimation D_80801D60_chheggy[21] = {
     {0.0f, 0, 0},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {0.75f, 0x4A7, 9},
-    {5.5f, 0x4A6, 10},
-    {5.5f, 0x4A6, 10},
-    {5.5f, 0x4A6, 10},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
-    {0.75f, 0x4A7, 9},
-    {4.0f, 0x4A5, 9},
-    {4.0f, 0x4A5, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {0.75f, ASSET_4A7_ANIM_HEGGY_UNKNOWN, 9},
+    {5.5f, ASSET_4A6_ANIM_HEGGY_HATCH, 10},
+    {5.5f, ASSET_4A6_ANIM_HEGGY_HATCH, 10},
+    {5.5f, ASSET_4A6_ANIM_HEGGY_HATCH, 10},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {0.75f, ASSET_4A7_ANIM_HEGGY_UNKNOWN, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
+    {4.0f, ASSET_4A5_ANIM_HEGGY_IDLE, 9},
 };
 Vec2f D_80801E08_chheggy[6] = {{0.0f, 0.2f}, {0.2f, 0.5f}, {0.45f, 1.0f}, {0.5f, 0.2f}, {0.7f, 0.5f}, {0.95f, 1.0f}};
 s16 D_80801E38_chheggy[20] = {
-    29, 2505, 43, 256, 384, 34, 128, 256, 384, 384, 21, 51, 51, 25, 0, 7, 32, -29576, 10380, 0
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 256, 384, 34, 128, 256, 384, 384, 21, 51, 51, 25, 0, 7, 32, -29576, 10380, 0
 };
 s16 D_80801E60_chheggy[22] = {
-    29, 2210, 22, 5124, 43, 384, 512, 34, 512, 384, 256, 256, 21, 25, 230, 39, 100, 100, 200, 200, 0, 0
+    29, ASSET_8A2_MODEL_PARTICLE_UNKNOWN, 22, 5124, 43, 384, 512, 34, 512, 384, 256, 256, 21, 25, 230, 39, 100, 100, 200, 200, 0, 0
 };
 f32 D_80801E8C_chheggy[4] = {250.0f, 120.0f, 120.0f, 100.0f};
-ActorData D_80801E9C_chheggy = {344, 1300, 0x914, 1, D_80801D60_chheggy, func_808009DC_chheggy, func_808009DC_chheggy,
+ActorData D_80801E9C_chheggy = {344, 1300, ASSET_914_MODEL_HEGGY, 1, D_80801D60_chheggy, func_808009DC_chheggy, func_808009DC_chheggy,
     actor_draw, 0, 0, 2.0f, 0, 0, {{132, 256}}, NULL, func_80108ED0, 0x7C, 0,
     func_808008C4_chheggy, actor_new, {{-32768, 1042}}, func_80801570_chheggy,
     NULL};
 s16 D_80801EE4_chheggy[28] = {
-    29, 1553, 20, 22, 4102, 45, 600, 800, 43, 256, 512, 27, -1000, -800, 34, 768, 1024, 256, 256, 7,
+    29, ASSET_611_MODEL_NORMAL_EGG_SHARD, 20, 22, 4102, 45, 600, 800, 43, 256, 512, 27, -1000, -800, 34, 768, 1024, 256, 256, 7,
     3, 13, 100, 49, -50, -25, 0, 0
 };
 s16 D_80801F1C_chheggy[30] = {
-    29, 2525, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -8537, 29120, 13, 100, 49, -50, -25, 0
 };
-ActorData D_80801F58_chheggy = {274, 1322, 0x999, 1, NULL, func_808019CC_chheggy, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80801F58_chheggy = {274, 1322, ASSET_999_MODEL_IOH_HEGGY_SPLIT_UP_COVER, 1, NULL, func_808019CC_chheggy, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, FLAG_581_IOH_HEGGY_SPLIT_UP_COVER_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32760, 3072}}, func_80801A00_chheggy, NULL};
 
@@ -393,23 +393,23 @@ void func_808009DC_chheggy(Actor* arg0)
         {
             if ((flag_getValue(FLAG_3E4_SNS_BLUE_EGG_HATCHED) == 0) && (flag_getValue(FLAG_3E6_SNS_PINK_EGG_HATCHED) == 0))
             {
-                var_a1 = 0x1546;
+                var_a1 = ASSET_1546_DIALOG_HEGGY_FIND_SPECIAL_EGGS;
             }
             else if ((flag_getValue(FLAG_3E4_SNS_BLUE_EGG_HATCHED) != 0) && (flag_getValue(FLAG_3E6_SNS_PINK_EGG_HATCHED) != 0))
             {
 
                 if (flag_getValue(FLAG_3E7_SNS_YELLOW_EGG_HATCHED) != 0)
                 {
-                    var_a1 = 0x1549;
+                    var_a1 = ASSET_1549_DIALOG_HEGGY_ALL_EGGS_HATCHED;
                 }
                 else
                 {
-                    var_a1 = 0x1548;
+                    var_a1 = ASSET_1548_DIALOG_HEGGY_HATCH_OTHER_EGG;
                 }
             }
             else
             {
-                var_a1 = 0x1547;
+                var_a1 = ASSET_1547_DIALOG_HEGGY_EGG_STILL_TO_FIND;
             }
             _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 0xEU, arg0->position, 0xCBU);
         }
@@ -457,20 +457,20 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         func_80800750_chheggy(arg0, arg0->unk0, 8, 0x40);
         break;
     case 3:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x153CU, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153C_DIALOG_HEGGY_NO_SPECIAL_EGGS, 0xEU, arg0->position, 0xCBU);
         break;
     case 4:
         if ((flag_getValue(FLAG_3E4_SNS_BLUE_EGG_HATCHED) != 0) || (flag_getValue(FLAG_3E6_SNS_PINK_EGG_HATCHED) != 0))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x153EU, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153E_DIALOG_HEGGY_ANOTHER_SPECIAL_EGG, 0xEU, arg0->position, 0xCBU);
         }
         else
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x153DU, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153D_DIALOG_HEGGY_ONE_SPECIAL_EGG, 0xEU, arg0->position, 0xCBU);
         }
         break;
     case 5:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x153FU, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153F_DIALOG_HEGGY_BOTH_SPECIAL_EGGS, 0xEU, arg0->position, 0xCBU);
         break;
     case 6:
         if (flag_getValue(FLAG_3E3_SNS_BLUE_EGG_ACQUIRED) != 0)
@@ -504,7 +504,7 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         break;
     case 11:
         func_80090708(0);
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x1540U, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1540_DIALOG_HEGGY_HATCH, 0xEU, arg0->position, 0xCBU);
         break;
     case 12:
         func_800F82D4(character_getActiveIndex(), 2);
@@ -569,13 +569,13 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         {
             flag_setValueTrue(FLAG_3E4_SNS_BLUE_EGG_HATCHED);
             cheat_setTypeable(0xC);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1541U, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1541_DIALOG_HEGGY_HATCH_BLUE_EGG, 0xEU, arg0->position, 0xCBU);
         }
         else
         {
             flag_setValueTrue(FLAG_3E6_SNS_PINK_EGG_HATCHED);
             ability_setValueWithEvent(ABILITY_32_BREEGULL_BASH, 1);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1542U, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1542_DIALOG_HEGGY_HATCH_PINK_EGG, 0xEU, arg0->position, 0xCBU);
         }
         break;
     case 18:
@@ -632,7 +632,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         {
         case 1:
             func_808007D4_chheggy(arg0, 2, 0);
-            _subaddiedialog_entrypoint_11(arg0->unk0, flag_getValue(FLAG_3E8_DIALOG_IOH_HEGGY) != 0 ? 0x153B : 0x153A, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, flag_getValue(FLAG_3E8_DIALOG_IOH_HEGGY) != 0 ? ASSET_153B_DIALOG_HEGGY_REPEAT : ASSET_153A_DIALOG_HEGGY_FIRST_MEET, 0xEU, arg0->position, 0xCBU);
             return 1;
         case 6:
             func_80800ECC_chheggy(arg0, 7);
@@ -646,8 +646,8 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         switch (((s16*)&arg2)[0])
         {
-        case 0x153A:
-        case 0x153B:
+        case ASSET_153A_DIALOG_HEGGY_FIRST_MEET:
+        case ASSET_153B_DIALOG_HEGGY_REPEAT:
             switch (func_8080006C_chheggy())
             {
             case 0:
@@ -662,26 +662,26 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
                 return 1;
             }
             break;
-        case 0x153D:
-        case 0x153E:
-        case 0x153F:
+        case ASSET_153D_DIALOG_HEGGY_ONE_SPECIAL_EGG:
+        case ASSET_153E_DIALOG_HEGGY_ANOTHER_SPECIAL_EGG:
+        case ASSET_153F_DIALOG_HEGGY_BOTH_SPECIAL_EGGS:
             func_80800ECC_chheggy(arg0, 6);
             return 1;
-        case 0x1540:
+        case ASSET_1540_DIALOG_HEGGY_HATCH:
             func_80800ECC_chheggy(arg0, 0xC);
             return 1;
-        case 0x1541:
+        case ASSET_1541_DIALOG_HEGGY_HATCH_BLUE_EGG:
             func_80800ECC_chheggy(arg0, arg0->unk64_19 ? 0xC : 0x12);
             cheat_setTypeable(0xC);
             return 1;
-        case 0x1542:
+        case ASSET_1542_DIALOG_HEGGY_HATCH_PINK_EGG:
             func_80800ECC_chheggy(arg0, 0x12);
             ability_setValueWithEvent(ABILITY_32_BREEGULL_BASH, 1);
             return 1;
-        case 0x1543:
+        case ASSET_1543_DIALOG_HEGGY_HATCH_YELLOW_EGG:
             flag_setValueTrue(GFLAG_C0B_JINJO_IN_MULTIPLAYER);
             return 1;
-        case 0x153C:
+        case ASSET_153C_DIALOG_HEGGY_NO_SPECIAL_EGGS:
             func_80800ECC_chheggy(arg0, 0x13);
         default:
             return 1;
@@ -695,18 +695,18 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         if (arg0->actorData[7] == 0x515)
         {
             temp_v1->unk5C[0] = temp_v0_2->unk0;
-            func_80103140(temp_v0_2, 0x975, arg0->unk0->unk16);
+            func_80103140(temp_v0_2, ASSET_975_MODEL_BLUE_EGG, arg0->unk0->unk16);
             func_80102424(temp_v0_2, 1);
             return 1;
         }
         temp_v1->unk5C[1] = temp_v0_2->unk0;
-        func_80103140(temp_v0_2, 0x974, arg0->unk0->unk16);
+        func_80103140(temp_v0_2, ASSET_974_MODEL_PINK_EGG, arg0->unk0->unk16);
         func_80102424(temp_v0_2, 1);
         return 1;
     case 0x18:
         if (arg2 != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1543U, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1543_DIALOG_HEGGY_HATCH_YELLOW_EGG, 0xEU, arg0->position, 0xCBU);
         }
         return 1;
     case 0x52:

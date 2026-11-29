@@ -5,10 +5,10 @@ s32 chtemplebrokendoorpiece_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800100_chtemplebrokendoorpiece[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0};
 s16 D_80800114_chtemplebrokendoorpiece[36] = {
-    1296, 29, 2525, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,
+    1296, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,
     20, 40, 20, 32, -32076, -19296, 10, -200, 25, -200, 200, 75, 200, 1306, 0
 };
-ActorData D_8080015C_chtemplebrokendoorpiece = {407, 298, 0x656, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_8080015C_chtemplebrokendoorpiece = {407, 298, ASSET_656_MODEL_MT_TEMPLE_BROKEN_DOOR_PIECE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_0C9_MT_GATE_HOLE_KICKED, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chtemplebrokendoorpiece,
     actor_new, {{-32768, 11264}}, chtemplebrokendoorpiece_eventHandler, NULL};
 

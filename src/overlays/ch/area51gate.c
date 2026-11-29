@@ -14,7 +14,7 @@ void func_80800054_charea51gate(Actor* arg0);
 void func_8080000C_charea51gate(Actor* arg0);
 s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800290_charea51gate = {679, 834, 0x780, 1, NULL, func_80800054_charea51gate, func_80105834, actor_draw,
+ActorData D_80800290_charea51gate = {679, 834, ASSET_780_MODEL_WW_AREA_51_GATE, 1, NULL, func_80800054_charea51gate, func_80105834, actor_draw,
     0x1770, 0, 0.0f, FLAG_0A7_WW_AREA_51_GATE_BROKEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_charea51gate,
     actor_new, {{-32768, 9216}}, func_808000A0_charea51gate, NULL};
 s16 D_808002D8_charea51gate[12] = {19, 1224, 10, 230, 24, 0, 0, 0, 0, 0, 0, 0};

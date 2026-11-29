@@ -9,7 +9,7 @@ BsScript D_80800150_bsow[4] = {
 
 void bsow_entrypoint_0(PlayerState *self) {
     _babounce_entrypoint_4(self, 1);
-    _babounce_entrypoint_5(self, ASSET_4D_ANIM_BSOW_UNKNOWN, 0.5344f);
+    _babounce_entrypoint_5(self, ASSET_4D_ANIM_BSOW, 0.5344f);
 }
 
 void bsow_entrypoint_1(PlayerState *self) {

@@ -31,7 +31,7 @@ void bsbpeck_entrypoint_0(PlayerState* self)
     {
         bafalldamage_set_state(self, 2);
     }
-    baanim_playForDuration_once(self, 0x1A, 0.2f);
+    baanim_playForDuration_once(self, ASSET_1A_ANIM_BSBPECK, 0.2f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);
     yaw_setVelocityBounded(self, 1200.0f, 10.0f);
     func_800A0CF4(self, 1);
@@ -86,7 +86,7 @@ void bsbpeck_entrypoint_1(PlayerState* self)
         case 0:
             if (anctrl_isAt(anim_ctrl, 0.9126f))
             {
-                anctrl_setIndex(anim_ctrl, 0x19);
+                anctrl_setIndex(anim_ctrl, ASSET_19_ANIM_BSBPECK_ENTER);
                 anctrl_setStart(anim_ctrl, 0.0f);
                 anctrl_setDuration(anim_ctrl, 0.35f);
                 anctrl_setPlaybackType(anim_ctrl, 2);
@@ -109,7 +109,7 @@ void bsbpeck_entrypoint_1(PlayerState* self)
             {
                 anctrl_reset(anim_ctrl);
                 anctrl_setSmoothTransition(anim_ctrl, 0);
-                anctrl_setIndex(anim_ctrl, 0x1A);
+                anctrl_setIndex(anim_ctrl, ASSET_1A_ANIM_BSBPECK);
                 func_8008B188(anim_ctrl, 0);
                 anctrl_setDuration(anim_ctrl, 0.2f);
                 anctrl_setPlaybackType(anim_ctrl, 1);

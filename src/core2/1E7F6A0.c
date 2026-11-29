@@ -52,7 +52,7 @@ void __playerShadow_drawBlob(Actor* actor)
     ml_vec3f_apply_scale(normal, 0);
     ml_vec3f_sum(actor->position, pos, normal);
     modelRender_setDepthMode(3);
-    func_800DE448(actor->position, rot, scale, NULL, asset_load(0x637));
+    func_800DE448(actor->position, rot, scale, NULL, asset_load(ASSET_637_MODEL_SHADOW_1));
 }
 
 // Blits a rectangle of the offscreen shadow image to the screen with alpha, in texrect strips.

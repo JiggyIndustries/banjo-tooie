@@ -9,10 +9,10 @@ s32 chlavaexplodbuild_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800290_chlavaexplodbuild[10] = {19, 1043, 10, 153, 22, 32000, 1, 8000, 8000, 0};
 s16 D_808002A4_chlavaexplodbuild[30] = {
-    29, 2525, 43, 512, 665, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
+    29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 665, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
     45, 350, 450, 32, -32576, -16192, 282, 0, 0
 };
-ActorData D_808002E0_chlavaexplodbuild = {344, 1188, 0x8F0, 1, NULL, chlavaexplodbuild_update, func_80105834, actor_draw,
+ActorData D_808002E0_chlavaexplodbuild = {344, 1188, ASSET_8F0_MODEL_HFP_STONE_BUILDING, 1, NULL, chlavaexplodbuild_update, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_049_HFP_STONE_BUILDING_BROKEN, 0, {{0, 3072}}, func_80800084_chlavaexplodbuild, func_80108ED0,
     0, 0, func_80800000_chlavaexplodbuild, actor_new, {{-32768, 9218}}, chlavaexplodbuild_eventHandler,
     NULL};

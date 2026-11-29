@@ -46,15 +46,15 @@ u8 D_808011B8_chcoderoombits[5][6][2] = {{{0xFF, 0}, {0x4D, 0x17}, {0x54, 0x18},
     0x16}}, {{0x41, 0xB}, {0x58, 0xC}, {0x55, 0xD}, {0x48, 0xE}, {0x50, 0xF}, {0x46,
     0x10}}, {{0x47, 5}, {0x56, 6}, {0x52, 7}, {0x45, 8}, {0x4C, 9}, {0x43, 0xA}},
     {{0xFF, 0}, {0x57, 1}, {0x51, 2}, {0x44, 3}, {0x4E, 4}, {0xFF, 0}}};
-CodeRoomBitsEntry D_808011F4_chcoderoombits[23] = {{"IPWNBZ", 0, 0, 0, 0}, {"CWNBPWDQ", 1, 1, 0x1150, 0}, {"WSSQ", 1, 2, 0x1151, 0},
-    {"CNYYGDZZC", 1, 3, 0x1152, 0}, {"PZKWFENIH", 1, 4, 0x1153, 0}, {"AXHWEZU", 1,
-    5, 0x1154, 0}, {"SWBAOSSF", 1, 6, 0x1155, 0}, {"PZVOKS", 1, 0xC, 0x1162, 0},
-    {"QXGWDENKAZ", 1, 7, 0x1156, 1}, {"QXGWDENTTF", 1, 8, 0x1157, 1}, {"PZKWFHOKS",
-    1, 9, 0x1158, 1}, {"KWQBHOKS", 1, 0xA, 0x1159, 1}, {"QDWPBNWC", 1, 1, 0x1150,
-    1}, {"QSSW", 1, 2, 0x1151, 1}, {"CZZDGYYNC", 1, 3, 0x1152, 1}, {"HINEFWKZP",
-    1, 4, 0x1153, 1}, {"UZEWHXA", 1, 5, 0x1154, 1}, {"FSSOABWS", 1, 6, 0x1155, 1},
-    {"SKOVZP", 1, 0xC, 0x1162, 1}, {"AOSSFJOSSFQGWIONY", 1, 0xB, 0x115F, 1}, {"INQBYOQB",
-    2, 0x85, 0x1160, 1}, {"GYNFOBNSNOKQZK", 3, 0, 0x1161, 1}, {NULL, 0, 0, 0, 0}};
+CodeRoomBitsEntry D_808011F4_chcoderoombits[23] = {{"IPWNBZ", 0, 0, 0, 0}, {"CWNBPWDQ", 1, 1, ASSET_1150_DIALOG_CHEATO_CHEAT_FEATHERS_ENTERED, 0}, {"WSSQ", 1, 2, ASSET_1151_DIALOG_CHEATO_CHEAT_EGGS_ENTERED, 0},
+    {"CNYYGDZZC", 1, 3, ASSET_1152_DIALOG_CHEATO_CHEAT_FALLPROOF_ENTERED, 0}, {"PZKWFENIH", 1, 4, ASSET_1153_DIALOG_CHEATO_CHEAT_HONEYBACK_ENTERED, 0}, {"AXHWEZU", 1,
+    5, ASSET_1154_DIALOG_CHEATO_CHEAT_JUKEBOX_ENTERED, 0}, {"SWBAOSSF", 1, 6, ASSET_1155_DIALOG_CHEATO_CHEAT_GETJIGGY_ENTERED, 0}, {"PZVOKS", 1, 0xC, ASSET_1162_DIALOG_CHEATO_CHEAT_HOMING_ENTERED, 0},
+    {"QXGWDENKAZ", 1, 7, ASSET_1156_DIALOG_CHEATO_CHEAT_SUPERBANJO_ENTERED, 1}, {"QXGWDENTTF", 1, 8, ASSET_1157_DIALOG_CHEATO_CHEAT_SUPERBADDY_ENTERED, 1}, {"PZKWFHOKS",
+    1, 9, ASSET_1158_DIALOG_CHEATO_CHEAT_HONEYKING_ENTERED, 1}, {"KWQBHOKS", 1, 0xA, ASSET_1159_DIALOG_CHEATO_CHEAT_NESTKING_ENTERED, 1}, {"QDWPBNWC", 1, 1, ASSET_1150_DIALOG_CHEATO_CHEAT_FEATHERS_ENTERED,
+    1}, {"QSSW", 1, 2, ASSET_1151_DIALOG_CHEATO_CHEAT_EGGS_ENTERED, 1}, {"CZZDGYYNC", 1, 3, ASSET_1152_DIALOG_CHEATO_CHEAT_FALLPROOF_ENTERED, 1}, {"HINEFWKZP",
+    1, 4, ASSET_1153_DIALOG_CHEATO_CHEAT_HONEYBACK_ENTERED, 1}, {"UZEWHXA", 1, 5, ASSET_1154_DIALOG_CHEATO_CHEAT_JUKEBOX_ENTERED, 1}, {"FSSOABWS", 1, 6, ASSET_1155_DIALOG_CHEATO_CHEAT_GETJIGGY_ENTERED, 1},
+    {"SKOVZP", 1, 0xC, ASSET_1162_DIALOG_CHEATO_CHEAT_HOMING_ENTERED, 1}, {"AOSSFJOSSFQGWIONY", 1, 0xB, ASSET_115F_DIALOG_CHEATO_CHEAT_JIGGYWIGGY_SPECIAL_ENTERED, 1}, {"INQBYOQB",
+    2, 0x85, ASSET_1160_DIALOG_CHEATO_CHEAT_CHARACTER_PARADE_ENTERED, 1}, {"GYNFOBNSNOKQZK", 3, 0, ASSET_1161_DIALOG_CHEATO_CHEAT_FRONT_END_OPTIONS_ENTERED, 1}, {NULL, 0, 0, 0, 0}};
 f32 D_80801308_chcoderoombits[4] = {1.5e+02f, 2e+02f, 3e+02f, 0.0f};
 u8 D_80801318_chcoderoombits[8] = {0xFF, 0, 0, 0, 0, 0, 0, 0};
 
@@ -86,9 +86,9 @@ void func_80800058_chcoderoombits(Actor* this)
             if (!flag_getValue(FLAG_06A_DIALOG_MT_CODE_CHAMBER_PODIUM)) {
                 if (func_8010C9B0(this->position, 0x15E) && character_includedInTransformMask(player, 0x201)) {
                     if (ability_getValue(ABILITY_16_EGG_AIM)) {
-                        text = 0x1140;
+                        text = ASSET_1140_DIALOG_CHEATO_MT_CODE_CHAMBER_PODIUM_MEET;
                     } else {
-                        text = 0x115C;
+                        text = ASSET_115C_DIALOG_CHEATO_MT_CODE_CHAMBER_PODIUM_NEED_EGG_AIM;
                     }
                     _susubgame_entrypoint_5(this, &mem->game, 4, 0, 0);
                     _subaddiedialog_entrypoint_11(this->unk0, text, 0xE, this->position, 0);
@@ -113,7 +113,7 @@ void func_80800058_chcoderoombits(Actor* this)
         case 2:
             if (func_800F5C94(player) == 4) {
                 if (!flag_getValue(FLAG_06B_CHEATO_CODE_CHAMBER_INSTRUCTIONS_GIVEN)) {
-                    _subaddiedialog_entrypoint_11(this->unk0, 0x1141, 6, NULL, 0);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1141_DIALOG_CHEATO_MT_CODE_CHAMBER_INSTRUCTIONS, 6, NULL, 0);
                     flag_setValueTrue(FLAG_06B_CHEATO_CODE_CHAMBER_INSTRUCTIONS_GIVEN);
                     func_80101FDC(this, 3);
                 } else {
@@ -171,17 +171,17 @@ s32 func_8080033C_chcoderoombits(Actor* this, s32 msg, s32 arg2)
 void func_8080040C_chcoderoombits(Actor* this, s32 text, s16 arg2)
 {
     switch (text) {
-        case 0x1140:
-        case 0x115C:
+        case ASSET_1140_DIALOG_CHEATO_MT_CODE_CHAMBER_PODIUM_MEET:
+        case ASSET_115C_DIALOG_CHEATO_MT_CODE_CHAMBER_PODIUM_NEED_EGG_AIM:
             _susubgame_entrypoint_4(this, actor_getAdditionalMem(this, 0));
             break;
 
-        case 0x1141:
+        case ASSET_1141_DIALOG_CHEATO_MT_CODE_CHAMBER_INSTRUCTIONS:
             func_800F7F98(character_getActiveIndex(), 0);
             func_80101FDC(this, 4);
             break;
 
-        case 0x115B:
+        case ASSET_115B_DIALOG_CHEATO_CHEAT_SPELLED:
             break;
 
         default:
@@ -269,7 +269,7 @@ int func_8080052C_chcoderoombits(Actor *actor, u8 *cell)
             func_800FC660(0xF);
             if (!flag_getValue(FLAG2_668_DIALOG_CHEATO_CHEAT_MISSPELLED)) {
                 flag_setValueTrue(FLAG2_668_DIALOG_CHEATO_CHEAT_MISSPELLED);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x115A, 6, 0, 0);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_115A_DIALOG_CHEATO_CHEAT_MISSPELLED, 6, 0, 0);
                 func_800F7F98(character_getActiveIndex(), 1);
                 return 1;
             }
@@ -317,7 +317,7 @@ s32 func_8080077C_chcoderoombits(Actor* this, CodeRoomBitsEntry* entry)
     }
     if (entry->text != 0) {
         if (func_80800FDC_chcoderoombits() == 1 && !entry->unkA) {
-            _subaddiedialog_entrypoint_11(this->unk0, 0x115B, 6, NULL, 0);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_115B_DIALOG_CHEATO_CHEAT_SPELLED, 6, NULL, 0);
         }
         _subaddiedialog_entrypoint_11(this->unk0, entry->text, 6, NULL, 0);
         func_800F7F98(character_getActiveIndex(), 1);

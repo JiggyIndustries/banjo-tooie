@@ -33,7 +33,7 @@ void func_80800028_bskazow(PlayerState *self) {
     animCtrl = baanim_getAnimCtrlPtr(self);
     _bskaz_entrypoint_1(self);
     _babounce_entrypoint_4(self, 1);
-    _babounce_entrypoint_6(self, 0xC9, 0.4692, 2.1, 1.2f);
+    _babounce_entrypoint_6(self, ASSET_C9_ANIM_BSKAZOW, 0.4692, 2.1, 1.2f);
     func_8008B10C(animCtrl, 0.1792);
 }
 
@@ -71,7 +71,7 @@ void func_80800184_bskazow(PlayerState *self) {
     animCtrl = baanim_getAnimCtrlPtr(self);
     _bskaz_entrypoint_1(self);
     _babounce_entrypoint_4(self, 2);
-    _babounce_entrypoint_6(self, 0xC9, 0.4692, 2.5, 1.8f);
+    _babounce_entrypoint_6(self, ASSET_C9_ANIM_BSKAZOW, 0.4692, 2.5, 1.8f);
     func_8008B10C(animCtrl, 0.1792);
 }
 

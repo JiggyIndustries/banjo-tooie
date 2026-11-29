@@ -12,7 +12,7 @@ BsScript D_808002B0_bschokedie[4] = {
 };
 
 void bschokedie_entrypoint_0(PlayerState* self) {
-    baanim_playForDuration_onceSmooth(self, 0xF0, 4.2f);
+    baanim_playForDuration_onceSmooth(self, ASSET_F0_ANIM_BSCHOKEDIE, 4.2f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
     func_8009BA9C(self, NULL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);

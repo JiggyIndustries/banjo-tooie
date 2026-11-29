@@ -18,7 +18,7 @@ void bsturn_entrypoint_0(PlayerState* self)
 
     temp_v0 = baanim_getAnimCtrlPtr(self);
     anctrl_reset(temp_v0);
-    anctrl_setIndex(temp_v0, 0xE);
+    anctrl_setIndex(temp_v0, ASSET_E_ANIM_BSTURN);
     anctrl_setDuration(temp_v0, 0.3f);
     func_8008B1C8(temp_v0, 0.1f);
     anctrl_setPlaybackType(temp_v0, 1);

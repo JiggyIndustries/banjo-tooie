@@ -23,9 +23,9 @@ typedef struct {
 
 ActorAnimation D_808010F0_chnests[] = {
     {0.0f, 0, 0},
-    {2.0f, 0x114, 0x401},
-    {0.61f, 0x1CB, 0xD01},
-    {1.0f, 0x1CC, 0xC01},
+    {2.0f, ASSET_114_ANIM_NEST_EGGS_IDLE, 0x401},
+    {0.61f, ASSET_1CB_ANIM_NEST_UNKNOWN, 0xD01},
+    {1.0f, ASSET_1CC_ANIM_NEST_FEATHERS_IDLE, 0xC01},
     {0.0f, 0, 0},
 };
 
@@ -77,7 +77,7 @@ ActorData D_808011E8_chnests =
 {
     /*0x0*/ 0x1CE,
     /*0x2*/ PROP_1C8_NEST_BLUE_EGGS,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -106,7 +106,7 @@ ActorData D_80801230_chnests =
 {
     /*0x0*/ 0x1CF,
     /*0x2*/ PROP_1C9_NEST_FIRE_EGGS,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -135,7 +135,7 @@ ActorData D_80801278_chnests =
 {
     /*0x0*/ 0x1D0,
     /*0x2*/ PROP_1CA_NEST_ICE_EGGS,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -164,7 +164,7 @@ ActorData D_808012C0_chnests =
 {
     /*0x0*/ 0x1D1,
     /*0x2*/ PROP_1CB_NEST_GRENADE_EGGS,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -193,7 +193,7 @@ ActorData D_80801308_chnests =
 {
     /*0x0*/ 0x1D2,
     /*0x2*/ PROP_1CC_NEST_CLOCKWORK_EGGS,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -222,7 +222,7 @@ ActorData D_80801350_chnests =
 {
     /*0x0*/ 0x1D4,
     /*0x2*/ PROP_1CD_NEST_GOLD_EGGS,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -251,7 +251,7 @@ ActorData D_80801398_chnests =
 {
     /*0x0*/ 0x1D3,
     /*0x2*/ PROP_2B8_NEST_PROXIMITY_EGGS,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -280,7 +280,7 @@ ActorData D_808013E0_chnests =
 {
     /*0x0*/ 0x1D5,
     /*0x2*/ PROP_1CE_NEST_RED_FEATHERS,
-    /*0x4*/ 0x6EF,
+    /*0x4*/ ASSET_6EF_MODEL_NEST_FEATHERS,
     /*0x6*/ 0x3,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -309,7 +309,7 @@ ActorData D_80801428_chnests =
 {
     /*0x0*/ 0x1D6,
     /*0x2*/ PROP_1CF_NEST_GOLD_FEATHERS,
-    /*0x4*/ 0x6EF,
+    /*0x4*/ ASSET_6EF_MODEL_NEST_FEATHERS,
     /*0x6*/ 0x3,
     /*0x8*/ 0,
     /*0xC*/ func_808003AC_chnests,
@@ -338,7 +338,7 @@ ActorData D_80801470_chnests =
 {
     /*0x0*/ 0x1D9,
     /*0x2*/ PROP_1D7_NOTE,
-    /*0x4*/ 0x6EC,
+    /*0x4*/ ASSET_6EC_MODEL_MUSIC_NOTE,
     /*0x6*/ 0x2,
     /*0x8*/ 0,
     /*0xC*/ func_808007C8_chnests,
@@ -367,7 +367,7 @@ ActorData D_808014B8_chnests =
 {
     /*0x0*/ 0x1DA,
     /*0x2*/ PROP_1D8_TREBLE_CLEF,
-    /*0x4*/ 0x6ED,
+    /*0x4*/ ASSET_6ED_MODEL_TREBLE_CLEF,
     /*0x6*/ 0x2,
     /*0x8*/ 0,
     /*0xC*/ func_808007C8_chnests,
@@ -395,7 +395,7 @@ ActorData D_80801500_chnests =
 {
     /*0x0*/ 0x1C5,
     /*0x2*/ PROP_1E9_EGGNEST,
-    /*0x4*/ 0x6EA,
+    /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
     /*0xC*/ func_80800C3C_chnests,
@@ -423,7 +423,7 @@ ActorData D_80801548_chnests =
 {
     /*0x0*/ 0x1C6,
     /*0x2*/ PROP_4A6_FEATHERNEST,
-    /*0x4*/ 0x6EF,
+    /*0x4*/ ASSET_6EF_MODEL_NEST_FEATHERS,
     /*0x6*/ 0x3,
     /*0x8*/ 0,
     /*0xC*/ func_80800C3C_chnests,

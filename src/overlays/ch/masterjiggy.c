@@ -43,21 +43,21 @@ s32 func_80801030_chmasterjiggy(Actor* arg0, s32 msg, s32 arg2);
 f32 B_808017F0_chmasterjiggy[3];
 ActorAnimation D_808015C0_chmasterjiggy[12] = {
     {0.0f, 0, 0},
-    {19.2f, 1217, 0},
-    {19.2f, 1217, 0},
-    {19.2f, 1217, 0},
-    {19.2f, 1217, 0},
-    {19.2f, 1217, 0},
-    {2.625f, 1226, 74},
-    {1.0f, 1227, 9},
-    {19.2f, 1217, 0},
-    {19.2f, 1217, 10},
-    {2.625f, 1226, 10},
-    {1.0f, 1227, 9},
+    {19.2f, ASSET_4C1_ANIM_JIGGYWIGGY_IDLE, 0},
+    {19.2f, ASSET_4C1_ANIM_JIGGYWIGGY_IDLE, 0},
+    {19.2f, ASSET_4C1_ANIM_JIGGYWIGGY_IDLE, 0},
+    {19.2f, ASSET_4C1_ANIM_JIGGYWIGGY_IDLE, 0},
+    {19.2f, ASSET_4C1_ANIM_JIGGYWIGGY_IDLE, 0},
+    {2.625f, ASSET_4CA_ANIM_JIGGYWIGGY_CHALLENGE_WON, 74},
+    {1.0f, ASSET_4CB_ANIM_JIGGYWIGGY_CHALLENGE_WON_LOOP, 9},
+    {19.2f, ASSET_4C1_ANIM_JIGGYWIGGY_IDLE, 0},
+    {19.2f, ASSET_4C1_ANIM_JIGGYWIGGY_IDLE, 10},
+    {2.625f, ASSET_4CA_ANIM_JIGGYWIGGY_CHALLENGE_WON, 10},
+    {1.0f, ASSET_4CB_ANIM_JIGGYWIGGY_CHALLENGE_WON_LOOP, 9},
 };
-s16 D_80801620_chmasterjiggy[11][2] = {{5366, 76}, {5367, 11}, {5432, 11}, {5368, 0}, {5372, 0}, {5393, 0}, {5392, 76},
-    {5467, 11}, {5468, 11}, {5469, 11}, {5470, 11}};
-ActorData D_8080164C_chmasterjiggy = {344, 481, 0x935, 1, D_808015C0_chmasterjiggy, func_808004FC_chmasterjiggy, func_80102EC0, actor_draw,
+s16 D_80801620_chmasterjiggy[11][2] = {{ASSET_14F6_DIALOG_JIGGYWIGGY_MEET, 76}, {ASSET_14F7_DIALOG_JIGGYWIGGY_CHALLENGE_REMINDER, 11}, {ASSET_1538_DIALOG_JIGGYWIGGY_TEMPLE_NOT_ENOUGH_JIGGIES, 11}, {ASSET_14F8_DIALOG_JIGGYWIGGY_MONOLITH, 0}, {ASSET_14FC_DIALOG_JIGGYWIGGY_ENOUGH_JIGGIES_FOR_NEXT_CHALLENGE, 0}, {ASSET_1511_DIALOG_JIGGYWIGGY_NOT_ENOUGH_JIGGIES, 0}, {ASSET_1510_DIALOG_JIGGYWIGGY_BEHOLD_POWER, 76},
+    {ASSET_155B_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_UNLOCKED, 11}, {ASSET_155C_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_HINT, 11}, {ASSET_155D_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_COMPLETE, 11}, {ASSET_155E_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_LOSE, 11}};
+ActorData D_8080164C_chmasterjiggy = {344, 481, ASSET_935_MODEL_JIGGYWIGGY, 1, D_808015C0_chmasterjiggy, func_808004FC_chmasterjiggy, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 264}}, func_808001A8_chmasterjiggy, NULL, 0, 0, func_8080000C_chmasterjiggy,
     actor_new, {{-32768, 9218}}, func_808007F0_chmasterjiggy, NULL};
 f32 D_80801694_chmasterjiggy[7] = {0.0f, 0.0f, 5.0f, 0.5f, 0.5f, 1.5f, 0.0f};
@@ -71,7 +71,7 @@ Vec2f D_808016B0_chmasterjiggy[7] = {
     {1.0f, 0.0f},
 };
 Vec2f D_808016E8_chmasterjiggy[2] = {{0.0f, 1.0f}, {1.0f, 0.0f}};
-ActorData D_808016F8_chmasterjiggy = {344, 1201, 0x81B, 1, NULL, func_80800A40_chmasterjiggy, func_80102EC0, func_80800C08_chmasterjiggy,
+ActorData D_808016F8_chmasterjiggy = {344, 1201, ASSET_81B_MODEL_BEAM, 1, NULL, func_80800A40_chmasterjiggy, func_80102EC0, func_80800C08_chmasterjiggy,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800DDC_chmasterjiggy, NULL, 0, 0, func_8080095C_chmasterjiggy,
     actor_new, {{-32768, 1026}}, func_80801030_chmasterjiggy, NULL};
 s16 D_80801740_chmasterjiggy[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
@@ -80,7 +80,7 @@ Vec2f D_80801760_chmasterjiggy[2] = {{0.0f, 0.0f}, {1.0f, 1.0f}};
 Vec2f D_80801770_chmasterjiggy[4] = {{0.0f, 0.0f}, {0.2f, 0.0f}, {0.8f, 1.0f}, {1.0f, 1.0f}};
 s32 D_80801790_chmasterjiggy[3] = {255, 255, 255};
 s16 D_8080179C_chmasterjiggy[34] = {
-    29, 2533, 27, -200, -300, 45, 700, 1200, 11, 130, 190, 50, 0, 22, 514, 36, 51, 89, 21, 0, 76,
+    29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 27, -200, -300, 45, 700, 1200, 11, 130, 190, 50, 0, 22, 514, 36, 51, 89, 21, 0, 76,
     30, 100, 100, 42, 0, 25, 128, 192, 4, 76, 7, 2, 0
 };
 f32 D_808017E0_chmasterjiggy[4] = {0.0f, -3.3e+02f, 0.0f, 0.0f};
@@ -369,11 +369,11 @@ s32 func_808007F0_chmasterjiggy(Actor *actor, s32 message, s32 event)
 
         case 0x30:
             // Matching: the empty branches are needed for the match.
-            if (((s16 *) &event)[0] == 0x14F7) {
-            } else if (((s16 *) &event)[0] == 0x14F8) {
-            } else if (((s16 *) &event)[0] == 0x14F9) {
-            } else if (((s16 *) &event)[0] == 0x14FA) {
-            } else if (((s16 *) &event)[0] == 0x14FB) {
+            if (((s16 *) &event)[0] == ASSET_14F7_DIALOG_JIGGYWIGGY_CHALLENGE_REMINDER) {
+            } else if (((s16 *) &event)[0] == ASSET_14F8_DIALOG_JIGGYWIGGY_MONOLITH) {
+            } else if (((s16 *) &event)[0] == ASSET_14F9_DIALOG_JIGGYWIGGY_CHALLENGE_INSTRUCTIONS) {
+            } else if (((s16 *) &event)[0] == ASSET_14FA_DIALOG_JIGGYWIGGY_CHALLENGE_COMPLETE) {
+            } else if (((s16 *) &event)[0] == ASSET_14FB_DIALOG_JIGGYWIGGY_CHALLENGE_TIME_UP) {
             }
             return _sujiggy_entrypoint_0() + 1;
         case 0x95:

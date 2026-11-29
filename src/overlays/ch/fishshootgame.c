@@ -88,29 +88,29 @@ s32 func_80801768_chfishshootgame(Actor *this, s32 param_1, s32 param_2);
 
 ActorAnimation D_80801840_chfishshootgame[14] = {
     {0.0f, 0, 0},
-    {12.0f, 368, 0},
-    {12.0f, 368, 0},
-    {4.667f, 367, 2},
-    {5.46f, 366, 0},
-    {1.2f, 365, 2},
-    {5.46f, 366, 0},
-    {1.3f, 363, 2},
-    {4.0f, 364, 0},
-    {4.0f, 364, 0},
-    {5.46f, 366, 0},
-    {5.46f, 366, 0},
-    {5.46f, 366, 0},
+    {12.0f, ASSET_170_ANIM_CHRIS_P_BACON_IDLE, 0},
+    {12.0f, ASSET_170_ANIM_CHRIS_P_BACON_IDLE, 0},
+    {4.667f, ASSET_16F_ANIM_CHRIS_P_BACON_DIVE, 2},
+    {5.46f, ASSET_16E_ANIM_CHRIS_P_BACON_SWIM, 0},
+    {1.2f, ASSET_16D_ANIM_CHRIS_P_BACON_HIT_SHARED, 2},
+    {5.46f, ASSET_16E_ANIM_CHRIS_P_BACON_SWIM, 0},
+    {1.3f, ASSET_16B_ANIM_CHRIS_P_BACON_DIVE_EXIT, 2},
+    {4.0f, ASSET_16C_ANIM_CHRIS_P_BACON_UNKNOWN, 0},
+    {4.0f, ASSET_16C_ANIM_CHRIS_P_BACON_UNKNOWN, 0},
+    {5.46f, ASSET_16E_ANIM_CHRIS_P_BACON_SWIM, 0},
+    {5.46f, ASSET_16E_ANIM_CHRIS_P_BACON_SWIM, 0},
+    {5.46f, ASSET_16E_ANIM_CHRIS_P_BACON_SWIM, 0},
     {0.0f, 0, 0},
 };
 f32 D_808018B0_chfishshootgame[4] = {190.0f, 160.0f, 160.0f, 100.0f};
-ActorData D_808018C0_chfishshootgame = {344, 446, 0x6D1, 1, D_80801840_chfishshootgame, func_80800D48_chfishshootgame, func_80102EC0,
+ActorData D_808018C0_chfishshootgame = {344, 446, ASSET_6D1_MODEL_CHRIS_P_BACON, 1, D_80801840_chfishshootgame, func_80800D48_chfishshootgame, func_80102EC0,
     actor_draw, 0x1388, 0, 2.0f, 0, 0, {{0, 256}}, func_80800178_chfishshootgame,
     NULL, 0xC8, 0, NULL, actor_new, {{-32768, 1026}}, func_80801110_chfishshootgame,
     NULL};
 s16 D_80801908_chfishshootgame[4] = {19, 1371, 27, 0};
-s16 D_80801910_chfishshootgame[18] = {29, 2523, 22, 4097, 42, 0, 0, 512, 640, 21, 0, 128, 34, 512, 512, 1536, 1536, 0};
+s16 D_80801910_chfishshootgame[18] = {29, ASSET_9DB_SPRITE_RIPPLE, 22, 4097, 42, 0, 0, 512, 640, 21, 0, 128, 34, 512, 512, 1536, 1536, 0};
 s16 D_80801934_chfishshootgame[34] = {
-    29, 2522, 32, -1, -332, 27, -1300, -1300, 7, 1, 21, 0, 204, 34, 5, 10, 2, 2, 43, 512, 512, 22,
+    29, ASSET_9DA_SPRITE_WATER_DROP, 32, -1, -332, 27, -1300, -1300, 7, 1, 21, 0, 204, 34, 5, 10, 2, 2, 43, 512, 512, 22,
     4096, 45, 400, 700, 11, 100, 120, 0, 0, 7706, 0, 0
 };
 s16 D_80801978_chfishshootgame[6] = {19, 1370, 29, 27, 0, 0};
@@ -234,7 +234,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
         case 2:
             if (current_state != 1) {
                 _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
-                dialog_id = 0xFEF;
+                dialog_id = ASSET_FEF_DIALOG_CHRIS_P_BACON_LOSE;
             }
             break;
 
@@ -253,7 +253,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
                 func_800FCA90(0x53);
                 flag_setValue(JRL_TEMPLE_OF_FISHES_SPECIFIC_FLAG_0_FISH_ATTACK_ENDED, 1);
 
-                dialog_id = 0x1024;
+                dialog_id = ASSET_1024_DIALOG_CHRIS_P_BACON_FILMING_COMPLETE;
 
                 _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
 
@@ -262,7 +262,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
                 cam_pos[1] -= 60.0f;
                 _gcdialogcamera_entrypoint_4(cam_pos);
             } else {
-                dialog_id = 0x1023;
+                dialog_id = ASSET_1023_DIALOG_CHRIS_P_BACON_FISH_ATTACK_START;
 
                 func_808002E8_chfishshootgame(actor, 1.2f);
 
@@ -315,7 +315,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
             break;
 
         case 8:
-            dialog_id = 0xFEE;
+            dialog_id = ASSET_FEE_DIALOG_CHRIS_P_BACON_COMPLETE;
 
             _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
             break;
@@ -364,49 +364,49 @@ void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
     rec = actor_getAdditionalMem(param_0, 0);
     // Dialog callback: maps dialog ids to follow-up dialogs and state changes.
     switch (param_1) {
-        case 0xFEC:
-            s.b = 0x105E;
+        case ASSET_FEC_DIALOG_CHRIS_P_BACON_FIRST_MEET:
+            s.b = ASSET_105E_DIALOG_CHRIS_P_BACON_PROTECT_QUESTION;
             local_a[0] = 0x4E;
             x = local_c[0];
             break;
-        case 0x105E:
+        case ASSET_105E_DIALOG_CHRIS_P_BACON_PROTECT_QUESTION:
             flag_setValueTrue(FLAG_449_DIALOG_JRL_CHRIS_P_BACON);
-        case 0xFED:
-            s.b = (param_2 == 1) ? 0x1025 : 0x1026;
+        case ASSET_FED_DIALOG_CHRIS_P_BACON_REMINDER:
+            s.b = (param_2 == 1) ? ASSET_1025_DIALOG_CHRIS_P_BACON_ACCEPTED : ASSET_1026_DIALOG_CHRIS_P_BACON_DECLINED;
             x = local_c[0];
             break;
-        case 0xFEE:
+        case ASSET_FEE_DIALOG_CHRIS_P_BACON_COMPLETE:
             func_80800320_chfishshootgame(param_0);
             x = local_c[0];
             break;
-        case 0xFEF:
+        case ASSET_FEF_DIALOG_CHRIS_P_BACON_LOSE:
             _susubgame_entrypoint_5(param_0, &rec->unkB0, 5, 1, 0);
-            s.b = 0x105F;
+            s.b = ASSET_105F_DIALOG_CHRIS_P_BACON_RETRY;
             local_a[0] = 0x4E;
             x = local_c[0];
             break;
-        case 0x105F:
+        case ASSET_105F_DIALOG_CHRIS_P_BACON_RETRY:
             if (param_2 == 1) {
-                s.b = 0x1025;
+                s.b = ASSET_1025_DIALOG_CHRIS_P_BACON_ACCEPTED;
             } else {
-                s.b = 0x1026;
+                s.b = ASSET_1026_DIALOG_CHRIS_P_BACON_DECLINED;
             }
             local_a[0] = 0xE;
             x = local_c[0];
             break;
-        case 0xFF0:
+        case ASSET_FF0_DIALOG_CHRIS_P_BACON_LEAVE:
             local_c[0] = 9;
             x = 9;
             break;
-        case 0x1023:
+        case ASSET_1023_DIALOG_CHRIS_P_BACON_FISH_ATTACK_START:
             local_c[0] = 4;
             x = 4;
             break;
-        case 0x1024:
+        case ASSET_1024_DIALOG_CHRIS_P_BACON_FILMING_COMPLETE:
             local_c[0] = 0xB;
             x = 0xB;
             break;
-        case 0x1025:
+        case ASSET_1025_DIALOG_CHRIS_P_BACON_ACCEPTED:
             if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
                 x = (intptr_t) q[0];
                 _susubgame_entrypoint_4(param_0, (SubGame *) x);
@@ -414,12 +414,12 @@ void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
             local_c[0] = 3;
             x = 3;
             break;
-        case 0x1026:
+        case ASSET_1026_DIALOG_CHRIS_P_BACON_DECLINED:
             if (_susubgame_entrypoint_2(param_0, q[0] = &rec->unkB0) != 0) {
                 x = (intptr_t) q[0];
                 _susubgame_entrypoint_4(param_0, (SubGame *) x);
             }
-        case 0x1060:
+        case ASSET_1060_DIALOG_CHRIS_P_BACON_REFUSE:
             x = 1;
             break;
         default:
@@ -450,13 +450,13 @@ f32 D_808019B8_chfishshootgame[4] = {0.16f, 0.28f, 0.4f, -1.0f};
 s16 D_808019C8_chfishshootgame[4] = {19, 1375, 0, 0};
 ActorAnimation D_808019D0_chfishshootgame[6] = {
     {0.0f, 0, 0},
-    {1.0f, 450, 0},
-    {0.61f, 450, 0},
-    {0.61f, 451, 2},
-    {2.16f, 452, 2},
-    {1.0f, 450, 0},
+    {1.0f, ASSET_1C2_ANIM_TEMPLE_OF_FISHES_FISH_SWIM, 0},
+    {0.61f, ASSET_1C2_ANIM_TEMPLE_OF_FISHES_FISH_SWIM, 0},
+    {0.61f, ASSET_1C3_ANIM_TEMPLE_OF_FISHES_FISH_ATTACK, 2},
+    {2.16f, ASSET_1C4_ANIM_TEMPLE_OF_FISHES_FISH_DIE, 2},
+    {1.0f, ASSET_1C2_ANIM_TEMPLE_OF_FISHES_FISH_SWIM, 0},
 };
-ActorData D_80801A00_chfishshootgame = {456, 447, 0x6DE, 1, D_808019D0_chfishshootgame, func_808015DC_chfishshootgame, func_80102EC0,
+ActorData D_80801A00_chfishshootgame = {456, 447, ASSET_6DE_MODEL_JRL_TEMPLE_OF_FISHES_FISH, 1, D_808019D0_chfishshootgame, func_808015DC_chfishshootgame, func_80102EC0,
     actor_draw, 0x1388, 0, 3.0f, 0, 0, {{0, 268}}, NULL, func_80108ED0, 0, 0,
     func_80801568_chfishshootgame, actor_new, {{-32736, 0}}, func_80801768_chfishshootgame,
     NULL};
@@ -464,7 +464,7 @@ s16 D_80801A48_chfishshootgame[14] = {44, -40, -40, -40, 40, 40, 40, 34, 12, 23,
 s16 D_80801A64_chfishshootgame[4] = {19, 1373, 27, 0};
 s16 D_80801A6C_chfishshootgame[4] = {19, 1372, 27, 0};
 s16 D_80801A74_chfishshootgame[4] = {19, 1180, 27, 0};
-ActorData D_80801A7C_chfishshootgame = {344, 464, 0x6F3, 1, D_80801840_chfishshootgame, func_80102EC0, func_80102EC0, actor_draw,
+ActorData D_80801A7C_chfishshootgame = {344, 464, ASSET_6F3_MODEL_CHRIS_P_BACON_UNKNOWN, 1, D_80801840_chfishshootgame, func_80102EC0, func_80102EC0, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 
@@ -682,7 +682,7 @@ s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
         case 0xB:
             if (!arg) {
                 _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xFF0, 0xE, actor->position, 0x63);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_FF0_DIALOG_CHRIS_P_BACON_LEAVE, 0xE, actor->position, 0x63);
                 return 4;
             }
             return 3;

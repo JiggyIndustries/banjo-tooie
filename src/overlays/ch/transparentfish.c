@@ -44,16 +44,16 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2);
 
 TransparentFishEntry B_808010E0_chtransparentfish[20];
 Unk80107388Entry D_80800F80_chtransparentfish[5] = {{1, 0}, {2, 0}, {2, 0}, {0, 0}, {3, 0}};
-ActorAnimation D_80800F94_chtransparentfish[4] = {{0.0f, 0, 0}, {2.5f, 344, 1}, {2.5f, 344, 1}, {2.5f, 344, 1}};
+ActorAnimation D_80800F94_chtransparentfish[4] = {{0.0f, 0, 0}, {2.5f, ASSET_158_ANIM_SEEMEE_SWIM, 1}, {2.5f, ASSET_158_ANIM_SEEMEE_SWIM, 1}, {2.5f, ASSET_158_ANIM_SEEMEE_SWIM, 1}};
 TransparentFishConfig D_80800FB4_chtransparentfish[13] = {{0, 0, 100}, {543, -30, 100}, {310, -50, 100}, {456, -50, 100}, {457, -50, 100},
     {458, -50, 100}, {459, -50, 100}, {460, -70, 90}, {462, -70, 100}, {463, -70,
     100}, {471, -50, 100}, {472, -70, 70}, {544, -50, 90}};
 s16 D_80801050_chtransparentfish[36] = {
-    29, 2521, 22, 4100, 27, 150, 150, 7, 1, 14, 10, 10, 21, 0, 204, 43, 768, 768, 32, -1, -257, 34,
+    29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 27, 150, 150, 7, 1, 14, 10, 10, 21, 0, 204, 43, 768, 768, 32, -1, -257, 34,
     12, 23, 12, 23, 47, 64, 64, 0, 0, 25, 0, 51, 0, 0
 };
 ActorData D_80801098_chtransparentfish = {
-    301, 661, 0x6D9, 1, D_80800F94_chtransparentfish, func_80800348_chtransparentfish,
+    301, 661, ASSET_6D9_MODEL_SEEMEE, 1, D_80800F94_chtransparentfish, func_80800348_chtransparentfish,
     func_80105834, func_80800690_chtransparentfish, 0x1388, 0, 0.0f, 0, 0, {{34, 291}},
     func_80800B30_chtransparentfish, func_80108ED0, 8, 0, func_808002B8_chtransparentfish,
     actor_new, {{-32704, 20495}}, func_8080078C_chtransparentfish, D_80800F80_chtransparentfish

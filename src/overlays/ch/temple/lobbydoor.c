@@ -7,7 +7,7 @@ void func_8080000C_chtemplelobbydoor(Actor* arg0);
 s32 chtemplelobbydoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808003A0_chtemplelobbydoor = {
-    172, 693, 0x849, 4, NULL, func_808000BC_chtemplelobbydoor, func_80105834, actor_draw, 0, 0,
+    172, 693, ASSET_849_MODEL_MT_TARGITZAN_TEMPLE_LOBBY_DOOR, 4, NULL, func_808000BC_chtemplelobbydoor, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{2, 2048}}, func_808000B4_chtemplelobbydoor, NULL, 0, 0,
     func_8080000C_chtemplelobbydoor, actor_new, {{-0x8000, 9218}},
     chtemplelobbydoor_eventHandler, NULL
@@ -52,8 +52,8 @@ void func_808000E4_chtemplelobbydoor(Actor *actor)
                                                                      0xB2, 0, 0xA, 0x40, 0, 0};
 
     if (ability_getValue(ABILITY_15_BREEGULL_BLASTER)) {
-        D_808003E8_chtemplelobbydoor.unk4 = 0xF39;
-        D_808003E8_chtemplelobbydoor.unk6 = 0xF39;
+        D_808003E8_chtemplelobbydoor.unk4 = ASSET_F39_DIALOG_TARGITZAN_TEMPLE_DOOR_OPEN;
+        D_808003E8_chtemplelobbydoor.unk6 = ASSET_F39_DIALOG_TARGITZAN_TEMPLE_DOOR_OPEN;
     }
     _subaddiedialog_entrypoint_7(actor, actor->position, &D_808003E8_chtemplelobbydoor);
 }
@@ -80,7 +80,7 @@ void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
     case 2:
         if (!flag_getValue(FLAG_36F_MT_TARGITZAN_DEFEATED))
         {
-            func_800C9CD0(0.8f, arg0->unk0, 0xF50, 2, NULL, 0xB2);
+            func_800C9CD0(0.8f, arg0->unk0, ASSET_F50_DIALOG_TARGITZAN_COWARD, 2, NULL, 0xB2);
             _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x2020);
         }
         break;
@@ -102,10 +102,10 @@ s32 chtemplelobbydoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         switch (*(s16*)&arg2)
         {
-        case 0xF39:
+        case ASSET_F39_DIALOG_TARGITZAN_TEMPLE_DOOR_OPEN:
             event_sendToActor(arg0, 7, 0);
             return TRUE;
-        case 0xF50:
+        case ASSET_F50_DIALOG_TARGITZAN_COWARD:
             func_800F7B9C(character_getActiveIndex(), 0x73);
             func_800F7F98(character_getActiveIndex(), 0);
             _capod_entrypoint_14();

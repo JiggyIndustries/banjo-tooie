@@ -115,7 +115,7 @@ void func_80800344_bsmumattack(PlayerState *self) {
     _bawandglow_entrypoint_6(self);
     self->unk168.word = 1;
     func_80800054_bsmumattack(self);
-    baanim_playForDuration_onceSmooth(self, 0x9F, 1.0f);
+    baanim_playForDuration_onceSmooth(self, ASSET_9F_ANIM_BSMUMATTACK, 1.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 8, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 300.0f, 3.5f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);

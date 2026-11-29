@@ -118,22 +118,22 @@ s16 D_808021E0_chevilspirit[6] = {0x13, 0x4EA, 0xD, 0xF3, 0x10C, 0x0};
 s16 D_808021EC_chevilspirit[6] = {0x13, 0x4EB, 0xD, 0xF3, 0x10C, 0x0};
 ActorAnimation D_808021F8_chevilspirit[15] = {
     {0.0f, 0, 0},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x3EF, 1},
-    {5.0f, 0x3EF, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x49B, 1},
-    {5.0f, 0x3EF, 1},
-    {5.0f, 0x3EF, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_3EF_ANIM_EVIL_SPIRIT_IDLE_2, 1},
+    {5.0f, ASSET_3EF_ANIM_EVIL_SPIRIT_IDLE_2, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
+    {5.0f, ASSET_3EF_ANIM_EVIL_SPIRIT_IDLE_2, 1},
+    {5.0f, ASSET_3EF_ANIM_EVIL_SPIRIT_IDLE_2, 1},
 };
-ActorData D_80802270_chevilspirit = {394, 339, 0x90F, 1, D_808021F8_chevilspirit, func_80800104_chevilspirit, func_80105834,
+ActorData D_80802270_chevilspirit = {394, 339, ASSET_90F_MODEL_EVIL_SPIRIT, 1, D_808021F8_chevilspirit, func_80800104_chevilspirit, func_80105834,
     func_80800718_chevilspirit, 0, 0, 0.0f, 0, 0, {{2048, 4352}}, func_808005B4_chevilspirit,
     NULL, 0x58, 0, func_8080000C_chevilspirit, actor_new, {{-32768, 1026}}, func_808005EC_chevilspirit,
     NULL};
@@ -196,7 +196,7 @@ void func_80800104_chevilspirit(Actor *actor)
             func_80801344_chevilspirit(actor);
             if (func_800DB9B0()) {
                 flag_setValueTrue(FLAG_038_DIALOG_SM_BOTTLES_REVENGE_DIGGER_TUNNEL);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x15CA, 0x44, 0, 0xBB);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15CA_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_DIGGER_TUNNEL, 0x44, 0, 0xBB);
                 func_80102424(actor, 3);
             }
             break;
@@ -268,7 +268,7 @@ void func_80800104_chevilspirit(Actor *actor)
             func_801078DC(actor, &state->unk3C);
             if (_subaddiefade_entrypoint_0(actor) == 0) {
                 func_80802090_chevilspirit(actor, D_808022C8_chevilspirit);
-                func_80103140(actor, 0x90F, actor->unk0->unk16);
+                func_80103140(actor, ASSET_90F_MODEL_EVIL_SPIRIT, actor->unk0->unk16);
                 func_80102424(actor, 0xB);
                 _subaddiefade_entrypoint_2(actor);
             }
@@ -277,7 +277,7 @@ void func_80800104_chevilspirit(Actor *actor)
             func_801078DC(actor, &state->unk3C);
             if (_subaddiefade_entrypoint_0(actor) == 0xFF) {
                 func_80102424(actor, 0xC);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x15CB, 6, actor->position, 0xBB);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15CB_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INSTRUCTIONS, 6, actor->position, 0xBB);
             }
             break;
         case 13:
@@ -386,7 +386,7 @@ void func_808007B4_chevilspirit(Actor *actor, GraphicsBuffers *gfx)
         func_800E253C(1.5f);
         func_800E257C((actor->alpha * 96) >> 8);
         func_800E2434(1);
-        draw_2D_Image(gfx, asset_load(0xB81), 0, radar_pos);
+        draw_2D_Image(gfx, asset_load(ASSET_B81_SPRITE_HUD_NORMAL_EGG), 0, radar_pos);
         func_800B9990(&gfx->gfx);
         func_80800E20_chevilspirit(actor, gfx, radar_pos);
         selected = 0;
@@ -697,7 +697,7 @@ s32 func_80801684_chevilspirit(Actor *actor)
     }
     for (i = 0; i < list->count; i++) {
         if (link_id != list->targets[i] && i == list->cur) {
-            func_80801B00_chevilspirit(actor, actorList_getFromMarker(list->targets[i]), 0x9DE);
+            func_80801B00_chevilspirit(actor, actorList_getFromMarker(list->targets[i]), ASSET_9DE_SPRITE_WHITE_SPARKLE);
 
             // Matching: empty loop in an if (1) block, probably a stripped debug macro; 9 words differ without it.
             if (1) {
@@ -827,17 +827,17 @@ void func_80801C04_chevilspirit(Actor *actor)
             }
             ml_vec3f_copy(actor->position, marker.position);
             actor->rotation[1] = marker.rotation;
-            func_80103140(actor, 0x90E, actor->unk0->unk16);
+            func_80103140(actor, ASSET_90E_MODEL_ANGEL_BOTTLES, actor->unk0->unk16);
             func_80102424(actor, 0xD);
         } else if (!flag_getValue(FLAG_0CA_DIALOG_BOTTLES_REVENGE_INTRO)) { // talk not done yet
             pos = actor->position;
             ml_vec3f_copy(pos, marker.position);
             actor->rotation[1] = marker.rotation;
-            func_80103140(actor, 0x90E, actor->unk0->unk16);
+            func_80103140(actor, ASSET_90E_MODEL_ANGEL_BOTTLES, actor->unk0->unk16);
             func_80102424(actor, 9);
             func_800F82D4(character_getActiveIndex(), 1);
             _susubgame_entrypoint_6(actor, (&state->unk40), 8, 0x20, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x15C5, 6, pos, 0xBB);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15C5_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INTRO, 6, pos, 0xBB);
         }
     }
     if (func_800BF8E4() && !func_80800FF8_chevilspirit(actor)) {
@@ -886,22 +886,22 @@ void func_80801F1C_chevilspirit(Actor *actor, s32 dialog_id, s32 arg)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x15C5:
+        case ASSET_15C5_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INTRO:
             func_80802090_chevilspirit(actor, D_80802350_chevilspirit);
             func_80102424(actor, 0xA);
             _subaddiefade_entrypoint_5(actor);
             break;
-        case 0x15CB:
+        case ASSET_15CB_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INSTRUCTIONS:
             func_80102424(actor, 8);
             _susubgame_entrypoint_4(actor, &state->unk40);
             func_800F82D4(character_getActiveIndex(), 0);
             _plcamera_entrypoint_8(character_getActiveIndex());
             flag_setValueTrue(FLAG_0CA_DIALOG_BOTTLES_REVENGE_INTRO);
             break;
-        case 0x15C6:
-        case 0x15C7:
-        case 0x15C8:
-        case 0x15C9:
+        case ASSET_15C6_DIALOG_EVIL_SPIRIT_IDLE_1:
+        case ASSET_15C7_DIALOG_EVIL_SPIRIT_IDLE_2:
+        case ASSET_15C8_DIALOG_EVIL_SPIRIT_IDLE_3:
+        case ASSET_15C9_DIALOG_EVIL_SPIRIT_IDLE_4:
             func_80102424(actor, 0xD);
             actor->unk58 = rand_fBounded(5.0f, 8.0f);
     }
@@ -912,7 +912,7 @@ void func_80802024_chevilspirit(Actor *actor, s32 dialog_id, s32 arg)
     EvilspiritMem *state;
 
     state = actor_getAdditionalMem(actor, 0);
-    if ((func_800C07F4() == 0) && (dialog_id == 0x15C5) && (arg == 1)) {
+    if ((func_800C07F4() == 0) && (dialog_id == ASSET_15C5_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INTRO) && (arg == 1)) {
         _susubgame_entrypoint_6(actor, &state->unk40, 5, 0x20, NULL);
     }
 }

@@ -20,16 +20,16 @@ void func_808007A4_chtrashcompactor(Actor* this);
 s32 func_808007DC_chtrashcompactor(Actor* this, s32 msg, s32 arg2);
 void func_8080081C_chtrashcompactor(Actor* this);
 
-ActorData D_808008D0_chtrashcompactor = {793, 948, 0x746, 1, NULL, func_808000BC_chtrashcompactor, func_80105834, actor_draw,
+ActorData D_808008D0_chtrashcompactor = {793, 948, ASSET_746_MODEL_GI_TRASH_COMPACTOR, 1, NULL, func_808000BC_chtrashcompactor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800030_chtrashcompactor,
     actor_new, {{-32760, 1042}}, func_80800684_chtrashcompactor, NULL};
-ActorData D_80800918_chtrashcompactor = {794, 949, 0x747, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800918_chtrashcompactor = {794, 949, ASSET_747_MODEL_GI_TRASH_COMPACTOR_PART, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32760, 2066}}, NULL,
     NULL};
-ActorData D_80800960_chtrashcompactor = {835, 950, 0x7B8, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800960_chtrashcompactor = {835, 950, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007A4_chtrashcompactor,
     actor_new, {{-32760, 11282}}, func_808007DC_chtrashcompactor, NULL};
-ActorData D_808009A8_chtrashcompactor = {172, 951, 0x7A3, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808009A8_chtrashcompactor = {172, 951, ASSET_7A3_MODEL_GI_TRASH_COMPACTOR_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_8080081C_chtrashcompactor,
     actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 f32 D_808009F0_chtrashcompactor[3] = {0.0f, 1e+03f, 0.0f};
@@ -87,7 +87,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
                 _capod_entrypoint_13(this->unk0, NULL, 8, 0x10);
                 event_sendToActorsOfType(0x3A7, 0xA, 1);
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(this->unk0, 0x1334, 0x44, this->position, 0xA3);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1334_DIALOG_MR_TANNOY_TRASH_COMPACTOR_INTRUDER, 0x44, this->position, 0xA3);
                 flag_setValueTrue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER);
                 func_80101FDC(this, 2);
                 this->unk58 = 8.0f;

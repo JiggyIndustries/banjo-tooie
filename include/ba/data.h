@@ -5,7 +5,7 @@
 #include "common.h"
 
 #include "core2/1E7BFA0.h"
-#include "ba/assets.h"
+#include "assets.h"
 #include "bs/state.h"
 #include "ba/statetimer.h"
 #include "core2/1E6F080.h"

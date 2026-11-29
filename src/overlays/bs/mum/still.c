@@ -74,10 +74,10 @@ void func_8080011C_bsmumstill(PlayerState *self, s32 arg1) {
     self->unk15C.word = arg1;
     switch (self->unk15C.word) {
         case 1:
-            baanim_playForDuration_onceSmooth(self, 0xB5, 6.03f);
+            baanim_playForDuration_onceSmooth(self, ASSET_B5_ANIM_BSMUMSTILL_IDLE, 6.03f);
             return;
         case 2:
-            baanim_playForDuration_onceSmooth(self, 0xB6, 2.05f);
+            baanim_playForDuration_onceSmooth(self, ASSET_B6_ANIM_BSMUMSTILL_IDLE_2, 2.05f);
             return;
         case 0:
             func_80090A2C(self);

@@ -62,7 +62,7 @@ void bsbreegullbash_entrypoint_0(PlayerState* self) {
 }
 
 void bsbreegullbash_entrypoint_1(PlayerState* self) {
-    baanim_playForDuration_onceSmooth(self, 0x20, 1.75f);
+    baanim_playForDuration_onceSmooth(self, ASSET_20_ANIM_BSBREEGULLBASH, 1.75f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     baphysics_set_target_yaw(self, yaw_getIdeal(self));
     func_8009E4AC(self);

@@ -116,7 +116,7 @@ void bskazmove_entrypoint_2(PlayerState *self) {
         animTimer = 0.0f;
     }
     anctrl_reset(animCtrl);
-    anctrl_setIndex(animCtrl, ASSET_A7_ANIM_BSKAZMOVE_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_A7_ANIM_BSKAZMOVE_WALK);
     anctrl_setDuration(animCtrl, 0.43);
     anctrl_setStart(animCtrl, animTimer);
     anctrl_setPlaybackType(animCtrl, 2);
@@ -199,19 +199,19 @@ void bskazmove_entrypoint_5(PlayerState *self, s32 arg1) {
     animTimer = baanim_getTimer(self);
     switch (arg1) {
         case 3:
-            animIndex = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_A6_ANIM_BSKAZMOVE_RUN;
             func_8008C9F0(self, 250.0f, 1200.0f, 0.54, 0.35f);
             break;
         case 4:
-            animIndex = ASSET_24F_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_24F_ANIM_BSKAZMOVE_CLAW_CLAMBER;
             func_8008C9F0(self, 250.0f, 800.0f, 0.8, 0.4f);
             break;
         case 5:
-            animIndex = ASSET_24D_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_24D_ANIM_BSKAZMOVE_SPRINGY_STEP;
             func_8008C9F0(self, 250.0f, 800.0f, 1.1, 0.7f);
             break;
         default:
-            animIndex = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_A6_ANIM_BSKAZMOVE_RUN;
             func_8008C9F0(self, 250.0f, 800.0f, 0.54, 0.35f);
             break;
     }

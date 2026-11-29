@@ -5,7 +5,7 @@ s16 D_8080010C_fxtwinkle[18] = {43, 179, 179, 22, 4100, 34, 102, 102, 7, 7, 39, 
 
 void fxtwinkle_entrypoint_0(f32 *arg0)
 {
-    fxtwinkle_entrypoint_1(arg0, ASSET_9E2_GOLD_SPARKLE);
+    fxtwinkle_entrypoint_1(arg0, ASSET_9E2_SPRITE_GOLD_SPARKLE);
 }
 
 void fxtwinkle_entrypoint_1(f32* arg0, AssetId arg1)

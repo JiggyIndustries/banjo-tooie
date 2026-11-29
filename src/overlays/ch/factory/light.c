@@ -47,7 +47,7 @@ void func_80800408_chfactorylight(Actor *actor);
 void func_8080000C_chfactorylight(Actor *actor);
 s32 chfactorylight_eventHandler(Actor *actor, s32 msg, s32 value);
 
-ActorData D_80800B90_chfactorylight = {675, 935, 0x743, 1, NULL, chfactorylight_update, func_80105834, func_808006B8_chfactorylight,
+ActorData D_80800B90_chfactorylight = {675, 935, ASSET_743_MODEL_GI_LIGHT, 1, NULL, chfactorylight_update, func_80105834, func_808006B8_chfactorylight,
     0, 0, 0.0f, 0, 0, {{0, 23552}}, func_80800408_chfactorylight, NULL, 0x1C, 0,
     func_8080000C_chfactorylight, actor_new, {{-32768, 9218}}, chfactorylight_eventHandler,
     NULL};

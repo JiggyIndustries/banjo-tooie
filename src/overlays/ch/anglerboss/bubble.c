@@ -10,11 +10,11 @@ void func_80800480_changlerbossbubble(Actor* this, GraphicsBuffers *arg1);
 void func_8080000C_changlerbossbubble(Actor* this);
 s32 changlerbossbubble_eventHandler(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_808005D0_changlerbossbubble = {681, 1120, 0x9CB, 1, NULL, changlerbossbubble_update, func_80105834, func_80800480_changlerbossbubble,
+ActorData D_808005D0_changlerbossbubble = {681, 1120, ASSET_9CB_SPRITE_REFRACTIVE_BUBBLE, 1, NULL, changlerbossbubble_update, func_80105834, func_80800480_changlerbossbubble,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossbubble,
     actor_new, {{0, 0}}, changlerbossbubble_eventHandler, NULL};
 s16 D_80800618_changlerbossbubble[40] = {
-    29, 2507, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 45, 100,
+    29, ASSET_9CB_SPRITE_REFRACTIVE_BUBBLE, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 45, 100,
     200, 43, 384, 640, 31, 20720, -256, 47, 64, 64, 0, 0, 25, 0, 51, 0
 };
 s16 D_80800668_changlerbossbubble[12] = {19, 1201, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0};

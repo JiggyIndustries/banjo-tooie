@@ -30,33 +30,33 @@ f32 D_80800730_chboggy[4] = {0.1883f, 0.2283f, 0.2683f, -1.0f};
 f32 D_80800740_chboggy[3] = {0.24f, 0.35f, -1.0f};
 f32 D_8080074C_chboggy[5] = {0.7199f, 0.7899f, 0.8499f, 0.8899f, -1.0f};
 f32 D_80800760_chboggy[4] = {0.35f, 0.47f, 0.53f, -1.0f};
-ActorAnimation D_80800770_chboggy[4] = {{0.0f, 0, 0}, {9.0f, 0x441, 1}, {9.0f, 0x442, 2}, {5.4f, 0x443, 1}};
+ActorAnimation D_80800770_chboggy[4] = {{0.0f, 0, 0}, {9.0f, ASSET_441_ANIM_BOGGY_IDLE, 1}, {9.0f, ASSET_442_ANIM_BOGGY_FED, 2}, {5.4f, ASSET_443_ANIM_BOGGY_FED_IDLE, 1}};
 subaddiedialog_UnkStruct1 D_80800790_chboggy[7] = {
-    {1, 4799, 1, 0},
-    {1, 4800, 2, 0},
-    {512, 4828, 1, 0},
-    {512, 4800, 2, 0},
-    {0x400, 4829, 1, 0},
-    {0x400, 4830, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_12BF_DIALOG_BOGGY_MEET, 1, 0},
+    {1, ASSET_12C0_DIALOG_BOGGY_RETURN, 2, 0},
+    {512, ASSET_12DC_DIALOG_BOGGY_MEET_AS_BANJO, 1, 0},
+    {512, ASSET_12C0_DIALOG_BOGGY_RETURN, 2, 0},
+    {0x400, ASSET_12DD_DIALOG_BOGGY_MEET_AS_KAZOOIE, 1, 0},
+    {0x400, ASSET_12DE_DIALOG_BOGGY_RETURN_AS_KAZOOIE, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 subaddiedialog_UnkStruct1 D_808007C8_chboggy[7] = {
-    {1, 4801, 1, 0},
-    {1, 4802, 2, 0},
-    {512, 4801, 1, 0},
-    {512, 4802, 2, 0},
-    {0x400, 4801, 1, 0},
-    {0x400, 4802, 2, 0},
-    {0xFFFEDFFF, 4619, 3, 0},
+    {1, ASSET_12C1_DIALOG_BOGGY_FED, 1, 0},
+    {1, ASSET_12C2_DIALOG_BOGGY_FED_RETURN, 2, 0},
+    {512, ASSET_12C1_DIALOG_BOGGY_FED, 1, 0},
+    {512, ASSET_12C2_DIALOG_BOGGY_FED_RETURN, 2, 0},
+    {0x400, ASSET_12C1_DIALOG_BOGGY_FED, 1, 0},
+    {0x400, ASSET_12C2_DIALOG_BOGGY_FED_RETURN, 2, 0},
+    {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 subaddiedialog_UnkStruct2 D_80800800_chboggy = {FLAG_437_DIALOG_HFP_BOGGY, 0, 400, 71, 0, 12, 3, 100, 0};
 subaddiedialog_UnkStruct2 D_80800810_chboggy = {FLAG_439_DIALOG_HFP_BOGGY_FED, 0, 400, 71, 0, 12, 3, 100, 0};
 s16 D_80800820_chboggy[8] = {19, 1072, 10, 307, 22, 32700, 0, 0};
 s16 D_80800830_chboggy[8] = {774, 19, 1638, 23, 8000, 9000, 15, 0};
-ActorData D_80800840_chboggy = {889, 1189, 0x8F1, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
+ActorData D_80800840_chboggy = {889, 1189, ASSET_8F1_MODEL_BOGGY, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
     0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, actor_new,
     {{-32768, 13318}}, func_808000EC_chboggy, NULL};
-ActorData D_80800888_chboggy = {344, 1328, 0x5EE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800888_chboggy = {344, 1328, ASSET_5EE_MODEL_HFP_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_80800634_chboggy, actor_new, {{-32760,
     11266}}, NULL, NULL};
 

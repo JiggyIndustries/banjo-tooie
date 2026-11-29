@@ -3,7 +3,7 @@
 void func_80800000_chdummyjigsaw(Actor* arg0);
 s32 func_80800128_chdummyjigsaw(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800190_chdummyjigsaw = {303, 664, 0x610, 1, NULL, func_80800000_chdummyjigsaw, func_80105834, actor_draw,
+ActorData D_80800190_chdummyjigsaw = {303, 664, ASSET_610_MODEL_JIGGY, 1, NULL, func_80800000_chdummyjigsaw, func_80105834, actor_draw,
     0x9C4, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 16384}}, func_80800128_chdummyjigsaw, NULL};
 
@@ -19,7 +19,7 @@ void func_80800000_chdummyjigsaw(Actor* arg0)
                 func_80103DFC(arg0, position);
                 yaw = rand_fBounded(0.0f, 360.0f);
                 ml_translateAngleDist_3D(position, yaw, rand_fBounded(0.0f, 360.0f), 40.0f);
-                _fxtwinkle_entrypoint_2(position, ASSET_9E2_GOLD_SPARKLE);
+                _fxtwinkle_entrypoint_2(position, ASSET_9E2_SPRITE_GOLD_SPARKLE);
             }
         }
     }

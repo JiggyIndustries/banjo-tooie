@@ -33,25 +33,25 @@ s32 func_8080046C_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2);
 void func_80800630_chbottlesfamily(Actor* arg0);
 void func_80800600_chbottlesfamily(Actor* arg0);
 
-ActorAnimation D_80800D50_chbottlesfamily[6] = {{0.0f, 0, 0}, {9.1f, 0x445, 1}, {9.1f, 0x445, 1}, {0.0f, 0, 0}, {0.0f, 0, 0}, {9.1f, 0x445, 1}};
+ActorAnimation D_80800D50_chbottlesfamily[6] = {{0.0f, 0, 0}, {9.1f, ASSET_445_ANIM_MRS_BOTTLES_IDLE, 1}, {9.1f, ASSET_445_ANIM_MRS_BOTTLES_IDLE, 1}, {0.0f, 0, 0}, {0.0f, 0, 0}, {9.1f, ASSET_445_ANIM_MRS_BOTTLES_IDLE, 1}};
 ActorAnimation D_80800D80_chbottlesfamily[6] = {
     {0.0f, 0, 0},
-    {6.6f, 0x4B1, 0},
-    {6.6f, 0x4B1, 0},
-    {0.8f, 0x4B0, 0},
-    {0.8f, 0x4B0, 0},
-    {6.6f, 0x4B1, 0},
+    {6.6f, ASSET_4B1_ANIM_SPECCY_IDLE, 0},
+    {6.6f, ASSET_4B1_ANIM_SPECCY_IDLE, 0},
+    {0.8f, ASSET_4B0_ANIM_SPECCY_WALK, 0},
+    {0.8f, ASSET_4B0_ANIM_SPECCY_WALK, 0},
+    {6.6f, ASSET_4B1_ANIM_SPECCY_IDLE, 0},
 };
-ActorAnimation D_80800DB0_chbottlesfamily[6] = {{0.0f, 0, 0}, {6.6f, 0x4B7, 0}, {6.6f, 0x4B7, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {6.6f, 0x4B7, 0}};
-ActorData D_80800DE0_chbottlesfamily = {344, 1083, 0x90B, 1, D_80800D50_chbottlesfamily, func_80800080_chbottlesfamily,
+ActorAnimation D_80800DB0_chbottlesfamily[6] = {{0.0f, 0, 0}, {6.6f, ASSET_4B7_ANIM_GOGGLES_IDLE, 0}, {6.6f, ASSET_4B7_ANIM_GOGGLES_IDLE, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {6.6f, ASSET_4B7_ANIM_GOGGLES_IDLE, 0}};
+ActorData D_80800DE0_chbottlesfamily = {344, 1083, ASSET_90B_MODEL_MRS_BOTTLES, 1, D_80800D50_chbottlesfamily, func_80800080_chbottlesfamily,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800024_chbottlesfamily, actor_new, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
-ActorData D_80800E28_chbottlesfamily = {344, 1084, 0x919, 1, D_80800D80_chbottlesfamily, func_808001B0_chbottlesfamily,
+ActorData D_80800E28_chbottlesfamily = {344, 1084, ASSET_919_MODEL_SPECCY, 1, D_80800D80_chbottlesfamily, func_808001B0_chbottlesfamily,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{4, 289}}, func_8080086C_chbottlesfamily,
     NULL, 0x10, 0, func_80800124_chbottlesfamily, actor_new, {{-32768, 1042}},
     func_8080046C_chbottlesfamily, NULL};
-ActorData D_80800E70_chbottlesfamily = {344, 1085, 0x91A, 1, D_80800DB0_chbottlesfamily, func_80800630_chbottlesfamily,
+ActorData D_80800E70_chbottlesfamily = {344, 1085, ASSET_91A_MODEL_GOGGLES, 1, D_80800DB0_chbottlesfamily, func_80800630_chbottlesfamily,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800600_chbottlesfamily, actor_new, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
@@ -63,12 +63,12 @@ extern u16 D_80800F08_chbottlesfamily;
 
 s16 D_80800EB8_chbottlesfamily[10] = {19, 1345, 1, 300, 1000, 13, 243, 268, 0, 0};
 f32 D_80800ECC_chbottlesfamily[4] = {0.43f, 0.62f, 0.68f, -1.0f};
-subaddiedialog_UnkStruct0 D_80800EDC_chbottlesfamily = {FLAG_1A7_DIALOG_JV_MRS_BOTTLES, 350, 0x14FF, 0x1500, 513, 0x1208, 0, 175, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_80800EDC_chbottlesfamily = {FLAG_1A7_DIALOG_JV_MRS_BOTTLES, 350, ASSET_14FF_DIALOG_MRS_BOTTLES_MEET, ASSET_1500_DIALOG_MRS_BOTTLES_REPEAT, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 175, 0, 12, 6, 60, 2};
 s16 D_80800EF8_chbottlesfamily[6] = {19, 1317, 13, 217, 243, 0};
 // D_80800F08_chbottlesfamily is its unk4 (see undefined_syms.us.txt).
-subaddiedialog_UnkStruct0 D_80800F04_chbottlesfamily = {FLAG_1A8_DIALOG_JV_SPECCY, 350, 0x1501, 0x1502, 513, 0x1208, 0, 176, 0, 12, 2, 60, 2};
+subaddiedialog_UnkStruct0 D_80800F04_chbottlesfamily = {FLAG_1A8_DIALOG_JV_SPECCY, 350, ASSET_1501_DIALOG_SPECCY_FIRST_MEET, ASSET_1502_DIALOG_SPECCY_REPEAT, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 176, 0, 12, 2, 60, 2};
 s16 D_80800F20_chbottlesfamily[6] = {19, 1082, 13, 294, 320, 0};
-subaddiedialog_UnkStruct0 D_80800F2C_chbottlesfamily = {FLAG_1A9_DIALOG_JV_GOGGLES, 350, 0x1503, 0x1504, 513, 0x1208, 0, 177, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_80800F2C_chbottlesfamily = {FLAG_1A9_DIALOG_JV_GOGGLES, 350, ASSET_1503_DIALOG_GOGGLES_FIRST_MEET, ASSET_1504_DIALOG_GOGGLES_REPEAT, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 177, 0, 12, 6, 60, 2};
 s16 D_80800F48_chbottlesfamily[8] = {774, 19, 1661, 13, 243, 268, 17, 0};
 s16 D_80800F58_chbottlesfamily[8] = {19, 1482, 13, 243, 268, 22, 25000, 0};
 f32 D_80800F68_chbottlesfamily[4] = {0.82f, 0.87f, 0.9f, -1.0f};
@@ -284,13 +284,13 @@ void func_8080088C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 {
 	switch (arg1)
 	{
-	case 0x1503:
+	case ASSET_1503_DIALOG_GOGGLES_FIRST_MEET:
 		func_80800BC0_chbottlesfamily(arg0);
 		func_8009032C(ABILITY_2B_AMAZE_O_GAZE_GLASSES); //Give Amaze O Gaze
 		comusic_playTrack(0xEU);
 		break;
 
-	case 0x1501:
+	case ASSET_1501_DIALOG_SPECCY_FIRST_MEET:
 		func_80800BC0_chbottlesfamily(arg0);
 		_glcutDll_entrypoint_6(0x142U, 0x66U);
 		break;
@@ -318,7 +318,7 @@ void func_8080088C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_8080099C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if ((arg1 == 0x1501 || arg1 == 0x1539) && arg2 == 1 && !func_800C07F4()) {
+    if ((arg1 == ASSET_1501_DIALOG_SPECCY_FIRST_MEET || arg1 == ASSET_1539_DIALOG_SPECCY_FIRST_MEET_AFTER_KING) && arg2 == 1 && !func_800C07F4()) {
         func_80800CA4_chbottlesfamily(arg0, 4, 0x2020);
     }
 }

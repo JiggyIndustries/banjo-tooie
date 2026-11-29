@@ -16,27 +16,27 @@ void func_80800000_bsmumcast(PlayerState *self, s32 arg1) {
         case 0:
             break;
         case 1:
-            baanim_playForDuration_onceSmooth(self, 0xFC, 3.0f);
+            baanim_playForDuration_onceSmooth(self, ASSET_FC_ANIM_BSMUMCAST_ENTER, 3.0f);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
             func_8009BA9C(self, NULL);
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             break;
         case 2:
-            baanim_playForDuration_loopSmooth(self, 0x4A1, 1.71f);
+            baanim_playForDuration_loopSmooth(self, ASSET_4A1_ANIM_BSMUMCAST_HOLD, 1.71f);
             func_8009EAA0(1);
             comusic_playTrack(0x60);
             flag_setValueTrue(FLAG3_9DE_MUMBO_SPELL_CAST);
             break;
         case 3:
             flag_setValue(FLAG3_9DF_MUMBO_SPELL_DONE, FALSE);
-            baanim_playForDuration_onceSmooth(self, 0xFB, 3.0f);
+            baanim_playForDuration_onceSmooth(self, ASSET_FB_ANIM_BSMUMCAST_EXIT, 3.0f);
             func_8009DB04(self, 0x3FE, 1.0f, 0x7FFF);
             func_800FCAE0(0x60, 0, 0x708);
             func_800FCA90(0x60);
             func_8009EAA0(0);
             break;
         case 4:
-            baanim_playForDuration_onceStartingAt(self, 0xFC, 3.0f, 0.9999f);
+            baanim_playForDuration_onceStartingAt(self, ASSET_FC_ANIM_BSMUMCAST_ENTER, 3.0f, 0.9999f);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
             func_8009BA9C(self, NULL);
             baphysics_set_target_horizontal_velocity(self, 0.0f);

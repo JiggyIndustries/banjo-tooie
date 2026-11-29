@@ -21,14 +21,14 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2);
 
 ActorAnimation D_808012B0_chjinjo[10] = {
     {0.0f, 0, 0},
-    {1.5f, 45, 68},
-    {1.5f, 45, 66},
-    {1.5f, 47, 66},
-    {0.75f, 49, 66},
-    {1.5f, 45, 68},
-    {0.4f, 49, 65},
-    {1.75f, 31, 66},
-    {2.13333f, 36, 66},
+    {1.5f, ASSET_2D_ANIM_JINJO_IDLE, 68},
+    {1.5f, ASSET_2D_ANIM_JINJO_IDLE, 66},
+    {1.5f, ASSET_2F_ANIM_JINJO_HELP, 66},
+    {0.75f, ASSET_31_ANIM_JINJO_JUMP, 66},
+    {1.5f, ASSET_2D_ANIM_JINJO_IDLE, 68},
+    {0.4f, ASSET_31_ANIM_JINJO_JUMP, 65},
+    {1.75f, ASSET_1F_ANIM_JINJO_COLLECT, 66},
+    {2.13333f, ASSET_24_ANIM_JINJO_VANISH, 66},
     {0.0f, 0, 0},
 };
 JinjoLookup D_80801300_chjinjo[9] = {
@@ -42,12 +42,12 @@ s16 D_80801348_chjinjo[8] = {19, 1082, 10, 384, 22, 32767, 0, 0};
 s16 D_80801358_chjinjo[8] = {19, 1028, 10, 460, 22, 18000, 0, 0};
 s16 D_80801368_chjinjo[10] = {114, 21, 17, 116, 18, 112, 19, 20, 115, 0};
 s16 D_8080137C_chjinjo[10] = {774, 27, 19, 1040, 1, 500, 2000, 22, 10000, 0};
-u16 D_80801390_chjinjo[10] = {0x1525, 0x1526, 0x1527, 0x1528, 0x1529, 0x152A, 0x152B, 0x152C, 0x152D, 0};
-ActorData D_808013A4_chjinjo = {90, 500, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
+u16 D_80801390_chjinjo[10] = {ASSET_1525_DIALOG_JINJO_JV_FAMILY_COMPLETE_WHITE, ASSET_1526_DIALOG_JINJO_JV_FAMILY_COMPLETE_ORANGE, ASSET_1527_DIALOG_JINJO_JV_FAMILY_COMPLETE_YELLOW, ASSET_1528_DIALOG_JINJO_JV_FAMILY_COMPLETE_BROWN, ASSET_1529_DIALOG_JINJO_JV_FAMILY_COMPLETE_GREEN, ASSET_152A_DIALOG_JINJO_JV_FAMILY_COMPLETE_RED, ASSET_152B_DIALOG_JINJO_JV_FAMILY_COMPLETE_BLUE, ASSET_152C_DIALOG_JINJO_JV_FAMILY_COMPLETE_PURPLE, ASSET_152D_DIALOG_JINJO_JV_FAMILY_COMPLETE_BLACK, 0};
+ActorData D_808013A4_chjinjo = {90, 500, ASSET_643_MODEL_JINJO, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
     0x9C4, 0, 0.8f, 0, 0, {{128, 292}}, func_80800120_chjinjo, func_80108ED0, 0,
     0, func_80800000_chjinjo, actor_new, {{-31728, 24576}}, func_80800C10_chjinjo,
     NULL};
-ActorData D_808013EC_chjinjo = {884, 1167, 0x643, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
+ActorData D_808013EC_chjinjo = {884, 1167, ASSET_643_MODEL_JINJO, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
     0x9C4, 0, 0.8f, 0, 0, {{128, 288}}, NULL, NULL, 0, 0, func_80800000_chjinjo,
     actor_new, {{-31728, 25602}}, func_80800C10_chjinjo, NULL};
 
@@ -409,7 +409,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
                 actor_disableCollision(arg0);
                 if (flag_getAndSetValue(FLAG_035_DIALOG_JINJO, 1) == 0)
                 {
-                    gcdialog_showDialog(0xCDA, 0xC, NULL, NULL, _chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
+                    gcdialog_showDialog(ASSET_CDA_DIALOG_JINJO_MEET, 0xC, NULL, NULL, _chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
                 }
                 collectable_collectItem(arg0->unk6C_0, TYPE_0_JINJO);
                 func_800D24E8(sp40 + 0xE1, collectable_getNumJinjoCollectedColor(sp40), func_800D129C(sp40));
@@ -442,7 +442,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
         {
             var_v0 = func_800D0CC8(arg0->unk6C_0);
         }
-        func_80103140(arg0, 0x643U, var_v0 + 0xC31);
+        func_80103140(arg0, ASSET_643_MODEL_JINJO, var_v0 + 0xC31);
         break;
     default:
         return 0;

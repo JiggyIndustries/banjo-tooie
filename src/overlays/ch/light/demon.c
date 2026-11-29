@@ -12,8 +12,8 @@ void func_8080003C_chlightdemon(Actor* arg0);
 s32 func_80800060_chlightdemon(Actor* arg0, s32 arg1, s32 arg2);
 void func_808000D8_chlightdemon(Actor* arg0);
 
-ActorAnimation D_80800130_chlightdemon[2] = {{0.0f, 0, 0}, {0.6f, 275, 0}};
-ActorData D_80800140_chlightdemon = {414, 301, 0x6BE, 1, D_80800130_chlightdemon, func_80102EC0, func_8080000C_chlightdemon,
+ActorAnimation D_80800130_chlightdemon[2] = {{0.0f, 0, 0}, {0.6f, ASSET_113_ANIM_LIGHT_DEMON_MOVE, 0}};
+ActorData D_80800140_chlightdemon = {414, 301, ASSET_6BE_MODEL_WW_LIGHT_DEMON, 1, D_80800130_chlightdemon, func_80102EC0, func_8080000C_chlightdemon,
     actor_draw, 0, 0, 0.0f, 0, 0, {{2, 5376}}, NULL, NULL, 0, 0, func_8080003C_chlightdemon,
     actor_new, {{-32768, 1026}}, func_80800060_chlightdemon, NULL};
 s32 D_80800188_chlightdemon[3] = {0xFF, 0xFF, 0x40};

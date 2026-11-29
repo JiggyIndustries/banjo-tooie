@@ -2,21 +2,21 @@
 
 s16 D_808011F0_bsdronexform[22] = {41, 27, -50, -50, 21, 102, 204, 37, 7, 7, 39, 0, 300, 0, 300, 43, 166, 166, 22, 4096, 0, 0};
 s16 D_8080121C_bsdronexform[22] = {
-    272, 29, 2490, 21, 179, 204, 24, 0, 0, 3072, 3072, 34, 819, 819, 819, 819, 43, 204, 204, 282, 0,
+    272, 29, ASSET_9BA_SPRITE_PROP_UNKNOWN, 21, 179, 204, 24, 0, 0, 3072, 3072, 34, 819, 819, 819, 819, 43, 204, 204, 282, 0,
     0
 };
 s16 D_80801248_bsdronexform[22] = {
-    272, 29, 2488, 21, 25, 204, 24, 0, 0, 3840, 3840, 34, 768, 768, 768, 768, 43, 166, 166, 282, 0,
+    272, 29, ASSET_9B8_SPRITE_PROP_UNKNOWN, 21, 25, 204, 24, 0, 0, 3840, 3840, 34, 768, 768, 768, 768, 43, 166, 166, 282, 0,
     0
 };
 s16 D_80801274_bsdronexform[34] = {
-    4368, 29, 2530, 44, -150, 10, -150, 150, 50, 150, 27, -50, -50, 21, 0, 153, 34, 71, 81, 7, 7,
+    4368, 29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 44, -150, 10, -150, 150, 50, 150, 27, -50, -50, 21, 0, 153, 34, 71, 81, 7, 7,
     39, 0, 300, 0, 300, 43, 512, 512, 22, 4096, 2074, 0, 0
 };
 s16 D_808012B8_bsdronexform[12] = {44, -300, 150, -300, 300, 200, 300, 27, -150, -150, 1306, 0};
 s16 D_808012D0_bsdronexform[16] = {44, -100, 10, -100, 100, 15, 100, 27, -700, -700, 4, 102, 7, 3, 1050, 0};
 s16 D_808012F0_bsdronexform[34] = {
-    4368, 29, 2533, 44, -50, 60, -50, 50, 150, 50, 27, -50, -50, 21, 0, 153, 34, 71, 81, 7, 7, 39,
+    4368, 29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 44, -50, 60, -50, 50, 150, 50, 27, -50, -50, 21, 0, 153, 34, 71, 81, 7, 7, 39,
     0, 300, 0, 300, 43, 512, 512, 22, 4096, 2074, 0, 0
 };
 s16 D_80801334_bsdronexform[12] = {44, -400, 150, -400, 400, 200, 400, 27, -200, -200, 1306, 0};
@@ -77,9 +77,9 @@ void func_808002CC_bsdronexform(PlayerState* self)
 void func_80800304_bsdronexform(PlayerState* self)
 {
     self->dronexform->unk0 = func_800B53A4(0x32);
-    func_80800000_bsdronexform(self, self->dronexform->unk0, 0x6F7);
+    func_80800000_bsdronexform(self, self->dronexform->unk0, ASSET_6F7_SPRITE_TRANSFORMATION_PARTICLE_1);
     self->dronexform->unk4 = func_800B53A4(0x32);
-    func_80800000_bsdronexform(self, self->dronexform->unk4, 0x6F8);
+    func_80800000_bsdronexform(self, self->dronexform->unk4, ASSET_6F8_SPRITE_TRANSFORMATION_PARTICLE_2);
     self->dronexform->unk10 = 0.0f;
     self->dronexform->unk8 = 0.0f;
     self->dronexform->unkC = 1.0f;

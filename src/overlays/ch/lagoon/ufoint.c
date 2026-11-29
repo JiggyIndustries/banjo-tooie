@@ -72,23 +72,23 @@ ActorData D_80801948_chlagoonufoint = {344, 453, 0, 1, NULL, func_80800294_chlag
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800240_chlagoonufoint, NULL, 0x18, 0, func_808001A0_chlagoonufoint,
     actor_new, {{-32768, 1026}}, func_808005D0_chlagoonufoint, NULL};
 s16 D_80801990_chlagoonufoint[8] = {19, 1193, 30, 10, 256, 2, 0, 0};
-ActorAnimation D_808019A0_chlagoonufoint[4] = {{0.0f, 0, 0}, {10.05f, 380, 9}, {10.05f, 380, 9}, {2.83f, 379, 265}};
-ActorData D_808019C0_chlagoonufoint = {344, 451, 0x6CD, 1, D_808019A0_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+ActorAnimation D_808019A0_chlagoonufoint[4] = {{0.0f, 0, 0}, {10.05f, ASSET_17C_ANIM_UFO_ALIEN_1_IDLE, 9}, {10.05f, ASSET_17C_ANIM_UFO_ALIEN_1_IDLE, 9}, {2.83f, ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED, 265}};
+ActorData D_808019C0_chlagoonufoint = {344, 451, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_808019A0_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
     func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
-ActorAnimation D_80801A08_chlagoonufoint[4] = {{0.0f, 0, 0}, {5.08f, 378, 9}, {5.08f, 378, 9}, {2.37f, 369, 265}};
-ActorData D_80801A28_chlagoonufoint = {344, 454, 0x6CD, 1, D_80801A08_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+ActorAnimation D_80801A08_chlagoonufoint[4] = {{0.0f, 0, 0}, {5.08f, ASSET_17A_ANIM_UFO_ALIEN_2_IDLE, 9}, {5.08f, ASSET_17A_ANIM_UFO_ALIEN_2_IDLE, 9}, {2.37f, ASSET_171_ANIM_UFO_ALIEN_UNKNOWN, 265}};
+ActorData D_80801A28_chlagoonufoint = {344, 454, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_80801A08_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
     func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
-ActorAnimation D_80801A70_chlagoonufoint[4] = {{0.0f, 0, 0}, {7.5f, 377, 9}, {7.5f, 377, 9}, {7.5f, 371, 265}};
-ActorData D_80801A90_chlagoonufoint = {344, 455, 0x6CD, 1, D_80801A70_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+ActorAnimation D_80801A70_chlagoonufoint[4] = {{0.0f, 0, 0}, {7.5f, ASSET_179_ANIM_UFO_ALIEN_3_IDLE, 9}, {7.5f, ASSET_179_ANIM_UFO_ALIEN_3_IDLE, 9}, {7.5f, ASSET_173_ANIM_UFO_ALIEN_UNKNOWN, 265}};
+ActorData D_80801A90_chlagoonufoint = {344, 455, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_80801A70_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 4416}}, NULL, NULL, 4, 0,
     func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
-subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {FLAG3_9ED_DIALOG_JRL_UFO_FIRST_MEET, 300, 0xFF1, 0xFF2, 1, 0x106A, 0, 98, 0, 8, 6, 40, 2};
-subaddiedialog_UnkStruct0 D_80801AF4_chlagoonufoint = {0, 300, 0, 0x1069, 0xFFFFFFFF, 0, 0, 98, 0, 8, 6, 40, 2};
+subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {FLAG3_9ED_DIALOG_JRL_UFO_FIRST_MEET, 300, ASSET_FF1_DIALOG_UFO_FIRST_MEET, ASSET_FF2_DIALOG_UFO_REMINDER, 1, ASSET_106A_DIALOG_ALIEN_DAD_JRL_REFUSE, 0, 98, 0, 8, 6, 40, 2};
+subaddiedialog_UnkStruct0 D_80801AF4_chlagoonufoint = {0, 300, 0, ASSET_1069_DIALOG_ALIEN_DAD_JRL_EXIT_SHIP, 0xFFFFFFFF, 0, 0, 98, 0, 8, 6, 40, 2};
 s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, 0x50C, 0xA, 0x14C, 0x0};
 f32 D_80801B1C_chlagoonufoint[4] = {0.09f, 0.43f, 0.56f, -1.0f};
 f32 D_80801B2C_chlagoonufoint[3] = {0.4f, 0.6f, -1.0f};
@@ -96,7 +96,7 @@ f32 D_80801B38_chlagoonufoint[3] = {0.08f, 0.45f, -1.0f};
 s32 D_80801B44_chlagoonufoint[3] = {0, 255, 0};
 f32 D_80801B50_chlagoonufoint[2] = {300.0f, 400.0f};
 f32 D_80801B58_chlagoonufoint[4] = {270.0f, 150.0f, 180.0f, 180.0f};
-ActorData D_80801B68_chlagoonufoint = {459, 452, 0x6FB, 1, NULL, func_80800FD4_chlagoonufoint, func_80102EC0, func_8010A730,
+ActorData D_80801B68_chlagoonufoint = {459, 452, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800FD4_chlagoonufoint, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 4, 0, func_80800F48_chlagoonufoint,
     actor_new, {{-32768, 1024}}, func_8080135C_chlagoonufoint, NULL};
 s32 D_80801BB0_chlagoonufoint[3] = {0x64, 0x64, 0x64};
@@ -121,7 +121,7 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
             func_800CE88C(0, 0);
             coMusicPlayer_playMusic(0x10, 0x6D60);
             _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 8, 0x30, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xFF5, 8, actor->position, 0x62);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_FF5_DIALOG_UFO_COMPLETE, 8, actor->position, 0x62);
             flag_setValueTrue(FLAG3_9F0_JRL_UFO_COMPLETE);
             break;
         case 3:
@@ -132,7 +132,7 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
             LAGOONUFOINT_DATA(actor)->unk14 = -0.33333334f;
             if (!flag_getValue(FLAG3_9EF_UNKNOWN)) {
                 _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 4, 0x30, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xFF4, 8, actor->position, 0x62);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_FF4_DIALOG_UFO_LOSE, 8, actor->position, 0x62);
             }
             actor->unk58 = 3.0f;
     }
@@ -222,7 +222,7 @@ void func_808004D8_chlagoonufoint(Unk80132ED0 *ref, Unk80132ED0 *handle)
     if (controller->unk79_4 == 1) {
         if (!flag_getValue(FLAG3_9EE_DIALOG_JRL_UFO_FIRST_CRYSTAL_POWERED)) {
             _susubgame_entrypoint_6(controller, actor_getAdditionalMem(controller, 0), 0, 0x38, handle);
-            _subaddiedialog_entrypoint_11(controller->unk0, 0xFF3, 0, controller->position, 0x62);
+            _subaddiedialog_entrypoint_11(controller->unk0, ASSET_FF3_DIALOG_UFO_FIRST_CRYSTAL_POWERED, 0, controller->position, 0x62);
         } else {
             func_8080000C_chlagoonufoint(controller, 2);
         }
@@ -242,11 +242,11 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
             return 3;
         case 0x2E:
             switch (*(s16 *) &arg) {
-                case 0xFF4:
-                case 0xFF5:
+                case ASSET_FF4_DIALOG_UFO_LOSE:
+                case ASSET_FF5_DIALOG_UFO_COMPLETE:
                     _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
                     break;
-                case 0xFF3:
+                case ASSET_FF3_DIALOG_UFO_FIRST_CRYSTAL_POWERED:
                     flag_setValue(FLAG3_9EE_DIALOG_JRL_UFO_FIRST_CRYSTAL_POWERED, 1);
                     func_8080000C_chlagoonufoint(actor, 2);
                     _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));

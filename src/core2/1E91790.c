@@ -419,7 +419,7 @@ void func_800B956C(void)
 
 	if (D_80127128.unk0 != NULL && D_80127128.unk4 != 0) {
 		gfx = graphics_getGraphicsBuffer();
-		model = asset_load(0x9F4);
+		model = asset_load(ASSET_9F4_MODEL_WEATHER_UNKNOWN);
 		viewport_getPositionAndRotation(D_80127128.unk20, D_80127128.unk2C);
 		D_80127128.unk54 = (Gfx*)((u8*)model + model->unkC + 8);
 		vtx = (VertexList *) ((u8*)model + model->unk10);

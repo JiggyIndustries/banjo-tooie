@@ -115,11 +115,11 @@ s32 func_80801D94_chfactorytwinklies(Actor *actor, s32 event, s32 arg);
 Vec2f D_808021C0_chfactorytwinklies[5] = {{0.0f, 0.5f}, {0.25f, 0.0f}, {0.5f, 0.5f}, {0.75f, 1.0f}, {1.0f, 0.5f}};
 ActorAnimation D_808021E8_chfactorytwinklies[6] = {
     {0.0f, 0, 0},
-    {0.54f, 864, 0},
-    {0.54f, 864, 0},
-    {0.54f, 864, 0},
-    {0.54f, 864, 0},
-    {0.54f, 864, 0},
+    {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0},
+    {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0},
+    {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0},
+    {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0},
+    {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0},
 };
 ActorData D_80802218_chfactorytwinklies = {344, 1090, 0, 1, NULL, func_808001A0_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080064C_chfactorytwinklies, NULL, 0xC4, 0,
@@ -132,15 +132,15 @@ ActorData D_80802260_chfactorytwinklies = {344, 1101, 0, 1, NULL, func_80800E9C_
 ActorData D_808022A8_chfactorytwinklies = {344, 1094, 0, 1, NULL, func_808014B0_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080145C_chfactorytwinklies,
     actor_new, {{-32768, 1026}}, func_80801608_chfactorytwinklies, NULL};
-ActorData D_808022F0_chfactorytwinklies = {427, 1091, 0x7C5, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+ActorData D_808022F0_chfactorytwinklies = {427, 1091, ASSET_7C5_MODEL_TWINKLY_BLUE, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
     func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
-ActorData D_80802338_chfactorytwinklies = {427, 1092, 0x7C6, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+ActorData D_80802338_chfactorytwinklies = {427, 1092, ASSET_7C6_MODEL_TWINKLY_GREEN, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
     func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
-ActorData D_80802380_chfactorytwinklies = {427, 1093, 0x7C7, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+ActorData D_80802380_chfactorytwinklies = {427, 1093, ASSET_7C7_MODEL_TWINKLY_RED, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
     func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
@@ -153,7 +153,7 @@ s16 D_8080243C_chfactorytwinklies[22] = {
     22, 4608, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
 };
 s16 D_80802468_chfactorytwinklies[8] = {19, 1276, 2, 24, 13, 243, 268, 0};
-s16 D_80802478_chfactorytwinklies[4] = {0x9E0, 0x9E8, 0x9E4, 0x0};
+s16 D_80802478_chfactorytwinklies[4] = {ASSET_9E0_SPRITE_BLUE_SPARKLE, ASSET_9E8_SPRITE_DARK_GREEN_SPARKLE, ASSET_9E4_SPRITE_RED_SPARKLE, 0x0};
 
 ActorData* chfactorytwinklies_entrypoint_0(void)
 {
@@ -263,7 +263,7 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
         case 7:
             if (collectable_isCollected(JIGGY_3B_GI_PACKING_ROOM, TYPE_1_JIGGY)) {
                 func_800F8300(character_getActiveIndex(), 2, 0);
-                state->unkA4 = 0xCEB;
+                state->unkA4 = ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN;
                 state->unkA8 = 0x46;
                 func_80101FDC(actor, 4);
             }
@@ -301,7 +301,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             }
             _chmrtannoy_entrypoint_0();
             _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, actor->position, 0xA3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, actor->position, 0xA3);
             func_800F82D4(character_getActiveIndex(), 2);
             return 1;
         case 0x57:
@@ -309,7 +309,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
                                            (arg & 0xFFFF0000) >> 16);
         case 0x32:
             _chmrtannoy_entrypoint_0();
-            _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? 0x1385 : 0x1344, 0x46,
+            _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? ASSET_1385_DIALOG_MR_TANNOY_TWINKLIES_PACKING_REPLAY_INTRO : ASSET_1344_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INTRO, 0x46,
                                           actor->position, 0xA3);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
@@ -354,23 +354,23 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x1344:
-        case 0x1385:
+        case ASSET_1344_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INTRO:
+        case ASSET_1385_DIALOG_MR_TANNOY_TWINKLIES_PACKING_REPLAY_INTRO:
             if (choice > 0) {
                 _susubgame_entrypoint_6(actor, &state->unkAC, 6, 0x20, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1345, 0x44, 0, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1345_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INSTRUCTIONS, 0x44, 0, 0xA3);
                 actor_queueSpawnCall(actor, 0);
             } else {
                 _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xA3);
             }
             _gcfrontend_entrypoint_9(0x6D);
             return;
-        case 0x1345:
+        case ASSET_1345_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INSTRUCTIONS:
             _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xA3);
             return;
-        case 0xCEB:
+        case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             func_800F82D4(character_getActiveIndex(), 0);
             func_80101FDC(actor, 6);
             if (game_isReplayMinigame() != 0) {
@@ -392,19 +392,19 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
             }
             _susubgame_entrypoint_4(actor, &state->unkAC);
             return;
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             _susubgame_entrypoint_4(actor, &state->unkAC);
             func_808006C0_chfactorytwinklies(actor);
             return;
-        case 0x1346:
+        case ASSET_1346_DIALOG_MR_TANNOY_TWINKLIES_PACKING_WIN:
             _susubgame_entrypoint_6(actor, &state->unkAC, 0x15, 0x10, 0);
             collectable_spawnItem(JIGGY_3B_GI_PACKING_ROOM, TYPE_1_JIGGY, 0, 1, 0);
             return;
-        case 0x1347:
-        case 0x1374:
-        case 0x1375:
-        case 0x1376:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x46, 0, 0xA3);
+        case ASSET_1347_DIALOG_MR_TANNOY_TWINKLIES_PACKING_NEW_RECORD:
+        case ASSET_1374_DIALOG_MR_TANNOY_TWINKLIES_PACKING_LOSE:
+        case ASSET_1375_DIALOG_MR_TANNOY_TWINKLIES_PACKING_RECORD_NOT_BEATEN:
+        case ASSET_1376_DIALOG_MR_TANNOY_TWINKLIES_PACKING_RECORD_EQUALED:
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0xA3);
     }
 }
 
@@ -413,12 +413,12 @@ s32 func_808009EC_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 unused)
     FactoryTwinkliesMem *scores;
     scores = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
-        case 0x1347:
+        case ASSET_1347_DIALOG_MR_TANNOY_TWINKLIES_PACKING_NEW_RECORD:
             return scores->total[character_getActiveIndex()];
-        case 0x1345:
+        case ASSET_1345_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INSTRUCTIONS:
             return 0x28;
-        case 0x1375:
-        case 0x1385:
+        case ASSET_1375_DIALOG_MR_TANNOY_TWINKLIES_PACKING_RECORD_NOT_BEATEN:
+        case ASSET_1385_DIALOG_MR_TANNOY_TWINKLIES_PACKING_REPLAY_INTRO:
             return minigameRecords_get(RECORD_83_TWINKLIES_PACKING_SCORE);
     }
     return 0;
@@ -476,20 +476,20 @@ s32 func_80800B80_chfactorytwinklies(Actor *actor, s32 *dialog_arg)
     comusic_playTrack((won_jiggy || beat_record) ? 0x16 : 0x17);
     *dialog_arg = 6;
     if (won_jiggy) {
-        dialog_id = 0x1346;
+        dialog_id = ASSET_1346_DIALOG_MR_TANNOY_TWINKLIES_PACKING_WIN;
     } else if (beat_record) {
-        dialog_id = 0x1347;
+        dialog_id = ASSET_1347_DIALOG_MR_TANNOY_TWINKLIES_PACKING_NEW_RECORD;
     } else if (!game_isReplayMinigame()) {
         if (has_jiggy) {
             if (record_result == 0)
-                dialog_id = 0x1376;
+                dialog_id = ASSET_1376_DIALOG_MR_TANNOY_TWINKLIES_PACKING_RECORD_EQUALED;
             else
-                dialog_id = 0x1375;
+                dialog_id = ASSET_1375_DIALOG_MR_TANNOY_TWINKLIES_PACKING_RECORD_NOT_BEATEN;
         } else {
-            dialog_id = 0x1374;
+            dialog_id = ASSET_1374_DIALOG_MR_TANNOY_TWINKLIES_PACKING_LOSE;
         }
     } else {
-        dialog_id = 0xCEB;
+        dialog_id = ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN;
         *dialog_arg = 0x46;
     }
     return dialog_id;
@@ -539,7 +539,7 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
         case 1:
             if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xA3);
                 func_80101FDC(actor, 2);
             }
             break;
@@ -597,13 +597,13 @@ s32 func_8080105C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
 void func_80801108_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
 {
     switch (dialog_id) {
-        case 0xCEC:
+        case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
             func_808006C0_chfactorytwinklies(actor);
             break;
 
-        case 0x1348:
+        case ASSET_1348_DIALOG_MR_TANNOY_TWINKLIES_PACKING_MULTIPLAYER_WINNER:
 
-        case 0x1349:
+        case ASSET_1349_DIALOG_MR_TANNOY_TWINKLIES_PACKING_MULTIPLAYER_DRAW:
 
             _subaddiemulti_entrypoint_2();
             func_80101FDC(actor, 6);
@@ -613,7 +613,7 @@ void func_80801108_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
 
 int func_80801174_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
 {
-    if (dialog_id == 0x1348) {
+    if (dialog_id == ASSET_1348_DIALOG_MR_TANNOY_TWINKLIES_PACKING_MULTIPLAYER_WINNER) {
         return ((FactoryTwinkliesMem *) actor_getAdditionalMem(actor, 0))->unkA0 + 1;
     }
     return 0;
@@ -656,9 +656,9 @@ void func_808011B0_chfactorytwinklies(Actor *actor)
         for (j = 0; state->total[j] != sorted[0]; j++) {
         }
         state->unkA0 = j;
-        dialog_id = 0x1348;
+        dialog_id = ASSET_1348_DIALOG_MR_TANNOY_TWINKLIES_PACKING_MULTIPLAYER_WINNER;
     } else {
-        dialog_id = 0x1349;
+        dialog_id = ASSET_1349_DIALOG_MR_TANNOY_TWINKLIES_PACKING_MULTIPLAYER_DRAW;
     }
     _subaddiemulti_entrypoint_1(0, 0);
     func_80101FDC(actor, 5);

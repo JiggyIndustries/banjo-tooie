@@ -92,7 +92,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg);
 
 Vec3f D_808024F0_chpotogoldgame = {0.0f, 1075.0f, -2.7e+03f};
 s16 D_808024FC_chpotogoldgame[34] = {
-    29, 2530, 27, -600, -800, 45, 200, 300, 14, 10, 40, 34, 38, 76, 25, 25, 21, 25, 230, 43, 256,
+    29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -600, -800, 45, 200, 300, 14, 10, 40, 34, 38, 76, 25, 25, 21, 25, 230, 43, 256,
     384, 47, 102, 92, 81, 25, 20, 30, 192, 49, -50, -100, 0
 };
 PotGoldVector D_80802540_chpotogoldgame = {{80, 80, 80}};
@@ -231,13 +231,13 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
 
         case 5:
             if (minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE) == 0x64) {
-                intro_dialog = 0x1425;
+                intro_dialog = ASSET_1425_DIALOG_POT_O_GOLD_INTRO_TIME_RECORD;
             } else if (collectable_isSpawned(JIGGY_49_CCL_POT_O_GOLD, TYPE_1_JIGGY) != 0) {
-                intro_dialog = 0x13D1;
+                intro_dialog = ASSET_13D1_DIALOG_GRUNTY_POT_O_GOLD_RETRY_ALL_100;
             } else if (collectable_isSpawned(CHEATO_PAGE_17_CCL_POT_O_GOLD, TYPE_4_CHEATO) != 0) {
-                intro_dialog = 0x13D0;
+                intro_dialog = ASSET_13D0_DIALOG_GRUNTY_POT_O_GOLD_RETRY_FIRST_PRIZE;
             } else {
-                intro_dialog = (flag_getValue(FLAG_1E2_DIALOG_CCL_POT_O_GOLD_INSTRUCTIONS) != 0) ? 0x13CF : 0x13CD;
+                intro_dialog = (flag_getValue(FLAG_1E2_DIALOG_CCL_POT_O_GOLD_INSTRUCTIONS) != 0) ? ASSET_13CF_DIALOG_GRUNTY_POT_O_GOLD_RETRY : ASSET_13CD_DIALOG_GRUNTY_POT_O_GOLD_INSTRUCTIONS;
             }
             func_800F8294(character_getActiveIndex(), actor->position);
             func_8080219C_chpotogoldgame(actor, intro_dialog, 0x4E);
@@ -248,7 +248,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
             break;
 
         case 6:
-            func_8080219C_chpotogoldgame(actor, 0xCEC, 0xE);
+            func_8080219C_chpotogoldgame(actor, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 0xE);
             func_800CE8D8(0, 45.0f, 45);
             func_800CE928(0, _chpotogoldgame_entrypoint_0, actor->unk0);
             _gcfrontend_entrypoint_9(0x71);
@@ -278,54 +278,54 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
             if (minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE) == 0x64) {
                 if (cells < 0x64) {
                     comusic_playTrack(0x17);
-                    end_dialog = 0x141E;
+                    end_dialog = ASSET_141E_DIALOG_POT_O_GOLD_TIME_RECORD_NOT_ALL_HIT;
                 } else if (POTOGOLDGAME_DATA(actor)->unk8 < minigameRecords_get(RECORD_89_POT_O_GOLD_TIME)) {
                     comusic_playTrack(0x16);
-                    end_dialog = 0x1421;
+                    end_dialog = ASSET_1421_DIALOG_POT_O_GOLD_NEW_TIME_RECORD;
                 } else if (minigameRecords_get(RECORD_89_POT_O_GOLD_TIME) == POTOGOLDGAME_DATA(actor)->unk8) {
                     comusic_playTrack(0x17);
-                    end_dialog = 0x1420;
+                    end_dialog = ASSET_1420_DIALOG_POT_O_GOLD_TIME_RECORD_EQUALED;
                 } else {
                     comusic_playTrack(0x17);
-                    end_dialog = 0x141F;
+                    end_dialog = ASSET_141F_DIALOG_POT_O_GOLD_TIME_RECORD_NOT_BEATEN;
                 }
             } else if (collectable_isSpawned(JIGGY_49_CCL_POT_O_GOLD, TYPE_1_JIGGY) != 0) {
                 if (minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE) == cells) {
                     comusic_playTrack(0x17);
-                    end_dialog = 0x13D9;
+                    end_dialog = ASSET_13D9_DIALOG_GRUNTY_POT_O_GOLD_RECORD_EQUALED;
                 } else if (cells < minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE)) {
                     comusic_playTrack(0x17);
-                    end_dialog = 0x13D7;
+                    end_dialog = ASSET_13D7_DIALOG_GRUNTY_POT_O_GOLD_RECORD_NOT_BEATEN;
                 } else if (cells == 0x64) {
                     comusic_playTrack(0x16);
-                    end_dialog = 0x1422;
+                    end_dialog = ASSET_1422_DIALOG_POT_O_GOLD_ALL_100_HIT;
                 } else {
                     comusic_playTrack(0x16);
-                    end_dialog = 0x13D8;
+                    end_dialog = ASSET_13D8_DIALOG_GRUNTY_POT_O_GOLD_NEW_RECORD;
                 }
             } else if (collectable_isSpawned(CHEATO_PAGE_17_CCL_POT_O_GOLD, TYPE_4_CHEATO) != 0) {
                 if (cells < 0x5A) {
                     comusic_playTrack(0x17);
-                    end_dialog = 0x13D5;
+                    end_dialog = ASSET_13D5_DIALOG_GRUNTY_POT_O_GOLD_LOSE_FIRST_PRIZE;
                 } else if (cells == 0x64) {
                     comusic_playTrack(0x16);
-                    end_dialog = 0x1423;
+                    end_dialog = ASSET_1423_DIALOG_POT_O_GOLD_ALL_100_HIT_WIN_FIRST_PRIZE;
                 } else {
                     comusic_playTrack(0x16);
-                    end_dialog = 0x13D6;
+                    end_dialog = ASSET_13D6_DIALOG_GRUNTY_POT_O_GOLD_WIN_FIRST_PRIZE;
                 }
             } else if (cells < 0x4B) {
                 comusic_playTrack(0x17);
-                end_dialog = 0x13D2;
+                end_dialog = ASSET_13D2_DIALOG_GRUNTY_POT_O_GOLD_LOSE;
             } else if (cells < 0x5A) {
                 comusic_playTrack(0x16);
-                end_dialog = 0x13D3;
+                end_dialog = ASSET_13D3_DIALOG_GRUNTY_POT_O_GOLD_WIN_SECOND_PRIZE;
             } else if (cells == 0x64) {
                 comusic_playTrack(0x16);
-                end_dialog = 0x1424;
+                end_dialog = ASSET_1424_DIALOG_POT_O_GOLD_ALL_100_HIT_WIN_BOTH_PRIZES;
             } else {
                 comusic_playTrack(0x16);
-                end_dialog = 0x13D4;
+                end_dialog = ASSET_13D4_DIALOG_GRUNTY_POT_O_GOLD_WIN_BOTH_PRIZES;
             }
             func_8080219C_chpotogoldgame(actor, end_dialog, 0xE);
             func_800F7C0C(character_getActiveIndex(), 0x5F, 0.0f);
@@ -346,7 +346,7 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
 
         case 12:
             if (character_includedInTransformMask(character_getActiveIndex(), 0x10220) == 0) {
-                func_8080219C_chpotogoldgame(actor, 0x141D, 0xE);
+                func_8080219C_chpotogoldgame(actor, ASSET_141D_DIALOG_POT_O_GOLD_REFUSE, 0xE);
             }
             break;
 
@@ -358,9 +358,9 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
         case 13:
             func_800F8294(character_getActiveIndex(), actor->position);
             if (minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE) == 0x64) {
-                func_8080219C_chpotogoldgame(actor, 0x1439, 0xE);
+                func_8080219C_chpotogoldgame(actor, ASSET_1439_DIALOG_POT_O_GOLD_REPLAY_INTRO_TIME_RECORD, 0xE);
             } else {
-                func_8080219C_chpotogoldgame(actor, 0x1438, 0xE);
+                func_8080219C_chpotogoldgame(actor, ASSET_1438_DIALOG_POT_O_GOLD_REPLAY_INTRO, 0xE);
             }
             break;
 
@@ -369,29 +369,29 @@ void func_80800434_chpotogoldgame(Actor *actor, s32 state)
             if (minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE) == 0x64) {
                 if (replay_cells < 0x64) {
                     comusic_playTrack(0x17);
-                    replay_dialog = 0x143A;
+                    replay_dialog = ASSET_143A_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_NOT_ALL_HIT;
                 } else if (POTOGOLDGAME_DATA(actor)->unk8 < minigameRecords_get(RECORD_89_POT_O_GOLD_TIME)) {
                     comusic_playTrack(0x16);
-                    replay_dialog = 0x143D;
+                    replay_dialog = ASSET_143D_DIALOG_POT_O_GOLD_REPLAY_NEW_TIME_RECORD;
                 } else if (minigameRecords_get(RECORD_89_POT_O_GOLD_TIME) == POTOGOLDGAME_DATA(actor)->unk8) {
                     comusic_playTrack(0x17);
-                    replay_dialog = 0x143C;
+                    replay_dialog = ASSET_143C_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_EQUALED;
                 } else {
                     comusic_playTrack(0x17);
-                    replay_dialog = 0x143B;
+                    replay_dialog = ASSET_143B_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_NOT_BEATEN;
                 }
             } else if (minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE) == replay_cells) {
                 comusic_playTrack(0x17);
-                replay_dialog = 0x1440;
+                replay_dialog = ASSET_1440_DIALOG_POT_O_GOLD_REPLAY_HIGH_SCORE_EQUALED;
             } else if (replay_cells < minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE)) {
                 comusic_playTrack(0x17);
-                replay_dialog = 0x143F;
+                replay_dialog = ASSET_143F_DIALOG_POT_O_GOLD_REPLAY_HIGH_SCORE_NOT_BEATEN;
             } else if (replay_cells == 0x64) {
                 comusic_playTrack(0x16);
-                replay_dialog = 0x143E;
+                replay_dialog = ASSET_143E_DIALOG_POT_O_GOLD_REPLAY_ALL_100_HIT;
             } else {
                 comusic_playTrack(0x16);
-                replay_dialog = 0x1441;
+                replay_dialog = ASSET_1441_DIALOG_POT_O_GOLD_REPLAY_NEW_HIGH_SCORE;
             }
             func_8080219C_chpotogoldgame(actor, replay_dialog, 0xE);
             func_800FDC28(0);
@@ -430,40 +430,40 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
             code = args[0];
 
             switch (code) {
-                case 0x141F:
-                case 0x1420:
-                case 0x1421:
+                case ASSET_141F_DIALOG_POT_O_GOLD_TIME_RECORD_NOT_BEATEN:
+                case ASSET_1420_DIALOG_POT_O_GOLD_TIME_RECORD_EQUALED:
+                case ASSET_1421_DIALOG_POT_O_GOLD_NEW_TIME_RECORD:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_89_POT_O_GOLD_TIME);
                     }
                     return POTOGOLDGAME_DATA(actor)->unk8;
 
-                case 0x1422:
-                case 0x1423:
-                case 0x1424:
+                case ASSET_1422_DIALOG_POT_O_GOLD_ALL_100_HIT:
+                case ASSET_1423_DIALOG_POT_O_GOLD_ALL_100_HIT_WIN_FIRST_PRIZE:
+                case ASSET_1424_DIALOG_POT_O_GOLD_ALL_100_HIT_WIN_BOTH_PRIZES:
                     return POTOGOLDGAME_DATA(actor)->unk8;
 
-                case 0x1425:
+                case ASSET_1425_DIALOG_POT_O_GOLD_INTRO_TIME_RECORD:
                     return minigameRecords_get(RECORD_89_POT_O_GOLD_TIME);
 
-                case 0x13D2:
-                case 0x13D3:
-                case 0x13D4:
-                case 0x13D5:
-                case 0x13D6:
-                case 0x13D9:
-                case 0x141E:
+                case ASSET_13D2_DIALOG_GRUNTY_POT_O_GOLD_LOSE:
+                case ASSET_13D3_DIALOG_GRUNTY_POT_O_GOLD_WIN_SECOND_PRIZE:
+                case ASSET_13D4_DIALOG_GRUNTY_POT_O_GOLD_WIN_BOTH_PRIZES:
+                case ASSET_13D5_DIALOG_GRUNTY_POT_O_GOLD_LOSE_FIRST_PRIZE:
+                case ASSET_13D6_DIALOG_GRUNTY_POT_O_GOLD_WIN_FIRST_PRIZE:
+                case ASSET_13D9_DIALOG_GRUNTY_POT_O_GOLD_RECORD_EQUALED:
+                case ASSET_141E_DIALOG_POT_O_GOLD_TIME_RECORD_NOT_ALL_HIT:
                     return func_8080206C_chpotogoldgame(actor);
 
-                case 0x13D7:
-                case 0x13D8:
+                case ASSET_13D7_DIALOG_GRUNTY_POT_O_GOLD_RECORD_NOT_BEATEN:
+                case ASSET_13D8_DIALOG_GRUNTY_POT_O_GOLD_NEW_RECORD:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE);
                     }
                     return func_8080206C_chpotogoldgame(actor);
 
-                case 0x13CD:
-                case 0x13CF:
+                case ASSET_13CD_DIALOG_GRUNTY_POT_O_GOLD_INSTRUCTIONS:
+                case ASSET_13CF_DIALOG_GRUNTY_POT_O_GOLD_RETRY:
                     value = args[1];
 
                     switch (value) {
@@ -474,58 +474,58 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
                     }
                     return 0x4B;
 
-                case 0x13D0:
+                case ASSET_13D0_DIALOG_GRUNTY_POT_O_GOLD_RETRY_FIRST_PRIZE:
                     if (args[1] != 0) {
                         return 0x2D;
                     }
                     return 0x5A;
 
-                case 0x13D1:
+                case ASSET_13D1_DIALOG_GRUNTY_POT_O_GOLD_RETRY_ALL_100:
                     return minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE);
 
-                case 0x1438:
+                case ASSET_1438_DIALOG_POT_O_GOLD_REPLAY_INTRO:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE);
                     }
                     return 0x2D;
 
-                case 0x1439:
+                case ASSET_1439_DIALOG_POT_O_GOLD_REPLAY_INTRO_TIME_RECORD:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_89_POT_O_GOLD_TIME);
                     }
                     return 0x2D;
 
-                case 0x143A:
+                case ASSET_143A_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_NOT_ALL_HIT:
                     return func_8080206C_chpotogoldgame(actor);
 
-                case 0x143D:
+                case ASSET_143D_DIALOG_POT_O_GOLD_REPLAY_NEW_TIME_RECORD:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_89_POT_O_GOLD_TIME);
                     }
                     return POTOGOLDGAME_DATA(actor)->unk8;
 
-                case 0x143C:
+                case ASSET_143C_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_EQUALED:
                     return POTOGOLDGAME_DATA(actor)->unk8;
 
-                case 0x143B:
+                case ASSET_143B_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_NOT_BEATEN:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_89_POT_O_GOLD_TIME);
                     }
                     return POTOGOLDGAME_DATA(actor)->unk8;
 
-                case 0x1440:
+                case ASSET_1440_DIALOG_POT_O_GOLD_REPLAY_HIGH_SCORE_EQUALED:
                     return func_8080206C_chpotogoldgame(actor);
 
-                case 0x143F:
+                case ASSET_143F_DIALOG_POT_O_GOLD_REPLAY_HIGH_SCORE_NOT_BEATEN:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE);
                     }
                     return func_8080206C_chpotogoldgame(actor);
 
-                case 0x143E:
+                case ASSET_143E_DIALOG_POT_O_GOLD_REPLAY_ALL_100_HIT:
                     return POTOGOLDGAME_DATA(actor)->unk8;
 
-                case 0x1441:
+                case ASSET_1441_DIALOG_POT_O_GOLD_REPLAY_NEW_HIGH_SCORE:
                     if (args[1] != 0) {
                         return minigameRecords_get(RECORD_84_POT_O_GOLD_SCORE);
                     }
@@ -539,15 +539,15 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
             code = args[0];
 
             switch (code) {
-                case 0xCEC:
+                case ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN:
                     func_80800434_chpotogoldgame(actor, 7);
                     return 1;
 
-                case 0x13CD:
-                case 0x13CF:
-                case 0x13D0:
-                case 0x13D1:
-                case 0x1425:
+                case ASSET_13CD_DIALOG_GRUNTY_POT_O_GOLD_INSTRUCTIONS:
+                case ASSET_13CF_DIALOG_GRUNTY_POT_O_GOLD_RETRY:
+                case ASSET_13D0_DIALOG_GRUNTY_POT_O_GOLD_RETRY_FIRST_PRIZE:
+                case ASSET_13D1_DIALOG_GRUNTY_POT_O_GOLD_RETRY_ALL_100:
+                case ASSET_1425_DIALOG_POT_O_GOLD_INTRO_TIME_RECORD:
                     if (args[1] != 0) {
                         func_80800434_chpotogoldgame(actor, 6);
                     } else {
@@ -555,61 +555,61 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
                     }
                     return 1;
 
-                case 0x13D3:
+                case ASSET_13D3_DIALOG_GRUNTY_POT_O_GOLD_WIN_SECOND_PRIZE:
                     func_808010A0_chpotogoldgame(actor);
                     func_80800434_chpotogoldgame(actor, 9);
                     return 1;
 
-                case 0x13D6:
-                case 0x1423:
+                case ASSET_13D6_DIALOG_GRUNTY_POT_O_GOLD_WIN_FIRST_PRIZE:
+                case ASSET_1423_DIALOG_POT_O_GOLD_ALL_100_HIT_WIN_FIRST_PRIZE:
                     func_808010A0_chpotogoldgame(actor);
                     func_80800434_chpotogoldgame(actor, 0xA);
                     return 1;
 
-                case 0x13D4:
-                case 0x1424:
+                case ASSET_13D4_DIALOG_GRUNTY_POT_O_GOLD_WIN_BOTH_PRIZES:
+                case ASSET_1424_DIALOG_POT_O_GOLD_ALL_100_HIT_WIN_BOTH_PRIZES:
                     func_808010A0_chpotogoldgame(actor);
                     func_80800434_chpotogoldgame(actor, 0xB);
                     return 1;
 
-                case 0x13D2:
-                case 0x13D5:
-                case 0x13D7:
-                case 0x13D8:
-                case 0x13D9:
-                case 0x141E:
-                case 0x141F:
-                case 0x1420:
-                case 0x1421:
-                case 0x1422:
+                case ASSET_13D2_DIALOG_GRUNTY_POT_O_GOLD_LOSE:
+                case ASSET_13D5_DIALOG_GRUNTY_POT_O_GOLD_LOSE_FIRST_PRIZE:
+                case ASSET_13D7_DIALOG_GRUNTY_POT_O_GOLD_RECORD_NOT_BEATEN:
+                case ASSET_13D8_DIALOG_GRUNTY_POT_O_GOLD_NEW_RECORD:
+                case ASSET_13D9_DIALOG_GRUNTY_POT_O_GOLD_RECORD_EQUALED:
+                case ASSET_141E_DIALOG_POT_O_GOLD_TIME_RECORD_NOT_ALL_HIT:
+                case ASSET_141F_DIALOG_POT_O_GOLD_TIME_RECORD_NOT_BEATEN:
+                case ASSET_1420_DIALOG_POT_O_GOLD_TIME_RECORD_EQUALED:
+                case ASSET_1421_DIALOG_POT_O_GOLD_NEW_TIME_RECORD:
+                case ASSET_1422_DIALOG_POT_O_GOLD_ALL_100_HIT:
                     func_808010A0_chpotogoldgame(actor);
                     func_80800434_chpotogoldgame(actor, 5);
                     return 1;
 
-                case 0x141D:
+                case ASSET_141D_DIALOG_POT_O_GOLD_REFUSE:
                     func_8080227C_chpotogoldgame(actor);
                     value = character_getActiveIndex();
                     func_800F7B9C(value, 0x93);
                     return 1;
 
-                case 0x1438:
-                case 0x1439:
+                case ASSET_1438_DIALOG_POT_O_GOLD_REPLAY_INTRO:
+                case ASSET_1439_DIALOG_POT_O_GOLD_REPLAY_INTRO_TIME_RECORD:
                     func_80800434_chpotogoldgame(actor, 6);
                     return 1;
 
-                case 0x143A:
-                case 0x143B:
-                case 0x143C:
-                case 0x143D:
-                case 0x143E:
-                case 0x143F:
-                case 0x1440:
-                case 0x1441:
+                case ASSET_143A_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_NOT_ALL_HIT:
+                case ASSET_143B_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_NOT_BEATEN:
+                case ASSET_143C_DIALOG_POT_O_GOLD_REPLAY_TIME_RECORD_EQUALED:
+                case ASSET_143D_DIALOG_POT_O_GOLD_REPLAY_NEW_TIME_RECORD:
+                case ASSET_143E_DIALOG_POT_O_GOLD_REPLAY_ALL_100_HIT:
+                case ASSET_143F_DIALOG_POT_O_GOLD_REPLAY_HIGH_SCORE_NOT_BEATEN:
+                case ASSET_1440_DIALOG_POT_O_GOLD_REPLAY_HIGH_SCORE_EQUALED:
+                case ASSET_1441_DIALOG_POT_O_GOLD_REPLAY_NEW_HIGH_SCORE:
                     func_808010A0_chpotogoldgame(actor);
-                    func_8080219C_chpotogoldgame(actor, 0x1442, 0x4E);
+                    func_8080219C_chpotogoldgame(actor, ASSET_1442_DIALOG_POT_O_GOLD_REPLAY_RETRY, 0x4E);
                     return 1;
 
-                case 0x1442:
+                case ASSET_1442_DIALOG_POT_O_GOLD_REPLAY_RETRY:
                     if (args[1] != 0) {
                         func_80800434_chpotogoldgame(actor, 6);
                     } else {

@@ -232,7 +232,7 @@ void func_8080054C_bsstatue(PlayerState* self, s32 arg1)
     switch (arg1) {
         case 1:
             anctrl_reset(anim_ctrl);
-            anctrl_setIndex(anim_ctrl, 0x1EF);
+            anctrl_setIndex(anim_ctrl, ASSET_1EF_ANIM_BSSTATUE_JUMP);
             anctrl_setDuration(anim_ctrl, 1.2f);
             anctrl_setSubrange(anim_ctrl, 0.0f, 0.2833f);
             anctrl_setPlaybackType(anim_ctrl, 1);
@@ -362,7 +362,7 @@ void func_80800A24_bsstatue(PlayerState* self)
     func_808001FC_bsstatue(self);
     func_8009E55C(self, 2, 110.0f);
     func_8009E5A4(self, 2, 3);
-    baanim_playForDuration_onceSmooth(self, 0x1F0, 1.3f);
+    baanim_playForDuration_onceSmooth(self, ASSET_1F0_ANIM_BSSTATUE_ATTACK, 1.3f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
 }
@@ -468,14 +468,14 @@ void func_80800DB8_bsstatue(PlayerState* self, s32 arg1)
     self->unk15C.bytes[0] = arg1;
     switch (arg1) {
         case 1:
-            baanim_playForDuration_loopSmooth(self, 0x1EE, 6.5f);
+            baanim_playForDuration_loopSmooth(self, ASSET_1EE_ANIM_BSSTATUE_IDLE, 6.5f);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             func_8009BA9C(self, NULL);
             self->unk164.word = 0;
             break;
         case 2:
-            baanim_playForDuration_onceSmooth(self, 0x1F1, 2.0f);
+            baanim_playForDuration_onceSmooth(self, ASSET_1F1_ANIM_BSSTATUE_EXIT, 2.0f);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             func_8009BA9C(self, NULL);
@@ -497,7 +497,7 @@ void func_80800ED4_bsstatue(PlayerState* self)
 {
     func_808001FC_bsstatue(self);
     func_8008E944(self);
-    if (_badialog_entrypoint_4(self, 0x11E8, 4, FLAG_051_DIALOG_MT_GOLDEN_GOLIATH_MAGIC_RUN_OUT)) {
+    if (_badialog_entrypoint_4(self, ASSET_11E8_DIALOG_MUMBO_MT_GOLDEN_GOLIATH_MAGIC_RUN_OUT, 4, FLAG_051_DIALOG_MT_GOLDEN_GOLIATH_MAGIC_RUN_OUT)) {
         func_80800DB8_bsstatue(self, 1);
     } else {
         func_80800DB8_bsstatue(self, 2);
@@ -534,7 +534,7 @@ void func_80800FCC_bsstatue(PlayerState* self)
 void func_80800FEC_bsstatue(PlayerState* self)
 {
     func_808001FC_bsstatue(self);
-    baanim_playForDuration_onceSmooth(self, 0x1F1, 2.0f);
+    baanim_playForDuration_onceSmooth(self, ASSET_1F1_ANIM_BSSTATUE_EXIT, 2.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009BA9C(self, NULL);
@@ -562,7 +562,7 @@ void func_808010B4_bsstatue(PlayerState* self)
 void func_808010D4_bsstatue(PlayerState* self)
 {
     func_808001FC_bsstatue(self);
-    baanim_playForDuration_loopSmooth(self, 0x1EE, 6.5f);
+    baanim_playForDuration_loopSmooth(self, ASSET_1EE_ANIM_BSSTATUE_IDLE, 6.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 300.0f, 3.5f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
@@ -609,7 +609,7 @@ void func_80801218_bsstatue(PlayerState* self)
 void func_80801238_bsstatue(PlayerState* self)
 {
     func_808001FC_bsstatue(self);
-    baanim_playForDuration_loopSmooth(self, 0x1E5, 1.38f);
+    baanim_playForDuration_loopSmooth(self, ASSET_1E5_ANIM_BSSTATUE_WALK, 1.38f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_2_NORMAL);
     yaw_setVelocityBounded(self, 300.0f, 3.5f);
     baanim_setDurationRange(self, 0.3f, 4.0f);

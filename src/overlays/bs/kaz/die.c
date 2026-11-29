@@ -28,7 +28,7 @@ void bskazdie_entrypoint_0(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     anctrl_reset(animCtrl);
     anctrl_setSmoothTransition(animCtrl, 0);
-    anctrl_setIndex(animCtrl, ASSET_CA_ANIM_BZKAZDIE_UNKNOWN);
+    anctrl_setIndex(animCtrl, ASSET_CA_ANIM_BSKAZDIE);
     anctrl_setSubrange(animCtrl, 0, 0.246);
     anctrl_setDuration(animCtrl, 3.7);
     anctrl_setPlaybackType(animCtrl, 1);

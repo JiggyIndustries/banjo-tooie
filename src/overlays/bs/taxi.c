@@ -82,7 +82,7 @@ BsScript D_80802130_bstaxi[4] = {
     func_80099B94
 };
 s16 D_80802140_bstaxi[36] = {
-    29, 2534, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
+    29, ASSET_9E6_SPRITE_BROWN_SPARKLE, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
     21, 51, 179, 43, 192, 256, 4, 153, 7, 3, 49, -10, -10, 0
 };
 BsScript D_80802188_bstaxi[4] = {
@@ -194,7 +194,7 @@ void bstaxi_entrypoint_2(PlayerState *player)
 void bstaxi_entrypoint_3(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
-    baanim_playForDuration_onceSmooth(player, 0x129, 5.0f);
+    baanim_playForDuration_onceSmooth(player, ASSET_129_ANIM_BSTAXI_UNLOAD, 5.0f);
     func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 0);
@@ -325,7 +325,7 @@ void func_808005F0_bstaxi(PlayerState *player)
     _batimer_set(player, 0, player->unk16C);
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, 0x24A);
+    anctrl_setIndex(anim_ctrl, ASSET_24A_ANIM_BSTAXI_HOVER);
     anctrl_setDuration(anim_ctrl, 3.0f);
     func_8008B1C8(anim_ctrl, 0.6f);
     anctrl_setPlaybackType(anim_ctrl, 2);
@@ -382,7 +382,7 @@ void bstaxi_entrypoint_7(PlayerState* self)
 void bstaxi_entrypoint_8(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
-    baanim_playForDuration_onceSmooth(player, 0xf3, 1.1f);
+    baanim_playForDuration_onceSmooth(player, ASSET_F3_ANIM_BSTAXI_ENTER, 1.1f);
     func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 0);
@@ -431,20 +431,20 @@ void func_80800A18_bstaxi(PlayerState *player, unsigned int sub_state)
 
         case 1:
             player->unk15C.bytes[1] = 0;
-            baanim_playForDuration_onceSmooth(player, 0x121, 1.1f);
+            baanim_playForDuration_onceSmooth(player, ASSET_121_ANIM_BSTAXI_DROP_ENTER, 1.1f);
             bainput_enable(player, BA_INPUT_0_ROTATE_CAMERA_LEFT, 0);
             break;
 
         case 2:
-            baanim_playForDuration_loopSmooth(player, 0x12B, 4.5f);
+            baanim_playForDuration_loopSmooth(player, ASSET_12B_ANIM_BSTAXI_DROP_HOLD, 4.5f);
             break;
 
         case 3:
-            baanim_playForDuration_onceSmooth(player, 0x12D, 2.8f);
+            baanim_playForDuration_onceSmooth(player, ASSET_12D_ANIM_BSTAXI_DROP, 2.8f);
             break;
 
         case 4:
-            baanim_playForDuration_onceSmooth(player, 0x12C, 1.4f);
+            baanim_playForDuration_onceSmooth(player, ASSET_12C_ANIM_BSTAXI_DROP_EXIT, 1.4f);
     }
 
     player->unk15C.bytes[0] = sub_state;
@@ -552,7 +552,7 @@ void bstaxi_entrypoint_15(PlayerState *player)
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     anctrl_reset(anim_ctrl);
     anctrl_setSmoothTransition(anim_ctrl, 0);
-    anctrl_setIndex(anim_ctrl, 0x125);
+    anctrl_setIndex(anim_ctrl, ASSET_125_ANIM_BSTAXI_JUMP);
     anctrl_setStart(anim_ctrl, 0.1522f);
     anctrl_setSubrange(anim_ctrl, 0.0f, 0.3824f);
     anctrl_setDuration(anim_ctrl, 1.0f);
@@ -658,7 +658,7 @@ void bstaxi_entrypoint_19(PlayerState* self)
 void bstaxi_entrypoint_20(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
-    baanim_playForDuration_loopSmooth(player, 0xF4, 1.0f);
+    baanim_playForDuration_loopSmooth(player, ASSET_F4_ANIM_BSTAXI_WALK, 1.0f);
     func_8009FFD8(player, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baanim_setDurationRange(player, 0.3f, 1.5f);
     func_8008C9F0(player, 30.0f, 200.0f, 1.1f, 0.53f);
@@ -699,7 +699,7 @@ void bstaxi_entrypoint_23(PlayerState* self)
 void bstaxi_entrypoint_24(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
-    baanim_playForDuration_onceSmooth(player, 0x128, 1.4f);
+    baanim_playForDuration_onceSmooth(player, ASSET_128_ANIM_BSTAXI_EXIT, 1.4f);
     func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
 }
@@ -767,7 +767,7 @@ void func_80801600_bstaxi(PlayerState *player, u32 sub_state)
             player->unk160.object = NULL;
             break;
         case 5:
-            baanim_playForDuration_onceSmooth(player, 0x126, 2.5f);
+            baanim_playForDuration_onceSmooth(player, ASSET_126_ANIM_BSTAXI_PICKUP_EXIT, 2.5f);
     }
 
     player->unk15C.bytes[0] = sub_state;
@@ -782,7 +782,7 @@ void bstaxi_entrypoint_27(PlayerState* self)
 void bstaxi_entrypoint_28(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
-    baanim_playForDuration_onceSmooth(player, 0xF5, 0.7f);
+    baanim_playForDuration_onceSmooth(player, ASSET_F5_ANIM_BSTAXI_PICKUP, 0.7f);
     func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     player->unk15C.bytes[0] = 0;
     func_80801600_bstaxi(player, 1);
@@ -937,7 +937,7 @@ void bstaxi_entrypoint_32(PlayerState* self)
 void bstaxi_entrypoint_33(PlayerState *player)
 {
     bstaxi_entrypoint_1(player);
-    baanim_playForDuration_loopSmooth(player, 0x124, 6.0f);
+    baanim_playForDuration_loopSmooth(player, ASSET_124_ANIM_BSTAXI_IDLE, 6.0f);
     func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(player, 0);
     func_800909CC(player);

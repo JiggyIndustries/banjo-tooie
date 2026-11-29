@@ -14,7 +14,7 @@ ActorData D_808002F0_chdiggerbossbattery = {344, 1269, 0xFFFF, 1, NULL, func_808
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chdiggerbossbattery,
     actor_new, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, NULL};
 s16 D_80800338_chdiggerbossbattery[10] = {19, 1463, 1, 200, 1000, 10, 358, 22, 32000, 0};
-u16 D_8080034C_chdiggerbossbattery[2] = {0x909, 0x90A};
+u16 D_8080034C_chdiggerbossbattery[2] = {ASSET_909_MODEL_BIGGA_BAZZA_1, ASSET_90A_MODEL_BIGGA_BAZZA_2};
 
 ActorData* chdiggerbossbattery_entrypoint_0(void)
 {

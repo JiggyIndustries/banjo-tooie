@@ -129,7 +129,7 @@ s16 D_80802934_chfactorymagnet[6] = {19, 1184, 10, 153, 0, 0};
 s16 D_80802940_chfactorymagnet[6] = {19, 1215, 10, 307, 0, 0};
 s16 D_8080294C_chfactorymagnet[4] = {19, 1223, 0, 0};
 s16 D_80802954_chfactorymagnet[28] = {
-    29, 2505, 43, 512, 768, 34, 512, 640, 1536, 2048, 21, 0, 51, 25, 0, 7, 44, -20, 20, 20, 20, 40,
+    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 512, 768, 34, 512, 640, 1536, 2048, 21, 0, 51, 25, 0, 7, 44, -20, 20, 20, 20, 40,
     20, 32, 24672, 24704, 0, 0
 };
 f32 D_8080298C_chfactorymagnet[3] = {-250.0f, 150.0f, -1700.0f};
@@ -274,7 +274,7 @@ void func_80800224_chfactorymagnet(Actor *actor)
             if (_sumumbofx_entrypoint_27(spell_fx_11)) {
                 flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1337, 4, actor->position, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1337_DIALOG_MR_TANNOY_MAGNET_MALFUNCTION, 4, actor->position, 0xA3);
                 func_80800898_chfactorymagnet(actor, 12);
             }
             break;
@@ -437,7 +437,7 @@ s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
             func_80800898_chfactorymagnet(actor, 7);
             return 1;
         case 0x30:
-            if (((s16 *) &msg_data)[0] == 0x1337) {
+            if (((s16 *) &msg_data)[0] == ASSET_1337_DIALOG_MR_TANNOY_MAGNET_MALFUNCTION) {
                 return 0x5A;
             }
             return 0;
@@ -620,7 +620,7 @@ void chfactorymagnet_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
     }
     if (!flag_getValue(FLAG_1B8_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH_PRESSED)) {
         _chmrtannoy_entrypoint_0();
-        gcdialog_showDialog(0x1338, 4, 0, 0, 0, 0, 0xA3);
+        gcdialog_showDialog(ASSET_1338_DIALOG_MR_TANNOY_ELECTROMAGNET_REACTIVATED, 4, 0, 0, 0, 0, 0xA3);
     }
 }
 
@@ -676,7 +676,7 @@ void func_808016A4_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx)
 
     particles = actor_getAdditionalMem(actor, 1);
     func_808019F4_chfactorymagnet(actor, anchor_a, anchor_b);
-    func_800E2594(gfx, asset_load(0x9D8));
+    func_800E2594(gfx, asset_load(ASSET_9D8_SPRITE_GI_ELECTROMAGNET_SCRAP));
     for (i = 0, particle = particles; i != 20; i++, particle++) {
         if (particle->unk18) {
             if (timer_reachedZero_dupe(&particle->unkC)) {
@@ -709,7 +709,7 @@ void func_808016A4_chfactorymagnet(Actor *actor, GraphicsBuffers *gfx)
         }
     }
     func_800E2A14(gfx);
-    func_800E2594(gfx, asset_load(0x9DF));
+    func_800E2594(gfx, asset_load(ASSET_9DF_SPRITE_PURPLE_SPARKLE));
     for (; i < 30; i++, particle++) {
         if (particle->unk18) {
             if (timer_reachedZero_dupe(&particle->unkC)) {
@@ -790,28 +790,28 @@ void func_80801B74_chfactorymagnet(Actor *actor)
 }
 
 s16 D_808029BC_chfactorymagnet[36] = {
-    29, 2520, 27, -2000, -1500, 22, 2, 39, -500, -500, 500, 500, 36, 102, 102, 21, 0, 192, 43, 512,
+    29, ASSET_9D8_SPRITE_GI_ELECTROMAGNET_SCRAP, 27, -2000, -1500, 22, 2, 39, -500, -500, 500, 500, 36, 102, 102, 21, 0, 192, 43, 512,
     640, 4, 128, 7, 4, 3, 1577, 24000, 8, 332, 358, 5, 30, 282, 0, 0
 };
-ActorData D_80802A04_chfactorymagnet = {344, 1013, 0x70A, 1, NULL, func_80800224_chfactorymagnet, func_80105834, func_80800EF0_chfactorymagnet,
+ActorData D_80802A04_chfactorymagnet = {344, 1013, ASSET_70A_MODEL_GI_ELECTROMAGNET, 1, NULL, func_80800224_chfactorymagnet, func_80105834, func_80800EF0_chfactorymagnet,
     0, 0, 0.0f, 0, 0, {{8320, 3136}}, func_80801E84_chfactorymagnet, NULL, 0, 0x350,
     func_80800000_chfactorymagnet, actor_new, {{-32760, 1026}}, func_80800B20_chfactorymagnet,
     NULL};
-ActorData D_80802A4C_chfactorymagnet = {344, 1014, 0x70B, 1, NULL, func_80801EBC_chfactorymagnet, func_80105834, actor_draw,
+ActorData D_80802A4C_chfactorymagnet = {344, 1014, ASSET_70B_MODEL_HIGH_VOLTAGE_SIGN, 1, NULL, func_80801EBC_chfactorymagnet, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{8320, 10244}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32760,
     2}}, NULL, NULL};
 s16 D_80802A94_chfactorymagnet[8] = {19, 1558, 22, 32000, 10, 256, 0, 0};
 s16 D_80802AA4_chfactorymagnet[8] = {19, 1326, 22, 25000, 10, 256, 0, 0};
-ActorData D_80802AB4_chfactorymagnet = {344, 1295, 0x88E, 1, NULL, func_80801FB8_chfactorymagnet, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80802AB4_chfactorymagnet = {344, 1295, ASSET_88E_MODEL_GI_ELECTROMAGNET_PULL_EFFECT, 1, NULL, func_80801FB8_chfactorymagnet, func_80105834, actor_drawWithPreDrawEvent,
     0xFA0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, func_808022D8_chfactorymagnet, NULL};
 s16 D_80802AFC_chfactorymagnet[42] = {
-    29, 2509, 24, 0, 1, 3840, 7680, 27, -700, -600, 45, 353, 657, 14, 0, 25, 34, 25, 38, 12, 25, 21,
+    29, ASSET_9CD_SPRITE_ELECTRICITY, 24, 0, 1, 3840, 7680, 27, -700, -600, 45, 353, 657, 14, 0, 25, 34, 25, 38, 12, 25, 21,
     0, 230, 43, 179, 307, 47, 0, 153, 0, 0, 0, 0, 87, 49, -30, -30, 22, 4096, 0, 0
 };
 f32 D_80802B50_chfactorymagnet[2] = {200.0f, 300.0f};
 s16 D_80802B58_chfactorymagnet[8] = {19, 1326, 13, 217, 294, 22, 22000, 0};
-ActorData D_80802B68_chfactorymagnet = {344, 1327, 0x939, 1, NULL, func_80802390_chfactorymagnet, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80802B68_chfactorymagnet = {344, 1327, ASSET_939_MODEL_ELECTROMAGNET_SPARK, 1, NULL, func_80802390_chfactorymagnet, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080281C_chfactorymagnet, NULL, 0, 0, NULL,
     actor_new, {{-32704, 1026}}, func_808025B4_chfactorymagnet, NULL};
 
