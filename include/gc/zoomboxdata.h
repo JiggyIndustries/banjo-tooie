@@ -2,10 +2,10 @@
 #define __GC_ZOOMBOXDATA_H__
 
 #include "common.h"
-#include "core2/1E9A960.h"
-#include "core2/1EAED30.h"
+#include "core2/sfx/source.h"
+#include "core2/assetcache.h"
 #include "core2/rand.h"
-#include "core2/1ED4E30.h"
+#include "core2/musicplayer.h"
 
 typedef struct {
     /* 0x0 */ s16 id;

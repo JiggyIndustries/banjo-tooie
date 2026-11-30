@@ -3,14 +3,14 @@
 
 #include "common.h"
 #include "levels.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1E7AB30.h"
+#include "core2/character.h"
+#include "core2/health.h"
 
 #include "gl/globalsettings.h"
-#include "core1/1E2F380.h"
-#include "core1/1E31B40.h"
-#include "core2/1E99980.h"
-#include "core2/1EAD060.h"
+#include "core1/bamotor.h"
+#include "core1/display_list.h"
+#include "core2/gc/dialog.h"
+#include "core2/gamestate.h"
 
 #include "gc/statusDll.h"
 #include "gc/level.h"

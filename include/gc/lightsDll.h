@@ -3,8 +3,8 @@
 
 #include "common.h"
 #include "vector.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1EC8070.h"
+#include "core2/vtx/gclights.h"
+#include "core2/ml.h"
 #include "gs/maker.h"
 
 void _gclightsDll_entrypoint_0(Vector**);

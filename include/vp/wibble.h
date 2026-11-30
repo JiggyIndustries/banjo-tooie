@@ -2,10 +2,10 @@
 #define __VP_WIBBLE_H__
 
 #include "common.h"
-#include "core1/1E2B200.h"
+#include "core1/trig.h"
 #include "core1/heap.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
+#include "core2/time.h"
+#include "core2/ml.h"
 #include "db/vpl.h"
 
 typedef struct {

@@ -4,10 +4,10 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
 
 s32 _bapulse_entrypoint_0(void);
 f32 _bapulse_entrypoint_1(PlayerState*);

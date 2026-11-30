@@ -3,11 +3,11 @@
 
 #include "common.h"
 #include "core2/rand.h"
-#include "core2/1EB5E70.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDB4D0.h"
-#include "core2/1EDDA60.h"
-#include "core2/1EDFED0.h"
+#include "core2/model/modelRender.h"
+#include "core2/actor_array.h"
+#include "core2/actoranim.h"
+#include "core2/actoranctrl.h"
+#include "core2/actorlist.h"
 #include "an/seq.h"
 #include "in/antab.h"
 

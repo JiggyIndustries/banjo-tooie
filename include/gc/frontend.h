@@ -2,12 +2,12 @@
 #define __GC_FRONTEND_H__
 
 #include "common.h"
-#include "core2/1E80A70.h"
+#include "core2/gameloop.h"
 #include "core2/1E837B0.h"
-#include "core2/1EAD060.h"
-#include "core2/1EB3750.h"
+#include "core2/gamestate.h"
+#include "core2/flags_bitfield.h"
 #include "core2/rand.h"
-#include "core2/1EC3810.h"
+#include "core2/map/gsworld.h"
 
 typedef struct {
     /* 0x0 */ u16 type;

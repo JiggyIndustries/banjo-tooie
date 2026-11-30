@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
-#include "core2/1E93280.h"
+#include "core2/screenfade.h"
 
 void _sufade_entrypoint_0(s32, s32*);
 void _sufade_entrypoint_1(GraphicsBuffers *);

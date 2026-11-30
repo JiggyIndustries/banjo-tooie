@@ -13,24 +13,24 @@
 #include "gc/dialogcamera.h"
 #include "pl/su.h"
 
-#include "core1/1E2B200.h"
-#include "core2/1E691A0.h"
-#include "core2/1EAAD80.h"
-#include "core2/1EB2840.h"
+#include "core1/trig.h"
+#include "ba/activeplayer.h"
+#include "core2/inventory.h"
+#include "core2/time.h"
 
-#include "core2/1EB3750.h"
+#include "core2/flags_bitfield.h"
 #include "core2/rand.h"
-#include "core2/1EB5E70.h"
-#include "core2/1EC3810.h"
+#include "core2/model/modelRender.h"
+#include "core2/map/gsworld.h"
 
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1ECE0B0.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/character.h"
 
-#include "core2/1ED4E30.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDAEA0.h"
-#include "core2/1EE5DF0.h"
+#include "core2/musicplayer.h"
+#include "core2/actor_array.h"
+#include "core2/actordraw.h"
+#include "core2/actorplayer.h"
 
 typedef struct NewMumboStruct {
 	u8 unk0;

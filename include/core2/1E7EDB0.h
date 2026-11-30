@@ -2,8 +2,8 @@
 #define __CORE2_1E7EDB0_H__
 
 #include "common.h"
-#include "core2/1E691A0.h"
-#include "core2/1EE92B0.h"
+#include "ba/activeplayer.h"
+#include "core2/nc/camera_nodemanager.h"
 #include "nc/fixposrot.h"
 
 void func_800A54C0(f32*);

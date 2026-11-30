@@ -1,9 +1,9 @@
 #include "core1/heap.h"
 
 #include "memory.h"
-#include "core1/1E32FE0.h"
-#include "core1/1E35DD0.h"
-#include "core1/1E36310.h"
+#include "core1/handle.h"
+#include "core1/debugger.h"
+#include "core1/heaparea.h"
 #include "core2/1E83680.h"
 
 struct HeapHeader *func_8001C0A0(s32);

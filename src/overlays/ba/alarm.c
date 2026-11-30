@@ -3,9 +3,9 @@
 #include "ba/alarm.h"
 #include "ba/playerstate.h"
 
-#include "core2/1E75920.h"
-#include "core2/1E9A960.h"
-#include "core2/1ECA640.h"
+#include "ba/playerposition.h"
+#include "core2/sfx/source.h"
+#include "core2/mlscalar.h"
 
 s32 baalarm_get_size(void) {
     return sizeof(BaAlarm);

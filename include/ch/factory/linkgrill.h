@@ -2,10 +2,10 @@
 #define __CH_FACTORY_LINKGRILL_H__
 
 #include "common.h"
-#include "core2/1E93440.h"
-#include "core2/1EB3750.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDA900.h"
+#include "core2/particle/particle.h"
+#include "core2/flags_bitfield.h"
+#include "core2/actor_array.h"
+#include "core2/actorevent.h"
 #include "ch/doormake.h"
 #include "ch/skeletonexplode.h"
 #include "ch/switch.h"

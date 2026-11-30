@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "core1/heap.h"
-#include "core2/1E8A670.h"
+#include "core2/model/volumelist.h"
 #include "db/palette.h"
 
 struct VertexList;

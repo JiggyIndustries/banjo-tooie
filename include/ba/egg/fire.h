@@ -5,12 +5,12 @@
 #include "ba/playerstate.h"
 #include "ba/egg/setup.h"
 #include "ba/egg/cursor.h"
-#include "core2/1E6B900.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E7D460.h"
-#include "core2/1E9E480.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1ECE0B0.h"
+#include "ba/model.h"
+#include "ba/sfx.h"
+#include "ba/camera.h"
+#include "core2/viewsettings.h"
+#include "core2/vtx/gclights.h"
+#include "core2/character.h"
 
 s32 _baeggfire_entrypoint_0(void);
 void _baeggfire_entrypoint_1(s32);

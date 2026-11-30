@@ -2,11 +2,11 @@
 #define __GL_SPLINE_FUNCS_H__
 
 #include "common.h"
-#include "core1/1E32FE0.h"
-#include "core2/1EA1270.h"
-#include "core2/1EAF950.h"
-#include "core2/1EDED00.h"
-#include "core2/1EE1510.h"
+#include "core1/handle.h"
+#include "core2/spline.h"
+#include "core2/asset.h"
+#include "core2/actorspline.h"
+#include "core2/actorspawn.h"
 #include "gl/splinefind.h"
 
 typedef struct {

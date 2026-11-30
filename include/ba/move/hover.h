@@ -3,14 +3,14 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB9F0.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB9F0.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/float_asm.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/float_asm.h"
 
 void _bamovehover_entrypoint_0(PlayerState *arg0);
 void _bamovehover_entrypoint_1(PlayerState*);

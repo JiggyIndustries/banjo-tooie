@@ -3,10 +3,10 @@
 
 #include "common.h"
 #include "su/baddieaudioquick.h"
-#include "core2/1EB3750.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1E97EF0.h"
-#include "core2/1ED8C80.h"
+#include "core2/flags_bitfield.h"
+#include "core2/character.h"
+#include "core2/map/mapModel.h"
+#include "core2/actor_array.h"
 
 
 #endif

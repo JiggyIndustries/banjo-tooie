@@ -2,12 +2,12 @@
 #define __SU_BADDIE_DRAW25d_H__
 
 #include "common.h"
-#include "core2/1E88E90.h"
-#include "core2/1EAC810.h"
-#include "core2/1EBB4F0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDCA30.h"
+#include "core2/sprite/sprite.h"
+#include "core2/font.h"
+#include "core2/sprite/render.h"
+#include "core2/ml.h"
+#include "core2/actor_array.h"
+#include "core2/actormodel.h"
 
 void _subaddiedraw25d_entrypoint_0(Actor*);
 void _subaddiedraw25d_entrypoint_1(Actor *, GraphicsBuffers *);

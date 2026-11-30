@@ -5,9 +5,9 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
-#include "core2/1E68670.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
+#include "ba/hitbox.h"
+#include "core2/ml.h"
+#include "core2/character.h"
 
 typedef struct ba_wandglow_s {
     f32 unk0[3];

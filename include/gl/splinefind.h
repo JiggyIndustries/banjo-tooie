@@ -2,9 +2,9 @@
 #define __GL_SPLINEFIND_H__
 
 #include "common.h"
-#include "core1/1E32FE0.h"
-#include "core2/1EAF950.h"
-#include "core2/1EC8070.h"
+#include "core1/handle.h"
+#include "core2/asset.h"
+#include "core2/ml.h"
 #include "gc/cubesearch.h"
 
 typedef struct {

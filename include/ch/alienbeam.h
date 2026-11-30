@@ -2,13 +2,13 @@
 #define __CH_ALIENBEAM_H__
 
 #include "common.h"
-#include "core2/1E9A960.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1ECA640.h"
-#include "core2/1EDAEA0.h"
-#include "core2/1EDB4D0.h"
+#include "core2/sfx/source.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/mlscalar.h"
+#include "core2/actordraw.h"
+#include "core2/actoranim.h"
 #include "su/baddiefade.h"
 
 #endif

@@ -2,7 +2,7 @@
 #define __CH_EGG_CLOCKWORK_H__
 
 #include "common.h"
-#include "core2/1EE1510.h"
+#include "core2/actorspawn.h"
 #include "fx/egg.h"
 #include "su/egg.h"
 #include "su/eggmisc.h"
@@ -13,16 +13,16 @@
 
 #include "ch/egg/splode.h"
 
-#include "core1/1E32FE0.h"
-#include "core2/1E93440.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1EB2840.h"
-#include "core2/1EB45C0.h"
+#include "core1/handle.h"
+#include "core2/particle/particle.h"
+#include "core2/vtx/gclights.h"
+#include "core2/time.h"
+#include "core2/timescore.h"
 #include "core2/rand.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1ED8C80.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/character.h"
+#include "core2/actor_array.h"
 
 Actor* _cheggclockwork_entrypoint_1(f32[3], f32[3], f32[3], s32, s32);
 void _cheggclockwork_entrypoint_2(Vec3f, f32, s32, s32);

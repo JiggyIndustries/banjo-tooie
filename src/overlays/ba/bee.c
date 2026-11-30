@@ -5,13 +5,13 @@
 
 #include "ch/stinger.h"
 
-#include "core2/1E75710.h"
-#include "core2/1E75920.h"
-#include "core2/1E93440.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1ECD170.h"
+#include "core2/pitch.h"
+#include "ba/playerposition.h"
+#include "core2/particle/particle.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/character.h"
+#include "ba/playerapi.h"
 
 s16 D_80800390_babee[22] = {
     29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 21, 25, 76, 22, 4096, 34, 204, 204, 7, 7, 39, 0, 500, 0, 900, 43, 38, 38, 0, 0

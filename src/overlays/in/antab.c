@@ -1,11 +1,11 @@
 #include "common.h"
 #include "an/seq.h"
-#include "core2/1EDFED0.h"
+#include "core2/actorlist.h"
 #include "core2/rand.h"
-#include "core2/1E97EF0.h"
-#include "core2/1EBAA10.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDB4D0.h"
+#include "core2/map/mapModel.h"
+#include "core2/nc/camera_motor2.h"
+#include "core2/actorevent.h"
+#include "core2/actoranim.h"
 
 
 typedef struct {

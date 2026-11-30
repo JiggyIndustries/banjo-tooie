@@ -1,0 +1,16 @@
+#ifndef __BA_IFRAME_H__
+#define __BA_IFRAME_H__
+
+#include <ultra64.h>
+
+#include "ba/playerstate.h"
+#include "ba/statetimer.h"
+
+void func_8009BD38(PlayerState*, s32);
+s32 func_8009BD44(PlayerState*);
+void func_8009BD50(PlayerState*);
+void func_8009BD88(PlayerState *);
+void func_8009BDAC(PlayerState *, f32);
+void func_8009BDE4(PlayerState*);
+
+#endif // __BA_IFRAME_H__

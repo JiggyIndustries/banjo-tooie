@@ -7,15 +7,15 @@
 #include "fx/twinkle.h"
 #include "su/dialog.h"
 #include "su/baddieaudioquick.h"
-#include "core2/1EA9160.h"
-#include "core2/1EAAD80.h"
-#include "core2/1EB2840.h"
+#include "core2/collectable.h"
+#include "core2/inventory.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1EBCFC0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDAEA0.h"
+#include "core2/viewport.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
+#include "core2/actor_array.h"
+#include "core2/actordraw.h"
 
 void _chdoubloon_entrypoint_0(Actor*, GraphicsBuffers *);
 void _chdoubloon_entrypoint_1(Actor*);

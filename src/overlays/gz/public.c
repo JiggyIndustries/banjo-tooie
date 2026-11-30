@@ -1,7 +1,7 @@
 #include "types.h"
 #include "gfx.h"
 #include "memory.h"
-#include "core1/1E2C940.h"
+#include "core1/vimgr.h"
 #include "core1/1E35920.h"
 
 u16 *framebuffer_getCurrent(void);

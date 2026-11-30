@@ -2,18 +2,18 @@
 #define __CH_BOGGY_FISH_H__
 
 #include "common.h"
-#include "core2/1EAAD80.h"
-#include "core2/1EAF950.h"
-#include "core2/1EB3750.h"
-#include "core2/1EB52C0.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1ED4E30.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDAEA0.h"
+#include "core2/inventory.h"
+#include "core2/asset.h"
+#include "core2/flags_bitfield.h"
+#include "core2/anim/animtexturecache.h"
+#include "core2/character.h"
+#include "core2/musicplayer.h"
+#include "core2/actor_array.h"
+#include "core2/actordraw.h"
 
-#include "core2/1EDED00.h"
-#include "core2/1EE1510.h"
-#include "core2/1EE27C0.h"
+#include "core2/actorspline.h"
+#include "core2/actorspawn.h"
+#include "core2/actorcollision.h"
 
 #include "gl/cutDll.h"
 

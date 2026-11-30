@@ -4,29 +4,29 @@
 #include "common.h"
 #include "maps.h"
 
-#include "core1/1E2C940.h"
+#include "core1/vimgr.h"
 
-#include "core2/1E9A960.h"
+#include "core2/sfx/source.h"
 
-#include "core2/1EAD6C0.h"
-#include "core2/1EB2840.h"
+#include "core2/cheat.h"
+#include "core2/time.h"
 
-#include "core2/1EB3750.h"
-#include "core2/1EBCFC0.h"
+#include "core2/flags_bitfield.h"
+#include "core2/viewport.h"
 
-#include "core2/1ECA640.h"
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1ECE0B0.h"
+#include "core2/mlscalar.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/mlangle.h"
+#include "core2/character.h"
 
-#include "core2/1ED4E30.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDB4D0.h"
+#include "core2/musicplayer.h"
+#include "core2/actorevent.h"
+#include "core2/actoranim.h"
 #include "core2/1EDC7B0.h"
 
-#include "core2/1EE5DF0.h"
+#include "core2/actorplayer.h"
 
 #include "ca/pod.h"
 

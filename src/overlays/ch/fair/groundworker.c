@@ -1,5 +1,5 @@
 #include "ch/fair/groundworker.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 void func_8080013C_chfairgroundworker(Actor* arg0);
 

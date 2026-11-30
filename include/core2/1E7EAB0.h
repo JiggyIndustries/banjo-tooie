@@ -2,7 +2,7 @@
 #define __CORE2_1E7EAB0_H__
 
 #include "common.h"
-#include "core2/1ECE0B0.h"
+#include "core2/character.h"
 #include "pl/camera.h"
 
 void func_800A51C0(void);

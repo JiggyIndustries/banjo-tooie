@@ -9,8 +9,8 @@
 #include "ba/shoes.h"
 #include "bs/kaz.h"
 #include "bs/kaz/move.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E78BF0.h"
+#include "ba/sfx.h"
+#include "core2/bs/player_spawn.h"
 #include "bs.h"
 
 extern void _bskazshoesspringjump_entrypoint_0(PlayerState *self);

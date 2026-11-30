@@ -3,10 +3,10 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
-#include "core2/1E78BF0.h"
-#include "core2/1EB45C0.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EDA900.h"
+#include "core2/bs/player_spawn.h"
+#include "core2/timescore.h"
+#include "core2/character.h"
+#include "core2/actorevent.h"
 
 void baenablemask_free(PlayerState*);
 void baenablemask_init(PlayerState*);

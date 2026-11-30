@@ -2,7 +2,7 @@
 #define __SU_BADDIE_LINK_H__
 
 #include "common.h"
-#include "core2/1EDFED0.h"
+#include "core2/actorlist.h"
 #include "su/baddiefind.h"
 
 typedef struct {

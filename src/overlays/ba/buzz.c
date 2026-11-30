@@ -2,9 +2,9 @@
 
 #include "ba/buzz.h"
 
-#include "core2/1E9A960.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
+#include "core2/sfx/source.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
 
 s32 babuzz_entrypoint_0(void) {
     return sizeof(BaBuzz);

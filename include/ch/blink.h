@@ -2,12 +2,12 @@
 #define __CH_BLINK_H__
 
 #include "common.h"
-#include "core1/1E32FE0.h"
-#include "core2/1EB2840.h"
+#include "core1/handle.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1EB5E70.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB9F0.h"
+#include "core2/model/modelRender.h"
+#include "core2/mlscalar.h"
+#include "core2/float_asm.h"
 
 typedef struct {
     /* 0x00 */ f32 value[2];

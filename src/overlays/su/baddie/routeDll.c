@@ -1,22 +1,22 @@
 #include "common.h"
-#include "core1/1E2B200.h"
-#include "core1/1E32FE0.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1EDFED0.h"
+#include "core1/trig.h"
+#include "core1/handle.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/mlscalar.h"
+#include "core2/mlangle.h"
+#include "core2/actorlist.h"
 #include "core2/rand.h"
 #include "memory.h"
-#include "core1/1E29B60.h"
-#include "core2/1E96E60.h"
-#include "core2/1E97EF0.h"
-#include "core2/1EA5180.h"
-#include "core2/1EC2FD0.h"
-#include "core2/1EC4CC0.h"
-#include "core2/1EDAEA0.h"
-#include "core2/1EDC070.h"
-#include "core2/1EE06E0.h"
+#include "core1/init.h"
+#include "core2/gccube.h"
+#include "core2/map/mapModel.h"
+#include "core2/gc/bound.h"
+#include "core2/cubeprop.h"
+#include "core2/actor_cubepropsystem.h"
+#include "core2/actordraw.h"
+#include "core2/actorrotation.h"
+#include "core2/actorrespawn.h"
 #include "su/baddierouteDll.h"
 
 typedef struct {
@@ -30,7 +30,7 @@ typedef struct RouteSlot {
     /* 0x0 */ s16 handle;
     /* 0x2 */ s16 count;
 } RouteSlot;
-// A zone, see core2/1EA5180.c's VolumeCB.
+// A zone, see core2/gc/bound.c's VolumeCB.
 typedef struct RouteZone {
     /* 0x0 */ f32 center[3];
     /* 0xC */ s16 radius;

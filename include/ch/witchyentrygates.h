@@ -6,6 +6,6 @@
 #include "ch/doormake.h"
 #include "gl/cutDll.h"
 #include "su/jiggy.h"
-#include "core2/1EAD6C0.h"
+#include "core2/cheat.h"
 
 #endif

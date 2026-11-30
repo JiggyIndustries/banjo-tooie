@@ -4,11 +4,11 @@
 
 #include <ultra64.h>
 #include "common.h"
-#include "core2/1E6F080.h"
-#include "core2/1E75920.h"
-#include "core2/1EA0210.h"
-#include "core2/1EC8070.h"
-#include "core2/1ED4440.h"
+#include "ba/groundprobe.h"
+#include "ba/playerposition.h"
+#include "core2/collision/dispatch.h"
+#include "core2/ml.h"
+#include "core2/collision.h"
 #include "ba/playerstate.h"
 
 void _bahitspline_entrypoint_0(PlayerState*);

@@ -2,13 +2,13 @@
 #define __SU_BADDIE_ITEM_H__
 
 #include "common.h"
-#include "core2/1E691A0.h"
-#include "core2/1EAAD80.h"
-#include "core2/1EB2840.h"
-#include "core2/1ED4E30.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDCA30.h"
+#include "ba/activeplayer.h"
+#include "core2/inventory.h"
+#include "core2/time.h"
+#include "core2/musicplayer.h"
+#include "core2/actor_array.h"
+#include "core2/actorevent.h"
+#include "core2/actormodel.h"
 #include "su/baddielink.h"
 
 typedef struct BaddieItem {

@@ -2,9 +2,9 @@
 #define __NC_START_H__
 
 #include "common.h"
-#include "core1/1E2B200.h"
-#include "core2/1E831D0.h"
-#include "core2/1EC8070.h"
+#include "core1/trig.h"
+#include "core2/demo.h"
+#include "core2/ml.h"
 #include "gc/cubesearch.h"
 #include "gs/propctrl.h"
 

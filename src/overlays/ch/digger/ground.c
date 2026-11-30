@@ -1,5 +1,5 @@
 #include "ch/digger/ground.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 void func_808000C4_chdiggerground(Actor* arg0);
 void func_80800214_chdiggerground(Actor* arg0);

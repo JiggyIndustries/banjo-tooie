@@ -2,12 +2,12 @@
 #define __GS_PROPS_DLL_H__
 
 #include "common.h"
-#include "core2/1E96E60.h"
-#include "core2/1EA5180.h"
-#include "core2/1EC2FD0.h"
-#include "core2/1EC8070.h"
+#include "core2/gccube.h"
+#include "core2/gc/bound.h"
+#include "core2/cubeprop.h"
+#include "core2/ml.h"
 #include "core2/1EDC7B0.h"
-#include "core2/1EE1510.h"
+#include "core2/actorspawn.h"
 #include "memory.h"
 #include "gs/propmarker.h"
 

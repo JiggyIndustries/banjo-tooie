@@ -1,5 +1,5 @@
 #include "ch/tnt/box.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 void func_808003F0_chtntbox(Actor* this, f32 pos[3]);
 void func_808004F8_chtntbox(Actor* this);

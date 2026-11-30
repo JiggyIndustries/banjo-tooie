@@ -47,11 +47,11 @@ typedef struct {
     /* 0x10 */ Vec2f unk10[8];
 } unkStruct800E8CB0;
 
-#include "core1/1E29B60.h"
-#include "core1/1E2A0E0.h"
-#include "core2/1EAF950.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECD170.h"
+#include "core1/init.h"
+#include "core1/audio_manager.h"
+#include "core2/asset.h"
+#include "core2/time.h"
+#include "ba/playerapi.h"
 
 void func_800E8A60(void);
 void func_800E8A68(void);

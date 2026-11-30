@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include "threads.h"
-#include "core1/1E29B60.h"
+#include "core1/init.h"
 
 void parallel_init(void);
 

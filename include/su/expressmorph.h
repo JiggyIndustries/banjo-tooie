@@ -2,11 +2,11 @@
 #define __SU_EXPRESSMORPH_H__
 
 #include "common.h"
-#include "core2/1E875C0.h"
-#include "core2/1E8BFE0.h"
-#include "core2/1EAEB40.h"
-#include "core2/1EB2840.h"
-#include "core2/1EDCA30.h"
+#include "core2/anim/anim_defrag.h"
+#include "core2/model/modelbin.h"
+#include "core2/map/warp_dispatch.h"
+#include "core2/time.h"
+#include "core2/actormodel.h"
 #include "db/morph.h"
 
 typedef struct {

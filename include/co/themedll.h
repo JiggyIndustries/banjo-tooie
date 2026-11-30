@@ -2,11 +2,11 @@
 #define __CO_THEMEDLL_H__
 
 #include "common.h"
-#include "core1/1E2E730.h"
-#include "core2/1EB3750.h"
-#include "core2/1EC3810.h"
-#include "core2/1ED4E30.h"
-#include "core2/1ED68A0.h"
+#include "core1/audio_instruments.h"
+#include "core2/flags_bitfield.h"
+#include "core2/map/gsworld.h"
+#include "core2/musicplayer.h"
+#include "core2/theme.h"
 
 typedef struct {
     /* 0x00 */ s16 map;

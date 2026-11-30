@@ -2,8 +2,8 @@
 #define __CA_POD_H__
 
 #include "common.h"
-#include "core2/1E691A0.h"
-#include "core2/1EE92B0.h"
+#include "ba/activeplayer.h"
+#include "core2/nc/camera_nodemanager.h"
 #include "nc/pod.h"
 
 s32 _capod_entrypoint_0(s32, s32, Unk80132ED0*);

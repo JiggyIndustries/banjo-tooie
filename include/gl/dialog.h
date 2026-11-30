@@ -2,7 +2,7 @@
 #define __GL_DIALOG_H__
 
 #include "common.h"
-#include "core2/1EAF950.h"
+#include "core2/asset.h"
 
 typedef struct {
     /* 0x0 */ u8* text;

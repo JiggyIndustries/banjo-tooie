@@ -2,17 +2,17 @@
 #define __SU_BADDIE_CUSTOM_HITS_H__
 
 #include "common.h"
-#include "core1/1E29B60.h"
-#include "core2/1E875C0.h"
-#include "core2/1E8A670.h"
-#include "core2/1E8BFE0.h"
-#include "core2/1EC4CC0.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1EDC070.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EDD9C0.h"
-#include "core2/1EDFED0.h"
+#include "core1/init.h"
+#include "core2/anim/anim_defrag.h"
+#include "core2/model/volumelist.h"
+#include "core2/model/modelbin.h"
+#include "core2/actor_cubepropsystem.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/actorrotation.h"
+#include "core2/actormodel.h"
+#include "core2/baddiemem.h"
+#include "core2/actorlist.h"
 
 void _subaddiecustomhits_entrypoint_0(Actor*, struct Unk800CD6B4 *(*)(void));
 struct Unk800CD6B4 *_subaddiecustomhits_entrypoint_1(void);

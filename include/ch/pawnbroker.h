@@ -15,17 +15,17 @@
 #include "su/baddieitem.h"
 #include "pl/su.h"
 
-#include "core2/1E93440.h"
-#include "core2/1EA9160.h"
-#include "core2/1EAAD80.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDB4D0.h"
+#include "core2/particle/particle.h"
+#include "core2/collectable.h"
+#include "core2/inventory.h"
+#include "core2/character.h"
+#include "core2/actor_array.h"
+#include "core2/actoranim.h"
 #include "core2/1EDC7B0.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EDFED0.h"
-#include "core2/1EE1510.h"
-#include "core2/1EE27C0.h"
+#include "core2/actormodel.h"
+#include "core2/actorlist.h"
+#include "core2/actorspawn.h"
+#include "core2/actorcollision.h"
 
 
 #endif

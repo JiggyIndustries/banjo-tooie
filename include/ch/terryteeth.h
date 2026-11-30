@@ -3,12 +3,12 @@
 
 #include "common.h"
 #include "ch/exploder.h"
-#include "core2/1E93440.h"
-#include "core2/1E9A960.h"
-#include "core2/1EAD6C0.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDFED0.h"
+#include "core2/particle/particle.h"
+#include "core2/sfx/source.h"
+#include "core2/cheat.h"
+#include "core2/actor_array.h"
+#include "core2/actorevent.h"
+#include "core2/actorlist.h"
 
 #include "su/jiggy.h"
 #include "gl/cutDll.h"

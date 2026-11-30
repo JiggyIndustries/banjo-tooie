@@ -2,12 +2,12 @@
 #define __GC_LEVEL_H__
 
 #include "common.h"
-#include "core2/1E78170.h"
-#include "core2/1E7AB30.h"
-#include "core2/1EA78C0.h"
-#include "core2/1EA0AA0.h"
-#include "core2/1E80A70.h"
-#include "core2/1EB3750.h"
+#include "core2/bs/storedState.h"
+#include "core2/health.h"
+#include "core2/hudtimer.h"
+#include "core2/map/cutscene_triggers.h"
+#include "core2/gameloop.h"
+#include "core2/flags_bitfield.h"
 
 #include "gc/sectionDll.h"
 #include "co/sectionstor.h"

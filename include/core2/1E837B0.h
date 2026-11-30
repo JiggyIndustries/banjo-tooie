@@ -2,8 +2,8 @@
 #define __CORE2_1E837B0_H__
 
 #include "common.h"
-#include "core1/1E33860.h"
-#include "core2/1EB3750.h"
+#include "core1/heapsearch.h"
+#include "core2/flags_bitfield.h"
 
 void func_800A9EC0(s32);
 s32 func_800A9F14(s32);

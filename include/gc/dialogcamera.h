@@ -2,10 +2,10 @@
 #define __GC_DIALOG_CAMERA_H__
 
 #include "common.h"
-#include "core2/1E9A960.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDFED0.h"
+#include "core2/sfx/source.h"
+#include "core2/character.h"
+#include "core2/actorevent.h"
+#include "core2/actorlist.h"
 
 #include "ca/pod.h"
 #include "gc/dialogDll.h"

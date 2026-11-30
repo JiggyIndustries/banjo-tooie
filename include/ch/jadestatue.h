@@ -2,13 +2,13 @@
 #define __CH_JADE_STATUE_H__
 
 #include "common.h"
-#include "core2/1EA9160.h"
-#include "core2/1EABAC0.h"
-#include "core2/1EB2840.h"
+#include "core2/collectable.h"
+#include "core2/huditem.h"
+#include "core2/time.h"
 
-#include "core2/1ED8C80.h"
-#include "core2/1EDAEA0.h"
-#include "core2/1EE27C0.h"
+#include "core2/actor_array.h"
+#include "core2/actordraw.h"
+#include "core2/actorcollision.h"
 #include "fx/sparkle.h"
 
 #endif

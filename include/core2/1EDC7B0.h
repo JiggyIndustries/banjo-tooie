@@ -2,10 +2,10 @@
 #define __CORE2_1EDC7B0_H__
 
 #include "common.h"
-#include "core2/1EA5180.h"
-#include "core2/1EC4CC0.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDFED0.h"
+#include "core2/gc/bound.h"
+#include "core2/actor_cubepropsystem.h"
+#include "core2/actor_array.h"
+#include "core2/actorlist.h"
 #include "ch/bad/shad.h"
 
 void func_80102EC0(Actor *);

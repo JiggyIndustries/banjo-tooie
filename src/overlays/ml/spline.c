@@ -1,7 +1,7 @@
 #include "common.h"
-#include "core2/1ECB9F0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
+#include "core2/float_asm.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
 
 typedef void (*SplineFn)(f32, s32, f32 (*)[3], f32 *);
 

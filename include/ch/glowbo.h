@@ -14,35 +14,35 @@
 #include "su/baddiedialog.h"
 #include "su/dialog.h"
 
-#include "core1/1E2B200.h"
+#include "core1/trig.h"
 
-#include "core2/1E691A0.h"
-#include "core2/1E93440.h"
+#include "ba/activeplayer.h"
+#include "core2/particle/particle.h"
 
-#include "core2/1EA1DA0.h"
-#include "core2/1EA9160.h"
-#include "core2/1EAAD80.h"
+#include "core2/vtx/gclights.h"
+#include "core2/collectable.h"
+#include "core2/inventory.h"
 
-#include "core2/1EB2840.h"
-#include "core2/1EB3750.h"
+#include "core2/time.h"
+#include "core2/flags_bitfield.h"
 #include "core2/rand.h"
-#include "core2/1EB5E70.h"
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
+#include "core2/model/modelRender.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
 
-#include "core2/1ECB0F0.h"
-#include "core2/1ECD170.h"
+#include "core2/mlangle.h"
+#include "ba/playerapi.h"
 
 
-#include "core2/1ED8C80.h"
-#include "core2/1EDAEA0.h"
-#include "core2/1EDB4D0.h"
+#include "core2/actor_array.h"
+#include "core2/actordraw.h"
+#include "core2/actoranim.h"
 
-#include "core2/1EE1510.h"
-#include "core2/1EE27C0.h"
-#include "core2/1EE4270.h"
-#include "core2/1EE5DF0.h"
+#include "core2/actorspawn.h"
+#include "core2/actorcollision.h"
+#include "core2/actormove.h"
+#include "core2/actorplayer.h"
 
 typedef struct {
     f32 unk0[3];

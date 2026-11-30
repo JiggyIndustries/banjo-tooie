@@ -3,14 +3,14 @@
 
 
 #include "common.h"
-#include "core2/1EBB4F0.h"
+#include "core2/sprite/render.h"
 #include "ba/playerstate.h"
-#include "core2/1E7D460.h"
-#include "core2/1E80A70.h"
-#include "core2/1E831D0.h"
-#include "core2/1EAF950.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
+#include "ba/camera.h"
+#include "core2/gameloop.h"
+#include "core2/demo.h"
+#include "core2/asset.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
 
 void _baeggcursor_entrypoint_1(PlayerState*);
 u8 _baeggcursor_entrypoint_2(PlayerState*);

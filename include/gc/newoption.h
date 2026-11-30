@@ -73,13 +73,13 @@ typedef struct NewOptionMenu {
     /* 0x25C */ f32 width;
 } NewOptionMenu;
 
-#include "core1/1E2D890.h"
-#include "core2/1EB2840.h"
+#include "core1/joy.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1ECB9F0.h"
-#include "core2/1ED4E30.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDA900.h"
+#include "core2/float_asm.h"
+#include "core2/musicplayer.h"
+#include "core2/actor_array.h"
+#include "core2/actorevent.h"
 #include "gl/dbstring.h"
 #include "gl/dialog.h"
 

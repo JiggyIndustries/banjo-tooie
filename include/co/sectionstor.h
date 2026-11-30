@@ -3,7 +3,7 @@
 
 #include "memory.h"
 #include "gc/collectDLL.h"
-#include "core2/1EB3750.h"
+#include "core2/flags_bitfield.h"
 #include "su/baddiestore.h"
 
 

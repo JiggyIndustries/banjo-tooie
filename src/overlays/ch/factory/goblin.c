@@ -1,5 +1,5 @@
 #include "ch/factory/goblin.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 void func_8080007C_chfactorygoblin(Actor* arg0);
 

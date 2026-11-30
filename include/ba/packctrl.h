@@ -3,9 +3,9 @@
 
 #include <ultra64.h>
 
-#include "core2/1E71B00.h"
-#include "core2/1E78170.h"
-#include "core2/1EC8070.h"
+#include "core2/climb.h"
+#include "core2/bs/storedState.h"
+#include "core2/ml.h"
 #include "ba/playerstate.h"
 
 typedef struct ba_packctrl_s {

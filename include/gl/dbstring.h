@@ -2,7 +2,7 @@
 #define __GL_DBSTRING_H__
 
 #include "common.h"
-#include "core2/1EAF950.h"
+#include "core2/asset.h"
 #include "gl/dialog.h"
 
 u8* _gldbstring_entrypoint_0(u8* TextAddress, s32 a1);

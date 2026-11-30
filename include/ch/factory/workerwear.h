@@ -2,16 +2,16 @@
 #define __CH_FACTORY_WORKERWEAR_H__
 
 #include "common.h"
-#include "core1/1E2B200.h"
-#include "core2/1E93440.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1ECA640.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDB4D0.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EE4020.h"
+#include "core1/trig.h"
+#include "core2/particle/particle.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/mlscalar.h"
+#include "core2/actor_array.h"
+#include "core2/actorevent.h"
+#include "core2/actoranim.h"
+#include "core2/actormodel.h"
+#include "core2/actorlayer.h"
 
 #endif

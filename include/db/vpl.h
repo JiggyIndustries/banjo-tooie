@@ -43,7 +43,7 @@ typedef struct DbVpl {
 } DbVpl;
 
 #include "memory.h"
-#include "core2/1E8A670.h"
+#include "core2/model/volumelist.h"
 
 struct VertexList;
 

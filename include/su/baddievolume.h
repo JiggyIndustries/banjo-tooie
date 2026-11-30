@@ -3,13 +3,13 @@
 
 #include "common.h"
 #include "core1/mlmtx.h"
-#include "core2/1E875C0.h"
-#include "core2/1E8A670.h"
+#include "core2/anim/anim_defrag.h"
+#include "core2/model/volumelist.h"
 #include "core2/rand.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1EDC070.h"
-#include "core2/1EDCA30.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/actorrotation.h"
+#include "core2/actormodel.h"
 
 
 s32 _subaddievolume_entrypoint_0(Actor*, f32[][3], s32, s32, s32*);

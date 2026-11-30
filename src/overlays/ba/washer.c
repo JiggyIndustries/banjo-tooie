@@ -2,14 +2,14 @@
 
 #include "ba/washer.h"
 
-#include "core2/1E6A730.h"
-#include "core2/1E6B900.h"
-#include "core2/1E75920.h"
-#include "core2/1EB2840.h"
-#include "core2/1EBA250.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECE0B0.h"
+#include "ba/bubbles.h"
+#include "ba/model.h"
+#include "ba/playerposition.h"
+#include "core2/time.h"
+#include "core2/anim/boneoverride.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/character.h"
 #include "ch/laundry.h"
 
 s32 bawasher_entrypoint_0(void){

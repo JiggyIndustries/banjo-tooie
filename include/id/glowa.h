@@ -2,8 +2,8 @@
 #define __ID_GLOWA_H__
 
 #include "common.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
 #include "gl/id.h"
 
 typedef struct IdGlowa {

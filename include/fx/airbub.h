@@ -3,8 +3,8 @@
 
 #include "common.h"
 #include "fx/ripple.h"
-#include "core2/1E8F430.h"
-#include "core2/1E93440.h"
+#include "core2/font/print.h"
+#include "core2/particle/particle.h"
 
 struct Emitter;
 

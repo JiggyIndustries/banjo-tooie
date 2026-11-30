@@ -1,5 +1,5 @@
 #include "ch/transparentfish.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0[3];

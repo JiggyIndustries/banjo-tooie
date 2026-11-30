@@ -2,8 +2,8 @@
 #define __CH_LIGHT_DEMON_H__
 
 #include "common.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EDED00.h"
+#include "core2/vtx/gclights.h"
+#include "core2/character.h"
+#include "core2/actorspline.h"
 
 #endif

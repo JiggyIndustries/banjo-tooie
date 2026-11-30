@@ -8,15 +8,15 @@
 #include "su/jiggy.h"
 #include "gl/cutDll.h"
 
-#include "core2/1EAD6C0.h"
-#include "core2/1EB2840.h"
-#include "core2/1EB3750.h"
-#include "core2/1ECA640.h"
-#include "core2/1EC4CC0.h"
+#include "core2/cheat.h"
+#include "core2/time.h"
+#include "core2/flags_bitfield.h"
+#include "core2/mlscalar.h"
+#include "core2/actor_cubepropsystem.h"
 
-#include "core2/1EE27C0.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDB4D0.h"
+#include "core2/actorcollision.h"
+#include "core2/actor_array.h"
+#include "core2/actoranim.h"
 
 typedef struct {
     f32 unk0[3];

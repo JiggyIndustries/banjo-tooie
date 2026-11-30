@@ -4,14 +4,14 @@
 #include "common.h"
 #include "vector.h"
 #include "core1/heap.h"
-#include "core2/1E9A960.h"
-#include "core2/1EAF950.h"
-#include "core2/1EB2840.h"
+#include "core2/sfx/source.h"
+#include "core2/asset.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1EB5E70.h"
-#include "core2/1EBCFC0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
+#include "core2/model/modelRender.h"
+#include "core2/viewport.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
 
 typedef struct FxRainDrop {
     /* 0x00 */ f32 position[3];

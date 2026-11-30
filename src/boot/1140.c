@@ -1,7 +1,7 @@
 #include "types.h"
 #include "buffers.h"
 
-// Copy of core1's 1E33CF0.c
+// Copy of core1's rarezip.c
 
 void func_80001590(void);
 u32 func_800016CC(void);

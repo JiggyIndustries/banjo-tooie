@@ -2,12 +2,12 @@
 #define __SU_MISSILEHOME_H__
 
 #include "common.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EE27C0.h"
-#include "core2/1EE5DF0.h"
+#include "core2/time.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/character.h"
+#include "core2/actorcollision.h"
+#include "core2/actorplayer.h"
 #include "su/baddielink.h"
 
 typedef struct {

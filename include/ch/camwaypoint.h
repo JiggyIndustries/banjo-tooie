@@ -2,11 +2,11 @@
 #define __CH_CAMWAYPOINT_H__
 
 #include "common.h"
-#include "core2/1E691A0.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1EE92B0.h"
-#include "core2/1EE9AB0.h"
+#include "ba/activeplayer.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/nc/camera_nodemanager.h"
+#include "core2/nc/dynamicCamera.h"
 #include "nc/ba/waypoint.h"
 
 #endif

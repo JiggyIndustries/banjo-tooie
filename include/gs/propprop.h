@@ -55,13 +55,13 @@ typedef struct {
     /* 0x0A */ u16 unkA_0 : 1;
 } PropPropFlags;
 
-#include "core1/1E29B60.h"
-#include "core2/1E88E90.h"
-#include "core2/1E8A670.h"
-#include "core2/1E8BFE0.h"
-#include "core2/1E993C0.h"
-#include "core2/1EC4CC0.h"
-#include "core2/1EC8070.h"
+#include "core1/init.h"
+#include "core2/sprite/sprite.h"
+#include "core2/model/volumelist.h"
+#include "core2/model/modelbin.h"
+#include "core2/propModelList.h"
+#include "core2/actor_cubepropsystem.h"
+#include "core2/ml.h"
 #include "gs/proplookup.h"
 
 void _gspropprop_entrypoint_2(PropPropRecord*);

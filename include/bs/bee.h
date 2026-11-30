@@ -10,10 +10,10 @@
 #include "ba/roll.h"
 #include "ba/stick.h"
 
-#include "core2/1E6B900.h"
-#include "core2/1E6F080.h"
-#include "core2/1E75710.h"
-#include "core2/1E77A20.h"
+#include "ba/model.h"
+#include "ba/groundprobe.h"
+#include "core2/pitch.h"
+#include "core2/bs/statemachine.h"
 
 // Code
 void _bsbee_entrypoint_0(PlayerState *);

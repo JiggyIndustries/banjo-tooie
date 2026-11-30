@@ -5,9 +5,9 @@
 #include "gl/cutDll.h"
 #include "su/jiggy.h"
 #include "ch/doormake.h"
-#include "core2/1EDB4D0.h"
-#include "core2/1EB3750.h"
-#include "core2/1EAD6C0.h"
+#include "core2/actoranim.h"
+#include "core2/flags_bitfield.h"
+#include "core2/cheat.h"
 
 typedef struct {
 	s32* unk0;

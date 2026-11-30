@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "core2/rand.h"
-#include "core2/1EB3750.h"
+#include "core2/flags_bitfield.h"
 
 s32 _chboggykids_entrypoint_0(Actor*);
 

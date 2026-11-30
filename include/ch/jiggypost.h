@@ -4,7 +4,7 @@
 #include "common.h"
 #include "su/baddiedialog.h"
 #include "su/jiggy.h"
-#include "core2/1EDB4D0.h"
+#include "core2/actoranim.h"
 #include "gc/goto.h"
 #include "gc/dialogcamera.h"
 

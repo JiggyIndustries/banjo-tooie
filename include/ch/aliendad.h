@@ -8,9 +8,9 @@
 #include "su/baddiedialog.h"
 #include "su/baddieskeleton.h"
 
-#include "core2/1EB3750.h"
-#include "core2/1EC8070.h"
-#include "core2/1EE1510.h"
+#include "core2/flags_bitfield.h"
+#include "core2/ml.h"
+#include "core2/actorspawn.h"
 
 
 #endif

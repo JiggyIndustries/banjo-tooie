@@ -4,12 +4,12 @@
 
 #include <ultra64.h>
 #include "common.h"
-#include "core1/1E2B200.h"
-#include "core2/1E6B900.h"
-#include "core2/1E76CC0.h"
-#include "core2/1EB2840.h"
-#include "core2/1EBA250.h"
-#include "core2/1ECA640.h"
+#include "core1/trig.h"
+#include "ba/model.h"
+#include "ba/sfx.h"
+#include "core2/time.h"
+#include "core2/anim/boneoverride.h"
+#include "core2/mlscalar.h"
 #include "ba/physics.h"
 #include "ba/playerstate.h"
 

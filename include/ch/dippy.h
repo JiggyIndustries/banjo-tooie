@@ -14,12 +14,12 @@
 #include "id/worldmake.h"
 #include "id/world.h"
 #include "id/wibble.h"
-#include "core2/1EB5E70.h"
-#include "core2/1E93440.h"
-#include "core2/1E97EF0.h"
-#include "core2/1EA9160.h"
-#include "core2/1EA5180.h"
-#include "core2/1EE7080.h"
+#include "core2/model/modelRender.h"
+#include "core2/particle/particle.h"
+#include "core2/map/mapModel.h"
+#include "core2/collectable.h"
+#include "core2/gc/bound.h"
+#include "core2/sfxchannel.h"
 
 typedef struct {
     u16 pad0;

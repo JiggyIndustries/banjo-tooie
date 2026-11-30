@@ -10,14 +10,14 @@
 #include "ba/move/goto.h"
 #include "ba/yaw.h"
 #include "bs/state.h"
-#include "core1/1E2B200.h"
-#include "core2/1E6F080.h"
-#include "core2/1E75920.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB0F0.h"
+#include "core1/trig.h"
+#include "ba/groundprobe.h"
+#include "ba/playerposition.h"
+#include "core2/bs/statemachine.h"
+#include "core2/bs/player_spawn.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/mlangle.h"
 
 
 #endif // __BS_DRONE_JUMP__

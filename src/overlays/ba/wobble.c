@@ -2,10 +2,10 @@
 
 #include "ba/wobble.h"
 
-#include "core2/1E6A730.h"
-#include "core2/1E6B900.h"
-#include "core2/1EBA250.h"
-#include "core2/1ECA640.h"
+#include "ba/bubbles.h"
+#include "ba/model.h"
+#include "core2/anim/boneoverride.h"
+#include "core2/mlscalar.h"
 
 
 s32 bawobble_entrypoint_0(void) {

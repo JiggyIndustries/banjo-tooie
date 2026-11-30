@@ -2,8 +2,8 @@
 #define __FX_SPGOLD_H__
 
 #include "common.h"
-#include "core2/1E8EFC0.h"
-#include "core2/1E93440.h"
+#include "core2/particle/particleemittermanager.h"
+#include "core2/particle/particle.h"
 
 struct Emitter;
 

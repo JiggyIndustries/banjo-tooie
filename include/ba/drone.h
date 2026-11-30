@@ -9,10 +9,10 @@
 #include "ba/flag.h"
 #include "ba/move/goto.h"
 #include "bs/state.h"
-#include "core2/1E66990.h"
-#include "core2/1E75920.h"
-#include "core2/1E77A20.h"
-#include "core2/1EC8070.h"
+#include "core2/playerutils.h"
+#include "ba/playerposition.h"
+#include "core2/bs/statemachine.h"
+#include "core2/ml.h"
 #include "player.h"
 
 s32 _badrone_entrypoint_0(void);

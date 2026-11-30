@@ -4,9 +4,9 @@
 #include "common.h"
 #include "assets.h"
 #include "fx/dlsmoke.h"
-#include "core2/1E8F430.h"
-#include "core2/1E93440.h"
-#include "core2/1EC8070.h"
+#include "core2/font/print.h"
+#include "core2/particle/particle.h"
+#include "core2/ml.h"
 
 struct Emitter;
 

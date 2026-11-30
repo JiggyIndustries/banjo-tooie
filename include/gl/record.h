@@ -2,7 +2,7 @@
 #define __GL_RECORD_H__
 
 #include "common.h"
-#include "core2/1EAED30.h"
+#include "core2/assetcache.h"
 #include "gc/sectionDll.h"
 
 typedef struct {

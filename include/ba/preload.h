@@ -2,10 +2,10 @@
 #define __BA_PRELOAD_H__
 
 #include "common.h"
-#include "core2/1E78170.h"
+#include "core2/bs/storedState.h"
 #include "core2/1E82660.h"
-#include "core2/1EAD060.h"
-#include "core2/1EC3810.h"
+#include "core2/gamestate.h"
+#include "core2/map/gsworld.h"
 #include "ba/playerstate.h"
 #include "transformations.h"
 

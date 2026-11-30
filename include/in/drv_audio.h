@@ -2,14 +2,14 @@
 #define __IN_DRV_AUDIO_H__
 
 #include "common.h"
-#include "core2/1E691A0.h"
-#include "core2/1E9A960.h"
-#include "core2/1EB3750.h"
-#include "core2/1EB57A0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1EDFED0.h"
-#include "core2/1EE92B0.h"
+#include "ba/activeplayer.h"
+#include "core2/sfx/source.h"
+#include "core2/flags_bitfield.h"
+#include "core2/vec3farray.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
+#include "core2/actorlist.h"
+#include "core2/nc/camera_nodemanager.h"
 
 typedef struct {
     /* 0x00 */ u16 id;

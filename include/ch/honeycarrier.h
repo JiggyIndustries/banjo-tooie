@@ -2,27 +2,27 @@
 #define __CH_HONEY_CARRIER_H__
 
 #include "common.h"
-#include "core1/1E2B200.h"
+#include "core1/trig.h"
 
-#include "core2/1EB2840.h"
-#include "core2/1EB3750.h"
+#include "core2/time.h"
+#include "core2/flags_bitfield.h"
 
 #include "core2/rand.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1EA9160.h"
+#include "core2/vtx/gclights.h"
+#include "core2/collectable.h"
 
-#include "core2/1EAAD80.h"
+#include "core2/inventory.h"
 
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
+#include "core2/ml.h"
+#include "core2/character.h"
 
-#include "core2/1ED4E30.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDAEA0.h"
+#include "core2/musicplayer.h"
+#include "core2/actor_array.h"
+#include "core2/actordraw.h"
 #include "core2/1EDC7B0.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EDED00.h"
-#include "core2/1EE27C0.h"
+#include "core2/actormodel.h"
+#include "core2/actorspline.h"
+#include "core2/actorcollision.h"
 
 #include "su/dialog.h"
 

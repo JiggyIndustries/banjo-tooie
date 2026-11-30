@@ -2,9 +2,9 @@
 #define __GL_HITTABLE_DLL_H__
 
 #include "common.h"
-#include "core2/1EB2130.h"
-#include "core2/1EC3810.h"
-#include "core2/1ECE0B0.h"
+#include "core2/collision/polydetect.h"
+#include "core2/map/gsworld.h"
+#include "core2/character.h"
 
 typedef union {
     /* 0x00 */ u16 raw;

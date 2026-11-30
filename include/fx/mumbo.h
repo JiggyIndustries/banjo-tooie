@@ -2,8 +2,8 @@
 #define __FX_MUMBO_H__
 
 #include "common.h"
-#include "core2/1E8F430.h"
-#include "core2/1E93440.h"
+#include "core2/font/print.h"
+#include "core2/particle/particle.h"
 
 void _fxmumbo_entrypoint_0(f32*, s32);
 

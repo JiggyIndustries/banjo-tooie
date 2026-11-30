@@ -3,8 +3,8 @@
 
 #include "common.h"
 #include "assets.h"
-#include "core2/1E93440.h"
-#include "core2/1E8DFA0.h"
+#include "core2/particle/particle.h"
+#include "core2/particle/particleupdate.h"
 
 void _fxtwinkle_entrypoint_0(f32 *);
 void _fxtwinkle_entrypoint_1(f32*, AssetId);

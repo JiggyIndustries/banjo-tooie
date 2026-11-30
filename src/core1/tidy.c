@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include "threads.h"
-#include "core2/1E80A70.h"
+#include "core2/gameloop.h"
 
 // tidy_thread_entry
 void defragthread_entry(void*);

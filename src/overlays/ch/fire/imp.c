@@ -1,5 +1,5 @@
 #include "ch/fire/imp.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 extern void _sucoasterfly_entrypoint_6(Actor *, GraphicsBuffers *);
 extern void _sucoasterfly_entrypoint_2(Actor *);

@@ -2,16 +2,16 @@
 #define __SU_EGG_MOVE_H__
 
 #include "common.h"
-#include "core1/1E2B200.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1ED4440.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDFED0.h"
+#include "core1/trig.h"
+#include "core2/time.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/mlscalar.h"
+#include "core2/mlangle.h"
+#include "core2/collision.h"
+#include "core2/actor_array.h"
+#include "core2/actorlist.h"
 
 struct CollisionTri;
 

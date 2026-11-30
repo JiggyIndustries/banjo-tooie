@@ -17,14 +17,14 @@
 #include "bs/state.h"
 
 #include "core2/anctrl.h"
-#include "core2/1E66990.h"
-#include "core2/1E6B900.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
-#include "core2/1EB2840.h"
+#include "core2/playerutils.h"
+#include "ba/model.h"
+#include "ba/interrupt.h"
+#include "ba/sfx.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/modelappendages.h"
+#include "core2/abilityprogress.h"
+#include "core2/time.h"
 #include "core2/rand.h"
 
 void bsbflap_init(PlayerState *self);

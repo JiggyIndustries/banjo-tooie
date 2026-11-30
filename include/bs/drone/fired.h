@@ -9,10 +9,10 @@
 #include "ba/data.h"
 #include "ba/yaw.h"
 #include "bs/state.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E77A20.h"
-#include "core2/1E7BFA0.h"
+#include "ba/interrupt.h"
+#include "ba/sfx.h"
+#include "core2/bs/statemachine.h"
+#include "ba/stepfx.h"
 
 
 

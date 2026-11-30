@@ -2,16 +2,16 @@
 #define __CH_LAVA_EXPLOD_BUILD_H__
 
 #include "common.h"
-#include "core1/1E2F380.h"
-#include "core2/1E8DFA0.h"
-#include "core2/1E93440.h"
-#include "core2/1E9A960.h"
-#include "core2/1EB3750.h"
+#include "core1/bamotor.h"
+#include "core2/particle/particleupdate.h"
+#include "core2/particle/particle.h"
+#include "core2/sfx/source.h"
+#include "core2/flags_bitfield.h"
 #include "core2/rand.h"
-#include "core2/1EBAA10.h"
-#include "core2/1EC8070.h"
+#include "core2/nc/camera_motor2.h"
+#include "core2/ml.h"
 #include "core2/1EDC7B0.h"
-#include "core2/1EE5DF0.h"
+#include "core2/actorplayer.h"
 #include "ch/exploder.h"
 
 

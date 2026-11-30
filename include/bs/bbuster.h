@@ -18,16 +18,16 @@
 #include "bs/state.h"
 
 #include "core2/anctrl.h"
-#include "core2/1E66990.h"
-#include "core2/1E68670.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E75620.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECB9F0.h"
+#include "core2/playerutils.h"
+#include "ba/hitbox.h"
+#include "ba/interrupt.h"
+#include "ba/iFrame.h"
+#include "ba/sfx.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/modelappendages.h"
+#include "core2/abilityprogress.h"
+#include "core2/time.h"
+#include "core2/float_asm.h"
 
 void bsbbuster_setSubstate(PlayerState *self, int substate);
 void bsbbuster_end(PlayerState *self);

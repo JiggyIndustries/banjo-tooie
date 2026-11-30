@@ -15,11 +15,11 @@
 #include "bs/state.h"
 
 #include "core2/anctrl.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
+#include "ba/interrupt.h"
+#include "ba/sfx.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/modelappendages.h"
+#include "core2/abilityprogress.h"
 #include "core2/rand.h"
 
 void func_80800000_bstwirl(PlayerState *self);

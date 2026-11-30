@@ -3,10 +3,10 @@
 
 #include "common.h"
 #include "vector.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1EB2840.h"
+#include "core2/vtx/gclights.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1EC8070.h"
+#include "core2/ml.h"
 
 typedef struct {
     /* 0x00 */ u8 type;

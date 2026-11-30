@@ -1,5 +1,5 @@
 #include "ch/lagoon/pirate.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 extern void _sucoaster_entrypoint_1(Actor *);
 extern CallbackTable *_sucoasterhit_entrypoint_0(void);

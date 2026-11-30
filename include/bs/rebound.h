@@ -6,7 +6,7 @@
 #include "ba/bounce.h"
 #include "bs/state.h"
 #include "bs/walk.h"
-#include "core2/1E66990.h"
+#include "core2/playerutils.h"
 #include "common.h"
 #include "bs.h"
 

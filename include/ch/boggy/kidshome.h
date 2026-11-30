@@ -2,11 +2,11 @@
 #define __CH_BOGGY_KIDSHOME_H__
 
 #include "common.h"
-#include "core2/1E9A960.h"
-#include "core2/1EB3750.h"
+#include "core2/sfx/source.h"
+#include "core2/flags_bitfield.h"
 #include "core2/rand.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDB4D0.h"
+#include "core2/actor_array.h"
+#include "core2/actoranim.h"
 #include "gc/dialogcamera.h"
 #include "gl/cutDll.h"
 #include "su/baddieaudioquick.h"

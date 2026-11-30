@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
-#include "core2/1EC7E20.h"
+#include "core2/worldeffect.h"
 #include "gl/idmake.h"
 
 struct GlIdMake;

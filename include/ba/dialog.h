@@ -2,13 +2,13 @@
 #define __BA_DIALOG__
 
 #include "common.h"
-#include "core2/1E67DA0.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E75920.h"
-#include "core2/1E77A20.h"
-#include "core2/1E99980.h"
-#include "core2/1EB3750.h"
-#include "core2/1ECE0B0.h"
+#include "ba/marker.h"
+#include "ba/interrupt.h"
+#include "ba/playerposition.h"
+#include "core2/bs/statemachine.h"
+#include "core2/gc/dialog.h"
+#include "core2/flags_bitfield.h"
+#include "core2/character.h"
 
 typedef struct {
     u8 unk0[0x1A];

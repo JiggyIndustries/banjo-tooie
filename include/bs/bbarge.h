@@ -15,14 +15,14 @@
 #include "ba/timer.h"
 
 #include "core2/anctrl.h"
-#include "core2/1E68670.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E76880.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
+#include "ba/hitbox.h"
+#include "ba/interrupt.h"
+#include "ba/yawmode.h"
+#include "ba/sfx.h"
+#include "core2/bs/statemachine.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/modelappendages.h"
+#include "core2/abilityprogress.h"
 
 void bsbbarge_setSubstate(PlayerState *self, int substate);
 void bsbbarge_end(PlayerState *self);

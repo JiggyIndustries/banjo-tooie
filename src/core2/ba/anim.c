@@ -4,11 +4,11 @@
 #include "ba/anim.h"
 #include "ba/physics.h"
 
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB9F0.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EB5E70.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/float_asm.h"
+#include "core2/character.h"
+#include "core2/model/modelRender.h"
 
 
 #define BAANIM_BIGHEAD 0x4

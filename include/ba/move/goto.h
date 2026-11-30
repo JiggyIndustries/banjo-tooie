@@ -4,10 +4,10 @@
 #include "common.h"
 #include "ba/physics.h"
 #include "ba/playerstate.h"
-#include "core2/1E75920.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
+#include "ba/playerposition.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
 
 extern void _bamovegoto_entrypoint_0(PlayerState *self);
 extern void _bamovegoto_entrypoint_1(PlayerState *self);

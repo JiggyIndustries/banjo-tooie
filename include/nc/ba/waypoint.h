@@ -4,7 +4,7 @@
 #include "ba/playerstate.h"
 #include "nc/dyncam.h"
 #include "memory.h"
-#include "core2/1EC8070.h"
+#include "core2/ml.h"
 
 typedef struct nc_ba_waypoint_entry_s {
     /* 0x00 */ f32 position[3];

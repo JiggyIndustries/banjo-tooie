@@ -4,10 +4,10 @@
 
 #include "ba/key.h"
 #include "ba/flag.h"
-#include "core2/1E66990.h"
-#include "core2/1EA0690.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
+#include "core2/playerutils.h"
+#include "core2/abilityprogress.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
 #include "su/inv.h"
 
 #define NOT(x) ((x) ^ 1)

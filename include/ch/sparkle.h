@@ -3,10 +3,10 @@
 
 #include "common.h"
 #include "core2/rand.h"
-#include "core2/1E93440.h"
-#include "core2/1E8DFA0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1EBCFC0.h"
+#include "core2/particle/particle.h"
+#include "core2/particle/particleupdate.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
+#include "core2/viewport.h"
 
 #endif

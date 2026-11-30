@@ -1,9 +1,9 @@
 #ifndef __GC_GAME_FIX_H__
 #define __GC_GAME_FIX_H__
 
-#include "core2/1EA9160.h"
-#include "core2/1EAAD80.h"
-#include "core2/1EB3750.h"
+#include "core2/collectable.h"
+#include "core2/inventory.h"
+#include "core2/flags_bitfield.h"
 #include "jiggies.h"
 #include "gameflags.h"
 

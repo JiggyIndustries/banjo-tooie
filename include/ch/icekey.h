@@ -3,10 +3,10 @@
 
 #include "common.h"
 #include "su/baddiedialog.h"
-#include "core2/1E93440.h"
-#include "core2/1EAAD80.h"
-#include "core2/1ED4E30.h"
-#include "core2/1ED8C80.h"
+#include "core2/particle/particle.h"
+#include "core2/inventory.h"
+#include "core2/musicplayer.h"
+#include "core2/actor_array.h"
 
 
 #endif

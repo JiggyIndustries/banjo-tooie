@@ -3,7 +3,7 @@
 // matrices in all 32 float registers as singles; C has nothing to do for that.
 
 #include "common.h"
-#include "core1/1E2B200.h"
+#include "core1/trig.h"
 #include "core1/mlmtx.h"
 
 // The ROM build assembles the asm.

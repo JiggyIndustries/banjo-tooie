@@ -2,10 +2,10 @@
 #define __GL_GLOBALSETTINGS_H__
 
 #include "common.h"
-#include "core1/1E2A0E0.h"
-#include "core1/1E2C940.h"
+#include "core1/audio_manager.h"
+#include "core1/vimgr.h"
 #include "core1/heap.h"
-#include "core2/1EB3750.h"
+#include "core2/flags_bitfield.h"
 #include "gl/gamestore.h"
 #include "gl/globaldata.h"
 

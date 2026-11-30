@@ -2,12 +2,12 @@
 #define __CH_FACTORY_BTWMDOOR_H__
 
 #include "common.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EDB4D0.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EE5DF0.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
+#include "core2/character.h"
+#include "core2/actoranim.h"
+#include "core2/actormodel.h"
+#include "core2/actorplayer.h"
 #include "ch/mrtannoy.h"
 #include "su/baddieaudioloop.h"
 #include "su/baddieaudioquick.h"

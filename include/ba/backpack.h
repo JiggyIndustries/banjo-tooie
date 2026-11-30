@@ -6,9 +6,9 @@
 #include "ba/anim.h"
 #include "ba/playerstate.h"
 #include "core2/anctrl.h"
-#include "core2/1E6B900.h"
-#include "core2/1EB57A0.h"
-#include "core2/1EB5E70.h"
+#include "ba/model.h"
+#include "core2/vec3farray.h"
+#include "core2/model/modelRender.h"
 
 struct ModelBin;
 

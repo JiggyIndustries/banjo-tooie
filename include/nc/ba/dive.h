@@ -5,12 +5,12 @@
 #include "nc/dyncam.h"
 #include "player.h"
 
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1EE9AB0.h"
-#include "core2/1EEBA50.h"
-#include "core2/1EEC090.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/nc/dynamicCamera.h"
+#include "core2/nc/camlookat.h"
+#include "core2/nc/camyaw.h"
 
 typedef struct nc_ba_dive_s {
     /* 0x00 */ f32 direction[3];

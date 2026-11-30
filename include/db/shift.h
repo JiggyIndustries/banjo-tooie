@@ -2,8 +2,8 @@
 #define __DB_SHIFT_H__
 
 #include "common.h"
-#include "core2/1E8A670.h"
-#include "core2/1ECBB80.h"
+#include "core2/model/volumelist.h"
+#include "core2/mlvec2.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0[2];

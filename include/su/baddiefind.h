@@ -2,11 +2,11 @@
 #define __SU_BADDIE_FIND_H__
 
 #include "common.h"
-#include "core2/1E96E60.h"
-#include "core2/1EC2FD0.h"
-#include "core2/1EC8070.h"
-#include "core2/1EDD9C0.h"
-#include "core2/1EDFED0.h"
+#include "core2/gccube.h"
+#include "core2/cubeprop.h"
+#include "core2/ml.h"
+#include "core2/baddiemem.h"
+#include "core2/actorlist.h"
 
 //Find the actor currently present in the scene
 Actor* _subaddiefind_entrypoint_0(f32*, s32 propId, s32, f32 *);

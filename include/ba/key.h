@@ -5,7 +5,7 @@
 
 #include "buttons.h"     // ButtonId
 #include "ba/playerstate.h" // PlayerState
-#include "core2/1E965B0.h"  // unkfunc_800BCE84
+#include "core2/keyhistory.h"  // unkfunc_800BCE84
 
 
 typedef struct ba_key_s {

@@ -2,14 +2,14 @@
 
 #include "ba/van.h"
 
-#include "core2/1E6A730.h"
-#include "core2/1E6B900.h"
-#include "core2/1E75920.h"
-#include "core2/1E76CC0.h"
-#include "core2/1EB2840.h"
-#include "core2/1E9A960.h"
-#include "core2/1EBA250.h"
-#include "core2/1ECA640.h"
+#include "ba/bubbles.h"
+#include "ba/model.h"
+#include "ba/playerposition.h"
+#include "ba/sfx.h"
+#include "core2/time.h"
+#include "core2/sfx/source.h"
+#include "core2/anim/boneoverride.h"
+#include "core2/mlscalar.h"
 
 s16 D_808002F0_bavan[8] = {518, 19, 1286, 10, 256, 0, 0, 0};  // 02 06 00 13 05 06 00 0A  01 00 00 00 00 00 00 00
 

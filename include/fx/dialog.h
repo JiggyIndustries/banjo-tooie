@@ -2,12 +2,12 @@
 #define __FX_DIALOG_H__
 
 #include "common.h"
-#include "core2/1EAF950.h"
-#include "core2/1EB5E70.h"
-#include "core2/1EB93C0.h"
-#include "core2/1EBB4F0.h"
-#include "core2/1EC8070.h"
-#include "core2/1EDD9C0.h"
+#include "core2/asset.h"
+#include "core2/model/modelRender.h"
+#include "core2/anim/bonetransformlist.h"
+#include "core2/sprite/render.h"
+#include "core2/ml.h"
+#include "core2/baddiemem.h"
 
 void _fxdialog_entrypoint_0(void);
 void _fxdialog_entrypoint_1(s32 arg0, s32 arg1);

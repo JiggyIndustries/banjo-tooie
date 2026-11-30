@@ -1,9 +1,9 @@
 #include "bs/firstp.h"
-#include "core2/1ED68A0.h"
-#include "ba/bykaz.h"
+#include "core2/theme.h"
+#include "ba/babykaz.h"
 #include "ch/1pfreeze.h"
-#include "core2/1ED2190.h"
-#include "core2/1ED4440.h"
+#include "core2/multichar.h"
+#include "core2/collision.h"
 #include "ba/playerstate.h"
 
 // Per-character camera and arms model.

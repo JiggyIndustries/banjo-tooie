@@ -10,7 +10,7 @@
 // The ROM build assembles the asm.
 #ifdef NON_MATCHING
 
-// Defined in core2/1EBA250.c, which has no header entry for them.
+// Defined in core2/anim/boneoverride.c, which has no header entry for them.
 void func_800E0CB4(Unkfunc_800E0960_1* arg0, u8 arg1, f32 arg2[4]);
 void func_800E0E94(Unkfunc_800E0960_1* arg0, u8 arg1, f32 arg2[3]);
 void func_800E0FE8(Unkfunc_800E0960_1* arg0, u8 arg1, f32 arg2[3]);

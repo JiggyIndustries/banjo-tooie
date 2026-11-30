@@ -11,10 +11,10 @@
 #include "ba/playerstate.h"
 #include "ba/flamethrower.h"
 #include "bs/kaz/still.h"
-#include "core2/1E75710.h"
-#include "core2/1E75920.h"
-#include "core2/1E76CC0.h"
-#include "core2/1EC8070.h"
+#include "core2/pitch.h"
+#include "ba/playerposition.h"
+#include "ba/sfx.h"
+#include "core2/ml.h"
 #include "bs.h"
 
 extern void _bskazflamethrower_entrypoint_0(PlayerState *self, f32 arg1[3], f32 arg2[3]);

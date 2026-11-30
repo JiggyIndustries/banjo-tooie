@@ -5,17 +5,17 @@
 #include "nc/dyncam.h"
 #include "player.h"
 
-#include "core1/1E2B200.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EE9AB0.h"
-#include "core2/1EEBA50.h"
-#include "core2/1EEC090.h"
-#include "core2/1EEEC40.h"
-#include "core2/1EEEF00.h"
-#include "core2/1EEF790.h"
+#include "core1/trig.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/mlangle.h"
+#include "core2/character.h"
+#include "core2/nc/dynamicCamera.h"
+#include "core2/nc/camlookat.h"
+#include "core2/nc/camyaw.h"
+#include "core2/nc/camdistance.h"
+#include "core2/nc/campitch.h"
+#include "core2/nc/camaim.h"
 
 // ncbafly_entrypoint_1
 void ncbafly_entrypoint_2(DynCam *arg0);

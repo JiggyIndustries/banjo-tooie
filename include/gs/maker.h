@@ -24,7 +24,7 @@ typedef struct file_s {
 } File;
 
 #include "memory.h"
-#include "core2/1EAF950.h"
+#include "core2/asset.h"
 
 #define FILE_DEFAULT_SIZE 0x20
 

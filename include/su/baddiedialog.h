@@ -1,16 +1,16 @@
 #ifndef __SU_BADDIE_DIALOG_H__
 #define __SU_BADDIE_DIALOG_H__
 #include "common.h"
-#include "core1/1E2D890.h"
-#include "core2/1EB45C0.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EDA900.h"
-#include "core2/1EE5DF0.h"
-#include "core2/1EB3750.h"
-#include "core2/1E99980.h"
-#include "core2/1ECB9F0.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1EDB4D0.h"
+#include "core1/joy.h"
+#include "core2/timescore.h"
+#include "core2/character.h"
+#include "core2/actorevent.h"
+#include "core2/actorplayer.h"
+#include "core2/flags_bitfield.h"
+#include "core2/gc/dialog.h"
+#include "core2/float_asm.h"
+#include "core2/mlangle.h"
+#include "core2/actoranim.h"
 
 
 typedef struct {

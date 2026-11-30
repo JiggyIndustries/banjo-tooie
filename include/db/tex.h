@@ -17,8 +17,8 @@ typedef struct DbTexList {
 
 #include "memory.h"
 #include "core1/heap.h"
-#include "core2/1EAED30.h"
-#include "core2/1EBE020.h"
+#include "core2/assetcache.h"
+#include "core2/inflate.h"
 
 DbTexList* _dbtex_entrypoint_0(DbTexList*);
 void _dbtex_entrypoint_1(DbTexList*);

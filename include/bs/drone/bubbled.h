@@ -4,17 +4,17 @@
 
 #include <ultra64.h>
 #include "common.h"
-#include "core2/1E78BF0.h"
+#include "core2/bs/player_spawn.h"
 #include "ba/anim.h"
 #include "ba/data.h"
 #include "ba/playerstate.h"
 #include "bs/state.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E77A20.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
-#include "core2/1EDA900.h"
+#include "ba/interrupt.h"
+#include "ba/sfx.h"
+#include "core2/bs/statemachine.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
+#include "core2/actorevent.h"
 #include "core2/anctrl.h"
 
 

@@ -2,8 +2,8 @@
 #define __CH_BADDIE_SETUP_H__
 
 #include "common.h"
-#include "core2/1EE1510.h"
-#include "core2/1E7F4D0.h"
+#include "core2/actorspawn.h"
+#include "core2/spawnqueue.h"
 #include "ch/bounce.h"
 
 void _chbaddiesetup_entrypoint_0(void (*)());

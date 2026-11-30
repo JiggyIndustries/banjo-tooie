@@ -10,11 +10,11 @@
 #include "ba/physics.h"
 #include "ba/playerstate.h"
 #include "bs/state.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E7BFA0.h"
-#include "core2/1E7D460.h"
-#include "core2/1ECA640.h"
+#include "ba/interrupt.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/stepfx.h"
+#include "ba/camera.h"
+#include "core2/mlscalar.h"
 
 // bsdronelook_entrypoint_0
 // bsdronelook_entrypoint_1

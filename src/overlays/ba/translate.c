@@ -3,9 +3,9 @@
 #include "ba/translate.h"
 #include "ba/yaw.h"
 #include "db/skeleton.h"
-#include "core2/1E6B900.h"
-#include "core2/1E75920.h"
-#include "core2/1EC8070.h"
+#include "ba/model.h"
+#include "ba/playerposition.h"
+#include "core2/ml.h"
 
 void batranslate_entrypoint_3(PlayerState *self, s32 arg1);
 

@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-#include "core2/1EC2FD0.h"
+#include "core2/cubeprop.h"
 
 struct Cube;
 

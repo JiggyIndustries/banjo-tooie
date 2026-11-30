@@ -2,10 +2,10 @@
 #define __GZ_THREAD_H__
 
 #include "common.h"
-#include "core1/1E2C940.h"
-#include "core1/1E34E70.h"
-#include "core1/1E34F80.h"
-#include "core1/1E357E0.h"
-#include "core1/1E35DD0.h"
+#include "core1/vimgr.h"
+#include "core1/console_printf.h"
+#include "core1/console.h"
+#include "core1/thread.h"
+#include "core1/debugger.h"
 
 #endif

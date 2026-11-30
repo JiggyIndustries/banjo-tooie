@@ -2,8 +2,8 @@
 #define __SC_CUSTOM_BIG_H__
 
 #include "common.h"
-#include "core2/1E91790.h"
-#include "core2/1EC0300.h"
+#include "core2/fx/weather_snow.h"
+#include "core2/string.h"
 #include "sc/infobar.h"
 
 #endif

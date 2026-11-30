@@ -4,10 +4,10 @@
 #include "common.h"
 #include "core1/1E35920.h"
 #include "core1/heap.h"
-#include "core2/1E7F4D0.h"
-#include "core2/1E96E60.h"
-#include "core2/1EA5180.h"
-#include "core2/1ED8C80.h"
+#include "core2/spawnqueue.h"
+#include "core2/gccube.h"
+#include "core2/gc/bound.h"
+#include "core2/actor_array.h"
 #include "su/autobaddies.h"
 
 void _chbaddieDll_entrypoint_0(BaddieCallQueue *);

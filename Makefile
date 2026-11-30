@@ -57,11 +57,11 @@ BUILD_DIRS   := $(sort $(C_BUILD_DIRS) $(S_BUILD_DIRS) $(HS_BUILD_DIRS) $(BIN_BU
 # -O2, but with IDO 7.1 and -g. Rare split its build per directory in DK64 in
 # the same way. These objects therefore use their own compiler and opt level;
 # every other flag is unchanged.
-IDO71_SRCS := $(addprefix src/core1/n_audio/,1E36640.c 1E38970.c 1E389F0.c 1E38AA0.c \
-    1E39740.c 1E39CE0.c 1E3C9C0.c 1E3CA10.c 1E3D9B0.c 1E3DAA0.c 1E3DBE0.c \
-    1E3DC30.c 1E3DE60.c 1E3DEF0.c 1E3E710.c 1E3E7E0.c 1E3E910.c 1E3ECA0.c \
-    1E3ED50.c 1E3EDE0.c 1E41100.c 1E411A0.c 1E42660.c 1E42810.c 1E43D60.c \
-    1E440D0.c 1E440F0.c 1E44B60.c 1E44F80.c)
+IDO71_SRCS := $(addprefix src/core1/n_audio/,audio_soundplayer.c n_link.c n_heap.c n_synthesizer.c \
+    oscillator.c n_csplayer.c n_cspstop.c n_csq.c n_cspsetseq.c n_cspsetfxmix.c n_cspgettempo.c \
+    chanfade.c n_cspsettempo.c n_event.c n_synsetvol.c n_synstartvoiceparam.c n_synsetpan.c n_cents2ratio.c \
+    n_synallocfx.c n_reverb.c n_save.c n_seqplayer.c n_synsetdistortion.c n_env.c n_mainbus.c \
+    n_synsetpriority.c n_adpcm.c n_voiceeffects.c n_resample.c)
 IDO71_OBJS := $(addprefix $(BUILD_ROOT)/,$(IDO71_SRCS:.c=.c.o))
 
 # MIPS cross toolchain (assembler, linker, objcopy). Any of the usual N64
@@ -128,12 +128,12 @@ $(ASM_PROC_C_OBJS): $(BUILD_ROOT)/%.c.o: %.c | $(C_BUILD_DIRS)
 $(IDO71_OBJS): CC        := $(CC_IDO71)
 $(IDO71_OBJS): OPT_LEVEL := -g
 
-# 1E99980 wird nur mit SGIs ANSI-Praeprozessor bytegleich. In func_800C0BC0
+# gc/dialog wird nur mit SGIs ANSI-Praeprozessor bytegleich. In func_800C0BC0
 # ist die Zeilenform der GBI-Makroaufrufe tragend -- der Assembler plant bei
 # Gleichstand nach Zeilennummer, und acpp erhaelt die Umbrueche innerhalb der
 # Makroargumente, die der eingebaute Praeprozessor einebnet. -Wp,-+ laesst
 # acpp die //-Kommentare der Ultra-Header durch.
-$(BUILD_ROOT)/src/core2/1E99980.c.o: CFLAGS += -acpp -Wp,-+
+$(BUILD_ROOT)/src/core2/gc/dialog.c.o: CFLAGS += -acpp -Wp,-+
 
 # func_80800020_inantab is larger than uopt's default size threshold; without
 # -Olimit uopt skips optimizing it, which the original build evidently did not.

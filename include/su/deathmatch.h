@@ -3,8 +3,8 @@
 
 #include "common.h"
 #include "core2/rand.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
+#include "core2/ml.h"
+#include "core2/character.h"
 #include "gc/cubesearch.h"
 #include "gs/propctrl.h"
 

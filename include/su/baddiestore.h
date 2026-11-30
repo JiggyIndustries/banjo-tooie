@@ -4,10 +4,10 @@
 #include "common.h"
 #include "memory.h"
 #include "core2/anctrl.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDED00.h"
-#include "core2/1EE1510.h"
-#include "core2/1EE27C0.h"
+#include "core2/actor_array.h"
+#include "core2/actorspline.h"
+#include "core2/actorspawn.h"
+#include "core2/actorcollision.h"
 #include "gl/cutDll.h"
 
 typedef struct {

@@ -2,7 +2,7 @@
 #define __CORE1_HEAP__
 
 #include "common.h"
-#include "core1/1E33860.h"
+#include "core1/heapsearch.h"
 
 // heap_start
 extern char* D_8007E990;

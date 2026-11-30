@@ -1,0 +1,1159 @@
+#include "core2/nc/dynamicCamera.h"
+#include "core2/nc/camstick.h"
+#include "core2/nc/cambutton.h"
+#include "core2/nc/camavoid.h"
+#include "nc/ba/target.h"
+#include "nc/ba/waypoint.h"
+
+typedef void (*D_801247A0_func_t)(DynCam *);
+typedef struct {
+    /* 0x0 */ D_801247A0_func_t enter;
+    /* 0x4 */ D_801247A0_func_t update;
+    /* 0x8 */ D_801247A0_func_t exit;
+    /* 0xC */ s16 unkC;
+    /* 0xE */ s16 unkE;
+} DynCamMode;
+
+s16 D_80137340[25];
+s16 D_80137372;
+typedef s32 (*D_80124950Entry)(void);
+extern void _ncba1p_entrypoint_1(DynCam *);
+extern void _ncbaspline_entrypoint_1(DynCam *);
+extern void func_80112A84(DynCam *);
+extern void func_80113D30(DynCam *);
+extern void func_8011337C(DynCam *);
+extern void func_80115FB0(DynCam *);
+extern void func_80113410(DynCam *);
+extern s32 func_800F6690(s32);
+extern void func_80115D08(DynCam *, f32, f32, f32, f32);
+extern void func_80116050(DynCam *, f32);
+extern f32 func_80115E88(DynCam *);
+extern void func_800A4EFC(PlayerState *param_0, f32 param_1);
+extern void _ncbastring_entrypoint_4(DynCam *param_0);
+extern void func_80115DEC(DynCam *, f32, f32);
+extern short func_80112E84(DynCam *);
+extern s32 func_8011349C(f32 *, f32 *);
+extern void func_80112D90(DynCam *, f32, f32, s32, s32);
+void func_80110C88(DynCam *dyn_cam);
+s32 func_80111154(DynCam *param_0, f32 param_1);
+s32 func_80111198(DynCam *param_0, f32 param_1);
+int func_801111D0(DynCam *param_0, f32 param_1);
+void func_80111348(DynCam *dyn_cam);
+void func_801113B8(DynCam *dyn_cam);
+extern void func_80113640(DynCam *, f32 *, f32 *);
+extern void _ncbaswim_entrypoint_2(DynCam *);
+extern void _ncbaswim_entrypoint_3(DynCam *);
+extern void _ncbaswim_entrypoint_1(DynCam *);
+extern void _ncbafly_entrypoint_1(DynCam *);
+extern void _ncbafly_entrypoint_3(DynCam *);
+extern void _ncbafly_entrypoint_2(DynCam *);
+extern void _ncbadive_entrypoint_1(DynCam *);
+extern void _ncbadive_entrypoint_3(DynCam *);
+extern void _ncbadive_entrypoint_2(DynCam *);
+extern void _ncbafixpos_entrypoint_1(DynCam *);
+extern void _ncbafixpos_entrypoint_3(DynCam *);
+extern void _ncbafixpos_entrypoint_2(DynCam *);
+extern void _ncbapan_entrypoint_1(DynCam *);
+extern void _ncbapan_entrypoint_3(DynCam *);
+extern void _ncbapan_entrypoint_2(DynCam *);
+extern void _ncbadie_entrypoint_1(DynCam *);
+extern void _ncbadie_entrypoint_4(DynCam *);
+extern void _ncbadie_entrypoint_2(DynCam *);
+extern void _ncbaclimb_entrypoint_1(DynCam *);
+extern void _ncbaclimb_entrypoint_3(DynCam *);
+extern void _ncbaclimb_entrypoint_2(DynCam *);
+extern void _ncbadolly_entrypoint_1(DynCam *);
+extern void _ncbadolly_entrypoint_3(DynCam *);
+extern void _ncbadolly_entrypoint_2(DynCam *);
+extern void _ncbaspline_entrypoint_2(DynCam *);
+extern void _ncbaspline_entrypoint_4(DynCam *);
+extern void _ncbaspline_entrypoint_3(DynCam *);
+extern void _ncbaspiral_entrypoint_1(DynCam *);
+extern void _ncbaspiral_entrypoint_3(DynCam *);
+extern void _ncbaspiral_entrypoint_2(DynCam *);
+extern void _ncbapivot_entrypoint_1(DynCam *);
+extern void _ncbapivot_entrypoint_3(DynCam *);
+extern void _ncbapivot_entrypoint_2(DynCam *);
+extern void _ncbatarget_entrypoint_1(DynCam *);
+extern void _ncbatarget_entrypoint_3(DynCam *);
+extern void _ncbatarget_entrypoint_2(DynCam *);
+extern void _ncbaledge_entrypoint_0(DynCam *);
+extern void _ncbaledge_entrypoint_2(DynCam *);
+extern void _ncbaledge_entrypoint_1(DynCam *);
+extern void _ncbabee_entrypoint_0(DynCam *);
+extern void _ncbabee_entrypoint_2(DynCam *);
+extern void _ncbabee_entrypoint_1(DynCam *);
+extern void _ncbaglide_entrypoint_0(DynCam *);
+extern void _ncbaglide_entrypoint_2(DynCam *);
+extern void _ncbaglide_entrypoint_1(DynCam *);
+extern void _ncbasub_entrypoint_1(DynCam *);
+extern void _ncbasub_entrypoint_2(DynCam *);
+extern void _ncbasub_entrypoint_0(DynCam *);
+extern void _ncbasuck_entrypoint_0(DynCam *);
+extern void _ncbasuck_entrypoint_2(DynCam *);
+extern void _ncbasuck_entrypoint_1(DynCam *);
+extern void _ncbakaztorp_entrypoint_1(DynCam *);
+extern void _ncbakaztorp_entrypoint_2(DynCam *);
+extern void _ncbakaztorp_entrypoint_0(DynCam *);
+extern s32 _ncba1p_entrypoint_0(void);
+extern s32 func_80115EA0(void);
+extern s32 _ncbaclimb_entrypoint_0(void);
+extern s32 _ncbadie_entrypoint_0(void);
+extern s32 _ncbadive_entrypoint_0(void);
+extern s32 _ncbadolly_entrypoint_0(void);
+extern s32 _ncbafixpos_entrypoint_0(void);
+extern s32 _ncbafly_entrypoint_0(void);
+extern s32 func_80112E90(void);
+extern s32 _ncbajig_entrypoint_0(void);
+extern s32 _ncbapan_entrypoint_0(void);
+extern s32 func_80115610(void);
+extern s32 _ncbapivot_entrypoint_0(void);
+extern s32 _ncbaspline_entrypoint_0(void);
+extern s32 _ncbaspiral_entrypoint_0(void);
+extern s32 _ncbastring_entrypoint_0(void);
+extern s32 _ncbaswim_entrypoint_0(void);
+extern s32 _ncbatarget_entrypoint_0(void);
+extern s32 _ncbawaypoint_entrypoint_0(void);
+extern s32 func_801127A0(void);
+
+void func_80110280(DynCam *block);
+void func_80110528(DynCam *dyn_cam);
+void func_801107D0(DynCam *dyn_cam, f32 *out_rot);
+s32 func_80110888(DynCam *dyn_cam);
+s32 func_80110890(DynCam *dyn_cam);
+s32 func_80110A9C(DynCam *dyn_cam, f32 *point, f32 *out_dist);
+int func_80110E00(DynCam *dyn_cam, s32 action);
+void func_8011106C(DynCam *dyn_cam, f32 *out_vel);
+int func_8011113C(void);
+int func_80111144(void);
+int func_8011114C(void);
+s32 func_801115C8(f32 *normal, f32 plane_dist, f32 *start, f32 *end, f32 *out_t);
+void func_80111680(f32 *target, f32 *pos, f32 *anchor, f32 *vel, f32 stiffness, f32 damping, f32 *last_target);
+void func_80111A38(DynCam *dyn_cam, f32 *target, f32 *pos);
+void func_80111A98(DynCam *dyn_cam);
+void func_80111ABC(DynCam *dyn_cam, f32 *target);
+void func_80111C04(DynCam *dyn_cam);
+void func_80111DB0(DynCam *dyn_cam, f32 *target, f32 *pos, f32 *speed);
+void func_80111E88(f32 target, f32 *value, f32 *velocity, f32 stiffness, f32 damping);
+
+// TU-NOTE: .rodata of this file starts with this 16-byte constant; its zero words belong to it (alignment in the
+// ROM).
+const struct {
+    f32 x;
+    f32 pad[3];
+} D_80126540 = {0.2f};
+// Camera mode table: 27 entries of {enter, update, exit, flags}.
+// Per camera mode: unkC allows the camera actions (func_80110EFC), unkE picks how action 2 finds behind the player
+// (func_80110E00).
+DynCamMode D_801247A0[27] = {
+    {0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0},
+    {_ncbaswim_entrypoint_2, _ncbaswim_entrypoint_3, _ncbaswim_entrypoint_1, 1, 1},
+    {_ncbafly_entrypoint_1, _ncbafly_entrypoint_3, _ncbafly_entrypoint_2, 0, 0},
+    {_ncbadive_entrypoint_1, _ncbadive_entrypoint_3, _ncbadive_entrypoint_2, 0, 0},
+    {0, func_80110528, 0, 0, 0},
+    {_ncbafixpos_entrypoint_1, _ncbafixpos_entrypoint_3, _ncbafixpos_entrypoint_2, 0, 0},
+    {0, 0, 0, 0, 0},
+    {_ncbapan_entrypoint_1, _ncbapan_entrypoint_3, _ncbapan_entrypoint_2, 1, 0},
+    {0, 0, 0, 0, 0},
+    {_ncbadie_entrypoint_1, _ncbadie_entrypoint_4, _ncbadie_entrypoint_2, 0, 0},
+    {0, 0, 0, 0, 0},
+    {_ncbaclimb_entrypoint_1, _ncbaclimb_entrypoint_3, _ncbaclimb_entrypoint_2, 1, 2},
+    {_ncbadolly_entrypoint_1, _ncbadolly_entrypoint_3, _ncbadolly_entrypoint_2, 0, 0},
+    {_ncbaspline_entrypoint_2, _ncbaspline_entrypoint_4, _ncbaspline_entrypoint_3, 0, 0},
+    {0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0},
+    {_ncbaspiral_entrypoint_1, _ncbaspiral_entrypoint_3, _ncbaspiral_entrypoint_2, 0, 0},
+    {_ncbapivot_entrypoint_1, _ncbapivot_entrypoint_3, _ncbapivot_entrypoint_2, 1, 0},
+    {_ncbatarget_entrypoint_1, _ncbatarget_entrypoint_3, _ncbatarget_entrypoint_2, 0, 0},
+    {_ncbaledge_entrypoint_0, _ncbaledge_entrypoint_2, _ncbaledge_entrypoint_1, 1, 0},
+    {_ncbabee_entrypoint_0, _ncbabee_entrypoint_2, _ncbabee_entrypoint_1, 1, 1},
+    {_ncbaglide_entrypoint_0, _ncbaglide_entrypoint_2, _ncbaglide_entrypoint_1, 1, 1},
+    {_ncbasub_entrypoint_1, _ncbasub_entrypoint_2, _ncbasub_entrypoint_0, 1, 1},
+    {_ncbasuck_entrypoint_0, _ncbasuck_entrypoint_2, _ncbasuck_entrypoint_1, 1, 2},
+    {_ncbakaztorp_entrypoint_1, _ncbakaztorp_entrypoint_2, _ncbakaztorp_entrypoint_0, 1, 1}};
+// Component size getters.
+D_80124950Entry D_80124950[25] = {_ncba1p_entrypoint_0,
+                                  func_80115EA0,
+                                  func_80114D90,
+                                  _ncbaclimb_entrypoint_0,
+                                  _ncbadie_entrypoint_0,
+                                  func_80115350,
+                                  _ncbadive_entrypoint_0,
+                                  _ncbadolly_entrypoint_0,
+                                  _ncbafixpos_entrypoint_0,
+                                  _ncbafly_entrypoint_0,
+                                  func_80112E90,
+                                  _ncbajig_entrypoint_0,
+                                  func_80112160,
+                                  func_80111340,
+                                  _ncbapan_entrypoint_0,
+                                  func_80115610,
+                                  _ncbapivot_entrypoint_0,
+                                  _ncbaspline_entrypoint_0,
+                                  _ncbaspiral_entrypoint_0,
+                                  func_801125B0,
+                                  _ncbastring_entrypoint_0,
+                                  _ncbaswim_entrypoint_0,
+                                  _ncbatarget_entrypoint_0,
+                                  _ncbawaypoint_entrypoint_0,
+                                  func_801127A0};
+
+// Dynamic camera object: allocation, modes, per-frame update, accessors, spring, 1p hooks.
+// Computes the size of every camera component and the total block size.
+void func_801101C0(void)
+{
+    s32 i, size, pad;
+    D_80137372 = sizeof(DynCam);
+    for (i = 0; i < 25; i++) {
+        D_80137340[i] = D_80124950[i]();
+        size = D_80137340[i];
+        if (size % 4)
+            pad = 4 - size % 4;
+        else
+            pad = 0;
+        D_80137372 = D_80137372 + size + pad;
+    }
+}
+
+// Points the 25 component pointers of the header at their structs behind it.
+void func_80110280(DynCam *block)
+{
+    s32 offset, i, size, pad;
+    offset = sizeof(DynCam);
+    for (i = 0; i < 25; i++) {
+        // Matching: `| 0` is needed for the match.
+        block->components[i | 0] = (u8 *) block + offset;
+        size = D_80137340[i];
+        if (size % 4)
+            pad = 4 - size % 4;
+        else
+            pad = 0;
+        offset = offset + size + pad;
+    }
+}
+
+DynCam* func_80110424(Unk8010FB34 *camera, s32 player)
+{
+    s32 size;
+    DynCam *dyn_cam;
+
+    size = D_80137372;
+    dyn_cam = heap_alloc(size);
+    bzero(dyn_cam, size);
+    func_80110280(dyn_cam);
+    dyn_cam->camera = camera;
+    dyn_cam->player = player;
+    func_80110720(dyn_cam, 1);
+    func_8010FFB0(dyn_cam->camera, dyn_cam->position, dyn_cam->rotation);
+    _ncba1p_entrypoint_1(dyn_cam);
+    func_80112398(dyn_cam);
+    _ncbaspline_entrypoint_1(dyn_cam);
+    func_8011337C(dyn_cam);
+    func_80111348(dyn_cam);
+    func_80115FB0(dyn_cam);
+    func_801125B8(dyn_cam);
+    func_80110C88(dyn_cam);
+    dyn_cam->mode = 0;
+    dyn_cam->frozen = 0;
+    dyn_cam->first_person = 0;
+    ml_vec3f_clear(dyn_cam->velocity);
+    return dyn_cam;
+}
+
+void func_801104F4(DynCam* dyn_cam)
+{
+    func_801106A8(dyn_cam, 0);
+    func_80113410(dyn_cam);
+    heap_free(dyn_cam);
+}
+
+void func_80110528(DynCam *dyn_cam)
+{
+    f32 focus[3];
+    f32 rot[3];
+    if (func_801138A0(dyn_cam)) {
+        func_801138F4(dyn_cam);
+    }
+    func_80112524(dyn_cam, focus);
+    func_80110A68(dyn_cam, rot, focus);
+    func_80110790(dyn_cam, rot);
+}
+
+// Per-frame update.
+void func_80110588(DynCam* dyn_cam)
+{
+    f32 pos[3];
+    f32 rot[3];
+    D_801247A0_func_t update_fn;
+
+    if (dyn_cam->active != 0) {
+        func_8011607C(dyn_cam, 0);
+        if (dyn_cam->frozen == 0) {
+            func_8011347C(dyn_cam);
+            func_801123D4(dyn_cam);
+            func_80115A9C(dyn_cam);
+            func_80112A84(dyn_cam);
+            func_801154A4(dyn_cam);
+            func_80112648(dyn_cam);
+            func_80114DD8(dyn_cam);
+            func_80113D30(dyn_cam);
+            update_fn = D_801247A0[dyn_cam->mode].update;
+            if (update_fn != NULL) {
+                update_fn(dyn_cam);
+            }
+        }
+        ml_vec3f_clear(dyn_cam->velocity);
+        ml_vec3f_copy(pos, dyn_cam->position);
+        ml_vec3f_copy(rot, dyn_cam->rotation);
+        if (dyn_cam->first_person != 0) {
+            _ncba1p_entrypoint_3(dyn_cam, pos, rot);
+        }
+        func_80116024(dyn_cam, rot);
+        func_8010FE14(dyn_cam->camera, pos, rot);
+        if (dyn_cam->waypoint->unk0 != 0) {
+            _ncbawaypoint_entrypoint_1(dyn_cam);
+        }
+    }
+}
+
+s32 func_801106A0(DynCam* dyn_cam)
+{
+    s32 mode;
+    int result;
+    mode = dyn_cam->mode;
+    result = mode;
+    return result;
+}
+
+// Switches the camera mode, calling the old mode's exit and the new mode's enter callback.
+void func_801106A8(DynCam* dyn_cam, s32 new_mode)
+{
+    s32 old_mode;
+    D_801247A0_func_t exit_fn;
+    D_801247A0_func_t enter_fn;
+
+    old_mode = dyn_cam->mode;
+
+    if (new_mode == old_mode) {
+        return;
+    }
+
+    exit_fn = D_801247A0[old_mode].exit;
+
+    if (exit_fn) {
+        exit_fn(dyn_cam);
+    }
+
+    enter_fn = D_801247A0[new_mode].enter;
+
+    if (enter_fn) {
+        enter_fn(dyn_cam);
+    }
+
+    dyn_cam->mode = new_mode;
+}
+
+// Sets the active flag.
+void func_80110720(DynCam *dyn_cam, s32 active)
+{
+    u8 value;
+    value = active;
+    dyn_cam->active = value;
+}
+
+// Sets the first-person flag.
+void func_80110728(DynCam *dyn_cam, s32 enabled)
+{
+    dyn_cam->first_person = enabled;
+}
+
+// Sets the frozen flag.
+void func_80110730(DynCam *dyn_cam, s32 frozen)
+{
+    dyn_cam->frozen = frozen;
+    func_80113410(dyn_cam);
+
+    if (frozen != 0) {
+        return;
+    }
+
+    func_8011337C(dyn_cam);
+}
+
+// Sets the position.
+void func_80110770(DynCam* dyn_cam, f32 pos[3])
+{
+    ml_vec3f_copy(dyn_cam->position, pos);
+}
+
+// Sets the rotation.
+void func_80110790(DynCam* dyn_cam, f32 rot[3])
+{
+    ml_vec3f_copy(dyn_cam->rotation, rot);
+}
+
+void func_801107B0(DynCam* dyn_cam, f32 arg1[3])
+{
+    character_getCoords(dyn_cam->player, arg1);
+}
+
+void func_801107D0(DynCam *dyn_cam, f32 *out_rot)
+{
+    character_getRotation(dyn_cam->player, out_rot);
+}
+
+// Gets the position.
+void func_801107F0(DynCam* dyn_cam, f32 out_pos[3])
+{
+    ml_vec3f_copy(out_pos, dyn_cam->position);
+}
+
+// Gets the rotation.
+void func_80110818(DynCam *dyn_cam, f32 out_rot[3])
+{
+    ml_vec3f_copy(out_rot, dyn_cam->rotation);
+}
+
+// Gets the player.
+s32 func_80110840(DynCam* dyn_cam)
+{
+    return dyn_cam->player;
+}
+
+// Gets position and rotation.
+void func_80110848(DynCam *dyn_cam, f32 *out_pos, f32 *out_rot)
+{
+    ml_vec3f_copy(out_pos, dyn_cam->position);
+    ml_vec3f_copy(out_rot, dyn_cam->rotation);
+}
+
+// Gets the first-person flag.
+s32 func_80110888(DynCam *dyn_cam)
+{
+    return dyn_cam->first_person;
+}
+
+// Gets the frozen flag.
+s32 func_80110890(DynCam *dyn_cam)
+{
+    return dyn_cam->frozen;
+}
+
+// Gets the owner camera.
+Unk8010FB34 *func_80110898(DynCam* dyn_cam)
+{
+    return dyn_cam->camera;
+}
+
+// Resets position and rotation from the owner camera and re-enters the current mode.
+void func_801108A0(DynCam* dyn_cam)
+{
+    s32 mode;
+    f32 pos[3];
+    f32 rot[3];
+    func_8010FFB0(dyn_cam->camera, pos, rot);
+    func_80110770(dyn_cam, pos);
+    func_80110790(dyn_cam, rot);
+    func_80111348(dyn_cam);
+    mode = func_801106A0(dyn_cam);
+    func_801106A8(dyn_cam, 0);
+    func_801106A8(dyn_cam, mode);
+    _ncba1p_entrypoint_1(dyn_cam);
+    func_80112398(dyn_cam);
+}
+
+void func_80110928(DynCam* dyn_cam)
+{
+    f32 rot[3];
+
+    character_getRotation(dyn_cam->player, rot);
+    func_80110970(dyn_cam, ml_normalizeAngle_f(rot[1] + 180.0f));
+}
+
+// Repositions the camera at the player; only modes 2, 8, 0x11 and 0x13.
+void func_80110970(DynCam* dyn_cam, f32 yaw)
+{
+    f32 pos[3];
+    f32 rot[3];
+    s32 mode = dyn_cam->mode;
+
+    if (mode == 8 || mode == 0x11 || mode == 0x13 || mode == 2) {
+        character_getCoords(dyn_cam->player, pos);
+        pos[1] += 100.0f;
+        ml_vec3f_assign_value(rot, 0.0f, yaw, 0.0f);
+        func_8010FE14(dyn_cam->camera, pos, rot);
+        view_moveAlongZAxis(func_8010FF80(dyn_cam->camera), 300.0f);
+        func_801108A0(dyn_cam);
+    }
+}
+
+void func_80110A24(DynCam *dyn_cam, f32 out_rot[3], f32 pos[3])
+{
+    f32 focus[3];
+
+    func_80112524(dyn_cam, focus);
+    func_800A516C(out_rot, focus, pos);
+    out_rot[2] = 0.0f;
+}
+
+void func_80110A68(DynCam *dyn_cam, f32 *out_rot, f32 *focus)
+{
+    func_800A516C(out_rot, focus, dyn_cam->position);
+}
+
+// Distance of a point from the camera center, minus the radius.
+s32 func_80110A9C(DynCam *dyn_cam, f32 *point, f32 *out_dist)
+{
+    f32 center[3];
+    f32 delta[3];
+    f32 radius;
+
+    if ((((character_existsAtIndex(dyn_cam->player) == 0) ||
+          (func_800F6438(dyn_cam->player) == 0)) ||
+         (func_800F6640(dyn_cam->player) == 0)) ||
+        (func_800F6690(dyn_cam->player) == 0)) {
+        return 0;
+    }
+
+    radius = func_80112550(dyn_cam, center);
+    ml_getdiff_vec3f(delta, point, center);
+    *out_dist = sqrtf(((delta[0] * delta[0]) + (delta[1] * delta[1])) + (delta[2] * delta[2])) - radius;
+    return 1;
+}
+
+void func_80110B68(DynCam* dyn_cam, s32 enable)
+{
+
+    if (enable != 0) {
+        if (character_existsAtIndex(dyn_cam->player) != 0) {
+            func_800F7B9C(dyn_cam->player, 0x6C);
+            func_80093700(character_getPlayerState(dyn_cam->player), 1);
+        }
+    }
+
+    else {
+        if (character_existsAtIndex(dyn_cam->player) != 0) {
+            func_800F7B9C(dyn_cam->player, 0x6B);
+            func_80093700(character_getPlayerState(dyn_cam->player), 0);
+        }
+    }
+}
+
+void func_80110BF0(DynCam *dyn_cam)
+{
+    _ncba1p_entrypoint_5(dyn_cam, 1);
+    _ncba1p_entrypoint_6(dyn_cam, dyn_cam->position);
+    _ncba1p_entrypoint_7(dyn_cam, dyn_cam->rotation);
+}
+
+void func_80110C2C(DynCam *dyn_cam)
+{
+    s32 state;
+    state = _ncba1p_entrypoint_10(dyn_cam);
+
+    if (state != 0 && state != 3) {
+        if (dyn_cam->frozen) {
+            _ncba1p_entrypoint_13(dyn_cam, dyn_cam->position,
+                                  dyn_cam->rotation);
+        }
+        _ncba1p_entrypoint_5(dyn_cam, 3);
+    }
+}
+
+// Sets the default camera presets.
+void func_80110C88(DynCam *dyn_cam)
+{
+    func_80110CC0(dyn_cam, 550.0f, 620.0f, 150.0f, 10.0f);
+}
+
+void func_80110CC0(DynCam* dyn_cam, f32 param_1, f32 param_2, f32 param_3, f32 param_4)
+{
+    func_8011539C(dyn_cam, param_1, param_2, param_3);
+    func_80115D08(dyn_cam, param_1, param_2, param_3, param_4);
+}
+
+void func_80110D08(DynCam *dyn_cam, s32 param_1)
+{
+    func_80115864(dyn_cam, param_1);
+}
+
+void func_80110D28(DynCam* dyn_cam, s32 param_1)
+{
+    func_80116050(dyn_cam, param_1);
+}
+
+void func_80110D58(DynCam *dyn_cam, f32 param_1)
+{
+    func_801125D8(dyn_cam, param_1);
+}
+
+void func_80110D80(DynCam *dyn_cam, s32 param_1)
+{
+    func_8011396C(dyn_cam, param_1);
+}
+
+void func_80110DA0(DynCam* self)
+{
+    func_80115460(self);
+}
+
+void func_80110DC0(DynCam* self)
+{
+    func_8011546C(self);
+}
+
+void func_80110DE0(DynCam* self)
+{
+    func_80115478(self);
+}
+
+// Action 0/1 rotates the camera by -45/+45 degrees, 2 resets it behind the player.
+// __ncDynamicCamera_doAction?
+int func_80110E00(DynCam *dyn_cam, s32 action)
+{
+    func_80114D98(dyn_cam, action);
+
+    switch (action) {
+        case 2:
+            switch (D_801247A0[dyn_cam->mode].unkE) {
+                case 1:
+                    func_80111198(dyn_cam, func_800F5AE0(dyn_cam->player));
+                    break;
+                case 2:
+                    func_80111198(dyn_cam, func_80115E88(dyn_cam));
+                    break;
+            }
+            return func_80111154(dyn_cam, func_801112B0(dyn_cam) + 180.0f);
+        case 0:
+            return func_801111D0(dyn_cam, -45.0f);
+            break;
+        case 1:
+            return func_801111D0(dyn_cam, 45.0f);
+            break;
+    }
+
+    return 0;
+}
+
+// Does a camera action if the camera's mode takes them.
+// ncDynamicCamera_tryAction?
+s32 func_80110EFC(DynCam *dyn_cam, s32 action)
+{
+    if (D_801247A0[dyn_cam->mode].unkC) {
+        return func_80110E00(dyn_cam, action);
+    }
+
+    return 0;
+}
+
+void func_80110F44(DynCam* dyn_cam)
+{
+    f32 focus[3];
+    f32 pos[3];
+    f32 offset[3];
+    PlayerState *unk_0;
+    func_80112524(dyn_cam, focus);
+    func_801107F0(dyn_cam, pos);
+    ml_getdiff_vec3f(offset, pos, focus);
+    unk_0 = character_getPlayerState(func_80110840(dyn_cam));
+    // Matching: the comma expression is needed for the match.
+    func_800A4EFC((0, unk_0), ml_vec2f_magnitude(offset));
+
+    if (dyn_cam->mode == 0x11) {
+        _ncbastring_entrypoint_4(dyn_cam);
+    }
+}
+
+// Reallocates the block after defragmentation, relinking components if it moved.
+DynCam *func_80110FCC(DynCam *dyn_cam, Unk8010FB34 *camera)
+{
+    DynCam *old;
+
+    old = dyn_cam;
+    dyn_cam = defrag(dyn_cam);
+
+    if (old != dyn_cam) {
+        func_80110280(dyn_cam);
+    }
+
+    dyn_cam->camera = camera;
+    return dyn_cam;
+}
+
+void func_80111018(DynCam* dyn_cam, DynCam* src)
+{
+    func_80113410(dyn_cam);
+    rare_memcpy(dyn_cam + 1, src + 1, D_80137372 - sizeof(DynCam));
+    func_8011337C(dyn_cam);
+    _ncba1p_entrypoint_1(dyn_cam);
+}
+
+// Gets the velocity.
+void func_8011106C(DynCam *dyn_cam, f32 *out_vel)
+{
+    ml_vec3f_copy(out_vel, dyn_cam->velocity);
+}
+
+void func_80111094(DynCam *dyn_cam, f32 *out_pos)
+{
+    ml_vec3f_sum(out_pos, dyn_cam->position, dyn_cam->velocity);
+}
+
+// Sets the velocity to the vector from the position to target_pos.
+void func_801110C4(DynCam* dyn_cam, f32 target_pos[3])
+{
+    ml_getdiff_vec3f(dyn_cam->velocity, target_pos, dyn_cam->position);
+}
+
+s32 func_801110EC(DynCam *dyn_cam, f32 *param_1, f32 param_2)
+{
+    if (dyn_cam->mode == 0x14) {
+        _ncbatarget_entrypoint_5(dyn_cam, param_1);
+        _ncbatarget_entrypoint_4(dyn_cam, param_2);
+    } else {
+        return 0;
+    }
+    return 1;
+}
+
+int func_8011113C(void)
+{
+    return 0;
+}
+
+int func_80111144(void)
+{
+    return 0;
+}
+
+int func_8011114C(void)
+{
+    return 0;
+}
+
+s32 func_80111154(DynCam *dyn_cam, f32 yaw)
+{
+    func_80112D90(dyn_cam, ml_normalizeAngle_f(yaw), 75.0f, 2, 2);
+    return 1;
+}
+
+s32 func_80111198(DynCam *dyn_cam, f32 yaw)
+{
+    func_80115DEC(dyn_cam, ml_normalizeAngle_f(yaw), 75.0f);
+    return 1;
+}
+
+// Turns the camera around the center by angle degrees.
+// __ncDynamicCamera_rotateBy?
+int func_801111D0(DynCam *dyn_cam, f32 angle)
+{
+    f32 pos[3];
+    f32 offset[3];
+    f32 center[3];
+    f32 yaw;
+    f32 new_yaw;
+    f32 probe[3];
+    func_801107F0(dyn_cam, pos);
+    func_80112550(dyn_cam, center);
+    ml_getdiff_vec3f(offset, pos, center);
+    func_800F1EA4(offset, &yaw);
+    new_yaw = ml_normalizeAngle_f(yaw + angle);
+    if (func_80112E84(dyn_cam) != 1) {
+        ml_vec3f_yaw_rotate_copy(probe, offset, angle * D_80126540.x);
+        ml_vec3f_add(probe, center);
+        if (!func_8011349C(pos, probe))
+            return 0;
+    }
+    func_80112D90(dyn_cam, new_yaw, 45.0f, 1, 2);
+    return 1;
+}
+
+f32 func_801112B0(DynCam* dyn_cam)
+{
+    PlayerState *unk_0 = character_getPlayerState(dyn_cam->player);
+    f32 yaw;
+    if (func_80092BC4(unk_0) != 0) {
+        yaw = func_80092BD0(unk_0) - 180.0f;
+    } else {
+        yaw = character_getYaw(dyn_cam->player);
+    }
+    return yaw;
+}
+
+void func_80111310(DynCam *dyn_cam)
+{
+    func_800A509C(character_getPlayerState(func_80110840(dyn_cam)));
+}
+
+s32 func_80111340(void)
+{
+    return 0x8C;
+}
+
+// Resets the spring component to its default parameters.
+void func_80111348(DynCam *dyn_cam)
+{
+    func_801113B8(dyn_cam);
+    func_80111590(dyn_cam, 10.0f, 10.0f, 120.0f, 120.0f);
+    func_80111B8C(dyn_cam, 1.4f, 14.0f);
+    func_801120CC(dyn_cam, 2000.0f, 4000.0f, -4000.0f);
+}
+
+void func_801113B8(DynCam *dyn_cam)
+{
+    ml_vec3f_clear(dyn_cam->spring->unk10);
+    ml_vec3f_clear(dyn_cam->spring->vel);
+    ml_vec3f_clear(dyn_cam->spring->last_target);
+    ml_vec3f_clear(dyn_cam->spring->unk44);
+}
+
+// Moves pos toward target; the per-axis speeds come from the spring component, speed_z is
+// the z axis.
+void func_80111410(DynCam* dyn_cam, f32 target[3], f32 pos[3], f32 speed_z)
+{
+    f32 delta[3];
+    f32 dt;
+    f32 dist;
+    f32 step[3];
+    f32 inv_dist;
+    delta[0] = ml_absNormalizeAngle_f(target[0] - pos[0]);
+    delta[1] = ml_absNormalizeAngle_f(target[1] - pos[1]);
+    delta[2] = ml_absNormalizeAngle_f(target[2] - pos[2]);
+    dist = sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
+
+    if (dist != 0.0f) {
+        dt = time_getDelta();
+        inv_dist = 1.0f / dist;
+        step[0] = (dyn_cam->spring->unk8 * dt) * (delta[0] * inv_dist);
+        step[1] = (dyn_cam->spring->unkC * dt) * (delta[1] * inv_dist);
+        step[2] = (speed_z * dt) * (delta[2] * inv_dist);
+        step[0] = func_800F212C(step[0], delta[0]);
+        step[1] = func_800F212C(step[1], delta[1]);
+        step[2] = func_800F212C(step[2], delta[2]);
+        pos[0] += step[0];
+        pos[1] += step[1];
+        pos[2] += step[2];
+    }
+}
+
+void func_80111590(DynCam* dyn_cam, f32 param_1, f32 param_2, f32 param_3, f32 param_4)
+{
+    dyn_cam->spring->unk0 = param_1;
+    dyn_cam->spring->unk4 = param_2;
+    dyn_cam->spring->unk8 = param_3;
+    dyn_cam->spring->unkC = param_4;
+}
+
+// Pure helpers: segment/plane crossing fraction and a frame-time 1D damped spring.
+// Segment/plane test: plane normal and distance, segment start and end. On a crossing stores
+// the crossing fraction in out_t and returns 1.
+s32 func_801115C8(f32 *normal, f32 plane_dist, f32 *start, f32 *end, f32 *out_t)
+{
+    f32 start_dot;
+    f32 end_dot;
+
+    start_dot = ml_vec3f_dot_product(normal, start);
+    end_dot = ml_vec3f_dot_product(normal, end);
+
+    if ((((start_dot < plane_dist) && (plane_dist < end_dot)) || ((plane_dist < start_dot) && (end_dot < plane_dist))) &&
+        (end_dot != start_dot)) {
+        *out_t = (plane_dist - start_dot) / (end_dot - start_dot);
+        return 1;
+    }
+
+    return 0;
+}
+
+// Damped spring toward target, integrated in 1/300 s substeps (5 per frame).
+void func_80111680(f32 *target, f32 *pos, f32 *anchor, f32 *vel, f32 stiffness, f32 damping,
+                   f32 *last_target)
+{
+    f32 displacement[3];
+    f32 accel[3];
+    f32 old_vel[3];
+    f32 new_vel[3];
+    f32 old_pos[3];
+    f32 new_pos[3];
+    f32 step[3];
+    s32 i;
+    s32 steps;
+    // Matching: unk_0 and unk_1 are unused accumulators, needed for the match.
+    f32 unk_0 = 0.0f;
+    f32 unk_1 = 0.0f;
+    f32 half;
+    f32 side[3];
+    f32 side_dist;
+    f32 front_dist;
+    f32 front[3];
+    f32 up[3];
+    s32 side_active = 0;
+    s32 front_active = 0;
+    f32 hit_t;
+
+    if (ml_vec3f_distance(target, pos) < 0.01f) {
+        ml_vec3f_copy(pos, target);
+        ml_vec3f_clear(vel);
+    }
+
+    if (ml_vec3f_distance(target, last_target) < 0.01f) {
+        ml_getdiff_vec3f(front, anchor, target);
+        if (ml_vec3f_is_zero(front))
+            ml_vec3f_assign_value(front, 1.0f, 0.0f, 0.0f);
+        ml_vec3f_assign_value(up, 0.0f, 1.0f, 0.0f);
+        ml_vec3f_cross_product(side, front, up);
+        ml_vec3f_normalizeMagnitude(side);
+        side_dist = ml_vec3f_dot_product(side, target);
+        ml_vec3f_normalizeMagnitude(front);
+        front_dist = ml_vec3f_dot_product(front, target);
+        side_active = front_active = 1;
+    }
+
+    steps = time_getDeltaReal_frames() * 5;
+    half = 0.5f;
+    for (i = 0; i < steps; i++) {
+        ml_getdiff_vec3f(displacement, target, pos);
+        ml_vec3f_apply_scale(displacement, stiffness);
+        ml_getdiff_vec3f(accel, displacement, vel);
+        ml_vec3f_apply_scale(accel, damping);
+        ml_vec3f_copy(old_vel, vel);
+        ml_vec3f_copy(new_vel, old_vel);
+        ml_vec3f_translate_scale(new_vel, accel, 0.0033333334f);
+        ml_vec3f_copy(old_pos, pos);
+        ml_vec3f_sum(step, old_vel, new_vel);
+        ml_vec3f_apply_scale(step, half * 0.0033333334f);
+
+        if (side_active || front_active) {
+            ml_vec3f_sum(new_pos, old_pos, step);
+            if (side_active && func_801115C8(side, side_dist, pos, new_pos, &hit_t)) {
+                ml_vec3f_apply_scale(step, hit_t);
+                side_active = 0;
+                ml_vec3f_translate_scale(new_vel, side, -ml_vec3f_dot_product(new_vel, side));
+            } else if (front_active && func_801115C8(front, front_dist, pos, new_pos, &hit_t)) {
+                ml_vec3f_apply_scale(step, hit_t);
+                front_active = 0;
+                ml_vec3f_translate_scale(new_vel, front, -ml_vec3f_dot_product(new_vel, side));
+            }
+        }
+
+        ml_vec3f_sum(new_pos, old_pos, step);
+        unk_1 += ml_vec3f_distance(vel, new_vel) / steps;
+        ml_vec3f_copy(pos, new_pos);
+        ml_vec3f_copy(vel, new_vel);
+        unk_0 += ml_vec3f_magnitude(step);
+    }
+    ml_vec3f_copy(last_target, target);
+}
+
+void func_80111A38(DynCam *dyn_cam, f32 *target, f32 *pos)
+{
+    f32 center[3];
+    DynCamSpring *spring;
+
+    func_80112550(dyn_cam, center);
+    spring = dyn_cam->spring;
+    func_80111680(target, pos, center, spring->vel, spring->stiffness,
+                  spring->damping, spring->last_target);
+}
+
+void func_80111A98(DynCam *dyn_cam)
+{
+    func_801107F0(dyn_cam, dyn_cam->spring->unk5C);
+}
+
+void func_80111ABC(DynCam *dyn_cam, f32 *target)
+{
+    ml_vec3f_copy(dyn_cam->spring->unk68, target);
+}
+
+void func_80111AE0(DynCam* dyn_cam, f32 target[3])
+{
+    f32 pos[3];
+    Unk8010FB34 *camera;
+
+    camera = func_80110898(dyn_cam);
+    func_801107F0(dyn_cam, pos);
+    if (func_8010FFD0(camera) != 0) {
+        ml_vec3f_clear(dyn_cam->spring->vel);
+        func_80113640(dyn_cam, pos, target);
+        func_80110770(dyn_cam, target);
+        return;
+    }
+    func_80111A98(dyn_cam);
+    func_80111ABC(dyn_cam, target);
+    func_80111A38(dyn_cam, target, pos);
+    func_80110770(dyn_cam, pos);
+}
+
+// Scales the spring stiffness and damping by a factor from the player.
+void func_80111B8C(DynCam* dyn_cam, f32 stiffness, f32 damping)
+{
+    f32 scale;
+    PlayerState *unk_0;
+    unk_0 = character_getPlayerStateBounded(func_80110840(dyn_cam));
+    if (unk_0 != 0) {
+        scale = player_getSpeedModifier(unk_0);
+    } else {
+        scale = 1.0f;
+    }
+    dyn_cam->spring->stiffness = stiffness * scale;
+    dyn_cam->spring->damping = damping * scale;
+}
+
+void func_80111C04(DynCam *dyn_cam)
+{
+    f32 dir_b[3];
+    f32 dir_a[3];
+    f32 dot;
+
+    func_801107F0(dyn_cam, dyn_cam->spring->unk50);
+    ml_getdiff_vec3f(dir_a, dyn_cam->spring->unk68, dyn_cam->spring->unk5C);
+    ml_getdiff_vec3f(dir_b, dyn_cam->spring->unk50, dyn_cam->spring->unk5C);
+    ml_vec3f_normalizeMagnitude(dir_a);
+    ml_vec3f_normalizeMagnitude(dir_b);
+    dot = ml_vec3f_dot_product(dir_a, dir_b);
+    if ((dot < 0.0f) || (dyn_cam->spring->unk74 < 0.0f)) {
+        func_80110770(dyn_cam, dyn_cam->spring->unk5C);
+    }
+    dyn_cam->spring->unk74 = dot;
+}
+
+s32 func_80111CC8(DynCam* dyn_cam, f32 target[3])
+{
+    f32 pos[3];
+    f32 vel[3];
+    Unk8010FB34 *camera;
+    camera = func_80110898(dyn_cam);
+    func_801107F0(dyn_cam, pos);
+    if (func_8010FFD0(camera) != 0) {
+        ml_vec3f_clear(dyn_cam->spring->vel);
+        func_80113640(dyn_cam, pos, target);
+        func_80110770(dyn_cam, target);
+        goto block_4;
+    }
+    func_80111A98(dyn_cam);
+    func_80111ABC(dyn_cam, target);
+    func_80111A38(dyn_cam, target, pos);
+    func_8011106C(dyn_cam, vel);
+    ml_vec3f_add(pos, vel);
+    func_80110770(dyn_cam, pos);
+    if (func_8011329C(dyn_cam) != 0) {
+        func_80111C04(dyn_cam);
+        return 1;
+    }
+block_4:
+    return 0;
+}
+
+// Moves pos toward target at a limited speed.
+void func_80111DB0(DynCam *dyn_cam, f32 *target, f32 *pos, f32 *speed)
+{
+    f32 delta[3];
+    f32 dist;
+    f32 step;
+    ml_getdiff_vec3f(delta, target, pos);
+    dist = ml_vec3f_magnitude(delta);
+    if (0.01f < dist) {
+        step = func_800FF060(dist, speed, dyn_cam->spring->unk80,
+                             dyn_cam->spring->unk84,
+                             dyn_cam->spring->unk7C, time_getDelta());
+
+        if (dist < step) {
+            step = dist;
+            *speed = 0.0f;
+        }
+
+        ml_vec3f_translate_scale(pos, delta, step / dist);
+        return;
+    }
+    *speed = 0.0f;
+}
+
+// Damped spring on one value toward target.
+void func_80111E88(f32 target, f32 *value, f32 *velocity, f32 stiffness, f32 damping)
+{
+    f32 dt;
+    f32 next;
+    f32 target_vel;
+    f32 accel;
+    dt = time_getDelta();
+    if (target == *value) {
+        *velocity = 0.0f;
+        return;
+    }
+    target_vel = (target - *value) * stiffness;
+    accel = (target_vel - *velocity) * damping;
+    *velocity += accel * dt;
+    next = *value + *velocity * dt;
+    if (target < *value) {
+        if (next < target) {
+            next = target;
+            *velocity = 0.0f;
+        }
+
+    } else {
+        if (target < next) {
+            next = target;
+            *velocity = 0.0f;
+        }
+    }
+    *value = next;
+}
+
+void func_80111F70(DynCam* dyn_cam, f32 target[3], f32 pos[3], f32* speed, f32* y_velocity)
+{
+    f32 saved_y;
+
+    saved_y = pos[1];
+    func_80111DB0(dyn_cam, target, pos, speed);
+    pos[1] = saved_y;
+    func_80111E88(target[1], &pos[1], y_velocity,
+                  dyn_cam->spring->stiffness,
+                  dyn_cam->spring->damping);
+}
+
+s32 func_80111FD4(DynCam* dyn_cam, f32 target[3])
+{
+    f32 pos[3];
+    f32 vel[3];
+    Unk8010FB34 *camera;
+    DynCamSpring *spring;
+    camera = func_80110898(dyn_cam);
+    func_801107F0(dyn_cam, pos);
+    if (func_8010FFD0(camera) != 0) {
+        dyn_cam->spring->unk78 = 0.0f;
+        func_80113640(dyn_cam, pos, target);
+        func_80110770(dyn_cam, target);
+        goto block_4;
+    }
+    func_80111A98(dyn_cam);
+    func_80111ABC(dyn_cam, target);
+    spring = dyn_cam->spring;
+    func_80111F70(dyn_cam, target, pos, &spring->unk78, &spring->unk88);
+    func_8011106C(dyn_cam, vel);
+    ml_vec3f_add(pos, vel);
+    func_80110770(dyn_cam, pos);
+    if (func_8011329C(dyn_cam) != 0) {
+        func_80111C04(dyn_cam);
+        return 1;
+    }
+block_4:
+    return 0;
+}
+
+void func_801120CC(DynCam* dyn_cam, f32 param_1, f32 param_2, f32 param_3)
+{
+    PlayerState *unk_0;
+    f32 scale;
+
+    unk_0 = character_getPlayerStateBounded(func_80110840(dyn_cam));
+    if (unk_0 != 0) {
+        scale = player_getSpeedModifier(unk_0);
+    } else {
+        scale = 1.0f;
+    }
+    dyn_cam->spring->unk7C = param_1 * scale;
+    dyn_cam->spring->unk80 = param_2 * scale;
+    dyn_cam->spring->unk84 = param_3 * scale;
+}

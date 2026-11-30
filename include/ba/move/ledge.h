@@ -4,8 +4,8 @@
 
 #include <ultra64.h>
 #include "common.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
+#include "core2/time.h"
+#include "core2/ml.h"
 #include "ba/physics.h"
 #include "ba/playerstate.h"
 

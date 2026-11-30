@@ -27,19 +27,19 @@
 
 #include "nc/ba/fly.h"
 
-#include "core1/1E2B200.h"
+#include "core1/trig.h"
 
 #include "core2/anctrl.h"
 
-#include "core2/1E6B900.h"
-#include "core2/1E75710.h"
-#include "core2/1E75920.h"
-#include "core2/1E76360.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E8F430.h"
-#include "core2/1E93440.h"
+#include "ba/model.h"
+#include "core2/pitch.h"
+#include "ba/playerposition.h"
+#include "core2/bs/list.h"
+#include "ba/sfx.h"
+#include "core2/font/print.h"
+#include "core2/particle/particle.h"
 #include "core2/rand.h"
-#include "core2/1ECA640.h"
+#include "core2/mlscalar.h"
 #include "core2/rand.h"
 #include "bs.h"
 

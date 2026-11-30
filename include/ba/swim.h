@@ -10,14 +10,14 @@
 #include "ba/stick.h"
 #include "ba/swim.h"
 #include "ba/yaw.h"
-#include "core2/1E6F080.h"
-#include "core2/1E75710.h"
-#include "core2/1E75920.h"
-#include "core2/1E7BFA0.h"
-#include "core2/1EA0690.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
+#include "ba/groundprobe.h"
+#include "core2/pitch.h"
+#include "ba/playerposition.h"
+#include "ba/stepfx.h"
+#include "core2/abilityprogress.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
 
 s32 baswim_entrypoint_0(void);
 s32 _baswim_entrypoint_1(PlayerState*);

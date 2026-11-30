@@ -14,12 +14,12 @@
 #include "ba/physics.h"
 #include "bs/kaz.h"
 #include "bs/kaz/crouch.h"
-#include "core2/1E66990.h"
-#include "core2/1E6B900.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
-#include "core2/1ECA640.h"
+#include "core2/playerutils.h"
+#include "ba/model.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/modelappendages.h"
+#include "core2/abilityprogress.h"
+#include "core2/mlscalar.h"
 #include "bs.h"
 
 extern void _bskazeggass_entrypoint_0(PlayerState *self);

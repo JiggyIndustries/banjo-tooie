@@ -2,11 +2,11 @@
 #define __CH_FANTASY_TRASHCANBITS_H__
 
 #include "common.h"
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDB4D0.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/character.h"
+#include "core2/actorevent.h"
+#include "core2/actoranim.h"
 #include "ch/door.h"
 #include "ch/doormake.h"
 #include "ch/switch.h"

@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "props.h"
-#include "core2/1ED8C80.h"
+#include "core2/actor_array.h"
 
 typedef struct {
     /* 0x00 */ f32 yaw;

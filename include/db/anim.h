@@ -2,10 +2,10 @@
 #define __DB_ANIM_H__
 
 #include "common.h"
-#include "core2/1E875C0.h"
-#include "core2/1E8A670.h"
-#include "core2/1ED9D70.h"
-#include "core2/1EEF790.h"
+#include "core2/anim/anim_defrag.h"
+#include "core2/model/volumelist.h"
+#include "core2/vtxcache.h"
+#include "core2/nc/camaim.h"
 
 struct AnimMtxList;
 struct VertexList;

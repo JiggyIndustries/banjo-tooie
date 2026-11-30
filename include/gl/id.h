@@ -2,9 +2,9 @@
 #define __GL_ID_H__
 
 #include "common.h"
-#include "core2/1E8A670.h"
-#include "core2/1E8BFE0.h"
-#include "core2/1EAF950.h"
+#include "core2/model/volumelist.h"
+#include "core2/model/modelbin.h"
+#include "core2/asset.h"
 #include "db/vtxnormal.h"
 #include "gl/idmake.h"
 

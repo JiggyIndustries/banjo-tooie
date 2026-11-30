@@ -1,8 +1,8 @@
 #include "common.h"
 #include "core1/heap.h"
 #include "core2/1E8D2C0.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
 #include "memory.h"
 #include "gc/boundDll.h"
 

@@ -3,16 +3,16 @@
 
 #include "common.h"
 
-#include "core2/1EB3750.h"
-#include "core2/1EC3810.h"
+#include "core2/flags_bitfield.h"
+#include "core2/map/gsworld.h"
 #include "core2/1EB2B30.h"
-#include "core2/1E80A70.h"
-#include "core2/1ED68A0.h"
-#include "core2/1EDB4D0.h"
-#include "core2/1EA0AA0.h"
+#include "core2/gameloop.h"
+#include "core2/theme.h"
+#include "core2/actoranim.h"
+#include "core2/map/cutscene_triggers.h"
 
-#include "core2/1E691A0.h"
-#include "core2/1EB45C0.h"
+#include "ba/activeplayer.h"
+#include "core2/timescore.h"
 
 typedef struct
 {

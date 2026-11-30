@@ -1,5 +1,5 @@
 #include "common.h"
-#include "core2/1EAD060.h"
+#include "core2/gamestate.h"
 
 extern Status D_8012B400;
 extern u8 D_8012762C;

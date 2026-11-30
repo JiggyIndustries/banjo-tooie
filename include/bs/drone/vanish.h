@@ -12,15 +12,15 @@
 #include "ba/timer.h"
 #include "bs/state.h"
 
-#include "core2/1E6B900.h"
-#include "core2/1E6F080.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E8DFA0.h"
-#include "core2/1E93440.h"
-#include "core2/1EB2840.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECD170.h"
-#include "core2/1ED4E30.h"
+#include "ba/model.h"
+#include "ba/groundprobe.h"
+#include "core2/bs/player_spawn.h"
+#include "core2/particle/particleupdate.h"
+#include "core2/particle/particle.h"
+#include "core2/time.h"
+#include "core2/mlscalar.h"
+#include "ba/playerapi.h"
+#include "core2/musicplayer.h"
 
 // func_80800000_bsdronevanish
 // func_808000CC_bsdronevanish

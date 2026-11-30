@@ -4,7 +4,7 @@
 #include "common.h"
 #include "ba/playerstate.h"
 #include "ba/key.h"
-#include "core1/1E2F380.h"
+#include "core1/bamotor.h"
 
 void _bamotor_entrypoint_0(PlayerState*, f32 , f32 );
 void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);

@@ -2,8 +2,8 @@
 #define __GC_EGG_H__
 
 #include "common.h"
-#include "core2/1EA0690.h"
-#include "core2/1EAD060.h"
+#include "core2/abilityprogress.h"
+#include "core2/gamestate.h"
 
 s32 _gcegg_entrypoint_0(s32);
 s32 _gcegg_entrypoint_1(s32);

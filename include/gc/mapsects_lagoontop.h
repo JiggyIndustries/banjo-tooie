@@ -2,8 +2,8 @@
 #define __GC_MAPSECTS_LAGOONTOP_H__
 
 #include "common.h"
-#include "core1/1E2B200.h"
-#include "core2/1EBCFC0.h"
+#include "core1/trig.h"
+#include "core2/viewport.h"
 
 #include "gc/mapsects.h"
 

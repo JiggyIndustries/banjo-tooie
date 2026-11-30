@@ -3,10 +3,10 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
-#include "core1/1E2B200.h"
-#include "core2/1E691A0.h"
-#include "core2/1E6B900.h"
-#include "core2/1EDFED0.h"
+#include "core1/trig.h"
+#include "ba/activeplayer.h"
+#include "ba/model.h"
+#include "core2/actorlist.h"
 
 #include "ba/hold.h"
 

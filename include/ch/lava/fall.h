@@ -2,6 +2,6 @@
 #define __CH_LAVA_FALL_H__
 
 #include "common.h"
-#include "core2/1ECE0B0.h"
+#include "core2/character.h"
 
 #endif

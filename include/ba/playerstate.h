@@ -7,7 +7,7 @@
 #include "core1/mlmtx.h"
 #include "physicstypes.h"
 #include "transformations.h"
-#include "core2/1E83B90.h"
+#include "core2/vtx/listutils.h"
 
 struct View;
 struct player_state_s;
@@ -800,10 +800,10 @@ typedef struct player_state_s {
     /* 0xA8 */ struct ba_invisible_s *invisible;
     /* 0xAC */ ba_unknown_AC_s* unkAC;
     /* 0xB0 */ struct ba_kaztorpedo_s *kaztorpedo;
-    /* 0xB4 */ struct ba_unknown_B4_s *unkB4; // 1E7BAB0
+    /* 0xB4 */ struct ba_unknown_B4_s *unkB4; // ba/light
     /* 0xB8 */ struct ba_unknown_B8_s* unkB8;
     /* 0xBC */ struct ba_unknown_BC_s* unkBC;
-    /* 0xC0 */ struct ba_unknown_C0_s *unkC0; // 1E72EA0
+    /* 0xC0 */ struct ba_unknown_C0_s *unkC0; // ba/interrupt
     /* 0xC4 */ u8 *unkC4;
     /* 0xC8 */ struct ba_unknown_C8_s *unkC8;
     void *padCC; // one of the block pointers func_800F43A8 sets
@@ -820,8 +820,8 @@ typedef struct player_state_s {
     /* 0xF8 */ struct ba_yaw_s *yaw;
     /* 0xFC */ struct ba_unknown_FC_s* unkFC;
     /* 0x100 */ struct ba_setup_s *setup;
-    /* 0x104 */ struct ba_unknown_104_s *unk104; // 1E76CC0
-    /* 0x108 */ struct ba_unknown_108_s *unk108; // 1E7B250
+    /* 0x104 */ struct ba_unknown_104_s *unk104; // ba/sfx
+    /* 0x108 */ struct ba_unknown_108_s *unk108; // ba/tint
     /* 0x10C */ ba_shoes_s* shoes;
     /* 0x110 */ struct ba_snowball_s *snowball;
     /* 0x114 */ BaUnknown114* unk114;

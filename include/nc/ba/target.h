@@ -4,14 +4,14 @@
 #include "common.h"
 #include "nc/dyncam.h"
 #include "player.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1EE9AB0.h"
-#include "core2/1EEBA50.h"
-#include "core2/1EEC090.h"
-#include "core2/1EEEC40.h"
-#include "core2/1EEEF00.h"
-#include "core2/1EEF790.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
+#include "core2/nc/dynamicCamera.h"
+#include "core2/nc/camlookat.h"
+#include "core2/nc/camyaw.h"
+#include "core2/nc/camdistance.h"
+#include "core2/nc/campitch.h"
+#include "core2/nc/camaim.h"
 
 typedef struct nc_ba_target_s {
     /* 0x00 */ f32 position[3];

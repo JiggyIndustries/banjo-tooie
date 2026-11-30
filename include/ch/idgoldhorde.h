@@ -2,11 +2,11 @@
 #define __CH_IDGOLDHORDE_H__
 
 #include "common.h"
-#include "core2/1E97EF0.h"
+#include "core2/map/mapModel.h"
 #include "core2/rand.h"
-#include "core2/1EC8070.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDFED0.h"
+#include "core2/ml.h"
+#include "core2/actor_array.h"
+#include "core2/actorlist.h"
 #include "fx/sparkle.h"
 #include "gl/id.h"
 #include "gl/idmake.h"

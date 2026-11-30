@@ -2,13 +2,13 @@
 #define __NC_FIXPOSROT_H__
 
 #include "common.h"
-#include "core1/1E2B200.h"
+#include "core1/trig.h"
 #include "core1/heap.h"
-#include "core2/1E7EE40.h"
-#include "core2/1E9E480.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1EE92B0.h"
+#include "core2/nc/cameranodelist.h"
+#include "core2/viewsettings.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
+#include "core2/nc/camera_nodemanager.h"
 #include "ca/dbfunc.h"
 
 struct Unk8010FB34;

@@ -2,12 +2,12 @@
 #define __SU_JIGGY_H__
 
 #include "common.h"
-#include "core2/1EA9160.h"
-#include "core2/1EB3750.h"
-#include "core2/1EAB8B0.h"
-#include "core2/1E831D0.h"
-#include "core2/1ED4E30.h"
-#include "core2/1ED68A0.h"
+#include "core2/collectable.h"
+#include "core2/flags_bitfield.h"
+#include "core2/minigamerecords.h"
+#include "core2/demo.h"
+#include "core2/musicplayer.h"
+#include "core2/theme.h"
 #include "gl/cutDll.h"
 #include "gl/reflight.h"
 

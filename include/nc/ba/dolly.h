@@ -4,11 +4,11 @@
 #include "ba/playerstate.h"
 #include "nc/dyncam.h"
 #include "ca/dbfunc.h"
-#include "core2/1E7EE40.h"
-#include "core2/1EC8070.h"
-#include "core2/1EE9AB0.h"
-#include "core2/1EEBA50.h"
-#include "core2/1EEC090.h"
+#include "core2/nc/cameranodelist.h"
+#include "core2/ml.h"
+#include "core2/nc/dynamicCamera.h"
+#include "core2/nc/camlookat.h"
+#include "core2/nc/camyaw.h"
 
 typedef struct nc_ba_dolly_s {
     /* 0x00 */ f32 position[3];

@@ -2,8 +2,8 @@
 #define __CA_DBFUNC_H__
 
 #include "common.h"
-#include "core2/1E7EE40.h"
-#include "core2/1EC8070.h"
+#include "core2/nc/cameranodelist.h"
+#include "core2/ml.h"
 
 s32 _cadbfunc_entrypoint_0(f32[3]);
 s32 _cadbfunc_entrypoint_1(f32[3]);

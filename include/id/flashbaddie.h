@@ -2,7 +2,7 @@
 #define __ID_FLASHBADDIE_H__
 
 #include "common.h"
-#include "core2/1EDED00.h"
+#include "core2/actorspline.h"
 #include "gl/id.h"
 #include "id/flasha.h"
 

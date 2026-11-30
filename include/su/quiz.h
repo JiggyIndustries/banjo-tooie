@@ -2,7 +2,7 @@
 #define __SU_QUIZ_H__
 
 #include "common.h"
-#include "core2/1EB3750.h"
+#include "core2/flags_bitfield.h"
 
 typedef struct {
     /* 0x00 */ f32 unk0[3];

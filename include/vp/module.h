@@ -4,7 +4,7 @@
 #include "common.h"
 #include "memory.h"
 #include "core1/heap.h"
-#include "core2/1EBCFC0.h"
+#include "core2/viewport.h"
 
 struct DbVplEntry;
 struct DbVpl;

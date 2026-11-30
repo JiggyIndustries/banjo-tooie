@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "core2/1E7F3A0.h"
-#include "core2/1EC3810.h"
+#include "core2/map/gsworld.h"
 
 typedef struct {
     s16 unk0;

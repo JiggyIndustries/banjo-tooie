@@ -7,8 +7,8 @@
 #include "ba/playerstate.h"
 #include "bs/state.h"
 #include "bs/walk.h"
-#include "core2/1E66990.h"
-#include "core2/1E6E870.h"
+#include "core2/playerutils.h"
+#include "ba/eyes.h"
 #include "common.h"
 #include "player.h"
 #include <ultra64.h>

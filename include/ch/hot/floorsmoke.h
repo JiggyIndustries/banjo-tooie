@@ -2,15 +2,15 @@
 #define __CH_HOT_FLOORSMOKE_H__
 
 #include "common.h"
-#include "core2/1E93440.h"
-#include "core2/1EA5180.h"
-#include "core2/1EB2840.h"
-#include "core2/1EB3750.h"
+#include "core2/particle/particle.h"
+#include "core2/gc/bound.h"
+#include "core2/time.h"
+#include "core2/flags_bitfield.h"
 #include "core2/rand.h"
-#include "core2/1EBCFC0.h"
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1EDB4D0.h"
+#include "core2/viewport.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/actoranim.h"
 #include "su/baddieaudioquick.h"
 
 #endif

@@ -2,7 +2,7 @@
 #define __ID_WORLDEFFECT_H__
 
 #include "common.h"
-#include "core2/1EC6180.h"
+#include "core2/meshtween.h"
 
 struct GlIdMake;
 

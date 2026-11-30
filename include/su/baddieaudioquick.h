@@ -2,8 +2,8 @@
 #define __SU_BADDIE_AUDIO_QUICK_H__
 
 #include "common.h"
-#include "core2/1E9A960.h"
-#include "core2/1EDB4D0.h"
+#include "core2/sfx/source.h"
+#include "core2/actoranim.h"
 
 void _subaddieaudioquick_entrypoint_0(u8, s32);
 u8 _subaddieaudioquick_entrypoint_1(Actor*, f32*);

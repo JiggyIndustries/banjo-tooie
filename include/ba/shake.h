@@ -4,8 +4,8 @@
 
 #include <ultra64.h>
 #include "common.h"
-#include "core2/1E75920.h"
-#include "core2/1EBAA10.h"
+#include "ba/playerposition.h"
+#include "core2/nc/camera_motor2.h"
 #include "ba/motor.h"
 #include "ba/playerstate.h"
 

@@ -2,7 +2,7 @@
 #define __GC_DIALOG_DLL_H__
 
 #include "common.h"
-#include "core2/1EC8070.h"
+#include "core2/ml.h"
 
 typedef void (*DialogCallback)(Unk80132ED0 *, s32, s32);
 typedef s32 (*DialogValueCallback)(Unk80132ED0 *, s32, s32);

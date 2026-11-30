@@ -1,5 +1,5 @@
 #include "ch/wallsnakebaddy.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 void func_80800000_chwallsnakebaddy(Actor* arg0);
 void func_8080027C_chwallsnakebaddy(Actor* arg0, GraphicsBuffers* gfx);

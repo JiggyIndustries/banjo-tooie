@@ -2,14 +2,14 @@
 #define __CH_CAVEOFHORRORSDOORS_H__
 
 #include "common.h"
-#include "core2/1E9A960.h"
-#include "core2/1EB3750.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDFED0.h"
-#include "core2/1EE27C0.h"
+#include "core2/sfx/source.h"
+#include "core2/flags_bitfield.h"
+#include "core2/ml.h"
+#include "core2/character.h"
+#include "core2/actor_array.h"
+#include "core2/actorevent.h"
+#include "core2/actorlist.h"
+#include "core2/actorcollision.h"
 #include "ch/exploder.h"
 #include "su/baddiefade.h"
 

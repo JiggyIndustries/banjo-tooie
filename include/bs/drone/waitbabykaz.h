@@ -8,10 +8,10 @@
 #include "ba/data.h"
 #include "ba/playerstate.h"
 #include "bs/state.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1ECE0B0.h"
+#include "ba/interrupt.h"
+#include "core2/bs/statemachine.h"
+#include "core2/bs/player_spawn.h"
+#include "core2/character.h"
 #include "pl/su.h"
 
 void bsdronewaitbabykaz_entrypoint_0(PlayerState *arg0);

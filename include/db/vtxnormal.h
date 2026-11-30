@@ -4,8 +4,8 @@
 #include "common.h"
 #include "memory.h"
 #include "core1/heap.h"
-#include "core2/1E8A670.h"
-#include "core2/1E8BFE0.h"
+#include "core2/model/volumelist.h"
+#include "core2/model/modelbin.h"
 
 s8* _dbvtxnormal_entrypoint_0(void*, s32);
 

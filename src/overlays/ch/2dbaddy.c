@@ -1,6 +1,6 @@
 #include "ch/2dbaddy.h"
 #include "ch/newfreezy.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 #define BADDY_DATA(a) ((Ch2dBaddyData*)(a)->actorData)
 

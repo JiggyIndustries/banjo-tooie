@@ -14,15 +14,15 @@
 #include "su/baddieaudioquick.h"
 #include "su/baddieskeleton.h"
 
-#include "core2/1E691A0.h"
-#include "core2/1EA9160.h"
-#include "core2/1EA5180.h"
-#include "core2/1EB3750.h"
-#include "core2/1EB5E70.h"
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDAEA0.h"
+#include "ba/activeplayer.h"
+#include "core2/collectable.h"
+#include "core2/gc/bound.h"
+#include "core2/flags_bitfield.h"
+#include "core2/model/modelRender.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/actor_array.h"
+#include "core2/actordraw.h"
 
 
 #endif

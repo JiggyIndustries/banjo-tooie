@@ -1,8 +1,8 @@
 #include "core2/anctrl.h"
 #include "core1/heap.h"
-#include "core2/1EB2840.h"
-#include "core2/1E64F00.h"
-#include "core2/1EBE020.h"
+#include "core2/time.h"
+#include "core2/anim/animcache.h"
+#include "core2/inflate.h"
 #include "gl/introsyncDll.h"
 #include "memory.h"
 

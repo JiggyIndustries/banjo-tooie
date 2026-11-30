@@ -1,5 +1,5 @@
 #include "ba/boost.h"
-#include "core2/1EB2840.h"
+#include "core2/time.h"
 
 s32 baboost_entrypoint_0(void) {
     return sizeof(BaBoost);

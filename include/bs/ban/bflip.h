@@ -13,14 +13,14 @@
 
 #include "bs/state.h"
 
-#include "core2/1E72EA0.h"
-#include "core2/1E76880.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
+#include "ba/interrupt.h"
+#include "ba/yawmode.h"
+#include "ba/sfx.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/modelappendages.h"
+#include "core2/abilityprogress.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
 
 void func_80800000_bsbanbflip(PlayerState *self);
 void __bsbanbflip_set_substate(PlayerState *self, BanjoStateId next_state);

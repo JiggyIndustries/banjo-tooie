@@ -3,15 +3,15 @@
 
 #include "common.h"
 #include "su/baddieaudioloop.h"
-#include "core2/1E8F430.h"
-#include "core2/1E93440.h"
-#include "core2/1E9A960.h"
-#include "core2/1EB2840.h"
+#include "core2/font/print.h"
+#include "core2/particle/particle.h"
+#include "core2/sfx/source.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1EBCFC0.h"
-#include "core2/1EC8070.h"
-#include "core2/1EC9740.h"
-#include "core2/1ECBB80.h"
+#include "core2/viewport.h"
+#include "core2/ml.h"
+#include "core2/mlgeom.h"
+#include "core2/mlvec2.h"
 
 
 #endif

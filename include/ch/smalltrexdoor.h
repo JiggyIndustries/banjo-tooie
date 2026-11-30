@@ -2,14 +2,14 @@
 #define __CH_SMALLTREXDOOR_H__
 
 #include "common.h"
-#include "core2/1E97EF0.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDB4D0.h"
-#include "core2/1EDCA30.h"
+#include "core2/map/mapModel.h"
+#include "core2/time.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
+#include "core2/character.h"
+#include "core2/actorevent.h"
+#include "core2/actoranim.h"
+#include "core2/actormodel.h"
 #include "ch/door.h"
 #include "ch/doormake.h"
 

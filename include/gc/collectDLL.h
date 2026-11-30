@@ -9,16 +9,16 @@
 #include "gc/gamefix.h"
 #include "gl/reflight.h"
 
-#include "core2/1EA9160.h"
-#include "core2/1EB3750.h"
-#include "core2/1EB45C0.h"
-#include "core2/1EC2FD0.h"
-#include "core2/1EC3810.h"
+#include "core2/collectable.h"
+#include "core2/flags_bitfield.h"
+#include "core2/timescore.h"
+#include "core2/cubeprop.h"
+#include "core2/map/gsworld.h"
 
-#include "core2/1EC8070.h"
+#include "core2/ml.h"
 
-#include "core2/1EE27C0.h"
-#include "core2/1EE1510.h"
+#include "core2/actorcollision.h"
+#include "core2/actorspawn.h"
 
 struct Cube;
 

@@ -5,10 +5,10 @@
 #include "ba/stick.h"
 
 #include "ba/key.h"
-#include "core1/1E2B200.h"
-#include "core2/1E75920.h"
-#include "core2/1E7D460.h"
-#include "core2/1EA3AA0.h"
+#include "core1/trig.h"
+#include "ba/playerposition.h"
+#include "ba/camera.h"
+#include "core2/view.h"
 
 s32 bastick_getStructSize(void){
     return sizeof(BaStick);

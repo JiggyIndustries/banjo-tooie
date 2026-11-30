@@ -2,7 +2,7 @@
 #define __CORE2_1E75B90_H__
 
 #include "common.h"
-#include "core2/1EB57A0.h"
+#include "core2/vec3farray.h"
 void func_8009C2A0(UNKfunc_800DBEB0_ARG0 *, s32,f32 *);
 
 #endif

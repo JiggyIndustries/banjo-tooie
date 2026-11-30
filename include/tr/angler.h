@@ -3,9 +3,9 @@
 
 #include "common.h"
 #include "core1/mlmtx.h"
-#include "core2/1E8A670.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1EB5E70.h"
-#include "core2/1EE8100.h"
+#include "core2/model/volumelist.h"
+#include "core2/vtx/gclights.h"
+#include "core2/model/modelRender.h"
+#include "core2/model/lightpoint.h"
 
 #endif

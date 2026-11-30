@@ -2,12 +2,12 @@
 #define __BA_MUM_H__
 
 #include <ultra64.h>
-#include "core2/1E6B900.h"
-#include "core2/1E75920.h"
-#include "core2/1E8F430.h"
-#include "core2/1E93440.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
+#include "ba/model.h"
+#include "ba/playerposition.h"
+#include "core2/font/print.h"
+#include "core2/particle/particle.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
 #include "ba/physics.h"
 #include "ba/playerstate.h"
 

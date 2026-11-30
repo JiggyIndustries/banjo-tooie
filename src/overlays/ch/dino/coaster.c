@@ -1,6 +1,6 @@
 #include "ch/dino/coaster.h"
 #include "ch/newfreezy.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorrespawn.h"
 
 typedef struct {
 	/* 0x00 */ u8 pad0[0xC];

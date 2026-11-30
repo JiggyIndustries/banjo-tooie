@@ -2,9 +2,9 @@
 #define __BA_MOVE_THRUST_H__
 
 #include <ultra64.h>
-#include "core2/1E75710.h"
-#include "core2/1EB2840.h"
-#include "core2/1EC8070.h"
+#include "core2/pitch.h"
+#include "core2/time.h"
+#include "core2/ml.h"
 #include "ba/playerstate.h"
 #include "ba/yaw.h"
 

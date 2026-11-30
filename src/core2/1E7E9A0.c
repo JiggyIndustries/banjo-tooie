@@ -1,7 +1,7 @@
 #include "core2/1E7E9A0.h"
-#include "core2/1E691A0.h"
+#include "ba/activeplayer.h"
 #include "core2/1E82660.h"
-#include "core2/1EE92B0.h"
+#include "core2/nc/camera_nodemanager.h"
 
 void func_800A50B0(s32 arg0)
 {

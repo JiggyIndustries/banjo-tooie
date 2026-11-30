@@ -15,13 +15,13 @@
 #include "bs/state.h"
 #include "bs/walk.h"
 
-#include "core2/1E76CC0.h"
-#include "core2/1E6EC70.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
-#include "core2/1EB2840.h"
+#include "ba/sfx.h"
+#include "ba/falldamage.h"
+#include "core2/bs/statemachine.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/modelappendages.h"
+#include "core2/abilityprogress.h"
+#include "core2/time.h"
 #include "bs.h"
 
 // CODE

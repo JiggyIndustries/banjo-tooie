@@ -2,14 +2,14 @@
 #define __CH_LIGHT_HALO_H__
 
 #include "common.h"
-#include "core2/1E80A70.h"
-#include "core2/1E97EF0.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1EAF950.h"
-#include "core2/1EBB4F0.h"
-#include "core2/1EC1AD0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
+#include "core2/gameloop.h"
+#include "core2/map/mapModel.h"
+#include "core2/vtx/gclights.h"
+#include "core2/asset.h"
+#include "core2/sprite/render.h"
+#include "core2/depthprobe.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
 #include "su/baddiedraw25d.h"
 #include "su/baddiefade.h"
 

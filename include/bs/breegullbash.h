@@ -13,12 +13,12 @@
 #include "ba/playerstate.h"
 #include "ba/yaw.h"
 #include "bs/state.h"
-#include "core1/1E2B200.h"
-#include "core2/1E66990.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1EC8070.h"
+#include "core1/trig.h"
+#include "core2/playerutils.h"
+#include "ba/sfx.h"
+#include "core2/bs/statemachine.h"
+#include "core2/bs/player_spawn.h"
+#include "core2/ml.h"
 #include "player.h"
 
 

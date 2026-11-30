@@ -2,15 +2,15 @@
 #define __SU_FLAMEFX_H__
 
 #include "common.h"
-#include "core2/1E88E90.h"
-#include "core2/1EAF950.h"
-#include "core2/1EB2840.h"
+#include "core2/sprite/sprite.h"
+#include "core2/asset.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1EBB4F0.h"
-#include "core2/1EBCFC0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1ED8C80.h"
+#include "core2/sprite/render.h"
+#include "core2/viewport.h"
+#include "core2/ml.h"
+#include "core2/mlangle.h"
+#include "core2/actor_array.h"
 
 typedef struct {
     /* 0x00 */ f32 pos[3];

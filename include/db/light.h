@@ -2,8 +2,8 @@
 #define __DB_LIGHT_H__
 
 #include "common.h"
-#include "core2/1E8A670.h"
-#include "core2/1EA1DA0.h"
+#include "core2/model/volumelist.h"
+#include "core2/vtx/gclights.h"
 #include "db/vtxnormal.h"
 
 /* a model's lit-vertex list: unk14 vertex indices (s16) after unk10 words of header data */

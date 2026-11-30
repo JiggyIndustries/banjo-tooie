@@ -1,0 +1,27 @@
+#ifndef __CORE2_MLANGLE_H__
+#define __CORE2_MLANGLE_H__
+
+#include "common.h"
+#include "core1/trig.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/float_asm.h"
+
+f32 func_800F1828(f32*, f32*);
+s32 func_800F1884(f32*, f32*);
+void func_800F18FC(f32*, f32*, f32*);
+s32 func_800F1988(f32*, f32*, f32*);
+void func_800F1A88(f32*, f32*);
+s32 func_800F1B78(f32*, f32*, f32, f32);
+f32 ml_vec3f_sin_of_angle_between_vectors(f32*, f32*);
+f32 func_800F1CF0(f32*, f32*);
+f32 mlDiffDegF(f32, f32);
+f32 func_800F1DF4(f32[3], f32[3]);
+s32 func_800F1E6C(f32[3], f32[3], f32 *target_yaw);
+s32 func_800F1EA4(f32[3], f32 *);
+f32 func_800F1F0C(f32*, f32*, f32);
+f32 func_800F1F38(f32, f32, f32);
+f32 func_800F1FF0(f32, f32, f32, f32, f32);
+f32 func_800F2094(f32, f32);
+s32 func_800F20BC(f32, f32, f32);
+#endif // __CORE2_MLANGLE_H__

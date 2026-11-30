@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-#include "core2/1E72EA0.h"
+#include "ba/interrupt.h"
 #include "ba/drone.h"
 #include "ba/move/spline.h"
 #include "ba/shoes.h"
@@ -16,14 +16,14 @@
 #include "ba/physics.h"
 #include "ba/playerstate.h"
 #include "ba/stick.h"
-#include "core2/1E66990.h"
-#include "core2/1E6B900.h"
-#include "core2/1E6EC70.h"
-#include "core2/1E76360.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E7B250.h"
-#include "core2/1E7D460.h"
+#include "core2/playerutils.h"
+#include "ba/model.h"
+#include "ba/falldamage.h"
+#include "core2/bs/list.h"
+#include "core2/bs/statemachine.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/tint.h"
+#include "ba/camera.h"
 #include "bs.h"
 
 extern void _bskazshoessuckspline_entrypoint_0(PlayerState *self);

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "memory.h"
 #include "core1/heap.h"
-#include "core2/1EA1DA0.h"
+#include "core2/vtx/gclights.h"
 #include "db/vpl.h"
 
 typedef struct {

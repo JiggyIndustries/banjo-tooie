@@ -1,8 +1,8 @@
 #include "rt/light.h"
 #include "core1/heap.h"
-#include "core2/1E8A670.h"
-#include "core2/1EA1DA0.h"
-#include "core2/1EBCFC0.h"
+#include "core2/model/volumelist.h"
+#include "core2/vtx/gclights.h"
+#include "core2/viewport.h"
 
 extern RtCellList D_80135550;
 

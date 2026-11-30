@@ -15,11 +15,11 @@
 #include "ba/backpack.h"
 #include "bs/state.h"
 
-#include "core2/1E76CC0.h"
-#include "core2/1E77A20.h"
-#include "core2/1E8F430.h"
-#include "core2/1E93440.h"
-#include "core2/1ECA640.h"
+#include "ba/sfx.h"
+#include "core2/bs/statemachine.h"
+#include "core2/font/print.h"
+#include "core2/particle/particle.h"
+#include "core2/mlscalar.h"
 
 void bsbanpackwhack_entrypoint_0(PlayerState *self);
 void bsbanpackwhack_entrypoint_1(PlayerState *self);

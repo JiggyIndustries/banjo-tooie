@@ -2,7 +2,7 @@
 #define __CORE2_1EB2B30_H__
 #include "common.h"
 
-#include "core2/1ECE0B0.h"
+#include "core2/character.h"
 #include "gl/cutDll.h"
 
 void func_800D9240(s32);

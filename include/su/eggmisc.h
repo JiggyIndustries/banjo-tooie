@@ -2,11 +2,11 @@
 #define __SU_EGG_MISC_H__
 
 #include "common.h"
-#include "core2/1EB3750.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1ED4E30.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDFED0.h"
+#include "core2/flags_bitfield.h"
+#include "core2/character.h"
+#include "core2/musicplayer.h"
+#include "core2/actor_array.h"
+#include "core2/actorlist.h"
 #include "fx/sparkle.h"
 #include "gc/egg.h"
 

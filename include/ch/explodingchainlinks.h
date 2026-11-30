@@ -2,12 +2,12 @@
 #define __CH_EXPLODINGCHAINLINKS_H__
 
 #include "common.h"
-#include "core2/1E93440.h"
-#include "core2/1E9A960.h"
-#include "core2/1EC8070.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDAEA0.h"
-#include "core2/1EDFED0.h"
+#include "core2/particle/particle.h"
+#include "core2/sfx/source.h"
+#include "core2/ml.h"
+#include "core2/actorevent.h"
+#include "core2/actordraw.h"
+#include "core2/actorlist.h"
 #include "ch/exploder.h"
 #include "su/baddieDll.h"
 

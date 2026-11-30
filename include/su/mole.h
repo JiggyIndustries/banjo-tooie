@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-#include "core2/1E9A960.h"
-#include "core2/1EABAC0.h"
+#include "core2/sfx/source.h"
+#include "core2/huditem.h"
 
 #include "gl/cutDll.h"
 #include "ca/pod.h"
@@ -25,20 +25,20 @@
 #include "nc/poddialog.h"
 #include "gs/propctrl.h"
 
-#include "core2/1E99980.h"
-#include "core2/1EA0690.h"
-#include "core2/1EA9160.h"
-#include "core2/1EB2840.h"
+#include "core2/gc/dialog.h"
+#include "core2/abilityprogress.h"
+#include "core2/collectable.h"
+#include "core2/time.h"
 #include "core2/rand.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ED4E30.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EDFED0.h"
-#include "core2/1EE1510.h"
-#include "core2/1EE4020.h"
-#include "core2/1EE5DF0.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/musicplayer.h"
+#include "core2/actorevent.h"
+#include "core2/actormodel.h"
+#include "core2/actorlist.h"
+#include "core2/actorspawn.h"
+#include "core2/actorlayer.h"
+#include "core2/actorplayer.h"
 
 typedef struct {
 	f32 unk0[3];

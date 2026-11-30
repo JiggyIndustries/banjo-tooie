@@ -3,14 +3,14 @@
 
 #include "common.h"
 #include "memory.h"
-#include "core1/1E2B200.h"
-#include "core2/1EB3750.h"
-#include "core2/1EC8070.h"
-#include "core2/1ED8C80.h"
-#include "core2/1EDB4D0.h"
+#include "core1/trig.h"
+#include "core2/flags_bitfield.h"
+#include "core2/ml.h"
+#include "core2/actor_array.h"
+#include "core2/actoranim.h"
 #include "core2/1EDC7B0.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EE27C0.h"
+#include "core2/actormodel.h"
+#include "core2/actorcollision.h"
 #include "su/baddiefade.h"
 
 typedef struct {

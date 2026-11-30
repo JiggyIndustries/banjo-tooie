@@ -2,21 +2,21 @@
 #define __CH_WARPPAD_H__
 
 #include "common.h"
-#include "core2/1E691A0.h"
+#include "ba/activeplayer.h"
 
-#include "core2/1EB3750.h"
+#include "core2/flags_bitfield.h"
 
-#include "core2/1EC4CC0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
+#include "core2/actor_cubepropsystem.h"
+#include "core2/ml.h"
+#include "core2/character.h"
 
-#include "core2/1ED8C80.h"
-#include "core2/1EDA900.h"
-#include "core2/1EDAEA0.h"
+#include "core2/actor_array.h"
+#include "core2/actorevent.h"
+#include "core2/actordraw.h"
 
-#include "core2/1EA0AA0.h"
-#include "core2/1EE4020.h"
-#include "core2/1EE5DF0.h"
+#include "core2/map/cutscene_triggers.h"
+#include "core2/actorlayer.h"
+#include "core2/actorplayer.h"
 
 #include "gc/goto.h"
 #include "gc/dialogcamera.h"

@@ -2,9 +2,9 @@
 #define __SU_RESTART_H__
 
 #include "common.h"
-#include "core2/1E78170.h"
-#include "core2/1EB3750.h"
-#include "core2/1EC3810.h"
+#include "core2/bs/storedState.h"
+#include "core2/flags_bitfield.h"
+#include "core2/map/gsworld.h"
 
 #include "maps.h"
 

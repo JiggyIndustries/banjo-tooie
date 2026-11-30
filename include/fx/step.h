@@ -3,10 +3,10 @@
 
 #include "common.h"
 #include "core1/heap.h"
-#include "core2/1E9A960.h"
-#include "core2/1EA1DA0.h"
+#include "core2/sfx/source.h"
+#include "core2/vtx/gclights.h"
 #include "core2/rand.h"
-#include "core2/1EC8070.h"
+#include "core2/ml.h"
 
 typedef struct FxStep {
     /* 0x00 */ s32 unk0;

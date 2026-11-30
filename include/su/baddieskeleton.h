@@ -3,14 +3,14 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
-#include "core2/1E6B900.h"
-#include "core2/1E875C0.h"
-#include "core2/1EB57A0.h"
-#include "core2/1EC8070.h"
+#include "ba/model.h"
+#include "core2/anim/anim_defrag.h"
+#include "core2/vec3farray.h"
+#include "core2/ml.h"
 #include "core2/1EDC7B0.h"
-#include "core2/1EDCA30.h"
-#include "core2/1EDD9C0.h"
-#include "core2/1EDFED0.h"
+#include "core2/actormodel.h"
+#include "core2/baddiemem.h"
+#include "core2/actorlist.h"
 #include "db/skeleton.h"
 
 s32 _subaddieskeleton_entrypoint_0(Actor*, s32, f32*);

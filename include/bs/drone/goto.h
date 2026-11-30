@@ -16,14 +16,14 @@
 #include "bs/state.h"
 #include "gc/goto.h"
 
-#include "core2/1E66990.h"
+#include "core2/playerutils.h"
 #include "core2/1E6B700.h"
-#include "core2/1E6F080.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E7BFA0.h"
-#include "core2/1ECB0F0.h"
+#include "ba/groundprobe.h"
+#include "ba/interrupt.h"
+#include "core2/bs/statemachine.h"
+#include "core2/bs/player_spawn.h"
+#include "ba/stepfx.h"
+#include "core2/mlangle.h"
 
 // func_80800000_bsdronegoto
 // func_8080009C_bsdronegoto

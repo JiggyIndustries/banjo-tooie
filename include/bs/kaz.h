@@ -10,11 +10,11 @@
 #include "ba/shoes.h"
 #include "ba/stick.h"
 #include "bs/kaz/move.h"
-#include "core2/1E66990.h"
-#include "core2/1E6B900.h"
-#include "core2/1E6F080.h"
-#include "core2/1E78170.h"
-#include "core2/1EA0690.h"
+#include "core2/playerutils.h"
+#include "ba/model.h"
+#include "ba/groundprobe.h"
+#include "core2/bs/storedState.h"
+#include "core2/abilityprogress.h"
 
 void _bskaz_entrypoint_0(PlayerState *self, s32 arg1, s32 arg2);
 void _bskaz_entrypoint_1(PlayerState *self);

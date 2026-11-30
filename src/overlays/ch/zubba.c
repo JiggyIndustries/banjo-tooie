@@ -1,6 +1,6 @@
 #include "ch/zubba.h"
-#include "core2/1EDED00.h"
-#include "core2/1EE06E0.h"
+#include "core2/actorspline.h"
+#include "core2/actorrespawn.h"
 
 extern CallbackTable *_sucoasterfly_entrypoint_0(void);
 extern s32 _sucoasterfly_eventHandler(Actor *, s32, s32);

@@ -3,11 +3,11 @@
 
 #include "common.h"
 #include "memory.h"
-#include "core1/1E32FE0.h"
+#include "core1/handle.h"
 #include "core1/heap.h"
-#include "core2/1E7EE40.h"
-#include "core2/1E9A960.h"
-#include "core2/1EBCFC0.h"
+#include "core2/nc/cameranodelist.h"
+#include "core2/sfx/source.h"
+#include "core2/viewport.h"
 #include "ca/dbfunc.h"
 
 typedef struct {

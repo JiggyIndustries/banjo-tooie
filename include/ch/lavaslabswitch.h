@@ -2,8 +2,8 @@
 #define __CH_LAVA_SLAB_SWITCH_H__
 
 #include "common.h"
-#include "core2/1EB3750.h"
-#include "core2/1EDA900.h"
+#include "core2/flags_bitfield.h"
+#include "core2/actorevent.h"
 #include "ca/pod.h"
 #include "ch/switch.h"
 

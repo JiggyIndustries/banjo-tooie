@@ -29,10 +29,10 @@ typedef void (*IdFreeFunc)(void *);
 
 #include "memory.h"
 #include "core1/heap.h"
-#include "core2/1E8A670.h"
-#include "core2/1E8BFE0.h"
-#include "core2/1EAF950.h"
-#include "core2/1EC8070.h"
+#include "core2/model/volumelist.h"
+#include "core2/model/modelbin.h"
+#include "core2/asset.h"
+#include "core2/ml.h"
 #include "db/id.h"
 #include "gl/reflight.h"
 

@@ -2,15 +2,15 @@
 #define __CORE2_1E82660_H__
 
 #include "common.h"
-#include "core2/1E80A70.h"
-#include "core2/1EA3AA0.h"
-#include "core2/1EBCFC0.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECE0B0.h"
-#include "core2/1EE92B0.h"
+#include "core2/gameloop.h"
+#include "core2/view.h"
+#include "core2/viewport.h"
+#include "core2/ml.h"
+#include "core2/character.h"
+#include "core2/nc/camera_nodemanager.h"
 #include "gc/sectionDll.h"
 #include "gc/statusDll.h"
-#include "core1/1E2C940.h"
+#include "core1/vimgr.h"
 
 struct Unk8010FB34;
 

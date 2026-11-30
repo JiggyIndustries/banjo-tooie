@@ -1,5 +1,5 @@
 #include "an/seq.h"
-#include "core1/1E32FE0.h"
+#include "core1/handle.h"
 
 void anseq_entrypoint_1(s16 * pSeqIndx, s32 arg1);
 

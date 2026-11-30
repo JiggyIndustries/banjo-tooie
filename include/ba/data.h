@@ -4,13 +4,13 @@
 #include <ultra64.h>
 #include "common.h"
 
-#include "core2/1E7BFA0.h"
+#include "ba/stepfx.h"
 #include "assets.h"
 #include "bs/state.h"
 #include "ba/statetimer.h"
-#include "core2/1E6F080.h"
-#include "core2/1E75920.h"
-#include "core2/1E76360.h"
+#include "ba/groundprobe.h"
+#include "ba/playerposition.h"
+#include "core2/bs/list.h"
 #include "core2/rand.h"
 #include "bs.h"
 

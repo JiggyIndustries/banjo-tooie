@@ -4,52 +4,52 @@
 #include "common.h"
 #include "maps.h"
 
-#include "core1/1E2B200.h"
+#include "core1/trig.h"
 
-#include "core1/1E2D890.h"
+#include "core1/joy.h"
 
-#include "core2/1EB5E70.h"
+#include "core2/model/modelRender.h"
 
-#include "core2/1E691A0.h"
-#include "core2/1E78170.h"
+#include "ba/activeplayer.h"
+#include "core2/bs/storedState.h"
 #include "core2/1E7E9A0.h"
 
-#include "core2/1E97EF0.h"
-#include "core2/1E9A960.h"
+#include "core2/map/mapModel.h"
+#include "core2/sfx/source.h"
 
-#include "core2/1EA9160.h"
-#include "core2/1EAF950.h"
-#include "core2/1EB2840.h"
+#include "core2/collectable.h"
+#include "core2/asset.h"
+#include "core2/time.h"
 
-#include "core2/1EB3750.h"
+#include "core2/flags_bitfield.h"
 #include "core2/rand.h"
-#include "core2/1EBA250.h"
+#include "core2/anim/boneoverride.h"
 
-#include "core2/1EC3810.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECA640.h"
-#include "core2/1ECB0F0.h"
-#include "core2/1ECE0B0.h"
+#include "core2/map/gsworld.h"
+#include "core2/ml.h"
+#include "core2/mlscalar.h"
+#include "core2/mlangle.h"
+#include "core2/character.h"
 
-#include "core2/1ED4E30.h"
-#include "core2/1ED68A0.h"
-#include "core2/1ED8C80.h"
+#include "core2/musicplayer.h"
+#include "core2/theme.h"
+#include "core2/actor_array.h"
 
-#include "core2/1EDA900.h"
-#include "core2/1EDAEA0.h"
+#include "core2/actorevent.h"
+#include "core2/actordraw.h"
 
-#include "core2/1EDB4D0.h"
-#include "core2/1EDC070.h"
+#include "core2/actoranim.h"
+#include "core2/actorrotation.h"
 
-#include "core2/1EDCA30.h"
+#include "core2/actormodel.h"
 
-#include "core2/1EDED00.h"
-#include "core2/1EDFED0.h"
+#include "core2/actorspline.h"
+#include "core2/actorlist.h"
 
-#include "core2/1EE1510.h"
-#include "core2/1EE5DF0.h"
-#include "core2/1E99980.h"
-#include "core2/1EBB4F0.h"
+#include "core2/actorspawn.h"
+#include "core2/actorplayer.h"
+#include "core2/gc/dialog.h"
+#include "core2/sprite/render.h"
 
 #include "ca/pod.h"
 
