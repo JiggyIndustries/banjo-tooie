@@ -8,11 +8,6 @@ extern u8 gFxBusStereo[];
 extern u8 gFxBusInverted[];
 #endif
 
-// TU-NOTE: this .rodata holds constants used by n_env.c. They follow n_env.c's literals in the ROM, so they cannot
-// live in that file: IDO puts a file's const objects in front of its literals. This is the next file in link order
-// without .rodata of its own (n_synsetpriority.c and n_adpcm.c would fit as well).
-const ConstF32 D_80041D90 = {26755.0f};
-
 // func_8002C230
 Acmd* n_alMainBusPull(s32 arg0, Acmd* cmdList) {
     Acmd* ptr = cmdList;

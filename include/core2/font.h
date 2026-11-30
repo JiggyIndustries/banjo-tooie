@@ -14,11 +14,8 @@
 #include "core2/mlscalar.h"
 #include "core2/float_asm.h"
 #include "gc/cubeDll.h"
+#include "core2/cubedraw.h"
 
-struct CubeDll;
-
-s32 func_800D2F20(void);
-void func_800D3104(GraphicsBuffers *, struct CubeDll *);
 void func_800D34A0(void);
 unkStruct800B0D58* func_800D3524(s32);
 s32 func_800D3574(s32);

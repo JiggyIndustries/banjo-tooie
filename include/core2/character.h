@@ -32,7 +32,7 @@
 #include "core2/bs/storedState.h"
 #include "core2/bs/list.h"
 #include "core2/gameloop.h"
-#include "core2/1E6B700.h"
+#include "ba/enablemask.h"
 #include "ba/hitbox.h"
 #include "core2/transformation.h"
 #include "ba/motor.h"

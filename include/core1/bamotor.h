@@ -13,12 +13,8 @@
 #include "core2/time.h"
 #include "core2/mlscalar.h"
 #include "threads.h"
+#include "core1/musicstep.h"
 
-void func_80017850(s32);
-void func_80017864(void);
-s32 func_800178C4(s32, s32, f32);
-s32 func_80017D74(s32, s32, f32);
-void func_80017EC0(s32);
 void func_80018444(void);
 void baMotor_init(void);
 void baMotor_forceStop(void);

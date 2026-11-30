@@ -3,7 +3,6 @@
 
 #include "common.h"
 #include "core1/seqevent.h"
-
-void func_80025FE0(SeqPlayer*, f32, f32);
+#include "core1/n_audio/n_csppostfloat.h"
 
 #endif

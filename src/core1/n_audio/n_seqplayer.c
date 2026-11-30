@@ -1,7 +1,5 @@
 #include "core1/n_audio/n_seqplayer.h"
 
-extern AudioSynth* n_syn;
-
 void func_8002A150(SeqPlayer* seqp, s32 chan);
 
 #define M127(v) ((v) >= 0x80 ? 0x7F : (v))
@@ -316,77 +314,4 @@ void func_8002A6A4(SeqPlayer* seqp, SeqVoiceState* vs) {
         }
         thisNode = nextNode;
     }
-}
-
-// func_8002A7E0
-void n_alSynSetFilterCutoff(SndHandle* snd, f32 value) {
-    SndEvent* evt;
-
-    if (snd->voice != NULL) {
-        evt = __n_allocParam();
-        if (evt == NULL) {
-            return;
-        }
-        evt->time = n_syn->time + snd->voice->delay;
-        evt->type = 19;
-        evt->value.f = value;
-        evt->next = 0;
-        n_alEnvmixerParam(snd->voice, 3, evt);
-    }
-}
-
-// func_8002A890
-void n_alSynSetFilterQ(SndHandle* snd, u8 value) {
-    SndEvent* evt;
-
-    if (snd->voice != NULL) {
-        evt = __n_allocParam();
-        if (evt == NULL) {
-            return;
-        }
-        evt->time = n_syn->time + snd->voice->delay;
-        evt->type = 18;
-        evt->value.i = value;
-        evt->next = 0;
-        n_alEnvmixerParam(snd->voice, 3, evt);
-    }
-}
-
-// func_8002A940
-ReverbFx *n_alSynGetFXRef(s16 bus) {
-    AudioSynthBus* m = n_syn->unk30;
-
-    if (m->handler == n_alFxPull) {
-        return n_syn->auxBus[bus].fx;
-    } else {
-        return NULL;
-    }
-}
-
-// func_8002A9B8
-PoleFilter* n_alSynGetFilterRef(s16 bus) {
-    AudioSynthBus* m = n_syn->unk30;
-
-    if (m->handler == n_alFxPull) {
-        return n_syn->auxBus[bus].filter;
-    } else {
-        return NULL;
-    }
-}
-
-// func_8002AA30
-void n_alSynSetFXParam(ReverbFx *fx, s16 paramID, s32 *param) {
-    ReverbFx *f = fx;
-
-    n_alFxParamHdl(f, paramID, param);
-}
-
-// func_8002AA74
-void n_alSynSetFilterParam(PoleFilter* filter, s16 paramID, s32 *param) {
-    if (paramID == 8) {
-        filter->unk2 = *param * 0.1f;
-    } else if (paramID == 9) {
-        filter->unk0 = *param;
-    }
-    _init_resonantLpfilter(filter, n_syn->outputRate);
 }

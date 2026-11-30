@@ -22,6 +22,7 @@
 #include "fx/splash.h"
 #include "fx/splash25d.h"
 #include "player.h"
+#include "ba/water.h"
 
 s32 func_800A06E0(void);
 // func_800A06E8
@@ -46,15 +47,5 @@ void func_800A0DB8(PlayerState*, s32);
 void func_800A0DC4(PlayerState *, s32);
 void func_800A0DD0(PlayerState *, s32);
 void func_800A0DDC(PlayerState*);
-s32 func_800A0E50(void);
-f32 func_800A0E58(PlayerState*);
-void func_800A0E64(PlayerState*); 
-s32 player_isGrounded(PlayerState*);
-s32 func_800A0FD8(PlayerState*);
-s32 func_800A0FE4(PlayerState*);
-void func_800A0FF0(PlayerState*); 
-void func_800A1040(PlayerState *);
-void func_800A106C(PlayerState *, f32, f32);
-void func_800A10A0(PlayerState*);
 
 #endif // __BA_MODELAPPENDAGES_H__

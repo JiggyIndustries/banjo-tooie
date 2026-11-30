@@ -6,7 +6,7 @@
 #include "player.h"
 #include "core2/playerutils.h"
 #include "ba/eyeblink_data.h"
-#include "core2/1E6B700.h"
+#include "ba/enablemask.h"
 #include "ba/model.h"
 #include "ba/eyes.h"
 #include "ba/groundprobe.h"

@@ -6,7 +6,7 @@
 #include "ba/physics.h"
 #include "ba/playerstate.h"
 #include "bs/state.h"
-#include "core2/1E6B700.h"
+#include "ba/enablemask.h"
 #include "ba/model.h"
 #include "ba/interrupt.h"
 #include "core2/bs/statemachine.h"

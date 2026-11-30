@@ -5,13 +5,12 @@
 #include "core1/n_audio/n_link.h"
 #include "core1/n_audio/n_synthesizer.h"
 #include "core1/n_audio/n_env.h"
+#include "core1/n_audio/n_synaddplayer.h"
+#include "core1/n_audio/n_synallocvoice.h"
 
 void n_alEvtqNew(ALEventQueue*, ALEventListItem*, s32);
 s32 n_alEvtqNextEvent(ALEventQueue*, SeqEvent*);
 void n_alEvtqPostEvent(ALEventQueue*, SeqEvent*, s32, s32);
 void n_alEvtqFlushType(ALEventQueue*, s16);
-void n_alSynAddSndPlayer(ALPlayer*);
-void n_alSynAddSeqPlayer(ALPlayer*);
-s32 n_alSynAllocVoice(SndHandle*, ALVoiceConfig*);
 
 #endif

@@ -24,7 +24,7 @@ IntroSyncState gIntroSyncState; // gl/introsyncDll
 CutsceneInformation D_801275E8; // gl/cutDll
 GlDialogState D_80127600; // gl/dialog
 s32 D_80127608;
-D_8012760C_unk D_8012760C; // core2/map/cutscene_triggers
+D_8012760C_unk D_8012760C; // core2/ba/musicstate
 s16 D_8012760E;
 Unk80127610 D_80127610; // ch/credits
 QuizState *D_80127614; // su/quiz

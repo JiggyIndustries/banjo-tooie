@@ -17,7 +17,7 @@
 #include "gc/goto.h"
 
 #include "core2/playerutils.h"
-#include "core2/1E6B700.h"
+#include "ba/enablemask.h"
 #include "ba/groundprobe.h"
 #include "ba/interrupt.h"
 #include "core2/bs/statemachine.h"

@@ -3,8 +3,8 @@
 
 #include "common.h"
 #include "core1/seqevent.h"
+#include "core1/n_audio/n_syndelete.h"
 
 f32 n_alCents2Ratio(s32);
-void func_80027200(void);
 
 #endif

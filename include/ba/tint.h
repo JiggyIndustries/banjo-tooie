@@ -5,7 +5,7 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
-#include "core2/1E6B700.h"
+#include "ba/enablemask.h"
 #include "ba/groundprobe.h"
 #include "ba/playerposition.h"
 #include "core2/map/gsworld.h"

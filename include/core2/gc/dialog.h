@@ -6,6 +6,8 @@
 #include "gc/dialogexec.h"
 #include "gc/newpause.h"
 #include "gc/dialogcamera.h"
+#include "core2/gc/pauseMenu.h"
+#include "core2/pausebuffer.h"
 
 void func_800C00BC(void);
 void func_800C00E0(void);
@@ -24,14 +26,4 @@ void gcdialog_decrementYPositionModifier(void);
 s32 func_800C07F4(void);
 void func_800C082C(s32);
 void func_800C0850(void);
-void func_800C08F8(void);
-void func_800C0920(void);
-s32 func_800C0948(void);
-void pauseMenu_draw(GraphicsBuffers*);
-void func_800C0A2C(void);
-s32 func_800C0A34(void);
-void framebuffer_copy(Gfx**, void*, void*);
-void pauseMenu_captureFrame(GraphicsBuffers*);
-void pauseMenu_restoreFrame(GraphicsBuffers*);
-void pauseMenu_resumeWorldDraw(GraphicsBuffers*);
 #endif

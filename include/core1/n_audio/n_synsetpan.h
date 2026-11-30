@@ -3,11 +3,11 @@
 
 #include "common.h"
 #include "core1/seqevent.h"
+#include "core1/n_audio/n_synsetpitch.h"
+#include "core1/n_audio/n_synsetfxmix.h"
+#include "core1/n_audio/n_synstopvoice.h"
+#include "core1/n_audio/n_synfreevoice.h"
 
 void n_alSynSetPan(SndHandle*, u8);
-void n_alSynSetPitch(SndHandle*, f32);
-void n_alSynSetFXMix(SndHandle*, u8);
-void n_alSynStopVoice(SndHandle*);
-void n_alSynFreeVoice(SndHandle*);
 
 #endif

@@ -57,10 +57,13 @@ BUILD_DIRS   := $(sort $(C_BUILD_DIRS) $(S_BUILD_DIRS) $(HS_BUILD_DIRS) $(BIN_BU
 # -O2, but with IDO 7.1 and -g. Rare split its build per directory in DK64 in
 # the same way. These objects therefore use their own compiler and opt level;
 # every other flag is unchanged.
-IDO71_SRCS := $(addprefix src/core1/n_audio/,audio_soundplayer.c n_link.c n_heap.c n_synthesizer.c \
-    oscillator.c n_csplayer.c n_cspstop.c n_csq.c n_cspsetseq.c n_cspsetfxmix.c n_cspgettempo.c \
-    chanfade.c n_cspsettempo.c n_event.c n_synsetvol.c n_synstartvoiceparam.c n_synsetpan.c n_cents2ratio.c \
-    n_synallocfx.c n_reverb.c n_save.c n_seqplayer.c n_synsetdistortion.c n_env.c n_mainbus.c \
+IDO71_SRCS := $(addprefix src/core1/n_audio/,audio_soundplayer.c n_sl.c n_link.c n_heap.c n_synthesizer.c \
+    oscillator.c n_csplayer.c n_cspstop.c n_csq.c n_cspsetseq.c n_cspsetvol.c n_cspplay.c n_cspsetfxmix.c \
+    n_csppostfloat.c n_cspgettempo.c chanfade.c n_cspsettempo.c n_event.c n_synaddplayer.c \
+    n_synallocvoice.c n_synsetvol.c n_synstartvoiceparam.c n_synsetpan.c n_synsetpitch.c n_synsetfxmix.c \
+    n_synstopvoice.c n_synfreevoice.c n_cents2ratio.c n_syndelete.c n_synallocfx.c n_reverb.c n_drvrNew.c \
+    n_save.c n_seqplayer.c n_synsetfiltercutoff.c n_synsetfilterq.c n_syngetfxref.c n_synsetfxparam.c \
+    n_synsetdistortion.c n_csqnextdelta.c n_seqpsendmidi.c n_env.c n_auxbus.c n_mainbus.c \
     n_synsetpriority.c n_adpcm.c n_voiceeffects.c n_resample.c)
 IDO71_OBJS := $(addprefix $(BUILD_ROOT)/,$(IDO71_SRCS:.c=.c.o))
 
@@ -128,12 +131,12 @@ $(ASM_PROC_C_OBJS): $(BUILD_ROOT)/%.c.o: %.c | $(C_BUILD_DIRS)
 $(IDO71_OBJS): CC        := $(CC_IDO71)
 $(IDO71_OBJS): OPT_LEVEL := -g
 
-# gc/dialog wird nur mit SGIs ANSI-Praeprozessor bytegleich. In func_800C0BC0
-# ist die Zeilenform der GBI-Makroaufrufe tragend -- der Assembler plant bei
-# Gleichstand nach Zeilennummer, und acpp erhaelt die Umbrueche innerhalb der
-# Makroargumente, die der eingebaute Praeprozessor einebnet. -Wp,-+ laesst
-# acpp die //-Kommentare der Ultra-Header durch.
-$(BUILD_ROOT)/src/core2/gc/dialog.c.o: CFLAGS += -acpp -Wp,-+
+# pausebuffer wird nur mit SGIs ANSI-Praeprozessor bytegleich. In
+# func_800C0BC0 ist die Zeilenform der GBI-Makroaufrufe tragend -- der
+# Assembler plant bei Gleichstand nach Zeilennummer, und acpp erhaelt die
+# Umbrueche innerhalb der Makroargumente, die der eingebaute Praeprozessor
+# einebnet. -Wp,-+ laesst acpp die //-Kommentare der Ultra-Header durch.
+$(BUILD_ROOT)/src/core2/pausebuffer.c.o: CFLAGS += -acpp -Wp,-+
 
 # func_80800020_inantab is larger than uopt's default size threshold; without
 # -Olimit uopt skips optimizing it, which the original build evidently did not.

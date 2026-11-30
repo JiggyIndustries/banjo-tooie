@@ -14,16 +14,11 @@
 #include "vector.h"
 #include "core2/fx/weather_snow.h"
 #include "core2/renderstate.h"
-
-struct Emitter;
-struct FxLeaves;
-struct FxRain;
+#include "core2/particle/emitterpool.h"
+#include "core2/fx/weather.h"
 
 void func_800B4428(void);
 void func_800B43E0(void);
-void func_800B5B40(void);
-void func_800B5B88(void);
-struct Emitter *func_800B5BE4(s32);
 void func_800B5DD4(void);
 void func_800B5DF4(void);
 void func_800B5DFC(void);
@@ -35,15 +30,5 @@ void func_800B7448(GraphicsBuffers*);
 void func_800B7A98(void);
 void graphics_setSimpleTextKern(s32);
 void graphics_setSimpleTextScale(f32);
-void func_800B7BB0(void);
-struct FxLeaves *func_800B7C10(void);
-struct FxRain *func_800B7C54(void);
-struct FxRain *func_800B7C98(void);
-void func_800B7CA4(void);
-void func_800B7CC4(void);
-void func_800B7D14(void);
-void func_800B7D28(void);
-void func_800B7DC8(void);
-void func_800B7E38(void);
 
 #endif // __CORE2_FONT_PRINT_H__

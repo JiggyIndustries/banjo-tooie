@@ -7,10 +7,8 @@
 #include "core1/vimgr.h"
 #include "core1/heap.h"
 #include "core2/1E82660.h"
+#include "core1/depthbuffer.h"
 
-void depthbuffer_init(void);
-void* depthbuffer_getDataPtr(void);
-u16 depthbuffer_getValue(s32, s32);
 void core1_15B30_addAudioTaskData(Acmd *, Acmd *, OSMesgQueue *, OSMesg);
 void core1_15B30_addF3DEXTaskData(Gfx *, Gfx *, s32);
 void core1_15B30_addF3DEXTaskData_40000000(Gfx *, Gfx *);

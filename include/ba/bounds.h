@@ -38,7 +38,7 @@
 #include "core2/playerutils.h"
 #include "ba/eyeblink_data.h"
 #include "ba/bubbles.h"
-#include "core2/1E6B700.h"
+#include "ba/enablemask.h"
 #include "ba/model.h"
 #include "ba/eyes.h"
 #include "ba/falldamage.h"
@@ -67,19 +67,12 @@
 #include "core2/ml.h"
 #include "core2/mlgeom.h"
 #include "core2/character.h"
+#include "ba/bsmethods.h"
 
 s32 func_80098890(void);
 void func_80098898(PlayerState* self);
 void func_800989E4(PlayerState* self);
 void func_80098B4C(PlayerState* self, s32 arg1);
 void func_80098B5C(PlayerState* self, f32* arg1, f32* arg2);
-s32 func_80098BA0(void);
-void func_80098BA8(PlayerState* self, GraphicsBuffers *arg1);
-void func_80098BE0(PlayerState* self);
-void func_80098C48(PlayerState* self);
-void func_80098E64(PlayerState* self);
-void func_8009919C(PlayerState* self, void (*arg1)(s32), s32 arg2);
-void func_800991B0(PlayerState* self);
-void func_80099544(PlayerState* self);
 
 #endif

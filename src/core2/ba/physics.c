@@ -3,32 +3,6 @@
 f32 D_80117EF0 = -2.7e+03f;
 f32 D_80117EF4 = -4e+03f;
 
-s32 func_8009AD70(void) 
-{
-    return 0xF;
-}
-
-s32 func_8009AD78(PlayerState* self, s32 arg1) {
-    return self->unkC4[arg1];
-}
-
-void func_8009AD88(PlayerState *arg0) 
-{
-}
-
-void func_8009AD90(PlayerState* self)
-{
-	s32 var_v0;
-	for (var_v0 = 0; var_v0 != 0xF; var_v0++)
-	{
-		self->unkC4[var_v0] = 0;
-	}
-}
-
-void func_8009ADF0(PlayerState* self, s32 arg1, s32 arg2) {
-    self->unkC4[arg1] = arg2;
-}
-
 s32 func_8009AE00(void) 
 {
     return sizeof(ba_unknown_C8_s);

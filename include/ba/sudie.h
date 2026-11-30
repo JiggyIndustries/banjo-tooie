@@ -11,7 +11,7 @@
 #include "core1/trig.h"
 #include "core2/playerutils.h"
 #include "ba/marker.h"
-#include "core2/1E6B700.h"
+#include "ba/enablemask.h"
 #include "ba/eyes.h"
 #include "ba/groundprobe.h"
 #include "ba/playerposition.h"

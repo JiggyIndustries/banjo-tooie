@@ -3,10 +3,8 @@
 
 #include "common.h"
 #include "ba/playerstate.h"
+#include "core2/triggerprop.h"
 
-void func_800CDFD0(Unk80132ED0*);
-void func_800CE2DC(void);
-void func_800CE308(void);
 void func_800CE524(void);
 void func_800CE7DC(void);
 void func_800CE864(s32);

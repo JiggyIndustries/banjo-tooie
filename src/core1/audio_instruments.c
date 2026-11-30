@@ -358,3 +358,7 @@ int func_800177C4(s32 index) {
 SeqPlayer* musicSlot_getCSeqp(s32 index) {
     return &sMusicSlots[index].seqp;
 }
+
+// Does nothing.
+void func_80017840(void) {
+}

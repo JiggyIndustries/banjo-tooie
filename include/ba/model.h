@@ -36,6 +36,7 @@
 #include "ba/input.h"
 #include "ba/invisible.h"
 #include "ch/baddiesetup.h"
+#include "ba/eggammo.h"
 
 struct DbSkeleton;
 
@@ -111,34 +112,7 @@ void func_80093700(PlayerState*, s32);
 s32 func_80093DF4(PlayerState*, s32);
 void func_80093E18(PlayerState *, GraphicsBuffers *);
 struct ModelBin *func_80093F7C(PlayerState*, s32);
-s32 func_80094348(PlayerState*, s32);
-void func_80094390(PlayerState*);
-s32 func_800944E0(PlayerState *, s32);
-s32 func_800944F8(PlayerState*, s32);
-//Get Current Egg Type
 
-s32 func_80094510(PlayerState *);
-void func_80094538(PlayerState*);
-void func_80094574(PlayerState *, s32);
-void func_80094644(PlayerState*);
-void func_800946C4(PlayerState*, s32);
-void func_800947EC(PlayerState *, s32, s32);
-void func_80094824(PlayerState*);
-void func_80094864(PlayerState*);
-int func_800949BC(PlayerState*);
-s32 func_80094A10(PlayerState*);
-
-//Show amount of eggs for currently selected egg type
-
-void func_80094AB4(PlayerState*);
-s32 func_80094B14(PlayerState *);
-//Do we have eggs for current type
-s32 func_80094BC0(PlayerState *);
-void func_80094C0C(PlayerState*, s32);
-s32 func_80094C64(PlayerState*, s32);
-void func_80094C88(PlayerState*);
-s32 func_80094DA8(PlayerState*);
-void func_80094E40(s32);
 // This might return a s32 instead of a PlayerState pointer
 
 struct DbSkeleton *modelbin_getSkeleton(ModelBin *);

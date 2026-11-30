@@ -20,10 +20,7 @@ SndState* D_800411D8 = NULL;
 ALSndPlayer* sSndPlayer = &D_8007E9C0;
 s16 D_800411E0 = 0;
 static u32 D_800411E0_rest[3] = {0x0, 0x0, 0x0};
-// D_800411F0
-AudioSynth* n_alGlobals = NULL;
-// D_800411F4
-AudioSynth* n_syn = NULL;
+extern AudioSynth* n_syn;
 
 s32 __n_sndpVoiceHandler(void* node);
 void __n_sndpHandleEvent(SndpEvent* evt);
@@ -682,24 +679,4 @@ void n_alSndpSetGroupVolume(u8 arg0, u16 arg1) {
         i++, state = state->next;
     }
     osSetIntMask(mask);
-}
-
-// func_80020D80
-void n_alInit(AudioSynth *g, ALSynConfig* c) {
-    if (n_alGlobals == NULL) {
-        n_alGlobals = g;
-        if (n_syn == NULL) {
-            n_syn = n_alGlobals;
-            n_alSynNew((AudioSynthConfig*)c);
-        }
-    }
-}
-
-// func_80020DEC
-void n_alClose(void* g) {
-    if (n_alGlobals != NULL) {
-        func_80027200();
-        n_alGlobals = NULL;
-        n_syn = NULL;
-    }
 }

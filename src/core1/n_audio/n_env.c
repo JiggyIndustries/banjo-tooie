@@ -3,15 +3,11 @@
 Acmd* __n_pullSubFrame(SndVoice *filter, s16* inp, s16* outp, s32 outCount, Acmd* p);
 s16 __n_getRate(f32 vol, f32 tgt, s32 count, u16* ratel);
 
-extern AudioSynth* n_syn;
-extern const ConstF32 D_80041D90;
 extern u8 gSoundModeSurround;
 extern u8 gSoundModeMono;
 extern u8 gSoundModeHeadphones;
 
 s16 __n_getVol(s16 base, s32 steps, s16 delta, u16 frac);
-
-Acmd *n_alEnvmixerPull(SndVoice *voice_in, s32 start_time, Acmd *cmd_in);
 
 // D_80041290
 s16 n_eqpower[128] = {32767, 32764, 32757, 32744, 32727, 32704, 32677, 32644, 32607, 32564, 32517, 32464,
@@ -26,22 +22,6 @@ s16 n_eqpower[128] = {32767, 32764, 32757, 32744, 32727, 32704, 32677, 32644, 32
     10740, 10357, 9971, 9584, 9196, 8806, 8415, 8023, 7630, 7235, 6839, 6442, 6044,
     5646, 5246, 4845, 4444, 4042, 3640, 3237, 2833, 2429, 2025, 1620, 1216, 810,
     405, 0};
-
-// func_8002ACE0
-void n_alSeqpSendMidi(void* seqp, s32 ticks, u8 status, u8 byte1, u8 byte2, u8 byte3) {
-    SeqEvent evt;
-    s32 deltaTime;
-
-    evt.type = 2;
-    evt.msg.ctl.ticks = 0;
-    evt.msg.ctl.status = status;
-    evt.msg.ctl.chan = byte1;
-    evt.msg.ctl.ctrl = byte2;
-    evt.msg.ctl.value = byte3;
-    evt.msg.ctl.duration = 0;
-    deltaTime = ticks;
-    n_alEvtqPostEvent(&((SeqPlayer*)seqp)->evtq, &evt, deltaTime, 0);
-}
 
 // Envelope mixer: voice pull, parameter handler, volume ramp math, bus pull over voices.
 // Drains the voice's timestamped update queue, emitting mixer commands per 184-sample sub-frame.
@@ -364,62 +344,4 @@ s16 __n_getVol(s16 base, s32 steps, s16 delta, u16 frac)
     base = base + inc;
 
     return base;
-}
-
-// func_8002BD40
-Acmd* n_alAuxBusPull(s32 sampleOffset, Acmd* p, s32 bus, s32* count) {
-    Acmd* ptr = p;
-    AudioAuxBus* m = &n_syn->auxBus[bus];
-    SndVoice** sources = m->sources;
-    u32 i;
-    s32 n = 0;
-    u32 max = 1;
-    u32 ratio;
-
-    aClearBuffer(ptr++, 0x7C0, 0x2E0);
-    *count = 0;
-    for (i = 0; i < m->sourceCount; i++) {
-        if (sources[i]->vvoice != NULL && sources[i]->vvoice->unk18 == bus && sources[i]->vvoice->voice != NULL
-            && sources[i]->vvoice->voice->distortion >= 0x40) {
-            ptr = n_alEnvmixerPull(sources[i], sampleOffset, ptr);
-            (*count)++;
-            n++;
-            if (sources[i]->vvoice->voice->distortion > max) {
-                max = sources[i]->vvoice->voice->distortion;
-            }
-        }
-    }
-    // Opcode 0, distortion, on main L and R for the voices pulled above. If each of them was restarted while
-    // being pulled, max is still 1 and wraps here, and the ratio comes out 0.
-    if (n != 0) {
-        max -= 0x3E;
-        if (max >= 7) {
-            ratio = D_80041D90.x / sqrtf(max);
-        } else {
-            ratio = 65536.0f / max;
-        }
-        {
-            Acmd* _a = ptr++;
-            _a->words.w0 = 0x4E0;
-            _a->words.w1 = ((ratio & 0xFFFF) << 16) | (max & 0xFFFF);
-        }
-        {
-            Acmd* _a = ptr++;
-            _a->words.w0 = 0x650;
-            _a->words.w1 = ((ratio & 0xFFFF) << 16) | (max & 0xFFFF);
-        }
-    }
-    for (i = 0; i < m->sourceCount; i++) {
-        if ((sources[i]->vvoice != NULL && sources[i]->vvoice->unk18 == bus
-             && (sources[i]->vvoice->voice == NULL || sources[i]->vvoice->voice->distortion < 0x40))
-            || (sources[i]->vvoice == NULL && bus == 0)) {
-            Acmd* prev = ptr;
-
-            ptr = n_alEnvmixerPull(sources[i], sampleOffset, ptr);
-            if (ptr != prev) {
-                (*count)++;
-            }
-        }
-    }
-    return ptr;
 }

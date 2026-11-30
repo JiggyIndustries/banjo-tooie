@@ -39,11 +39,9 @@ typedef struct ReverbFx {
     /* 0x28 */ s16* input[2];
 } ReverbFx;
 
+#include "core1/n_audio/n_drvrNew.h"
+
 Acmd* n_alFxPull(s32, Acmd*, s32);
 s32 n_alFxParamHdl(ReverbFx *, s32, void*);
-f32 alSemitones2Ratio(s32);
-void _init_resonantLpfilter(PoleFilter*, f32);
-void n_alFxNew(ReverbFx**, AudioSynthConfig*, s16, ALHeap*);
-void func_800293B4(SndVoice*, ALDMANew, ALHeap*);
 
 #endif

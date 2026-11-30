@@ -11,6 +11,10 @@
 #include "core1/n_audio/n_env.h"
 #include "core1/n_audio/n_synsetpriority.h"
 #include "core2/1EC2350.h"
+#include "core1/n_audio/n_synsetfiltercutoff.h"
+#include "core1/n_audio/n_synsetfilterq.h"
+#include "core1/n_audio/n_syngetfxref.h"
+#include "core1/n_audio/n_synsetfxparam.h"
 
 typedef struct SeqVoiceState {
     /* 0x00 */ struct SeqVoiceState* next;
@@ -47,11 +51,5 @@ void func_8002A024(SeqPlayer*, void*);
 void func_8002A0CC(SeqPlayer*);
 void func_8002A318(SeqPlayer*, s32, s32);
 void func_8002A6A4(SeqPlayer*, SeqVoiceState*);
-void n_alSynSetFilterCutoff(SndHandle*, f32);
-void n_alSynSetFilterQ(SndHandle*, u8);
-ReverbFx *n_alSynGetFXRef(s16);
-PoleFilter* n_alSynGetFilterRef(s16);
-void n_alSynSetFXParam(ReverbFx *, s16, s32 *);
-void n_alSynSetFilterParam(PoleFilter*, s16, s32 *);
 
 #endif

@@ -1,7 +1,5 @@
 #include "core1/n_audio/n_cents2ratio.h"
 
-extern AudioSynth* n_syn;
-
 // func_80027170
 f32 n_alCents2Ratio(s32 cents)
 {
@@ -23,8 +21,4 @@ f32 n_alCents2Ratio(s32 cents)
     }
 
     return ratio;
-}
-
-void func_80027200(void) {
-    n_syn->head = 0;
 }

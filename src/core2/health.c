@@ -3,11 +3,6 @@
 
 u8 D_80127090[16];
 
-// TU-NOTE: this .rodata holds constants used by ba/modelappendages.c. They follow that file's literals in the ROM,
-// so they cannot live there: IDO places a file's const objects before its literals. This is the next file in link
-// order without .rodata of its own.
-const f32 D_80125490[1] = {0.65f};
-
 void func_800A1240(TransformationId arg0)
 {
 

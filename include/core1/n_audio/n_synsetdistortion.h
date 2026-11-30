@@ -3,8 +3,8 @@
 
 #include "common.h"
 #include "core1/seqevent.h"
+#include "core1/n_audio/n_csqnextdelta.h"
 
 void n_alSynSetDistortion(SndHandle*, u8);
-s32 func_8002ABE0(Seq *, u32*);
 
 #endif

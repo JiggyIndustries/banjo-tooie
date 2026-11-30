@@ -45,22 +45,9 @@ typedef struct {
     /* 0x28 */ s16 unk28;
     /* 0x2A */ s16 unk2A;
 } UNK80128180;
-u8 D_80128150[48]; // by kind, from 1
 UNK80128180 D_80128180;
 s8 D_801281B0[0x100];
-void *D_801282B0[2];
 
-extern Struct_80127128 D_80127128;
-
-
-u8 D_8011A5C0[48][2] = {
-    {0x0, 0x0}, {0x1, 0x1E}, {0x2, 0x50}, {0x3, 0x19}, {0x4, 0x3}, {0x5, 0x14}, {0x6, 0x32}, {0x7, 0x1E},
-    {0x8, 0x1E}, {0x9, 0x28}, {0xA, 0x1E}, {0xB, 0xF}, {0xC, 0xF}, {0xD, 0x23}, {0xE, 0x32}, {0xF, 0x1E},
-    {0x10, 0xF}, {0x11, 0x28}, {0x12, 0x32}, {0x13, 0x28}, {0x14, 0x1E}, {0x15, 0x1E}, {0x16, 0x1E}, {0x17, 0x1E},
-    {0x18, 0x50}, {0x19, 0x1E}, {0x1A, 0x28}, {0x1B, 0x1E}, {0x1C, 0x14}, {0x1D, 0x14}, {0x1E, 0x14}, {0x1F, 0x14},
-    {0x20, 0x14}, {0x21, 0x1E}, {0x22, 0x28}, {0x23, 0x32}, {0x24, 0x32}, {0x25, 0x14}, {0x26, 0x14}, {0x27, 0x14},
-    {0x28, 0x14},
-};
 u8 D_8011A620[4] = {0, 0, 0, 0x64};
 
 // Hand-expanded SDK texture-tile and TEXRECT commands for func_800B62CC.
@@ -93,29 +80,6 @@ u8 D_8011A620[4] = {0, 0, 0, 0x64};
 #define B62CC_RECT_ST(xl, yl, step)                                                                \
     (_SHIFTL(0 - (((s16) (xl) < 0) ? B62CC_CLIP_DELTA(xl, step) : 0), 16, 16) |                    \
      _SHIFTL(0 - (((yl) < 0) ? B62CC_CLIP_DELTA(yl, step) : 0), 0, 16))
-
-void func_800B5B40(void)
-{
-    int index;
-    for (index = 1; index < 0x29; index++)
-    {
-        pem_free(D_80128150[index]);
-        D_80128150[index] = 0;
-    }
-}
-
-void func_800B5B88(void)
-{
-    int index;
-    for (index = 1; index < 0x29; index++)
-    {
-        D_80128150[index] = pem_newEmitter(D_8011A5C0[index][1]);
-    }
-}
-
-Emitter *func_800B5BE4(s32 arg0) {
-    return pem_getEmitterByIndex(D_80128150[arg0]);
-}
 
 B62CCGlyph *func_800B5C10(s32 arg0, s32 arg1, s32* arg2, u8** arg3)
 {
@@ -633,102 +597,4 @@ void graphics_setSimpleTextColors(s32 arg0, s32 arg1, s32 arg2) {
 // func_800B7BA4
 void graphics_setSimpleTextScale(f32 arg0) {
     D_80128180.unk18 = arg0;
-}
-
-void func_800B7BB0(void) {
-    if (D_801282B0[0] != 0) {
-        _fxleaves_entrypoint_1(D_801282B0[0]);
-    }
-    if (D_801282B0[1] != 0) {
-        _fxrain_entrypoint_1(D_801282B0[1]);
-    }
-    if (D_80127128.unk0 != NULL) {
-        func_800B956C();
-    }
-}
-
-FxLeaves *func_800B7C10(void)
-{
-    if (D_801282B0[0] == 0) {
-        D_801282B0[0] = _fxleaves_entrypoint_4(0x32);
-    }
-    return D_801282B0[0];
-}
-
-FxRain *func_800B7C54(void) {
-    if (D_801282B0[1] == 0) {
-        D_801282B0[1] = _fxrain_entrypoint_5(0x1E);
-    }
-    return D_801282B0[1];
-}
-
-FxRain *func_800B7C98(void)
-{
-    return D_801282B0[1];
-}
-
-void func_800B7CA4(void)
-{
-    func_800B9038();
-}
-
-void func_800B7CC4(void) {
-    if (D_801282B0[0] != 0) {
-        _fxleaves_entrypoint_3(D_801282B0[0]);
-    }
-    if (D_801282B0[1] != 0) {
-        _fxrain_entrypoint_4(D_801282B0[1]);
-    }
-    func_800B8FEC();
-}
-
-void func_800B7D14(void) {
-    D_801282B0[0] = 0;
-    D_801282B0[1] = 0;
-}
-
-void func_800B7D28(void) {
-    if (D_801282B0[0] != 0) {
-        _fxleaves_entrypoint_5(D_801282B0[0]);
-    }
-    if (D_801282B0[1] != 0) {
-        _fxrain_entrypoint_7(D_801282B0[1]);
-    }
-    func_800B90C8();
-}
-
-void func_800B7D78(void) {
-    if (D_801282B0[0] != 0) {
-        _fxleaves_entrypoint_6(D_801282B0[0]);
-    }
-    if (D_801282B0[1] != 0) {
-        _fxrain_entrypoint_8(D_801282B0[1]);
-    }
-    func_800B90E8();
-}
-
-void func_800B7DC8(void) {
-    if (D_801282B0[0] != 0) {
-        _fxleaves_entrypoint_0(D_801282B0[0]);
-        _fxleaves_entrypoint_6(D_801282B0[0]);
-    }
-    if (D_801282B0[1] != 0) {
-        _fxrain_entrypoint_0(D_801282B0[1]);
-        _fxrain_entrypoint_8(D_801282B0[1]);
-    }
-    func_800B8FE0();
-    func_800B90E8();
-}
-
-void func_800B7E38(void)
-{
-    if (D_801282B0[0] != 0) {
-        _fxleaves_entrypoint_7(D_801282B0[0]);
-    }
-    if (D_801282B0[1] != 0) {
-        _fxrain_entrypoint_9(D_801282B0[1]);
-    }
-    if (D_80127128.unk0 != NULL) {
-        func_800B9170();
-    }
 }

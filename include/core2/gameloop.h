@@ -21,6 +21,8 @@
 
 struct viewport_s;
 
+#include "core2/splitscreen.h"
+
 GraphicsBuffers* graphics_getGraphicsBuffer(void);
 void game_drawScene(s32, s32);
 void game_setMode(s32, s32);
@@ -53,24 +55,4 @@ s16 func_800A824C(void);
 f32 func_800A8258(void);
 int game_isMapChangeRequested(void);
 void game_updateCrashCombo(void);
-void func_800A861C(void);
-void func_800A8670(void);
-void func_800A8710(void);
-s32 func_800A87FC(s32);
-View *func_800A88C4(s32, View *);
-View *func_800A8948(s32);
-View *func_800A8984(s32);
-struct viewport_s *func_800A89A0(s32);
-void func_800A89BC(s32);
-s32 func_800A89F8(void);
-void func_800A8A04(s32, s32 *, s32 *, s32 *, s32 *);
-void func_800A8A44(s32, s32*, s32*, s32*, s32*);
-void func_800A8A88(s32, f32);
-f32 func_800A8AD4(s32);
-f32 func_800A8AF0(s32);
-void func_800A8B24(Gfx**, s32);
-void func_800A8BA8(Gfx**, s32);
-s32 func_800A8BD4(Gfx**, s32, s32);
-void func_800A8CCC(Gfx**, s32);
-void func_800A8D00(s32, s32);
 #endif // __CORE2_GAMELOOP_H__

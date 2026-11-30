@@ -16,14 +16,8 @@
 #include "gc/cubesearch.h"
 #include "gs/propctrl.h"
 #include "ba/playerstate.h"
+#include "ba/bonepose.h"
 
-void func_80098218(PlayerState*, BoneTransformList *);
-void func_80098408(PlayerState*);
-void func_80098480(PlayerState*, s32, s32);
-void func_80098494(PlayerState*, f32, f32, f32, f32);
-void func_800984CC(PlayerState*, f32[3]);
-void func_800984F0(PlayerState*, f32[3]);
-void func_80098520(PlayerState*, f32);
 void func_80098538(PlayerState*);
 void func_80098590(PlayerState*, f32*);
 f32 player_getPoleBottomHeight(PlayerState*);

@@ -3,9 +3,9 @@
 
 #include "common.h"
 #include "core1/seqevent.h"
+#include "core1/n_audio/n_cspsetvol.h"
+#include "core1/n_audio/n_cspplay.h"
 
 void func_80025E80(SeqPlayer*, Seq *);
-void func_80025ED0(SeqPlayer*, s16);
-void func_80025F20(SeqPlayer*);
 
 #endif

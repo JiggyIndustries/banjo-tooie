@@ -10,6 +10,7 @@
 #include "core1/n_audio/n_cents2ratio.h"
 #include "core1/seqevent.h"
 #include "core2/1EC2350.h"
+#include "core1/n_audio/n_sl.h"
 
 typedef struct {
     /* 0x00 */ s32 unk0;
@@ -45,6 +46,5 @@ u8 func_80020760(SndState*);
 SndState* n_alSndpPlaySound(s16, u16, u8, f32, u8, u8, SndState**);
 void func_80020A60(SndState*);
 void n_alSndpPostEvent(SndState*, s16, s32);
-void n_alInit(AudioSynth *, ALSynConfig*);
 
 #endif
