@@ -131,11 +131,11 @@ $(ASM_PROC_C_OBJS): $(BUILD_ROOT)/%.c.o: %.c | $(C_BUILD_DIRS)
 $(IDO71_OBJS): CC        := $(CC_IDO71)
 $(IDO71_OBJS): OPT_LEVEL := -g
 
-# pausebuffer wird nur mit SGIs ANSI-Praeprozessor bytegleich. In
-# func_800C0BC0 ist die Zeilenform der GBI-Makroaufrufe tragend -- der
-# Assembler plant bei Gleichstand nach Zeilennummer, und acpp erhaelt die
-# Umbrueche innerhalb der Makroargumente, die der eingebaute Praeprozessor
-# einebnet. -Wp,-+ laesst acpp die //-Kommentare der Ultra-Header durch.
+# pausebuffer matches only when built with SGI's ANSI preprocessor. In
+# func_800C0BC0 the match depends on how the GBI macro calls break over lines:
+# the assembler breaks scheduling ties by line number, and acpp keeps the line
+# breaks inside macro arguments, which the built-in preprocessor removes.
+# -Wp,-+ lets acpp accept the // comments in the libultra headers.
 $(BUILD_ROOT)/src/core2/pausebuffer.c.o: CFLAGS += -acpp -Wp,-+
 
 # func_80800020_inantab is larger than uopt's default size threshold; without
