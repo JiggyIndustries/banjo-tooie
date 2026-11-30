@@ -21,8 +21,7 @@ ActorData D_80800480_chgruntyfireball = {443, 1266, ASSET_6FB_MODEL_UNKNOWN, 1, 
 s16 D_808004C8_chgruntyfireball[12] = {19, 1326, 24, 1, 1000, 8000, 14, 192, 217, 358, 0, 0};
 s32 D_808004E0_chgruntyfireball[2][3] = {{192, 255, 124}, {255, 255, 255}};
 s16 D_808004F8_chgruntyfireball[10] = {19, 1167, 24, 13, 243, 268, 1, 1000, 8000, 0};
-f32 D_8080050C_chgruntyfireball = 3.5e+02f;
-f32 D_80800510_chgruntyfireball = 550.0f;
+f32 D_8080050C_chgruntyfireball[2] = {350.0f, 550.0f};
 s16 D_80800514_chgruntyfireball[8] = {19, 1169, 24, 1, 1000, 6000, 0, 0};
 s16 D_80800524_chgruntyfireball[24] = {
     29, ASSET_9E1_SPRITE_GREEN_SPARKLE, 21, 12, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 89, 140, 45, 200,
@@ -101,7 +100,7 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2)
         temp_v0 = light_createNew();
         GRUNTYFIREBALL_DATA(actor)->unkC = temp_v0;
         light_setPosition(temp_v0, actor->position);
-        func_800C8D4C(GRUNTYFIREBALL_DATA(actor)->unkC, &D_8080050C_chgruntyfireball);
+        func_800C8D4C(GRUNTYFIREBALL_DATA(actor)->unkC, D_8080050C_chgruntyfireball);
         break;
     default:
         return 0;

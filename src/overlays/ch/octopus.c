@@ -11,7 +11,7 @@ void func_80800054_choctopus(Actor* arg0);
 void func_80800210_choctopus(Actor* arg0);
 void func_8080000C_choctopus(Actor* arg0);
 s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2);
-s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32* normal, s32 flags);
+s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags);
 
 s16 D_808008C0_choctopus[6] = {19, 1323, 2, 24, 0, 0};
 ActorAnimation D_808008CC_choctopus[5] = {{0.0f, 0, 0}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 32}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}};
@@ -23,7 +23,7 @@ s16 D_8080093C_choctopus[10] = {19, 1580, 10, 102, 22, 30000, 1, 1500, 4500, 0};
 s32 D_80800950_choctopus[4][3] = {{52, 131, 66}, {59, 178, 158}, {76, 125, 150}, {113, 117, 122}};
 s32 D_80800980_choctopus[3] = {32, 128, 255};
 s16 D_8080098C_choctopus[6] = {19, 1188, 2, 10, 204, 0};
-Unk800CD6B4 D_80800998_choctopus = {NULL, NULL, NULL, (s32 (*)(Unk80132ED0 *, f32 *, f32, f32 *, s32)) func_80800540_choctopus};
+Unk800CD6B4 D_80800998_choctopus = {NULL, NULL, NULL, func_80800540_choctopus};
 
 ActorData* choctopus_entrypoint_0(void)
 {
@@ -192,7 +192,8 @@ void func_80800428_choctopus(Actor* arg0, s32 arg1)
     }
 }
 
-s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, s32 radius, f32* normal, s32 flags)
+// Matching: radius is read as *(f32*)&radius; a plain read changes the register order.
+s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags)
 {
     Actor* actor;
     s32 sp78;

@@ -14,11 +14,11 @@ typedef struct {
     /* 0x04 */ s32 unk4;
     /* 0x08 */ Unk80137250* unk8;
     /* 0x0C */ Unk80137250* unkC;
-    /* 0x10 */ Unk80137250 unk10[1];
+    /* 0x10 */ Unk80137250 unk10[5];
+    /* 0xD8 */ u8 padD8[8];
 } Unk80137240;
 
 Unk80137240 D_80137240;
-u8 D_80137278[0xA8];
 
 // VertexList's dirty bit; the view is needed where it is read.
 typedef struct {

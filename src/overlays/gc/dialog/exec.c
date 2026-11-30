@@ -781,7 +781,7 @@ s32 func_80801DB4_gcdialogexec(DialogExec *dialog)
             add_codes = 0;
         }
         if (choice >= 0 &&
-            (offset = choice * 8,
+            (offset = choice * sizeof(DialogLine),
              ((DialogLine *) ((u8 *) (dialog->lines[dialog->selected] + dialog->index[dialog->selected]) +
                               offset))[1].command == -10)) {
             use_alt = _gldialog_entrypoint_1(
@@ -805,7 +805,7 @@ s32 func_80801DB4_gcdialogexec(DialogExec *dialog)
             add_codes_2 = 0;
         }
         if (choice >= 0 &&
-            (offset = choice * 8,
+            (offset = choice * sizeof(DialogLine),
              ((DialogLine *) ((u8 *) (dialog->lines[dialog->selected] + dialog->index[dialog->selected]) +
                               offset))[1].command == -10)) {
             use_alt = _gldialog_entrypoint_1(
@@ -878,7 +878,7 @@ s32 func_80802020_gcdialogexec(DialogExec *dialog)
         buf,
         _gldialog_entrypoint_1(
             ((DialogLine *) ((u8 *) dialog->lines[dialog->selected] +
-                             dialog->index[dialog->selected] * 8))
+                             dialog->index[dialog->selected] * sizeof(DialogLine)))
                 ->text),
         0);
     return 0;

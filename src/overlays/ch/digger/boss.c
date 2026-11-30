@@ -133,10 +133,7 @@ typedef struct {
     /* 0x0F0 */ Emitter *unkF0;
     /* 0x0F4 */ Emitter *unkF4;
     /* 0x0F8 */ f32 unkF8;
-    /* 0x0FC */ u8 unkFC[4];
-    /* 0x100 */ s32 unk100;
-    /* 0x104 */ s32 unk104;
-    /* 0x108 */ s32 unk108;
+    /* 0x0FC */ u8 unkFC[16];
     /* 0x10C */ NewOptionMenu unk10C;
 } DiggerBossAdditionalMem0;//Size 0x10C + the option state I guess
 
@@ -760,7 +757,7 @@ void func_808008F8_chdiggerboss(Actor* arg0)
         }
     }
     arg0->unk74_17 = 0;
-    temp_s0_2 = actor_reallocAdditionalMem(arg0, 0U, _gcnewoption_entrypoint_2() + 0x10C);
+    temp_s0_2 = actor_reallocAdditionalMem(arg0, 0U, _gcnewoption_entrypoint_2() + offsetof(DiggerBossAdditionalMem0, unk10C));
     func_80109FE8(arg0, 0);
     func_80109EEC(arg0, 0x40);
     func_80102FDC(arg0, 0.25f);

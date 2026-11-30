@@ -23,8 +23,7 @@ extern void _bsbwhirl_entrypoint_24(PlayerState *);
 extern void _bsbwhirl_entrypoint_25(PlayerState *);
 extern void _bsbwhirl_entrypoint_26(PlayerState *);
 
-s32 D_80800F50_bsbwhirl = 0xE0;
-s32 D_80800F54_bsbwhirl[2] = {0xE0, 0xAA};
+s32 D_80800F50_bsbwhirl[3] = {0xE0, 0xE0, 0xAA};
 s16 D_80800F5C_bsbwhirl[30] = {
     29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 10, -10, 50, -10, 10, 85, 10, 21, 2, 153, 34, 76, 76, 25, 25, 39, 0, 380, 0, 440, 43,
     153, 153, 27, -700, -700, 0, 0
@@ -89,7 +88,7 @@ void func_80800008_bsbwhirl(PlayerState* self) {
             self->unk160.word = light_createNew();
             func_800C8E54(self->unk160.word, 80.0f, 350.0f);
             func_800C8F64(self->unk160.word, 0xB);
-            light_setColors(self->unk160.word, &D_80800F50_bsbwhirl);
+            light_setColors(self->unk160.word, D_80800F50_bsbwhirl);
         }
         sp24 = func_80092B8C(self, sp28);
         player_getCoords(self, sp34);

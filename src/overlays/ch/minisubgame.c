@@ -48,9 +48,7 @@ void func_80800018_chminisubgame(Actor* arg0);
 s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2);
 void func_80800EC8_chminisubgame(Actor* arg0);
 
-Prop* B_80801590_chminisubgame[1];
-u8 B_80801590_chminisubgame_tail[4];
-u8 B_80801590_chminisubgame_tail1[232];
+Prop* B_80801590_chminisubgame[0x3C];
 MiniSubConfig D_80801400_chminisubgame[3] = {{ASSET_76E_MODEL_MINI_SUB_CHALLENGE_MINE_RED, {200, 300}, {70, 70}, 50}, {ASSET_76F_MODEL_MINI_SUB_CHALLENGE_MINE_GREEN, {200, 300}, {70, 70}, 75}, {ASSET_770_MODEL_MINI_SUB_CHALLENGE_MINE_BLUE, {200,
     300}, {70, 70}, 100}};
 ActorData D_80801424_chminisubgame = {344, 1197, 0, 1, NULL, func_808000C8_chminisubgame, func_80102EC0, func_8010A730,

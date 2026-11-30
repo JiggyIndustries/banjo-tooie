@@ -167,7 +167,7 @@ void audioManager_create(void) {
         audioManager.info[i]->reply.info = audioManager.info[i];
         audioManager.info[i]->data = D_80073E18[i];
     }
-    thread_create(&sAudioThread, (__OSThreadOddFpStorage *) &D_80045BA8, THREAD_ID_AUDIO, audioManagerThread_entry, NULL, &sALHeapInfo, 50);
+    thread_create(&sAudioThread, (__OSThreadOddFpStorage *) &D_80045BA8, THREAD_ID_AUDIO, audioManagerThread_entry, NULL, &sAudioThreadStack[ARRLEN(sAudioThreadStack)], 50);
 }
 
 // func_800128C0

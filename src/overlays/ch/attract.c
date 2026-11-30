@@ -20,7 +20,7 @@ void func_80800204_chattract(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chattract(Actor *arg0);
 s32 func_808002AC_chattract(Actor* arg0, s32 msg, s32 arg2);
 
-s32 B_80800540_chattract;
+s32 B_80800540_chattract[3];
 ActorAnimation D_80800440_chattract[5] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.6f, ASSET_284_ANIM_PRESS_START_SIGN_SPAWN, 74}, {0.0f, 0, 0}, {1.1f, ASSET_286_ANIM_NO_CONTROLLER_SIGN_SPAWN, 74}};
 AttractInfo D_80800468_chattract[5] = {{0, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0.0f, 0}, {ASSET_8A8_MODEL_BANJO_TOOIE_SIGN, 1, 1, 2.5f, 0.0f, 0.14f, 152,
     94, 0.0f, 1}, {ASSET_85A_MODEL_PRESS_START_SIGN, 0, 1, 5.0f, 2.0f, 0.2f, 152, 171, 0.0f, 0}, {ASSET_859_MODEL_ATTRACT_MODE_UNKNOWN, 1,
@@ -116,7 +116,7 @@ void chattract_entrypoint_2(s32 arg0)
 {
     Actor* temp_v0;
 
-    temp_v0 = actor_spawnWithYaw_s32(0x4B5, &B_80800540_chattract, 0);
+    temp_v0 = actor_spawnWithYaw_s32(0x4B5, B_80800540_chattract, 0);
     if (temp_v0 != 0)
     {
         temp_v0->unk74_7 = arg0 + 1;

@@ -1,8 +1,6 @@
 #include "core2/model/lightpoint.h"
 
 Unk80137080 D_80137080;
-u8 D_801370C4[0x4];
-u8 D_801370C8[0x148];
 
 Unk80137080* func_8010E810(void)
 {

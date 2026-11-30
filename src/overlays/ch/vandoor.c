@@ -15,9 +15,7 @@ void func_80800104_chvandoor(Actor* arg0);
 void func_8080000C_chvandoor(Actor* arg0);
 s32 func_80800280_chvandoor(Actor* arg0, s32 msg, s32 arg2);
 
-Actor* B_80800690_chvandoor[1];
-u8 *B_80800694_chvandoor;
-u8 B_80800694_chvandoor_tail[24];
+Actor* B_80800690_chvandoor[8];
 ActorData D_80800640_chvandoor = {172, 972, ASSET_7A5_MODEL_WW_VAN_DOOR, 1, NULL, func_80800104_chvandoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chvandoor,
     actor_new, {{-32768, 11282}}, func_80800280_chvandoor, NULL};

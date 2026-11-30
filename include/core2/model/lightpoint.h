@@ -23,7 +23,8 @@ typedef struct {
     /* 0x11 */ u8 unk11;
     /* 0x14 */ Unk8010E924* unk14;
     /* 0x18 */ Unk8010E924* unk18;
-    /* 0x1C */ Unk8010E924 unk1C[1];
+    /* 0x1C */ Unk8010E924 unk1C[9];
+    /* 0x184 */ u8 pad184[0xC];
 } Unk80137080;
 
 Unk80137080* func_8010E810(void);

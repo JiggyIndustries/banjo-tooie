@@ -24,8 +24,7 @@ ActorData D_80800680_chgruntyfireballbig = {688, 1270, ASSET_6FB_MODEL_UNKNOWN, 
 s16 D_808006C8_chgruntyfireballbig[12] = {19, 1326, 24, 1, 1000, 8000, 14, 217, 243, 358, 0, 0};
 s32 D_808006E0_chgruntyfireballbig[2][3] = {{255, 96, 255}, {255, 255, 255}};
 s16 D_808006F8_chgruntyfireballbig[10] = {19, 1168, 13, 243, 268, 24, 1, 1000, 8000, 0};
-f32 D_8080070C_chgruntyfireballbig = 3.5e+02f;
-f32 D_80800710_chgruntyfireballbig = 550.0f;
+f32 D_8080070C_chgruntyfireballbig[2] = {350.0f, 550.0f};
 s16 D_80800714_chgruntyfireballbig[8] = {19, 1169, 24, 1, 1000, 6000, 0, 0};
 s16 D_80800724_chgruntyfireballbig[24] = {
     29, ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, 21, 12, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 89, 140, 45, 200,
@@ -117,7 +116,7 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
     case EVENT_95_ACTOR_SPAWNED:
         GRUNTYFIREBALLBIG_DATA(actor)->unkC = light_createNew();
         light_setPosition(GRUNTYFIREBALLBIG_DATA(actor)->unkC, actor->position);
-        func_800C8D4C(GRUNTYFIREBALLBIG_DATA(actor)->unkC, &D_8080070C_chgruntyfireballbig);
+        func_800C8D4C(GRUNTYFIREBALLBIG_DATA(actor)->unkC, D_8080070C_chgruntyfireballbig);
         break;
     case 0x9B:
         func_80101FDC(actor, 3U);

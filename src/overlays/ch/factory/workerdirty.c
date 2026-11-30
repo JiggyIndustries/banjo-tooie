@@ -87,13 +87,12 @@ void func_8080002C_chfactoryworkerdirty(Actor *actor)
 // Sends message 0x21 to the linked clothing actor, if any.
 void func_80800068_chfactoryworkerdirty(FactoryWorkerdirtyMem *clothing, s32 sub_cmd, s32 value)
 {
-    s16 packed_value;
-    s16 packed_cmd;
+    s16 packed[2];
 
     if (clothing->unk0.marker != NULL) {
-        packed_cmd = sub_cmd;
-        packed_value = value;
-        event_sendToActorByMarker(clothing->unk0.marker, 0x21, *(s32 *) &packed_cmd);
+        packed[0] = sub_cmd;
+        packed[1] = value;
+        event_sendToActorByMarker(clothing->unk0.marker, 0x21, *(s32 *) packed);
     }
 }
 
