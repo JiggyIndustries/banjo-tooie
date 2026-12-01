@@ -44,7 +44,7 @@ void func_80800018_chweldarbossdoors(Actor* arg0)
 
 s32 func_808000E0_chweldarbossdoors(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         func_80103140(arg0, (u16)(arg0->unk74_7 + 0x837), 0);
     }
     return _chdoor_eventHandler(arg0, msg, arg2);

@@ -181,10 +181,10 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
     VertexList* temp_v0_2;
     switch (arg1)
     {
-    case 0x49:
+    case EVENT_49_MAP_LOADED:
         func_80801F74_chhumba(arg0);
         break;
-    case 0xA1:
+    case EVENT_A1_PLAYER_BOUNCE_ENDED:
         switch (arg0->unk70_10)
         {
         default:
@@ -197,7 +197,7 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
             break;
         }
         return 1;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         func_80800238_chhumba(arg0, sp20);
         temp_v0 = spawn_child_actor(0x29F, &arg0);
         ml_vec3f_copy(HUMBA_DATA(temp_v0)->unk0, sp20);
@@ -209,16 +209,16 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80801DB0_chhumba(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
-    case 0x2F:
+    case EVENT_2F_ACTOR_DIALOG_EVENT:
         if (((s16*)&arg2)[1] == 1) {
             func_80090708(0);
             func_80090708(1);
         }
         break;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_80802684_chhumba, arg0->scale);
         return 1;
-    case 0x57:
+    case EVENT_57_DIALOG_CAMERA_REQUEST:
         if (_gcdialogcamera_entrypoint_0(arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10) != 0)
         {
             if (arg0->unk74_7 != 2)
@@ -228,7 +228,7 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
             return 2;
         }
         return 1;
-    case 0x32:
+    case EVENT_32_PLAYER_GOTO_DONE:
         switch (arg0->unk70_10)
         {
         case 17:
@@ -250,7 +250,7 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
             break;
         }
         break;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         actor_predrawMethod(arg0);
         temp_v0_2 = func_80103CB8(arg0, actor_getModel(arg0->unk0));
         temp_v0_2->dirty = 1;

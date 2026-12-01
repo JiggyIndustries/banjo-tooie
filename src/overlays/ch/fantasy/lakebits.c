@@ -178,7 +178,7 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
     f32 sp24[3];
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x23) {
                 _capod_entrypoint_14();
                 func_80800344_chfantasylakebits(arg0, 5);
@@ -187,7 +187,7 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0xC:
+        case EVENT_0C_CAMERA_AT_KEY_NODE:
             if (arg0->unk70_10 == 2) {
                 func_80800344_chfantasylakebits(arg0, 3);
                 return 3;
@@ -197,11 +197,11 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x36:
+        case EVENT_36_LAKE_STOPPER_DESTROYED:
             func_80800344_chfantasylakebits(arg0, 2);
             return 1;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             if (arg0->unk64_16) {
                 actor_predrawMethod(arg0);
                 viewport_getPosition_vec3f(sp24);
@@ -210,7 +210,7 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
             }
             return 1;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL)) {
                 func_80800344_chfantasylakebits(arg0, 5);
                 return 1;
@@ -239,7 +239,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
     Actor *stopper;
 
     switch (message) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (func_8008FCC8(actor->unk0) == 20) {
                 bubbles = _fxairbub_entrypoint_1(actor->position, 200.0f,
                                                  actor->position[1] + 500.0f, 3.0f);
@@ -250,19 +250,19 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
                 func_800BBCB8(actor->position, actor->position, actor->scale, 8,
                               D_80800AB4_chfantasylakebits);
                 sfx_playCommandList(actor->position, D_80800ADC_chfantasylakebits);
-                event_sendToActorsOfType(0x415, 0x36, 0);
+                event_sendToActorsOfType(0x415, EVENT_36_LAKE_STOPPER_DESTROYED, 0);
                 _chskeletonexplode_entrypoint_7(actor, actor->position);
                 flag_setValueTrue(FLAG3_9FC_CCL_LAKE_STOPPER_DESTROYED);
                 return 1;
             } else {
             }
             return 0;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             modelRender_setAppendageVisibility(1, 1);
             modelRender_setAppendageVisibility(2, 1);
             return 1;
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             stopper = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(stopper, 1, 2);
             _chskeletonexplode_entrypoint_3(stopper, 2, 1);

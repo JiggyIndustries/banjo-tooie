@@ -72,7 +72,7 @@ void func_80800078_chfactorymaindoor(Actor* arg0)
 s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg2 == 0x43) {
                 func_80101FDC(arg0, 2);
                 arg0->unk58 = ml_map_f(0.4f, 0.0f, 1.0f, 8.0f, 0.0f);
@@ -81,7 +81,7 @@ s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
             }
             return FALSE;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (map_getCurrent() == MAP_101_GI_FLOOR_1 && arg0->unk70_10 == 2) {
                 func_80101FDC(arg0, 2);
                 arg0->unk58 = ml_map_f(0.66f, 0.0f, 1.0f, 8.0f, 0.0f);
@@ -89,7 +89,7 @@ s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 4 && map_getCurrent() == MAP_101_GI_FLOOR_1) {
                 _glcutDll_entrypoint_6(MAP_100_GI_OUTSIDE, 0x43);
                 return 3;
@@ -121,7 +121,7 @@ void func_80800344_chfactorymaindoor(Actor* arg0)
 
 s32 func_808003A8_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95 && arg0->unk74_7 == 0x32) {
+    if (msg == EVENT_95_ACTOR_SPAWNED && arg0->unk74_7 == 0x32) {
         func_80103140(arg0, ASSET_7B8_MODEL_BANJO_SWITCH, arg0->unk0->unk16);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
@@ -138,7 +138,7 @@ void func_8080041C_chfactorymaindoor(Actor* arg0)
 
 s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         _glcutDll_entrypoint_6(MAP_100_GI_OUTSIDE, 0x86);
     }
     return _chswitch_entrypoint_5(arg0, msg, arg2);

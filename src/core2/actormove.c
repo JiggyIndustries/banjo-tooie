@@ -758,7 +758,7 @@ s32 __actor_checkFellOutOfMap(Actor *actor)
 
     if (actor->position[1] < limit) {
         actor->position[1] = limit;
-        if (event_sendToActor(actor, 0x4D, 1) > 0) {
+        if (event_sendToActor(actor, EVENT_4D_FELL_OUT_OF_MAP, 1) > 0) {
             return 0;
         }
         actor_mark_delete(actor);

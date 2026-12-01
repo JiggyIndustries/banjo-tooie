@@ -198,15 +198,15 @@ void func_80800498_chseaweedbaddy(Actor* arg0)
 s32 func_80800554_chseaweedbaddy(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_808007E4_chseaweedbaddy(arg0, arg2);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _chexploder_entrypoint_3(arg0, arg0->position, 4);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800BCC_chseaweedbaddy(arg0);
             break;
 
@@ -214,13 +214,13 @@ s32 func_80800554_chseaweedbaddy(Actor* arg0, s32 msg, s32 arg2)
             _subaddierouteDll_entrypoint_1(arg0);
             break;
 
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             if (!*(s32*)&arg2) {
                 func_80800710_chseaweedbaddy(arg0, 1);
             }
             break;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!_subaddieDll_entrypoint_3(arg0)) {
                 if (!func_80107070(arg0, 1)) {
                     _subaddiefade_entrypoint_3(arg0);

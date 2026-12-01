@@ -147,23 +147,23 @@ s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
             func_808007A0_chburgerstand(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_8080087C_chburgerstand(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             func_80090734(2, arg0->position);
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800940_chburgerstand(arg0);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800D50_chburgerstand, arg0->scale);
             break;
 
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             arg0->unk64_16 = TRUE;
             func_80102424(arg0, 2);
             func_80101EE4(arg0, 0.0f);
@@ -175,11 +175,11 @@ s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
             _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10DF_DIALOG_BIG_AL_STAND_OPENED, 4, arg0->position, 0x50);
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_808006B4_chburgerstand(arg0);
             break;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80800720_chburgerstand(arg0);
             break;
 
@@ -189,7 +189,7 @@ s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0xB8:
+        case EVENT_B8_GET_DIALOG_ID:
             id = arg2 & 0xFFFF;
             switch (id) {
                 default:
@@ -344,9 +344,9 @@ void func_80800A8C_chburgerstand(Actor *arg0)
 s32 func_80800AB8_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
-            event_sendToActorsOfType(0x32F, 7, 0);
-            event_sendToActorsOfType(0x32B, 0xA, 0);
+        case EVENT_07_ACTIVATE:
+            event_sendToActorsOfType(0x32F, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(0x32B, EVENT_0A_TRIGGER, 0);
             break;
 
         default:

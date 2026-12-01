@@ -66,7 +66,7 @@ s32 func_8080010C_chelectricfence(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0x3F:
+    case EVENT_3F_ACTOR_HIT:
         marker = *(Unk80132ED0**)&arg2;
         func_800EC75C(marker, sp2C);
         chelectricfence_entrypoint_1(arg0, sp2C);

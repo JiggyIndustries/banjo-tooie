@@ -145,7 +145,7 @@ s32 func_808003F0_chbilldrillboulder(Actor *actor, s32 msg, s32 msg_data)
     s32 hit_data;
 
     switch (msg) {
-        case 0x3F: // Bill Drill hit
+        case EVENT_3F_ACTOR_HIT: // Bill Drill hit
             hit_data = *(s32 *) &msg_data;
             if (actor->unk70_10 != 2) {
                 if (_subaddieDll_entrypoint_5(actor, (Unk80132ED0 *) hit_data)) {
@@ -155,11 +155,11 @@ s32 func_808003F0_chbilldrillboulder(Actor *actor, s32 msg, s32 msg_data)
                 }
             }
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             actor_disableCollision(actor);
             _chexploder_entrypoint_3(actor, actor->position, 2);
             break;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800024_chbilldrillboulder(actor);
             actor_mark_delete(actor);
             break;

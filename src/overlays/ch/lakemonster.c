@@ -381,7 +381,7 @@ void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
                                                  D_8080207C_chlakemonster);
                 func_80018820(0, 2.0f, 0.25f);
                 if (param_1) {
-                    event_sendToActorsOfType(0x501, 0xBC, 0);
+                    event_sendToActorsOfType(0x501, EVENT_BC_CHOMPAS_LUNCH_EATEN, 0);
                 } else {
                     state->local_7 = 1;
                     func_8009086C(0);
@@ -736,19 +736,19 @@ void func_80801494_chlakemonster(Actor *actor, s32 state)
 s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, s32 event_data)
 {
     switch (event_id) {
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             func_80090708(2);
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             actor->unk74_30 = 0;
             if (*(s16 *) &event_data == ASSET_180E_DIALOG_CHOMPASAURUS_NEED_BOTH)
                 func_80801494_chlakemonster(actor, 5);
             break;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (flag_getAndSetValue(FLAG2_6E8_TDL_CHOMPASAURUS_PLAYER_SWALLOWED, 0))
                 func_80801494_chlakemonster(actor, 3);
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800838_chlakemonster(actor);
             break;
         default:
@@ -915,7 +915,7 @@ void func_80801A60_chlakemonster(Actor *actor)
 
 s32 func_80801E60_chlakemonster(Actor *actor, s32 event_id, s32 param_2)
 {
-    if (event_id == 0x7) {
+    if (event_id == EVENT_07_ACTIVATE) {
         func_80801790_chlakemonster(actor, 2);
     } else {
         return 0;
@@ -939,8 +939,8 @@ void func_80801EE4_chlakemonster(Actor *arg0)
 }
 s32 func_80801EEC_chlakemonster(Actor *actor, s32 event_id, s32 param_2)
 {
-    if (event_id == 7) {
-        event_sendToActorsOfType(0x301, 7, 0);
+    if (event_id == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x301, EVENT_07_ACTIVATE, 0);
         actor_disableCollision(actor);
         goto func_80801EEC_chlakemonster_end;
     }

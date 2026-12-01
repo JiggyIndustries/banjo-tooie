@@ -125,16 +125,16 @@ s32 func_808002B0_chdinoswitches(Actor *actor, s32 msg, s32 arg)
     s32 row;
 
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             linked = actor->unk3C;
             if (linked)
                 event_sendToActorByMarker(linked, msg, 0);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiefind_entrypoint_10(actor, 0x364, actor->unk74_7);
             func_80800270_chdinoswitches(actor);
             return _chswitch_entrypoint_10(actor, msg, arg);
-        case 0x99:
+        case EVENT_99_GET_ANIMATIONS:
             if (actor->unk74_21)
                 row = actor->actorData[0];
             else
@@ -161,29 +161,29 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
     s32 unk_1;
 
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (!collectable_isCollected(JINJO_18_TDL_DADDY_T_REX_SWITCH_GATE, TYPE_0_JINJO)) {
                 func_80103110(actor, 0);
-                event_sendToActorByMarker(actor->unk3C, 7, 0);
+                event_sendToActorByMarker(actor->unk3C, EVENT_07_ACTIVATE, 0);
                 func_800CE8D8(0, 35.0f, 0x23);
                 func_800CE88C(0, 1);
                 func_800CE928(0, _chdinoswitches_entrypoint_4, NULL);
             }
             break;
-        case 0x91:
+        case EVENT_91_ACTOR_STOOD_ON:
             if (character_includedInTransformMask(arg, 0x40000) && func_800CEAA8(0) &&
                 func_800CE95C(0) == _chdinoswitches_entrypoint_4) {
                 func_800CE8D8(0, 35.0f, 0x23);
                 func_800CE928(0, _chdinoswitches_entrypoint_4, NULL);
             }
             return _chswitch_entrypoint_10(actor, msg, arg);
-        case 8:
+        case EVENT_08_DEACTIVATE:
             func_80103110(actor, 1);
             break;
-        case 0x99:
+        case EVENT_99_GET_ANIMATIONS:
             event_setPointer(D_8011A248);
             break;
-        case 0xB7:
+        case EVENT_B7_JIGGY_OR_JINJO_COLLECTED:
             if (!(arg & 0xFFFF)) {
                 if (((arg >> 16) & 0xFFFF) == 0x18) {
                     if (func_800CEAA8(0) && func_800CE95C(0) == _chdinoswitches_entrypoint_4) {
@@ -191,11 +191,11 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
                         func_800CE88C(0, 0);
                     }
                     if (actor->unk3C)
-                        event_sendToActorByMarker(actor->unk3C, 7, 0);
+                        event_sendToActorByMarker(actor->unk3C, EVENT_07_ACTIVATE, 0);
                 }
             }
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiefind_entrypoint_10(actor, 0x364, actor->unk74_7);
             _chswitch_entrypoint_10(actor, msg, arg);
             if (flag_getValue(D_80800B20_chdinoswitches[actor->actorData[0]].unk2))
@@ -215,8 +215,8 @@ void chdinoswitches_entrypoint_4(s32 arg0, Unk80132ED0 *arg1)
     if (map_getCurrent() == MAP_112_TDL_TERRYDACTYLAND) {
         door = _subaddiefind_entrypoint_11(0x364, 0x35);
         button = _subaddiefind_entrypoint_11(0x433, 0x35);
-        event_sendToActorsOfType(0x433, 8, 0);
-        event_sendToActor(door, 8, 0);
+        event_sendToActorsOfType(0x433, EVENT_08_DEACTIVATE, 0);
+        event_sendToActor(door, EVENT_08_DEACTIVATE, 0);
         func_80103110(button, 1);
     } else if (!flag_getValue(FLAG3_A3A_TDL_BIG_T_REX_SWITCH_GATE_CLOSES_CUTSCENE)) {
         _glcutDll_entrypoint_6(MAP_112_TDL_TERRYDACTYLAND, 0x37);
@@ -247,14 +247,14 @@ void func_808007A0_chdinoswitches(Actor *actor)
         func_80101EE4(actor, 0.3f);
         func_80103110(actor, 0);
         if (actor->unk3C != NULL)
-            event_sendToActorByMarker(actor->unk3C, 7, 0);
+            event_sendToActorByMarker(actor->unk3C, EVENT_07_ACTIVATE, 0);
     }
 }
 
 s32 func_80800848_chdinoswitches(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _gcaudiolist_entrypoint_0(0);
             func_80102424(arg0, 2);
             actor_disableCollision(arg0);
@@ -313,7 +313,7 @@ void func_80800A48_chdinoswitches(Actor *actor)
 s32 func_80800A88_chdinoswitches(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg0->actorData[0] == 4 && arg2 == 0x23 && _glcutDll_entrypoint_19(0x37)) {
                 _glcutDll_entrypoint_17();
             }

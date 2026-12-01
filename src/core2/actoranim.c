@@ -302,7 +302,7 @@ ActorAnimation *__actor_getAnimationTable(Actor *arg0)
 {
     if (arg0->unk79_3)
     {
-        event_sendToActor(arg0, 0x99, 0);
+        event_sendToActor(arg0, EVENT_99_GET_ANIMATIONS, 0);
         return event_getPointer();
     }
     return actor_getActorData(arg0)->unk8;

@@ -58,9 +58,9 @@ void func_808000D0_chminelobbydoor(Actor *door)
 s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             if (*(s16*)&arg2 == ASSET_FA1_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_INSTRUCTIONS) {
-                event_sendToActor(arg0, 7, 0);
+                event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
                 return TRUE;
             }
             return TRUE;

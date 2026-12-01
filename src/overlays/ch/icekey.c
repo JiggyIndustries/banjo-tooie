@@ -13,7 +13,7 @@ ActorData D_808000EC_chicekey = {344, 1299, ASSET_63B_MODEL_ICE_KEY, 1, NULL, NU
 s32 func_80800000_chicekey(Actor* arg0, s32 arg1, s32 arg2)
 {
 
-    if (arg1 == 0x3E)
+    if (arg1 == EVENT_3E_ACTOR_TOUCHED)
     {
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 0x14, D_808000A0_chicekey);
         inventory_incrementValue(ITEM_53_ICE_KEY);

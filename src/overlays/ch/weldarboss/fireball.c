@@ -101,11 +101,11 @@ void func_80800214_chweldarbossfireball(Actor* arg0, s32 arg1)
 s32 func_80800284_chweldarbossfireball(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_808002E0_chweldarbossfireball(arg0);
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800214_chweldarbossfireball(arg0, *(s32*)&arg2);
             break;
 

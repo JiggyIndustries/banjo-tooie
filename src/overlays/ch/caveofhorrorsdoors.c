@@ -36,7 +36,7 @@ s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             ml_vec3f_copy(pos, arg0->position);
             pos[1] += 150.0f;
             ml_translateAngleDist(pos, arg0->rotation[1], -80.0f);
@@ -46,7 +46,7 @@ s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800144_chcaveofhorrorsdoors(arg0);
             break;
 

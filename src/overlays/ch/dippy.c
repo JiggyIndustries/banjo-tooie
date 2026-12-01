@@ -227,7 +227,7 @@ s32 func_80800374_chdippy(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_8080047C_chdippy(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         switch (arg2)
         {
         case 0x47:
@@ -569,7 +569,7 @@ s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2)
             func_80801200_chdippy(arg0);
             return 1;
         }
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
         {
             if (arg0->unk64_16)
             {

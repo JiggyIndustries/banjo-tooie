@@ -157,8 +157,8 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2)
     s32 ret;
 
     switch (msg) {
-        case 1:
-        case 2:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             ret = _sucoaster_eventHandler(arg0, msg, arg2);
             if (!arg0->unk7A_2) {
                 if (arg0->unk64_29) {
@@ -170,17 +170,17 @@ s32 func_808002A8_ch2dbaddy(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x42:
+        case EVENT_42_COASTER_STATE_REQUEST:
             ret = func_80800564_ch2dbaddy(arg0, ((s16*)&arg2)[0], ((u8*)&arg2)[2]);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             coaster = _sucoaster_entrypoint_3(arg0);
             func_801032B0(arg0, coaster->unk6, 0);
             ret = _sucoaster_eventHandler(arg0, msg, arg2);
             break;
 
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80800A3C_ch2dbaddy);
             return 8;
 

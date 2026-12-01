@@ -43,13 +43,13 @@ s32 func_80800070_chexplodingchainlinks(Actor* arg0, s32 msg, s32 arg2)
     f32 position[3];
 
     switch (msg) {
-        case 5:
+        case EVENT_05_EXPLODE:
             event_getVec3(position);
             func_8080010C_chexplodingchainlinks(arg0, position);
             _chexploder_entrypoint_3(arg0, position, 8);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             _chexploder_entrypoint_6(actorList_getFromMarker(event_getPointer()), 300.0f, 400.0f);
             break;
 

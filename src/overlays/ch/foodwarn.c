@@ -66,10 +66,10 @@ void func_808000D4_chfoodwarn(Actor* arg0)
 s32 func_808001F4_chfoodwarn(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80105010(arg0);
             arg0->unk6C_0 = func_8010C500(arg0);
             break;

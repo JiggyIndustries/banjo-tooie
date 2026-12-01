@@ -198,7 +198,7 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 				break;
 			}
 			return 1;
-		case 0x2F:
+		case EVENT_2F_ACTOR_DIALOG_EVENT:
 
 			switch (split0)
 			{
@@ -210,7 +210,7 @@ s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 				break;
 			}
 			return 1;
-		case 0x52:
+		case EVENT_52_DIALOG_CAMERA_FRAMING:
 			_gcdialogcamera_entrypoint_3(D_80800D3C_chgoldfish, arg0->scale);
 			return 1;
 		case EVENT_3E_ACTOR_TOUCHED:

@@ -80,7 +80,7 @@ void func_8080000C_chfactoryworkerdirty(Actor* arg0)
 void func_8080002C_chfactoryworkerdirty(Actor *actor)
 {
     FactoryWorkerdirtyMem *state = actor_getAdditionalMem(actor, 0);
-    event_sendToActorByMarker(state->unk0.marker, 0x2C, 0);
+    event_sendToActorByMarker(state->unk0.marker, EVENT_2C_REMOVE, 0);
     state->unk0.marker = NULL;
 }
 
@@ -92,7 +92,7 @@ void func_80800068_chfactoryworkerdirty(FactoryWorkerdirtyMem *clothing, s32 sub
     if (clothing->unk0.marker != NULL) {
         packed[0] = sub_cmd;
         packed[1] = value;
-        event_sendToActorByMarker(clothing->unk0.marker, 0x21, *(s32 *) packed);
+        event_sendToActorByMarker(clothing->unk0.marker, EVENT_21_UNKNOWN, *(s32 *) packed);
     }
 }
 
@@ -320,26 +320,26 @@ void func_80800864_chfactoryworkerdirty(Actor *actor)
 s32 chfactoryworkerdirty_eventHandler(Actor *actor, s32 msg, s32 payload)
 {
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800864_chfactoryworkerdirty(actor);
             return 0;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             if (func_801022E4(actor) == 0x35E) {
                 _gcdialogcamera_entrypoint_3(D_80801024_chfactoryworkerdirty, actor->scale);
             } else {
                 _gcdialogcamera_entrypoint_3(D_80801034_chfactoryworkerdirty, actor->scale);
             }
             return 1;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800788_chfactoryworkerdirty(actor, ((s16 *) &payload)[0], ((s16 *) &payload)[1]);
             return 1;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80800828_chfactoryworkerdirty(actor, ((s16 *) &payload)[0],
                                                       ((s16 *) &payload)[1]);
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80800D48_chfactoryworkerdirty(actor);
             return 1;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80800DB4_chfactoryworkerdirty(actor);
             return 1;
     }

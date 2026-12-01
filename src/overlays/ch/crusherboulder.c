@@ -309,7 +309,7 @@ void func_80800A1C_chcrusherboulder(Actor* arg0, s32 state)
             arg0->unk64_16 = FALSE;
             arg0->unk58 = 3.0f;
             func_808010EC_chcrusherboulder();
-            event_sendToActorsOfType(0x180, 0xA, 0);
+            event_sendToActorsOfType(0x180, EVENT_0A_TRIGGER, 0);
             _subaddieaudioquick_entrypoint_2(arg0, D_808013D4_chcrusherboulder, D_80801374_chcrusherboulder);
             break;
     }
@@ -432,7 +432,7 @@ void func_80801128_chcrusherboulder(f32* pos, f32 arg1)
 
 s32 func_80801184_chcrusherboulder(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0xB) {
+    if (arg1 == EVENT_0B_CAMERA_PATH_ENDED) {
         switch (arg2) {
             case 6:
                 flag_setValueTrue(FLAG_4FC_MUMBO_MAGIC_LEVITATE_GGM_JIGGY_BOULDER);

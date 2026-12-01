@@ -191,7 +191,7 @@ void baduo_entrypoint_13(PlayerState* self)
             {
                 bs_setState(self, 0x6A);
             }
-            event_sendToActorsOfType(PROP_158_SWAP_CLOUD, 0x17, 0);
+            event_sendToActorsOfType(PROP_158_SWAP_CLOUD, EVENT_17_DUO_JOINED, 0);
         }
         break;
     }
@@ -275,7 +275,7 @@ void baduo_entrypoint_16(PlayerState* self)
     func_800D5034(TRANSFORM_1_BK, TRANSFORM_B_KAZOOIE);
     bs_multiCharCreate(sp24);
     func_800F8128(self->unk184);
-    event_sendToActorsOfType(PROP_158_SWAP_CLOUD, 0x16, 0);
+    event_sendToActorsOfType(PROP_158_SWAP_CLOUD, EVENT_16_DUO_SPLIT, 0);
 }
 
 void baduo_entrypoint_17(PlayerState* self, f32* arg1)

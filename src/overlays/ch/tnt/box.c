@@ -126,10 +126,10 @@ s32 func_808002FC_chtntbox(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         func_8080015C_chtntbox(this, *(s32*)&arg2);
         break;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         func_808004F8_chtntbox(this);
         break;
     default:

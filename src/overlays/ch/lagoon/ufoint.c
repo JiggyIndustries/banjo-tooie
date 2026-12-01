@@ -232,7 +232,7 @@ void func_808004D8_chlagoonufoint(Unk80132ED0 *ref, Unk80132ED0 *handle)
 s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg) {
                 if (arg == 4)
                     flag_setValue(FLAG3_9EF_UNKNOWN, 1);
@@ -240,7 +240,7 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
                 return 4;
             }
             return 3;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (*(s16 *) &arg) {
                 case ASSET_FF4_DIALOG_UFO_LOSE:
                 case ASSET_FF5_DIALOG_UFO_COMPLETE:
@@ -252,7 +252,7 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
                     _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
             }
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), arg & 0xFFFF,
                                            (arg & 0xFFFF0000) >> 16);
         default:
@@ -428,10 +428,10 @@ void func_80800CD4_chlagoonufoint(Actor *actor, GraphicsBuffers *gfx)
 s32 func_80800E00_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80102424(actor, 1);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80801B58_chlagoonufoint, actor->scale);
             break;
         default:
@@ -558,7 +558,7 @@ void func_808012A4_chlagoonufoint(Actor *actor)
 
 s32 func_8080135C_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         func_808012A4_chlagoonufoint(actor);
     } else {
         return 0;

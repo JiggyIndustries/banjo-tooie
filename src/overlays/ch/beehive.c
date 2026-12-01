@@ -52,7 +52,7 @@ void func_808000CC_chbeehive(Actor* arg0, Unk80132ED0* arg1)
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800300_chbeehive);
     func_800BBCB8(arg0->position, NULL, arg0->scale, 1, D_80800320_chbeehive);
     if (arg0->unk3C != NULL) {
-        event_sendToActorByMarker(arg0->unk3C, 0x53, 0);
+        event_sendToActorByMarker(arg0->unk3C, EVENT_53_BEEHIVE_DESTROYED, 0);
     }
     ml_vec3s_to_vec3f(pos, &arg1->unk0->unk4);
     pos[1] = arg0->position[1];
@@ -82,16 +82,16 @@ void func_80800180_chbeehive(Actor* arg0)
 s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_808000CC_chbeehive(arg0, (Unk80132ED0 *) arg2);
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 1);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             break;
 
         default:

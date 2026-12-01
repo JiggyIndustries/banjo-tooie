@@ -14,7 +14,7 @@ void func_80800000_chbobpanel(Actor* arg0)
 
 s32 func_8080004C_chbobpanel(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0x1F)
+    if (arg1 == EVENT_1F_ACTOR_PRE_DRAW)
     {
         actor_predrawMethod(arg0);
         modelRender_setAppendageVisibility(2, 3);

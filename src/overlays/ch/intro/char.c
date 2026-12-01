@@ -1427,20 +1427,20 @@ s32 chintrochar_eventHandler(Actor *actor, s32 cmd, s32 arg)
     Actor *spawned;
     s32 flags;
     switch (cmd) {
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_808002FC_chintrochar(actor);
             break;
-        case 0x9C:
+        case EVENT_9C_ACTOR_PRE_SKELETON:
             func_8080374C_chintrochar(actor, *(s32 *) &arg);
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             __chIntroChar_onScreen(actor);
             break;
-        case 0x5A:
+        case EVENT_5A_FOOTSTEP:
             if (arg == 0 || arg == 1)
                 func_80803418_chintrochar(actor, arg);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             flags = sIntroCharEntries[actor->unk74_7 - 50].unk10;
             if (flags & 0x20000) {
                 state = actor_getAdditionalMem(actor, 2);

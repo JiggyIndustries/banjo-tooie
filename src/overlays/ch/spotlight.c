@@ -212,7 +212,7 @@ void func_80800730_chspotlight(Actor* arg0) {
 
     mem = actor_getAdditionalMem(arg0, 0);
     if (!flag_getValue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_0_ALL_PATCHES_BURST)) {
-        if (event_sendToActorByMarker(arg0->unk3C, 6, 4)) {
+        if (event_sendToActorByMarker(arg0->unk3C, EVENT_06_GET_POSITION, 4)) {
             event_getVec3(mem->target);
         }
         if (flag_getValue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_4_ALL_SPOTLIGHTS_ON)) {
@@ -268,7 +268,7 @@ Actor* func_808008EC_chspotlight(Actor* arg0) {
 }
 
 s32 func_80800934_chspotlight(Actor* arg0, s32 msg, s32 arg2) {
-    if (msg == EVENT_1F_ACTOR_ONSCREEN) {
+    if (msg == EVENT_1F_ACTOR_PRE_DRAW) {
         func_8080047C_chspotlight(arg0);
         return TRUE;
     }

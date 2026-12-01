@@ -25,7 +25,7 @@ void func_80800000_chfantasytrashcanbits(Actor* arg0)
     _chdoormake_entrypoint_5(arg0, 2.0f);
     _chdoormake_entrypoint_9(arg0, 0, 7, 0x10);
     if (!character_includedInTransformMask(character_getActiveIndex(), ALLOW_KAZOOIE) && arg0->unk70_10 == 4) {
-        event_sendToActor(arg0, 8, 0);
+        event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
     }
 }
 
@@ -38,7 +38,7 @@ void func_808000EC_chfantasytrashcanbits(Actor* arg0)
             character_getCoords(character_getActiveIndex(), playerPos);
             _subaddieDll_entrypoint_4(arg0, 1);
             if (ml_vec3f_horizontal_distance_squared_zero_likely(arg0->position, playerPos) > 4000000.0f) {
-                event_sendToActor(arg0, 8, 0);
+                event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
             }
             break;
 
@@ -61,7 +61,7 @@ void func_808001A8_chfantasytrashcanbits(Actor* arg0)
 
 s32 func_808001D8_chfantasytrashcanbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         event_sendToActorsOfType(0x40C, msg, arg2);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);

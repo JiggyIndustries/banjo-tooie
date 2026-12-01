@@ -65,7 +65,7 @@ s32 func_80800064_chboggyfish(Actor* arg0, s32 arg1, s32 arg2)
 			func_80800000_chboggyfish(arg0, (unkStructBoggyFish *) arg2);
 			break;
 			//On Screen
-		case EVENT_1F_ACTOR_ONSCREEN:
+		case EVENT_1F_ACTOR_PRE_DRAW:
 			actor_predrawMethod(arg0);
 			temp_v0 = func_800D731C(arg0->unk0->unk14);
 			if (temp_v0 != 0)

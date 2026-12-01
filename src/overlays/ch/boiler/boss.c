@@ -442,38 +442,38 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
     boss = actor_getAdditionalMem(actor, 0);
 
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_80800D50_chboilerboss(actor, (Unk80132ED0 *) arg);
             return 1;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800E90_chboilerboss(actor, (Unk80132ED0 *) arg);
             return 1;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             halves = (s16 *) &arg;
             func_80801D80_chboilerboss(actor, halves[0], halves[1]);
             return 1;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80801584_chboilerboss(actor, arg);
             return 1;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_808022BC_chboilerboss(actor);
             return 1;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             boss->unk64 = 1;
             func_800F8300(character_getActiveIndex(), 2, actor->position);
             return 1;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             halves = (s16 *) &arg;
             func_80800B94_chboilerboss(actor, *(ModelBin **) halves);
             return 1;
 
-        case 0x0B:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (arg) {
                 case 8:
                     if (game_isReplayMinigame()) {
@@ -481,7 +481,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
                         _gcfrontend_entrypoint_10();
                     } else {
                         func_808027E4_chboilerboss(actor, 0x14, 0x30, 0);
-                        event_sendToActorsOfType(0x46D, 7, 0);
+                        event_sendToActorsOfType(0x46D, EVENT_07_ACTIVATE, 0);
                     }
                     return 4;
 
@@ -497,23 +497,23 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
             }
             return 3;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80802AA0_chboilerboss,
                                          actor->scale);
             return 1;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80802690_chboilerboss(actor, arg & 0xFFFF,
                                               (arg & 0xFFFF0000) >> 16);
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (boss->unk56 != 0) {
                 func_800FDC28(1);
                 boss->unk56 = 0;
             }
             break;
 
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return 0;
             }
@@ -521,7 +521,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
             func_8080238C_chboilerboss(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4A);
             return 1;
 
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
             func_80800F34_chboilerboss(actor, 4);
             func_8080221C_chboilerboss(actor, 0, 5.0f);

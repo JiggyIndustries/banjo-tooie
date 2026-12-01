@@ -62,7 +62,7 @@ void changlerbossflare_update(Actor* arg0)
 s32 changlerbossflare_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800190_changlerbossflare(arg0);
             break;
 

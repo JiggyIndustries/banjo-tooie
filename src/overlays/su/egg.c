@@ -385,22 +385,22 @@ s32 suegg_entrypoint_17(Actor *actor, s32 msg, s32 player)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 5: // deflect
+        case EVENT_05_EXPLODE: // deflect
             state->hit = 1;
             actor_disableCollision(actor);
             return 1;
-        case 0x2C: // destroy
+        case EVENT_2C_REMOVE: // destroy
             state->unk39_6 = 1;
             actor_disableCollision(actor);
             actor_mark_delete(actor);
             return 1;
-        case 0x92:
+        case EVENT_92_EGG_LIT_FIRE:
             state->unk39_5 = 1;
             break;
-        case 0x98:
+        case EVENT_98_SHOT_SCORED:
             state->unk39_6 = 1;
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_80800DC0_suegg(actor, player);
             return 1;
         default:

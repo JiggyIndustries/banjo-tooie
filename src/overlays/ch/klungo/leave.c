@@ -33,7 +33,7 @@ void func_80800038_chklungoleave(Actor* arg0)
 s32 chklungoleave_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (_glcutDll_entrypoint_19(0x5B)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_162E_DIALOG_KLUNGO_QUITS, 0x44, arg0->position, 0xAB);
                 _capod_entrypoint_13(arg0->unk0, NULL, 6, 0x2911);

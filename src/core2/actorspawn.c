@@ -436,7 +436,7 @@ void __actor_spawnCallCallback(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     {
         if (func_801069A4(arg0))
         {
-            event_sendToActorByMarker(arg0, 0x3D, arg1);
+            event_sendToActorByMarker(arg0, EVENT_3D_SPAWN_QUEUE_CALL, arg1);
         }
     }
 }
@@ -447,7 +447,7 @@ void func_80108B8C(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     {
         if (func_801069A4(arg0))
         {
-            event_sendToActorByMarker(arg0, 0x59, arg1);
+            event_sendToActorByMarker(arg0, EVENT_59_SPAWN_QUEUE_CALL_2, arg1);
         }
     }
 }

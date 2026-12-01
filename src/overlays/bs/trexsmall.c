@@ -692,10 +692,10 @@ void func_80801294_bstrexsmall(PlayerState* self, s32 arg1) {
     switch (self->unk15C.bytes[0])
     {
     case 2:
-        func_80801258_bstrexsmall(self, 0x1D);
+        func_80801258_bstrexsmall(self, EVENT_1D_T_REX_SHORT_ROAR);
         break;
     case 3:
-        func_80801258_bstrexsmall(self, 0x1E);
+        func_80801258_bstrexsmall(self, EVENT_1E_T_REX_LONG_ROAR);
         break;
     }
     self->unk15C.bytes[0] = (u8)arg1;

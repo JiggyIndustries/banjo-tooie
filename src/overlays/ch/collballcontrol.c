@@ -313,10 +313,10 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
     words = (s16 *) &arg;
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             actor->unk79_4 = 2;
             return 3;
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             switch (data->unk39) {
                 case 0:
                     prob = 0.5f;
@@ -334,7 +334,7 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
                 actor->unk64_20 = 1;
             }
             return 3;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (words[0]) {
                 case ASSET_12CC_DIALOG_KICKBALL_STONY_HFP_REPLAY_WIN:
                 case ASSET_12CD_DIALOG_KICKBALL_STONY_HFP_REPLAY_LOSE:
@@ -381,7 +381,7 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
                     actor->unk64_20 = 0;
             }
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             switch (words[0]) {
                 case ASSET_12D1_DIALOG_KICKBALL_STONY_HFP_MULTIPLAYER_WINNER:
                     return data->unk3B;
@@ -389,10 +389,10 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
                     return minigameRecords_get(data->unk39 + RECORD_91_COLOSSEUM_KICKBALL_QUARTERFINAL_SCORE) - 0x3E80;
             }
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808001B8_chcollballcontrol(actor, arg);
             break;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             switch (data->unk39) {
                 case 0:
                 case 1:
@@ -1545,7 +1545,7 @@ s32 func_80803420_chcollballcontrol(Actor *actor, s32 msg, s32 data)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_800BD268(state->unk0, actor->unk64_27);
             break;
         default:

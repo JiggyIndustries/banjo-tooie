@@ -114,7 +114,7 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2)
     Actor* key;
 
     switch (msg) {
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             character_getCoords(character_getActiveIndex(), pos);
             ml_translateAngleDist(pos, DOOR_DATA(arg0)->unkC, 200.0f);
             func_800F8300(character_getActiveIndex(), 2, pos);
@@ -141,7 +141,7 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             key = func_80108528(0x513, arg0->position, 0, &arg0);
             key->unk3C = arg0->unk0;
             arg0->unk3C = key->unk0;

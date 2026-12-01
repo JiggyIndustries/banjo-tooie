@@ -27,7 +27,7 @@ void func_8080002C_chmumboskulls(Actor *arg0)
 s32 func_80800034_chmumboskulls(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_8080007C_chmumboskulls(arg0);
             func_8010A63C(arg0);
             break;

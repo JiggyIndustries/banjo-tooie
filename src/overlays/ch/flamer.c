@@ -197,10 +197,10 @@ void chflamer_entrypoint_1(Actor* arg0, Unk80132ED0* arg1)
 {
     if (!arg0->unk64_17 && !arg0->unk74_24) {
         if (arg1 != NULL && arg1->unk18_16) {
-            event_sendToActorByMarker(arg1, 0x92, 0);
+            event_sendToActorByMarker(arg1, EVENT_92_EGG_LIT_FIRE, 0);
         }
         arg0->unk74_24 = TRUE;
-        event_sendToActor(arg0, 0x2B, 1);
+        event_sendToActor(arg0, EVENT_2B_ON_FIRE, 1);
         _chbaddiesetup_entrypoint_2(_chflamer_entrypoint_2, (s32)arg0->unk0, 0);
     }
 }
@@ -230,7 +230,7 @@ void func_80800738_chflamer(Actor* arg0)
     link = _subaddielink_entrypoint_4(&mem->link);
     if (link != NULL) {
         link->unk74_24 = FALSE;
-        event_sendToActor(link, 0x2B, 0);
+        event_sendToActor(link, EVENT_2B_ON_FIRE, 0);
     }
     _subaddielink_entrypoint_0(&mem->link);
     arg0->unk70_10 = 3;

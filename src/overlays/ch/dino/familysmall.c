@@ -274,18 +274,18 @@ void func_808008B4_chdinofamilysmall(Actor *actor, s32 state)
 s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
-            event_sendToActorsOfType(0x290, 0x33, 1);
+            event_sendToActorsOfType(0x290, EVENT_33_STYRACOSAURUS_KID_HELPED, 1);
             return 4;
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             func_80101FDC(actor, 2);
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_4(actor->position);
             _gcdialogcamera_entrypoint_3(D_80800F10_chdinofamilysmall, actor->scale);
             return 3;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             if (D_80800E90_chdinofamilysmall[actor->unk70_10].anim_index == ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE)
                 modelRender_setAppendageVisibility(3, 1);

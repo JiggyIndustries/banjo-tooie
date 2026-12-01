@@ -85,7 +85,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
             if (-2500.0f < pos[0] && -800.0f < pos[2]) {
                 this->unk64_19 = TRUE;
                 _capod_entrypoint_13(this->unk0, NULL, 8, 0x10);
-                event_sendToActorsOfType(0x3A7, 0xA, 1);
+                event_sendToActorsOfType(0x3A7, EVENT_0A_TRIGGER, 1);
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(this->unk0, ASSET_1334_DIALOG_MR_TANNOY_TRASH_COMPACTOR_INTRUDER, 0x44, this->position, 0xA3);
                 flag_setValueTrue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER);
@@ -229,7 +229,7 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
     Actor* actor;
 
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             actor = spawn_child_actor(0x3B5, &this);
             if (actor != NULL) {
                 func_80108944(actor, this);
@@ -238,21 +238,21 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             this->unk3C = NULL;
             actor_queueSpawnCall(this, 0);
             if (!flag_getValue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER)) {
-                event_sendToActorsOfType(0x3A7, 0xA, 0);
+                event_sendToActorsOfType(0x3A7, EVENT_0A_TRIGGER, 0);
             }
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 8) {
                 this->unk64_19 = FALSE;
             }
             return 3;
 
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             if (this->unk64_19) {
                 _capod_entrypoint_14();
                 this->unk64_19 = FALSE;
@@ -274,8 +274,8 @@ void func_808007A4_chtrashcompactor(Actor* this)
 
 s32 func_808007DC_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        return event_sendToActorsOfType(0x3B7, 7, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        return event_sendToActorsOfType(0x3B7, EVENT_07_ACTIVATE, 0);
     }
     return _chswitch_entrypoint_10(this, msg, arg2);
 }

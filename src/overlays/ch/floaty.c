@@ -223,19 +223,19 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
 {
     Actor *spawned;
     switch (msg) {
-        case 0x18:
+        case EVENT_18_HATCH:
             if (actor->unk70_10 != 2)
                 func_808006AC_chfloaty(actor, 2);
             return 1;
-        case 0x44:
+        case EVENT_44_TAXI_PASSENGER_SPAWNED:
             func_8080007C_chfloaty(actor, msg_arg);
             return 1;
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if (flag_getValue(actor->unk74_7 - 0x32 + FLAG_352_CCL_FLOATUS_1_HATCHED) &&
                 _subaddietaxi_entrypoint_2(actor, actor->unk74_7 - 0x25))
                 func_808006AC_chfloaty(actor, 5);
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_801015D0_raw(actor);
             switch (actor->unk70_10) {
                 case 1:
@@ -246,12 +246,12 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
                     break;
             }
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             spawned = func_80108528(0x486, actor->position, (s32) actor->rotation[1], &actor);
             func_808006AC_chfloaty(spawned, 3);
             spawned->unk74_7 = actor->unk74_7;
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (_subaddietaxi_entrypoint_13(actor, actor->unk74_7 - 0x25,
                                             _chfloaty_entrypoint_0, 1)) {
                 func_80102FDC(actor, 1.0f);

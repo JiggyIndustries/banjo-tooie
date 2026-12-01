@@ -150,11 +150,11 @@ s32 func_808005D8_chwallsnakebaddy(Actor* arg0, s32 msg, s32 arg2)
     f32 vec[3];
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_808004FC_chwallsnakebaddy(arg0, *(s32*)&arg2);
             break;
 
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             ml_vec3f_getVecFromYaw(vec, arg0->rotation[1], 150.0f);
             event_setVec3(vec);
             break;

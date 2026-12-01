@@ -269,7 +269,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_808017F0_chtrashcangame(actor, end_dialog, 0xF);
             func_80800000_chtrashcangame(actor);
             _gcfrontend_entrypoint_9(0x72);
-            event_sendToActorsOfType(0x533, 8, 0);
+            event_sendToActorsOfType(0x533, EVENT_08_DEACTIVATE, 0);
             break;
         case 8:
             func_8080189C_chtrashcangame(actor);
@@ -322,7 +322,7 @@ void func_80800728_chtrashcangame(Actor *actor)
 {
     s32 score;
     func_800FDC28(0);
-    event_sendToActorsOfType(0x533, 7, 0);
+    event_sendToActorsOfType(0x533, EVENT_07_ACTIVATE, 0);
     if (game_isReplayMinigame() != 0) {
         score = func_80800014_chtrashcangame(actor, 0);
         if (score == minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE)) {
@@ -373,28 +373,28 @@ s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value)
     u32 hi;
 
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080134C_chtrashcangame(actor, ((s16 *) &value)[0], ((s16 *) &value)[1]);
             return 1;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             actor_queueSpawnCall(actor, ((s16 *) &value)[1]);
             return 1;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80801558_chtrashcangame(actor, ((s16 *) &value)[0],
                                                 ((s16 *) &value)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808019EC_chtrashcangame(actor, value);
             return 1;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (value == 6) {
                 func_808003D0_chtrashcangame(actor, 13);
             }
             return 4;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_4(actor->position);
             _gcdialogcamera_entrypoint_3(D_808030AC_chtrashcangame, actor->scale);
             return 3;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             lo = value & 0xFFFF;
             hi = (value & 0xFFFF0000) >> 16;
             if (_gcdialogcamera_entrypoint_0(lo, hi)) {
@@ -402,7 +402,7 @@ s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value)
                 return 2;
             }
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             actor->unk74_7 = 0;
             TRASHCANGAME_DATA(actor)->unkC = 0.0f;
             if (_glcutDll_entrypoint_20()) {
@@ -919,7 +919,7 @@ void func_80801EE8_chtrashcangame(Actor *actor, s32 state)
 s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, s32 value)
 {
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (((s16 *) &value)[0]) {
                 case ASSET_13ED_DIALOG_GUFFO_MULTIPLAYER_START:
                     func_80801EE8_chtrashcangame(actor, 3);
@@ -931,15 +931,15 @@ s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, s32 value)
                 default:
                     return 1;
             }
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             if (((s16 *) &value)[1])
                 return TRASHCANGAME_DATA(actor)->unk4;
             return TRASHCANGAME_DATA(actor)->unk8 + 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiemulti_entrypoint_0(0);
             _subaddiemulti_entrypoint_4(0);
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808019EC_chtrashcangame(actor, value);
             return 1;
         default:
@@ -1065,7 +1065,7 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
     s32 points;
     s32 player;
 
-    if (event == 0x40) {
+    if (event == EVENT_40_ACTOR_KILLED) {
         unk_0 = func_800B53A4(game_isMultiplayer() ? 2 : 6);
         host = actorList_getFromMarker(actor->unk3C);
         player = 0;

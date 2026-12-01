@@ -123,8 +123,8 @@ s32 func_80800338_ncpoddialog(PodDialog *dialog, Unk8010FB34 *pod, s32 state)
         path_ok = func_80801504_ncpoddialog(dialog);
         if (dialog->shot == 9) {
         } else if (dialog->unk212 && dialog->shot == 8 && los_ok == 0) {
-            if (_ncpod_entrypoint_5(pod, func_80110024(pod), 0xAC, dialog->shot, dialog) != 5) {
-                path_ok = _ncpod_entrypoint_5(pod, func_80110024(pod), 0x58, dialog->shot, NULL);
+            if (_ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_AC_DIALOG_CAMERA_BLOCKED, dialog->shot, dialog) != 5) {
+                path_ok = _ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_58_DIALOG_CAMERA_ARRIVED, dialog->shot, NULL);
                 if (path_ok == 4) {
                     return path_ok;
                 }
@@ -583,7 +583,7 @@ s32 func_808015CC_ncpoddialog(PodDialog *dialog, Unk8010FB34 *pod)
         }
     } else {
         dialog->progress = 1.0f;
-        if (_ncpod_entrypoint_5(pod, func_80110024(pod), 0x58, dialog->shot, NULL) ==
+        if (_ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_58_DIALOG_CAMERA_ARRIVED, dialog->shot, NULL) ==
             4) {
             return 4;
         }
@@ -973,7 +973,7 @@ void ncpoddialog_entrypoint_9(PodDialog *dialog, Unk8010FB34 *pod, s32 shot, s32
     dialog->mode = mode;
     func_8009055C(100, (mode << 16) | shot);
     if ((dialog->shot == 0 && dialog->mode == 1) || dialog->shot == 7) {
-        if (_ncpod_entrypoint_5(pod, func_80110024(pod), 0x58, dialog->shot, NULL) != 4) {
+        if (_ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_58_DIALOG_CAMERA_ARRIVED, dialog->shot, NULL) != 4) {
             func_80800338_ncpoddialog(dialog, pod, 1);
         }
     } else {

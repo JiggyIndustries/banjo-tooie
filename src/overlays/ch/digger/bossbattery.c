@@ -63,7 +63,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         ml_vec3f_copy(sp2C, DIGGERBOSSBATTERY_DATA(arg0)->unk0);
         ml_translateAngleDist(sp2C, arg0->rotation[1], -400.0f);
         sp2C[1] -= 80.0f;
@@ -77,7 +77,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
             actor_disableCollision(temp_v0);
         }
         break;
-    case 0x90:
+    case EVENT_90_EXPLODER_CREATED:
         temp_v0_2 = actorList_getFromMarker(event_getPointer());
         _chexploder_entrypoint_9(temp_v0_2, 1, 2);
         _chexploder_entrypoint_15(temp_v0_2, 2U, 1.0f);
@@ -86,7 +86,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_95_ACTOR_SPAWNED:
         func_80103140(arg0, D_8080034C_chdiggerbossbattery[arg0->unk74_7 - 0x32], 0U);
         break;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         actor_predrawMethod(arg0);
         modelRender_setAppendageVisibility(1, 1);
         break;

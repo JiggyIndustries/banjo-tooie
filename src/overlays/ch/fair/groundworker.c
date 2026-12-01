@@ -87,7 +87,7 @@ void func_80800098_chfairgroundworker(Actor* arg0)
 
 s32 func_808000FC_chfairgroundworker(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0xB6) {
+    if (msg == EVENT_B6_STOMP) {
         func_8080013C_chfairgroundworker(arg0);
     }
     return _sucoaster_eventHandler(arg0, msg, arg2);

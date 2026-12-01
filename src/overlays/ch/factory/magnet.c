@@ -364,7 +364,7 @@ void func_80800898_chfactorymagnet(Actor *actor, s32 state)
             func_8010A63C(actor);
             break;
         case 4:
-            event_sendToActorsOfType(0x50F, 10, 0);
+            event_sendToActorsOfType(0x50F, EVENT_0A_TRIGGER, 0);
             actor->unk58 = 1.0f;
             FACTORYMAGNET_DATA(actor)->unk0 = 20.0f;
             if (!flag_getValue(FLAG_19E_GI_ELECTROMAGNET_PULL_CUTSCENE)) {
@@ -372,7 +372,7 @@ void func_80800898_chfactorymagnet(Actor *actor, s32 state)
             }
             break;
         case 5:
-            event_sendToActorsOfType(0x50F, 0x4F, 0);
+            event_sendToActorsOfType(0x50F, EVENT_4F_FINISHED, 0);
             actor->unk6C_0 = 0x3C;
             if (actor->unk70_10 == 4) {
                 func_80801CD8_chfactorymagnet(actor);
@@ -387,7 +387,7 @@ void func_80800898_chfactorymagnet(Actor *actor, s32 state)
             spell_fx = func_80800E40_chfactorymagnet(actor);
             _capod_entrypoint_13(actor->unk0, 0, 2, 0x10);
             flag_setValueTrue(FLAG3_A06_MUMBO_MAGIC_EMP_ELECTROMAGNET_ACTIVE);
-            event_sendToActorsOfType(0x2B0, 0xBB, 10);
+            event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 10);
             _sumumbofx_entrypoint_15(spell_fx, 3.0f);
             flag_setValueTrue(FLAG_57E_MUMBO_MAGIC_EMP_ELECTROMAGNET);
             func_8010A63C(actor);
@@ -433,22 +433,22 @@ s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
     MumboFx *spell_fx;
 
     switch (msg) {
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             func_80800898_chfactorymagnet(actor, 7);
             return 1;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             if (((s16 *) &msg_data)[0] == ASSET_1337_DIALOG_MR_TANNOY_MAGNET_MALFUNCTION) {
                 return 0x5A;
             }
             return 0;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (msg_data == 2) {
                 func_800CE8D8(0, 90.0f, 90);
                 func_800CE928(0, _chfactorymagnet_entrypoint_0, actor->unk0);
                 func_800CE88C(0, 1);
             }
             return 3;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (msg_data) {
                 case 0:
                     spawned = func_80108528(0x3F6, D_80802910_chfactorymagnet.f, 0, &actor);
@@ -469,7 +469,7 @@ s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
                     spawned->unk58 = FACTORYMAGNET_SPARK_DATA(spawned)->unk1C = rand_fBounded(0.5f, 1.25f);
             }
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             plate = _subaddiefind_entrypoint_2(0x3F6, 0);
             FACTORYMAGNET_DATA(actor)->unkC = 0;
             actor->unk54b = 0;
@@ -922,16 +922,16 @@ void func_80801FB8_chfactorymagnet(Actor *actor)
 s32 func_808022D8_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
 {
     switch (msg) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             modelRender_setDepthMode(2);
             return 1;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             actor->unk64_16 = 1;
             func_80101FDC(actor, 2);
             func_800187B4(0, 1.0f, 2.0f, 0.5f);
             return 1;
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             func_80101FDC(actor, 4);
             func_800187B4(0, 2.0f, 1.0f, 0.5f);
             return 1;
@@ -999,14 +999,14 @@ s32 func_808025B4_chfactorymagnet(Actor *this, s32 msg, s32 arg2)
     f32 spd;
 
     switch (msg) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             this->alpha =
                 ml_map_f(this->unk58, FACTORYMAGNET_SPARK_DATA(this)->unk1C, 0.0f, 255.0f, 50.0f);
             actor_predrawMethod(this);
             modelRender_setAppendageVisibility(1, 1);
             modelRender_setAppendageVisibility(2, rand_iBounded(1, 5));
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             n = _gccubesearch_entrypoint_9(0x511, buf, 0x14);
             for (i = 0; i < n; i++) {
                 if (_gspropctrl_entrypoint_8(buf[i]) == this->unk74_7) {

@@ -210,25 +210,25 @@ void func_8080007C_chonearmbandit(Actor* arg0)
 s32 func_80800520_chonearmbandit(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_808006F8_chonearmbandit(arg0, arg2);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _chexploder_entrypoint_4(arg0, &(*(Unk80132ED0**)&arg2)->unk0->unk4, 4);
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             if (!func_801072A8(arg0)) {
                 func_80800AB8_chonearmbandit(arg0);
             }
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800D00_chonearmbandit(arg0);
             break;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if ((s32)arg0->unk70_10 > 0 && !_subaddieDll_entrypoint_3(arg0)) {
                 func_80107070(arg0, 1);
             }
@@ -238,7 +238,7 @@ s32 func_80800520_chonearmbandit(Actor* arg0, s32 msg, s32 arg2)
             _subaddierouteDll_entrypoint_1(arg0);
             break;
 
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80801280_chonearmbandit);
             return 5;
 
@@ -471,7 +471,7 @@ void func_80800F80_chonearmbandit(Actor* arg0)
 
 s32 func_80801008_chonearmbandit(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         func_808010AC_chonearmbandit(arg0, *(s32*)&arg2);
         return TRUE;
     }

@@ -90,7 +90,7 @@ void chswitch_entrypoint_4(Actor* arg0)
         func_80103110(arg0, 0U);
         func_800F7F98(arg0->actorData[4], 0);
         flag_setValueTrue((enum flag_e)arg0->actorData[7]);
-        event_sendToActor(arg0, 7, 0);
+        event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
     }
 }
 
@@ -114,7 +114,7 @@ s32 chswitch_entrypoint_5(Actor* arg0, s32 arg1, u32 arg2)
 {
     switch (arg1)
     {
-    case 0x29:
+    case EVENT_29_MODEL_LOADED:
         return func_8080093C_chswitch(arg0);
     case EVENT_91_ACTOR_STOOD_ON:
         if (arg0->unk70_10 == 1)
@@ -175,7 +175,7 @@ void chswitch_update(Actor* arg0)
                 {
                     func_80103110(arg0, 0U);
                 }
-                event_sendToActor(arg0, 7, 0);
+                event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
             }
         }
         else if (!arg0->unk6C_0 || temp != 0)
@@ -200,7 +200,7 @@ void chswitch_update(Actor* arg0)
             func_80102424(arg0, 1);
             flag_setValueFalse((enum flag_e)arg0->actorData[7]);
             arg0->unk50s = 0;
-            event_sendToActor(arg0, 8, 0);
+            event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
         }
         break;
     }
@@ -276,9 +276,9 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
     s32 i;
 
     switch (msg) {
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             return func_8080093C_chswitch(actor);
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             actor->unk50s = character_getTransform(arg);
             actor->unk58 = 0.15f;
             _gcaudiolist_entrypoint_0(0);
@@ -287,7 +287,7 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
             func_80103110(actor, 1);
             func_800F7F98(arg, 1);
             break;
-        case 0x91:
+        case EVENT_91_ACTOR_STOOD_ON:
             unk_1 = func_800F55FC(arg) & 0x08000000;
             actor->unk6C_0 = flag_getValue(FLAG3_9D4_ANTI_TAMPER_SWITCHES);
             actor->unk50s = character_getTransform(arg);
@@ -308,7 +308,7 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
                 }
             }
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800694_chswitch(actor);
             return 1;
         default:
@@ -343,7 +343,7 @@ void chswitch_entrypoint_11(Actor* arg0)
             flag_setValueTrue((enum flag_e)arg0->actorData[7]);
             func_80102424(arg0, 3);
             func_800F7F98(arg0->actorData[4], 0);
-            event_sendToActor(arg0, 7, 0);
+            event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
             return;
         }
     case 1:
@@ -362,7 +362,7 @@ void chswitch_entrypoint_11(Actor* arg0)
         {
             flag_setValueFalse((enum flag_e)arg0->actorData[7]);
             func_80102424(arg0, 1);
-            event_sendToActor(arg0, 8, 0);
+            event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
         }
         break;
     }
@@ -423,7 +423,7 @@ void chswitch_entrypoint_13(Actor* arg0)
             if (func_800F6CC8(character_getActiveIndex()) == 0)
             {
                 flag_setValueTrue((enum flag_e)arg0->actorData[7]);
-                event_sendToActor(arg0, 7, 0);
+                event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
                 return;
             }
         }
@@ -447,7 +447,7 @@ void chswitch_entrypoint_13(Actor* arg0)
         {
             flag_setValueFalse((enum flag_e)arg0->actorData[7]);
             func_80102424(arg0, 1);
-            event_sendToActor(arg0, 8, 0);
+            event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
         }
         break;
     }

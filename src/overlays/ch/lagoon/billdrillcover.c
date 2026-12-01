@@ -52,7 +52,7 @@ s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     s32 id;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0 **)&arg2)) {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);
@@ -61,11 +61,11 @@ s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             _chexploder_entrypoint_12(actorList_getFromMarker(event_getPointer()), 0x28);
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             id = arg0->unk74_7 - 0x32;
             ml_vec3f_copy(pos, arg0->position);
             pos[1] -= 100.0f;

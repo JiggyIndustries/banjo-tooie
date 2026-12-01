@@ -53,7 +53,7 @@ s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2)
     Actor* actor;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             flag = func_808001CC_chtalontorpedoboulder(arg0);
             value = func_808001F8_chtalontorpedoboulder(arg0);
             _chexploder_entrypoint_3(arg0, arg0->position, 0xF);
@@ -67,7 +67,7 @@ s32 func_80800070_chtalontorpedoboulder(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             actor = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(actor, 1, 2);
             _chexploder_entrypoint_9(actor, 2, 0);

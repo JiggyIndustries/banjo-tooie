@@ -448,7 +448,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
     Actor *burst_actor;
 
     switch (event) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             switch (actor->unk70_10) {
                 case 1:
                 case 2:
@@ -464,17 +464,17 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                 comusic_playTrack(0xE);
             }
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (FANTASYEYEBALL_DATA(actor)->unk18 <= 0.0f &&
                 !actor->unk78_2) {
                 sfx_playFadeShorthand(0x3FEFA49D, actor->position, 0x04B000FA);
             }
             FANTASYEYEBALL_DATA(actor)->unk18 = 2.0f;
             return 1;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80801E98_chfantasyeyeball);
             return 7;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (param) {
                 case 0:
                     if (!collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY) && !collectable_isSpawned(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY)) {
@@ -506,22 +506,22 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                     return 1;
             }
             return 0;
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             burst_actor = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(burst_actor, 3, 2);
             _chskeletonexplode_entrypoint_4(burst_actor, 6);
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             modelRender_setAppendageVisibility(3, 1);
             return 1;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             if (((s16 *) &param)[0] == ASSET_141A_DIALOG_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR || ((s16 *) &param)[0] == ASSET_141B_DIALOG_EYEBALLUS_JIGGIUM_PLANT_HIT ||
                 ((s16 *) &param)[0] == ASSET_141C_DIALOG_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED) {
                 actor->unk64_19 = 0;
             }
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 0)) && !collectable_isCollected(JIGGY_4C_CCL_EYEBALLUS_JIGGIUM_PLANTS, TYPE_1_JIGGY) &&
                 actor->unk64_20) {
                 actor_queueSpawnCall(actor, 0);
@@ -771,28 +771,28 @@ s32 func_80801A50_chfantasyeyeball(Actor *actor, s32 event, s32 param)
     f32 player_pos[3];
     Actor *burst_actor;
     switch (event) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             character_getCoords(character_getActiveIndex(), player_pos);
             func_80801BC4_chfantasyeyeball(actor, player_pos);
             return 1;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (((Unk80132ED0 *) param)->unk18_16)
                 func_80801BC4_chfantasyeyeball(
                     actor, actorList_getFromMarker((*(Unk80132ED0 **) &param))->position);
             else
                 func_80801BC4_chfantasyeyeball(actor, NULL);
             return 1;
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             burst_actor = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(burst_actor, 3, 2);
             _chskeletonexplode_entrypoint_4(burst_actor, 6);
             actorMarker_mark_delete(actor->unk0);
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             modelRender_setAppendageVisibility(3, 1);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             actor->unk54 = rand_fBounded(180.0f, 360.0f);
             actor->unk50 = rand_fBounded(180.0f, 360.0f);
             ml_vec3f_copy(FANTASYEYEBALL2_DATA(actor)->unk0, actor->position);

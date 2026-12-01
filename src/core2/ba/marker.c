@@ -259,7 +259,7 @@ void func_8008E9E4(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit)
 			break;
 		case 1:
 			sp34 = ml_clamp_i(sp34, 7, 11) - 7;
-			ret = event_sendToActor(actor, 0x50, (sp34 << 16) | (playerId & 0xFFFF));
+			ret = event_sendToActor(actor, EVENT_50_PLAYER_HURT_LEVEL, (sp34 << 16) | (playerId & 0xFFFF));
 			if (ret > 0)
 			{
 				sp34 = ml_clamp_i(ret - 1, 0, 4);
@@ -269,7 +269,7 @@ void func_8008E9E4(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit)
 			break;
 		case 2:
 			sp34 = ml_clamp_i(sp34, 1, 5) - 1;
-			ret = event_sendToActor(actor, 0x50, (sp34 << 16) | (playerId & 0xFFFF));
+			ret = event_sendToActor(actor, EVENT_50_PLAYER_HURT_LEVEL, (sp34 << 16) | (playerId & 0xFFFF));
 			if (ret > 0)
 			{
 				sp34 = ml_clamp_i(ret - 1, 0, 4);

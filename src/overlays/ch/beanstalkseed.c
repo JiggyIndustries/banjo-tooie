@@ -232,12 +232,12 @@ s32 func_80800A0C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
     s32 id;
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
-            event_sendToActorsOfType(0x40E, 0x4C, 0);
+            event_sendToActorsOfType(0x40E, EVENT_4C_SPELL_EFFECT_ENDED, 0);
             return 4;
 
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             if (arg0->unk70_10 == 3) {
                 func_80800804_chbeanstalkseed(arg0, 4);
                 return TRUE;

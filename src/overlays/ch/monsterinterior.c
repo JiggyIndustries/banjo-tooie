@@ -230,16 +230,16 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080078C_chmonsterinterior(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_808009C0_chmonsterinterior(actor, ((s16 *) &arg)[0],
                                                    ((s16 *) &arg)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800A44_chmonsterinterior(actor, arg);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg == 6) {
                 _susubgame_entrypoint_4(actor, &data->unk10);
                 func_800F7B9C(character_getActiveIndex(), 0x62);
@@ -248,7 +248,7 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
                 return 4;
             }
             return 3;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             player = character_getActiveIndex();
             if (actor->unk70_10 != 1) {
                 return 0;
@@ -272,7 +272,7 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
             }
             func_80101FDC(actor, 2);
             break;
-        case 0x77:
+        case EVENT_77_PLAYER_ENTERED_FIRST_PERSON:
             if (game_isReplayMinigame() != 0) {
                 dialog_id = ASSET_181A_DIALOG_CHOMPASAURUS_BELLY_REPLAY_INTRO;
             } else {
@@ -281,10 +281,10 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
             _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x46, 0, 0xB3);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(actor, &data->unk10, arg & 0xFFFF,
                                            (arg & 0xFFFF0000) >> 0x10);
-        case 0x59:
+        case EVENT_59_SPAWN_QUEUE_CALL_2:
             dialog_id = arg;
             switch (dialog_id) {
                 case 0xCEC:
@@ -563,16 +563,16 @@ void func_8080101C_chmonsterinterior(Actor *actor, GraphicsBuffers *player)
 s32 func_80801050_chmonsterinterior(Actor *actor, s32 event, s32 arg)
 {
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801114_chmonsterinterior(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80801180_chmonsterinterior(actor, ((s16 *) &arg)[0],
                                                    ((s16 *) &arg)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800A44_chmonsterinterior(actor, arg);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiemulti_entrypoint_1(0, 0);
             func_800BF544(0, 0, 0);
             func_800BF544(1, 0, 0);
@@ -758,24 +758,24 @@ s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, s32 arg)
     ModelBin *data;
 
     switch (event) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80801930_chmonsterinterior(actor, (Unk80132ED0 *) arg);
             break;
-        case 0x99:
+        case EVENT_99_GET_ANIMATIONS:
             event_setPointer(actor->unk64_20 ? 0 : D_80801E58_chmonsterinterior);
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             data = *(ModelBin **) &arg;
             if (actor->unk64_20)
                 func_8010DD20(actor, actor->unk6C_9 - 0x44B, data);
             else
                 actor_predrawMethod(actor);
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             if (actor->unk64_20)
                 func_8010DC50(actor->unk6C_9 - 0x44B);
             break;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             if (actor->unk64_20)
                 func_8010DCB4(actor->unk6C_9 - 0x44B);
             break;
@@ -823,7 +823,7 @@ void func_80801930_chmonsterinterior(Actor *target, Unk80132ED0 *shooter)
         player, score_pos, 1);
     actor_mark_delete(target);
     if (shooter->unk18_16) {
-        event_sendToActorByMarker(shooter, 0x98, 0);
+        event_sendToActorByMarker(shooter, EVENT_98_SHOT_SCORED, 0);
     }
 }
 

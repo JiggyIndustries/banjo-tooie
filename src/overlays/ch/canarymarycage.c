@@ -125,7 +125,7 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
 
     link = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             exploder = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(exploder, 1, 0);
             _chexploder_entrypoint_9(exploder, 2, 1);
@@ -134,15 +134,15 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
             _subaddielink_entrypoint_1(link, exploder->unk0);
             break;
 
-        case 0xAB:
+        case EVENT_AB_DRAW:
             linked = _subaddielink_entrypoint_4(link);
             actor_drawWithPreDrawEvent(arg0, event_getPointer());
             if (linked != NULL) {
-                event_sendToActorByMarker(linked->unk0, 0xAB, 0);
+                event_sendToActorByMarker(linked->unk0, EVENT_AB_DRAW, 0);
             }
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             if (arg0->unk70_10 == 1) {
                 modelRender_setAppendageVisibility(1, 1);
@@ -153,14 +153,14 @@ s32 func_80800410_chcanarymarycage(Actor* arg0, s32 msg, s32 arg2)
             modelRender_setAppendageVisibility(3, 1);
             break;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             arg0->unk79_4--;
             if (arg0->unk79_4 == 0) {
                 func_80800000_chcanarymarycage(arg0, 4);
             }
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (!func_80090270()) {
                 func_80800338_chcanarymarycage(arg0, *(s32*)&arg2);
             }

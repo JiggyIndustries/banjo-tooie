@@ -170,8 +170,8 @@ s32 func_808003A8_chnicecavemenguard(Actor* arg0, s32 msg, s32 arg2)
             func_808005D4_chnicecavemenguard(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             return TRUE;
 
-        case 0x1D:
-        case 0x1E:
+        case EVENT_1D_T_REX_SHORT_ROAR:
+        case EVENT_1E_T_REX_LONG_ROAR:
             if (func_800F52B8(character_getActiveIndex(), arg0->unk0) == 0x18 && arg0->unk70_10 == 1)
             {
                 func_80102424(arg0, 3);
@@ -179,7 +179,7 @@ s32 func_808003A8_chnicecavemenguard(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x1B:
+        case EVENT_1B_T_REX_LARGE_ROAR:
             if (func_800F52B8(character_getActiveIndex(), arg0->unk0) == 0x17 && arg0->unk70_10 == 1)
             {
                 _capod_entrypoint_13(arg0->unk0, NULL, 6, 0x20);
@@ -189,15 +189,15 @@ s32 func_808003A8_chnicecavemenguard(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_808007A8_chnicecavemenguard(arg0);
             return TRUE;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_8080080C_chnicecavemenguard(arg0);
             return TRUE;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_808004FC_chnicecavemenguard(arg0);
             return TRUE;
 

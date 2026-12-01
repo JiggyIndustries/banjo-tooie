@@ -178,15 +178,15 @@ s32 func_808002F4_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800578_chtiptup(arg0, temp[0], temp[1]);
             break;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_80800534_chtiptup(arg0, temp[0], temp[1]);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80801398_chtiptup, arg0->scale);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800774_chtiptup(arg0, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 4) {
                 func_808007CC_chtiptup(arg0);
                 actorMarker_mark_delete(arg0->unk3C);
@@ -197,7 +197,7 @@ s32 func_808002F4_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_95_ACTOR_SPAWNED:
             TIPTUP_DATA(arg0)->unk10 = 0;
             break;
-        case 0xB8:
+        case EVENT_B8_GET_DIALOG_ID:
             id = arg2 & 0xFFFF;
             flag = flag_getValue(FLAG_0BD_JRL_TIPTUPS_EGG_HATCHED);
             switch (id) {
@@ -210,8 +210,8 @@ s32 func_808002F4_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
             }
         default:
             return 0;
-        case 0x29:
-        case 0x2A:
+        case EVENT_29_MODEL_LOADED:
+        case EVENT_2A_MODEL_UNLOADED:
             break;
     }
     return 1;
@@ -435,7 +435,7 @@ s32 func_80800D78_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
     Actor* tiptup;
 
     switch (arg1) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_800F8300(character_getActiveIndex(), 2, arg0->position);
             actor_disableCollision(arg0);
             func_80102424(arg0, 4);
@@ -532,7 +532,7 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
     Actor* actor;
 
     switch (arg1) {
-        case 0x18:
+        case EVENT_18_HATCH:
             ml_vec3f_copy(pos, arg0->position);
             ml_translateAngleDist(pos, arg0->rotation[1] + 40.0f, 150.0f);
             func_800F77E8(character_getActiveIndex(), pos);
@@ -556,7 +556,7 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
                 arg0->unk3C = NULL;
             }
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             actor = _subaddiefind_entrypoint_2(0x358, NULL);
             if (actor != NULL && actor->unk70_10 == 1) {
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1045_DIALOG_TIPTUP_EGG_ATTACKED, 0xE, actor->position, 0x54);

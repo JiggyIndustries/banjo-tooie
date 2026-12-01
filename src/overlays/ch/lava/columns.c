@@ -23,7 +23,7 @@ void func_80800000_chlavacolumns(Actor* arg0)
 // func_80800044_chlavacolumns
 s32 chlavacolumns_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         if (_glcutDll_entrypoint_19(0x4E)) {
             arg0->position[1] = -400.0f;
             arg0->unk64_16 = TRUE;

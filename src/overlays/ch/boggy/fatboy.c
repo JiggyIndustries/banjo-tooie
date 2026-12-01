@@ -176,7 +176,7 @@ void chboggyfatboy_update(Actor *actor)
             actor->unk54 = func_80102D78(actor, actorList_getFromMarker(actor->unk3C)->position);
             func_80102BF8(actor, 0.2f, 30.0f, 180.0f);
             if (!actor->unk64_20 &&
-                event_sendToActor(actorList_getFromMarker(actor->unk3C), 0x31, actor->unk6C_9) > 0) {
+                event_sendToActor(actorList_getFromMarker(actor->unk3C), EVENT_31_RETURNED, actor->unk6C_9) > 0) {
                 actor->unk64_20 = 1;
             }
             break;
@@ -219,7 +219,7 @@ void func_8080052C_chboggyfatboy(Actor* arg0)
     _sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
     if (func_80105A5C(arg0)) {
         if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) != 3) {
-            event_sendToActorsOfType(0x13F, 0x4F, 0);
+            event_sendToActorsOfType(0x13F, EVENT_4F_FINISHED, 0);
         }
         actor_mark_delete(arg0);
     }
@@ -232,19 +232,19 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     s32 id;
 
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             func_80800AF0_chboggyfatboy(arg0, arg2);
             break;
 
-        case 0x44:
+        case EVENT_44_TAXI_PASSENGER_SPAWNED:
             func_80800C5C_chboggyfatboy(arg0, arg2);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80801234_chboggyfatboy, arg0->scale);
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80800F40_chboggyfatboy(arg0);
             break;
 
@@ -258,7 +258,7 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             func_80800808_chboggyfatboy(arg0, temp[0], temp[1]);
             break;
 
-        case 0xB8:
+        case EVENT_B8_GET_DIALOG_ID:
             id = arg2 & 0xFFFF;
             switch (id) {
                 case 1:
@@ -275,15 +275,15 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x2D:
+        case EVENT_2D_ITEM_RECEIVED:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801244_chboggyfatboy);
             timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return 3 - flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3);
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80800FAC_chboggyfatboy(arg0);
             break;
 

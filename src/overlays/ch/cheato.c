@@ -112,7 +112,7 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80800434_chcheato(arg0, ((s16*)(&arg2))[0], ((s16*)(&arg2))[1]);
         break;
-    case 0x49:
+    case EVENT_49_MAP_LOADED:
         if (arg2 == 1)
         {
             arg0->unk64_19 = 1;
@@ -120,16 +120,16 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2)
             _capod_entrypoint_13(arg0->unk0, NULL, 1U, 0x830U);
         }
         break;
-    case 0x20:
+    case EVENT_20_OPTION_MENU_CALLBACK:
         func_80800AB4_chcheato(arg0, event_getPointer(), ((s16*)(&arg2))[0], ((s16*)(&arg2))[1]);
         break;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_80800E50_chcheato, arg0->scale);
         break;
     case EVENT_95_ACTOR_SPAWNED:
         arg0->unk64_20 = 0;
         break;
-    case 0x57:
+    case EVENT_57_DIALOG_CAMERA_REQUEST:
         return func_80800C64_chcheato(arg0, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
     default:
         return 0;

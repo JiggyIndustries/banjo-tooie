@@ -11,7 +11,7 @@ void basudie_entrypoint_1(PlayerState* self)
 {
 	if (func_800F8B64() == 0)
 	{
-		event_sendToAllActors(0x9F, self->unk184);
+		event_sendToAllActors(EVENT_9F_PLAYER_DIED, self->unk184);
 		func_800F90F8(1);
 		func_800C0658();
 	}

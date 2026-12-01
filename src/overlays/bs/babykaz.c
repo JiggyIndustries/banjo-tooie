@@ -129,7 +129,7 @@ void func_80800214_bsbabykaz(PlayerState* self)
     f32 position[3];
 
     player_getCoords(self, position);
-    event_sendToPropActorsNear(position, 0x39, 0);
+    event_sendToPropActorsNear(position, EVENT_39_CLOCKWORK_EXPLODED, 0);
     bs_setState(self, 0x5A);
     _bababykaz_entrypoint_9(self);
     func_800F82C0(self->unk184);
@@ -660,7 +660,7 @@ void func_80801384_bsbabykaz(PlayerState* self)
             if (done) {
                 player_getCoords_Dupe(self, position);
                 if (D_8012762C == LEVEL_18_CLOUD_CUCKOOLAND) {
-                    result = event_sendToActorsOfType(0x418, 0x39, 0);
+                    result = event_sendToActorsOfType(0x418, EVENT_39_CLOCKWORK_EXPLODED, 0);
                 } else {
                     result = 0;
                 }
@@ -673,7 +673,7 @@ void func_80801384_bsbabykaz(PlayerState* self)
         case 2:
             if (done) {
                 player_getCoords_Dupe(self, coords);
-                event_sendToPropActorsNear(coords, 0x39, 0);
+                event_sendToPropActorsNear(coords, EVENT_39_CLOCKWORK_EXPLODED, 0);
                 func_800F9ADC();
                 func_80801134_bsbabykaz(self, 3);
             }

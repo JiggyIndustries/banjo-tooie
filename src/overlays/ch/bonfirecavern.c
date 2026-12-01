@@ -43,18 +43,18 @@ s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
     s32 pad;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             sender = *(Unk80132ED0**)&arg2;
             if (sender->unk18_16) {
-                event_sendToActorByMarker(sender, 0x92, 0);
+                event_sendToActorByMarker(sender, EVENT_92_EGG_LIT_FIRE, 0);
             }
             func_80101FDC(arg0, 2);
             break;
 
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             sender = *(Unk80132ED0**)&arg2;
             if (sender->unk18_16) {
-                event_sendToActorByMarker(sender, 0x92, 0);
+                event_sendToActorByMarker(sender, EVENT_92_EGG_LIT_FIRE, 0);
             }
             if (arg0->unk70_10 == 2) {
                 _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808002A0_chbonfirecavern);

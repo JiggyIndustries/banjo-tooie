@@ -353,7 +353,7 @@ void func_80800D30_chfactorysparkroom(Actor *actor)
 
 s32 func_80800D90_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
 {
-    if (event == 0x95) {
+    if (event == EVENT_95_ACTOR_SPAWNED) {
         func_80800DC8_chfactorysparkroom(actor);
         return 1;
     }
@@ -397,7 +397,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
 {
     Vec3f spawn_pos;
     switch (event) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                 if (!flag_getValue(FLAG_1BC_GI_QUALITY_CONTROL_FAN_CUTSCENE)) {
                     flag_setValueTrue(FLAG3_A04_UNKNOWN);
@@ -418,7 +418,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
             }
 
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             spawn_pos = *&D_80801150_chfactorysparkroom;
             func_80108528(0x47C, spawn_pos.f, 0, &actor);
             return 1;

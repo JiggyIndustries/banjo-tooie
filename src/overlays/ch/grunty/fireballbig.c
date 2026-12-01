@@ -98,7 +98,7 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0xA:
+    case EVENT_0A_TRIGGER:
         actor->unk6C_0 = (arg2 >> 0x10) & 0xFFFF;
         GRUNTYFIREBALLBIG_DATA(actor)->unk0 = event_getFloat();
         actor_enableCollision(actor);
@@ -110,7 +110,7 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
         ml_vec3f_set_length((f32*)temp_a0, (f32)(arg2 & 0xFFFF));
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808006F8_chgruntyfireballbig);
         break;
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         func_8080034C_chgruntyfireballbig(actor);
         break;
     case EVENT_95_ACTOR_SPAWNED:
@@ -118,7 +118,7 @@ s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
         light_setPosition(GRUNTYFIREBALLBIG_DATA(actor)->unkC, actor->position);
         func_800C8D4C(GRUNTYFIREBALLBIG_DATA(actor)->unkC, D_8080070C_chgruntyfireballbig);
         break;
-    case 0x9B:
+    case EVENT_9B_SPELL_DROPPED:
         func_80101FDC(actor, 3U);
         GRUNTYFIREBALLBIG_DATA(actor)->unk4 = arg2;
         GRUNTYFIREBALLBIG_DATA(actor)->unk8 = -150.0f;

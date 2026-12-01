@@ -133,7 +133,7 @@ s32 func_808003EC_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x1A:
+    case EVENT_1A_ABILITY_LEARNED:
         func_808003C4_chpodiumbankaz(arg0, arg2);
         return 1;
     case EVENT_91_ACTOR_STOOD_ON:
@@ -150,7 +150,7 @@ s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x1A:
+    case EVENT_1A_ABILITY_LEARNED:
         func_808003C4_chpodiumbankaz(arg0, arg2);
         return 1;
     case EVENT_91_ACTOR_STOOD_ON:

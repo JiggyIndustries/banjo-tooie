@@ -391,7 +391,7 @@ void func_8080030C_chweldarboss(Actor *actor)
         case 2:
             if (data->unk70 == 0) {
                 data->unk70 = 1;
-                event_sendToActorsOfType(0x431, 8, 0);
+                event_sendToActorsOfType(0x431, EVENT_08_DEACTIVATE, 0);
             }
             break;
 
@@ -933,7 +933,7 @@ void func_8080030C_chweldarboss(Actor *actor)
         case 47:
             if (timer_reachedZero(&actor->unk58)) {
                 flag_setValueTrue(FLAG_18C_GI_WELDAR_DEFEATED);
-                event_sendToActorsOfType(0x345, 5, 0);
+                event_sendToActorsOfType(0x345, EVENT_05_EXPLODE, 0);
             }
             break;
 
@@ -975,15 +975,15 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801F30_chweldarboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             return func_80802100_chweldarboss(actor, arg);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_8080227C_chweldarboss(actor, arg);
             return 1;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             hit_msg = *(Unk80132ED0 **) &arg;
             if (hit_msg->unk24_22 != 0) {
                 break;
@@ -1005,13 +1005,13 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
                     func_800F79DC(hit_msg->unk18_5, 7, actor->unk0);
             }
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             hit_obj = *(Unk80132ED0 **) &arg;
             if (func_80803DD8_chweldarboss(actor) && _sueggmisc_entrypoint_0(hit_obj)) {
-                event_sendToActorByMarker(hit_obj, 0x2C, 0);
+                event_sendToActorByMarker(hit_obj, EVENT_2C_REMOVE, 0);
             }
             break;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             source = actorList_getFromMarker(event_getPointer());
             switch (arg) {
                 case 0x86E:
@@ -1032,7 +1032,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
             }
             break;
 
-        case 0x8D:
+        case EVENT_8D_GET_EXPLOSION_CENTER:
             source_b = actorList_getFromMarker(event_getPointer());
             switch (arg) {
                 case 0x86E:
@@ -1056,23 +1056,23 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
                     return 0;
             }
             break;
-        case 7:
+        case EVENT_07_ACTIVATE:
             func_80801AA0_chweldarboss(actor, 0x30);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddielink_entrypoint_3(&data->unk30);
             if (data->unk61) {
                 func_800FDC28(1);
                 data->unk61 = 0;
             }
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return 0;
             }
             func_80802214_chweldarboss(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4E);
             return 1;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
             func_8080373C_chweldarboss(actor);
             func_80801AA0_chweldarboss(actor, 0x32);
@@ -1145,11 +1145,11 @@ void func_80801AA0_chweldarboss(Actor *actor, s32 state)
             func_800BF744(1, 1);
             func_800FDC28(1);
             func_80803CF0_chweldarboss(actor, 0, 0x30);
-            event_sendToActorsOfType(0x341, 7, 0);
+            event_sendToActorsOfType(0x341, EVENT_07_ACTIVATE, 0);
             break;
         case 4:
             actor->unk7A_6 = 1;
-            event_sendToActorsOfType(0x341, 8, 0);
+            event_sendToActorsOfType(0x341, EVENT_08_DEACTIVATE, 0);
             func_80803CF0_chweldarboss(actor, 0xB, 0x30);
             break;
         case 5:
@@ -1269,7 +1269,7 @@ void func_80801AA0_chweldarboss(Actor *actor, s32 state)
                 _gcfrontend_entrypoint_10();
             } else {
                 func_80803CF0_chweldarboss(actor, 0x1D, 0x30);
-                event_sendToActorsOfType(0x431, 7, 0);
+                event_sendToActorsOfType(0x431, EVENT_07_ACTIVATE, 0);
             }
     }
     if (update_camera) {
@@ -1363,7 +1363,7 @@ int func_80802100_chweldarboss(Actor *actor, s32 pod_id)
             break;
         case 0x29:
             func_80803CF0_chweldarboss(actor, 0x32, 0x30);
-            event_sendToActorsOfType(0x46A, 10, 0);
+            event_sendToActorsOfType(0x46A, EVENT_0A_TRIGGER, 0);
             result = 4;
     }
 
@@ -1409,7 +1409,7 @@ void func_8080227C_chweldarboss(Actor *actor, s32 kind)
             character_getCoords(data->unk78, player_pos);
             player_pos[1] = 0.0f;
             event_setVec3(player_pos);
-            event_sendToActor(drop, 0x8E, (s32) actor->unk0);
+            event_sendToActor(drop, EVENT_8E_THROW_AT_TARGET, (s32) actor->unk0);
     }
 }
 
@@ -2150,7 +2150,7 @@ s32 func_808040F4_chweldarboss(Actor *light, s32 msg, s32 arg)
 {
     s32 *arg_ptr;
     char result;
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         arg_ptr = &arg;
         func_80804230_chweldarboss(light);
         return result = 1;

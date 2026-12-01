@@ -180,7 +180,7 @@ s32 chfantasysafe_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     s32 flags;
 
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             index = arg2 - 0x51;
             flags = (func_800DB9B0() ? 0x100 : 0) | 0x810;
             if (index < 4 && index >= 0) {
@@ -198,7 +198,7 @@ s32 chfantasysafe_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             return FALSE;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             if (_glcutDll_entrypoint_20()) {
                 modelRender_setAppendageVisibility(1, (arg0->unk79_4 & 1) ? 1 : 0);

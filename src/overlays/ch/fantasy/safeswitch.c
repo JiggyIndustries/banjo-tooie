@@ -41,7 +41,7 @@ s32 chfantasysafeswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     f32 to[3];
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (arg0->unk70_10 == 1) {
                 other = _subaddiefind_entrypoint_2(0x2B2, 0);
                 if (other) {
@@ -57,10 +57,10 @@ s32 chfantasysafeswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0x39:
+        case EVENT_39_CLOCKWORK_EXPLODED:
             if (arg0->unk64_20) {
                 if (map_getCurrent() == MAP_13A_CCL_CENTRAL_CAVERN) {
-                    event_sendToActorsOfType(0x417, 0x49, arg0->unk74_7 + 0x1F);
+                    event_sendToActorsOfType(0x417, EVENT_49_MAP_LOADED, arg0->unk74_7 + 0x1F);
                 } else {
                     _glcutDll_entrypoint_6(MAP_13A_CCL_CENTRAL_CAVERN, arg0->unk74_7 + 0x1F);
                 }
@@ -70,7 +70,7 @@ s32 chfantasysafeswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             return FALSE;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (flag_getValue(arg0->unk74_7 - 0x32 + FLAG_389_CCL_SUPERSTASH_SWITCH_1_PRESSED)) {
                 func_80102424(arg0, 3);
                 return TRUE;
@@ -78,7 +78,7 @@ s32 chfantasysafeswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             func_80102424(arg0, 1);
             return TRUE;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(1, arg0->unk74_7 - 0x31);
             return TRUE;

@@ -29,7 +29,7 @@ void func_80800124_chquizexitdoor(Actor *arg0)
 }
 s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 7) {
+    if (arg1 == EVENT_07_ACTIVATE) {
         arg0->unk58 = 2.0f;
         func_80101FDC(arg0, 2);
         func_80103110(arg0, 1);

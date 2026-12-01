@@ -229,15 +229,15 @@ s32 func_80800658_chlagoonbits(Actor* arg0, s32 msg, s32 arg2)
     Actor* actor;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800730_chlagoonbits(arg0, *(s32*)&arg2);
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808005D0_chlagoonbits(arg0, arg2);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             actor = actorList_getFromMarker(event_getPointer());
             switch (arg2) {
                 case 0x761:

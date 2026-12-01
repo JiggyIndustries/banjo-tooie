@@ -153,29 +153,29 @@ void func_80800274_chpufferfish(Actor* arg0, s32 state)
 s32 func_808003C8_chpufferfish(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             func_80102924(
                 actor,
                 func_80102D78(actor, func_800CC63C(actor->unk70_25 - 1, actor->unk70_4 - 1)));
             func_80800274_chpufferfish(actor, 2);
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800274_chpufferfish(actor, 3);
             return 1;
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             if ((arg == 1) || ((arg != 2) && (arg != 3) && (arg == 4))) {
                 func_80800274_chpufferfish(actor, 0);
                 func_8080086C_chpufferfish(actor, 1);
             }
             return 1;
-        case 0x1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_80800274_chpufferfish(actor, 0);
             if ((s32) actor->unk70_10 != 1) {
                 func_8080086C_chpufferfish(actor, 4);
             }
             PUFFERFISH_DATA(actor)->unk14 = 2.0f;
             return 1;
-        case 0x2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             func_80800274_chpufferfish(actor, 0);
             func_80107070(actor, 1);
             return 1;

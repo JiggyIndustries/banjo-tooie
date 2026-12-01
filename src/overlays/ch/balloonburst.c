@@ -177,31 +177,31 @@ s32 func_808001FC_chballoonburst(Actor *actor, s32 event, s32 arg)
     BalloonburstMem *state;
     state = actor_getAdditionalMem(actor, 0);
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808003C4_chballoonburst(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_80800704_chballoonburst(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_8080066C_chballoonburst(actor, ((s16 *) &arg)[0],
                                                 ((s16 *) &arg)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800BE8_chballoonburst(actor, arg);
             break;
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (arg == 4 && actor->unk3C)
                 _capod_entrypoint_19(actorList_getFromMarker(actor->unk3C)->position);
             return 3;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? ASSET_1118_DIALOG_GRUNTY_WW_BALLOON_BURST_REPLAY_INTRO : ASSET_10BE_DIALOG_GRUNTY_WW_BALLOON_BURST_INTRO, 0x46, 0,
                                           0x22);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(actor, &state->unk18, arg & 0xFFFF,
                                            (arg & 0xFFFF0000) >> 16);
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800790_chballoonburst(actor);
             break;
         default:
@@ -546,15 +546,15 @@ void func_808010D8_chballoonburst(Actor *actor, GraphicsBuffers *player)
 s32 func_8080110C_chballoonburst(Actor *actor, s32 event, s32 payload)
 {
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808011A8_chballoonburst(actor, ((s16 *) &payload)[0], ((s16 *) &payload)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80801254_chballoonburst(actor, ((s16 *) &payload)[0], ((s16 *) &payload)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800BE8_chballoonburst(actor, -1);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80801290_chballoonburst(actor);
             break;
         default:
@@ -735,7 +735,7 @@ s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg)
     s32 player;
     s32 points;
     switch (event) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if ((s32) actor->unk70_10 >= 2 && (s32) actor->unk70_10 < 6) {
                 egg = (*(Unk80132ED0 **) &arg);
                 player = _subaddiemulti_entrypoint_5(egg);
@@ -754,23 +754,23 @@ s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg)
                 actor_mark_delete(actor);
 
                 if (egg->unk18_16) {
-                    event_sendToActorByMarker(egg, 0x98, 0);
+                    event_sendToActorByMarker(egg, EVENT_98_SHOT_SCORED, 0);
                 }
             }
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             if (actor->unk64_20) {
                 func_8010DC50(4);
             }
             break;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             if (actor->unk64_20) {
                 func_8010DCB4(4);
             }
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             player = arg;
 
             if (actor->unk64_20) {

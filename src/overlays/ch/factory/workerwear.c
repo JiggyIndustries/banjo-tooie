@@ -135,7 +135,7 @@ void func_80800320_chfactoryworkerwear(Actor* arg0)
 s32 chfactoryworkerwear_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x21:
+        case EVENT_21_UNKNOWN:
             switch (((s16*)&arg2)[0]) {
                 case 1:
                     func_80800260_chfactoryworkerwear(arg0, ((s16*)&arg2)[1]);
@@ -151,7 +151,7 @@ s32 chfactoryworkerwear_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x2C:
+        case EVENT_2C_REMOVE:
             actorMarker_mark_delete(arg0->unk0);
             break;
     }

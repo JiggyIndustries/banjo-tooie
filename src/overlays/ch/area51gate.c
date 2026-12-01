@@ -60,10 +60,10 @@ s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2)
                 _chelectricfence_entrypoint_1(arg0, pos);
             }
             return TRUE;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _chexploder_entrypoint_4(arg0, &((Unk80132ED0*)arg2)->unk0->unk4, 2);
             break;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800228_charea51gate(arg0);
             break;
         case EVENT_95_ACTOR_SPAWNED:

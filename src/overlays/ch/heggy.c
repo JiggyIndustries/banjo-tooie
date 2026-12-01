@@ -547,7 +547,7 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         }
         break;
     case 15:
-        event_sendToActorByMarker(arg0->unk3C, 0x18, 0);
+        event_sendToActorByMarker(arg0->unk3C, EVENT_18_HATCH, 0);
         arg0->unk58 = 1.0f;
         ml_vec3f_copy(sp34->unk64, arg0->position);
         if (arg0->unk64_20)
@@ -627,7 +627,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         }
         func_80800ECC_chheggy(arg0, 1);
         return 1;
-    case 0x32:
+    case EVENT_32_PLAYER_GOTO_DONE:
         switch (arg0->unk70_10)
         {
         case 1:
@@ -687,7 +687,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
             return 1;
         }
         break;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         temp_v1 = actor_getAdditionalMem(arg0, 0U);
         temp_v0_2 = func_80108528(0x517, temp_v1->unk0[arg0->actorData[7] == 0x515 ? 3 : 4].f, 0, &arg0);
         arg0->unk3C = temp_v0_2->unk0;
@@ -703,17 +703,17 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         func_80103140(temp_v0_2, ASSET_974_MODEL_PINK_EGG, arg0->unk0->unk16);
         func_80102424(temp_v0_2, 1);
         return 1;
-    case 0x18:
+    case EVENT_18_HATCH:
         if (arg2 != 0)
         {
             _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1543_DIALOG_HEGGY_HATCH_YELLOW_EGG, 0xEU, arg0->position, 0xCBU);
         }
         return 1;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_4(arg0->position);
         _gcdialogcamera_entrypoint_3(D_80801E8C_chheggy,arg0->scale);
         return 3;
-    case 0x57:
+    case EVENT_57_DIALOG_CAMERA_REQUEST:
         temp_a0 = arg2 & 0xFFFF;
         temp_a1 = (arg2 & 0xFFFF0000) >> 0x10;
         if (_gcdialogcamera_entrypoint_0(temp_a0, temp_a1) != 0)
@@ -747,7 +747,7 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {                                 /* irregular */
     default:
-        if (arg1 == 0x40)
+        if (arg1 == EVENT_40_ACTOR_KILLED)
         {
             func_80103110(arg0, 1U);
             _subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg2);
@@ -755,13 +755,13 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
             return 1;
         }
         break;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         flag_setValueTrue(FLAG_581_IOH_HEGGY_SPLIT_UP_COVER_BROKEN);
         _chskeletonexplode_entrypoint_7(arg0, arg0->position);
         actor_disableCollision(arg0);
         func_8010A624(arg0);
         return 1;
-    case 0xF:
+    case EVENT_0F_SKELETON_EXPLODE_CREATED:
         sp34 = actorList_getFromMarker(event_getPointer());
         sfx_playFadeShorthand(0x59919413, arg0->position, 0x04B000FA);
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80801EE4_chheggy);
@@ -770,7 +770,7 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         _chskeletonexplode_entrypoint_3(sp34, 2, 1);
         actorMarker_mark_delete(arg0->unk0);
         return 1;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         actor_predrawMethod(arg0);
         modelRender_setAppendageVisibility(1, 1);
         modelRender_setAppendageVisibility(2, 0);

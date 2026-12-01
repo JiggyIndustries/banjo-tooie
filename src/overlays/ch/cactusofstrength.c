@@ -110,7 +110,7 @@ void func_80800110_chcactusofstrength(Actor* arg0, s32 arg1)
             _gcaudiolist_entrypoint_0(0);
             func_80103110(arg0, 1);
             arg0->unk6C_0 = 8;
-            event_sendToActorsOfType(0x13B, 0xA, type);
+            event_sendToActorsOfType(0x13B, EVENT_0A_TRIGGER, type);
         }
     }
 }
@@ -118,7 +118,7 @@ void func_80800110_chcactusofstrength(Actor* arg0, s32 arg1)
 s32 func_808001C4_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800110_chcactusofstrength(arg0, *(s32*)&arg2);
             break;
         default:
@@ -189,10 +189,10 @@ s32 func_80800440_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
     Actor* found;
 
     switch (msg) {
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             func_808004F8_chcactusofstrength(arg0, arg2);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 2) {
                 actor_mark_delete(arg0);
             }
@@ -367,7 +367,7 @@ s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
     Actor* found;
 
     switch (msg) {
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800C18_chcactusofstrength(arg0);
             actor_mark_delete(arg0);
             break;

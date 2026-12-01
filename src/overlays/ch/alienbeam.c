@@ -48,7 +48,7 @@ void func_80800088_chalienbeam(Actor* arg0)
 s32 func_80800110_chalienbeam(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             _subaddiefade_entrypoint_3(arg0);
             func_80102424(arg0, 3);
             break;

@@ -373,7 +373,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
 
     if (eventId >= 0x7F)
     {
-        if (eventId != 0x95)
+        if (eventId != EVENT_95_ACTOR_SPAWNED)
         {
             return 0;
         }
@@ -381,7 +381,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
     }
     if (eventId >= 0x3F)
     {
-        if (eventId != 0x7E)
+        if (eventId != EVENT_7E_JINJO_FAMILY_INCOMPLETE)
         {
             return 0;
         }
@@ -389,11 +389,11 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
     }
     switch (eventId)
     {
-    case 0x29:
+    case EVENT_29_MODEL_LOADED:
         _suexpression_entrypoint_7(arg0, 1U, func_808000DC_chjinjo(arg0));
         _suexpression_entrypoint_12(_suexpression_entrypoint_20(arg0), 65.0f, 30.0f);
         return 1;
-    case 0x2A:
+    case EVENT_2A_MODEL_UNLOADED:
         _suexpression_entrypoint_8(arg0, 1U);
         break;
     case EVENT_3E_ACTOR_TOUCHED:
@@ -417,7 +417,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
             }
         }
         break;
-    case 0x13:
+    case EVENT_13_SET_ITEM_FLAG:
         arg0->unk6C_0 = arg2;
         if ((arg0->unk6C_0) == 0x1E)
         {
@@ -430,7 +430,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
             func_80108A30(0x4D6, arg0->position, 0, 0x32);
         }
         break;
-    case 0x14:
+    case EVENT_14_PLAY_APPEAR_JINGLE:
         arg0->unk64_20 = 1;
         break;
     dummy:

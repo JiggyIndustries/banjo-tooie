@@ -116,7 +116,7 @@ s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2)
     f32 inv;
 
     switch (msg) {
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             arg0->unk64_24 = func_80800828_chcablespark(arg0);
             if (arg0->unk74_7 == 0x35) {
                 arg0->unk64_24 = FALSE;
@@ -127,11 +127,11 @@ s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800A48_chcablespark(arg0);
             return TRUE;
 
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             inv = 1.0f / arg0->scale;
             ml_vec3f_getVecFromYaw(vec, arg0->rotation[1], 150.0f * inv);
             vec[1] += 175.0f * inv;

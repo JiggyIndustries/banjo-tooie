@@ -75,10 +75,10 @@ s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 7:
+    case EVENT_07_ACTIVATE:
         comusic_playTrack(0xE);
         return _chdoor_eventHandler(arg0, arg1, arg2);
-    case 0x3F:
+    case EVENT_3F_ACTOR_HIT:
         /* arg2 is the message payload, a float or an int */
         func_800EC75C(*(Unk80132ED0 **)&arg2, sp20);
         _chelectricfence_entrypoint_1(arg0, sp20);
@@ -110,7 +110,7 @@ s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
     s32 temp_v1;
     s32 var_v0;
 
-    if (arg1 == 0x95)
+    if (arg1 == EVENT_95_ACTOR_SPAWNED)
     {
         arg0->rotation[0] = DOOR_DATA(arg0)->angle;
         return 1;

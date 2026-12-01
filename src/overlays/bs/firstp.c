@@ -2370,7 +2370,7 @@ void func_80803784_bsfirstp(PlayerState *player)
     BsFirstP *state;
     state = player->stateMem;
     if (state->unk114 != 0) {
-        event_sendToActorByMarker(state->unk114, 4, player->unk184);
+        event_sendToActorByMarker(state->unk114, EVENT_04_UNFROZEN, player->unk184);
         state->unk114 = 0;
     }
     func_800A38F0(player, 1, 1);
@@ -2575,7 +2575,7 @@ s32 func_80803CD4_bsfirstp(PlayerState *player, s32 unk_0, s32 unk_1, s32 damage
         }
     }
     if (notify)
-        event_sendToActorsOfType(0x2C4, 0x70, (player->unk184 << 4) | unk_1);
+        event_sendToActorsOfType(0x2C4, EVENT_70_MULTIPLAYER_KILL, (player->unk184 << 4) | unk_1);
     rumble = ml_map_f(damage, 0.0f, 8.0f, 0.8f, 1.4f);
     _bamotor_entrypoint_0(player, rumble, 0.25f);
     state->unkEC = unk_0;
@@ -2706,7 +2706,7 @@ void func_80804238_bsfirstp(PlayerState *player)
         case 1:
             if (_batimer_decrement(player, 0) != 0) {
                 if (game_isMultiplayer() != 0) {
-                    event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
+                    event_sendToActorsOfType(0x2C4, EVENT_71_MULTIPLAYER_RESPAWN, player->unk184);
                 } else {
                     _basudie_entrypoint_0(player);
                 }
@@ -2757,7 +2757,7 @@ void func_80804394_bsfirstp(PlayerState *player)
         case 1:
             if (_batimer_decrement(player, 0) != 0) {
                 if (game_isMultiplayer() != 0) {
-                    event_sendToActorsOfType(0x2C4, 0x71, player->unk184);
+                    event_sendToActorsOfType(0x2C4, EVENT_71_MULTIPLAYER_RESPAWN, player->unk184);
                 } else {
                     _basudie_entrypoint_0(player);
                 }
@@ -2939,7 +2939,7 @@ void func_80804A34_bsfirstp(s32 arg0)
 // func_80804A3C_bsfirstp
 void __bsfirstp_notifyEntered(PlayerState *player)
     {
-        event_sendToAllActors(0x77, player->unk184);
+        event_sendToAllActors(EVENT_77_PLAYER_ENTERED_FIRST_PERSON, player->unk184);
     }
 
 void func_80804A64_bsfirstp(PlayerState *player)
@@ -4141,7 +4141,7 @@ void func_80806EC4_bsfirstp(PlayerState *player)
     func_8080800C_bsfirstp(player);
     if (game_isMultiplayer()) {
         handle = state_mem->unk68;
-        event_sendToActorsOfType(0x2C4, 0x75, (_bababykaz_entrypoint_12(player) << 16) | (handle & 0xFFFF));
+        event_sendToActorsOfType(0x2C4, EVENT_75_MULTIPLAYER_CLOCKWORK_KAZOOIE_TIME, (_bababykaz_entrypoint_12(player) << 16) | (handle & 0xFFFF));
     }
     if (_bababykaz_entrypoint_3(player)) {
         bs_setState(player, 0xA1);
@@ -5127,7 +5127,7 @@ void __bsfirstp_sendAPressed(PlayerState *player)
     f32 pos[4];
     if (bakey_pressed(player, BUTTON_A)) {
         player_getCoords(player, pos);
-        event_sendToPropActorsNear(pos, 0x6F, player->unk184);
+        event_sendToPropActorsNear(pos, EVENT_6F_FIRST_PERSON_A_PRESSED, player->unk184);
     }
 }
 

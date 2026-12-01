@@ -493,7 +493,7 @@ void func_80800E0C_bsbeemain(PlayerState* self) {
     }
     if (_batimer_decrement(self, 0)) {
         if (self->unk160.word) {
-            event_sendToActorsOfType(0x2C4, 0x71, self->unk184);
+            event_sendToActorsOfType(0x2C4, EVENT_71_MULTIPLAYER_RESPAWN, self->unk184);
         } else {
             _basudie_entrypoint_0(self);
         }

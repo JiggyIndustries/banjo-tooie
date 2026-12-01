@@ -194,12 +194,12 @@ s32 func_80800720_chtorpedo(Actor* this, s32 msg, s32 arg2)
 
     mem = actor_getAdditionalMem(this, 0);
     switch (msg) {
-        case 0x2C:
+        case EVENT_2C_REMOVE:
             mem->callback = NULL;
             actor_mark_delete(this);
             break;
 
-        case 5:
+        case EVENT_05_EXPLODE:
             func_808001E0_chtorpedo(this, 3);
             break;
 
@@ -207,7 +207,7 @@ s32 func_80800720_chtorpedo(Actor* this, s32 msg, s32 arg2)
             func_80109EEC(this, 0x10);
             break;
 
-        case 0x78:
+        case EVENT_78_MULTIPLAYER_GAME_OVER:
             if (mem->callback != NULL) {
                 mem->callback(this->unk0, 0x78, mem->callbackArg);
                 mem->callback = NULL;
@@ -215,7 +215,7 @@ s32 func_80800720_chtorpedo(Actor* this, s32 msg, s32 arg2)
             actor_mark_delete(this);
             break;
 
-        case 0x98:
+        case EVENT_98_SHOT_SCORED:
             mem->unk28 = TRUE;
             break;
 

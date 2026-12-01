@@ -83,17 +83,17 @@ s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2)
     ExpressionState *expression;
 
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80102424(arg0, 1);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             expression = _suexpression_entrypoint_7(arg0, 1, func_808002C0_chboggykidshome(arg0));
             _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
             _suexpression_entrypoint_17(expression, 0x3E8);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             switch (arg0->unk6C_9) {
                 case 0x41D:
                     _gcdialogcamera_entrypoint_3(D_80800540_chboggykidshome, arg0->scale);

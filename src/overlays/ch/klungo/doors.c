@@ -112,7 +112,7 @@ s32 func_80800300_chklungodoors(Actor* arg0, s32 msg, s32 arg2)
     s32 sender[1];
 
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             switch (arg0->unk6C_9) {
                 case 0x41F:
                     func_80103140(arg0, D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].sfx41F, arg0->unk0->unk16);
@@ -123,19 +123,19 @@ s32 func_80800300_chklungodoors(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].isForcefield) {
                 actor_disableCollision(arg0);
             }
             break;
 
-        case 8:
+        case EVENT_08_DEACTIVATE:
             if (D_80800490_chklungodoors[KLUNGODOORS_DATA(arg0)->unk10].isForcefield) {
                 actor_disableCollision(arg0);
             }
             break;
 
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             sender[0] = arg2;
             func_800EC75C((Unk80132ED0 *) sender[0], pos);
             _chelectricfence_entrypoint_1(arg0, pos);

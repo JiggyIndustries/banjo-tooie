@@ -147,12 +147,12 @@ void func_80800290_chmrsboggy(Actor* arg0)
 s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808005D8_chmrsboggy(actor, arg.h[0], arg.h[1]);
             return 1;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_8080070C_chmrsboggy(actor, arg.h[0], arg.h[1]);
-        case 0x31:
+        case EVENT_31_RETURNED:
             if (actor->unk70_10 == 2)
                 return 0;
             flag_setValueTrue(FLAG_08B_DIALOG_WW_MRS_BOGGY);
@@ -161,27 +161,27 @@ s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_109D_DIALOG_MRS_BOGGY_WW_GROGGY_RETURNED, 6, actor->position, 0x3E);
             func_800F82D4(character_getActiveIndex(), 2);
             return 1;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_808004F4_chmrsboggy(actor);
             return 1;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80800548_chmrsboggy(actor);
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800A80_chmrsboggy, actor->scale);
             return 1;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800738_chmrsboggy(actor, arg.s & 0xFFFF,
                                             (arg.u & 0xFFFF0000) >> 16);
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             func_80800790_chmrsboggy(actor);
             return 1;
-        case 0xB8:
+        case EVENT_B8_GET_DIALOG_ID:
             return func_80800990_chmrsboggy() ? 0x109C : 0x109B;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             MRSBOGGY_DATA(actor)->unk14 = _glsplinefind_entrypoint_0(0x357, MRSBOGGY_DATA(actor)->unk0);
             break;
-        case 0x23:
+        case EVENT_23_UNKNOWN:
             if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) {
                 flag_setValueFalse(FLAG_08B_DIALOG_WW_MRS_BOGGY);
                 func_80102424(actor, 6);

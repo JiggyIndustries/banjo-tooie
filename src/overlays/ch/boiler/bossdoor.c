@@ -36,6 +36,6 @@ void func_8080000C_chboilerbossdoor(Actor* arg0)
     }
     if (var_v1 == 0)
     {
-        event_sendToActor(arg0, 8, 0);
+        event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
     }
 }

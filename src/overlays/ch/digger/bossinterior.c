@@ -42,7 +42,7 @@ void chdiggerbossinterior_update(Actor* arg0)
 s32 chdiggerbossinterior_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             arg0 = func_80800178_chdiggerbossinterior(arg0, 0x32);
             if (flag_countTrue(FLAG3_A4F_CK_HAG_1_BATTERY_1_DESTROYED, 2) > 0) {
                 arg0 = func_80800178_chdiggerbossinterior(arg0, 0x33);

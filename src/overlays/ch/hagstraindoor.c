@@ -29,7 +29,7 @@ void func_80800000_chhagstraindoor(Actor* arg0)
 
 s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         func_80103140(arg0, (u16)((arg0->unk74_7 == 0x32) ? ASSET_94F_MODEL_IOH_TRAIN_STATION_DOOR_1 : ASSET_950_MODEL_IOH_TRAIN_STATION_DOOR_2), 0);
     }
     return _chdoor_eventHandler(arg0, msg, arg2);

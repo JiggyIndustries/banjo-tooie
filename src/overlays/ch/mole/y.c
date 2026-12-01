@@ -52,10 +52,10 @@ s32 func_80800000_chmoley(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {
     case EVENT_2E_ACTOR_DIALOG_ENDED:
-    case 0x2F:
-    case 0x30:
+    case EVENT_2F_ACTOR_DIALOG_EVENT:
+    case EVENT_30_ACTOR_DIALOG_GET_VALUE:
         return event_sendToActorByMarker(_chmolehill_entrypoint_5(actorList_getFromMarker(arg0->unk3C)), arg1, arg2);
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_80800BD0_chmoley, 1.0f);
         break;
     default:

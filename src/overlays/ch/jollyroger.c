@@ -182,7 +182,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
     ExpressionState *expr;
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (arg) {
                 case 1:
                     func_800F7F98(character_getActiveIndex(), 0);
@@ -202,21 +202,21 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
                 default:
                     return 3;
             }
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800624_chjollyroger(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808012A8_chjollyroger, actor->scale);
             return 1;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800DD8_chjollyroger(actor, arg & 0xFFFF,
                                               (arg & 0xFFFF0000) >> 16);
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             expr = _suexpression_entrypoint_7(actor, 1, 0x55);
             _suexpression_entrypoint_12(expr, 60.0f, 20.0f);
             _suexpression_entrypoint_17(expr, 1000);
             return 1;
-        case 0x6E:
+        case EVENT_6E_MUSIC_MENU_DANCE:
             actor->unk64_16 = !arg;
             break;
         default:
@@ -271,7 +271,7 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(arg0, flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) ? 8 : 7);
             return;
         case ASSET_1004_DIALOG_JOLLY_ROGER_RENT_ROOM_PAID:
-            event_sendToActorsOfType(0x36A, 7, 0);
+            event_sendToActorsOfType(0x36A, EVENT_07_ACTIVATE, 0);
             func_80800F3C_chjollyroger(arg0, 3, 0x10);
             return;
     }
@@ -378,13 +378,13 @@ s32 func_80800BA0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800D28_chjollyroger(arg0, temp[0], temp[1]);
             break;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             arg0->unk64_20 = TRUE;
             func_800F8300(character_getActiveIndex(), 1, arg0->position);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800DD8_chjollyroger(arg0, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808012B8_chjollyroger, arg0->scale);
             break;
         case EVENT_95_ACTOR_SPAWNED:
@@ -503,10 +503,10 @@ s32 func_808010A0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
     Actor* actor;
 
     switch (arg1) {
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80801194_chjollyroger(arg0);
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             actor = _subaddiefind_entrypoint_2(0x360, NULL);
             ml_vec3f_copy(pos, arg0->position);
             ml_translateAngleDist(pos, arg0->rotation[1] - 90.0f, 100.0f);

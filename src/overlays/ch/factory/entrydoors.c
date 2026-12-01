@@ -55,7 +55,7 @@ s32 func_808000CC_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 id;
 
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         id = (arg0->unk74_7 == 0x33) ? ASSET_971_MODEL_IOH_GI_DOOR_ENTRANCE_1 : ASSET_972_MODEL_IOH_GI_DOOR_ENTRANCE_2;
         func_80103140(arg0, (u16)id, arg0->unk0->unk16);
     }
@@ -76,14 +76,14 @@ void func_8080014C_chfactoryentrydoors(Actor* arg0)
 void func_808001A0_chfactoryentrydoors(Actor* arg0)
 {
     if (timer_reachedZero_dupe(&arg0->unk58)) {
-        event_sendToActorsOfType(0x48B, 7, ENTRYDOORS_DATA(arg0)->unk1C);
+        event_sendToActorsOfType(0x48B, EVENT_07_ACTIVATE, ENTRYDOORS_DATA(arg0)->unk1C);
         actor_mark_delete(arg0);
     }
 }
 
 s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808002F8_chfactoryentrydoors);
         sfx_playCommandList(arg0->position, D_80800390_chfactoryentrydoors);
         arg0->unk64_16 = FALSE;

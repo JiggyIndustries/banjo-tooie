@@ -27,13 +27,13 @@ s32 func_80800014_chpumproomgrill(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             ml_vec3f_copy(pos, arg0->position);
             ml_translateAngleDist(pos, arg0->rotation[1], -400.0f);
             _chexploder_entrypoint_3(arg0, pos, 0xF);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_808000AC_chpumproomgrill(arg0);
             break;
 

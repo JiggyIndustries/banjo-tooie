@@ -916,7 +916,7 @@ void gczoombox_entrypoint_4(ZoomBox *zoombox)
             if (zoombox->unk1E4_26 || zoombox->unk1E4_31) {
                 if (zoombox->unk1E4_25) {
                     if (zoombox->unk1E4_6 && zoombox->state != 10 && zoombox->unk1E4_26) {
-                        event_sendToAllActors(0x6D, 0);
+                        event_sendToAllActors(EVENT_6D_ZOOMBOX_TEXT_ENDED, 0);
                     }
                     gczoombox_entrypoint_14(zoombox);
                     zoombox->state = 10;

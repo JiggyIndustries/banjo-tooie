@@ -26,11 +26,11 @@ void func_80800000_chlavaarchgrill3switches(Actor* arg0, s32 flag)
 s32 func_80800020_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2, s32 onMsg, s32 offMsg)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             event_sendToActorsOfType(0x288, onMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
 
-        case 8:
+        case EVENT_08_DEACTIVATE:
             event_sendToActorsOfType(0x288, offMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
     }
@@ -45,7 +45,7 @@ void func_808000C0_chlavaarchgrill3switches(Actor* arg0)
 
 s32 func_808000F0_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2)
 {
-    return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, 0x63, 0x64);
+    return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, EVENT_63_ARCH_GRILL_SWITCH_1_ON, EVENT_64_ARCH_GRILL_SWITCH_1_OFF);
 }
 
 ActorData* chlavaarchgrill3switches_entrypoint_0(void)
@@ -61,7 +61,7 @@ void func_80800124_chlavaarchgrill3switches(Actor* arg0)
 
 s32 func_80800154_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2)
 {
-    return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, 0x61, 0x62);
+    return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, EVENT_61_ARCH_GRILL_SWITCH_2_ON, EVENT_62_ARCH_GRILL_SWITCH_2_OFF);
 }
 
 ActorData* chlavaarchgrill3switches_entrypoint_1(void)
@@ -77,7 +77,7 @@ void func_80800188_chlavaarchgrill3switches(Actor* arg0)
 
 s32 func_808001B8_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2)
 {
-    return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, 0x5D, 0x5E);
+    return func_80800020_chlavaarchgrill3switches(arg0, msg, arg2, EVENT_5D_ARCH_GRILL_SWITCH_3_ON, EVENT_5E_ARCH_GRILL_SWITCH_3_OFF);
 }
 
 ActorData* chlavaarchgrill3switches_entrypoint_2(void)

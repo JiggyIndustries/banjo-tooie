@@ -359,7 +359,7 @@ void func_80800454_chalienkids(Actor *actor)
                 _capod_entrypoint_14();
                 _subaddieDll_entrypoint_4(actor, 0);
                 func_80102424(actor, 0x10);
-                event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
+                event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
             }
             break;
         case 0x10:
@@ -387,7 +387,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
 
     info = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (msg_arg) {
                 case 0:
                 case 1:
@@ -413,7 +413,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                     actor->unk3C = spawned->unk0;
             }
             break;
-        case 0x0A:
+        case EVENT_0A_TRIGGER:
             actor_id = actor->unk6C_9;
             if (actor_id == 0x456) {
                 pos_a = D_8080220C_chalienkids;
@@ -429,7 +429,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             }
             info->unk30 = NULL;
             break;
-        case 0x18:
+        case EVENT_18_HATCH:
             ml_vec3f_copy(cam_pos, actor->position);
             ml_translateAngleDist(cam_pos, actor->rotation[1] + 40.0f, 150.0f);
             func_800F77E8(character_getActiveIndex(), cam_pos);
@@ -438,35 +438,35 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             func_80102424(actor, 0xB);
             actor->unk58 = 2.0f;
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             halves = (s16 *) &msg_arg;
             func_80800DB8_chalienkids(actor, halves[0], halves[1]);
             break;
-        case 0x0B:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (msg_arg) {
                 case 0xC:
-                    event_sendToActorsOfType(0x457, 0x4A, 0);
+                    event_sendToActorsOfType(0x457, EVENT_4A_ALIEN_KID_APPEAR, 0);
                     return 4;
                 case 0xF:
-                    event_sendToActorsOfType(0x458, 0x4A, 0);
+                    event_sendToActorsOfType(0x458, EVENT_4A_ALIEN_KID_APPEAR, 0);
                     return 4;
                 case 0x13:
                     func_808014B0_chalienkids(actor, FLAG_372_HFP_ALIEN_KID_1_SAVED);
                     _subaddieDll_entrypoint_4(actor, 0);
                     func_80102424(actor, 0x10);
                     _capod_entrypoint_14();
-                    event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
+                    event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
                     return 4;
                 case 0x16:
                     func_808014B0_chalienkids(actor, FLAG_373_HFP_ALIEN_KID_2_SAVED);
                     _subaddieDll_entrypoint_4(actor, 0);
                     func_80102424(actor, 0x10);
                     _capod_entrypoint_14();
-                    event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
+                    event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
                     return 4;
             }
             return 2;
-        case 0x4A:
+        case EVENT_4A_ALIEN_KID_APPEAR:
             func_80102424(actor, 2);
             func_80103110(actor, 1);
             _subaddieDll_entrypoint_4(actor, 1);
@@ -487,18 +487,18 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                     _capod_entrypoint_13(actor->unk0, 0, 0x12, 0x2010);
             }
             break;
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             actor_queueSpawnCall(actor, 2);
             _capod_entrypoint_13(actor->unk0, 0, 0x31, 0x30);
             _subaddieDll_entrypoint_4(actor, 1);
             actor->unk58 = 6.0f;
             func_80102424(actor, 7);
             break;
-        case 0x4C:
+        case EVENT_4C_SPELL_EFFECT_ENDED:
             info2 = actor_getAdditionalMem(actor, 0);
             info2->unk2C = NULL;
             break;
-        case 0x4E:
+        case EVENT_4E_ALIEN_KID_BEAM_UP:
             if (actor->unk70_10 == 0x10) {
                 _subaddieDll_entrypoint_4(actor, 1);
                 func_80102424(actor, 0x12);
@@ -506,13 +506,13 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                 actor->unk58 = 1.2f;
             }
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_8080193C_chalienkids(actor);
             break;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80801994_chalienkids(actor);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             info2 = actor_getAdditionalMem(actor, 0);
             info2->unk30 = NULL;
             switch (actor->unk6C_9) {
@@ -528,7 +528,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                     }
             }
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80802224_chalienkids, actor->scale);
             break;
         default:
@@ -792,7 +792,7 @@ void func_808016D4_chalienkids(Actor *actor)
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_80802260_chalienkids);
             if (done) {
-                event_sendToActorByMarker(actor->unk3C, 0x4F, 0);
+                event_sendToActorByMarker(actor->unk3C, EVENT_4F_FINISHED, 0);
                 actor_mark_delete(actor);
             }
         }
@@ -897,13 +897,13 @@ void func_80801B08_chalienkids(Actor *actor, GraphicsBuffers *arg)
 s32 func_80801B40_chalienkids(Actor *actor, s32 msg, s32 data)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (_subaddieDll_entrypoint_5(actor, *(Unk80132ED0 **) &data)) {
                 func_80103110(actor, 1);
                 func_80101FDC(actor, 2);
             }
             break;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80801BC4_chalienkids(actor);
             return 0;
         default:
@@ -917,7 +917,7 @@ void func_80801BC4_chalienkids(Actor *actor)
 {
     s32 flag;
     _chexploder_entrypoint_9(actorList_getFromMarker(event_getPointer()), 3, 2);
-    event_sendToActorByMarker(actor->unk3C, 0xA, 0);
+    event_sendToActorByMarker(actor->unk3C, EVENT_0A_TRIGGER, 0);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802284_chalienkids);
     flag = actor->unk50s;
 

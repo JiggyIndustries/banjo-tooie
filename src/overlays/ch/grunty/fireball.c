@@ -83,7 +83,7 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0xA:
+    case EVENT_0A_TRIGGER:
         actor_enableCollision(actor);
         func_80101FDC(actor, 2U);
         func_8010D09C((arg2 >> 0x10) & 0xFFFF, sp34, 0);
@@ -93,7 +93,7 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2)
         ml_vec3f_set_length((f32*)temp_a0, (f32)(arg2 & 0xFFFF));
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808004F8_chgruntyfireball);
         break;
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         func_80800260_chgruntyfireball(actor);
         break;
     case EVENT_95_ACTOR_SPAWNED:

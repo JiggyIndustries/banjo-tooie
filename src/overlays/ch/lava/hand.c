@@ -323,7 +323,7 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data)
     f32 height;
 
     switch (event) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             child = func_80108528(0x400, actor->position, 0, &actor);
             func_80103140(child, ASSET_927_MODEL_HOTHAND_FLAME_1, 0);
             child->unk3C = actor->unk0;
@@ -335,7 +335,7 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data)
             child->unk50s = actor->unk0->unk12_1;
             child->unk7C = actor->unk7C;
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if ((s32) actor->unk70_10 == 2) {
                 func_80102424(actor, 4);
             } else if (actor->unk70_10 == 3) {
@@ -344,18 +344,18 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data)
             actor->unk7A_14 = 2;
             actor_disableCollision(actor);
             return 1;
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_80102424(actor, 1);
             return 1;
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             actor->unk58 = 2.0f;
             func_80102424(actor, 1);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             actor_queueSpawnCall(actor, 0);
             actor->unk7C = (u32) ((actor->unk74_7 * 10.0f) * 1.2f);
             return 1;
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             height = (1.0f / actor->scale) * 200.0f;
             ml_vec3f_getVecFromYaw(offset, actor->rotation[1], height);
             offset[1] += height;

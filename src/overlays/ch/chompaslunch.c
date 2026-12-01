@@ -70,11 +70,11 @@ void func_80800070_chchompaslunch(Actor* arg0)
 s32 func_80800118_chchompaslunch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_8080017C_chchompaslunch(arg0);
             break;
 
-        case 0xBC:
+        case EVENT_BC_CHOMPAS_LUNCH_EATEN:
             actor_mark_delete(arg0);
             break;
 

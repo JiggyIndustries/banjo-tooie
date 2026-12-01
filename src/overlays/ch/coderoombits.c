@@ -147,17 +147,17 @@ s32 func_8080033C_chcoderoombits(Actor* this, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080040C_chcoderoombits(this, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             func_800DBEFC(func_800BEC10(), 4, pos);
             func_800F7CF4(character_getActiveIndex(), 0x39, pos);
             func_800946C4(character_getPlayerState(character_getActiveIndex()), 1);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_808004B8_chcoderoombits(this);
             func_80101FDC(this, 1);
             break;

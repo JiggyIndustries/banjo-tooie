@@ -95,18 +95,18 @@ void func_808000A8_chhellterskelter(Actor* arg0)
 s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800680_chhellterskelter(arg0, arg2);
             break;
 
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (arg2 == 1 && _capod_entrypoint_17(0.9f)) {
                 arg0->unk64_20 = TRUE;
                 actor_queueSpawnCall(arg0, 0x210);
             }
             return 3;
 
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (!flag_getAndSetValue(FLAG2_6A1_UNKNOWN, 1)) {
                 _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x10);
             } else {
@@ -115,7 +115,7 @@ s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (arg0->unk3C == NULL) {
                 _subaddiefind_entrypoint_10(arg0, 0x210, 0);
             }
@@ -134,8 +134,8 @@ void func_80800274_chhellterskelter(Actor *arg0)
 
 s32 func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 7) {
-        event_sendToActorsOfType(0x339, 0xA, 0);
+    if (arg1 == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x339, EVENT_0A_TRIGGER, 0);
     }
     return _chswitch_entrypoint_10(arg0, arg1, arg2);
 }

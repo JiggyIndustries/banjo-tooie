@@ -120,7 +120,7 @@ s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2)
     sp1C = (EggSplodeData*)actor_getAdditionalMem(arg0, 0);
     switch (arg1)
     {
-    case 0x9F:
+    case EVENT_9F_PLAYER_DIED:
     {
         if (game_isMultiplayer() == 0)
         {

@@ -292,11 +292,11 @@ s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 7:
+    case EVENT_07_ACTIVATE:
         ELEVATOR_DATA(arg0)->unk14 = arg2;
         func_808004DC_chbubbleelevator(arg0, 9);
         return 1;
-    case 11:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         //Triggered on bubble reaching the destination
         if (arg2 == D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk0)
         {
@@ -306,7 +306,7 @@ s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2)
         //If we're in CCL and Canary Mary is not in CCL
         if ((map_getCurrent() == MAP_136_CCL_CLOUD_CUCKOOLAND) && (arg2 == D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk0 && (flag_getValue(FLAG_504_CCL_CANARY_MARY_ARRIVED) == 0)))
         {
-            return event_sendToActorsOfType(0x383, 0xB, arg2);
+            return event_sendToActorsOfType(0x383, EVENT_0B_CAMERA_PATH_ENDED, arg2);
         }
         return 2;
     default:

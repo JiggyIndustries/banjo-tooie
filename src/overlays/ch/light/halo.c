@@ -110,7 +110,7 @@ s32 chlighthalo_eventHandler(Actor *actor, s32 msg, s32 unk_2)
     s32 rgb[3];
     Mass46HaloRange radius;
 
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         switch (actor->unk74_7) {
             case 50:
             case 60:

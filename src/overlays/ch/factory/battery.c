@@ -527,7 +527,7 @@ s32 func_80801040_chfactorybattery(Actor *actor, s32 event, s32 arg)
     s32 state;
 
     switch (event) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             switch (actor->unk70_10) {
                 case 1:
                 case 4:
@@ -553,7 +553,7 @@ s32 func_80801040_chfactorybattery(Actor *actor, s32 event, s32 arg)
                     return 1;
             }
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             switch (actor->unk70_10) {
                 case 1:
                 case 6:
@@ -566,30 +566,30 @@ s32 func_80801040_chfactorybattery(Actor *actor, s32 event, s32 arg)
                     return 1;
             }
             return 1;
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             state = actor->unk70_10;
             if (state == 1 || state == 6 || state == 7) {
                 func_8080130C_chfactorybattery(actor, 8);
                 return 1;
             }
             return 1;
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             func_80107070(actor, 1);
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             modelRender_setAppendageVisibility(3, actor->unk79_4);
             return 1;
-        case 0x44:
+        case EVENT_44_TAXI_PASSENGER_SPAWNED:
             func_80800050_chfactorybattery(actor, arg);
             return 1;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             actor->unk0->unk20s = (s32) (func_8010A40C(actor) * 120.0f);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_808001F8_chfactorybattery(actor);
             return 1;
-        case 0x4D:
+        case EVENT_4D_FELL_OUT_OF_MAP:
             func_8080000C_chfactorybattery(actor);
             // Matching: empty block steers IDO's register allocation.
             if (1) {
@@ -723,7 +723,7 @@ void func_80801728_chfactorybattery(Actor *actor)
 
 s32 func_80801804_chfactorybattery(Actor *actor, s32 param_1, s32 param_2)
 {
-    if (param_1 == 0x95) {
+    if (param_1 == EVENT_95_ACTOR_SPAWNED) {
         if (map_getCurrent() == MAP_101_GI_FLOOR_1) {
             func_80103140(actor, ASSET_87F_MODEL_GI_BATTERY_DOOR_FLOOR_1, 0);
         }

@@ -237,7 +237,7 @@ s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             func_808006C4_chboggyboy(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800978_chboggyboy(arg0, *(s32*)&arg2);
             break;
 
@@ -245,23 +245,23 @@ s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             _subaddierouteDll_entrypoint_1(arg0);
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80800A64_chboggyboy(arg0);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800D10_chboggyboy, arg0->scale);
             break;
 
-        case 0x2D:
+        case EVENT_2D_ITEM_RECEIVED:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800D20_chboggyboy);
             timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return 3 - flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3);
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80800AD0_chboggyboy(arg0);
             break;
 
@@ -279,7 +279,7 @@ void func_808006C4_chboggyboy(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1) {
         case ASSET_108A_DIALOG_MOGGY_WW_HIT:
             flag_setValueTrue(FLAG_08C_WW_MOGGY_RETURNED);
-            event_sendToActorsOfType(0x13F, 0x23, 0);
+            event_sendToActorsOfType(0x13F, EVENT_23_UNKNOWN, 0);
             func_80102424(arg0, 5);
             _subaddieDll_entrypoint_4(arg0, 1);
             func_808009F4_chboggyboy(arg0);

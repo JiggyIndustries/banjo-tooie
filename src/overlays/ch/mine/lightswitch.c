@@ -12,13 +12,13 @@ ActorData D_808000C0_chminelightswitch = {711, 770, ASSET_6A7_MODEL_GGM_MINE_LIG
 s32 func_80800000_chminelightswitch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (!flag_getValue(FLAG2_673_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_CUTSCENE)) {
                 _glcutDll_entrypoint_6(MAP_CF_GGM_POWER_HUT_BASEMENT, 0x15);
             }
             break;
 
-        case 8:
+        case EVENT_08_DEACTIVATE:
             if (!flag_getValue(FLAG2_673_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_CUTSCENE)) {
                 flag_setValueTrue(FLAG2_673_GGM_POWER_HUT_BASEMENT_LIGHT_SWITCH_CUTSCENE);
                 _glcutDll_entrypoint_6(MAP_CF_GGM_POWER_HUT_BASEMENT, 0x15);

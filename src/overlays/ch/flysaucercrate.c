@@ -71,7 +71,7 @@ void func_8080000C_chflysaucercrate(Actor* arg0, s32 arg1)
 s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (arg2) {
                 case 0:
                     break;
@@ -112,14 +112,14 @@ s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2)
             arg0->unk74_30 = FALSE;
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             if (arg2 == 1) {
                 actor_mark_delete(arg0);
             }
             spawn_child_actor(0x2A2, &arg0);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800DC0_chflysaucercrate, arg0->scale);
             break;
 

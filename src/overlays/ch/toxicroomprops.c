@@ -88,14 +88,14 @@ void func_80800000_chtoxicroomprops(Actor* this)
 s32 func_8080030C_chtoxicroomprops(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             flag_setValueFalse(FLAG3_A04_UNKNOWN);
             flag_setValueFalse(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
             _subaddieaudioloop_entrypoint_2(this);
             _glcutDll_entrypoint_17();
             return 3;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg2 == 0x41) {
                 func_80101FDC(this, 2);
                 return TRUE;

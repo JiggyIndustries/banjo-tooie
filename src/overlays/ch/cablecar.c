@@ -170,7 +170,7 @@ void func_808002E0_chcablecar(Actor* arg0)
 s32 func_80800424_chcablecar(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800DC8_chcablecar(arg0);
             break;
 
@@ -178,7 +178,7 @@ s32 func_80800424_chcablecar(Actor* arg0, s32 msg, s32 arg2)
             func_80800B74_chcablecar(arg0, *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_808004EC_chcablecar(arg0);
             break;
 

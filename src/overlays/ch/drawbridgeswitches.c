@@ -29,11 +29,11 @@ void func_80800000_chdrawbridgeswitches(Actor* arg0, s32 flag, s32 arg2)
 s32 func_80800030_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2, s32 onMsg, s32 offMsg)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             event_sendToActorsOfType(0x49F, onMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
 
-        case 8:
+        case EVENT_08_DEACTIVATE:
             event_sendToActorsOfType(0x49F, offMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
     }
@@ -47,7 +47,7 @@ void func_808000D0_chdrawbridgeswitches(Actor* arg0)
 
 s32 func_808000F4_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
 {
-    return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, 0x69, 0x68);
+    return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, EVENT_69_DRAWBRIDGE_SWITCH_1_ON, EVENT_68_DRAWBRIDGE_SWITCH_1_OFF);
 }
 
 ActorData* chdrawbridgeswitches_entrypoint_0(void)
@@ -62,7 +62,7 @@ void func_80800128_chdrawbridgeswitches(Actor* arg0)
 
 s32 func_8080014C_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
 {
-    return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, 0x6B, 0x6A);
+    return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, EVENT_6B_DRAWBRIDGE_SWITCH_2_ON, EVENT_6A_DRAWBRIDGE_SWITCH_2_OFF);
 }
 
 ActorData* chdrawbridgeswitches_entrypoint_1(void)
@@ -78,8 +78,8 @@ void func_80800180_chdrawbridgeswitches(Actor* arg0)
 
 s32 func_808001B0_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        event_sendToActorsOfType(0x395, 7, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x395, EVENT_07_ACTIVATE, 0);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }

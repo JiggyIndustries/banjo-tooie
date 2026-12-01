@@ -163,7 +163,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
             {
                 func_80102424(arg0, 5);
                 //Explode the glass cage
-                event_sendToActorsOfType(0x353, 5, 0);
+                event_sendToActorsOfType(0x353, EVENT_05_EXPLODE, 0);
                 flag_setValueTrue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED);
                 return;
             }
@@ -187,7 +187,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
             {
                 func_80102424(arg0, 8);
                 //Explode the glass cage
-                event_sendToActorsOfType(0x353, 5, 0);
+                event_sendToActorsOfType(0x353, EVENT_05_EXPLODE, 0);
                 flag_setValueTrue(FLAG_0B5_JRL_PAWNOS_CHEATO_PAGE_PURCHASED);
                 return;
             }
@@ -276,15 +276,15 @@ s32 func_80800534_chpawnbroker(Actor* actor, s32 eventType, s32 arg2)
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080083C_chpawnbroker(actor, temp[0], temp[1]);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808006FC_chpawnbroker(actor, arg2);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800F60_chpawnbroker, actor->scale);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800A50_chpawnbroker(actor, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             func_80800AA8_chpawnbroker(actor);
             return 4;
         case EVENT_95_ACTOR_SPAWNED:
@@ -561,7 +561,7 @@ void func_80800CB4_chpawnbroker(Actor* arg0)
 //Glass Cabinet Event Handler
 s32 func_80800D5C_chpawnbroker(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 5)
+    if (arg1 == EVENT_05_EXPLODE)
     {
         func_800BBCB8(arg0->position, arg0->position, arg0->scale, 0x28, D_80801100_chpawnbroker);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801134_chpawnbroker);

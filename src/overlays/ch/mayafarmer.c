@@ -122,7 +122,7 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
         _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 80.0f, 30.0f);
         actor_queueSpawnCall(arg0, 0);
         break;
-    case 0x11:
+    case EVENT_11_GLOBBLE_NEARBY:
         if (arg0->unk70_10 == 1)
         {
             func_808001CC_chmayafarmer(arg0, 3);
@@ -142,13 +142,13 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
             break;
         }
         break;
-    case 0x2F:
+    case EVENT_2F_ACTOR_DIALOG_EVENT:
         if (((s16*)&arg2)[0] == ASSET_F06_DIALOG_BOVINA_FIRST_MEET && !func_800C07F4())
         {
             flag_setValueTrue(MT_SPECIFIC_FLAG_5_BOVINA_FLY_CAMERA_REQUESTED);
         }
         break;
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         switch (arg2)
         {
         case 0xF:
@@ -159,17 +159,17 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
             return 4;
         }
         return 3;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_8080125C_chmayafarmer, arg0->scale);
         break;
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         arg0->unk74_7--;
         if ((s32)arg0->unk74_7 <= 0)
         {
             func_808001CC_chmayafarmer(arg0, 4);
         }
         break;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         id = func_800CBC3C(D_8080126C_chmayafarmer);
         if ((s32)arg0->unk74_7 >= 9)
         {
@@ -290,7 +290,7 @@ s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg)
     {
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         func_800EC398((Unk80132ED0 *) arg2, pos);
         func_800EFCD8(MAYAFARMER_DATA(arg0)->velocity, func_800F1DF4(pos, arg0->position), 25.0f);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801230_chmayafarmer);
@@ -324,7 +324,7 @@ void func_808009A0_chmayafarmer(Actor* arg0)
     farmer = actorList_getFromMarker(arg0->unk3C);
     if (position_isWithinRangeOf(arg0->position, 500.0f, farmer->position))
     {
-        event_sendToActorByMarker(arg0->unk3C, 0x11, 0);
+        event_sendToActorByMarker(arg0->unk3C, EVENT_11_GLOBBLE_NEARBY, 0);
     }
     switch (arg0->unk70_10)
     {

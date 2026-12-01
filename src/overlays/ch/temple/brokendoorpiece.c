@@ -29,7 +29,7 @@ s32 chtemplebrokendoorpiece_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             ml_vec3f_copy(pos, arg0->position);
             ml_translateAngleDist(pos, arg0->rotation[1], 400.0f);
             pos[1] -= 100.0f;

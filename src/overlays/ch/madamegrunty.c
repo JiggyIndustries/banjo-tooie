@@ -92,7 +92,7 @@ void func_8080005C_chmadamegrunty(Actor* this)
             if (timer_reachedZero_dupe(&this->unk58)) {
                 if (_subaddiedialog_entrypoint_16() && _subaddiedialog_entrypoint_11(this->unk0, ASSET_10CB_DIALOG_MADAME_GRUNTY_TENT_OPEN, 0, NULL, 0x43)) {
                     func_8080082C_chmadamegrunty(this, 1);
-                    event_sendToActorsOfType(0x3D4, 7, 0);
+                    event_sendToActorsOfType(0x3D4, EVENT_07_ACTIVATE, 0);
                     _subaddieDll_entrypoint_4(this, 0);
                 }
             }
@@ -107,7 +107,7 @@ s32 func_80800198_chmadamegrunty(Actor* this, s32 msg, s32 arg2)
             func_80800784_chmadamegrunty(this, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             func_80800460_chmadamegrunty(this);
             break;
 
@@ -145,7 +145,7 @@ void func_808002BC_chmadamegrunty(Actor* this)
     func_8080082C_chmadamegrunty(this, 4);
     this->unk64_20 = rand_percentChance(0.25f);
     if (this->unk64_20) {
-        event_sendToActorsOfType(0x3D4, 8, 0);
+        event_sendToActorsOfType(0x3D4, EVENT_08_DEACTIVATE, 0);
     }
     _capod_entrypoint_14();
 }
@@ -158,7 +158,7 @@ void func_808003B0_chmadamegrunty(Actor* this)
     this->unk58 = 1.5f;
     this->unk64_20 = rand_percentChance(0.25f);
     if (this->unk64_20) {
-        event_sendToActorsOfType(0x3D4, 8, 0);
+        event_sendToActorsOfType(0x3D4, EVENT_08_DEACTIVATE, 0);
     }
     _capod_entrypoint_14();
 }

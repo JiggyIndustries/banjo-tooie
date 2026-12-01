@@ -136,7 +136,7 @@ void func_808001D8_chfactoryprop(Actor *prop)
 s32 func_80800214_chfactoryprop(Actor *prop, s32 msg, s32 param_2)
 {
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (_glcutDll_entrypoint_19(0x45) == 0) {
                 return 0;
             } else {
@@ -146,10 +146,10 @@ s32 func_80800214_chfactoryprop(Actor *prop, s32 msg, s32 param_2)
                 }
             }
             break;
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             func_80101FDC(prop, 2);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             FACTORYPROP_DATA(prop)->unk4 = 0;
             FACTORYPROP_DATA(prop)->unk0 = 0;
             if ((flag_getValue(FLAG_18C_GI_WELDAR_DEFEATED) != 0) && (_glcutDll_entrypoint_19(0x45) == 0) &&

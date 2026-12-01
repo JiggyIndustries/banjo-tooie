@@ -66,7 +66,7 @@ void func_80800060_chklungospiral(Actor* arg0)
 s32 chklungospiral_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0xF) {
                 func_808002FC_chklungospiral(arg0, 3, 1);
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1638_DIALOG_KLUNGO_INTRO_CUTSCENE, 0xE, NULL, 0xAB);
@@ -74,23 +74,23 @@ s32 chklungospiral_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808003AC_chklungospiral(arg0, 0x16, 0x30);
             func_80102424(arg0, 3);
             break;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_808002A0_chklungospiral(arg0, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 16);
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             _suexpression_entrypoint_7(arg0, 1, 0xAB);
             break;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             _suexpression_entrypoint_8(arg0, 1);
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 0);
             break;

@@ -1273,44 +1273,44 @@ s32 func_80801A04_chdiggerboss(Actor *actor, s32 msg, s32 arg)
     f32 vec[3];
 
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             partner = spawn_child_actor(0x203, &actor);
             actor->unk3C = partner->unk0;
             partner->unk3C = actor->unk0;
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80802718_chdiggerboss(actor, arg & 0xFFFF, (arg & 0xFFFF0000) >> 16);
-        case 0x20:
+        case EVENT_20_OPTION_MENU_CALLBACK:
             func_80803078_chdiggerboss(actor, event_getPointer(), ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80801DE0_chdiggerboss(actor);
             return 1;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             return func_80802AB8_chdiggerboss(actor, arg);
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80803694_chdiggerboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_808039C0_chdiggerboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             func_808029C8_chdiggerboss(actor);
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800568_chdiggerboss(actor, *(void **) &arg);
             return 1;
-        case 0x9C:
+        case EVENT_9C_ACTOR_PRE_SKELETON:
             func_808005DC_chdiggerboss(actor, *(void **) &arg);
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (((DiggerBossAdditionalMem0 *) actor_getAdditionalMem(actor, 0))->unk3 != 0) {
                 func_808086E8_chdiggerboss(actor, *(Unk80132ED0 **) &arg);
             } else {
                 func_80806DC4_chdiggerboss(actor, *(Unk80132ED0 **) &arg);
             }
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (arg) {
                 case 0:
                     func_80806CF8_chdiggerboss(actor, arg);
@@ -1326,13 +1326,13 @@ s32 func_80801A04_chdiggerboss(Actor *actor, s32 msg, s32 arg)
                     func_808085E0_chdiggerboss(actor, arg);
             }
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (game_isReplayMinigame() == 0) {
                 return 0;
             }
             func_80803660_chdiggerboss(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46);
             return 1;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             hag1 = func_80802228_chdiggerboss(actor);
             for (i = 0; i < 4; i++) {
                 func_80805448_chdiggerboss(hag1, i, 0);
@@ -1346,28 +1346,28 @@ s32 func_80801A04_chdiggerboss(Actor *actor, s32 msg, s32 arg)
                 func_80803BE8_chdiggerboss(actor, 0x47, 2);
             }
             return 1;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             _suexpression_entrypoint_7(actor, 1, 0x22);
             return 1;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             _suexpression_entrypoint_8(actor, 1);
             return 1;
-        case 0xA2:
+        case EVENT_A2_GET_TARGET_POINTS:
             if (!actor->unk7C_12 || func_80802288_chdiggerboss(actor) == 0) {
                 return 0;
             }
             func_80802298_chdiggerboss(actor, B_8080A300_chdiggerboss);
             event_setPointer(B_8080A300_chdiggerboss);
             return 1;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80809310_chdiggerboss(actor);
             return 1;
-        case 0x8D:
+        case EVENT_8D_GET_EXPLOSION_CENTER:
             ml_vec3f_copy(vec, actor->position);
             vec[1] += 250.0f;
             event_setVec3(vec);
             return 1;
-        case 0xB5:
+        case EVENT_B5_PLAYER_REMOVED:
             func_80806CA4_chdiggerboss(actor, arg);
             return 1;
         default:
@@ -1403,7 +1403,7 @@ void func_80801DE0_chdiggerboss(Actor* arg0)
 				func_80803660_chdiggerboss(arg0, ASSET_171C_DIALOG_HAG_1_ENTER_CAULDRON_KEEP, 0x144);
 				func_800F82D4(character_getActiveIndex(), 1);
 				func_800F8444(character_getActiveIndex(), arg0->rotation);
-				event_sendToActorsOfType(0x4F1, 7, 0);
+				event_sendToActorsOfType(0x4F1, EVENT_07_ACTIVATE, 0);
 				return;
 			}
 			actor_mark_delete(arg0);
@@ -1640,14 +1640,14 @@ s32 func_808025D4_chdiggerboss(Actor *actor, s32 msg, s32 msg_arg)
     // Matching: taking the address of msg_arg is needed for the match.
     unk_0 = &msg_arg;
     switch (msg) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_808006F8_chdiggerboss(actor, (void *) msg_arg);
             return 1;
-        case 0x9C:
+        case EVENT_9C_ACTOR_PRE_SKELETON:
             func_808007E0_chdiggerboss(actor, (void *) msg_arg);
             return 1;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (msg_arg) {
                 case 3:
                     func_8080815C_chdiggerboss(actor, msg_arg);
@@ -1661,9 +1661,9 @@ s32 func_808025D4_chdiggerboss(Actor *actor, s32 msg, s32 msg_arg)
             }
 
             break;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_808058B0_chdiggerboss(actor, (Unk80132ED0 *) msg_arg);
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             break;
         default:
             return 0;
@@ -3462,7 +3462,7 @@ s32 func_808066A0_chdiggerboss(Actor *actor)
                     unk_4 = data->unk68.unk4;
                 }
                 target = func_80802248_chdiggerboss(actor);
-                event_sendToActor(proj, 0xA, (target << 16) | (u16) unk_4);
+                event_sendToActor(proj, EVENT_0A_TRIGGER, (target << 16) | (u16) unk_4);
                 data->unk64 = NULL;
             }
             if (func_80101DDC(actor)) {
@@ -4096,7 +4096,7 @@ void func_80807B54_chdiggerboss(Actor *actor)
             else {
                 child = _subaddiefind_entrypoint_2(0x131, &iter);
                 while (child) {
-                    event_sendToActor(child, 0x9A, 0);
+                    event_sendToActor(child, EVENT_9A_COASTER_DIE, 0);
                     child = _subaddiefind_entrypoint_3(0x131, &iter);
                 }
                 data->unkA4 = 0;
@@ -4205,7 +4205,7 @@ void func_808080C0_chdiggerboss(Actor* arg0, s32 arg1)
 		case 0:
 			if (sp1C->unkA8 != NULL)
 			{
-				event_sendToActorByMarker(sp1C->unkA8, 0x4F, 0);
+				event_sendToActorByMarker(sp1C->unkA8, EVENT_4F_FINISHED, 0);
 				sp1C->unkA8 = NULL;
 				return;
 			}
@@ -4288,7 +4288,7 @@ void func_80808258_chdiggerboss(Actor *actor)
             if (func_80101E14(actor, 0.33f)) {
                 player = func_80802248_chdiggerboss(actor);
                 event_setFloat(800.0f);
-                event_sendToActor(carried_b, 0xA, (player << 16) | 0xDAC);
+                event_sendToActor(carried_b, EVENT_0A_TRIGGER, (player << 16) | 0xDAC);
                 data->unkD4 = 0;
             }
             if (func_80101DDC(actor)) {
@@ -4398,7 +4398,7 @@ void func_808086E8_chdiggerboss(Actor *boss, Unk80132ED0 *other)
         func_80802878_chdiggerboss(boss, 3, 1);
         func_80803660_chdiggerboss(boss, ASSET_1735_DIALOG_GRUNTY_HAG_1_DROPPED_SPELL, 0x14C);
         func_800F7B9C(func_80802248_chdiggerboss(boss), 0x63);
-        event_sendToActorByMarker(data->unkD4, 0x9B,
+        event_sendToActorByMarker(data->unkD4, EVENT_9B_SPELL_DROPPED,
                       (s32) (boss->position[1] + 200.0f));
         data->unkD4 = 0;
         data->unkCC = 0;

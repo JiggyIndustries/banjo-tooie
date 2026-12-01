@@ -63,7 +63,7 @@ s32 func_8080008C_chbigtopticket(Actor* arg0, s32 arg1, s32 arg2)
             actor_disableCollision(arg0);
             actor_mark_delete(arg0);
             break;
-        case 0x13:
+        case EVENT_13_SET_ITEM_FLAG:
             arg0->unk54s = arg2;
             break;
         default:

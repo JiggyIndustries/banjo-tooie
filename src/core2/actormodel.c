@@ -155,7 +155,7 @@ void actor_setupModel(Actor* arg0)
         func_80104460(arg0);
     }
     arg0->unk70_3 = TRUE;
-    event_sendToActor(arg0, 0x29, (s32)model);
+    event_sendToActor(arg0, EVENT_29_MODEL_LOADED, (s32)model);
 }
 
 // func_8010381C
@@ -192,7 +192,7 @@ void actor_freeModel(Actor* arg0)
         func_80104504(arg0);
     }
     arg0->unk70_3 = FALSE;
-    event_sendToActor(arg0, 0x2A, 0);
+    event_sendToActor(arg0, EVENT_2A_MODEL_UNLOADED, 0);
 }
 
 void func_80103930(Actor* arg0)

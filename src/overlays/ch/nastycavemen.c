@@ -347,7 +347,7 @@ s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             arg0->unk74_29 = TRUE;
             return 3;
 
@@ -467,7 +467,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
     if (1) {
     }
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             actor_getAdditionalMem(actor, 1);
             func_80800968_chnastycavemen();
             if (func_8080000C_chnastycavemen()) {
@@ -484,7 +484,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
             _suexpression_entrypoint_12(expression, 60.0f, 15.0f);
             _suexpression_entrypoint_17(expression, 800);
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             dialog_id = ((s16 *) &msg_arg)[0];
             if (dialog_id == ASSET_17EF_DIALOG_UNGA_BUNGA_STOP_RELIC_THEFT || dialog_id == ASSET_17F0_DIALOG_UNGA_BUNGA_REFUSE_SILLY_SHOES) {
                 func_8080010C_chnastycavemen(actor);
@@ -493,7 +493,7 @@ s32 func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
                 func_80102424(actor, 3);
             }
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             func_800DF3E0();
             modelRender_setAppendageVisibility(5, 2);

@@ -24,7 +24,7 @@ void func_80800000_chminegrill2switches(Actor* arg0, s32 flag, s32 arg2)
 s32 func_80800030_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2, s32 onMsg, s32 offMsg)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             event_sendToActorsOfType(0x4C2, onMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
     }
@@ -38,7 +38,7 @@ void func_80800094_chminegrill2switches(Actor* arg0)
 
 s32 func_808000B8_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2)
 {
-    return func_80800030_chminegrill2switches(arg0, msg, arg2, 0x7A, 0x79);
+    return func_80800030_chminegrill2switches(arg0, msg, arg2, EVENT_7A_MINE_GRILL_SWITCH_1_ON, 0x79);
 }
 
 ActorData* chminegrill2switches_entrypoint_0(void)
@@ -53,7 +53,7 @@ void func_808000EC_chminegrill2switches(Actor* arg0)
 
 s32 func_80800110_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2)
 {
-    return func_80800030_chminegrill2switches(arg0, msg, arg2, 0x7C, 0x7B);
+    return func_80800030_chminegrill2switches(arg0, msg, arg2, EVENT_7C_MINE_GRILL_SWITCH_2_ON, 0x7B);
 }
 
 ActorData* chminegrill2switches_entrypoint_1(void)

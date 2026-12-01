@@ -31,7 +31,7 @@ void func_8080000C_chdiggerbossdoor(Actor* arg0)
         BOSSDOOR_DATA(arg0)->offsetY = -500.0f;
         if (flag_getValue(FLAG_043_CK_HAG_1_DEFEATED)) {
             func_80800370_chdiggerbossdoor(arg0);
-            event_sendToActor(arg0, 7, 0);
+            event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
             func_800F8294(character_getActiveIndex(), arg0->position);
             _capod_entrypoint_21(arg0->unk0, NULL, 0x55, 0x2010);
             arg0->unk6C_0 = 1;
@@ -100,14 +100,14 @@ void func_808002A8_chdiggerbossdoor(Actor* arg0)
 s32 chdiggerbossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (arg0->unk70_10 == 1) {
                 func_80101FDC(arg0, 2);
                 arg0->unk58 = 6.0f;
             }
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800370_chdiggerbossdoor(arg0);
             break;
 

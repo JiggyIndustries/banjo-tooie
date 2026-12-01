@@ -747,7 +747,7 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
     u32 choice;
 
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             actor->unk79_4 = 3;
             switch (((s16 *) &arg)[0]) {
                 case ASSET_13E2_DIALOG_MR_FIT_HIGH_JUMP_WIN:
@@ -822,14 +822,14 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
                     func_80802D38_chfantasyathlete(actor);
             }
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             cam_params[0] = func_80103EF4(actor);
             cam_params[1] = func_80103EAC(actor);
             cam_params[2] = func_80103EAC(actor);
             cam_params[3] = cam_params[0] * 0.25f;
             _gcdialogcamera_entrypoint_3(cam_params, actor->scale);
             return 1;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             dialog_id = arg & 0xFFFF;
             choice = (arg & 0xFFFF0000) >> 16;
             if (_gcdialogcamera_entrypoint_0(dialog_id, choice)) {
@@ -837,7 +837,7 @@ s32 func_808011E4_chfantasyathlete(Actor *actor, s32 msg, s32 arg)
                 return 2;
             }
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             switch (D_80803030_chfantasyathlete[actor->unk70_10].anim_index) {
                 case ASSET_3F9_ANIM_MR_FIT_IDLE:

@@ -126,7 +126,7 @@ void func_808004C8_basub(PlayerState *self)
 
 void basub_entrypoint_1(PlayerState *arg0)
 {
-    func_80800458_basub(arg0, 0x5);
+    func_80800458_basub(arg0, EVENT_05_EXPLODE);
 }
 
 f32 basub_entrypoint_2(PlayerState *self)
@@ -225,7 +225,7 @@ void func_80800834_basub(PlayerState *self)
 
 void basub_entrypoint_9(PlayerState *self)
 {
-    func_80800458_basub(self, 0x2C);
+    func_80800458_basub(self, EVENT_2C_REMOVE);
     sfxsource_freeSfxsourceByIndex(self->sub->unkC);
     self->sub->unkC = 0;
     _bawobble_entrypoint_2(self);

@@ -410,7 +410,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
     args = (s16 *) &arg;
 
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             if (!actor->unk64_20) {
                 spawned = func_80108528(0x1CD, actor->position, 0, &actor);
 
@@ -426,7 +426,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
             }
             return 0;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             code = args[0];
 
             switch (code) {
@@ -535,7 +535,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
                     return 1;
             }
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             code = args[0];
 
             switch (code) {
@@ -623,7 +623,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
                     return 1;
             }
 
-        case 0x0B:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg == 5 && (s32) actor->unk70_10 == 0xB) {
                 func_8080111C_chpotogoldgame(actor);
                 return 4;
@@ -640,7 +640,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
             func_80800434_chpotogoldgame(actor, 5);
             return 4;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (actor->unk70_10 == 4) {
                 actor_queueSpawnCall(actor, 1);
                 actor->unk64_20 = 0;

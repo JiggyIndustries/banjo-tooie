@@ -94,7 +94,7 @@ s32 func_80800184_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
 {
     s32 done;
 
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         done = flag_getValue(FLAG_0EA_MUMBO_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
         func_800BF744(2, !done);
         func_800BF744(1, done);
@@ -157,7 +157,7 @@ void func_8080044C_chstarspinnerctrl(Actor* this, GraphicsBuffers *arg1)
 s32 func_808004CC_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             actor_disableCollision(this);
             this->unk64_20 = TRUE;
             flag_setValueTrue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN);

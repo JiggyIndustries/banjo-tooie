@@ -40,14 +40,14 @@ void func_80800000_chfactorylinkgrill(Actor* arg0)
 s32 func_8080006C_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             flag_setValueTrue(arg0->unk79_4 + FLAG_1C0_GI_FLOOR_2_GRATE_1_BLOWN_OPEN);
             _chskeletonexplode_entrypoint_7(arg0, arg0->position);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800244_chfactorylinkgrill);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 5, D_80800200_chfactorylinkgrill);
             return TRUE;
 
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             actor_mark_delete(arg0);
             return TRUE;
     }
@@ -66,8 +66,8 @@ void func_80800124_chfactorylinkgrill(Actor* arg0)
 
 s32 func_80800150_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        event_sendToActorsOfType(0x3FA, 7, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x3FA, EVENT_07_ACTIVATE, 0);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }

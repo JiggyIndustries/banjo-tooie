@@ -226,7 +226,7 @@ void func_8080062C_chhoneyb(Actor* arg0)
     func_800A1658(activePlayer_getTransformation());
     func_80800058_chhoneyb(arg0);
 
-    event_sendToActorsOfType(0x4B8, 0x23, func_80800B78_chhoneyb());
+    event_sendToActorsOfType(0x4B8, EVENT_23_UNKNOWN, func_80800B78_chhoneyb());
 }
 
 void func_80800680_chhoneyb(Actor* arg0)
@@ -344,16 +344,16 @@ s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80800744_chhoneyb(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
-    case 0x30:
+    case EVENT_30_ACTOR_DIALOG_GET_VALUE:
         return func_80800920_chhoneyb(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
-    case 0x32:
+    case EVENT_32_PLAYER_GOTO_DONE:
         func_800904C8(0x8D);
         arg0->unk74_29 = 1;
         break;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_808010C0_chhoneyb, arg0->scale);
         break;
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         return 3;
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_12(_suexpression_entrypoint_7(arg0, 0, 0x9B), 60.0f, 20.0f);
@@ -367,7 +367,7 @@ s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(arg0, 4);
         }
         break;
-    case 0x57:
+    case EVENT_57_DIALOG_CAMERA_REQUEST:
         return _susubgame_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 1), arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
     default:
         return 0;
@@ -431,17 +431,17 @@ s32 func_80800C78_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
             actor_mark_delete(arg0);
         }
         break;
-    case 0x29:
+    case EVENT_29_MODEL_LOADED:
         func_8010DC50(2);
         break;
-    case 0x2A:
+    case EVENT_2A_MODEL_UNLOADED:
         func_8010DCB4(2);
         break;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         func_8010DD20(arg0, 2, *(ModelBin **)&arg2);
         modelRender_setAppendageVisibility(3, 0);
         break;
-    case 0x23:
+    case EVENT_23_UNKNOWN:
         if (*&arg2 >= (s32)(arg0->unk74_7 - 0x32))
         {
             _subaddiefade_entrypoint_3(arg0);

@@ -86,15 +86,15 @@ s32 func_808002E8_chanemone(Actor* this, s32 msg, s32 arg2) {
     Unkfunc_800E0960_1 *model;
 
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_808005A0_chanemone(this, *(s32*)&arg2);
             return TRUE;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiecustomhits_entrypoint_0(this, _chanemone_entrypoint_1);
             return TRUE;
 
-        case 0x9C:
+        case EVENT_9C_ACTOR_PRE_SKELETON:
             model = func_8010262C(this->unk0, 1);
             if (model) {
                 func_800E0AFC(model, 100, 1.0f, ANEMONE_DATA(this)->unk14, ANEMONE_DATA(this)->unk10, 0.0f);

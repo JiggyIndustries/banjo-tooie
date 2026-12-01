@@ -48,13 +48,13 @@ s32 func_808000B0_chtnthut(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg)
     {
-    case 5:
+    case EVENT_05_EXPLODE:
         ml_vec3f_copy(pos, arg0->position);
         ml_translateAngleDist(pos, arg0->rotation[1], -100.0f);
         pos[1] += 75.0f;
         _chexploder_entrypoint_3(arg0, pos, 0);
         break;
-    case 0x90:
+    case EVENT_90_EXPLODER_CREATED:
         func_80800170_chtnthut(arg0);
         break;
     case EVENT_95_ACTOR_SPAWNED:

@@ -244,8 +244,8 @@ s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data)
     s32 unk_0;
 
     switch (msg) {
-        case 1:
-        case 2:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             result = _sucoaster_eventHandler(actor, msg, msg_data);
             if (!actor->unk78_2) {
                 if (actor->unk64_29) {
@@ -256,10 +256,10 @@ s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data)
                 return 1;
             }
             break;
-        case 0x42:
+        case EVENT_42_COASTER_STATE_REQUEST:
             result = func_808006B4_chhillbilly(actor, ((s16 *) &msg_data)[0], ((u8 *) &msg_data)[2]);
             break;
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             unk_0 = msg_data;
             if (unk_0 == 0 || unk_0 == 4) {
                 func_808009D8_chhillbilly(actor, ASSET_78A_MODEL_HILLBILLY_UNKNOWN, 0);
@@ -267,12 +267,12 @@ s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data)
             }
             result = 1;
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_808009D8_chhillbilly(
                 actor, (actor->unk70_10 == 0x16 || actor->unk70_10 == 0x10) ? ASSET_78A_MODEL_HILLBILLY_UNKNOWN : ASSET_789_MODEL_HILLBILLY, 1);
             result = _sucoaster_eventHandler(actor, msg, msg_data);
             break;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80800B54_chhillbilly);
             return 7;
         default:

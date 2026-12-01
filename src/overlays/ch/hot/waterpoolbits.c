@@ -81,12 +81,12 @@ void func_80800030_chhotwaterpoolbits(Actor* arg0)
 s32 func_80800078_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (!flag_getValue(FLAG_31B_HFP_WATER_COOLED)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B0_DIALOG_HOT_POOL_WATER_TOO_HOT, 0xF, arg0->position, 0);
             } else {
                 event_sendToActorsOfType(0x428, msg, 0);
-                event_sendToActorsOfType(0x439, 0xA, 0x427);
+                event_sendToActorsOfType(0x439, EVENT_0A_TRIGGER, 0x427);
                 func_80103110(arg0, 0);
                 _chswitch_entrypoint_9(arg0);
             }
@@ -110,7 +110,7 @@ void func_80800124_chhotwaterpoolbits(Actor* arg0)
 
 s32 func_808001A8_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0xB && arg2 == 0xD) {
+    if (msg == EVENT_0B_CAMERA_PATH_ENDED && arg2 == 0xD) {
         _capod_entrypoint_14();
         _glcutDll_entrypoint_6(MAP_1A7_JRL_JOLLY_ROGERS_LAGOON, 0x29);
         actor_mark_delete(arg0);
@@ -167,7 +167,7 @@ void func_8080024C_chhotwaterpoolbits(Actor *actor)
 s32 func_808003E0_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (arg2 == 0x3E7) {
                 func_80101FDC(arg0, 2);
                 func_80103110(arg0, 1);

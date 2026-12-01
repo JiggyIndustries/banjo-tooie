@@ -317,21 +317,21 @@ void func_80800B90_choildrill(Actor* arg0)
 s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x54) {
                 func_808009F8_choildrill(arg0, 9);
                 collectable_spawnItem(JIGGY_42_HFP_OIL_DRILL, TYPE_1_JIGGY, arg0->position, 3, NULL);
                 _glcutDll_entrypoint_6(MAP_111_GI_BASEMENT_WASTE_DISPOSAL, 0x85);
             }
             return 3;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg2 == 0x85) {
                 func_808009F8_choildrill(arg0, 6);
                 _capod_entrypoint_13(arg0->unk0, NULL, 8, 0x900);
                 return 1;
             }
             return 0;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             _chjigsawcollect_entrypoint_1(&arg0, JIGGY_42_HFP_OIL_DRILL, 0);
             actor_mark_delete(arg0);
             return 1;
@@ -339,7 +339,7 @@ s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
             actor_queueSpawnCall(arg0, 0);
             collectable_collectItem(JIGGY_42_HFP_OIL_DRILL, TYPE_1_JIGGY);
             return 1;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             func_808009F8_choildrill(arg0, 4);
             return 1;
     }
@@ -414,8 +414,8 @@ s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2)
                 arg0->unk74_30 = 1;
             }
             return 0;
-        case 7:
-            event_sendToActorsOfType(0x484, 0xA, 0);
+        case EVENT_07_ACTIVATE:
+            event_sendToActorsOfType(0x484, EVENT_0A_TRIGGER, 0);
             break;
     }
     return _chswitch_entrypoint_10(arg0, arg1, arg2);

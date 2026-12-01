@@ -11,8 +11,8 @@ ActorData D_808000A0_chlavaentrancebridgeswitch = {835, 911, ASSET_95B_MODEL_IOH
 
 s32 func_80800000_chlavaentrancebridgeswitch(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        event_sendToActorsOfType(0x38E, 0x60, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x38E, EVENT_60_ENTRANCE_BRIDGE_SWITCH_ON, 0);
         _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x10);
         return TRUE;
     }

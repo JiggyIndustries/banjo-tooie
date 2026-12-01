@@ -1241,7 +1241,7 @@ void func_80801CC4_chquiz(Actor *actor)
             break;
         case 2:
             if (func_80101E14(actor, 0.1f)) {
-                event_sendToActorsOfType(0x528, 0x6C, 0);
+                event_sendToActorsOfType(0x528, EVENT_6C_QUIZ_PUNISHMENT_STARTED, 0);
             } else if (func_80101E14(actor, 0.65f)) {
                 func_800BBCB8(QUIZ2_DATA(actor)->unk10, QUIZ2_DATA(actor)->unk10, 1.0f,
                               4, D_8080723C_chquiz);
@@ -1252,7 +1252,7 @@ void func_80801CC4_chquiz(Actor *actor)
                 QUIZ2_DATA(actor)->unkC = func_800E15CC(0, 10.0f, 0.6f);
                 _subaddieaudioloop_entrypoint_2(actor);
             } else if (func_80101DDC(actor)) {
-                event_sendToAllActors(0x88, 0);
+                event_sendToAllActors(EVENT_88_QUIZ_PUNISHMENT_ENDED, 0);
                 func_80102424(actor, 3);
                 if (QUIZ2_DATA(actor)->unkC) {
                     func_800E1720(QUIZ2_DATA(actor)->unkC - 1);
@@ -1461,8 +1461,8 @@ void func_80802664_chquiz(Actor *actor)
             break;
         case 5:
             if (func_80101E14(actor, func_808000E0_chquiz(actor->unk74_7))) {
-                event_sendToActorsOfType(0x529, 0x83, actor->unk74_7);
-                if (event_sendToActorsOfType(0x528, 0x83, actor->unk74_7)) {
+                event_sendToActorsOfType(0x529, EVENT_83_QUIZ_BUZZED, actor->unk74_7);
+                if (event_sendToActorsOfType(0x528, EVENT_83_QUIZ_BUZZED, actor->unk74_7)) {
                     func_80802434_chquiz(actor, 8);
                 } else {
                     func_80802434_chquiz(actor, 7);
@@ -1538,7 +1538,7 @@ void func_808029A4_chquiz(Actor *actor)
 s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0x3D: {
+        case EVENT_3D_SPAWN_QUEUE_CALL: {
             Actor *child;
             s32 removed;
             child = _subaddiefind_entrypoint_11(0x52C, actor->unk74_7);
@@ -1580,43 +1580,43 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
 
             return 1;
         }
-        case 0x99:
+        case EVENT_99_GET_ANIMATIONS:
             event_setPointer(func_808000C4_chquiz(actor->unk74_7));
             return 1;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80802250_chquiz(actor);
             return 1;
 
-        case 0x82:
+        case EVENT_82_QUIZ_BUZZERS_ON:
             func_80802434_chquiz(actor, 3);
             return 1;
 
-        case 0x83:
+        case EVENT_83_QUIZ_BUZZED:
             if (arg != actor->unk74_7) {
                 func_80802434_chquiz(actor, 7);
             }
             return 1;
 
-        case 0x84:
+        case EVENT_84_QUIZ_ANSWER_RIGHT:
             if (arg == actor->unk74_7) {
                 func_80802434_chquiz(actor, 0xB);
             }
             return 1;
 
-        case 0x85:
+        case EVENT_85_QUIZ_ANSWER_WRONG:
             if (arg == actor->unk74_7) {
                 func_80802434_chquiz(actor, 9);
             }
             return 1;
 
-        case 0x86:
+        case EVENT_86_QUIZ_BUZZERS_ON_AGAIN:
             if (actor->unk70_10 != 0xA && actor->unk70_10 != 9) {
                 func_80802434_chquiz(actor, 4);
             }
             return 1;
 
-        case 0x87:
+        case EVENT_87_QUIZ_ROUND_RESULT:
             if (game_isMultiplayer()) {
                 if (arg == actor->unk74_7) {
                     func_80802434_chquiz(actor, 0xE);
@@ -1632,13 +1632,13 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             }
             return 1;
 
-        case 0x88:
+        case EVENT_88_QUIZ_PUNISHMENT_ENDED:
             if (actor->unk70_10 == 0xD) {
                 func_80802434_chquiz(actor, 0xF);
             }
             return 1;
 
-        case 0x89:
+        case EVENT_89_QUIZ_RESTORE_BUZZED:
             if (_suquiz_entrypoint_6() == actor->unk74_7) {
                 func_80802434_chquiz(actor, 6);
                 func_80803368_chquiz(actor->unk74_7, 0);
@@ -1647,23 +1647,23 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             }
             return 1;
 
-        case 0x8A:
+        case EVENT_8A_QUIZ_WON:
             if (arg == actor->unk74_7) {
                 func_80802434_chquiz(actor, 0x10);
             }
             return 1;
 
-        case 0x8B:
+        case EVENT_8B_QUIZ_CONTESTANT_HAPPY:
             if (arg == actor->unk74_7) {
                 func_80802434_chquiz(actor, 2);
             }
             return 1;
 
-        case 0x3B:
+        case EVENT_3B_QUIZ_CONTESTANT_IDLE:
             func_80802434_chquiz(actor, 1);
             return 1;
 
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             if (_suquiz_entrypoint_11(actor->unk74_7)) {
                 return 0;
             }
@@ -1671,13 +1671,13 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             _suquiz_entrypoint_21(actor->unk74_7, 1);
             return 1;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if ((s32) actor->unk74_7 != 2) {
                 _suquiz_entrypoint_21(actor->unk74_7, -1);
             }
             return 1;
 
-        case 0x97: {
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT: {
             f32 vec[3];
 
             ml_vec3f_assign_value(vec, 0.0f, (1.0f / actor->scale) * 400.0f, 0.0f);
@@ -1685,7 +1685,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
             return 1;
         }
 
-        case 0x1F: {
+        case EVENT_1F_ACTOR_PRE_DRAW: {
             s16 *blink_ids;
             s32 i;
             Actor *prop;
@@ -1761,7 +1761,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
 
             return 1;
         }
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             switch (actor->unk74_7) {
                 case 0:
                     _suexpression_entrypoint_7(actor, 1, 0x7D);
@@ -1792,7 +1792,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
                     return 0;
             }
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             switch (actor->unk74_7) {
                 case 0:
                 case 1:
@@ -1888,14 +1888,14 @@ s32 func_80803588_chquiz(Actor *actor, s32 msg, s32 arg)
         f32 anim_progress;
 
         switch (msg) {
-            case 0x95:
+            case EVENT_95_ACTOR_SPAWNED:
                 func_80103140(actor,
                               (u16) func_8080008C_chquiz(actor->unk74_7),
                               actor->unk0->unk16);
                 func_80102FDC(actor, func_808000A8_chquiz(actor->unk74_7));
                 func_80102424(actor, actor->unk70_10);
                 return 1;
-            case 0x99:
+            case EVENT_99_GET_ANIMATIONS:
                 switch (actor->unk74_7) {
                     case 1:
                         event_setPointer(D_8080737C_chquiz);
@@ -1921,7 +1921,7 @@ s32 func_80803588_chquiz(Actor *actor, s32 msg, s32 arg)
                     default:
                         return 0;
                 }
-            case 0x1F:
+            case EVENT_1F_ACTOR_PRE_DRAW:
                 actor_predrawMethod(actor);
                 switch (actor->unk74_7) {
                     case 1:
@@ -2016,7 +2016,7 @@ s32 func_808039D4_chquiz(Actor *actor, s32 msg, s32 arg)
 {
     f32 pos[3];
     switch (msg) {
-        case 0x8C:
+        case EVENT_8C_QUIZ_APPLAUSE:
             if (arg != 2) {
                 ml_vec3f_copy(pos, actor->position);
                 ml_translateAngleDist(pos, actor->rotation[1], 10.0f);
@@ -2034,7 +2034,7 @@ s32 func_808039D4_chquiz(Actor *actor, s32 msg, s32 arg)
             } else
                 func_800C3F48(0x7FFFFD3A);
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_801015D0_raw(actor);
             switch (actor->unk70_10) {
                 case 1:
@@ -2315,7 +2315,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_8080034C_chquiz(actor, 1);
             _suquiz_entrypoint_19(unk_1);
             func_808016F8_chquiz(unk_0, 0, _suquiz_entrypoint_8(unk_1));
-            event_sendToActorsOfType(0x529, 0x82, 0);
+            event_sendToActorsOfType(0x529, EVENT_82_QUIZ_BUZZERS_ON, 0);
             break;
         }
 
@@ -2367,9 +2367,9 @@ void func_80804170_chquiz(Actor *actor, s32 state)
 
         case 14:
             func_8080100C_chquiz(actor, unk_0, 0xA);
-            event_sendToActorsOfType(0x529, 0x85, _suquiz_entrypoint_6());
+            event_sendToActorsOfType(0x529, EVENT_85_QUIZ_ANSWER_WRONG, _suquiz_entrypoint_6());
             _suquiz_entrypoint_19(4);
-            event_sendToActorsOfType(0x529, 0x86, 0);
+            event_sendToActorsOfType(0x529, EVENT_86_QUIZ_BUZZERS_ON_AGAIN, 0);
             func_8080034C_chquiz(actor, 3);
             func_808016F8_chquiz(
                 unk_0,
@@ -2459,9 +2459,9 @@ void func_80804170_chquiz(Actor *actor, s32 state)
         case 25:
             func_80102424(actor, 1);
 
-            event_sendToActorsOfType(0x529, 0x84, _suquiz_entrypoint_6());
+            event_sendToActorsOfType(0x529, EVENT_84_QUIZ_ANSWER_RIGHT, _suquiz_entrypoint_6());
 
-            event_sendToActorsOfType(0x52E, 0x8C, _suquiz_entrypoint_6());
+            event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, _suquiz_entrypoint_6());
 
             func_80801058_chquiz(actor, unk_0, 1.0f, 0,
                                  func_80801544_chquiz(_suquiz_entrypoint_6()), 0);
@@ -2474,7 +2474,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             s32 candidates[3];
             s32 candidate_count;
 
-            event_sendToActorsOfType(0x529, 0x3B, 0);
+            event_sendToActorsOfType(0x529, EVENT_3B_QUIZ_CONTESTANT_IDLE, 0);
             func_8080100C_chquiz(actor, unk_0, 0x12);
             if (_suquiz_entrypoint_4() == 2) {
                 func_80804170_chquiz(actor, 0x1F);
@@ -2514,7 +2514,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 28:
-            event_sendToActorsOfType(0x529, 0x87, actor->unk6C_0);
+            event_sendToActorsOfType(0x529, EVENT_87_QUIZ_ROUND_RESULT, actor->unk6C_0);
             _suquiz_entrypoint_20(actor->unk6C_0);
             break;
 
@@ -2535,7 +2535,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
         case 33:
             _suquiz_entrypoint_18(4);
             _suquiz_entrypoint_2();
-            event_sendToActorsOfType(0x4CD, 7, 0);
+            event_sendToActorsOfType(0x4CD, EVENT_07_ACTIVATE, 0);
 
             func_80801408_chquiz(actor, actor_getAdditionalMem(actor, 0), 0x13, 0x10);
 
@@ -2543,7 +2543,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 34:
-            event_sendToActorsOfType(0x529, 0x8A, 2);
+            event_sendToActorsOfType(0x529, EVENT_8A_QUIZ_WON, 2);
 
             func_80801058_chquiz(actor, unk_0, 1.5f, 0, 9, 1);
 
@@ -2684,7 +2684,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 55:
-            event_sendToActorsOfType(0x529, 0x87, actor->unk6C_0);
+            event_sendToActorsOfType(0x529, EVENT_87_QUIZ_ROUND_RESULT, actor->unk6C_0);
     }
 
     QUIZ_DATA(actor)->unk1C = state;
@@ -2870,7 +2870,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
     arg_halves = (s16 *) &msg_arg;
 
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800F34_chquiz(actor, quiz);
 
             switch (_suquiz_entrypoint_3()) {
@@ -2881,7 +2881,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                             return 1;
                         }
 
-                        event_sendToActorsOfType(0x529, 0x89, 0);
+                        event_sendToActorsOfType(0x529, EVENT_89_QUIZ_RESTORE_BUZZED, 0);
 
                         func_808016F8_chquiz(quiz, 1, _suquiz_entrypoint_8(1));
 
@@ -2927,7 +2927,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             }
             return 1;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             switch (arg_halves[0]) {
                 case ASSET_148B_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_MINGELLA_OUT:
                 case ASSET_148C_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_ROUND_1_END_BANJO_OUT:
@@ -2951,7 +2951,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             }
             return 0;
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             switch (arg_halves[1]) {
                 case 1:
                     func_80804170_chquiz(actor, 0x1E);
@@ -2978,44 +2978,44 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                     return 1;
 
                 case 7:
-                    event_sendToActorsOfType(0x52E, 0x8C, 1);
-                    event_sendToActorsOfType(0x529, 0x8B, 0);
+                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 1);
+                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 0);
                     return 1;
 
                 case 8:
-                    event_sendToActorsOfType(0x52E, 0x8C, 2);
-                    event_sendToActorsOfType(0x529, 0x8B, 2);
+                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 2);
+                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 2);
                     return 1;
 
                 case 9:
-                    event_sendToActorsOfType(0x52E, 0x8C, 1);
-                    event_sendToActorsOfType(0x529, 0x8B, 1);
+                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 1);
+                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 1);
                     return 1;
 
                 case 10:
-                    event_sendToActorsOfType(0x52E, 0x8C, 3);
-                    event_sendToActorsOfType(0x529, 0x8B, 3);
+                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 3);
+                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 3);
                     return 1;
 
                 case 11:
-                    event_sendToActorsOfType(0x52E, 0x8C, 4);
-                    event_sendToActorsOfType(0x529, 0x8B, 4);
+                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 4);
+                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 4);
                     return 1;
 
                 case 12:
-                    event_sendToActorsOfType(0x52E, 0x8C, 5);
-                    event_sendToActorsOfType(0x529, 0x8B, 5);
+                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 5);
+                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 5);
                     return 1;
 
                 case 13:
-                    event_sendToActorsOfType(0x52E, 0x8C, 6);
-                    event_sendToActorsOfType(0x529, 0x8B, 6);
+                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 6);
+                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 6);
                     return 1;
             }
 
             return 0;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (arg_halves[0]) {
                 case ASSET_1461_DIALOG_GRUNTY_TOWER_OF_TRAGEDY_RULES:
                     func_80801470_chquiz(actor, quiz);
@@ -3289,7 +3289,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             }
             return 1;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             func_80801470_chquiz(actor, quiz);
 
             if (msg_arg == 0x13) {
@@ -3300,11 +3300,11 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 
             return 4;
 
-        case 0x20:
+        case EVENT_20_OPTION_MENU_CALLBACK:
             func_808005C0_chquiz(actor, arg_halves[0], arg_halves[1]);
             return 1;
 
-        case 0x83:
+        case EVENT_83_QUIZ_BUZZED:
             if (QUIZ_DATA(actor)->unk1C == 0xD ||
                 QUIZ_DATA(actor)->unk1C == 0xE) {
                 func_80804170_chquiz(actor,
@@ -3314,7 +3314,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 
             return 0;
 
-        case 0x88:
+        case EVENT_88_QUIZ_PUNISHMENT_ENDED:
             if (game_isReplayMinigame() && (actor->unk6C_0 == 2)) {
                 func_80804170_chquiz(actor, 0x2D);
                 return 1;
@@ -3337,7 +3337,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
             }
             return 1;
 
-        case 0x6C:
+        case EVENT_6C_QUIZ_PUNISHMENT_STARTED:
             if (!game_isMultiplayer() && flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE)) {
                 func_80801058_chquiz(actor, quiz, 0.5f, 0,
                                      func_80801544_chquiz(actor->unk6C_0), 1);
@@ -3345,7 +3345,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 
             return 1;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
 
             switch (D_80807524_chquiz[actor->unk70_10].anim_index) {
@@ -3363,15 +3363,15 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
 
             return 1;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             _suexpression_entrypoint_7(actor, 1, 0x4D);
             return 1;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             _suexpression_entrypoint_8(actor, 1);
             return 1;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             func_800F82D4(character_getActiveIndex(), 2);
             return 1;
     }

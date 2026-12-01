@@ -80,10 +80,10 @@ s32 func_8080019C_chsignpost(Actor* arg0, s32 arg1, s32 arg2) {
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80800230_chsignpost(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
-    case 0x2F:
+    case EVENT_2F_ACTOR_DIALOG_EVENT:
         func_80800264_chsignpost(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_80800328_chsignpost, arg0->scale);
         break;
     default:

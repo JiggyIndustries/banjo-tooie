@@ -45,7 +45,7 @@ void func_808000DC_chplatuegrill(Actor* arg0)
         case 3:
             if (func_80101DDC(arg0)) {
                 func_80102424(arg0, 2);
-                event_sendToActorsOfType(0x518, 7, 0);
+                event_sendToActorsOfType(0x518, EVENT_07_ACTIVATE, 0);
             }
             break;
 
@@ -57,7 +57,7 @@ void func_808000DC_chplatuegrill(Actor* arg0)
 
 s32 func_80800148_chplatuegrill(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         if (arg0->unk70_10 == 1) {
             func_80103110(arg0, 1);
             func_80102424(arg0, 3);

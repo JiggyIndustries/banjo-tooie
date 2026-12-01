@@ -73,10 +73,10 @@ s32 func_80800188_chdiggerbossshell(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         func_808001EC_chdiggerbossshell(arg0);
         break;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         actor_mark_delete(func_80800330_chdiggerbossshell(arg0));
         break;
     default:
@@ -162,7 +162,7 @@ s32 func_808004C8_chdiggerbossshell(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         func_80800504_chdiggerbossshell(arg0);
         break;
     default:

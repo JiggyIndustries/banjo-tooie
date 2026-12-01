@@ -84,14 +84,14 @@ s32 cheggproximity_eventHandler(Actor *actor, s32 msg, s32 param_2)
     EggMem *base;
     base = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             actor_mark_delete(actor);
             return 1;
-        case 0x45:
-        case 0x78:
+        case EVENT_45_MINIGAME_CLEAR:
+        case EVENT_78_MULTIPLAYER_GAME_OVER:
             ((EggProximityMem2 *) actor_getAdditionalMem(actor, 1))->flag = 1;
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800718_cheggproximity(actor, 6);
             base->hit = 1;
             break;
@@ -179,7 +179,7 @@ void cheggproximity_update(Actor *actor)
     if (base->hit && !base->unk39_6) {
         prox = actor_getAdditionalMem(actor, 1);
         if (prox->unkA8)
-            event_sendToActorsOfType(0x2C4, 0x74, (s32) actor->unk0);
+            event_sendToActorsOfType(0x2C4, EVENT_74_PROXIMITY_EGG_REMOVED, (s32) actor->unk0);
         if (actor->unk70_10 == 6)
             _chbaddiesetup_entrypoint_1((void (*)()) _cheggproximity_entrypoint_2, (s32) actor->unk0);
         else
@@ -281,7 +281,7 @@ void func_80800718_cheggproximity(Actor *actor, s32 new_state)
             prox->unkA8 =1;
             _suegg_entrypoint_23(actor);
             base->timer = 1.0f;
-            event_sendToActorsOfType(0x2C4, 0x73, (s32) actor->unk0);
+            event_sendToActorsOfType(0x2C4, EVENT_73_PROXIMITY_EGG_PLACED, (s32) actor->unk0);
             break;
         case 4:
             base->timer = 3.5f;
@@ -392,7 +392,7 @@ s32 func_80800BF4_cheggproximity(Actor *actor)
     player = prox->best;
     if (player >= 0 && prox->state[player] == 2) {
         if (((EggProximityMem2 *) actor_getAdditionalMem(actor, 1))->unkA8) {
-            event_sendToActorsOfType(0x2C4, 0x74, (s32) actor->unk0);
+            event_sendToActorsOfType(0x2C4, EVENT_74_PROXIMITY_EGG_REMOVED, (s32) actor->unk0);
         }
         func_800F7664(player, ITEM_45_PROXIMITY_EGGS, 1);
         _sueggmisc_entrypoint_2(actor->position, 6);

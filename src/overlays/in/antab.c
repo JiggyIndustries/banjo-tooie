@@ -1368,7 +1368,7 @@ void inantab_entrypoint_1(Unk80132ED0 *actor_ref, s32 unk_0, s32 min_value, s32 
 
 void inantab_entrypoint_2(Unk80132ED0 *arg0,s32 arg1)
 {
-    event_sendToActorByMarker(arg0,0x5A,arg1);
+    event_sendToActorByMarker(arg0,EVENT_5A_FOOTSTEP,arg1);
 }
 
 void inantab_entrypoint_3(s32 param_0, s32 preset, s32 param_2)

@@ -363,6 +363,6 @@ void sucoasterhit_entrypoint_2(Actor *actor)
         func_800E1610(0, 12.0f, 0.85f, actor->position);
         func_80018820(0, 1.5f, 0.4f);
         _subaddiejoy_entrypoint_10(actor, 1.5f, 0.6f);
-        event_sendToActor(actor, 0xB6, 0);
+        event_sendToActor(actor, EVENT_B6_STOMP, 0);
     }
 }

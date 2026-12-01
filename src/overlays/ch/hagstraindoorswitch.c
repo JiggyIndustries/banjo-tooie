@@ -10,8 +10,8 @@ ActorData D_80800080_chhagstraindoorswitch = {835, 909, ASSET_86D_MODEL_CHUFFY_S
 
 s32 func_80800000_chhagstraindoorswitch(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        event_sendToActorsOfType(0x38C, 7, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x38C, EVENT_07_ACTIVATE, 0);
         return TRUE;
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);

@@ -33,11 +33,11 @@ void func_80800018_chicestationbits(Actor* arg0)
 s32 func_80800050_chicestationbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             _glcutDll_entrypoint_6(MAP_12A_HFP_ICE_TRAIN_STATION, 0x48);
             break;
 
-        case 0x91:
+        case EVENT_91_ACTOR_STOOD_ON:
             if (!func_800F6B94(character_getActiveIndex())) {
                 return FALSE;
             }
@@ -76,12 +76,12 @@ s32 func_808001E0_chicestationbits(Actor* arg0, s32 msg, s32 arg2)
     s32 sfx;
 
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             sfx = (arg0->unk74_7 == 0x32) ? ASSET_872_MODEL_HFP_ICE_TRAIN_STATION_DOOR_1 : ASSET_873_MODEL_HFP_ICE_TRAIN_STATION_DOOR_2;
             func_80103140(arg0, (u16)sfx, arg0->unk0->unk16);
             break;
 
-        case 0x9D:
+        case EVENT_9D_DOOR_OPENED:
             actor_mark_delete(arg0);
             break;
     }

@@ -129,7 +129,7 @@ s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
     Actor* spawned;
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 1) {
                 _capod_entrypoint_14();
                 _capod_entrypoint_13(arg0->unk0, NULL, 0xA, 0x2910);
@@ -138,7 +138,7 @@ s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg2 == 0x20) {
                 func_80102424(arg0, 2);
                 func_80101EE4(arg0, 0.2159091f);
@@ -148,7 +148,7 @@ s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
             }
             return FALSE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             data = actor_getAdditionalMem(arg0, 0);
             spawned = func_80108528(0x210, data->unk4.position, data->unk4.rotation, &arg0);
             spawned->unk74_7 = data->unk4.type;
@@ -227,7 +227,7 @@ void func_808006C4_chbouncycastle(Actor* arg0)
 
 s32 func_80800774_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x49) {
+    if (msg == EVENT_49_MAP_LOADED) {
         if (_glcutDll_entrypoint_19(0x22)) {
             _capod_entrypoint_13(arg0->unk0, NULL, 0xF, 0x2910);
             func_80101FDC(arg0, 2);
@@ -253,7 +253,7 @@ s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
     s32 state;
     s32 id;
 
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         state = (arg0->unk6C_9 == 0x3C7) ? 1 : 0xB;
         id = (arg0->unk6C_9 == 0x3C7) ? 2 : 1;
         if (func_8010D278() == state) {

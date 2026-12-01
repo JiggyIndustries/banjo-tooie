@@ -28,13 +28,13 @@ s32 func_80800034_chtntminecelldoor(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg)
     {
-    case 5:
+    case EVENT_05_EXPLODE:
         ml_vec3f_copy(pos, arg0->position);
         ml_translateAngleDist(pos, arg0->rotation[1], 100.0f);
         pos[1] += 25.0f;
         _chexploder_entrypoint_3(arg0, pos, 0x28);
         break;
-    case 0x90:
+    case EVENT_90_EXPLODER_CREATED:
         func_808000F4_chtntminecelldoor(arg0);
         break;
     case EVENT_95_ACTOR_SPAWNED:

@@ -187,11 +187,11 @@ s32 func_808003B4_cheggclockwork(Actor* arg0, s32 arg1, s32 arg2)
     temp_v0 = (EggMem*)actor_getAdditionalMem(arg0, 0U);
     switch (arg1)
     {
-    case 0x5:
+    case EVENT_05_EXPLODE:
         func_808002DC_cheggclockwork(arg0, 2);
         break;
 
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         if (arg2 == 1)
         {
             if (!temp_v0->unk39_3)
@@ -202,11 +202,11 @@ s32 func_808003B4_cheggclockwork(Actor* arg0, s32 arg1, s32 arg2)
         func_808002DC_cheggclockwork(arg0, arg2);
         break;
 
-    case 0x2C:
+    case EVENT_2C_REMOVE:
         func_808002DC_cheggclockwork(arg0, 3);
         break;
 
-    case 0x9F:
+    case EVENT_9F_PLAYER_DIED:
         func_808002DC_cheggclockwork(arg0, 3);
         break;
 

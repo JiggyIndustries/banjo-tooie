@@ -12,7 +12,7 @@ ActorData D_80800080_chlavacolumnswitch = {835, 638, ASSET_8D6_MODEL_HFP_LAVA_SI
 // func_80800000_chlavacolumnswitch
 s32 chlavacolumnswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         _glcutDll_entrypoint_6(MAP_127_HFP_LAVA_SIDE, 0x4E);
         return TRUE;
     }

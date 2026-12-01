@@ -19,14 +19,14 @@ void func_80800000_chlavaentrancebridge(Actor* arg0)
 s32 chlavaentrancebridge_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (flag_getValue(FLAG_391_IOH_HFP_BRIDGE_EXTENDED)) {
                 func_80101FDC(arg0, 4);
                 return TRUE;
             }
             break;
 
-        case 0x60:
+        case EVENT_60_ENTRANCE_BRIDGE_SWITCH_ON:
             func_80101FDC(arg0, 2);
             return TRUE;
 

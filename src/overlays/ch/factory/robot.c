@@ -267,16 +267,16 @@ s32 func_80800360_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         actorList_getFromMarker(arg0->unk3C)->unk3C = NULL;
         func_808005D4_chfactoryrobot(arg0);
         func_80107070(arg0, 3);
         break;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         func_80800424_chfactoryrobot(arg0, (ModelBin*)arg2);
 
         break;
-    case 0x8F:
+    case EVENT_8F_RESPAWN_STATE:
         //Ugly
         if (*((s32*)&arg2) == 0)
         {
@@ -542,10 +542,10 @@ s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
     temp_v0 = actor_getAdditionalMem(arg0, 0U);
     switch (arg1)
     {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80801160_chfactoryrobot(arg0, 7);
             break;
-        case 0x2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (_subaddieDll_entrypoint_3(arg0) == 0)
             {
                 func_80107070(arg0, 1);
@@ -557,7 +557,7 @@ s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
 
             temp_v0->unk18 = arg0->unk64_29;
             break;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             temp_v0_2 = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(temp_v0_2, 3, 0);
             _chexploder_entrypoint_13(temp_v0_2, 0xAU);
@@ -566,15 +566,15 @@ s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
                 actor_mark_delete(arg0);
             }
             break;
-        case 0x93:
+        case EVENT_93_MAP_UNLOAD:
             func_80802470_chfactoryrobot(arg0, 0);
             break;
         case EVENT_95_ACTOR_SPAWNED:
             func_8080183C_chfactoryrobot(arg0);
             break;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             return func_80801C50_chfactoryrobot(arg0);
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             if (arg2 == 0)
             {
                 actor_enableCollision(arg0);
@@ -1115,7 +1115,7 @@ s32 func_80802240_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             //Get Robot
             temp_v0 = func_80108528(0x3BE, arg0->position, 0, &arg0);
             if (temp_v0 != NULL)
@@ -1126,19 +1126,19 @@ s32 func_80802240_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             _capod_entrypoint_14();
             break;
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_808021D4_chfactoryrobot(arg0, *(s32*)&arg2);
             break;
         case EVENT_95_ACTOR_SPAWNED:
             func_808025D4_chfactoryrobot(arg0);
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             ((FactoryRobotTubeData*)arg0->actorData)->unk10 = func_800E8B74(0U);
             func_800E8DB0(((FactoryRobotTubeData*)arg0->actorData)->unk10, 6);
             func_800E8D28(((FactoryRobotTubeData*)arg0->actorData)->unk10, 1.2f);
             func_800E8D5C(((FactoryRobotTubeData*)arg0->actorData)->unk10, D_80802AF4_chfactoryrobot, 3U);
             break;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             temp_a0 = ((FactoryRobotTubeData*)arg0->actorData)->unk10;
             if (temp_a0 != 0)
             {

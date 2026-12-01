@@ -121,15 +121,15 @@ void func_80800054_chcrystalbaddie(Actor* arg0)
 s32 func_808002E0_chcrystalbaddie(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_8080052C_chcrystalbaddie(arg0);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_808004D4_chcrystalbaddie(arg0, *(Unk80132ED0**)&arg2);
             break;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!_subaddieDll_entrypoint_3(arg0)) {
                 func_80107070(arg0, 1);
             }

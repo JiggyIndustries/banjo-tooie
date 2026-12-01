@@ -81,14 +81,14 @@ s32 chfactorytrashbelt_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
             data->unk4[j] = 0;
         }
         break;
-    case 0x29:
+    case EVENT_29_MODEL_LOADED:
         temp = *(s32*)&arg2;
         for (i = 0; i < 7; i++)
         {
             data->unk4[i] = func_80100D24((ModelBin *) temp, arg0->unk0->unk14, 1, 1, arg0->unk0->unk16, 0);
         }
         return 1;
-    case 0x2A:
+    case EVENT_2A_MODEL_UNLOADED:
         for (j = 0; j < 7; j++)
         {
             if (data->unk4[j] != 0)
@@ -98,7 +98,7 @@ s32 chfactorytrashbelt_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
             }
         }
         return 1;
-    case 0x1F:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         model = data->unk4[data->unk0];
         modelRender_setVertexList(func_80100A74(model, 0));
         func_800DF660(2, -2, NULL, arg0->alpha);

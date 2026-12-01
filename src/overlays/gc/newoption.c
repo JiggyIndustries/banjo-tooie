@@ -1311,7 +1311,7 @@ void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32
         packed.local_0.local_0 = param_2;
         packed.local_0.local_1 = param_3;
         event_setPointer(param_1);
-        event_sendToActorByMarker(param_0, 0x20, packed.local_1);
+        event_sendToActorByMarker(param_0, EVENT_20_OPTION_MENU_CALLBACK, packed.local_1);
     }
 
 void gcnewoption_entrypoint_36(NewOptionMenu* arg0) {

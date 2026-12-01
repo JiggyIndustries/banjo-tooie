@@ -456,19 +456,19 @@ void actorCollision_sendTouched(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 // func_80109F40
 void actorCollision_sendHit(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    event_sendToActorByMarker(arg0, 0x3F, *(s32 *) &arg1);
+    event_sendToActorByMarker(arg0, EVENT_3F_ACTOR_HIT, *(s32 *) &arg1);
 }
 
 // func_80109F68
 void actorCollision_sendKilled(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    event_sendToActorByMarker(arg0, 0x40, *(s32 *) &arg1);
+    event_sendToActorByMarker(arg0, EVENT_40_ACTOR_KILLED, *(s32 *) &arg1);
 }
 
 // func_80109F90
 s32 actorCollision_sendHitCheck(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
 {
-    return event_sendToActorByMarker(arg0, 0x41, *(s32 *) &arg1);
+    return event_sendToActorByMarker(arg0, EVENT_41_ACTOR_HIT_CHECK, *(s32 *) &arg1);
 }
 
 void func_80109FB8(Unk80132ED0* arg0, Unk80132ED0* arg1)
@@ -536,7 +536,7 @@ Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, s32 kind
                 continue;
             if (actor->unk64_17 || (actor->unk64_0 & mask))
                 continue;
-            count = event_sendToActor(actor, 0xA2, 0);
+            count = event_sendToActor(actor, EVENT_A2_GET_TARGET_POINTS, 0);
             if (count > 0) {
                 point = (f32 *) event_getPointer();
             } else {
@@ -568,7 +568,7 @@ void func_8010A2FC(Actor* arg0, f32* arg1, f32* arg2)
     f32 pos[3];
     f32 d;
 
-    n = event_sendToActor(arg0, 0xA2, 0);
+    n = event_sendToActor(arg0, EVENT_A2_GET_TARGET_POINTS, 0);
     if (n > 0)
     {
         pts = event_getPointer();

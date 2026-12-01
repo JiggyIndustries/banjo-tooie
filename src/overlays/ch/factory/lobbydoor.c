@@ -44,9 +44,9 @@ void func_808000D0_chfactorylobbydoor(Actor* arg0)
 s32 chfactorylobbydoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             if (*(s16*)&arg2 == ASSET_1370_DIALOG_MR_TANNOY_CLINKERS_CAVERN_INTRO) {
-                event_sendToActor(arg0, 7, 0);
+                event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
             }
             return TRUE;
     }

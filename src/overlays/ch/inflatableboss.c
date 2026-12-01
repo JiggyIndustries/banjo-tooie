@@ -462,12 +462,12 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
     boss = actor_getAdditionalMem(actor, 0);
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (arg) {
                 case 0x14:
                     func_80800F84_chinflatableboss(actor, 0x11);
                     func_80802A00_chinflatableboss(actor, 0x31, 0x10);
-                    event_sendToActorsOfType(0x46E, 7, 0);
+                    event_sendToActorsOfType(0x46E, EVENT_07_ACTIVATE, 0);
                     return 4;
                 case 0x31:
                     boss->unk49D = 0;
@@ -500,13 +500,13 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                     func_80802A00_chinflatableboss(actor, 0xA, 0x10);
                     return 4;
             }
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801958_chinflatableboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_80801AD8_chinflatableboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (arg) {
                 case 0:
                     func_80801DE0_chinflatableboss(actor);
@@ -521,7 +521,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                     func_80801F4C_chinflatableboss(actor);
             }
             break;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             if (boss->unk498 == 2) {
                 boss->unk498 = 3;
                 boss->unk49A = 0;
@@ -530,22 +530,22 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                 func_800F4A58(character_getActiveIndex(), boss->unk48[1], 300.0f);
                 func_80802A00_chinflatableboss(actor, 0x19, 0x20);
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_10CC_DIALOG_BANJO_WW_BIG_TOP_SEAT, 0x44, actor->position, 0x3A);
-                event_sendToActorsOfType(0x46E, 8, 0);
+                event_sendToActorsOfType(0x46E, EVENT_08_DEACTIVATE, 0);
                 return 1;
             }
             boss->unk499 = 1;
             func_800F8300(character_getActiveIndex(), 2, actor->position);
             break;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_808010BC_chinflatableboss(actor, *(s32 *) &arg);
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80801164_chinflatableboss(actor, *(s32 *) &arg);
             break;
-        case 6:
+        case EVENT_06_GET_POSITION:
             event_setVec3(boss->unk1C);
             break;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             player = character_getActiveIndex();
             actor->unk64_16 = 1;
             boss->unk498 = 2;
@@ -555,26 +555,26 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
             func_800F4A58(player, boss->unk48[0], 300.0f);
             func_80802A00_chinflatableboss(actor, 0x2F, 0x20);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (boss->unk496) {
                 boss->unk496 = 0;
                 func_800FDC28(1);
             }
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return 0;
             }
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0x3A);
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
             func_80800F84_chinflatableboss(actor, 5);
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80801418_chinflatableboss(actor, *(ModelBin **) &arg);
             break;
-        case 0xA2:
+        case EVENT_A2_GET_TARGET_POINTS:
             count = 0;
             if (!actor->unk7C_12) {
                 return 0;

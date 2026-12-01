@@ -55,14 +55,14 @@ s32 func_8080003C_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
 
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         ml_vec3f_copy(pos, arg0->position);
         ml_translateAngleDist(pos, arg0->rotation[1], -150.0f);
         pos[1] -= 50.0f;
         _chexploder_entrypoint_3(arg0, pos, 0xC);
         return TRUE;
     }
-    if (msg == 0x90) {
+    if (msg == EVENT_90_EXPLODER_CREATED) {
         func_808000D4_chfactoryroofbits(arg0);
         return TRUE;
     }
@@ -153,7 +153,7 @@ s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     Emitter *temp;
     Unk80132ED0* marker;
 
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         marker = *(Unk80132ED0**)&arg2;
         if (marker->unk18_16) {
             if (actorList_getFromMarker(marker)->unk6C_9 == 0x15D) {
@@ -213,12 +213,12 @@ void func_808006E8_chfactoryroofbits(Actor *arg0)
 s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             { f32 pos[3] = {-2.26e+03f, 5.5e+03f, -1139.0f};
             func_80108528(0x3F3, pos, 0x10E, &arg0);
             break; }
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (_subaddiefind_entrypoint_2(0x3F3, 0) == NULL) {
                 actor_queueSpawnCall(arg0, 0);
             }
@@ -249,7 +249,7 @@ void func_808007B8_chfactoryroofbits(Actor *arg0)
 
 s32 func_808007E4_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         _glcutDll_entrypoint_6(MAP_102_GI_TRAIN_STATION, 0x44);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
@@ -269,10 +269,10 @@ void func_80800840_chfactoryroofbits(Actor* arg0)
 
 s32 func_80800890_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x49) {
+    if (msg == EVENT_49_MAP_LOADED) {
         if (arg2 == 0x86) {
             _capod_entrypoint_13(arg0->unk0, NULL, 0x12, 0x910);
-            return _chdoor_eventHandler(arg0, 7, 0);
+            return _chdoor_eventHandler(arg0, EVENT_07_ACTIVATE, 0);
         }
         return FALSE;
     }

@@ -163,7 +163,7 @@ void func_80800204_chklungophial(Actor *actor)
 
 s32 func_8080038C_chklungophial(Actor *actor, s32 msg, s32 unused)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         func_808003C8_chklungophial(actor, 0);
     } else {
         return 0;
@@ -298,7 +298,7 @@ void func_80800828_chklungophial(Actor *actor)
 
 s32 func_80800980_chklungophial(Actor *actor, s32 msg, s32 unused)
 {
-    if (msg == 0x4f) {
+    if (msg == EVENT_4F_FINISHED) {
         func_80101FDC(actor, 2);
     } else {
         return 0;

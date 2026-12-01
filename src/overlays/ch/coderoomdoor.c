@@ -21,13 +21,13 @@ s32 func_8080000C_chcoderoomdoor(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             ml_vec3f_copy(pos, arg0->position);
             ml_translateAngleDist(pos, arg0->rotation[1], -100.0f);
             _chexploder_entrypoint_3(arg0, pos, 0xF);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_800BABB8(0, arg0->position, arg0->position, 1.0f, D_80800128_chcoderoomdoor);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800170_chcoderoomdoor);
             flag_setValueTrue(FLAG_366_MT_CODE_CHAMBER_DOOR_BROKEN);

@@ -51,10 +51,10 @@ void func_80800150_chsmalltrexdoor(Actor* arg0)
         yaw = func_800F1DF4(arg0->position, sp2C);
         if (ml_vec3f_distance(sp2C, arg0->position) < 400.0f) {
             if (func_800F2094(arg0->rotation[1] - 90.0f, yaw) > 30.0f) {
-                event_sendToActor(arg0, 8, 0);
+                event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
             }
         } else {
-            event_sendToActor(arg0, 8, 0);
+            event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
         }
     }
     _chdoor_update(arg0);
@@ -62,10 +62,10 @@ void func_80800150_chsmalltrexdoor(Actor* arg0)
 
 s32 func_80800244_chsmalltrexdoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x1D || msg == 0x1E) {
+    if (msg == EVENT_1D_T_REX_SHORT_ROAR || msg == EVENT_1E_T_REX_LONG_ROAR) {
         if (func_800F52B8(character_getActiveIndex(), arg0->unk0) == 0x18) {
             SMALLTREXDOOR_DATA(arg0)->timer = 4.0f;
-            return _chdoor_eventHandler(arg0, 7, 0);
+            return _chdoor_eventHandler(arg0, EVENT_07_ACTIVATE, 0);
         }
     }
     return _chdoor_eventHandler(arg0, msg, arg2);

@@ -86,8 +86,8 @@ s32 func_80800240_chiciclebits(Actor* arg0, s32 msg, s32 arg2)
     s32 podless;
 
     switch (msg) {
-        case 0x40:
-            podless = !event_sendToActorsOfType(0x41C, 0x43, 0);
+        case EVENT_40_ACTOR_KILLED:
+            podless = !event_sendToActorsOfType(0x41C, EVENT_43_ICICLE_ALREADY_BROKEN, 0);
             _subaddieaudioquick_entrypoint_2(arg0, NULL, D_808004B8_chiciclebits);
             _subaddieaudioquick_entrypoint_2(arg0, NULL, D_808004C8_chiciclebits);
             actor_disableCollision(arg0);
@@ -100,7 +100,7 @@ s32 func_80800240_chiciclebits(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x43:
+        case EVENT_43_ICICLE_ALREADY_BROKEN:
             if (arg0->unk70_10 == 1) {
                 return FALSE;
             }

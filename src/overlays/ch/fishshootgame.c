@@ -647,22 +647,22 @@ s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
     Unk80132ED0 *local_3;
     data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_8080000C_chfishshootgame(actor);
             if (_glcutDll_entrypoint_20())
                 func_80102424(actor, 8);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             if (arg) {
                 if (arg == 1)
                     func_80800AF0_chfishshootgame(actor);
             } else
                 func_80800B30_chfishshootgame(actor);
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080076C_chfishshootgame(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (arg == 0) {
                 local_2 = actor_getAdditionalMem(actor, 0);
                 local_3 = collectable_getMarkerForJiggy(JIGGY_21_JRL_CHRIS_P_BACON, TYPE_1_JIGGY);
@@ -679,17 +679,17 @@ s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
             func_80800A90_chfishshootgame(actor, local_1);
             _capod_entrypoint_19(local_1);
             return 3;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (!arg) {
                 _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_FF0_DIALOG_CHRIS_P_BACON_LEAVE, 0xE, actor->position, 0x63);
                 return 4;
             }
             return 3;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808018B0_chfishshootgame, actor->scale);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(actor, &data->unkB0, arg & 0xFFFF,
                                            (arg & 0xFFFF0000) >> 16);
         default:
@@ -811,7 +811,7 @@ void func_808015DC_chfishshootgame(Actor *param_0)
 
 s32 func_80801768_chfishshootgame(Actor *this, s32 param_1, s32 param_2)
 {
-    if (param_1 == 0x40) {
+    if (param_1 == EVENT_40_ACTOR_KILLED) {
         func_80801424_chfishshootgame(this, 4);
         return 1;
     } else {

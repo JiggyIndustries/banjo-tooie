@@ -92,20 +92,20 @@ void func_80800014_chkingjinjobits(Actor* arg0)
 s32 func_8080029C_chkingjinjobits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800354_chkingjinjobits(arg0);
             break;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800744_chkingjinjobits(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             arg0->unk64_20 = TRUE;
             func_800F82D4(character_getActiveIndex(), 1);
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (map_getCurrent() == MAP_14F_IOH_WOODED_HOLLOW) {
                 actor_mark_delete(arg0);
             }

@@ -91,7 +91,7 @@ void func_80800118_chsecreteggs(Actor* arg0)
             {
                 flag_setValueTrue(FLAG_3E7_SNS_YELLOW_EGG_HATCHED);
 
-                event_sendToActorsOfType(0x514, 0x18, arg0->unk7A_5 ? 1 : 0);
+                event_sendToActorsOfType(0x514, EVENT_18_HATCH, arg0->unk7A_5 ? 1 : 0);
             }
             _subaddiefade_entrypoint_3(arg0);
         }
@@ -110,13 +110,13 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-        case 0x18:
+        case EVENT_18_HATCH:
             if (arg0->unk70_10 != 2)
             {
                 func_80102424(arg0, 2);
             }
             return 1;
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             switch (D_80800490_chsecreteggs[arg0->unk70_10].anim_index)
             {

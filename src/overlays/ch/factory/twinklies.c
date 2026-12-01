@@ -276,16 +276,16 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800748_chfactorytwinklies(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_808009EC_chfactorytwinklies(actor, ((s16 *) &arg)[0],
                                                     ((s16 *) &arg)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800A84_chfactorytwinklies(actor, arg);
             return 1;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg == 0x15) {
                 func_800F82D4(character_getActiveIndex(), 0);
                 func_80101FDC(actor, 7);
@@ -293,7 +293,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
                 return 4;
             }
             return 3;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (_susubgame_entrypoint_10(actor, 1, 800, FLAG_1C8_DIALOG_GI_TWINKLIES_PACKING_INSTRUCTIONS)) {
                 _susubgame_entrypoint_6(actor, &state->unkAC, 0, 0x20, 0);
                 _chintrotext_entrypoint_2(1);
@@ -304,10 +304,10 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, actor->position, 0xA3);
             func_800F82D4(character_getActiveIndex(), 2);
             return 1;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(actor, &state->unkAC, arg & 0xFFFF,
                                            (arg & 0xFFFF0000) >> 16);
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             _chmrtannoy_entrypoint_0();
             _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? ASSET_1385_DIALOG_MR_TANNOY_TWINKLIES_PACKING_REPLAY_INTRO : ASSET_1344_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INTRO, 0x46,
                                           actor->position, 0xA3);
@@ -576,15 +576,15 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
 s32 func_8080105C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
 {
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801108_chfactorytwinklies(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80801174_chfactorytwinklies(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800A84_chfactorytwinklies(actor, arg);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiemulti_entrypoint_1(0, 0);
             _subaddiemulti_entrypoint_4(0);
             break;
@@ -731,7 +731,7 @@ s32 func_80801608_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
     Actor *owner;
 
     switch (event) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_800F5A2C(arg, 5, pos);
             twinkly = func_80108528(FACTORYTWINKLIESBOX_DATA(actor)->unk14 + 0x443, pos,
                                     rand_iBounded(0, 0x167), &actor);
@@ -741,7 +741,7 @@ s32 func_80801608_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             func_80101FDC(twinkly, 5);
             func_80102FDC(twinkly, 0.2f);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (map_getCurrent() == MAP_17D_MP_PACKING_GAME)
                 owner = _subaddiefind_entrypoint_2(0x44D, 0);
             else
@@ -916,7 +916,7 @@ void func_80801D58_chfactorytwinklies(Actor *twinkly)
 s32 func_80801D94_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
 {
     switch (event) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             func_80801DD8_chfactorytwinklies(actor,
                                              (*(Unk80132ED0 **) &arg)->unk18_5);
             break;

@@ -57,11 +57,11 @@ void func_8080009C_chmermaidstatue(Actor* arg0, GraphicsBuffers* arg1)
 s32 func_808000E0_chmermaidstatue(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_808001B0_chmermaidstatue(arg0);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_800BF744(1, func_80800150_chmermaidstatue() + 1);
             break;
 
@@ -101,7 +101,7 @@ void func_808001B0_chmermaidstatue(Actor* arg0)
                 if (!flag_getValue(FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE)) {
                     func_800FC660(0x10);
                     _capod_entrypoint_13(arg0->unk0, NULL, 0x1E, 0x10);
-                    event_sendToActorsOfType(0x3C1, 7, 0);
+                    event_sendToActorsOfType(0x3C1, EVENT_07_ACTIVATE, 0);
                     flag_setValueTrue(FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE);
                 }
             } else {

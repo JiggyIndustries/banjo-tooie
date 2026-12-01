@@ -53,12 +53,12 @@ s32 func_808000F4_chghostdoor(Actor* arg0, s32 msg, s32 arg2)
     s32 sfx;
 
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             sfx = (arg0->unk74_7 == 0x32) ? ASSET_782_MODEL_WW_TRAIN_STATION_DOOR_1 : ASSET_783_MODEL_WW_TRAIN_STATION_DOOR_2;
             func_80103140(arg0, (u16)sfx, arg0->unk0->unk16);
             break;
 
-        case 0x9D:
+        case EVENT_9D_DOOR_OPENED:
             actor_mark_delete(arg0);
             return TRUE;
     }
@@ -74,9 +74,9 @@ void func_80800190_chghostdoor(Actor *arg0)
 s32 func_808001BC_chghostdoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x10);
-            event_sendToActorsOfType(0x344, 7, 0);
+            event_sendToActorsOfType(0x344, EVENT_07_ACTIVATE, 0);
             break;
         default:
             return _chswitch_entrypoint_10(arg0, msg, arg2);

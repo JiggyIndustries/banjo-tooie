@@ -65,7 +65,7 @@ void func_808000B8_chwitchyentrygates(Actor* arg0)
 
 s32 func_80800168_chwitchyentrygates(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95)
+    if (msg == EVENT_95_ACTOR_SPAWNED)
     {
         func_80103140(arg0, (u16)((arg0->unk74_7 == 0x33) ? ASSET_96C_MODEL_IOH_WW_GATE_ENTRANCE_1 : ASSET_96D_MODEL_IOH_WW_GATE_ENTRANCE_2), arg0->unk0->unk16);
     }

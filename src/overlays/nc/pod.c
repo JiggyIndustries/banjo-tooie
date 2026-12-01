@@ -188,7 +188,7 @@ s32 func_80800314_ncpod(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_
         case 1:
             status = _ncpoducam_entrypoint_5(_ncpoducam_entrypoint_1(pod->sub_cam[1]));
 
-            if (event == 11) {
+            if (event == EVENT_0B_CAMERA_PATH_ENDED) {
                 if (status & 0x100)
                     _glcutDll_entrypoint_17();
                 if (!(status & 0x20))

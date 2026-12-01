@@ -30,7 +30,7 @@ void func_80800018_chfactoryflypad(Actor* arg0)
 
 s32 func_80800044_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         _glcutDll_entrypoint_6(0x100, 0x42);
         return TRUE;
     }
@@ -63,7 +63,7 @@ s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
     Actor* other;
 
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             other = spawn_child_actor(0x234, &arg0);
             if (_glcutDll_entrypoint_19(0x42)) {
                 _chappearfx_entrypoint_1(other, 0x22, 2, 1.0f);
@@ -71,18 +71,18 @@ s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
             actor_mark_delete(arg0);
             break;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg0->unk74_7 == 0x32 && _glcutDll_entrypoint_19(0x42)) {
                 _capod_entrypoint_13(arg0->unk0, _subaddiefind_entrypoint_1(arg0, 0x42F, -1, 0)->unk0, 5, 0x900);
                 return TRUE;
             }
             return FALSE;
 
-        case 0xC:
+        case EVENT_0C_CAMERA_AT_KEY_NODE:
             actor_queueSpawnCall(arg0, 0);
             return 3;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800088_chfactoryflypad(arg0);
             break;
 

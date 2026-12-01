@@ -202,21 +202,21 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
     s32 player2;
 
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808009FC_chkingjinjo(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (arg0->unk70_10 != 7) {
                 func_80102424(arg0, 7);
             }
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             func_80800B28_chkingjinjo(arg0);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             other = _subaddiefind_entrypoint_2(0x147, NULL);
             if (other != NULL) {
                 arg0->unk3C = other->unk0;
@@ -253,10 +253,10 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             _suexpression_entrypoint_17(expression, 0x5DC);
             break;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800BBC_chkingjinjo(arg0, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 16);
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 1) {
                 func_80800C60_chkingjinjo(arg0, 3, 1);
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1535_DIALOG_KING_JINGALING_SEE_JIGGYWIGGY, 6, arg0->position, 0xAE);
@@ -264,7 +264,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             switch (arg0->unk70_10) {
                 case 1:
                     _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_14FD_DIALOG_KING_JINGALING_MEET, 0xE, arg0->position, 0xAE);
@@ -276,7 +276,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 0);
             break;

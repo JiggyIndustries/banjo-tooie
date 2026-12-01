@@ -163,7 +163,7 @@ s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2)
             }
             func_80102424(arg0, 5);
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (_subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg2) != 0)
             {
                 func_80103110(arg0, 1U);
@@ -175,7 +175,7 @@ s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2)
                 func_808006C4_chmrsicecube(arg0);
             }
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800A2C_chmrsicecube, arg0->scale);
             break;
         case EVENT_95_ACTOR_SPAWNED:

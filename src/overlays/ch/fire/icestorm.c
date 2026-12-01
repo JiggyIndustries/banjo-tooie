@@ -205,7 +205,7 @@ void func_80800360_chfireicestorm(Actor *arg0)
 s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (*(s16 *) &arg) {
                 case ASSET_12CF_DIALOG_CHILLI_BILLI_INTRO:
                     flag_setValueTrue(FLAG_43F_DIALOG_HFP_CHILLI_BILLI_INTRO);
@@ -216,7 +216,7 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
             }
             func_80800558_chfireicestorm(actor, 4);
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (arg) {
                 case 0:
                     if (!flag_getValue(FLAG2_6CD_HFP_PLAYER_NEAR_BIGGAFOOT)) {
@@ -228,7 +228,7 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
                     break;
             }
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_8080048C_chfireicestorm(actor);
             break;
         default:
@@ -400,7 +400,7 @@ void func_80800A50_chfireicestorm(Actor *actor)
                                             D_80800F38_chfireicestorm);
         if (hit) {
             if (actor->unk64_19)
-                event_sendToActorsOfType(0x4A4, 0x40, 0);
+                event_sendToActorsOfType(0x4A4, EVENT_40_ACTOR_KILLED, 0);
             func_80800D0C_chfireicestorm(actor);
         } else if (timer_reachedZero(&actor->unk58)) {
             _subaddiefade_entrypoint_3(actor);
@@ -422,12 +422,12 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
     Unk80132ED0 *hit;
 
     switch (msg) {
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             rock = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(rock, 1, 2);
             _subaddiefade_entrypoint_3(rock);
             return 1;
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             hit = *(Unk80132ED0 **) &hit_info;
             func_80800D0C_chfireicestorm(actor);
             if (hit->unk24_22 == 0) {
@@ -437,7 +437,7 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
                 }
             }
             break;
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             for (i = 0; i < 2; i++) {
                 if (_capod_entrypoint_17(D_80800F4C_chfireicestorm[i])) {
                     func_8010D930(4, actor->unk70_0, actor->position,
@@ -446,7 +446,7 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
                 }
             }
             return 3;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             func_80800558_chfireicestorm(actorList_getFromMarker(actor->unk3C), 4);
             actor_mark_delete(actor);
             return 3;

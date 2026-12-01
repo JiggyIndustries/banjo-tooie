@@ -223,7 +223,7 @@ void func_800F4FC4(void) {
     if (temp_v0 != -1) {
         func_800F7B9C(temp_v0, 0x1FU);
     }
-    event_sendToActorsOfType(PROP_15E_CLOCKWORK_EGG, 0x2C, 0);
+    event_sendToActorsOfType(PROP_15E_CLOCKWORK_EGG, EVENT_2C_REMOVE, 0);
 }
 
 void func_800F5008(GraphicsBuffers *arg0) 
@@ -1308,7 +1308,7 @@ void func_800F759C(s32 arg0) {
         func_800F82C0(arg0);
         return;
     }
-    event_sendToAllActors(0xB5, arg0);
+    event_sendToAllActors(EVENT_B5_PLAYER_REMOVED, arg0);
     player_destroy(D_80135490.unk0[arg0]);
     func_800A91F4(arg0);
     D_80135490.unk0[arg0] = NULL;

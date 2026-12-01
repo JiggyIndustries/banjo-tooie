@@ -282,7 +282,7 @@ s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0xD:
+    case EVENT_0D_COLLECTABLE_SPAWNED:
         if ((arg0->unk70_10) != 1)
         {
             temp_v0 = actorList_getFromMarker(event_getPointer());
@@ -296,7 +296,7 @@ s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80800728_chjadesnake(arg0, ((s16*)(&arg2))[0], ((s16*)(&arg2))[1]);
         break;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_808009E4_chjadesnake, arg0->scale);
         break;
     default:

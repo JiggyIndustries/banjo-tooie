@@ -527,7 +527,7 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
     Vec3f angles;
 
     frozen = actorList_getFromMarker(frozen_handle);
-    config_count = event_sendToActor(frozen, 0x38, 0);
+    config_count = event_sendToActor(frozen, EVENT_38_GET_FREEZY_CONFIG, 0);
     if (config_count <= 0) {
         return NULL;
     }
@@ -549,7 +549,7 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
         ice->unk0->unk10 = func_800AE020();
     }
     modelRender_setBoneTransformList(func_8008B4D4(func_80104248(frozen)));
-    if (event_sendToActor(frozen, 0x94, 0) > 0) {
+    if (event_sendToActor(frozen, EVENT_94_FREEZE_GET_EXPRESSION, 0) > 0) {
         event_getVec3(angles.f);
         has_angles = 1;
         angle_x = angles.pos.x;
@@ -595,7 +595,7 @@ void func_808016B4_chnewfreezy(Actor *actor, GraphicsBuffers *unk_0)
 s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if (actor->unk50 > 0.75f) {
                 func_80800068_chnewfreezy(actor);
                 _sufreezy_entrypoint_5(actor->unk0, *(Unk80132ED0 **) &arg);
@@ -603,16 +603,16 @@ s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, s32 arg)
                 func_808000AC_chnewfreezy(actor);
             }
             break;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             _sufreezy_entrypoint_6(actor->unk0, arg);
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800068_chnewfreezy(actor);
             _sufreezy_entrypoint_7(actor->unk0, arg);
             func_808000D4_chnewfreezy(actor);
             func_808000AC_chnewfreezy(actor);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 1)))
                 actor_mark_delete(actor);
             break;

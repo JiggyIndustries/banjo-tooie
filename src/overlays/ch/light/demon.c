@@ -39,7 +39,7 @@ void func_8080003C_chlightdemon(Actor* arg0) {
 s32 func_80800060_chlightdemon(Actor* arg0, s32 arg1, s32 arg2) {
     s32 light;
 
-    if (arg1 == 0x95) {
+    if (arg1 == EVENT_95_ACTOR_SPAWNED) {
         LIGHTDEMON_DATA(arg0)->light = light = light_createNew();
         func_800C8D4C(light, D_80800194_chlightdemon);
         light_setPosition(LIGHTDEMON_DATA(arg0)->light, arg0->position);

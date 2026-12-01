@@ -177,7 +177,7 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2)
                     break;
             }
             break;
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_8010DD20(arg0, arg0->unk78_3 ? 2 : 3, (ModelBin *) arg2);
             if (arg0->unk0->unk24_22 != 0x55) {
                 modelRender_setAppendageVisibility(3, arg0->unk79_4);

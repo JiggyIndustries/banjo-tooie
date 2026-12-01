@@ -59,15 +59,15 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
     s32 pad;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _subaddieaudioquick_entrypoint_2(this, this->position, D_80800FA0_chtoxicroombits);
             if (this->unk0->unk14 == ASSET_884_MODEL_GI_QUALITY_CONTROL_TOXIC_TARGET) {
                 func_800BBCB8(this->position, NULL, 1.0f, 5, D_80800F54_chtoxicroombits);
                 if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                     flag_setValueTrue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
                     actor_queueSpawnCall(this, 0);
-                    event_sendToActorsOfType(0x3A7, 0xA, 1);
-                    event_sendToActorsOfType(0x3EB, 0x34, 0);
+                    event_sendToActorsOfType(0x3A7, EVENT_0A_TRIGGER, 1);
+                    event_sendToActorsOfType(0x3EB, EVENT_34_TOXIC_ROOM_TARGET_HIT, 0);
                 }
             } else {
                 func_800BBCB8(this->position, NULL, 1.0f, 5, D_80800F0C_chtoxicroombits);
@@ -76,7 +76,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
                     if (!func_808004F0_chtoxicroombits()) {
                         comusic_playTrack(0x10);
                         collectable_spawnItem(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY, this->position, 5, NULL);
-                        event_sendToActorsOfType(0x3EB, 0x34, 1);
+                        event_sendToActorsOfType(0x3EB, EVENT_34_TOXIC_ROOM_TARGET_HIT, 1);
                     } else {
                         comusic_playTrack(0xE);
                     }
@@ -85,11 +85,11 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             _chskeletonexplode_entrypoint_7(this, this->position);
             return TRUE;
 
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             actorMarker_mark_delete(this->unk0);
             return TRUE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             pos = D_80800F00_chtoxicroombits;
             TOXICROOMBITSSPAWN_DATA(actor_spawnWithYaw_f32(0x178, pos.f, 0))->unk1C = 8.0f;
             return TRUE;
@@ -295,7 +295,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
     Actor* actor;
 
     switch (msg) {
-        case 0x34:
+        case EVENT_34_TOXIC_ROOM_TARGET_HIT:
             if (arg2) {
                 this->unk64_19 = TRUE;
                 TOXICROOMBITS_DATA(this)->timer = 0.25f;
@@ -312,7 +312,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (arg2 == 5) {
                 ml_vec3f_copy(pos, actorList_getFromMarker(collectable_getMarkerForJiggy(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY))->position);
                 if (TOXICROOMBITS_DATA(this)->unk4 < pos[1]) {
@@ -324,13 +324,13 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             if (*(s16*)&arg2 == ASSET_133E_DIALOG_MR_TANNOY_TOXIC_GAS_ALERT) {
                 hudtimer_pushWaterType(4);
             }
             return TRUE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             actor = actor_spawnWithYaw_f32(0x3EA, D_80801028_chtoxicroombits, 0xB4);
             func_80109F08(actor, 0x40);
             if (arg2 >= 100) {

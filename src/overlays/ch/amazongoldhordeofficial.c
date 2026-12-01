@@ -233,13 +233,13 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg)
     {
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         func_80801060_chamazongoldhordeofficial(arg0);
         return TRUE;
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80800CD8_chamazongoldhordeofficial(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         return TRUE;
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         if (arg2 == 4)
         {
             _capod_entrypoint_14();
@@ -247,12 +247,12 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             return 4;
         }
         return 3;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         ml_vec3f_assign_value(rotation, 0.0f, func_8010CD28(arg0), 0.0f);
         _gcdialogcamera_entrypoint_3(D_808011C0_chamazongoldhordeofficial, arg0->scale);
         _gcdialogcamera_entrypoint_5(rotation);
         return TRUE;
-    case 0x57:
+    case EVENT_57_DIALOG_CAMERA_REQUEST:
         return _susubgame_entrypoint_3(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_7(arg0, 1, 0x31);
@@ -292,7 +292,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             func_80800E18_chamazongoldhordeofficial(arg0);
         }
         break;
-    case 0x32:
+    case EVENT_32_PLAYER_GOTO_DONE:
         func_800904C8(0x8D);
         if (arg0->unk70_10 == 9)
         {

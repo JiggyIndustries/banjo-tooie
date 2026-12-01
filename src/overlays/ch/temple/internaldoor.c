@@ -72,7 +72,7 @@ void chtempleinternaldoor_update(Actor* arg0)
 // func_80800138_chtempleinternaldoor
 s32 chtempleinternaldoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         func_80800178_chtempleinternaldoor(arg0);
     }
     return _chdoor_eventHandler(arg0, msg, arg2);

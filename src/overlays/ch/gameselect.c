@@ -643,7 +643,7 @@ s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
         func_80803D00_chgameselect(0, 0);
         break;
 
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
     {
         if (arg2 >= 9)
         {
@@ -682,16 +682,16 @@ s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
         temp_v0->unk3C = arg0->unk0;
         break;
     }
-    case 0xA:
+    case EVENT_0A_TRIGGER:
         func_808005D4_chgameselect(arg0, arg2);
         break;
-    case 0x7:
+    case EVENT_07_ACTIVATE:
         func_808006A0_chgameselect(arg0, arg2);
         break;
-    case 0x8:
+    case EVENT_08_DEACTIVATE:
         func_8080086C_chgameselect(arg0, arg2);
         break;
-    case 0x23:
+    case EVENT_23_UNKNOWN:
     {
         if ((arg0->unk70_10) == 5)
         {
@@ -1030,11 +1030,11 @@ void func_80800E24_chgameselect(Actor* arg0)
         {
             if (controller_getHeldFrames(0U, 1U) == 1)
             {
-                event_sendToActorByMarker(arg0->unk3C, 8, arg0->unk79_4);
+                event_sendToActorByMarker(arg0->unk3C, EVENT_08_DEACTIVATE, arg0->unk79_4);
             }
             else if (controller_getHeldFrames(0U, 0U) == 1)
             {
-                event_sendToActorByMarker(arg0->unk3C, 7, arg0->unk79_4);
+                event_sendToActorByMarker(arg0->unk3C, EVENT_07_ACTIVATE, arg0->unk79_4);
             }
         }
         if (((arg0->unk6C_0) == 1) && (arg0->unk7C_12))
@@ -1075,7 +1075,7 @@ s32 func_808011B4_chgameselect(Actor *actor, s32 msg, s32 arg)
     switch (msg) {
         default:
             return 0;
-        case 0x23:
+        case EVENT_23_UNKNOWN:
             data = actor_getAdditionalMem(actor, 0);
             for (i = 0; i < 8; i++) {
                 if (data->unkC0[i] != 0) {
@@ -1084,7 +1084,7 @@ s32 func_808011B4_chgameselect(Actor *actor, s32 msg, s32 arg)
             }
             actor->unk6C_0 = 1;
             break;
-        case 0x31:
+        case EVENT_31_RETURNED:
             if (actor->unk74_21) {
                 data2 = actor_getAdditionalMem(actor, 0);
                 event_getVec3(data2->unk0[arg]);
@@ -1132,7 +1132,7 @@ void func_808013C8_chgameselect(Actor *actor, s32 slot)
 {
     if (!actor->unk64_20 || slot < 3) {
         actor->unk79_4 = slot;
-        event_sendToAllActors(10, actor->unk79_4);
+        event_sendToAllActors(EVENT_0A_TRIGGER, actor->unk79_4);
         actor->unk6C_0 = 1;
         func_80102424(actor, 1);
         actor->unk58 = 0.5f;
@@ -1266,7 +1266,7 @@ void func_80801AC4_chgameselect(Actor *actor)
         if ((unk_0 = func_80103C94(actor)) != NULL) {
             func_800B237C(unk_0, pos, &unk_1);
             event_setVec3(pos);
-            if (event_sendToActorsOfType(0x4AB, 0x31, actor->unk79_4)) {
+            if (event_sendToActorsOfType(0x4AB, EVENT_31_RETURNED, actor->unk79_4)) {
                 actor->unk64_20 = 1;
             }
         }
@@ -1293,7 +1293,7 @@ s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg)
     s32 unk_2;
     s16 unk_3;
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_801032B0(actor, D_808080A8_chgameselect[actor->unk79_4].unk0, 0);
             unk_0 = func_80104248(actor);
             func_8008B304(unk_0);
@@ -1312,7 +1312,7 @@ s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg)
                     break;
             }
             break;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (arg == actor->unk79_4) {
                 unk_2 = 1;
             } else {
@@ -1325,10 +1325,10 @@ s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg)
                     func_80803D00_chgameselect(unk_3, 2);
             }
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80801D74_chgameselect(actor, (ModelBin *) arg);
             break;
-        case 0x21:
+        case EVENT_21_UNKNOWN:
             if (actor->unk79_4 == ((s16 *) &arg)[0]) {
                 func_808020CC_chgameselect(actor, ((s16 *) &arg)[1]);
                 break;
@@ -1442,7 +1442,7 @@ void func_8080218C_chgameselect(s32 slot, s32 flag)
         event.half.b = 1;
     else
         event.half.b = 0;
-    event_sendToActorsOfType(0x4A8, 0x21, event.word);
+    event_sendToActorsOfType(0x4A8, EVENT_21_UNKNOWN, event.word);
 }
 
 ActorData* chgameselect_entrypoint_3(void)
@@ -1579,7 +1579,7 @@ void func_808025CC_chgameselect(Actor* arg0, GraphicsBuffers* gfx)
 s32 func_808025EC_chgameselect(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             actor->unk79_4 = arg;
             break;
         default:
@@ -1712,7 +1712,7 @@ void func_808029D8_chgameselect(Actor *actor)
 
 s32 func_80802A0C_chgameselect(Actor *actor, s32 msg, s32 event)
 {
-    if (msg == 0x20) {
+    if (msg == EVENT_20_OPTION_MENU_CALLBACK) {
         switch (actor->unk70_10) {
             case 2:
                 func_808030EC_chgameselect(actor, event_getPointer(), ((s16 *) &event)[0],
@@ -2261,7 +2261,7 @@ void func_80803D00_chgameselect(s32 unk_0, s32 unk_1)
 
     packed.half.a = unk_1;
     packed.half.b = unk_0;
-    if (!event_sendToActorsOfType(0x4B9, 0x21, packed.word)) {
+    if (!event_sendToActorsOfType(0x4B9, EVENT_21_UNKNOWN, packed.word)) {
         func_800A5800(unk_0);
         _cadbfunc_entrypoint_0(pos);
         _cadbfunc_entrypoint_2(rot);
@@ -3730,7 +3730,7 @@ void func_80806D98_chgameselect(Actor *this)
             break;
         case 6:
             if (func_80807790_chgameselect(this, 6)) {
-                event_sendToActorByMarker(this->unk3C, 0x23, 0);
+                event_sendToActorByMarker(this->unk3C, EVENT_23_UNKNOWN, 0);
                 actor_mark_delete(this);
             }
     }
@@ -3771,7 +3771,7 @@ s32 func_808070C0_chgameselect(Actor *actor, s32 msg, s32 index)
 {
     GameSelectScores *boxes;
     switch (msg) {
-        case 0x22:
+        case EVENT_22_DELAY_ELAPSED:
             boxes = actor_getAdditionalMem(actor, 0);
             _gczoombox_entrypoint_18(boxes->unk0[index]);
             _gczoombox_entrypoint_16(boxes->unk0[index]);
@@ -3977,7 +3977,7 @@ void func_80807900_chgameselect(Actor *actor)
         func_800F16AC(rot, actor->rotation, GAMESELECTACTOR_DATA(actor)->unk10,
                       GAMESELECTACTOR_DATA(actor)->unk1C);
         viewport_setPositionAndRotation(pos, rot);
-        event_sendToActorsOfType(0x4AB, 0x23, 0);
+        event_sendToActorsOfType(0x4AB, EVENT_23_UNKNOWN, 0);
     }
 }
 
@@ -3986,7 +3986,7 @@ void func_808079C8_chgameselect(Actor *arg0)
 }
 s32 func_808079D0_chgameselect(Actor *actor, s32 msg, s32 args)
 {
-    if (msg == 0x21) {
+    if (msg == EVENT_21_UNKNOWN) {
         func_80807A10_chgameselect(actor, ((s16 *) &args)[1], ((s16 *) &args)[0]);
     } else {
         return 0;

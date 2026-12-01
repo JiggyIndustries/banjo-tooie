@@ -201,7 +201,7 @@ int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
                     if (!actor->unk64_17 &&
                         func_800F0008(sphere, radius, actor->position, 38.0f)) {
                         count++;
-                        event_sendToActor(actor, 5, 0);
+                        event_sendToActor(actor, EVENT_05_EXPLODE, 0);
                     }
                 }
             }
@@ -238,7 +238,7 @@ int func_808007F4_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
                         func_80800E44_sudeflect(center, y_max, y_min, radius,
                                                 actor->position, 38.0f)) {
                         count++;
-                        event_sendToActor(actor, 5, 0);
+                        event_sendToActor(actor, EVENT_05_EXPLODE, 0);
                     }
                 }
             }
@@ -277,7 +277,7 @@ int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
                     if (!actor->unk64_17 &&
                         func_800F0008(sphere, radius, actor->position, 40.0f)) {
                         count++;
-                        event_sendToActor(actor, 5, -1);
+                        event_sendToActor(actor, EVENT_05_EXPLODE, -1);
                     }
                 }
             }
@@ -311,7 +311,7 @@ int func_80800A98_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
                         func_80800E44_sudeflect(center, y_max, y_min, radius,
                                                 actor->position, 40.0f)) {
                         count++;
-                        event_sendToActor(actor, 5, -1);
+                        event_sendToActor(actor, EVENT_05_EXPLODE, -1);
                     }
                 }
             }
@@ -343,7 +343,7 @@ s32 func_80800BEC_sudeflect(f32 *box_min, f32 *box_max)
                     if (!actor->unk64_17 &&
                         func_80800ECC_sudeflect(box_min, box_max, actor->position, 38.0f)) {
                         count++;
-                        event_sendToActor(actor, 5, 0);
+                        event_sendToActor(actor, EVENT_05_EXPLODE, 0);
                     }
                 }
             }
@@ -372,7 +372,7 @@ s32 func_80800D14_sudeflect(f32 *box_min, f32 *box_max)
                 if (!actor->unk64_17 &&
                     func_80800ECC_sudeflect(box_min, box_max, actor->position, 40.0f)) {
                     count++;
-                    event_sendToActor(actor, 5, -1);
+                    event_sendToActor(actor, EVENT_05_EXPLODE, -1);
                 }
             }
         }

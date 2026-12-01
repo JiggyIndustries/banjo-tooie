@@ -626,7 +626,7 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
             }
             return 1;
         }
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             if (func_80801014_chnests(arg0) != 0)
             {
                 func_8080093C_chnests(arg0, arg2);
@@ -643,7 +643,7 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
             }
             func_80109EEC(arg0, 0x44);
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             if (func_80801014_chnests(arg0) != 0)
             {
                 func_8010DC50(0);
@@ -653,7 +653,7 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
                 func_8010DC50(1);
             }
             break;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             if (func_80801014_chnests(arg0) != 0)
             {
                 func_8010DCB4(0);
@@ -663,7 +663,7 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
                 func_8010DCB4(1);
             }
             break;
-        case 0x76:
+        case EVENT_76_GOLDEN_EGG_TIMER_ENDED:
             func_8080034C_chnests(arg0);
             func_80101FDC(arg0, 1U);
             break;

@@ -132,7 +132,7 @@ s32 func_808002AC_chbabydino(Actor* arg0, s32 msg, s32 arg2)
             func_808003BC_chbabydino(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             return func_808005F0_chbabydino(arg0, arg2);
 
         case EVENT_95_ACTOR_SPAWNED:
@@ -142,12 +142,12 @@ s32 func_808002AC_chbabydino(Actor* arg0, s32 msg, s32 arg2)
             _suexpression_entrypoint_17(expression, 1000);
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 1);
             break;
 
-        case 0xB8:
+        case EVENT_B8_GET_DIALOG_ID:
             id = arg2;
             if ((u16)id == 1) {
                 return flag_getValue(FLAG_098_WW_SCRUT_FREED) ? 0x107F : 0x107D;

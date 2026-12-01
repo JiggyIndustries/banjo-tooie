@@ -37,7 +37,7 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
     s32 collected;
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             color = flag_getMultipleValue(FLAG2_6D0_RESCUED_JINJO_COLOR, 4);
             if (map_getCurrent() == MAP_142_JV_JINJO_VILLAGE) {
                 jinjo = _chjinjo_entrypoint_3(color);
@@ -49,7 +49,7 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             index = flag_getMultipleValue(FLAG2_6D0_RESCUED_JINJO_COLOR, 4);
             if (!_glcutDll_entrypoint_19(0x84)) {
                 return FALSE;
@@ -76,7 +76,7 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800000_chjinjovillagecamera1(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             return TRUE;
 
@@ -112,7 +112,7 @@ void func_80800310_chjinjovillagecamera1(Actor* arg0)
         complete = (collected == total);
         if (_glcutDll_entrypoint_19(0x84)) {
             if (!complete || total == 1) {
-                event_sendToActorsOfType(0x48F, 0x7E, 0);
+                event_sendToActorsOfType(0x48F, EVENT_7E_JINJO_FAMILY_INCOMPLETE, 0);
             }
         } else if (complete) {
             func_800FDC28(0x12);

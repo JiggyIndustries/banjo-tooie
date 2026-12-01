@@ -56,7 +56,7 @@ void func_8080008C_chfactoryliftdoor(Actor* arg0)
 s32 func_808000F0_chfactoryliftdoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             event_sendToActorsOfType(0x3B8, msg, 0);
             actor_disableCollision(arg0);
             break;

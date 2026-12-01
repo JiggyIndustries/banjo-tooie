@@ -198,7 +198,7 @@ s32 func_80800390_chstonepillar(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x3F:
+    case EVENT_3F_ACTOR_HIT:
         func_80800CC8_chstonepillar(arg0, *(s32*)&arg2);
         break;
     case EVENT_95_ACTOR_SPAWNED:

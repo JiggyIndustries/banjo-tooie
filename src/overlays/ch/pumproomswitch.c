@@ -44,15 +44,15 @@ void func_80800018_chpumproomswitch(Actor* arg0)
 s32 func_808000BC_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_801032B0(arg0, (arg0->unk74_7 == 0x32) ? ASSET_7B9_MODEL_KAZOOIE_SWITCH : ASSET_7B8_MODEL_BANJO_SWITCH, arg0->unk0->unk16);
             if (flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED)) {
                 func_80103110(arg0, 0);
             }
             break;
 
-        case 7:
-            event_sendToActorsOfType(0x3D2, 10, 0);
+        case EVENT_07_ACTIVATE:
+            event_sendToActorsOfType(0x3D2, EVENT_0A_TRIGGER, 0);
             break;
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
@@ -86,7 +86,7 @@ void func_808001E4_chpumproomswitch(Actor* arg0)
 s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 10:
+        case EVENT_0A_TRIGGER:
             if (arg0->unk70_10 == 1 && flag_getValue(FLAG3_9E6_WW_PUMP_ROOM_KAZOOIE_SWITCH_PRESSED) && flag_getValue(FLAG3_9E7_WW_PUMP_ROOM_BANJO_SWITCH_PRESSED)) {
                 arg0->unk58 = 3.5f;
                 func_80101FDC(arg0, 2);
@@ -94,7 +94,7 @@ s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 11:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
             _glcutDll_entrypoint_6(0xE1, 0x20);
             return 4;

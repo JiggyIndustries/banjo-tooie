@@ -1078,21 +1078,21 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
     switch (msg) {
         default:
             return 0;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             dragon_data->unk63 = 1;
             if (!game_isReplayMinigame()) {
                 return 0;
             }
             func_80800D20_chdragonbrothers(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x40);
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
             dragon_data->unk59 = 0;
             if (func_80800438_chdragonbrothers(actor)) {
                 func_808004A4_chdragonbrothers(actor, 1);
             }
             break;
-        case 0x3D: {
+        case EVENT_3D_SPAWN_QUEUE_CALL: {
             spawn_offset = D_80805608_chdragonbrothers;
             ml_vec3f_yaw_rotate_copy(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
             spawned = func_80108528(0x379, spawn_offset.f, (s32) actor->rotation[1], &actor);
@@ -1100,7 +1100,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             spawned->unk3C = actor->unk0;
             break;
         }
-        case 0x54: {
+        case EVENT_54_DRAGON_HIT_BY_EGG: {
             projectile = actorList_getFromMarker((Unk80132ED0 *) msg_data);
             if (dragon_data->unkC <= 0) {
                 return 1;
@@ -1128,7 +1128,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             }
             break;
         }
-        case 0x3E: {
+        case EVENT_3E_ACTOR_TOUCHED: {
             if (!actor->unk64_16) {
                 break;
             }
@@ -1155,7 +1155,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             }
             break;
         }
-        case 0x2E: {
+        case EVENT_2E_ACTOR_DIALOG_ENDED: {
             msg_words = (s16 *) &msg_data;
             if (msg_words[0] == ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN) {
                 if (msg_words[1] == 1) {
@@ -1225,7 +1225,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             actor->unk74_30 = 0;
             break;
         }
-        case 0x2F: {
+        case EVENT_2F_ACTOR_DIALOG_EVENT: {
             msg_words = (s16 *) &msg_data;
             if (msg_words[1] != 1 || game_isReplayMinigame() || collectable_isSpawned(JIGGY_3D_HFP_DRAGON_BROTHERS_DEFEATED, TYPE_1_JIGGY)) {
                 break;
@@ -1238,11 +1238,11 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             collectable_spawnItem(JIGGY_3D_HFP_DRAGON_BROTHERS_DEFEATED, TYPE_1_JIGGY, spawn_pos.f, 1, actor->unk0);
             break;
         }
-        case 0xD: {
+        case EVENT_0D_COLLECTABLE_SPAWNED: {
             func_80800A80_chdragonbrothers(actor, 0x16, 0x400, event_getPointer());
             break;
         }
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (msg_data) {
                 case 0x1A:
                     func_80800D98_chdragonbrothers(actor, 8);
@@ -1262,7 +1262,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                 default:
                     return 3;
             }
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             switch (actor->unk70_10) {
                 case 15: {
                     f32 cam_pos[3];
@@ -1900,7 +1900,7 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
     Unk80132ED0 *player_egg;
 
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             spawn_offset = D_80805740_chdragonbrothers;
             ml_vec3f_yaw_rotate_copy(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
             egg = spawn_child_actor(0x37A, &actor);
@@ -1910,10 +1910,10 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             egg->unk74_7 = actor->unk74_7;
             ml_vec3f_sum(egg->position, actor->position, spawn_offset.f);
             return 1;
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             player_egg = (Unk80132ED0 *) *(s32 *) &msg_data;
             if (_sueggmisc_entrypoint_0(player_egg)) {
-                event_sendToActorByMarker(player_egg, 0x2C, 0);
+                event_sendToActorByMarker(player_egg, EVENT_2C_REMOVE, 0);
                 func_808037B0_chdragonbrothers(actor, player_egg->unk24_22);
             }
             break;
@@ -2032,8 +2032,8 @@ s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
     Actor *parent;
 
     switch (msg) {
-        case 15:
-        case 0x90:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
+        case EVENT_90_EXPLODER_CREATED:
             parent = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(parent, 1, 2);
             _chexploder_entrypoint_13(parent, 6);
@@ -2048,7 +2048,7 @@ s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                 func_800BBCB8(actor->position, actor->position, actor->scale, 6,
                               D_80805870_chdragonbrothers);
             break;
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if ((*(Unk80132ED0 **) &msg_data)->unk24_22 == 0)
                 func_800F7B9C(character_getActiveIndex(), 0x51);
             break;
@@ -2171,7 +2171,7 @@ s32 func_808048AC_chdragonbrothers(Actor *actor)
             case 11:
             case 12:
             case 13:
-                event_sendToActorByMarker(actor->unk3C, 0x54, (s32) actor->unk0);
+                event_sendToActorByMarker(actor->unk3C, EVENT_54_DRAGON_HIT_BY_EGG, (s32) actor->unk0);
                 return 1;
             default:
                 if (dragon_state->unk8[actor->unk74_7] > 0) {
@@ -2246,7 +2246,7 @@ void func_80804AA4_chdragonbrothers(Actor *actor)
 
 s32 func_80804C6C_chdragonbrothers(Actor *param_0, s32 msg, s32 param_2)
 {
-    if (msg != 0xF)
+    if (msg != EVENT_0F_SKELETON_EXPLODE_CREATED)
         return FALSE;
     return TRUE;
 }

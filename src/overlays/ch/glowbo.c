@@ -393,10 +393,10 @@ s32 func_80800880_chglowbo(Actor* arg0, s32 arg1, s32 arg2)
                 func_800C8FB0(sp2C->unk4, 0U, 0U, 0U);
             }
             break;
-        case 0x13:
+        case EVENT_13_SET_ITEM_FLAG:
             sp2C->unk0 = arg2;
             break;
-        case 0x55:
+        case EVENT_55_COLLECTABLE_LIGHT:
             sp2C->unk4 = light_createNew();
             func_800C8E54(sp2C->unk4, 100.0f, 750.0f);
             sp2C->unk16 = 1;
@@ -599,7 +599,7 @@ void func_80801118_chglowbo(Actor* arg0, GraphicsBuffers *arg1)
 }
 
 s32 func_8080115C_chglowbo(Actor* arg0, s32 arg1, s32 arg2) {
-    if (arg1 == 0x4D) {
+    if (arg1 == EVENT_4D_FELL_OUT_OF_MAP) {
         actorMarker_mark_delete(arg0->unk0);
         return 1;
     }

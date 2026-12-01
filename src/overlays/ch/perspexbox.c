@@ -15,7 +15,7 @@ ActorData D_80800138_chperspexbox = {344, 1216, ASSET_8F2_MODEL_GI_PERSPEX_BOX, 
 
 s32 func_80800000_chperspexbox(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 7)
+    if (arg1 == EVENT_07_ACTIVATE)
     {
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800090_chperspexbox);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800124_chperspexbox);

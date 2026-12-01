@@ -15,7 +15,7 @@ void func_80800000_chTalTorpWall(Actor *arg0)
 s32 func_80800008_chTalTorpWall(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _chexploder_entrypoint_3(arg0, arg0->position, 0xE);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800080_chTalTorpWall);
             flag_setValueTrue(FLAG_3AA_SM_JINJO_DOOR_SMASHED);

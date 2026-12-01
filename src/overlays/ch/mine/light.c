@@ -34,7 +34,7 @@ s32 func_80800000_chminelight(Actor* this, s32 msg, s32 arg2)
     GlIdMake *model;
 
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             world = _idworld_entrypoint_3(0x1AA);
             if (world != NULL) {
                 color[0] = MINELIGHT_DATA(this)->brightness;

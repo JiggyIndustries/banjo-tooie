@@ -138,13 +138,13 @@ s32 func_80800000_chfiregen(Actor *actor, s32 message, s32 data)
 {
     u8 unk_0;
     switch (message) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             unk_0 = func_800D731C(actor->unk0->unk14);
             actor_predrawMethod(actor);
             if (unk_0)
                 func_800DBE60(unk_0, 0, actor->unk79_4);
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800978_chfiregen(actor, *(Unk80132ED0 **) &data);
             break;
         default:

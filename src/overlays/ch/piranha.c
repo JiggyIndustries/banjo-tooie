@@ -649,7 +649,7 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
     f32 hit[3];
     PiranhaMem *school;
     Actor *guard;
-    if (event == 0x95) {
+    if (event == EVENT_95_ACTOR_SPAWNED) {
         func_8080106C_chpiranha(actor);
         school = actor_getAdditionalMem(actor, 0);
         guard = func_808016D0_chpiranha(actor);

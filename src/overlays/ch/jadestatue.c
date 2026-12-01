@@ -68,7 +68,7 @@ s32 func_80800140_chjadestatue(Actor* arg0, s32 arg1, s32 arg2)
 			_subaddieDll_entrypoint_4(arg0, 1U);
 			break;
 
-		case 0x2C:
+		case EVENT_2C_REMOVE:
 			actor_mark_delete(arg0);
 			return 1;
 		default:
@@ -88,10 +88,10 @@ void func_808001C0_chjadestatue(Actor* arg0)
 	switch (temp_v0)
 	{
 	case 10:
-		event_sendToActorsOfType(0x2B4, 7, 0);
+		event_sendToActorsOfType(0x2B4, EVENT_07_ACTIVATE, 0);
 		return;
 	case 20:
-		event_sendToActorsOfType(0x2B4, 7, 1);
+		event_sendToActorsOfType(0x2B4, EVENT_07_ACTIVATE, 1);
 		return;
 	}
 }
@@ -112,7 +112,7 @@ void func_808002A4_chjadestatue(Actor* arg0)
 	func_800D24E8(0xEE, temp_v0, 0);
 	if (temp_v0 >= 0x14)
 	{
-		event_sendToActorsOfType(PROP_2B3_JADETOTEM, 0x2C, 0);
+		event_sendToActorsOfType(PROP_2B3_JADETOTEM, EVENT_2C_REMOVE, 0);
 		actor_mark_delete(arg0);
 	}
 }

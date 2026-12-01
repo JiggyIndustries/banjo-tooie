@@ -71,7 +71,7 @@ void func_808001D4_chklungoforcefield(Actor* arg0)
 // func_80800228_chklungoforcefield
 s32 chklungoforcefield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x2C) {
+    if (msg == EVENT_2C_REMOVE) {
         if (FORCEFIELD_DATA(arg0)->unk0 != 0) {
             FORCEFIELD_DATA(arg0)->unk0 = _chlightfader_entrypoint_1(FORCEFIELD_DATA(arg0)->unk0, 2.4f, 2);
         }

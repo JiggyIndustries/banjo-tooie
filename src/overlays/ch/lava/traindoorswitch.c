@@ -12,7 +12,7 @@ ActorData D_80800080_chlavatraindoorswitch = {835, 645, ASSET_86D_MODEL_CHUFFY_S
 // func_80800000_chlavatraindoorswitch
 s32 chlavatraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         _glcutDll_entrypoint_6(MAP_129_HFP_LAVA_TRAIN_STATION, 0x4D);
         return TRUE;
     }

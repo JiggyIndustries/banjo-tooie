@@ -145,7 +145,7 @@ s32 func_80800240_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0**)&arg2))
             {
                 func_80103110(arg0, 1);
@@ -304,7 +304,7 @@ s32 func_80800738_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
     BillDrillPlateConfig* entry;
     Actor* other;
 
-    if (msg == 0x49)
+    if (msg == EVENT_49_MAP_LOADED)
     {
         config = func_80801020_chbilldrillplate();
         if (arg2 == config->unkE)
@@ -425,7 +425,7 @@ void func_80800B9C_chbilldrillplate(Actor* arg0)
             ml_vec3f_assign_value(pos, 180.0f, 680.0f, 180.0f);
             ml_vec3f_add(pos, arg0->position);
             event_setVec3(pos);
-            event_sendToActorsOfType(0x473, 5, 0);
+            event_sendToActorsOfType(0x473, EVENT_05_EXPLODE, 0);
             _subaddieaudioquick_entrypoint_2(arg0, pos, D_80801220_chbilldrillplate);
             break;
 
@@ -433,7 +433,7 @@ void func_80800B9C_chbilldrillplate(Actor* arg0)
             ml_vec3f_assign_value(pos2, 130.0f, 220.0f, 130.0f);
             ml_vec3f_add(pos2, arg0->position);
             event_setVec3(pos2);
-            event_sendToActorsOfType(0x473, 5, 0);
+            event_sendToActorsOfType(0x473, EVENT_05_EXPLODE, 0);
             _subaddieaudioquick_entrypoint_2(arg0, pos2, D_80801220_chbilldrillplate);
             break;
     }
@@ -507,7 +507,7 @@ s32 func_80800F24_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             _chexploder_entrypoint_6(actorList_getFromMarker(event_getPointer()), 500.0f, 600.0f);
             break;
 

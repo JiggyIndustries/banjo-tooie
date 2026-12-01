@@ -301,7 +301,7 @@ void func_808002E0_changlerboss(Actor *actor)
             actor_setCollision(actor, actor->unk7C_12);
 
             if (timer_reachedZero(&actor->unk58)) {
-                event_sendToActorsOfType(0x46C, 8, 0);
+                event_sendToActorsOfType(0x46C, EVENT_08_DEACTIVATE, 0);
             }
 
             if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
@@ -610,7 +610,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (message) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (arg) {
                 case 0:
                     func_80801D0C_changlerboss(actor);
@@ -626,14 +626,14 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             }
 
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080170C_changlerboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg != 0xE) {
                 if (arg == 0x19) {
-                    event_sendToActorsOfType(0x46C, 7, 0);
+                    event_sendToActorsOfType(0x46C, EVENT_07_ACTIVATE, 0);
                     func_808021E4_changlerboss(actor, 0xE, 0x10);
                     return 4;
                 }
@@ -644,24 +644,24 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
                 }
             }
             return 3;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80801070_changlerboss(actor, *(s32 *) &arg);
             break;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (actor->unk70_10 == 0x11) {
                 func_808012E0_changlerboss(actor, 0x13);
             }
             break;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (flag_getValue(FLAG_377_JRL_LORD_WOO_FAK_FAK_DEFEATED) == 0 || _glcutDll_entrypoint_20() != 0) {
                 func_80801DA0_changlerboss(actor);
             }
             break;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             data->unk12C = 1;
             func_800F82D4(character_getActiveIndex(), 2);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (!flag_getValue(FLAG_377_JRL_LORD_WOO_FAK_FAK_DEFEATED)) {
                 actor_queueSpawnCall(actor, 0);
             }
@@ -670,17 +670,17 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
                 data->unk12A = 0;
             }
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return 0;
             }
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0xB4);
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
             func_808012E0_changlerboss(actor, 0x1C);
             break;
-        case 0xA2:
+        case EVENT_A2_GET_TARGET_POINTS:
             if (!(actor)->unk7C_12 || flag_getValue(FLAG_377_JRL_LORD_WOO_FAK_FAK_DEFEATED)) {
                 return 0;
             }
@@ -697,7 +697,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             ml_vec3f_copy(B_808030B0_changlerboss, data->unk84);
             event_setPointer(B_808030B0_changlerboss);
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800F14_changlerboss(actor, *(s32 *) &arg);
             break;
         default:
@@ -1191,7 +1191,7 @@ void func_80802108_changlerboss(Actor *actor)
     pos_ptr = NULL;
     actorMarker_mark_delete(state->unkA0);
     state->unkA0 = NULL;
-    event_sendToActorByMarker(state->local_3, 0x2C, 0);
+    event_sendToActorByMarker(state->local_3, EVENT_2C_REMOVE, 0);
     state->local_3 = NULL;
     if (_subaddieskeleton_entrypoint_2(actor->unk0, 11, bone_pos)) {
         pos_ptr = bone_pos;
@@ -1407,7 +1407,7 @@ s32 func_80802A90_changlerboss(Actor *actor, s32 msg, s32 param_2)
 {
     s32 light;
 
-    if (msg == 0x2C) {
+    if (msg == EVENT_2C_REMOVE) {
         light = actor->unk54s;
         if (light != 0) {
             actor->unk54s =

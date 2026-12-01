@@ -34,7 +34,7 @@ void func_80800018_chflysaucerdoor(Actor* arg0)
 s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (!flag_getAndSetValue(FLAG_0B3_WW_SAUCER_OF_PERIL_DOOR_OPEN, 1)) {
                 _glcutDll_entrypoint_6(0xD6, 0x25);
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x830);
@@ -42,7 +42,7 @@ s32 func_8080006C_chflysaucerdoor(Actor* arg0, s32 msg, s32 arg2)
             }
             return event_sendToActorsOfType(0x30C, msg, arg2);
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             _glcutDll_entrypoint_17();
             if (flag_getValue(FLAG_091_GGM_SAUCER_CRATE_AT_DOOR)) {
                 _glcutDll_entrypoint_6(0xCA, 0x16);

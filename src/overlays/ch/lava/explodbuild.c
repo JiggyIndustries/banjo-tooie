@@ -39,7 +39,7 @@ void func_80800084_chlavaexplodbuild(Actor* arg0)
 s32 chlavaexplodbuild_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _chexploder_entrypoint_3(arg0, arg0->position, 0xC);
             func_80800138_chlavaexplodbuild(arg0);
             sfx_playCommandList(arg0->position, D_80800290_chlavaexplodbuild);

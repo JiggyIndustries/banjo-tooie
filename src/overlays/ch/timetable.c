@@ -170,7 +170,7 @@ void func_80800404_chtimetable(Actor* this)
 s32 func_808005B8_chtimetable(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             this->unk74_30 = FALSE;
             switch (((s16*)&arg2)[0]) {
                 case ASSET_D06_DIALOG_OLD_KING_COAL_PICK_UP_QUESTION:
@@ -196,7 +196,7 @@ s32 func_808005B8_chtimetable(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808007BC_chtimetable, this->scale);
             break;
 

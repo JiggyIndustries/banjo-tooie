@@ -24,7 +24,7 @@ void func_80800000_chdodgemdoors(Actor* arg0)
 s32 func_808000A0_chdodgemdoors(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (flag_getValue(FLAG_0A5_WW_DODGEMS_PAID) && flag_getValue(arg0->unk74_7 + FLAG_0A8_WW_DODGEMS_1V1_DOOR_UNLOCKED) && !flag_getValue(arg0->unk74_7 + FLAG_0AB_WW_DODGEMS_1V1_DOOR_OPEN)) {
                 func_80101FDC(arg0, 2);
                 _capod_entrypoint_13(arg0->unk0, NULL, arg0->unk74_7 * 2 + 3, 0x2010);
@@ -49,7 +49,7 @@ s32 func_808000A0_chdodgemdoors(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (arg0->unk74_7 == 0) {
                 flag_setValueTrue(arg0->unk74_7 + FLAG_0AB_WW_DODGEMS_1V1_DOOR_OPEN);
                 func_80101FDC(arg0, 2);

@@ -59,16 +59,16 @@ void func_8080005C_chbottlesparty(Actor* arg0)
 s32 func_8080009C_chbottlesparty(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             BOTTLESPARTY_DATA(arg0)->unk10 = 6.0f;
             func_80101FDC(arg0, 1);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808004A0_chbottlesparty, arg0->scale);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800138_chbottlesparty(arg0);
             break;
 

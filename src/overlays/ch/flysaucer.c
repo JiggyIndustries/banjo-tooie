@@ -946,7 +946,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
         default:
             return 0;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             if (local_0->unk24 == 0) {
                 _gcdialogcamera_entrypoint_3(D_808045F8_chflysaucer, param_0->scale);
             } else {
@@ -954,7 +954,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             }
             return 1;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (param_2.local_1.local_0) {
                 case 0x10E2:
                 case 0x10E3:
@@ -1025,7 +1025,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             param_0->unk74_30 = 0;
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             local_1 = &param_2;
             switch (local_1->local_1.local_0) {
                 case 0x10C5:
@@ -1048,7 +1048,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             }
             break;
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             switch (param_2.local_1.local_0) {
                 case 0x10C8:
                 case 0x10E6:
@@ -1060,7 +1060,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             }
             break;
 
-        case 0x56:
+        case EVENT_56_UNKNOWN:
             switch (param_2.local_0) {
                 case 0x1B:
                 case 0x1D:
@@ -1073,7 +1073,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             }
             break;
 
-        case 0x0B:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (local_2) {
                 case 0x19:
                 case 0x1B:
@@ -1115,7 +1115,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             }
             return 3;
 
-        case 0x59:
+        case EVENT_59_SPAWN_QUEUE_CALL_2:
             switch (param_2.local_0) {
                 case 0x19:
                 case 0x1B:
@@ -1129,11 +1129,11 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
             }
             return 3;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808001B4_chflysaucer(param_0, param_2.local_0);
             return 1;
 
-        case 0x0D:
+        case EVENT_0D_COLLECTABLE_SPAWNED:
             switch ((param_2.local_0 >> 16) & 0xFFFF) {
                 case 0x18:
                     func_80800424_chflysaucer(param_0, 0x72, 0x418, event_getPointer());
@@ -1925,7 +1925,7 @@ s32 func_80803D30_chflysaucer(Actor *actor, s32 msg, s32 data)
     Unk80132ED0 *sender;
 
     switch (msg) {
-        case 0x40: {
+        case EVENT_40_ACTOR_KILLED: {
             s16 *score;
             sender = *(Unk80132ED0 **) &data;
             if (_subaddiefade_entrypoint_0(actor) >= 0x61) {
@@ -1937,7 +1937,7 @@ s32 func_80803D30_chflysaucer(Actor *actor, s32 msg, s32 data)
                 actor_disableCollision(actor);
             }
             if (sender->unk18_16) {
-                event_sendToActorByMarker(sender, 0x98, 0);
+                event_sendToActorByMarker(sender, EVENT_98_SHOT_SCORED, 0);
             }
             break;
         }

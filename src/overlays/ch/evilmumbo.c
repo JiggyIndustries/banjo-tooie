@@ -1305,11 +1305,11 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
     state = actor_getAdditionalMem(actor, 0);
 
     switch (event) {
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             func_808003DC_chevilmumbo(actor, 1);
             break;
 
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return 0;
             }
@@ -1318,11 +1318,11 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
             break;
 
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_808007C4_chevilmumbo(actor, 0x14);
             break;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (((s16 *) &event_data)[0]) {
                 case ASSET_11DF_DIALOG_MINGY_JONGO_DISGUISED_MEET:
                     func_808007C4_chevilmumbo(actor, 5);
@@ -1370,7 +1370,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
             actor->unk74_30 = 0;
             break;
 
-        case 0x0B:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (event_data) {
                 case 1:
                     func_80800144_chevilmumbo(actor, 3, 1);
@@ -1393,7 +1393,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                     return 3;
             }
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808043E4_chevilmumbo,
                                          actor->scale);
 
@@ -1403,7 +1403,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
             break;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             arg_lo = event_data & 0xFFFF;
             arg_hi = (event_data & 0xFFFF0000) >> 16;
 
@@ -1413,7 +1413,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             switch (actor->unk70_10) {
                 case 7:
                 case 8:
@@ -1436,7 +1436,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (event_data) {
                 case 2: {
                     Actor *spawned;
@@ -1470,7 +1470,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
             break;
 
-        case 0x90: {
+        case EVENT_90_EXPLODER_CREATED: {
             Actor *exploder;
             exploder = actorList_getFromMarker(event_getPointer());
 
@@ -1558,7 +1558,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
             break;
         }
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_800DF3E0();
             actor_predrawMethod(actor);
 
@@ -1730,10 +1730,10 @@ s32 func_808034C8_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
     float sp1C[4];
     switch (eventId)
     {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_8080300C_chevilmumbo(arg0);
             break;
-        case 0x1C:
+        case EVENT_1C_PLAYER_HURT:
             if (actorList_getFromMarker(arg0->unk3C)->unk64_19)
             {
                 return 2;
@@ -1743,7 +1743,7 @@ s32 func_808034C8_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
                 return 1;
             }
             break;
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             sp38 = func_801040D0();
             actor_predrawMethod(arg0);
             modelRender_setBoneTransformList(sp38);
@@ -1865,7 +1865,7 @@ void func_80803920_chevilmumbo(Actor* arg0)
 
 s32 func_8080395C_chevilmumbo(Actor *arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0xB)
+    if (arg1 == EVENT_0B_CAMERA_PATH_ENDED)
     {
         return 3;
     }
@@ -1973,7 +1973,7 @@ s32 func_80803C88_chevilmumbo(Actor* arg0, s32 eventId, s32 arg2)
 {
     switch (eventId)
     {
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
         {
             modelRender_setAlpha((s32)ml_map_f(EVILMUMBOFADE_DATA(arg0)->unk14, 0.0f, 1.0f, 0.0f, 255.0f));
             modelRender_setDepthMode(2);

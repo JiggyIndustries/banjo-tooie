@@ -218,13 +218,13 @@ s32 chbadbeehive_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             _subaddierouteDll_entrypoint_1(arg0);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             ml_vec3s_to_vec3f(pos, &((Unk80132ED0 *) arg2)->unk0->unk4);
             pos[1] = arg0->position[1];
             _chexploder_entrypoint_3(arg0, pos, 0x20);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             other = actorList_getFromMarker(event_getPointer());
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AFC_chbadbeehive);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800B0C_chbadbeehive);
@@ -236,11 +236,11 @@ s32 chbadbeehive_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             _chexploder_entrypoint_9(other, 3, 2);
             break;
 
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_808008F8_chbadbeehive(arg0, 2);
             break;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!_subaddieDll_entrypoint_3(arg0)) {
                 if (!func_80107070(arg0, 1)) {
                     _subaddiefade_entrypoint_3(arg0);
@@ -250,12 +250,12 @@ s32 chbadbeehive_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 2);
             break;
 
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80800ABC_chbadbeehive);
             return 4;
 

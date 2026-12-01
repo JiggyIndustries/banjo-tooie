@@ -48,7 +48,7 @@ void func_80091F74(PlayerState* arg0, s32 arg1)
             return;
         }
         func_800F9104(1);
-        if (event_sendToAllActors(0x96, arg0->unk184) == 0)
+        if (event_sendToAllActors(EVENT_96_PLAYER_RESPAWN, arg0->unk184) == 0)
         {
             func_800A05DC(arg0);
         }

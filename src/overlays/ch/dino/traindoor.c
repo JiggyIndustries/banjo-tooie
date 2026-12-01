@@ -35,11 +35,11 @@ void func_80800000_chdinotraindoor(Actor* arg0)
 s32 chdinotraindoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80103140(arg0, (u16)((arg0->unk74_7 == 0x32) ? ASSET_949_MODEL_TDL_TRAIN_STATION_DOOR_1 : ASSET_94A_MODEL_TDL_TRAIN_STATION_DOOR_2), 0);
             break;
 
-        case 0x9D:
+        case EVENT_9D_DOOR_OPENED:
             actor_mark_delete(arg0);
             break;
     }

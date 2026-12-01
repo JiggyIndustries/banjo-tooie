@@ -178,7 +178,7 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
 {
     u32 state;
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             state = actor->unk70_10;
             if (state == 1 || state == 2 || state == 4) {
                 if (flag_getValue(FLAG_15D_DIALOG_TDL_SCROTTY) && _subaddietaxi_entrypoint_2(actor, 2))
@@ -186,10 +186,10 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
                 return 1;
             }
             return 0;
-        case 0x44:
+        case EVENT_44_TAXI_PASSENGER_SPAWNED:
             func_80800244_chdinofamilysick(actor, arg);
             return 1;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             if (func_801022E4(actor) == 0x3F7) {
                 modelRender_setAppendageVisibility(3, 1);
@@ -199,10 +199,10 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
             modelRender_setAppendageVisibility(2, 1);
             modelRender_setAppendageVisibility(3, 2);
             return 1;
-        case 0x37:
+        case EVENT_37_RESTART_ANIM:
             func_80101EE4(actor, 0.0f);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (_glcutDll_entrypoint_20()) {
                 actor_mark_delete(actor);
                 return 1;
@@ -219,7 +219,7 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
                 actor_mark_delete(actor);
             }
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_4(actor->position);
             _gcdialogcamera_entrypoint_3(D_80800E98_chdinofamilysick, actor->scale);
             return 3;
@@ -321,7 +321,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
         case 5:
             if (func_80105A5C(actor)) {
                 flag_setValueFalse(FLAG_189_TDL_SCRAT_ON_CHUFFY);
-                event_sendToActorsOfType(0x290, 0x33, 0);
+                event_sendToActorsOfType(0x290, EVENT_33_STYRACOSAURUS_KID_HELPED, 0);
                 func_80102424(actor, 6);
                 actor->unk74_0 = 0;
             } else {
@@ -358,7 +358,7 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
     f32 vec[3];
 
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             switch (map_getCurrent()) {
                 case 0x114:
                     if (_glcutDll_entrypoint_19(0x38)) {
@@ -396,7 +396,7 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
                     }
             }
             return 0;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(this);
             if (func_801022E4(this) == 0x3F7) {
                 modelRender_setAppendageVisibility(3, 1);
@@ -406,10 +406,10 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
                 modelRender_setAppendageVisibility(3, 2);
             }
             return 1;
-        case 0x33:
+        case EVENT_33_STYRACOSAURUS_KID_HELPED:
             func_80102424(this, 3);
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_4(this->position);
             _gcdialogcamera_entrypoint_3(D_80800F68_chdinofamilysick, this->scale);
             return 3;

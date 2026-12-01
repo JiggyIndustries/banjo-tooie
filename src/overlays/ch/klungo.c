@@ -659,7 +659,7 @@ void func_808002D0_chklungo(Actor *actor)
                                   actor->rotation[1] + angle, 150.0f);
                 }
 
-                event_sendToActorsOfType(0x41E, 0xA, 0);
+                event_sendToActorsOfType(0x41E, EVENT_0A_TRIGGER, 0);
                 func_80801964_chklungo(actor, 0x17);
             }
             break;
@@ -669,7 +669,7 @@ void func_808002D0_chklungo(Actor *actor)
             func_80803208_chklungo(actor);
 
             if (state->unkC == 0.0f && state->unk1A == 0) {
-                event_sendToActorsOfType(0x41E, 0x2C, 0);
+                event_sendToActorsOfType(0x41E, EVENT_2C_REMOVE, 0);
             }
 
             unk_0 = func_808031E4_chklungo(actor);
@@ -730,7 +730,7 @@ void func_808002D0_chklungo(Actor *actor)
                                                    func_808034CC_chklungo(actor) ? 0x14 : 0x13);
                     }
 
-                    event_sendToActorsOfType(0x421, 0x2C, 0);
+                    event_sendToActorsOfType(0x421, EVENT_2C_REMOVE, 0);
                     state->unk44 = 0;
                 }
 
@@ -878,11 +878,11 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             arg_ptr = (KlungoArg *) &arg;
             func_80801744_chklungo(actor, arg_ptr->h.a, arg_ptr->h.b);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (func_80802480_chklungo(actor, arg)) {
                 case 2:
                     func_80801964_chklungo(actor, 9);
@@ -892,14 +892,14 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
                     return 4;
             }
             return 3;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             arg_ptr = (KlungoArg *) &arg;
             func_80801680_chklungo(actor, arg_ptr->i);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80802B84_chklungo(actor, arg);
             break;
-        case 0x2C:
+        case EVENT_2C_REMOVE:
             if (state->unk1A) {
                 func_80801964_chklungo(actor, 0x19);
                 break;
@@ -914,7 +914,7 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
             }
             func_80801964_chklungo(actor, 0x1A);
             break;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (state->unk1A) {
                 return 0;
             }
@@ -927,18 +927,18 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
             state->unk1C--;
             actor_queueSpawnCall(actor, 2);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80803A3C_chklungo, actor->scale);
             break;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             if (state->unk40 == 0) {
                 func_80801964_chklungo(actor, 7);
             }
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80801848_chklungo(actor, arg & 0xFFFF,
                                           (arg & 0xFFFF0000) >> 16);
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_801032B0(actor, D_808038A0_chklungo[state->unk8].unk6, 0);
             if (state->unk2A) {
                 func_800FDC28(1);
@@ -946,29 +946,29 @@ s32 func_80801220_chklungo(Actor *actor, s32 msg, s32 arg)
             }
             _subaddierouteDll_entrypoint_1(actor);
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             if (state->unk1A == 0) {
                 expression = _suexpression_entrypoint_7(actor, 1, 0xAB);
                 _suexpression_entrypoint_12(expression, 70.0f, 30.0f);
                 _suexpression_entrypoint_17(expression, 1000);
             }
             break;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             if (state->unk1A == 0) {
                 _suexpression_entrypoint_8(actor, 1);
             }
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             arg_ptr = (KlungoArg *) &arg;
             func_808010E0_chklungo(actor, arg_ptr->i);
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (state->unk1A || !game_isReplayMinigame()) {
                 return 0;
             }
             func_80803158_chklungo(actor, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4E);
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             if (state->unk1A) {
                 func_80801964_chklungo(actor, 0x19);
                 return 0;
@@ -1012,10 +1012,10 @@ void func_80801680_chklungo(Actor *actor, s32 unk_1)
             if (state->unk1A == 0) {
                 func_80801964_chklungo(actor, 24);
                 comusic_playTrack(14);
-                event_sendToActorsOfType(0x41E, 0x2C, 1);
+                event_sendToActorsOfType(0x41E, EVENT_2C_REMOVE, 1);
             } else {
                 comusic_playTrack(15);
-                event_sendToActorsOfType(0x41E, 0x2C, 0);
+                event_sendToActorsOfType(0x41E, EVENT_2C_REMOVE, 0);
             }
     }
 }
@@ -1153,7 +1153,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
                 func_808025CC_chklungo(actor, 2);
             }
 
-            event_sendToActorsOfType(0x41F, 8, 0);
+            event_sendToActorsOfType(0x41F, EVENT_08_DEACTIVATE, 0);
             break;
 
         case 7:
@@ -1349,15 +1349,15 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
             func_808025CC_chklungo(actor, 5);
             actor_disableCollision(actor);
 
-            event_sendToActorsOfType(0x423, 0x4F, 0);
+            event_sendToActorsOfType(0x423, EVENT_4F_FINISHED, 0);
 
             flag_setValueTrue(data->unk8 + FLAG_318_KLUNGO_1_DEFEATED);
             break;
 
         case 30:
             func_808025CC_chklungo(actor, 6);
-            event_sendToActorsOfType(0x41F, 7, 0);
-            event_sendToActorsOfType(0x420, 7, 0);
+            event_sendToActorsOfType(0x41F, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(0x420, EVENT_07_ACTIVATE, 0);
             break;
 
         case 31:
@@ -1703,7 +1703,7 @@ void func_80802B84_chklungo(Actor *actor, s32 kind)
 
             if (other->unk70_25 == 0) {
                 actor_mark_delete(other);
-                event_sendToActorsOfType(0x41E, 0xA, 0);
+                event_sendToActorsOfType(0x41E, EVENT_0A_TRIGGER, 0);
                 return;
             }
 

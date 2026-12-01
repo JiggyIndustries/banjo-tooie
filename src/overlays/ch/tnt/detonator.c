@@ -63,7 +63,7 @@ void func_80800054_chtntdetonator(Actor* this)
             target = (this->unk3C != NULL) ? actorList_getFromMarker(this->unk3C) : NULL;
             if (target != NULL)
             {
-                event_sendToActor(target, 5, 0);
+                event_sendToActor(target, EVENT_05_EXPLODE, 0);
             }
             actor_mark_delete(this);
         }
@@ -144,7 +144,7 @@ s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2)
 
     switch (msg)
     {
-    case 5:
+    case EVENT_05_EXPLODE:
         if (this->unk3C != NULL)
         {
             target = actorList_getFromMarker(this->unk3C);
@@ -187,7 +187,7 @@ s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2)
         func_80102424(this, 2);
         _subaddieDll_entrypoint_4(this, 1);
         break;
-    case 6:
+    case EVENT_06_GET_POSITION:
         event_setVec3(ml_vec3f_is_zero(TNTDETONATOR_DATA(this)->unk0) ? this->position : TNTDETONATOR_DATA(this)->unk0);
         break;
     default:

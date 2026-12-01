@@ -66,14 +66,14 @@ s32 func_80800064_chcrate(Actor* arg0, s32 msg, s32 arg2)
     Unk80132ED0* model;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             model = *(Unk80132ED0**)&arg2;
             func_800EC398(model, CRATE_DATA(arg0)->pos);
             CRATE_DATA(arg0)->pos[1] += func_800EC708(model);
             _chexploder_entrypoint_4(arg0, &model->unk0->unk4, 4);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800104_chcrate(arg0);
             break;
 

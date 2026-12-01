@@ -76,7 +76,7 @@ void func_808000C8_chlifeforcespell(Actor* arg0)
         case 3:
             if (_sumumbofx_entrypoint_22(fx) < 0.05f) {
                 _sumumbofx_entrypoint_1(arg0, 1);
-                event_sendToActorByMarker(arg0->unk3C, 0x4C, 0);
+                event_sendToActorByMarker(arg0->unk3C, EVENT_4C_SPELL_EFFECT_ENDED, 0);
                 actorMarker_mark_delete(arg0->unk0);
                 flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
                 flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);

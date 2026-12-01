@@ -102,25 +102,25 @@ void func_80800234_chswappy(Actor* this, Unk80132ED0* other)
 s32 func_80800300_chswappy(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_808000B0_chswappy(this, 1);
             break;
 
-        case 0x16:
+        case EVENT_16_DUO_SPLIT:
             func_808000B0_chswappy(this, 1);
             func_80103110(this, 1);
             actor_enableCollision(this);
             _subaddiefade_entrypoint_2(this);
             break;
 
-        case 0x17:
+        case EVENT_17_DUO_JOINED:
             func_808000B0_chswappy(this, 1);
             func_80103110(this, 0);
             actor_disableCollision(this);
             _subaddiefade_entrypoint_5(this);
             break;
 
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             func_80800234_chswappy(this, *(Unk80132ED0**)&arg2);
             break;
 

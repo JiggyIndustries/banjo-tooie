@@ -74,7 +74,7 @@ void func_80800118_chballoonbomb(Actor* arg0)
 
 s32 func_808001F8_chballoonbomb(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         func_80800294_chballoonbomb(arg0);
         return TRUE;
     }

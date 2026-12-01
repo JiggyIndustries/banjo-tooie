@@ -323,13 +323,13 @@ s32 func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg)
     s32 dialog_id;
     s32 item_dialog_id;
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080077C_chnicecavemen(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             _subaddiepalette_entrypoint_4(actor, &((NicecavemenMem *) actor_getAdditionalMem(actor, 0))->palette);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (arg) {
                 case 9:
                 case 12:
@@ -357,16 +357,16 @@ s32 func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg)
                 default:
                     return 3;
             }
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800624_chnicecavemen(actor, *(ModelBin **) &arg);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808018D8_chnicecavemen, actor->scale);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_808013D0_chnicecavemen(actor, arg & 0xFFFF,
                                                (arg & 0xFFFF0000) >> 16);
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             expr = _suexpression_entrypoint_7(actor, 1, 0xA2);
             _suexpression_entrypoint_12(expr, 6e+01f, 15.0f);
             _suexpression_entrypoint_17(expr, 800);
@@ -833,9 +833,9 @@ void func_80801604_chnicecavemen(Actor *actor)
 
 s32 func_808016E8_chnicecavemen(Actor *actor, s32 event, CaveEvent60 arg)
 {
-    if (event == 0x40) {
+    if (event == EVENT_40_ACTOR_KILLED) {
         if (arg.local_0->unk18_16) {
-            event_sendToActorByMarker(arg.local_0, 0x92, 0);
+            event_sendToActorByMarker(arg.local_0, EVENT_92_EGG_LIT_FIRE, 0);
         }
         // Matching: empty block needed for the match.
         if (arg.local_0) {

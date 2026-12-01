@@ -145,7 +145,7 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
     Unk80132ED0* sender;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             other = *(Unk80132ED0**)&arg2;
             if (other->unk24_22 == 0x270 && !_sueggmisc_entrypoint_0(other) && arg0->unk0->unk18_17 == 1) {
                 func_800EC398(other, otherPos);
@@ -175,7 +175,7 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
             }
             /* fallthrough */
         case EVENT_3E_ACTOR_TOUCHED:
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             sender = *(Unk80132ED0**)&arg2;
             if (sender->unk24_22 == 0 && character_includedInTransformMask(sender->unk18_5, ALLOW_CLOCKWORK)) {
                 return FALSE;
@@ -184,7 +184,7 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
             func_80109600(arg0, *(Unk80132ED0**)&arg2);
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return 5 - flag_countTrue(FLAG_17A_TDL_ROCKNUT_1_DEFEATED, 5);
 
         case EVENT_2E_ACTOR_DIALOG_ENDED:
@@ -199,7 +199,7 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800B68_charmouredcaveman, arg0->scale);
             break;
 

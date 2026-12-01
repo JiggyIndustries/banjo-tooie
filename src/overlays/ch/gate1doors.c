@@ -21,7 +21,7 @@ s32 func_80800000_chgate1doors(Actor* arg0, s32 msg, s32 arg2)
     Actor* other;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             other = actorList_getFromMarker(arg0->unk3C);
             if ((s32)arg0->unk70_10 < 3) {
                 func_80103110(arg0, 1);

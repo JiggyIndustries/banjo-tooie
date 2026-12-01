@@ -88,7 +88,7 @@ void func_80800118_chconga(Actor* arg0)
                 func_80102424(arg0, 2);
                 _subaddiedialog_entrypoint_11(arg0->unk0, CONGA_DATA(arg0)->textId, 0xE, arg0->position, 0x52);
                 if (ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM) && ability_getValue(ABILITY_2D_EGGS_GRENADE)) {
-                    event_sendToActorsOfType(0x46E, 7, 0);
+                    event_sendToActorsOfType(0x46E, EVENT_07_ACTIVATE, 0);
                 }
             }
             break;
@@ -115,10 +115,10 @@ s32 func_808002A0_chconga(Actor* arg0, s32 msg, s32 arg2)
             func_80800374_chconga(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80800478_chconga(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808006E8_chconga, arg0->scale);
             break;
 
@@ -153,7 +153,7 @@ void func_80800374_chconga(Actor* arg0, s32 arg1, s32 arg2)
         case ASSET_1101_DIALOG_CONGA_BIG_TOP_ENTRY:
             func_80102424(arg0, 4);
             func_80105A9C(arg0, 400.0f);
-            event_sendToActorsOfType(0x13C, 10, 0);
+            event_sendToActorsOfType(0x13C, EVENT_0A_TRIGGER, 0);
             break;
 
         default:
@@ -205,7 +205,7 @@ void func_80800538_chconga(Actor* arg0)
         }
     }
     if (_subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808006F8_chconga) == 0x1101) {
-        event_sendToActorsOfType(0x46E, 7, 0);
+        event_sendToActorsOfType(0x46E, EVENT_07_ACTIVATE, 0);
     }
 }
 

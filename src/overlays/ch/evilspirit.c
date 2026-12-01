@@ -317,22 +317,22 @@ s32 func_808005EC_chevilspirit(Actor *actor, s32 msg, s32 data)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801F1C_chevilspirit(actor, ((s16 *) &data)[0], ((s16 *) &data)[1]);
             break;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_80802024_chevilspirit(actor, ((s16 *) &data)[0], ((s16 *) &data)[1]);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80801C04_chevilspirit(actor);
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(actor, &state->unk40, data & 0xFFFF,
                                            (data & 0xFFFF0000) >> 16);
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808021D0_chevilspirit, actor->scale);
             break;
         default:
@@ -614,7 +614,7 @@ void __chevilspirit_updateAttachPoint(Actor *actor)
     Actor *linked;
     linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
     event_setFloat(func_8010CD28(actor));
-    if (event_sendToActor(linked, 0x97, 0) <= 0) {
+    if (event_sendToActor(linked, EVENT_97_EVIL_SPIRIT_ATTACH_POINT, 0) <= 0) {
         ml_vec3f_copy(EVILSPIRIT_DATA(actor)->unk0, linked->position);
         EVILSPIRIT_DATA(actor)->unk0[1] +=
             linked->scale * linked->unk68_0 +
@@ -719,7 +719,7 @@ int func_80801840_chevilspirit(Actor *actor)
     if (!linked->unk64_24) {
         linked->unk64_29 = 0;
         _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 0));
-        event_sendToActor(linked, 2, 0);
+        event_sendToActor(linked, EVENT_02_EVIL_SPIRIT_RELEASE, 0);
         return 0;
     }
     return 1;
@@ -759,7 +759,7 @@ s32 func_80801988_chevilspirit(Actor *actor, Unk80132ED0 *target_link, s32 skip_
     if (skip_sound == 0) {
         func_80802090_chevilspirit(actor, D_808021E0_chevilspirit);
     }
-    event_sendToActor(target, 1, 0);
+    event_sendToActor(target, EVENT_01_EVIL_SPIRIT_POSSESS, 0);
     return 1;
 }
 
@@ -770,11 +770,11 @@ int func_80801A6C_chevilspirit(Actor *actor, s32 arg)
 
     if (func_80801840_chevilspirit(actor) != 0) {
         linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
-        if (event_sendToActor(linked, 0x46, arg) > 0) {
+        if (event_sendToActor(linked, EVENT_46_EVIL_SPIRIT_RELEASE_QUERY, arg) > 0) {
             return 0;
         }
         linked->unk64_29 = 0;
-        event_sendToActor(linked, 2, 0);
+        event_sendToActor(linked, EVENT_02_EVIL_SPIRIT_RELEASE, 0);
         _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 0));
     }
     return 1;

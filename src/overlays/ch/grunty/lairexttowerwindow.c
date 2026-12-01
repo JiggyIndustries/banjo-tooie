@@ -23,10 +23,10 @@ s32 func_80800008_chgruntylairexttowerwindow(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         _chexploder_entrypoint_3(arg0, arg0->position, 0xCU);
         break;
-    case 0x90:
+    case EVENT_90_EXPLODER_CREATED:
         func_80800070_chgruntylairexttowerwindow(arg0);
         break;
     default:

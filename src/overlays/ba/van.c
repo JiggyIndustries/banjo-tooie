@@ -21,7 +21,7 @@ void bavan_entrypoint_1(PlayerState *self) {
     f32 sp1C[3];
     func_8009DE38(self, 0x505, 1.0f);
     player_getCoords(self, sp1C);
-    event_sendToPropActorsNear(sp1C, 0x19, self->unk184);
+    event_sendToPropActorsNear(sp1C, EVENT_19_VAN_HORN, self->unk184);
 }
 
 void bavan_entrypoint_2(PlayerState *self) {

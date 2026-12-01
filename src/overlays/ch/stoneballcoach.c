@@ -14,15 +14,15 @@ ActorData D_808003D4_chstoneballcoach = {599, 371, ASSET_676_MODEL_FRIENDLY_STON
 s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808003B8_chstoneballcoach, arg0->scale);
             break;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             arg0->unk70_10 = 1;
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 1);
             break;

@@ -417,12 +417,12 @@ s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info)
     Actor *door;
 
     switch (event) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             door = spawn_child_actor(0x316, &actor);
             actor->unk3C = door->unk0;
             door->unk3C = actor->unk0;
             break;
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if (actor->unk3C) {
                 door = actorList_getFromMarker(actor->unk3C);
                 if (((Unk80132ED0 *) info)->unk24_22 == 0) {
@@ -962,15 +962,15 @@ s32 func_80801FA4_chchuffy(Actor *actor, s32 event, s32 info)
     s32 model_id;
 
     switch (event) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             model_id = flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED) ? ASSET_87A_MODEL_CHUFFY_CAB_DOOR_RAISED : ASSET_879_MODEL_CHUFFY_CAB_DOOR;
             func_80103140(actor, (u16) model_id, actor->unk0->unk16);
             actor_setCollision(actor, flag_getValue(FLAG_095_MUMBO_MAGIC_LEVITATE_CHUFFY_RAISED));
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             actor->unk74_30 = 0;
             break;
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             // Matching: taking the address of the parameter is needed for the match.
             func_80802060_chchuffy(actor, (*(Unk80132ED0 **) &info));
             break;

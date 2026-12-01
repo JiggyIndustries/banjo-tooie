@@ -237,7 +237,7 @@ void func_80800220_chdinoboss(Actor *actor)
                         func_80800F70_chdinoboss(actor, 2);
                     }
 
-                    event_sendToActorsOfType(0x461, 8, 0);
+                    event_sendToActorsOfType(0x461, EVENT_08_DEACTIVATE, 0);
                 }
             }
 
@@ -563,13 +563,13 @@ void func_80800220_chdinoboss(Actor *actor)
 s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_80800E88_chdinoboss(actor, arg);
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800F28_chdinoboss(actor, arg);
             return 1;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (arg) {
                 case 11:
                     func_80802500_chdinoboss(actor);
@@ -583,24 +583,24 @@ s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg)
                     return 4;
             }
             return 3;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801408_chdinoboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             return 1;
-        case 0x31:
+        case EVENT_31_RETURNED:
             func_8080248C_chdinoboss(actor, 0x1B, 0x30);
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17DF_DIALOG_TERRY_EGGS_COMPLETE, 6, actor->position, 0x57);
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80801900_chdinoboss(actor);
             return 1;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame())
                 return 0;
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4E, actor->position, 0x57);
             return 1;
         default:
             return 0;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
             func_80800F70_chdinoboss(actor, 0x19);
             return 1;
@@ -795,8 +795,8 @@ void func_80801408_chdinoboss(Actor *actor, s32 dialog_id, s32 result)
             collectable_spawnItem(JIGGY_2C_TDL_BOSS_TERRY, TYPE_1_JIGGY, 0, 1, 0);
             func_8080248C_chdinoboss(actor, 0xB, 0x10);
             func_80800F70_chdinoboss(actor, 0x14);
-            event_sendToActorsOfType(0x461, 7, 0);
-            event_sendToActorsOfType(0x469, 7, 0);
+            event_sendToActorsOfType(0x461, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(0x469, EVENT_07_ACTIVATE, 0);
             break;
         case ASSET_17B7_DIALOG_TERRY_EGGS_REMINDER:
         case ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION:
@@ -1289,7 +1289,7 @@ s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data)
 {
     s32 map_id;
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (msg_data) {
                 case 0x1D:
                     _capod_entrypoint_14();
@@ -1305,10 +1305,10 @@ s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data)
                     actor->actorData[4] = -1;
             }
             return 2;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80802864_chdinoboss(actor, msg_data);
             return 1;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             map_id = map_getCurrent();
             if (msg_data != 0x33) {
                 return 0;

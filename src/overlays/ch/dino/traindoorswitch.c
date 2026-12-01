@@ -12,7 +12,7 @@ ActorData D_80800080_chdinotraindoorswitch = {835, 1180, ASSET_86D_MODEL_CHUFFY_
 // func_80800000_chdinotraindoorswitch
 s32 chdinotraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         _glcutDll_entrypoint_6(MAP_114_TDL_TRAIN_STATION, 0x3C);
         return TRUE;
     }

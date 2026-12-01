@@ -144,8 +144,8 @@ void func_808000F4_chclinker(Actor* arg0)
 s32 func_808002B0_chclinker(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
-            event_sendToActorsOfType(0x2BF, 0x4F, 0);
+        case EVENT_40_ACTOR_KILLED:
+            event_sendToActorsOfType(0x2BF, EVENT_4F_FINISHED, 0);
             func_80800304_chclinker(arg0, 2);
             break;
 
@@ -339,7 +339,7 @@ void func_808008E0_chclinker(Actor* arg0, s32 state)
                 func_800CE88C(0, 0);
             }
             if (arg0->unk3C) {
-                event_sendToActorByMarker(arg0->unk3C, 0x4F, 0);
+                event_sendToActorByMarker(arg0->unk3C, EVENT_4F_FINISHED, 0);
                 arg0->unk3C = NULL;
             }
             break;
@@ -492,7 +492,7 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
 
     data = actor_getAdditionalMem(this, 0);
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (func_8080045C_chclinker(&this)) {
                 data = actor_getAdditionalMem(this, 0);
                 func_80800598_chclinker(this);
@@ -505,25 +505,25 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
 
             break;
 
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             if (--data->unk0 != 0) {
                 coMusicPlayer_playMusic(0xE, -1);
             } else {
                 func_808008E0_chclinker(this, game_isReplayMinigame() ? 7 : 4);
             }
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             this->unk3C = spawn_child_actor(0x178, &this)->unk0;
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80800C9C_chclinker(this, arg.h.a, arg.h.b);
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800D24_chclinker(this, arg.h.a, arg.h.b);
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_808008E0_chclinker(this, 5);
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return 0;
             }
@@ -588,11 +588,11 @@ void func_8080112C_chclinker(Actor* arg0)
 s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             func_8080100C_chclinker(arg0, arg2);
             return TRUE;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg0->unk70_10 == 4) {
                 func_800F7F98(character_getActiveIndex(), 0);
                 func_800F7B9C(character_getActiveIndex(), 0x73);
@@ -607,7 +607,7 @@ s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2)
             func_800F7F98(character_getActiveIndex(), 0);
             return TRUE;
 
-        case 0x77:
+        case EVENT_77_PLAYER_ENTERED_FIRST_PERSON:
             if (arg0->unk70_10 == 2) {
                 func_800F7B9C(arg2, 0x73);
                 func_80101FDC(arg0, 1);

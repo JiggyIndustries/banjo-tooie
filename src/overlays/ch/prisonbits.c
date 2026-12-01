@@ -167,15 +167,15 @@ s32 func_80800280_chprisonbits(enum flag_e flag)
 s32 func_808002A0_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
-            event_sendToActorsOfType(0x11F, 0xA, 0);
+        case EVENT_07_ACTIVATE:
+            event_sendToActorsOfType(0x11F, EVENT_0A_TRIGGER, 0);
             break;
 
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             func_80800344_chprisonbits(arg0);
             break;
 
-        case 0x91:
+        case EVENT_91_ACTOR_STOOD_ON:
             if (flag_getValue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN)) {
                 return FALSE;
             }
@@ -208,7 +208,7 @@ void func_80800344_chprisonbits(Actor* arg0)
         }
         if (mem->code[++mem->index] == 0) {
             flag_setValueTrue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN);
-            event_sendToActorsOfType(0x11E, 7, 0);
+            event_sendToActorsOfType(0x11E, EVENT_07_ACTIVATE, 0);
         }
     } else if (func_80800280_chprisonbits(MT_PRISON_COMPOUND_SPECIFIC_FLAG_0_STAR_SWITCH_PRESSED)
                || func_80800280_chprisonbits(MT_PRISON_COMPOUND_SPECIFIC_FLAG_1_MOON_SWITCH_PRESSED)
@@ -350,11 +350,11 @@ s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800CC4_chprisonbits(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg2 == 0xC) {
                 _susubgame_entrypoint_6(arg0, &((PrisonBitsMem*)actor_getAdditionalMem(arg0, 0))->game, 0x11, 0x2820, NULL);
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F42_DIALOG_DILBERTA_MT_CUTSCENE, 0x44, arg0->position, 0x32);
@@ -363,20 +363,20 @@ s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
             }
             return FALSE;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             _suexpression_entrypoint_7(arg0, 1, 0x32);
             _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 45.0f, 15.0f);
             _suexpression_entrypoint_14(actor_getAdditionalMem(arg0, 1), 1.0f, 1.0f);
             break;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             _suexpression_entrypoint_8(arg0, 1);
             break;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             ml_vec3f_assign_value(pos, 0.0f, func_8010CD28(arg0), 0.0f);
             _gcdialogcamera_entrypoint_3(D_80801098_chprisonbits, arg0->scale);
             _gcdialogcamera_entrypoint_5(pos);

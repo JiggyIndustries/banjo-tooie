@@ -157,13 +157,13 @@ s32 func_808000C0_chexploder(Actor *actor, s32 msg, s32 data)
     ExploderMem *anim;
 
     switch (msg) {
-        case 0xAB:
+        case EVENT_AB_DRAW:
             actor_drawWithPreDrawEvent(actor, event_getPointer());
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800154_chexploder(actor, *(ModelBin **) &data);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             anim = actor_getAdditionalMem(actor, 0);
             func_80103140(actor, anim->unk14, anim->unk16);
             break;
@@ -570,7 +570,7 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
         func_80800D7C_chexploder(actor, source, EXPLODER_DATA(actor)->center, options);
     }
     event_setPointer(actor->unk0);
-    event_sendToActor(source, 0x90, head->unk14);
+    event_sendToActor(source, EVENT_90_EXPLODER_CREATED, head->unk14);
     func_80800F74_chexploder(actor, source);
     func_808010E0_chexploder(actor, source, options);
 }
@@ -609,7 +609,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     if (source) {
         event_setPointer(actor->unk0);
 
-        if (event_sendToActor(source, 0x8D, id) > 0) {
+        if (event_sendToActor(source, EVENT_8D_GET_EXPLOSION_CENTER, id) > 0) {
             event_getVec3(EXPLODER_DATA(actor)->center);
         }
     }
@@ -630,7 +630,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     }
     if (source) {
         event_setPointer(actor->unk0);
-        event_sendToActor(source, 0x90, head->unk14);
+        event_sendToActor(source, EVENT_90_EXPLODER_CREATED, head->unk14);
     }
     func_80800F74_chexploder(actor, source);
     func_808010E0_chexploder(actor, source, args.flags);

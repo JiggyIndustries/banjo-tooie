@@ -14,18 +14,18 @@ ActorData D_80800144_chcrackarchwall = {172, 299, ASSET_8F9_MODEL_HFP_CRACK_ARCH
 s32 func_80800000_chcrackarchwall(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (flag_getValue(arg0->unk74_7)) {
                 actor_mark_delete(arg0);
             }
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             flag_setValueTrue(arg0->unk74_7);
             _chexploder_entrypoint_3(arg0, arg0->position, 0xC);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808000F0_chcrackarchwall);
             sfx_playCommandList(arg0->position, D_80800130_chcrackarchwall);
             break;

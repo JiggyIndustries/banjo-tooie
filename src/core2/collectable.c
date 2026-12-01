@@ -182,18 +182,18 @@ s32 collectable_setJinjoPattern(void)
 // func_800CFBC8
 void collectable_setupActor(Actor* arg0, s32 itemFlag, CollectableId itemType, s32 arg3)
 {
-	event_sendToActor(arg0, 0x13, itemFlag);
+	event_sendToActor(arg0, EVENT_13_SET_ITEM_FLAG, itemFlag);
 	if (collectable_isMrPatchOrSSLUMBERJiggy(itemFlag, itemType) != 0)
 	{
 		_subaddieDll_entrypoint_4(arg0, 1);
 	}
 	if (collectable_isKingCoalOrMingyJongoReward(itemFlag, itemType) != 0)
 	{
-		event_sendToActor(arg0, 0x12, 1);
+		event_sendToActor(arg0, EVENT_12_STICK_TO_FLOOR, 1);
 	}
 	if (collectable_getSpecialColorIdx(itemFlag, itemType) != -1)
 	{
-		event_sendToActor(arg0, 0x55, 1);
+		event_sendToActor(arg0, EVENT_55_COLLECTABLE_LIGHT, 1);
 	}
 }
 
@@ -783,7 +783,7 @@ void collectable_collectItem(s32 arg0, CollectableId itemType)
         case TYPE_1_JIGGY:
             func_800D24E8(0xD6, collectable_getCollectedTotal(TYPE_1_JIGGY), 0);
         case TYPE_0_JINJO:
-            event_sendToAllActors(0xB7, (arg0 << 0x10) | (itemType & 0xFFFF));
+            event_sendToAllActors(EVENT_B7_JIGGY_OR_JINJO_COLLECTED, (arg0 << 0x10) | (itemType & 0xFFFF));
             break;
         }
     }
@@ -848,7 +848,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
         sp2C = collectable_itemSpawnMovement(PROP_21F_JIGGY_REAL, coords, spawnStyle, &sp28);
         if (sp28 == 0)
         {
-            event_sendToActor(sp2C, 0x14, 1);
+            event_sendToActor(sp2C, EVENT_14_PLAY_APPEAR_JINGLE, 1);
         }
         collectable_setMarkerForJiggy(itemFlag, itemType, sp2C->unk0);
         break;
@@ -856,14 +856,14 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
         sp2C = collectable_itemSpawnMovement(PROP_1F4_JINJO_REAL, coords, spawnStyle, &sp28);
         if (sp28 == 0)
         {
-            event_sendToActor(sp2C, 0x14, 1);
+            event_sendToActor(sp2C, EVENT_14_PLAY_APPEAR_JINGLE, 1);
         }
         break;
     case TYPE_4_CHEATO:
         sp2C = collectable_itemSpawnMovement(PROP_136_CHEATOPAGE_REAL, coords, spawnStyle, &sp28);
         if (sp28 == 0)
         {
-            event_sendToActor(sp2C, 0x14, 1);
+            event_sendToActor(sp2C, EVENT_14_PLAY_APPEAR_JINGLE, 1);
         }
         break;
     case TYPE_2_EMPTY_HONEYCOMB:
@@ -888,7 +888,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
     if ((arg3 != NULL) && (arg3->unk18_16))
     {
         event_setPointer(sp2C->unk0);
-        event_sendToActorByMarker(arg3, 0xD, arg0);
+        event_sendToActorByMarker(arg3, EVENT_0D_COLLECTABLE_SPAWNED, arg0);
     }
     return sp2C->unk0;
 }

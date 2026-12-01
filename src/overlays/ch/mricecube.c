@@ -142,7 +142,7 @@ void func_808000AC_chmricecube(Actor* arg0)
             sfx_playCommandList(arg0->position, D_80800990_chmricecube);
             func_80102424(arg0, 9);
             arg0->unk58 = 4.0f;
-            event_sendToActorsOfType(0x439, 0xA, 0x3E7);
+            event_sendToActorsOfType(0x439, EVENT_0A_TRIGGER, 0x3E7);
         }
         break;
     case 9:
@@ -193,7 +193,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(arg0, 4);
         }
         break;
-    case 0x40:
+    case EVENT_40_ACTOR_KILLED:
         sp34 = *(Unk80132ED0**)&arg2;
         func_8010A624(arg0);
         ml_vec3f_copy(sp38, arg0->position);
@@ -205,7 +205,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
         actor_disableCollision(arg0);
         func_800FC660(0xE);
         break;
-    case 0x49:
+    case EVENT_49_MAP_LOADED:
         if ((map_getCurrent() == MAP_127_HFP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49) != 0))
         {
             _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_13CC_DIALOG_GEORGE_ICE_CUBE_WRONG_SIDE, 4, NULL, 0xA9);
@@ -217,7 +217,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
             break;
         }
         return 0;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3(D_808009A8_chmricecube, arg0->scale);
         break;
     case EVENT_95_ACTOR_SPAWNED:

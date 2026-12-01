@@ -90,15 +90,15 @@ void func_80800040_chdingpot(Actor* arg0)
 s32 func_8080021C_chdingpot(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80102424(arg0, 1);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808005A4_chdingpot, arg0->scale);
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             func_800F7F98(character_getActiveIndex(), 0);
             return 3;
 

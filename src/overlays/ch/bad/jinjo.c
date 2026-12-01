@@ -350,16 +350,16 @@ s32 chbadjinjo_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             func_80103140(arg0, ASSET_643_MODEL_JINJO, mem->unk24 + 0xC31);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80801090_chbadjinjo(arg0, D_808012E8_chbadjinjo);
             func_80800E28_chbadjinjo(arg0, 7);
             break;
 
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_80800E28_chbadjinjo(arg0, 5);
             break;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!_subaddieDll_entrypoint_3(arg0)) {
                 if (!func_80107070(arg0, 1)) {
                     _subaddiefade_entrypoint_3(arg0);
@@ -369,16 +369,16 @@ s32 chbadjinjo_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 2);
             break;
 
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_8080124C_chbadjinjo);
             return 5;
 
-        case 0x4D:
+        case EVENT_4D_FELL_OUT_OF_MAP:
             if (!func_80107070(arg0, 3)) {
                 return FALSE;
             }

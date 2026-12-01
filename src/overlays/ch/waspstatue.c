@@ -97,7 +97,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
             comusic_playTrack(0x10);
             func_800D2498(0xFF, 0, 0);
             _subaddiedialog_entrypoint_11(this->unk0, ASSET_1418_DIALOG_ZUBBA_STATUE_NEST_OPEN, 0xF, this->position, 0x6D);
-            event_sendToActorsOfType(0x411, 7, 0);
+            event_sendToActorsOfType(0x411, EVENT_07_ACTIVATE, 0);
             flag_setValueTrue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN);
             this->unk58 = 2.0f;
             func_800CE88C(0, 0);
@@ -116,14 +116,14 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
     s32 state;
 
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (!flag_getValue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER)) {
                 flag_setValueTrue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER);
                 _subaddiedialog_entrypoint_11(this->unk0, ASSET_1417_DIALOG_ZUBBA_STATUE_ONLY_BEES_ENTER, 0xF, this->position, 0x6D);
             }
             return TRUE;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             state = this->unk70_10;
             if (state == 1) {
                 func_80800134_chwaspstatue(this, 2);
@@ -139,19 +139,19 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x15) {
                 func_80800134_chwaspstatue(this, 3);
                 flag_setValueTrue(FLAG2_6D8_CCL_ZUBBA_STATUE_FIRST_HIT_CUTSCENE);
             }
             return 3;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(this);
             func_800DF6BC(ml_map_f(this->unk58, 0.0f, 2.0f, 0, 255.0f), 0xFF);
             return TRUE;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             if (((s16*)&arg2)[0] == ASSET_1416_DIALOG_ZUBBA_STATUE_FIRST_HIT) {
                 if (((s16*)&arg2)[1] != 0) {
                     return 0x14;

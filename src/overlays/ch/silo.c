@@ -487,13 +487,13 @@ s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2)
     NewOptionMenu* option;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (arg0->unk6C_0) {
                 func_808004C0_chsilo(arg0, 2);
             }
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             if (arg0->unk64_20) {
                 modelRender_setAppendageVisibility(3, 2);
@@ -506,7 +506,7 @@ s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2)
             func_8080087C_chsilo(arg0);
             break;
 
-        case 0x20:
+        case EVENT_20_OPTION_MENU_CALLBACK:
             option = event_getPointer();
             switch (((s16*)&arg2)[1]) {
                 case 3:

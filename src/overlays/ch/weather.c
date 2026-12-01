@@ -169,7 +169,7 @@ void func_8080038C_chweather(Actor* arg0)
 
 s32 func_808003BC_chweather(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         func_80800138_chweather(arg0, 2);
         return TRUE;
     }

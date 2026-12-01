@@ -555,7 +555,7 @@ s32 sucoaster_entrypoint_9(Actor *actor, s32 state_id, s32 arg)
 
     msg.s.arg = arg;
     msg.s.state_id = state_id;
-    if (event_sendToActor(actor, 0x42, msg.value) > 0) {
+    if (event_sendToActor(actor, EVENT_42_COASTER_STATE_REQUEST, msg.value) > 0) {
         sucoaster_entrypoint_10(actor, state_id);
         return 1;
     }
@@ -839,21 +839,21 @@ s32 sucoaster_eventHandler(Actor *actor, s32 msg, s32 arg)
     s32 result;
 
     switch (msg) {
-        case 1:
-        case 2:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!actor->unk78_2) {
                 _sucoasterplayer_entrypoint_1(actor);
             }
             break;
-        case 3:
+        case EVENT_03_FROZEN:
             actor->unk64_30 = 0;
             actor->unk64_24 = 0;
             break;
-        case 4:
+        case EVENT_04_UNFROZEN:
             actor->unk64_30 = 1;
             actor->unk64_24 = 1;
             break;
-        case 0x2B:
+        case EVENT_2B_ON_FIRE:
             coaster = actor_getAdditionalMem(actor, 0);
             flag = arg == 0;
             actor->unk64_30 = flag;
@@ -862,7 +862,7 @@ s32 sucoaster_eventHandler(Actor *actor, s32 msg, s32 arg)
                 coaster->unk13 = time_secondsToFrames(1.8f);
             }
             break;
-        case 0x50:
+        case EVENT_50_PLAYER_HURT_LEVEL:
             if (actor->unk70_10 == 9) {
                 mem = actor_getAdditionalMem(actor, 0);
                 if (mem->unk18_21) {
@@ -871,12 +871,12 @@ s32 sucoaster_eventHandler(Actor *actor, s32 msg, s32 arg)
                 }
             }
             return 0;
-        case 0x4D:
+        case EVENT_4D_FELL_OUT_OF_MAP:
             if (func_80107070(actor, 3) == 0) {
                 return 0;
             }
             break;
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             switch (arg) {
                 case 0:
                     actor_enableCollision(actor);
@@ -886,13 +886,13 @@ s32 sucoaster_eventHandler(Actor *actor, s32 msg, s32 arg)
                 default:
                     goto brk;
             }
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80802690_sucoaster(actor, actor_getAdditionalMem(actor, 0));
             return 1;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80802728_sucoaster(actor, actor_getAdditionalMem(actor, 0));
             return 1;
-        case 0x94:
+        case EVENT_94_FREEZE_GET_EXPRESSION:
             if (actor_getAdditionalMem(actor, 1) == 0) {
                 return 0;
             }
@@ -900,21 +900,21 @@ s32 sucoaster_eventHandler(Actor *actor, s32 msg, s32 arg)
             _suexpression_entrypoint_13(actor_getAdditionalMem(actor, 1), &params.pos[1], &params.pos[0]);
             event_setVec3(params.pos);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(actor);
             return 1;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             coaster = actor_getAdditionalMem(actor, 0);
             event_setPointer(_sucoasterdata_entrypoint_5(coaster->unk18_28,
                                                       actor->unk6C_9, &result));
             return result;
-        case 0x9A:
+        case EVENT_9A_COASTER_DIE:
             if (actor->unk70_10 != 0xC) {
                 sucoaster_entrypoint_10(actor, 0xC);
                 _subaddieDll_entrypoint_4(actor, 1);
             }
         brk:
-        case 0x42:
+        case EVENT_42_COASTER_STATE_REQUEST:
             break;
         default:
             return 0;

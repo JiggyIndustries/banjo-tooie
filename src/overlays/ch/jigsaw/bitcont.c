@@ -37,7 +37,7 @@ s32 func_80800084_chjigsawbitcont(Actor* this, s32 msg, s32 arg2)
 
     mem = actor_getAdditionalMem(this, 0);
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             if (arg2 == -1) {
                 _chjigsawcollect_entrypoint_1(&this, D_808009A8_chjigsawbitcont[this->unk74_7].jiggyId, 0);
             } else {
@@ -51,7 +51,7 @@ s32 func_80800084_chjigsawbitcont(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (!this->unk74_21) {
                 func_80100120(this);
             }

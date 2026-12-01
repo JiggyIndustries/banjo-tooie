@@ -86,7 +86,7 @@ s32 func_80800168_chdiggerground(Actor* arg0, s32 msg, s32 arg2)
     if (actor_getAdditionalMem(arg0, 0) == NULL) {
         return FALSE;
     }
-    if (msg == 0xB6) {
+    if (msg == EVENT_B6_STOMP) {
         func_80800214_chdiggerground(arg0);
     }
     return _sucoaster_eventHandler(arg0, msg, arg2);

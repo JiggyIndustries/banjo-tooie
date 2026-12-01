@@ -844,13 +844,13 @@ s32 func_80801BF0_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
     s32 sp18;
 
     switch (arg1) {
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         func_80801A94_chclockworkmouse(actor);
         break;
-    case 0xE:
+    case EVENT_0E_CAMERA_UPDATE:
         func_80801B90_chclockworkmouse(actorList_getFromMarker(actor->unk3C), arg2);
         return 3;
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         sp1C = actorList_getFromMarker(actor->unk3C);
         sp18 = 0;
         switch (arg2) {
@@ -866,7 +866,7 @@ s32 func_80801BF0_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
             func_80801B44_chclockworkmouse(sp1C, sp18, 0xB);
         }
         return 4;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         func_80801850_chclockworkmouse(actor);
         break;
     default:
@@ -1447,10 +1447,10 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
 
     new_var = (s16 *) &arg2;
     switch (arg1) {
-    case 14:
+    case EVENT_0E_CAMERA_UPDATE:
         func_80801B90_chclockworkmouse(actor, arg2);
         return 3;
-    case 47:
+    case EVENT_2F_ACTOR_DIALOG_EVENT:
         temp_t0 = (Unk80100094 *)actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);
         switch (*new_var) {
         case 0x142A:
@@ -1461,7 +1461,7 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
             break;
         }
         break;
-    case 13:
+    case EVENT_0D_COLLECTABLE_SPAWNED:
         sp28 = actorList_getFromMarker(actor->unk3C);
         switch (*((s32 *)new_var) & 0xFFFF) {
         case 1:
@@ -1472,7 +1472,7 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
             break;
         }
         break;
-    case 46:
+    case EVENT_2E_ACTOR_DIALOG_ENDED:
         temp_a2 = actorList_getFromMarker(actor->unk3C);
         switch (*new_var) {
         case 0x1426:
@@ -1509,7 +1509,7 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
         }
         actor->unk74_30 = 0;
         break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
         
         if (func_801022E4(actor) == 0x7D) {
             _gcdialogcamera_entrypoint_3(D_80803ED0_chclockworkmouse, actor->scale);
@@ -1517,14 +1517,14 @@ s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2) {
             _gcdialogcamera_entrypoint_3(D_80803EE0_chclockworkmouse, actor->scale);
         }
         return 1;
-    case 11:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         if ((arg2 == 0x1F) && (actor->unk70_10 == 0x13)) {
             _capod_entrypoint_14();
             func_808026E0_chclockworkmouse(actor, 0x14);
             return 4;
         }
         return 3;
-    case 31:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         actor_predrawMethod(actor);
         modelRender_setAppendageVisibility(3, 0);
         break;

@@ -20,7 +20,7 @@ s32 func_80800000_chmole_overworld(Actor* arg0, s32 eventId, s32 arg2)
 {
     switch (eventId)
     {
-    case 0x2F:
+    case EVENT_2F_ACTOR_DIALOG_EVENT:
     {
         if (((s16*)&arg2)[1] == 3)
         {

@@ -125,7 +125,7 @@ void func_80800270_chrainbow(Actor* this, s32 state)
             break;
 
         case 3:
-            event_sendToActorsOfType(0x2B0, 0xBB, 0xC);
+            event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 0xC);
             _capod_entrypoint_13(this->unk0, this->unk0, 9, 0x810);
             this->unk58 = 0.0f;
             break;
@@ -325,7 +325,7 @@ s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2)
     Actor* actor;
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
             if (arg2 == 9) {
                 if (flag_getValue(FLAG_1E1_CCL_RAINBOW_SPAWNED)) {
@@ -338,7 +338,7 @@ s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2)
             }
             return 4;
 
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             if (arg2 == 0xC) {
                 func_80800270_chrainbow(this, 2);
                 _subaddieDll_entrypoint_4(this, 1);
@@ -347,7 +347,7 @@ s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2)
             }
             return FALSE;
 
-        case 0x4C:
+        case EVENT_4C_SPELL_EFFECT_ENDED:
             func_80800CD4_chrainbow(this);
             return TRUE;
 

@@ -123,7 +123,7 @@ void ability_giveAll(void) {
 void ability_setValueWithEvent(s32 arg0, s32 arg1) {
     ability_setValue(arg0, arg1);
     if (arg1 != 0) {
-        event_sendToAllActors(0x1A, arg0);
+        event_sendToAllActors(EVENT_1A_ABILITY_LEARNED, arg0);
     }
 }
 

@@ -58,7 +58,7 @@ void changlerbossbubble_update(Actor* this) {
                 func_800F7B9C(this->unk6C_0, 0x7B);
             }
             if (timer_reachedZero(&BUBBLE_DATA(this)->timer) && this->unk3C != NULL) {
-                event_sendToActorByMarker(this->unk3C, 0xA, 0);
+                event_sendToActorByMarker(this->unk3C, EVENT_0A_TRIGGER, 0);
             }
             break;
     }
@@ -82,7 +82,7 @@ s32 changlerbossbubble_eventHandler(Actor* this, s32 msg, s32 arg2) {
     Unk80132ED0* other;
 
     switch (msg) {
-        case 0x2C:
+        case EVENT_2C_REMOVE:
             func_80800334_changlerbossbubble(this);
             break;
 

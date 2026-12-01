@@ -113,7 +113,7 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
     Actor* bounce;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (!arg0->unk78_2) {
                 func_80102424(arg0, 4);
                 _chbounce_entrypoint_3(func_8010CD50(arg0, character_getActiveIndex()) + 210.0f);
@@ -124,18 +124,18 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (!arg0->unk78_2) {
                 func_80102424(arg0, 3);
                 sfx_playFadeShorthand(0x7FFB5C16, arg0->position, 0x4B000FA);
             }
             return TRUE;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(arg0);
             return TRUE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             _chbounce_entrypoint_3(func_8010CD50(arg0, character_getActiveIndex()) + 150.0f);
             switch (arg0->unk74_7 - 0x32) {
                 case 0:
@@ -159,12 +159,12 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
             actor_enableCollision(bounce);
             return TRUE;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             flag_setValueTrue(FLAG_342_DIALOG_BK_CART);
             func_80102424(arg0, 2);
             return TRUE;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_4(arg0->position);
             _gcdialogcamera_entrypoint_3(D_80800870_chbkcart, arg0->scale);
             return 3;

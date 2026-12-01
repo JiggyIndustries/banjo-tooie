@@ -53,7 +53,7 @@ s32 gcdialogcamera_entrypoint_1(s32 arg0, s32 arg1, PodDialog *arg2)
     s32 base;
 
     func_80800000_gcdialogcamera(arg1, &id, &base);
-    if (arg0 == 0x58) {
+    if (arg0 == EVENT_58_DIALOG_CAMERA_ARRIVED) {
         if (_ncpoddialog_entrypoint_11(id, base, 0)) {
             _capod_entrypoint_3(0);
             return 4;
@@ -73,7 +73,7 @@ void gcdialogcamera_entrypoint_2(DialogExec* arg0)
             _capod_entrypoint_7(0, 100);
             break;
         default:
-            _capod_entrypoint_0(0x57, 0x10000, arg0->caller);
+            _capod_entrypoint_0(EVENT_57_DIALOG_CAMERA_REQUEST, 0x10000, arg0->caller);
             break;
     }
 }
@@ -117,7 +117,7 @@ void gcdialogcamera_entrypoint_5(f32* arg0)
 // func_8080026C_gcdialogcamera
 void __gcdialogcamera_getFraming(Unk80132ED0* arg0)
 {
-    if (event_sendToActorByMarker(arg0, 0x52, 0) <= 0) {
+    if (event_sendToActorByMarker(arg0, EVENT_52_DIALOG_CAMERA_FRAMING, 0) <= 0) {
         func_8080015C_gcdialogcamera(arg0);
     }
 }
@@ -288,7 +288,7 @@ void gcdialogcamera_entrypoint_10(DialogExec* arg0, s32 arg1, s32 arg2)
                 gcdialogcamera_entrypoint_9(arg0->caller, id, base);
                 return;
             default:
-                switch (_capod_entrypoint_0(0x57, (base << 16) | id, arg0->caller)) {
+                switch (_capod_entrypoint_0(EVENT_57_DIALOG_CAMERA_REQUEST, (base << 16) | id, arg0->caller)) {
                     case 0:
                     case 1:
                         break;

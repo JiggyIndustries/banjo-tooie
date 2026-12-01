@@ -188,7 +188,7 @@ Unk80107388Entry* func_80107388(Actor* arg0) {
 // func_801073AC
 void actorRespawn_setState(Actor* arg0, s32 state) {
     func_80102424(arg0, func_80107388(arg0)[state].unk0);
-    event_sendToActor(arg0, 0x8F, state);
+    event_sendToActor(arg0, EVENT_8F_RESPAWN_STATE, state);
 }
 
 s32 func_801073F8(Actor* arg0, s32 state, s32 mask) {

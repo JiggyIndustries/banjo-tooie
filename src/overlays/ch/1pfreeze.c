@@ -91,7 +91,7 @@ void func_8080014C_ch1pfreeze(Actor* arg0, GraphicsBuffers *arg1)
 s32 func_80800294_ch1pfreeze(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 4:
+        case EVENT_04_UNFROZEN:
             func_808002D0_ch1pfreeze(arg0, 4);
             break;
 

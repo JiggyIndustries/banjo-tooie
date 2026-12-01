@@ -167,7 +167,7 @@ s32 chfactorylight_eventHandler(Actor *actor, s32 msg, s32 value)
     FactoryLightMem *lights;
 
     switch (msg) {
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             if (value)
                 enable = 1;
             else
@@ -190,7 +190,7 @@ s32 chfactorylight_eventHandler(Actor *actor, s32 msg, s32 value)
                 func_800C8FE0(lights->ids[i], enable);
             }
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_808008E4_chfactorylight(actor);
             break;
         default:

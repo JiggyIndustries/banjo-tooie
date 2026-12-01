@@ -53,7 +53,7 @@ void func_8080000C_chfactorygoblin(Actor* arg0)
 // func_8080003C_chfactorygoblin
 s32 chfactorygoblin_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0xB6) {
+    if (msg == EVENT_B6_STOMP) {
         func_8080007C_chfactorygoblin(arg0);
     }
     return _sucoaster_eventHandler(arg0, msg, arg2);

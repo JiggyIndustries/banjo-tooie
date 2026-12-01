@@ -58,12 +58,12 @@ void func_80800014_chcheatomenu(Actor* arg0)
 s32 func_808000D4_chcheatomenu(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80101FDC(arg0, 1);
             func_808007B8_chcheatomenu(arg0);
             break;
 
-        case 0x20:
+        case EVENT_20_OPTION_MENU_CALLBACK:
             func_8080052C_chcheatomenu(arg0, event_getPointer(), ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 

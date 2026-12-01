@@ -96,14 +96,14 @@ s32 chtemplelobbydoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     mem = actor_getAdditionalMem(arg0, 0);
     switch (msg)
     {
-    case 0x49:
+    case EVENT_49_MAP_LOADED:
         func_80800134_chtemplelobbydoor(arg0, arg2);
         return TRUE;
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         switch (*(s16*)&arg2)
         {
         case ASSET_F39_DIALOG_TARGITZAN_TEMPLE_DOOR_OPEN:
-            event_sendToActor(arg0, 7, 0);
+            event_sendToActor(arg0, EVENT_07_ACTIVATE, 0);
             return TRUE;
         case ASSET_F50_DIALOG_TARGITZAN_COWARD:
             func_800F7B9C(character_getActiveIndex(), 0x73);
@@ -112,7 +112,7 @@ s32 chtemplelobbydoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             func_800F7B9C(character_getActiveIndex(), 0x99);
             return TRUE;
         }
-    case 0x77:
+    case EVENT_77_PLAYER_ENTERED_FIRST_PERSON:
         if (*mem == 1)
         {
             player = arg2;

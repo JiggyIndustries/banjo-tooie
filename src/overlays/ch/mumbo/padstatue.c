@@ -19,7 +19,7 @@ void func_80800000_chmumbopadstatue(Actor *arg0)
 
 s32 func_80800008_chmumbopadstatue(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         _chexploder_entrypoint_3(arg0, arg0->position, 0xC);
         func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808000A0_chmumbopadstatue);
         sfx_playCommandList(arg0->position, D_8080010C_chmumbopadstatue);

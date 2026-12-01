@@ -422,7 +422,7 @@ void subaddietaxi_entrypoint_16(s32 passenger_id, Vec3f pos, f32 unk_4, s32 unk_
     actor = actor_spawnWithYaw_f32(func_80800CF0_subaddietaxi(spawn.passenger_id), spawn.pos,
                           (s32) spawn.unk_8);
     actor->unk74_7 = spawn.unk_0;
-    event_sendToActor(actor, 0x44, spawn.passenger_id);
+    event_sendToActor(actor, EVENT_44_TAXI_PASSENGER_SPAWNED, spawn.passenger_id);
 }
 
 s32 func_80800CF0_subaddietaxi(s32 index)

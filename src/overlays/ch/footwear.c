@@ -161,7 +161,7 @@ s32 func_80800364_chfootwear(Actor* this, s32 msg, s32 arg2)
 {
     Unk80132ED0* other;
 
-    if (msg == 0x3E) {
+    if (msg == EVENT_3E_ACTOR_TOUCHED) {
         other = *(Unk80132ED0**)&arg2;
         if (other->unk24_22 == 0 && flag_getValue(FLAG2_64F_ANTI_TAMPER_FOOTWEAR) && func_80800664_chfootwear(this, other->unk18_5)) {
             this->unk79_4 = other->unk18_5;

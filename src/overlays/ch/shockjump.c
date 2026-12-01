@@ -27,7 +27,7 @@ s32 func_80800018_chshockjump(Actor *arg0, s32 arg1, s32 arg2)
 
 	switch (arg1)
 	{
-	case 0x90:
+	case EVENT_90_EXPLODER_CREATED:
 		temp_v0 = actorList_getFromMarker(event_getPointer());
 		_chexploder_entrypoint_6(temp_v0, 400.0f, 600.0f);
 		_chexploder_entrypoint_7(temp_v0, -600.0f, -400.0f);

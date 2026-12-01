@@ -545,10 +545,10 @@ s32 sucoasterfly_eventHandler(Actor *actor, s32 msg, s32 arg)
     s32 ret;
 
     switch (msg) {
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_808014AC_sucoasterfly(actor, 1);
             break;
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (actor->unk70_10 == 0xB) {
                 break;
             }
@@ -558,26 +558,26 @@ s32 sucoasterfly_eventHandler(Actor *actor, s32 msg, s32 arg)
                 actor->unk64_24 = 0;
             }
             break;
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             if (arg == 0) {
                 actor->unk64_25 = 1;
                 actor->unk74_0 = 1;
                 func_808014AC_sucoasterfly(actor, 3);
             }
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80802080_sucoasterfly(actor);
             break;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80802128_sucoasterfly(actor);
             break;
-        case 0x4D:
+        case EVENT_4D_FELL_OUT_OF_MAP:
             _subaddieDll_entrypoint_4(actor, 0);
             if (!func_80107070(actor, 3)) {
                 return 0;
             }
             break;
-        case 0x94:
+        case EVENT_94_FREEZE_GET_EXPRESSION:
             if (!actor_getAdditionalMem(actor, 1)) {
                 return 0;
             }
@@ -585,10 +585,10 @@ s32 sucoasterfly_eventHandler(Actor *actor, s32 msg, s32 arg)
             _suexpression_entrypoint_13(actor_getAdditionalMem(actor, 1), &v[1], &v[0]);
             event_setVec3(v);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(actor);
             break;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(_sucoasterflydata_entrypoint_2(
                 ((CoasterFlyMem *) actor_getAdditionalMem(actor, 0))->unk11_4, &ret));
             return ret;

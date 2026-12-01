@@ -207,7 +207,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800840_chbiggafoot(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x50) {
                 flag_setValueTrue(FLAG_1CC_HFP_BIGGAFOOT_DEFEATED);
                 actor_mark_delete(arg0);
@@ -215,7 +215,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
                 return 4;
             }
             return 3;
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (arg2 == 0x5A) {
                 other = actorList_getFromMarker(arg0->unk3C);
                 for (i = 0; i < 2; i++) {
@@ -226,7 +226,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
                 }
             }
             return 3;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             actor_disableCollision(arg0);
             arg0->unk64_20 = 1;
             func_8010D930(1, arg0->unk70_0, arg0->position, D_80801170_chbiggafoot);
@@ -235,16 +235,16 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B1_DIALOG_BIGGAFOOT_HITS_PLAYER, 0xE, arg0->position, 0xA8);
             }
             break;
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             model = *(ModelBin**)&arg2;
             weights[0] = weights[1] = ml_clamp_f(BIGGAFOOT_DATA(arg0)->unk14 + BIGGAFOOT_DATA(arg0)->unk10, 0.0f, 1.0f);
             _dbmorph_entrypoint_3(modelbin_getMorph(model), func_80103CB8(arg0, model), modelbin_getVtxList(model), 1, weights);
             actor_predrawMethod(arg0);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80801188_chbiggafoot, arg0->scale);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_800F7F98(character_getActiveIndex(), 0);
             ml_vec3f_copy(target, arg0->position);
             ml_translateAngleDist(target, arg0->unk50 - 40.0f, 100.0f);
@@ -258,7 +258,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
             _capod_entrypoint_2(arg0->unk0, 0x23, 0);
             _capod_entrypoint_6(child->unk0, 0x5A, 0x30);
             break;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             func_80102424(arg0, 5);
             break;
         default:
@@ -410,7 +410,7 @@ void func_80800D5C_chbiggafoot(Actor* arg0)
         _chexploder_entrypoint_3(arg0, pos, 0xB);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801238_chbiggafoot);
         func_80101FDC(arg0, 2);
-        event_sendToActorByMarker(arg0->unk3C, 0xA, 0);
+        event_sendToActorByMarker(arg0->unk3C, EVENT_0A_TRIGGER, 0);
     }
 }
 
@@ -419,7 +419,7 @@ s32 func_80800E2C_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
     Actor* other;
 
     switch (arg1) {
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             other = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(other, 1, 2);
             _chexploder_entrypoint_6(other, 400.0f, 500.0f);

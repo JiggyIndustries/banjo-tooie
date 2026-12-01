@@ -238,7 +238,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             _subaddiedialog_entrypoint_11(arg0->unk0, !collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) ? ASSET_102C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INTRO : ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN, 6, NULL, 0x22);
             return TRUE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             index = ((s16*)&arg2)[1];
             type = ((s16*)&arg2)[0];
             if (index < 0) {
@@ -274,7 +274,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             func_80800BA8_chminisubgame(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             return TRUE;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             switch (((s16*)&arg2)[0]) {
                 case ASSET_1032_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_LOSE:
                     return MINISUBGAME_DATA(arg0)->score;
@@ -291,7 +291,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             return minigameRecords_get(RECORD_88_MINI_SUB_CHALLENGE_SCORE);
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             payload[0] = ((s16*)&arg2)[1] - 1;
             payload[1] = -1;
             if (((s16*)&arg2)[1] == 3) {
@@ -304,13 +304,13 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (arg2 == 9 && arg0->unk3C) {
                 _capod_entrypoint_19(actorList_getFromMarker(arg0->unk3C)->position);
             }
             return 3;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 1) {
                 func_80090708(0);
                 _susubgame_entrypoint_4(arg0, &mem->game);
@@ -320,10 +320,10 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
 
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return FALSE;
             }
@@ -501,7 +501,7 @@ void func_80800EC8_chminisubgame(Actor* arg0)
             MINISUB_DATA(arg0)->unk10 += (240.0f + (arg0->unk58 / MINISUB_DATA(arg0)->duration) * -120.0f) * time_getDelta();
             arg0->position[1] = ml_sin_deg(MINISUB_DATA(arg0)->unk10) * arg0->unk50 + MINISUB_DATA(arg0)->baseY;
             if (timer_reachedZero(&arg0->unk58) || func_8010C9B0(arg0->position, MINISUB_DATA(arg0)->range)) {
-                func_80801058_chminisubgame(arg0, 0x3E, 0);
+                func_80801058_chminisubgame(arg0, EVENT_3E_ACTOR_TOUCHED, 0);
             }
             break;
     }
@@ -517,7 +517,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
 
     host = NULL;
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             shooter = (Unk80132ED0 *) source;
             // Matching: empty block steers IDO's code generation.
             if (&source) {
@@ -536,9 +536,9 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
             if (((((((shooter->unk18_16 & 1) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFF) & 0xFFFF) &
                  0xFFFF) &
                 0xFFFF)) {
-                event_sendToActorByMarker(shooter, 0x98, 0);
+                event_sendToActorByMarker(shooter, EVENT_98_SHOT_SCORED, 0);
             }
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if (host == NULL) {
                 host = actorList_getFromMarker(actor->unk3C);
             }
@@ -559,8 +559,8 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
             return 1;
         default:
             return 0;
-        case 0x29:
-        case 0x2A:
+        case EVENT_29_MODEL_LOADED:
+        case EVENT_2A_MODEL_UNLOADED:
             return 1;
     }
 }

@@ -185,7 +185,7 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
     Unk80132ED0* marker;
 
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             marker = arg0->unk0;
             if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x21F) {
                 if (!collectable_isCollected(JIGGY_26_JRL_SEEMEE, TYPE_1_JIGGY)) {
@@ -222,11 +222,11 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_80102424(arg0, 1);
             return TRUE;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             func_80107070(arg0, 1);
             return TRUE;
 

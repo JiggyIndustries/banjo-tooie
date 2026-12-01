@@ -258,7 +258,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
                     return FALSE;
             }
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             switch (((s16*)&arg2)[0]) {
                 case ASSET_1006_DIALOG_CAPTAIN_BLUBBER_MEET:
                 case ASSET_1007_DIALOG_CAPTAIN_BLUBBER_REPEAT:
@@ -270,13 +270,13 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
                     return FALSE;
             }
 
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (_capod_entrypoint_17(0.3f)) {
                 actor_queueSpawnCall(arg0, 0);
             }
             return 3;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
             if (gcdialog_getCurrentTextId()) {
                 func_800C01A8(0x6B, 0);
@@ -284,7 +284,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
             }
             return 4;
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             switch (((s16*)&arg2)[0]) {
                 case ASSET_100B_DIALOG_CAPTAIN_BLUBBER_ITEM_UNLOCKED:
                     func_800C01A8(0x6B, 0);
@@ -298,11 +298,11 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808016D8_chcaptainblubber, arg0->scale);
             return TRUE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             spawned = func_80108528(0x1F0, CAPTAINBLUBBER_DATA(arg0)->unk0, arg0->unk54, &arg0);
             spawned->unk74_7 = 0x33;
             if (func_800DB9B0()) {
@@ -313,7 +313,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             sp24 = 0xE;
             textId = 0;
             switch (arg0->unk70_10) {

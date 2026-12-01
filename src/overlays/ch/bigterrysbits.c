@@ -53,7 +53,7 @@ void func_80800024_chbigterrysbits(Actor* arg0)
         _chdoormake_entrypoint_8(arg0, 0xE);
     }
     if (!_glcutDll_entrypoint_20() && sp2C && !retry) {
-        event_sendToActor(arg0, 8, 0);
+        event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
     }
 }
 
@@ -74,7 +74,7 @@ void func_80800160_chbigterrysbits(Actor* arg0)
 s32 func_808001A8_chbigterrysbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0 **)&arg2)) {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);
@@ -82,7 +82,7 @@ s32 func_808001A8_chbigterrysbits(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_8080022C_chbigterrysbits(arg0);
             return TRUE;
 

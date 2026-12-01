@@ -562,13 +562,13 @@ void func_80801200_cheel(Actor* arg0, s32 state)
 s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_1) {
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             // Matching: empty block steers IDO.
             if (1) {
             }
             event_setVec3(D_80801638_cheel);
             break;
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             modelRender_setAppendageVisibility(3, param_0->unk64_19);
             if (param_0->unk64_19) {
                 modelRender_setEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
@@ -577,7 +577,7 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
             }
             actor_predrawMethod(param_0);
             break;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (((Unk80132ED0 *) param_2)->unk24_22 == 0x26E) {
                 func_80801200_cheel(param_0, 6);
                 param_0->unk58 = 10.0f;
@@ -585,7 +585,7 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
                 func_80801200_cheel(param_0, 8);
             }
             break;
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if (((Unk80132ED0 *) param_2)->unk24_22 == 0) {
                 if (activePlayer_getTransformation() == TRANSFORM_C_SUB) {
                     func_800904C8(0x54);
@@ -594,11 +594,11 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
                 }
             }
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _subaddieaudioquick_entrypoint_2(param_0, param_0->position, D_808015F4_cheel);
             func_80801200_cheel(param_0, 9);
             break;
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             if (param_2 == 4) {
                 func_80800000_cheel(param_0);
             }

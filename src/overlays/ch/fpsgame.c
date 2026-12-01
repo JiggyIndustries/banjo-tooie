@@ -413,10 +413,10 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
 
     ctrl = actor_getAdditionalMem(actor, 0);
     switch (event) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             func_8080019C_chfpsgame(&actor);
             return 1;
-        case 0x70:
+        case EVENT_70_MULTIPLAYER_KILL:
             scorer = data & 0xF;
             other = data >> 4;
             switch (_gcstatusDll_entrypoint_14()) {
@@ -444,7 +444,7 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
                     ctrl->unk8++;
             }
             break;
-        case 0x71:
+        case EVENT_71_MULTIPLAYER_RESPAWN:
             if (_gcstatusDll_entrypoint_14() == 6) {
                 func_800F7C0C(data, 0x83, 4.0f);
             } else {
@@ -452,25 +452,25 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
             }
             ctrl->unk8--;
             break;
-        case 0x72:
+        case EVENT_72_MULTIPLAYER_AMMO_GAINED:
             _sumultiscore_entrypoint_5(&ctrl->score, data & 0xF, 3,
                                        (data >> 4) & 0xF);
             return 1;
-        case 0x73:
+        case EVENT_73_PROXIMITY_EGG_PLACED:
             egg_id = (Unk80132ED0 *) data;
             unk_0 = _suegg_entrypoint_7(egg_id);
             func_80801D40_chfpsgame(actor, unk_0, egg_id);
             return 1;
-        case 0x74:
+        case EVENT_74_PROXIMITY_EGG_REMOVED:
             egg_id_2 = (Unk80132ED0 *) data;
             unk_1 = _suegg_entrypoint_7(egg_id_2);
             func_80802020_chfpsgame(actor, unk_1, egg_id_2);
             return 1;
-        case 0x75:
+        case EVENT_75_MULTIPLAYER_CLOCKWORK_KAZOOIE_TIME:
             _sumultiscore_entrypoint_9(&ctrl->score, data & 0xFFFF, 4,
                                        (data >> 16) & 0xFFFF);
             return 1;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             if (((s16 *) &data)[0] == ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN) {
                 func_80800CF8_chfpsgame(actor, 2);
             }
@@ -543,7 +543,7 @@ void func_80800CF8_chfpsgame(Actor *actor, s32 state)
             func_8080000C_chfpsgame(actor, 0, 1);
             func_808018B0_chfpsgame(actor);
             func_80801C9C_chfpsgame(actor);
-            event_sendToAllActors(0x78, 0);
+            event_sendToAllActors(EVENT_78_MULTIPLAYER_GAME_OVER, 0);
             break;
         case 5:
             for (j = 0; j < ctrl->count; j++) {
@@ -933,7 +933,7 @@ void func_80801C9C_chfpsgame(Actor *actor)
 
         if (list->count != 0) {
             do {
-                event_sendToActorByMarker(list->eggs[--list->count].egg, 0x45, 0);
+                event_sendToActorByMarker(list->eggs[--list->count].egg, EVENT_45_MINIGAME_CLEAR, 0);
             } while (list->count != 0);
         }
     }
@@ -975,12 +975,12 @@ void func_80801DF0_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
 
             if (ml_vec3f_distance_sq(new_egg->position, other_egg->position) < 90000.0f) {
                 found = 1;
-                event_sendToActor(other_egg, 0x40, 0);
+                event_sendToActor(other_egg, EVENT_40_ACTOR_KILLED, 0);
             }
         }
     }
     if (found != 0) {
-        event_sendToActor(new_egg, 0x40, 0);
+        event_sendToActor(new_egg, EVENT_40_ACTOR_KILLED, 0);
     }
 }
 
@@ -1000,7 +1000,7 @@ void func_80801F34_chfpsgame(Actor *actor, s32 player)
             oldest = i;
         }
     }
-    event_sendToActorByMarker(list->eggs[oldest].egg, 0x4F, 0);
+    event_sendToActorByMarker(list->eggs[oldest].egg, EVENT_4F_FINISHED, 0);
     list->count--;
     list->eggs[oldest].egg = list->eggs[list->count].egg;
     list->eggs[oldest].time = list->eggs[list->count].time;

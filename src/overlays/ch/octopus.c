@@ -124,30 +124,30 @@ s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800428_choctopus(arg0, *&arg2);
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800230_choctopus(arg0, *(s32*)&arg2);
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80800790_choctopus(arg0);
             break;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_808007E4_choctopus(arg0);
             break;
 
-        case 0x1C:
+        case EVENT_1C_PLAYER_HURT:
             if (arg0->unk70_10 == 1)
             {
                 return 2;
             }
             return TRUE;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiecustomhits_entrypoint_0(arg0, _choctopus_entrypoint_1);
             break;
 

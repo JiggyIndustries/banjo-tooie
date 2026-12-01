@@ -102,7 +102,7 @@ s32 func_80800168_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2)
 {
     s32 done;
 
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         done = flag_getValue(FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL) || _glcutDll_entrypoint_20();
         func_800BF744(1, !done);
         func_800BF744(2, done);
@@ -203,17 +203,17 @@ s32 func_8080073C_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2)
     s32 done;
 
     switch (msg) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x31) {
                 _capod_entrypoint_14();
                 _capod_entrypoint_13(this->unk0, NULL, 0x35, 0x2010);
-                event_sendToActorsOfType(0x39E, 7, 0);
-                event_sendToActorsOfType(0x39F, 7, 0);
+                event_sendToActorsOfType(0x39E, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(0x39F, EVENT_07_ACTIVATE, 0);
                 return 4;
             }
             return 3;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             done = flag_getValue(FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME) || _glcutDll_entrypoint_20();
             func_800BF744(5, !done);
             func_800BF744(6, done);

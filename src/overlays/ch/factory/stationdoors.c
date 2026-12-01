@@ -63,7 +63,7 @@ void func_80800158_chfactorystationdoors(Actor* arg0, GraphicsBuffers *arg1)
 // func_8080019C_chfactorystationdoors
 s32 chfactorystationdoors_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x49 && _glcutDll_entrypoint_19(0x44)) {
+    if (msg == EVENT_49_MAP_LOADED && _glcutDll_entrypoint_19(0x44)) {
         STATIONDOORS_DATA(arg0)->baseY = arg0->position[1];
         func_80101FDC(arg0, 2);
         arg0->unk58 = 9.0f;

@@ -118,13 +118,13 @@ void func_80800000_chmusicmenu(Actor* arg0)
             _capod_entrypoint_22();
             _capod_entrypoint_21(arg0->unk0, arg0->unk0, 0x11, 4);
             MUSICMENU_DATA(arg0)->unk10 = 0;
-            event_sendToAllActors(0x6E, 0);
+            event_sendToAllActors(EVENT_6E_MUSIC_MENU_DANCE, 0);
         } else {
             arg0->unk58 = 15.0f;
             _capod_entrypoint_22();
             _capod_entrypoint_21(arg0->unk0, arg0->unk0, 0x12, 4);
             MUSICMENU_DATA(arg0)->unk10 = 1;
-            event_sendToAllActors(0x6E, 1);
+            event_sendToAllActors(EVENT_6E_MUSIC_MENU_DANCE, 1);
         }
     }
 }
@@ -354,7 +354,7 @@ void func_80800930_chmusicmenu(Actor* arg0, s32 arg1)
             arg0->unk64_19 = 0;
             if (arg1 == 3) {
                 _capod_entrypoint_22();
-                event_sendToAllActors(0x6E, 0);
+                event_sendToAllActors(EVENT_6E_MUSIC_MENU_DANCE, 0);
             }
             break;
         case 5:
@@ -509,10 +509,10 @@ void func_80800F98_chmusicmenu(Actor* arg0, GraphicsBuffers* arg1)
 s32 func_80801040_chmusicmenu(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x20:
+        case EVENT_20_OPTION_MENU_CALLBACK:
             func_8080079C_chmusicmenu(arg0, event_getPointer(), ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             return TRUE;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             func_80800930_chmusicmenu(arg0, 1);
             return TRUE;
     }
@@ -537,13 +537,13 @@ s32 func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
     s32 count;
     s32 active;
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (!cheat_isActive(5) || !flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) || _glcutDll_entrypoint_20())
                 actor_mark_delete(actor);
             else
                 actor->unk64_16 = 0;
             return 1;
-        case 0x6E:
+        case EVENT_6E_MUSIC_MENU_DANCE:
             active = data & 1;
             ((ByteBf65 *) actor)->f = (active & 1) | (((ByteBf65 *) actor)->f & ~1);
             if (active) {

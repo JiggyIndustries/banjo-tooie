@@ -235,33 +235,33 @@ s32 func_80800398_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
     MineProspectorMem *local_0;
 
     switch (param_1) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (param_2 == 8) {
                 func_80800970_chmineprospector(param_0);
                 return 4;
             }
             return 3;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808006EC_chmineprospector(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
             break;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_8080084C_chmineprospector(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
             break;
-        case 0x31:
+        case EVENT_31_RETURNED:
             flag_setValueTrue(FLAG_083_GGM_DILBERTA_RETURNED);
             func_80102424(param_0, 5);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808008A4_chmineprospector(param_0);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800FBC_chmineprospector, param_0->scale);
             _gcdialogcamera_entrypoint_4(MINEPROSPECTOR_DATA(param_0)->unk10);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800910_chmineprospector(param_0, param_2 & 0xFFFF,
                                                   (param_2 & 0xFFFF0000) >> 16);
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             local_0 = actor_getAdditionalMem(param_0, 0);
             _suexpression_entrypoint_7(param_0, 1, 0x3F);
             _suexpression_entrypoint_12(actor_getAdditionalMem(param_0, 1), 60.0f, 20.0f);
@@ -461,7 +461,7 @@ void func_80800AF0_chmineprospector(Actor *param_0)
                 _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_F91_DIALOG_DILBERTA_GGM_RETURNED, 6, param_0->position, 0x32);
             }
             if (func_80105998(param_0, 0.6f)) {
-                event_sendToActorsOfType(0x143, 0x31, 0);
+                event_sendToActorsOfType(0x143, EVENT_31_RETURNED, 0);
             }
             if (func_80105A5C(param_0)) {
                 func_80102424(param_0, 2);
@@ -494,7 +494,7 @@ void func_80800BF4_chmineprospector(Actor *param_0)
 s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_1) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _suexpression_entrypoint_7(param_0, 1, 0x32);
             _suexpression_entrypoint_12(actor_getAdditionalMem(param_0, 1), 60.0f, 20.0f);
             break;

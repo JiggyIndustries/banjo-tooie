@@ -72,7 +72,7 @@ void func_80800104_chvandoor(Actor* arg0)
 
         case 3:
             if (func_8080044C_chvandoor(arg0)) {
-                event_sendToActorsOfType(0x3CC, 8, arg0->unk74_7);
+                event_sendToActorsOfType(0x3CC, EVENT_08_DEACTIVATE, arg0->unk74_7);
             }
             break;
 
@@ -93,23 +93,23 @@ s32 func_80800280_chvandoor(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x19:
+        case EVENT_19_VAN_HORN:
             if (arg0->unk70_10 == 1) {
                 character_getCoords(arg2, pos);
                 if (ml_vec3f_distance_sq(pos, arg0->position) < 250000.0f) {
-                    event_sendToActorsOfType(0x3CC, 7, arg0->unk74_7);
+                    event_sendToActorsOfType(0x3CC, EVENT_07_ACTIVATE, arg0->unk74_7);
                 }
             }
             break;
 
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (arg2 != arg0->unk74_7) {
                 return FALSE;
             }
             func_80800388_chvandoor(arg0, 2);
             break;
 
-        case 8:
+        case EVENT_08_DEACTIVATE:
             if (arg2 != arg0->unk74_7) {
                 return FALSE;
             }

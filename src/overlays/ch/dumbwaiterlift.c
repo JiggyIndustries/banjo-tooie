@@ -130,7 +130,7 @@ s32 func_808002C0_chdumbwaiterlift(Actor* arg0, s32 arg1, s32 arg2)
             func_808003C4_chdumbwaiterlift(arg0);
             break;
 
-        case 0x20:
+        case EVENT_20_OPTION_MENU_CALLBACK:
             func_80800608_chdumbwaiterlift(arg0, event_getPointer(), *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
 

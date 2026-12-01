@@ -114,7 +114,7 @@ void func_80800214_chworlddoors(Actor* arg0, s32 state)
             break;
 
         case 5:
-            event_sendToActorsOfType(_sujiggy_entrypoint_23(arg0->unk79_4), 7, arg0->unk50);
+            event_sendToActorsOfType(_sujiggy_entrypoint_23(arg0->unk79_4), EVENT_07_ACTIVATE, arg0->unk50);
             arg0->unk58 = arg0->unk50;
             break;
 
@@ -201,7 +201,7 @@ void func_80800388_chworlddoors(Actor* arg0)
 s32 func_808006A8_chworlddoors(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg2 >= 0x7A && arg2 < 0x84) {
                 arg0->unk79_4 = arg2 - 0x7A;
                 func_8010A800(arg0, 0);
@@ -211,7 +211,7 @@ s32 func_808006A8_chworlddoors(Actor* arg0, s32 msg, s32 arg2)
             actor_mark_delete(arg0);
             return FALSE;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg0->unk70_10 == 1) {
                 func_80800214_chworlddoors(arg0, 2);
             }

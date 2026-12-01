@@ -166,7 +166,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0x18:
+    case EVENT_18_HATCH:
         ml_vec3f_copy(sp40, arg0->position);
         ml_translateAngleDist(sp40, arg0->rotation[1] - 40.0f, 150.0f);
         func_800F77E8(character_getActiveIndex(), sp40);
@@ -176,7 +176,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(temp_v0, 2);
         func_80102FDC(temp_v0, func_80801188_chterryegg(temp_v0, 1));
         break;
-    case 0xA0:
+    case EVENT_A0_KAZOOIE_HATCH_QUERY:
         temp_v1 = flag_getValue(FLAG_0E5_TDL_TERRY_DEFEATED) == 0;
         if ((arg2 != NULL) && (temp_v1 != 0))
         {
@@ -191,24 +191,24 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(arg0, 2);
         }
         return temp_v1;
-    case 0x2E:
+    case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80102424(arg0, 1);
         break;
-    case 0x90:
+    case EVENT_90_EXPLODER_CREATED:
         temp_v0 = actorList_getFromMarker(event_getPointer());
         _chexploder_entrypoint_6(temp_v0, 600.0f, 800.0f);
         _chexploder_entrypoint_12(temp_v0, 0xA);
         _chexploder_entrypoint_9(temp_v0, 1, 2);
         break;
-    case 0x1F:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         actor_predrawMethod(arg0);
         func_800DF6BC(TERRYEGG_DATA(arg0)->unk10, 0xFF);
         _subaddiepalette_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 1U), (ModelBin *) arg2);
         break;
-    case 0x29:
+    case EVENT_29_MODEL_LOADED:
         _subaddiepalette_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 1U));
         break;
-    case 0x95:
+    case EVENT_95_ACTOR_SPAWNED:
         if (_glcutDll_entrypoint_19(0x33U) != 0)
         {
             _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), ASSET_7BD_PALETTE_TERRY_EGG_1);
@@ -310,7 +310,7 @@ void func_808005C4_chterryegg(Actor *actor)
             if (_subaddietaxi_entrypoint_1(actor, actor->unk74_7 - 0x2B)) {
                 func_80102424(actor, 0xB);
                 flag_setValueTrue(actor->unk74_7 - 0x32 + FLAG_175_TDL_TERRY_EGG_1_RETURNED);
-                event_sendToActorsOfType(0x36F, 0x31, actor->unk74_7 - 0x32);
+                event_sendToActorsOfType(0x36F, EVENT_31_RETURNED, actor->unk74_7 - 0x32);
             }
             break;
         case 10:
@@ -361,19 +361,19 @@ s32 func_80800A2C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {
-    case 0x3E:
+    case EVENT_3E_ACTOR_TOUCHED:
         if (_subaddietaxi_entrypoint_2(arg0, (arg0->unk74_7) - 0x2B) != 0)
         {
             func_80102424(arg0, 8);
         }
         break;
-    case 0x2E:
+    case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80800BD0_chterryegg(arg0, ((s16*)(&arg2))[0], ((s16*)(&arg2))[1]);
         break;
-    case 0x44:
+    case EVENT_44_TAXI_PASSENGER_SPAWNED:
         func_80800E88_chterryegg(arg0, arg2);
         break;
-    case 0x95:
+    case EVENT_95_ACTOR_SPAWNED:
         if (_glcutDll_entrypoint_19(0x33U) != 0)
         {
             _subaddieDll_entrypoint_4(arg0, 1U);
@@ -428,7 +428,7 @@ void func_80800C48_chterryegg(Actor* arg0)
 }
 s32 func_80800C70_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0x95)
+    if (arg1 == EVENT_95_ACTOR_SPAWNED)
     {
         func_80800CF4_chterryegg(arg0, func_80801188_chterryegg(arg0, 0));
         func_80101EE4(arg0, rand_f());

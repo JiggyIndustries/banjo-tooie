@@ -190,7 +190,7 @@ void func_80800B9C_chwumbawigwam(Actor* this, s32 state)
             _sumumbofx_entrypoint_25(actor_getAdditionalMem(this, 1), 0x7D, color);
             _sumumbofx_entrypoint_24(actor_getAdditionalMem(this, 1), flag_getValue(FLAG_18A_TDL_WIGWAM_ENLARGED) ? 1.5f : 1.5f);
             _sumumbofx_entrypoint_15(actor_getAdditionalMem(this, 1), 3.0f);
-            event_sendToActorsOfType(0x2B0, 0xBB, 9);
+            event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 9);
             _capod_entrypoint_13(this->unk0, NULL, 0xE, 0x210);
             flag_setValueTrue(FLAG_57D_MUMBO_MAGIC_ENLARGE_WUMBAS_WIGWAM);
             break;
@@ -270,17 +270,17 @@ void func_80800E04_chwumbawigwam(Actor *actor, GraphicsBuffers *draw_arg)
 s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             if (arg2 == 9 && (s32)this->unk70_10 < 5) {
                 func_80800B9C_chwumbawigwam(this, 4);
                 return TRUE;
             }
             return FALSE;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             return TRUE;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
             return 3;
     }

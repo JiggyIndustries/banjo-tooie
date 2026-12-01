@@ -430,11 +430,11 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
 
     data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x0B:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             data->unkC3 = 1;
             return 3;
 
-        case 0x0E:
+        case EVENT_0E_CAMERA_UPDATE:
             switch (actor->unk79_4) {
                 case 0:
                     if (_capod_entrypoint_17(0.5f)) {
@@ -453,7 +453,7 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
             }
 
             return 3;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             actor = func_80801844_chdodgemcontrol(actor);
             map_id = map_getCurrent();
 
@@ -482,10 +482,10 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
                     _subaddiemulti_entrypoint_4(0);
             }
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808006CC_chdodgemcontrol(actor, ((s16 *) &msg_data)[0], ((s16 *) &msg_data)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             switch (((s16 *) &msg_data)[0]) {
                 case ASSET_10FC_DIALOG_GRUNTY_WW_DODGEMS_INTRO:
                     if (((s16 *) &msg_data)[1] == 0) {
@@ -511,7 +511,7 @@ s32 func_80800938_chdodgemcontrol(Actor *actor, s32 msg, s32 msg_data)
                     return func_808008EC_chdodgemcontrol(actor);
             }
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             if (msg_data == -1) {
                 for (i = 0; i < data->unkC5; i++) {
                     if (!data->unkAC[i]) {
@@ -1073,7 +1073,7 @@ ActorData* chdodgemcontrol_entrypoint_1(void)
 s32 func_8080207C_chdodgemcontrol(Actor *car, s32 msg, s32 msg_data)
 {
     switch (msg) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(car);
             modelRender_setAppendageVisibility(3, D_80804F64_chdodgemcontrol[car->unk6C_0]);
             modelRender_setAppendageVisibility(4, D_80804F64_chdodgemcontrol[car->unk6C_0]);

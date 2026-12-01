@@ -156,11 +156,11 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             arg0->unk58 = 1.0f;
             break;
 
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (arg0->unk70_10 != 5 && !arg0->unk78_2) {
                 _subaddieaudioloop_entrypoint_2(arg0);
                 func_80102424(arg0, 5);
@@ -168,14 +168,14 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             other = *(Unk80132ED0**)&arg2;
             _chexploder_entrypoint_4(arg0, &other->unk0->unk4, 4);
             _subaddieaudioloop_entrypoint_2(arg0);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800CC0_chflowerbaddie);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             exploder = actorList_getFromMarker(event_getPointer());
             for (i = 0x44; i < 0x53; i++) {
                 ids[i - 0x44] = i;
@@ -202,16 +202,16 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
             _subaddierouteDll_entrypoint_1(arg0);
             break;
 
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80800BCC_chflowerbaddie);
             return 6;
 
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             ml_vec3f_assign_value(pos, 0.0f, 300.0f, 0.0f);
             event_setVec3(pos);
             break;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!_subaddieDll_entrypoint_3(arg0)) {
                 func_80107070(arg0, 1);
                 arg0->unk64_20 = FALSE;

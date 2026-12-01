@@ -105,11 +105,11 @@ void func_80800320_chstarspinnerstar(Actor* this)
 s32 func_808003F8_chstarspinnerstar(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x91:
+        case EVENT_91_ACTOR_STOOD_ON:
             this->unk64_20 = TRUE;
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_808005F8_chstarspinnerstar(this, *(s32*)&arg2);
             break;
 

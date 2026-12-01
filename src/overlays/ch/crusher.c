@@ -62,7 +62,7 @@ s32 func_80800000_chcrusher(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             pos[0] = arg0->position[0];
             pos[2] = arg0->position[2];
             pos[1] = 0.0f;
@@ -231,7 +231,7 @@ void func_808005C8_chcrusher(Actor* arg0)
 s32 func_80800684_chcrusher(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if (arg0->unk70_10 == 2) {
                 func_8010D254(CRUSHER_DATA(arg0)->unk18);
                 if (CRUSHER_DATA(arg0)->unk18[2] < -50.0f) {

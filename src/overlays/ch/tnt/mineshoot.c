@@ -324,26 +324,26 @@ s32 func_808004BC_chtntmineshoot(Actor *actor, s32 state)
 s32 func_808005AC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
 {
     switch (event) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(actor);
             break;
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             func_80800BF4_chtntmineshoot(actor, 1);
             break;
-        case 5:
+        case EVENT_05_EXPLODE:
             func_808004BC_chtntmineshoot(actor, 5);
             break;
-        case 0x40:
-            event_sendToActorsOfType(0x2BC, 5, 0);
+        case EVENT_40_ACTOR_KILLED:
+            event_sendToActorsOfType(0x2BC, EVENT_05_EXPLODE, 0);
             func_808004BC_chtntmineshoot(actor, 5);
             func_80800078_chtntmineshoot(actor->position, 0.95f);
             break;
-        case 0x3F:
-            event_sendToActorsOfType(0x2BC, 0x4F, 0);
+        case EVENT_3F_ACTOR_HIT:
+            event_sendToActorsOfType(0x2BC, EVENT_4F_FINISHED, 0);
             func_808004BC_chtntmineshoot(actor, 4);
             func_80800BF4_chtntmineshoot(actor, 2);
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             if (actor->unk7C_12)
                 func_80801F90_chtntmineshoot(&actor, event_arg);
             actor_mark_delete(actor);
@@ -580,7 +580,7 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
                 _gcfrontend_entrypoint_9(0x63);
                 func_800CE8D8(0, actor->unk74_7, actor->unk74_7);
                 func_800CE88C(0, 1);
-                event_sendToActorsOfType(0x2BE, 10, 0);
+                event_sendToActorsOfType(0x2BE, EVENT_0A_TRIGGER, 0);
                 break;
             case 4:
                 func_800FE820(1.0f);
@@ -612,7 +612,7 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
                 data->unk8 = 0.0f;
                 func_800D2498(0xCC, (s32) data->unk8, 0);
                 func_800D2498(0x102, data->unk0, 0);
-                event_sendToActorsOfType(0x2BE, 10, 0);
+                event_sendToActorsOfType(0x2BE, EVENT_0A_TRIGGER, 0);
                 break;
             case 11:
                 switch (minigameRecords_submit(1, RECORD_95_ORDNANCE_STORAGE_TIME, (s32) data->unk8)) {
@@ -703,7 +703,7 @@ void func_80801318_chtntmineshoot(Actor *actor)
         case 1:
             if (timer_reachedZero(&actor->unk58)) {
                 sfxSource_triggerCallbackByIndex(data->unkC);
-                event_sendToActorsOfType(0x2BE, 5, 0);
+                event_sendToActorsOfType(0x2BE, EVENT_05_EXPLODE, 0);
                 func_80801974_chtntmineshoot(actor, ASSET_FA3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_LOSE);
                 data->unk10 = 2;
             }
@@ -739,7 +739,7 @@ void func_8080146C_chtntmineshoot(Actor *actor)
         case 1:
             if (timer_reachedZero(&actor->unk58)) {
                 sfxSource_triggerCallbackByIndex(data->unkC);
-                event_sendToActorsOfType(0x2BE, 5, 0);
+                event_sendToActorsOfType(0x2BE, EVENT_05_EXPLODE, 0);
                 data->unk10 = 2;
             }
             break;
@@ -811,7 +811,7 @@ s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
 
     remaining = actor_getAdditionalMem(actor, 0);
     switch (event) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (game_isReplayMinigame()) {
                 count_a = func_80801658_chtntmineshoot(&actor);
                 ((TntMineshootMem *) actor_getAdditionalMem(actor, 0))->unk0 = count_a;
@@ -824,13 +824,13 @@ s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 remaining->unk0 = 0;
             }
             break;
-        case 5:
+        case EVENT_05_EXPLODE:
             skip_state = game_isReplayMinigame() ? 0xA : 5;
             func_80800E64_chtntmineshoot(actor, skip_state);
             player = character_getActiveIndex();
             func_800F7F98(player, 1);
             break;
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             if (--remaining->unk0) {
                 if (!game_isReplayMinigame() && actor->unk70_10 == 2)
                     func_80800E64_chtntmineshoot(actor, 3);
@@ -842,16 +842,16 @@ s32 func_80801714_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 func_80800E64_chtntmineshoot(actor, end_state);
             }
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80801A18_chtntmineshoot(actor, ((s16 *) &event_arg)[0],
                                                 ((s16 *) &event_arg)[1]);
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801A54_chtntmineshoot(actor, ((s16 *) &event_arg)[0], ((s16 *) &event_arg)[1]);
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_80800E64_chtntmineshoot(actor, 7);
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame())
                 return 0;
             func_80800E64_chtntmineshoot(actor, 0xC);
@@ -1017,7 +1017,7 @@ void func_80801D6C_chtntmineshoot(Actor *actor)
 s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
 {
     switch (event) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (actor->unk70_10 == 4) {
                 func_800F7F98(character_getActiveIndex(), 0);
                 func_800F7B9C(character_getActiveIndex(), 0x73);
@@ -1031,7 +1031,7 @@ s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 }
             }
             return 3;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (_glcutDll_entrypoint_19(0x18)) {
                 _capod_entrypoint_13(actor->unk0, 0, 0, 0x900);
                 func_80101FDC(actor, 3);
@@ -1039,10 +1039,10 @@ s32 func_80801DEC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
                 return 1;
             }
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_800F7F98(character_getActiveIndex(), 0);
             return 1;
-        case 0x77:
+        case EVENT_77_PLAYER_ENTERED_FIRST_PERSON:
             if (actor->unk70_10 == 2) {
                 func_800F7B9C(event_arg, 0x73);
                 func_80101FDC(actor, 1);

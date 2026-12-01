@@ -433,7 +433,7 @@ void chbounce_entrypoint_8(Actor* actor)
             break;
     }
     if (actor->position[1] < mapModel_getMinY() - 1000.0f) {
-        if (event_sendToActor(actor, 0x4D, 0) > 0) {
+        if (event_sendToActor(actor, EVENT_4D_FELL_OUT_OF_MAP, 0) > 0) {
             func_80800F74_chbounce(actor);
         } else {
             actor_mark_delete(actor);

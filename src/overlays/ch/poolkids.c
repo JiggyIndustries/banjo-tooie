@@ -235,7 +235,7 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_808007F0_chpoolkids(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         break;
-    case 0xC:
+    case EVENT_0C_CAMERA_AT_KEY_NODE:
         flag1 = flag_getValue(FLAG_166_GI_WASTE_DISPOSAL_TOXIC_WASTE_LOWERED);
         flag2 = flag_getValue(FLAG_167_HFP_DRAINED_HOT_POOL);
         if (flag1 && flag2)
@@ -250,13 +250,13 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         }
         _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1020_DIALOG_POOL_KIDS_WATER_WARMED, 6, arg0->position, 0xA0);
         return 3;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         model = *(ModelBin**)&arg2;
         weights[0] = weights[1] = ((PoolKidsData*)arg0->actorData)->unk14;
         _dbmorph_entrypoint_3(modelbin_getMorph(model), func_80103CB8(arg0, model), modelbin_getVtxList(model), 1, weights);
         actor_predrawMethod(arg0);
         break;
-    case 0x49:
+    case EVENT_49_MAP_LOADED:
         if (arg0->unk6C_9 != 0x3A3)
         {
             return 0;
@@ -275,7 +275,7 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_95_ACTOR_SPAWNED:
         func_808006F8_chpoolkids(arg0);
         break;
-    case 0x52:
+    case EVENT_52_DIALOG_CAMERA_FRAMING:
         _gcdialogcamera_entrypoint_3((arg0->unk6C_9 == 0x3A3) ? D_808014E8_chpoolkids : D_808014F8_chpoolkids, arg0->scale);
         break;
     default:
@@ -481,7 +481,7 @@ void func_80800B68_chpoolkids(Actor* arg0)
 
 s32 func_80800D3C_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0x95)
+    if (arg1 == EVENT_95_ACTOR_SPAWNED)
     {
         func_80800D74_chpoolkids(arg0);
         return 1;

@@ -230,15 +230,15 @@ s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             arg0->unk74_30 = flag_getValue(FLAG_0B9_DIALOG_WW_SOGGY);
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80800ABC_chboggygirl(arg0);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800D48_chboggygirl, arg0->scale);
             break;
 
-        case 0xB8:
+        case EVENT_B8_GET_DIALOG_ID:
             id = arg2 & 0xFFFF;
             switch (id) {
                 case 1:
@@ -252,15 +252,15 @@ s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x2D:
+        case EVENT_2D_ITEM_RECEIVED:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800D58_chboggygirl);
             timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return 3 - flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3);
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80800B28_chboggygirl(arg0);
             break;
 
@@ -281,7 +281,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
             _subaddieDll_entrypoint_4(arg0, 1);
             flag_setValueTrue(FLAG_08D_WW_SOGGY_RETURNED);
             func_80800A4C_chboggygirl(arg0);
-            event_sendToActorsOfType(0x13F, 0x23, 0);
+            event_sendToActorsOfType(0x13F, EVENT_23_UNKNOWN, 0);
             break;
 
         case ASSET_108F_DIALOG_SOGGY_WW_FRIES_REFUSED:

@@ -242,7 +242,7 @@ s32 chfirefx_entrypoint_5(Actor *actor, s32 msg, s32 unk_2)
     FireFxMem *data;
 
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             data = actor_getAdditionalMem(actor, 0);
             _subaddielink_entrypoint_3(&data->link);
             data->unk0 = 0;

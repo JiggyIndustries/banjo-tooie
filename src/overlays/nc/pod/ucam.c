@@ -290,7 +290,7 @@ s32 func_80800854_ncpoducam(PodUCam *cam, Unk8010FB34 *pod)
     s32 result;
 
     result =
-        _ncpod_entrypoint_5(pod, func_80110024(pod), 14, cam->node_id, NULL);
+        _ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_0E_CAMERA_UPDATE, cam->node_id, NULL);
     if (result == 4) {
         return result;
     }
@@ -304,7 +304,7 @@ s32 func_80800854_ncpoducam(PodUCam *cam, Unk8010FB34 *pod)
     }
     if (ended) {
         result =
-            _ncpod_entrypoint_5(pod, func_80110024(pod), 12, cam->node_id, NULL);
+            _ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_0C_CAMERA_AT_KEY_NODE, cam->node_id, NULL);
         if (result == 4) {
             return result;
         }
@@ -387,13 +387,13 @@ s32 func_80800B74_ncpoducam(PodUCam *cam, Unk8010FB34 *pod)
     if (ended) {
         if (cam->unk48 & 0x20) {
             func_8080145C_ncpoducam(cam, pod, 2);
-            result = _ncpod_entrypoint_5(pod, func_80110024(pod), 11,
+            result = _ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_0B_CAMERA_PATH_ENDED,
                                           cam->node_id, NULL);
             if (result == 4)
                 return result;
             cam->unk4C = result;
         } else {
-            result = _ncpod_entrypoint_5(pod, func_80110024(pod), 11,
+            result = _ncpod_entrypoint_5(pod, func_80110024(pod), EVENT_0B_CAMERA_PATH_ENDED,
                                           cam->node_id, NULL);
             if (result == 4)
                 return result;

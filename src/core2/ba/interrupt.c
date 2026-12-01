@@ -454,7 +454,7 @@ void func_80099B94(PlayerState *player)
             func_8009AD20(player, _gcegg_entrypoint_7(unk_3) + 2);
             if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
                 func_800995B8(player, 0);
-                if (event_sendToActorByMarker(marker, 28, player->unk184) != 1)
+                if (event_sendToActorByMarker(marker, EVENT_1C_PLAYER_HURT, player->unk184) != 1)
                     player_affectCurrentHealth(player, -1);
                 state = func_80099840(player, 0);
                 result = 2;
@@ -473,7 +473,7 @@ void func_80099B94(PlayerState *player)
             if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
                 case 51:
                     func_800995B8(player, 0);
-                    if (event_sendToActorByMarker(player->unkC0->unk14, 28,
+                    if (event_sendToActorByMarker(player->unkC0->unk14, EVENT_1C_PLAYER_HURT,
                                       player->unk184) != 1)
                         player_affectCurrentHealth(player, -1);
                     state = func_80099840(player, 0);
@@ -486,7 +486,7 @@ void func_80099B94(PlayerState *player)
                 player_affectCurrentHealth(player, -func_80099A58(player));
                 if (player->deathmatch) {
                     if (player_getCurrentHealth(player) == 0)
-                        event_sendToActorsOfType(708, 112,
+                        event_sendToActorsOfType(708, EVENT_70_MULTIPLAYER_KILL,
                                                  player->unk184 * 16 | func_80099A70(player));
                     if (player_getTransformation(player) == TRANSFORM_6_BEE) {
                         state = _badata_entrypoint_26(player);

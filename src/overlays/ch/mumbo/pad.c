@@ -189,16 +189,16 @@ s32 func_80800514_chmumbopad(Actor* arg0, s32 arg1, s32 arg2)
         }
         func_80103110(arg0, 1U);
         break;
-    case 0x32:
+    case EVENT_32_PLAYER_GOTO_DONE:
         func_80800674_chmumbopad(arg0, arg2);
         break;
-    case 0xBB:
+    case EVENT_BB_MUMBO_MAGIC_DONE:
         if (arg2 == (arg0->unk6C_0))
         {
             arg0->unk0->unk28_13 = 0;
         }
         break;
-    case 0x2E:
+    case EVENT_2E_ACTOR_DIALOG_ENDED:
         if (((s16*)&arg2)[0] == ASSET_11DE_DIALOG_MUMBO_PAD_SPELL_CAST)
         {
             _chintrotext_entrypoint_1(ASSET_18BD_DIALOG_MUMBO_MAGIC_TITLES, arg0->unk6C_0, 0, 1);
@@ -236,13 +236,13 @@ void func_80800674_chmumbopad(Actor *actor, s32 player)
             actor->unk64_20 = 0;
             break;
         case 3:
-            event_sendToActorsOfType(0x337, 10, 0);
+            event_sendToActorsOfType(0x337, EVENT_0A_TRIGGER, 0);
             break;
         case 4:
-            event_sendToActorsOfType(0x39D, 10, 0);
+            event_sendToActorsOfType(0x39D, EVENT_0A_TRIGGER, 0);
             break;
         case 5:
-            event_sendToActorsOfType(0x39C, 10, 0);
+            event_sendToActorsOfType(0x39C, EVENT_0A_TRIGGER, 0);
             break;
         case 6:
             event_sendToActorsOfType(0x297, EVENT_4B_MUMBO_MAGIC, 0);

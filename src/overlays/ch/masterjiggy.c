@@ -339,26 +339,26 @@ s32 func_808007F0_chmasterjiggy(Actor *actor, s32 message, s32 event)
     s32 ty;
 
     switch (message) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             ty = ((s16 *) &event)[1];
             tx = ((s16 *) &event)[0];
             func_80800744_chmasterjiggy(actor, tx, ty);
             break;
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_80800704_chmasterjiggy(actor, ((s16 *) &event)[0], ((s16 *) &event)[1]);
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             return 3;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             if (actor->unk70_10 == 3)
                 func_80800220_chmasterjiggy(actor, 4);
             else
                 func_808001D0_chmasterjiggy(actor, 0);
             break;
 
-        case 0x31:
+        case EVENT_31_RETURNED:
             func_80800220_chmasterjiggy(actor, 8);
             if (_sujiggy_entrypoint_21()) {
                 func_808001D0_chmasterjiggy(actor, 7);
@@ -367,7 +367,7 @@ s32 func_808007F0_chmasterjiggy(Actor *actor, s32 message, s32 event)
             func_808001D0_chmasterjiggy(actor, _sujiggy_entrypoint_17() ? 4 : 5);
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             // Matching: the empty branches are needed for the match.
             if (((s16 *) &event)[0] == ASSET_14F7_DIALOG_JIGGYWIGGY_CHALLENGE_REMINDER) {
             } else if (((s16 *) &event)[0] == ASSET_14F8_DIALOG_JIGGYWIGGY_MONOLITH) {
@@ -376,7 +376,7 @@ s32 func_808007F0_chmasterjiggy(Actor *actor, s32 message, s32 event)
             } else if (((s16 *) &event)[0] == ASSET_14FB_DIALOG_JIGGYWIGGY_CHALLENGE_TIME_UP) {
             }
             return _sujiggy_entrypoint_0() + 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             break;
         default:
             return 0;
@@ -560,7 +560,7 @@ void __chMasterJiggyBeam_setState(Actor* arg0, s32 state)
             break;
         case 7:
             arg0->unk64_20 = FALSE;
-            event_sendToActorsOfType(0x1E1, 0x31, 0);
+            event_sendToActorsOfType(0x1E1, EVENT_31_RETURNED, 0);
             actor_mark_delete(arg0);
             _subaddieaudioloop_entrypoint_2(arg0);
             func_800FC74C(0x1C);
@@ -572,7 +572,7 @@ s32 func_80801030_chmasterjiggy(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (arg0->unk70_10 == 1)
             {
                 __chMasterJiggyBeam_setState(arg0, 2);
@@ -582,10 +582,10 @@ s32 func_80801030_chmasterjiggy(Actor* arg0, s32 msg, s32 arg2)
                 __chMasterJiggyBeam_setState(arg0, 6);
             }
             break;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             __chMasterJiggyBeam_setState(arg0, 5);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x17)
             {
                 _capod_entrypoint_14();

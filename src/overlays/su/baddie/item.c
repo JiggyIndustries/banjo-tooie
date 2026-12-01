@@ -82,6 +82,6 @@ void func_80800224_subaddieitem(Actor* arg0, BaddieItem* item, Actor* arg2)
     if (item->cost) {
         inventory_addValue(inventory_getInventIdFromPropId(item->item), -item->cost);
     }
-    event_sendToActor(arg0, 0x2D, item->item);
+    event_sendToActor(arg0, EVENT_2D_ITEM_RECEIVED, item->item);
     item->state = 3;
 }

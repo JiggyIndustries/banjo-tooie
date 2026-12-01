@@ -47,7 +47,7 @@ s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2)
     s32 x;
     s32 y;
 
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         _glglobalsettings_entrypoint_5(&x, &y);
         SCREENADJUST_DATA(arg0)->unk0 = x;
         SCREENADJUST_DATA(arg0)->unk4 = y;

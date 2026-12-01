@@ -164,7 +164,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, 1);
             break;
@@ -176,7 +176,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             _subaddierouteDll_entrypoint_1(arg0);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             other = *(Unk80132ED0**)&arg2;
             _chskeletonexplode_entrypoint_8(arg0, &other->unk0->unk4);
             actor_disableCollision(arg0);
@@ -185,20 +185,20 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             arg0->unk64_24 = FALSE;
             break;
 
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             _chskeletonexplode_entrypoint_3(actorList_getFromMarker(event_getPointer()), 3, 2);
             if (!func_80107070(arg0, 3)) {
                 actor_mark_delete(arg0);
             }
             break;
 
-        case 0x8F:
+        case EVENT_8F_RESPAWN_STATE:
             if (!*&arg2) {
                 func_808006B0_chnewshovel(arg0, 1);
             }
             break;
 
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!_subaddieDll_entrypoint_3(arg0)) {
                 if (!func_80107070(arg0, 1)) {
                     _subaddiefade_entrypoint_3(arg0);
@@ -208,10 +208,10 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             return func_80800DC8_chnewshovel(arg0);
 
-        case 0x94:
+        case EVENT_94_FREEZE_GET_EXPRESSION:
             handle = _suexpression_entrypoint_20(arg0);
             if (!handle) {
                 return FALSE;
@@ -221,7 +221,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             event_setVec3(pos);
             break;
 
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             break;
 
         default:

@@ -103,12 +103,12 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return _sujiggy_entrypoint_16();
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             if (!flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN)) {
-                event_sendToActorsOfType(0x1E7, 7, 0);
+                event_sendToActorsOfType(0x1E7, EVENT_07_ACTIVATE, 0);
                 func_800C01A8(0x6B, 0);
                 _capod_entrypoint_13(this->unk0, NULL, 5, 0x2020);
             }
@@ -122,7 +122,7 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             camera[0] = (1.0f / this->scale) * 180.0f;
             camera[1] = func_80103EAC(this) * 2.5f;
             camera[2] = camera[1] * 2.5f;
@@ -160,7 +160,7 @@ void func_80800320_chjiggytemple(Actor* this)
     if (flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN)) {
         cutscene = _glcutDll_entrypoint_18();
         if (!_sujiggy_entrypoint_17() && cutscene != 0x67 && cutscene != 0x7A) {
-            event_sendToActor(this, 8, 0);
+            event_sendToActor(this, EVENT_08_DEACTIVATE, 0);
         }
     }
 }
@@ -168,7 +168,7 @@ void func_80800320_chjiggytemple(Actor* this)
 s32 func_80800438_chjiggytemple(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             return _chdoor_eventHandler(this, msg, arg2);
     }
     return _chdoor_eventHandler(this, msg, arg2);
@@ -280,7 +280,7 @@ s32 func_808007F4_chjiggytemple(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             func_80101FDC(this, 2);
             TEMPLE_DATA(this)->progress = 0.0f;
             TEMPLE_DATA(this)->rate = 2.0f;

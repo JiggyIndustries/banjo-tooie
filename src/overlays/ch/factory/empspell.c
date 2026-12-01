@@ -110,7 +110,7 @@ void chfactoryempspell_update(Actor *actor)
                 _capod_entrypoint_13(actor->unk0, 0, 0xA, 0x810);
                 actor->unk64_20 = 0;
                 flag_setValueTrue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE);
-                event_sendToActorsOfType(0x2B0, 0xBB, 0xB);
+                event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 0xB);
                 func_80101FDC(actor, 3);
                 flag_setValueTrue(FLAG_57F_MUMBO_MAGIC_EMP_WALL_CRUSHERS);
             }
@@ -277,25 +277,25 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
 
     data = actor_getAdditionalMem(actor, 1);
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             if (((s16 *) &arg)[0] == ASSET_1339_DIALOG_MR_TANNOY_BELT_CRUSHER_MALFUNCTION) {
                 func_80801038_chfactoryempspell(actor);
             }
             return 1;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             if (((s16 *) &arg)[0] == ASSET_1339_DIALOG_MR_TANNOY_BELT_CRUSHER_MALFUNCTION) {
                 return 0x2D;
             }
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg == 0xA) {
                 func_80801038_chfactoryempspell(actor);
             }
             return 3;
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             _subaddieDll_entrypoint_4(actor, 1);
             func_80101FDC(actor, 2);
             return 1;
-        case 0x95: {
+        case EVENT_95_ACTOR_SPAWNED: {
             s32 i;
             Actor *crusher_a;
             Actor *crusher_b;
@@ -334,7 +334,7 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
             }
             return 1;
         }
-        case 0x29: {
+        case EVENT_29_MODEL_LOADED: {
             ModelBin *src;
             s32 i;
             s16 handle;
@@ -346,7 +346,7 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
             }
             return 1;
         }
-        case 0x2A: {
+        case EVENT_2A_MODEL_UNLOADED: {
             s32 i;
             for (i = 0; i < 15; i++) {
                 if (data->handles[i]) {
@@ -356,7 +356,7 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
             }
             return 1;
         }
-        case 0x1F: {
+        case EVENT_1F_ACTOR_PRE_DRAW: {
             s16 handle;
             handle = data->handles[data->segment];
             modelRender_setVertexList(func_80100A74(handle, 0));
@@ -364,11 +364,11 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
             func_800DF720(func_80100AC4(handle));
             return 1;
         }
-        case 0xB9:
+        case EVENT_B9_WALL_CRUSHER_CRUSH_STARTED:
             FACTORYEMPSPELL_DATA(actor)->unk14 = 0.0f;
             FACTORYEMPSPELL_DATA(actor)->unk18 = 1.0f;
             return 1;
-        case 0xBA:
+        case EVENT_BA_WALL_CRUSHER_CRUSH_ENDED:
             FACTORYEMPSPELL_DATA(actor)->unk18 = 0;
             return 1;
         default:

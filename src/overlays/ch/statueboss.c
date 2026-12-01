@@ -502,19 +502,19 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg)
     StatuebossMem *data;
     data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_808010A0_chstatueboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80801518_chstatueboss(actor, *(Unk80132ED0 **) &arg);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg == 0x10) {
                 func_80800DA8_chstatueboss(actor, 3);
                 return 4;
             }
             return 3;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (arg) {
                 case 0:
                     func_80801ECC_chstatueboss(actor);
@@ -532,27 +532,27 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg)
                     func_80802268_chstatueboss(actor);
             }
             break;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80801CA0_chstatueboss(actor);
             break;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             data->unk1CE = 1;
             func_800F82D4(character_getActiveIndex(), 2);
             break;
-        case 0x96:
+        case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame()) {
                 return 0;
             }
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0xB2);
             break;
-        case 0x9F:
+        case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
             func_80800DA8_chstatueboss(actor, D_808027C0_chstatueboss[data->phase]);
             break;
-        case 0x9C:
+        case EVENT_9C_ACTOR_PRE_SKELETON:
             func_80801320_chstatueboss(actor);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddiecustomhits_entrypoint_0(actor, &_chstatueboss_entrypoint_1);
             break;
         default:
@@ -629,7 +629,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
     switch (state) {
         case 2:
             func_80801E24_chstatueboss(actor, 16, 48);
-            event_sendToActorsOfType(0x450, 8, 0);
+            event_sendToActorsOfType(0x450, EVENT_08_DEACTIVATE, 0);
             return;
         case 3:
             func_80801E24_chstatueboss(actor, 0, 48);
@@ -642,7 +642,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             }
             _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 4, 1, 0);
             func_80801E24_chstatueboss(actor, 6, 48);
-            event_sendToActorsOfType(0x449, 7, 0);
+            event_sendToActorsOfType(0x449, EVENT_07_ACTIVATE, 0);
             actor_queueSpawnCall(actor, 4);
             return;
         case 8:
@@ -1091,7 +1091,7 @@ void func_80801F74_chstatueboss(Actor *actor)
     if (game_isReplayMinigame())
         func_80800DA8_chstatueboss(actor, 0x19);
     else {
-        event_sendToActorsOfType(0x450, 7, 0);
+        event_sendToActorsOfType(0x450, EVENT_07_ACTIVATE, 0);
         actor_mark_delete(actor);
     }
     actorMarker_mark_delete(data->unk8C);

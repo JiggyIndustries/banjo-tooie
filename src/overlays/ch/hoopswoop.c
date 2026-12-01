@@ -207,26 +207,26 @@ s32 func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
     HoopswoopMem *local_0;
     local_0 = actor_getAdditionalMem(param_0, 0);
     switch (param_1) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800910_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
             break;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_80800C9C_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80800C04_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800D28_chhoopswoop(param_0, param_2);
             break;
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             _subaddiedialog_entrypoint_11(param_0->unk0, game_isReplayMinigame() ? ASSET_1119_DIALOG_GRUNTY_WW_HOOP_HURRY_REPLAY_INTRO : ASSET_10C1_DIALOG_GRUNTY_WW_HOOP_HURRY_INTRO, 0x46,
                                           param_0->position, 0x22);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(param_0, &local_0->unk4C4, param_2 & 0xFFFF,
                                            (param_2 & 0xFFFF0000) >> 16);
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_808004BC_chhoopswoop(param_0);
             break;
         default:
@@ -529,7 +529,7 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
     if (flag) {
         actor->unk58 = 60.0f;
         if (param_0->unk3C != NULL) {
-            event_sendToActorByMarker(param_0->unk3C, 0x4F, 1);
+            event_sendToActorByMarker(param_0->unk3C, EVENT_4F_FINISHED, 1);
         }
         param_0->unk3C = actor->unk0;
     }
@@ -603,15 +603,15 @@ void func_808013C4_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1)
 s32 func_808013F8_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
     switch (param_1) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80801494_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80801500_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800D28_chhoopswoop(param_0, -1);
             break;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_8080153C_chhoopswoop(param_0);
             break;
         default:
@@ -757,13 +757,13 @@ void func_80801838_chhoopswoop(Actor *param_0)
         func_80801AB4_chhoopswoop(param_0);
     param_0->rotation[2] = ml_normalizeAngle_f(param_0->rotation[2] + param_0->unk50 * local_0);
     if (local_4 && ((!local_2 && (local_1 != 0 || param_0->unk64_20)) || (local_2 && local_3))) {
-        func_80801A10_chhoopswoop(param_0, 0x4F, local_1 != 0 && !local_2);
+        func_80801A10_chhoopswoop(param_0, EVENT_4F_FINISHED, local_1 != 0 && !local_2);
     }
 }
 
 s32 func_80801A10_chhoopswoop(Actor *actor, s32 param_1, s32 param_2)
 {
-    if (param_1 == 0x4F) {
+    if (param_1 == EVENT_4F_FINISHED) {
         if (actor->unk70_10 != 5) {
             if (param_2 != 0) {
                 func_8010D930(5, actor->unk70_0, actor->position,

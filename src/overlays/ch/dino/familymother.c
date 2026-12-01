@@ -95,7 +95,7 @@ void func_808000A0_chdinofamilymother(Actor* arg0)
 s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
 {
     switch (msg) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             if (D_80801340_chdinofamilymother[actor->unk70_10].anim_index != ASSET_3AC_ANIM_SCROTTY_IDLE) {
                 modelRender_setAppendageVisibility(2, 1);
@@ -104,7 +104,7 @@ s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
                 modelRender_setAppendageVisibility(3, 1);
             }
             return 1;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (*(s16 *) &msg_arg) {
                 case ASSET_17BA_DIALOG_SCROTTY_FIRST_MEET:
                 case ASSET_17BB_DIALOG_SCROTTY_FIRST_MEET_SCRUT_RETURNED:
@@ -155,7 +155,7 @@ s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
                     func_80801228_chdinofamilymother(actor);
             }
             return 1;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (msg_arg) {
                 case 9:
                     func_808005EC_chdinofamilymother(actor, 9);
@@ -166,11 +166,11 @@ s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
                     func_8080119C_chdinofamilymother(actor, 2, 1, 0);
             }
             return 4;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_4(((f32 *) &D_808013D0_chdinofamilymother));
             _gcdialogcamera_entrypoint_3(((f32 *) &D_808013DC_chdinofamilymother), actor->scale);
             return 3;
-        case 0x57: {
+        case EVENT_57_DIALOG_CAMERA_REQUEST: {
             s32 arg_lo = msg_arg & 0xFFFF;
             s32 arg_hi = (msg_arg & 0xFFFF0000) >> 16;
 
@@ -180,7 +180,7 @@ s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
             }
         }
             return 1;
-        case 0x33:
+        case EVENT_33_STYRACOSAURUS_KID_HELPED:
             if (flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT) && !flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) && flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT) &&
                 flag_getValue(FLAG_08A_TDL_SCRUT_RETURNED)) {
                 func_808005EC_chdinofamilymother(actor, 6);
@@ -225,7 +225,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
             {
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BC_DIALOG_SCROTTY_SCRAT_SICK, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
             }
-            event_sendToActorsOfType(0x291, 0x37, 0);
+            event_sendToActorsOfType(0x291, EVENT_37_RESTART_ANIM, 0);
             break;
         }
     case 3:

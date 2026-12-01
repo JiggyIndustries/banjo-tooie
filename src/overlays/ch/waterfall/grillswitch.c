@@ -12,8 +12,8 @@ ActorData D_80800090_chwaterfallgrillswitch = {12, 284, ASSET_680_MODEL_GGM_WATE
 // func_80800000_chwaterfallgrillswitch
 s32 chwaterfallgrillswitch_update(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        event_sendToActorsOfType(0x11B, 7, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x11B, EVENT_07_ACTIVATE, 0);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }

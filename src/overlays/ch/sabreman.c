@@ -243,7 +243,7 @@ void func_80800218_chsabreman(Actor *actor)
         case 2:
             if (timer_reachedZero(&actor->unk58)) {
                 func_808011F8_chsabreman(actor, 3);
-                event_sendToActorsOfType(0x1FE, 0xA, 0);
+                event_sendToActorsOfType(0x1FE, EVENT_0A_TRIGGER, 0);
                 func_8010A85C(actor, 1);
                 actor->unk74_20 = 1;
             }
@@ -308,7 +308,7 @@ void func_80800218_chsabreman(Actor *actor)
 
         case 9:
             if (func_80101E14(actor, 0.23f)) {
-                event_sendToActorsOfType(0x1FE, 0x48, 3);
+                event_sendToActorsOfType(0x1FE, EVENT_48_SABREMAN_WARMED, 3);
                 actor->unk64_20 = 1;
             }
 
@@ -461,7 +461,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
     Actor *companion;
 
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) == 2) {
                 if (_subaddietaxi_entrypoint_2(actor, 0xB)) {
                     func_808011F8_chsabreman(actor, 0xD);
@@ -470,7 +470,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (flag_getMultipleValue(FLAG_1CA_SABREMAN_STATE, 2) == 1) {
                 if (actor->unk70_10 == 5) {
                     func_800FC660(0xE);
@@ -487,7 +487,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             data = actor_getAdditionalMem(actor, 0);
 
             switch (arg) {
@@ -510,7 +510,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             break;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (actor->unk70_10) {
                 case 6:
                     func_808016E4_chsabreman(actor);
@@ -537,7 +537,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             break;
 
-        case 0x0B:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg == 8) {
                 func_808016E4_chsabreman(actor);
                 func_808011F8_chsabreman(actor, 0x13);
@@ -546,34 +546,34 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             return 3;
 
-        case 0x44:
+        case EVENT_44_TAXI_PASSENGER_SPAWNED:
             func_80801010_chsabreman(actor, arg);
             break;
 
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             actor_queueSpawnCall(actor, 1);
             _subaddieDll_entrypoint_4(actor, 1);
             func_808011F8_chsabreman(actor, 2);
             actor->unk58 = 14.0f;
             break;
 
-        case 0x4C:
+        case EVENT_4C_SPELL_EFFECT_ENDED:
             actor->unk3C = NULL;
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80801BE8_chsabreman, actor->scale);
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800D30_chsabreman(actor, (ModelBin *) arg);
             break;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_8080167C_chsabreman(actor, arg & 0xFFFF,
                                             (arg & 0xFFFF0000) >> 16);
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             actor->unk50s = 0;
 
             if (_glcutDll_entrypoint_20() ||
@@ -585,7 +585,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             data = actor_getAdditionalMem(actor, 0);
             _subaddiepalette_entrypoint_4(actor, &data->palette);
             break;
@@ -955,10 +955,10 @@ void func_8080193C_chsabreman(Actor *actor, GraphicsBuffers *unk_0)
 s32 func_808019A4_chsabreman(Actor *actor, s32 msg, s32 payload)
 {
     switch (msg) {
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             func_80102424(actor, 2);
             break;
-        case 0x48:
+        case EVENT_48_SABREMAN_WARMED:
             actor->unk64_20 = 1;
             break;
         default:

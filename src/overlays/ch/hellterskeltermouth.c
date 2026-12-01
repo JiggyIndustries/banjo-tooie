@@ -90,7 +90,7 @@ void func_808001BC_chhellterskeltermouth(Actor* arg0)
 s32 func_80800258_chhellterskeltermouth(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0xA:
+        case EVENT_0A_TRIGGER:
             _capod_entrypoint_13(arg0->unk0, NULL, 0x1A, 0x2010);
             actor_enableCollision(arg0);
             func_80103110(arg0, 1);

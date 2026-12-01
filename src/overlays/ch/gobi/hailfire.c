@@ -125,10 +125,10 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
     Actor* child;
 
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             return func_80800538_chgobihailfire(arg0, arg2);
 
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             arg0->unk64_19 = TRUE;
             if (func_8008FCC8(arg0->unk0) == 1) {
                 if (!flag_getValue(FLAG_171_HFP_CHUFFYS_ENGINE_COOLED) && flag_getValue(FLAG_4F2_TRAIN_PARKED_IN_HFP_LAVA)) {
@@ -152,7 +152,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x11) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C6_DIALOG_OLD_KING_COAL_HFP_BOILER_COOLED, 0x44, arg0->position, 0x42);
                 func_80090658(0);
@@ -160,7 +160,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             child = spawn_child_actor(0x500, &arg0);
             func_80102FDC(child, arg0->scale);
             arg0->unk3C = child->unk0;

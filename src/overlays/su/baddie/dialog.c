@@ -492,7 +492,7 @@ s32 subaddiedialog_resolveTextId(Actor* a0, s32 arg1, s32 arg2)
 {
     if (arg1 < 0)
     {
-        arg1 = event_sendToActor(a0, 0xB8, (arg2 << 0x10) | (-arg1 & 0xFFFF));
+        arg1 = event_sendToActor(a0, EVENT_B8_GET_DIALOG_ID, (arg2 << 0x10) | (-arg1 & 0xFFFF));
     }
     return arg1;
 }
@@ -556,7 +556,7 @@ void subaddiedialog_entrypoint_13(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    event_sendToActorByMarker(arg1, 0x2F, ((s32*)combined)[0]);
+    event_sendToActorByMarker(arg1, EVENT_2F_ACTOR_DIALOG_EVENT, ((s32*)combined)[0]);
 }
 
 s32 subaddiedialog_entrypoint_14(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
@@ -564,7 +564,7 @@ s32 subaddiedialog_entrypoint_14(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    return event_sendToActorByMarker(arg1, 0x30, ((s32*)combined)[0]);
+    return event_sendToActorByMarker(arg1, EVENT_30_ACTOR_DIALOG_GET_VALUE, ((s32*)combined)[0]);
 }
 
 s32 subaddiedialog_entrypoint_15(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
@@ -572,7 +572,7 @@ s32 subaddiedialog_entrypoint_15(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    return event_sendToActorByMarker(arg1, 0x3a, ((s32*)combined)[0]);
+    return event_sendToActorByMarker(arg1, EVENT_3A_ACTOR_DIALOG_PAUSE, ((s32*)combined)[0]);
 }
 
 /// Get the value of dialog flag

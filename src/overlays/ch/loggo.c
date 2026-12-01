@@ -120,11 +120,11 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800398_chloggo(this);
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 6) {
                 _subaddiedialog_entrypoint_11(this->unk0, ASSET_1367_DIALOG_LOGGO_CHEATO_PAGE, 6, this->position, 0xAD);
             }
@@ -181,14 +181,14 @@ s32 func_80800528_chloggo(Actor* this, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             ml_vec3f_copy(pos, this->position);
             ml_translateAngleDist(pos, this->rotation[1], -200.0f);
             _chexploder_entrypoint_3(this, pos, 0xF);
             flag_setValueTrue(FLAG_181_GI_LOGGO_TOILET_DOOR_BLOWN_OPEN);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             _chexploder_entrypoint_13(actorList_getFromMarker(event_getPointer()), 1);
             break;
 

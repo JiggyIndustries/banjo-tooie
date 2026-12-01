@@ -160,7 +160,7 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
 
     switch (msg) {
         // Fire: spawn the fireball (actor 0x402) aimed at the player.
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             fireball = func_80108528(0x402, actor->position, 0, &actor);
             character_getCoords(character_getActiveIndex(), player_pos);
             fireball_pos = fireball->position;
@@ -174,27 +174,27 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
             func_800EEBF0(LAVAGARGOYLE_DATA(fireball)->unk10, dir, 1100.0f);
             return 1;
         // Hit by egg: gargoyle is destroyed via skeletonexplode.
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             ml_vec3f_getVecFromYaw(offset, actor->rotation[1] - 180.0f, 400.0f);
             ml_vec3f_add(offset, actor->position);
             _chskeletonexplode_entrypoint_6(actor, offset, 0x902, actor->unk0->unk16);
             func_80107070(actor, 2);
             func_80102424(actor, 3);
             return 1;
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             actor->unk58 = 4.0f;
             func_80102424(actor, 1);
             return 1;
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             func_80102424(actor, 1);
             return 1;
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             len = func_80103EAC(actor);
             ml_vec3f_getVecFromYaw(push, actor->rotation[1], len);
             push[1] += 2.0f * len;
             event_setVec3(push);
             return 1;
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             _chskeletonexplode_entrypoint_4(actorList_getFromMarker(event_getPointer()), 2);
             func_800BBCB8(actor->position, LAVAGARGOYLE2_DATA(actor)->unk0, 1.0f, 2,
                           D_80800D3C_chlavagargoyle);
@@ -310,15 +310,15 @@ s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
     f32 *pos;
 
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             pos = LAVAGARGOYLE_DATA(actor)->unk0;
             character_getCoords(character_getActiveIndex(), pos);
             func_80800B8C_chlavagargoyle(actor, actor->position, pos);
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800B8C_chlavagargoyle(actor, actor->position, LAVAGARGOYLE_DATA(actor)->unk0);
             return 1;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             actor->scale = 0.5f;
             actor->unk54 = rand_fBounded(180.0f, 360.0f);
             actor->unk50 = rand_fBounded(180.0f, 360.0f);

@@ -533,7 +533,7 @@ s32 func_80801164_chfactorytoxiccloud(Actor *actor, s32 flags, s32 mask)
 s32 chfactorytoxiccloud_eventHandler(Actor *actor, s32 msg, s32 param_2)
 {
     switch ((u32) msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_800BBCB8(FACTORYTOXICCLOUD_DATA(actor)->unk0, 0, actor->scale, 4,
                           D_80801518_chfactorytoxiccloud);
             actor_mark_delete(actor);
@@ -542,21 +542,21 @@ s32 chfactorytoxiccloud_eventHandler(Actor *actor, s32 msg, s32 param_2)
                 actor->unk64_19 = 0;
             }
             return 1;
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             if (actor->unk70_10 != 1) {
                 func_80102424(actor, 3);
             }
             return 1;
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!func_80107070(actor, 1)) {
                 func_80102424(actor, 6);
                 _subaddiefade_entrypoint_3(actor);
             }
             return 1;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80801434_chfactorytoxiccloud);
             return 2;
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             event_setVec3(D_8080155C_chfactorytoxiccloud);
             return 1;
         default:

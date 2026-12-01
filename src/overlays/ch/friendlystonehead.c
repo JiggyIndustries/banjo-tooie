@@ -110,15 +110,15 @@ void func_80800160_chfriendlystonehead(Actor* this, GraphicsBuffers *gfx)
 s32 func_808001A8_chfriendlystonehead(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80102424(this, 3);
             break;
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_808006C4_chfriendlystonehead(this, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800968_chfriendlystonehead, this->scale);
             break;
 

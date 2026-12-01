@@ -1256,14 +1256,14 @@ s32 func_80802468_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         func_80802394_chhandcart(arg0);
         break;
-    case 0xE:
+    case EVENT_0E_CAMERA_UPDATE:
         func_80802400_chhandcart(actorList_getFromMarker(arg0->unk3C), arg2);
         return 3;
 
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         temp_a1 = actorList_getFromMarker(arg0->unk3C);
         var_v1 = 0;
         if (arg2 != 0x19)
@@ -1284,7 +1284,7 @@ s32 func_80802468_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
         }
         return 4;
 
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         func_80801FFC_chhandcart(arg0);
         break;
     default:
@@ -2127,7 +2127,7 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
 
     if (arg1 >= 0x30)
     {
-        if (arg1 == 0x52)
+        if (arg1 == EVENT_52_DIALOG_CAMERA_FRAMING)
         {
             goto case52;
         }
@@ -2135,10 +2135,10 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
     }
     switch (arg1)
     {
-    case 14:
+    case EVENT_0E_CAMERA_UPDATE:
         func_80802400_chhandcart(arg0, arg2);
         return 3;
-    case 47: //Callback from dialog ending
+    case EVENT_2F_ACTOR_DIALOG_EVENT: //Callback from dialog ending
         temp_t0 = (HandcartMemory*)actor_getAdditionalMem(actorList_getFromMarker(arg0->unk3C), 0U);
         switch (*(s16*)&arg2)
         {
@@ -2154,7 +2154,7 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
             break;
         }
         break;
-    case 13:
+    case EVENT_0D_COLLECTABLE_SPAWNED:
         temp_s0 = actorList_getFromMarker(arg0->unk3C);
         switch (arg2 & 0xFFFF)
         {
@@ -2166,7 +2166,7 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
             break;
         }
         break;
-    case 46: //Callback from dialog ending
+    case EVENT_2E_ACTOR_DIALOG_ENDED: //Callback from dialog ending
         if (arg0->unk3C != 0)
         {
             var_a2 = actorList_getFromMarker(arg0->unk3C);
@@ -2235,7 +2235,7 @@ s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
             _gcdialogcamera_entrypoint_3(D_80804E5C_chhandcart, arg0->scale);
         }
         break;
-    case 31:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         actor_predrawMethod(arg0);
         if ((arg0->unk70_10 == 0x18) || (arg0->unk70_10 == 0x19))
         {

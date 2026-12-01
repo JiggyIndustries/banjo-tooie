@@ -58,7 +58,7 @@ void func_80800028_chdoor(Actor* arg0)
             }
             if (done) {
                 func_80800B14_chdoor(arg0, 4);
-                event_sendToActor(arg0, 0x9D, 0);
+                event_sendToActor(arg0, EVENT_9D_DOOR_OPENED, 0);
             }
             break;
         }
@@ -100,7 +100,7 @@ void func_80800028_chdoor(Actor* arg0)
             }
             if (done) {
                 func_80800B14_chdoor(arg0, 1);
-                event_sendToActor(arg0, 0x9E, 0);
+                event_sendToActor(arg0, EVENT_9E_DOOR_CLOSED, 0);
             }
             break;
         }
@@ -439,7 +439,7 @@ s32 chdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
     d = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (arg2 != 0 && d->unkA * 0.00390625f == 0.0f) {
                 _chdoormake_entrypoint_5(arg0, arg2);
             }
@@ -452,7 +452,7 @@ s32 chdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                     return TRUE;
             }
             break;
-        case 8:
+        case EVENT_08_DEACTIVATE:
             if (!(d->flags & 2)) {
                 return FALSE;
             }
@@ -465,7 +465,7 @@ s32 chdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                     return TRUE;
             }
             break;
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             cut1 = d->unk1E[0].unk2;
             cut2 = d->unk1E[1].unk2;
             if (cut1 != -1 && _glcutDll_entrypoint_19(cut1)) {
@@ -477,12 +477,12 @@ s32 chdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                 return TRUE;
             }
             return FALSE;
-        case 0x6F:
+        case EVENT_6F_FIRST_PERSON_A_PRESSED:
             if (!(d->flags & 0x200)) {
                 return FALSE;
             }
             return func_808013C0_chdoor(arg0, arg2);
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (!(d->flags & 0x4000)) {
                 return 2;
             }

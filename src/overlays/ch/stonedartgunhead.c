@@ -282,16 +282,16 @@ s32 func_80800AA4_chstonedartgunhead(Actor* this, s32 msg, s32 arg2)
     s32 state;
 
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_808000A8_chstonedartgunhead(this);
             break;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             state = this->unk70_10;
             if ((state < 6 || state >= 10) && this->unk0->unk18_17 == 1 && state != 6 && state != 7) {
                 func_80800224_chstonedartgunhead(this, 6);
             }
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800908_chstonedartgunhead(this, *(Unk80132ED0**)&arg2);
             break;
         default:
@@ -343,7 +343,7 @@ void func_80800C28_chstonedartgunhead(Actor* this)
 s32 func_80800D50_chstonedartgunhead(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if ((*(Unk80132ED0**)&arg2)->unk24_22 == 0) {
                 func_80102424(this, 9);
             }

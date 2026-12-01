@@ -276,12 +276,12 @@ s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2)
     f32 sp28[3];
 
     switch (msg) {
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             _suexpression_entrypoint_7(arg0, 1, 0x6E);
             _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 60.0f, 15.0f);
             break;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             _suexpression_entrypoint_8(arg0, 1);
             break;
 
@@ -298,7 +298,7 @@ s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2)
             arg0->unk58 = 25.0f;
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             switch (arg0->unk70_10) {
                 case 1:
                 case 2:
@@ -317,7 +317,7 @@ s32 func_80800BC4_chblackeye(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             modelRender_setAppendageVisibility(3, arg0->unk64_20);
             modelRender_setAppendageVisibility(4, 1);

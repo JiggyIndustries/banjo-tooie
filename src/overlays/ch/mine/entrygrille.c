@@ -18,12 +18,12 @@ s32 func_80800000_chmineentrygrille(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1) 
     {
-    case 0x7:
+    case EVENT_07_ACTIVATE:
         _chexploder_entrypoint_3(arg0, arg0->position, 8);
         //Set Flag True
         flag_setValueTrue(FLAG_393_GGM_OPEN);
         return 1;
-    case 0x90:
+    case EVENT_90_EXPLODER_CREATED:
         temp_v0 = actorList_getFromMarker(event_getPointer());
         _chexploder_entrypoint_13(temp_v0, 6);
         _chexploder_entrypoint_15(temp_v0, 2, 1.0f);

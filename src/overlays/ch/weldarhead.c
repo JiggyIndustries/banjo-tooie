@@ -74,29 +74,29 @@ s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2)
 
     mem = actor_getAdditionalMem(this, 0);
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080038C_chweldarhead(this, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             return TRUE;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return _susubgame_entrypoint_3(this, &mem->game, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 0x10);
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808004E0_chweldarhead, this->scale);
             return TRUE;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             _subaddiedialog_entrypoint_11(this->unk0, ASSET_1360_DIALOG_WELDAR_HEAD_MEET, 0xE, this->position, 0xB5);
             return TRUE;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x48) {
                 _subaddiedialog_entrypoint_11(this->unk0, ASSET_1384_DIALOG_WELDAR_HEAD_JIGGY_HINT, 0xE, this->position, 0xB5);
                 return 4;
             }
             return 3;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             spawned = func_80108528(0x210, mem->marker.position, mem->marker.rotation, &this);
             func_80102FDC(spawned, mem->marker.value);
             if (this->unk64_20) {

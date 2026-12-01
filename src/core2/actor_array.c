@@ -47,7 +47,7 @@ void func_800FF44C(void)
 	s32 actorIterator;
 	Actor* actor;
 
-	event_sendToAllActors(0x93, 0);
+	event_sendToAllActors(EVENT_93_MAP_UNLOAD, 0);
 	actor = actorList_getLast(&actorIterator);
 	while (actor != NULL)
 	{
@@ -86,7 +86,7 @@ void actorList_unloadAll(void)
 	s32 actorIterator;
 	Actor* actor;
 
-	event_sendToAllActors(0x93, 0);
+	event_sendToAllActors(EVENT_93_MAP_UNLOAD, 0);
 	for (actor = actorList_getLast(&actorIterator); actor != NULL; actor = actorList_getNext(&actorIterator))
 	{
 		func_800FF3EC(actor);

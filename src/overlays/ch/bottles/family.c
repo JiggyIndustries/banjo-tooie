@@ -248,15 +248,15 @@ s32 func_80800720_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2)
             func_8080088C_chbottlesfamily(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             func_8080099C_chbottlesfamily(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             func_80800A84_chbottlesfamily(arg0);
             break;
 
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80800B64_chbottlesfamily(arg0, arg2 & 0xFFFF, (arg2 & 0xFFFF0000) >> 16);
 
         case EVENT_95_ACTOR_SPAWNED:
@@ -265,7 +265,7 @@ s32 func_80800720_chbottlesfamily(Actor* arg0, s32 msg, s32 arg2)
             _suexpression_entrypoint_17(expression, 1000);
             break;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             modelRender_setAppendageVisibility(3, arg0->unk64_20);
             actor_predrawMethod(arg0);
             break;

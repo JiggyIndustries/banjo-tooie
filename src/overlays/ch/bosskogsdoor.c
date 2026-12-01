@@ -130,7 +130,7 @@ void func_80800090_chbosskogsdoor(Actor* arg0)
 
 s32 func_80800458_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0x49)
+    if (arg1 == EVENT_49_MAP_LOADED)
     {
         if (arg2 == 0x40)
         {
@@ -234,7 +234,7 @@ s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, arg0->unk70_10);
         func_80102204(arg0);
         return 1;
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         if (arg2 == 0x18)
         {
             _capod_entrypoint_14();

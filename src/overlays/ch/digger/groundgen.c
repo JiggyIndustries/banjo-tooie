@@ -46,10 +46,10 @@ s32 func_808000AC_chdiggergroundgen(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         func_808002C4_chdiggergroundgen(arg0);
         break;
-    case 0x95:
+    case EVENT_95_ACTOR_SPAWNED:
         _subaddielink_entrypoint_3(&((DiggerGroundGenMem*)actor_getAdditionalMem(arg0, 0))->link);
         break;
     default:

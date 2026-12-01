@@ -245,16 +245,16 @@ s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
 
     switch (arg1)
     {
-    case 0x95:
+    case EVENT_95_ACTOR_SPAWNED:
         if (_glcutDll_entrypoint_20() != 0)
         {
             sumole_entrypoint_2(arg0, 0xC);
         }
         break;
-    case 0x21:
+    case EVENT_21_UNKNOWN:
         event_setPointer(arg3);
         break;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         switch (arg2.i)
         {
         case 4:
@@ -292,7 +292,7 @@ s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
             sumole_entrypoint_16(arg0, a1);
         }
         break;
-    case 0x2F:
+    case EVENT_2F_ACTOR_DIALOG_EVENT:
         sp24 = actorList_getFromMarker(arg0->unk3C);
         switch (arg2.s_1)
         {
@@ -324,13 +324,13 @@ s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
             break;
         }
         break;
-    case 0xAC:
+    case EVENT_AC_DIALOG_CAMERA_BLOCKED:
         if (arg3[(s32)arg0->unk54].unkF != 0)
         {
             return _ncpoddialog_entrypoint_8(event_getPointer(), arg3[(s32)arg0->unk54].unkF);
         }
         return 3;
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         switch (arg2.i)
         {
         case 30:
@@ -354,7 +354,7 @@ s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
             return 4;
         }
         break;
-    case 0x30:
+    case EVENT_30_ACTOR_DIALOG_GET_VALUE:
         return func_80800000_sumole(arg0, arg3);
     default:
         return 0;
@@ -738,7 +738,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
     MoveData* temp_v0;
     s32 sp28;
 
-    event_sendToActorByMarker(arg0->unk0, 0x21, 0);
+    event_sendToActorByMarker(arg0->unk0, EVENT_21_UNKNOWN, 0);
     temp_v0 = (MoveData*)event_getPointer();
     arg0->unk58 = 0.0f;
     switch (arg0->unk70_10)

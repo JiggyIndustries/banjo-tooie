@@ -40,8 +40,8 @@ void func_80800000_chpotogoldbits(Actor* arg0)
 
 s32 func_80800030_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        event_sendToActorsOfType(0x408, 7, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x408, EVENT_07_ACTIVATE, 0);
         return TRUE;
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
@@ -174,7 +174,7 @@ void func_80800188_chpotogoldbits(Actor* arg0)
 s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (arg0->unk70_10 != 4) {
                 arg0->unk74_30 = FALSE;
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x810);
@@ -184,7 +184,7 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 8:
+        case EVENT_08_DEACTIVATE:
             if (arg0->unk70_10 == 4) {
                 arg0->unk74_30 = FALSE;
                 _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x810);
@@ -194,7 +194,7 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0x91:
+        case EVENT_91_ACTOR_STOOD_ON:
             if ((s32)arg0->unk70_10 == 7) {
                 func_80103110(arg0, 1);
                 arg0->unk74_30 = FALSE;
@@ -203,7 +203,7 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 3) {
                 func_800CE8D8(0, arg0->unk74_7, arg0->unk74_7);
                 func_800CE928(0, _chpotogoldbits_entrypoint_1, NULL);
@@ -216,7 +216,7 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
 
 void chpotogoldbits_entrypoint_1(s32 arg0, Unk80132ED0 *arg1)
 {
-    event_sendToActorsOfType(0x408, 8, 0);
+    event_sendToActorsOfType(0x408, EVENT_08_DEACTIVATE, 0);
 }
 
 ActorData* chpotogoldbits_entrypoint_2(void)
@@ -233,7 +233,7 @@ void func_80800810_chpotogoldbits(Actor* arg0)
     _chdoormake_entrypoint_7(arg0, 0.5f);
     _chdoormake_entrypoint_8(arg0, 2);
     if (arg0->unk70_10 == 4) {
-        event_sendToActor(arg0, 8, 0);
+        event_sendToActor(arg0, EVENT_08_DEACTIVATE, 0);
     }
 }
 

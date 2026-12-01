@@ -42,12 +42,12 @@ s32 func_80800094_chwitchyshockpadswitch(Actor* arg0, s32 msg, s32 arg2)
     Actor* spawned;
 
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             actor_queueSpawnCall(arg0, 1);
             _capod_entrypoint_13(arg0->unk0, NULL, 0x8B, 0x10);
             break;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             spawned = func_80108528(0x210, WITCHYSHOCKPADSWITCH_DATA(arg0)->unk0, WITCHYSHOCKPADSWITCH_DATA(arg0)->unkC, &arg0);
             if (arg2) {
                 _subaddiefade_entrypoint_2(spawned);

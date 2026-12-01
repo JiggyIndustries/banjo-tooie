@@ -161,7 +161,7 @@ s32 func_8080027C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
 
     mem = actor_getAdditionalMem(this, 0);
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (((s16*)&arg2)[1]) {
                 case 0:
                     index = ((s16*)&arg2)[0];
@@ -191,7 +191,7 @@ s32 func_8080027C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (map_getCurrent() == MAP_133_HFP_INSIDE_VOLCANO) {
                 hudtimer_pushWaterType(5);
                 this->unk64_20 = TRUE;
@@ -260,13 +260,13 @@ s32 func_808008A4_chvolcanobits(Actor* this, s32 msg, s32 arg2)
 {
     Actor* actor;
 
-    if (msg == 0x90) {
+    if (msg == EVENT_90_EXPLODER_CREATED) {
         actor = actorList_getFromMarker(event_getPointer());
         _chexploder_entrypoint_6(actor, 1200.0f, 1400.0f);
         _subaddiefade_entrypoint_3(actor);
         return TRUE;
     }
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         ROCK_DATA(this)->light = 0;
         return TRUE;
     }
@@ -302,14 +302,14 @@ s32 func_80800A04_chvolcanobits(Actor* this, s32 msg, s32 arg2)
     s32 i;
 
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             if (this->unk74_7 == 0x37) {
                 collectable_spawnItem(JIGGY_3E_HFP_INSIDE_THE_VOLCANO, TYPE_1_JIGGY, NULL, 1, NULL);
             }
-            event_sendToActorByMarker(this->unk3C, 0xA, 0);
+            event_sendToActorByMarker(this->unk3C, EVENT_0A_TRIGGER, 0);
             break;
 
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             index = this->unk74_7 - 0x32;
             actor_predrawMethod(this);
             for (i = 0; i < 6; i++) {
@@ -367,7 +367,7 @@ s32 func_80800C5C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
     VolcanoBitsConfig* config;
     s32 id;
 
-    if (msg == 0xA) {
+    if (msg == EVENT_0A_TRIGGER) {
         config = func_8080108C_chvolcanobits(this);
         id = func_800E1540(0);
         func_800E1378(id);
@@ -382,7 +382,7 @@ s32 func_80800C5C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
         }
         return TRUE;
     }
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         func_80800EF0_chvolcanobits(this);
         return TRUE;
     }

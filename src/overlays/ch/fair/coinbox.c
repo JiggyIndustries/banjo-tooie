@@ -67,11 +67,11 @@ void func_808000A4_chfaircoinbox(Actor* arg0, s32 arg1)
             func_800FC660(0x10);
             switch (arg0->unk74_7 - 0x32) {
                 case 0:
-                    event_sendToActorsOfType(0x340, 0xA, 0);
+                    event_sendToActorsOfType(0x340, EVENT_0A_TRIGGER, 0);
                     break;
 
                 case 1:
-                    event_sendToActorsOfType(0x307, 0xA, 0);
+                    event_sendToActorsOfType(0x307, EVENT_0A_TRIGGER, 0);
                     break;
             }
             break;
@@ -173,10 +173,10 @@ void chfaircoinbox_entrypoint_1(Unk80132ED0* arg0)
 s32 chfaircoinbox_eventHandler(Actor *param_0, s32 param_1, CoinboxMessage param_2)
 {
     switch (param_1) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800264_chfaircoinbox(param_0, param_2.local_1[0], param_2.local_1[1]);
             break;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808004B8_chfaircoinbox, param_0->scale);
             break;
         default:

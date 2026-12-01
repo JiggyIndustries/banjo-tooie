@@ -207,7 +207,7 @@ void func_80800410_chquizremotectrl(Actor* arg0, GraphicsBuffers* arg1)
 
 s32 func_808005E4_chquizremotectrl(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (arg1 == 0xB) {
+    if (arg1 == EVENT_0B_CAMERA_PATH_ENDED) {
         return 3;
     }
     return FALSE;

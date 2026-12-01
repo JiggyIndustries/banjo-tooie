@@ -112,11 +112,11 @@ s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
     Unk80132ED0* other;
 
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80102FDC(spawn_child_actor(0x399, &arg0), arg0->scale);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             other = *(Unk80132ED0**)&arg2;
             actor_disableCollision(arg0);
             func_80800748_chphlegm(arg0, 0.0f, ASSET_95D_SPRITE_PARTICLE_UNKNOWN);
@@ -202,7 +202,7 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
     Actor* other;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (_subaddiefind_entrypoint_9(arg0->unk6C_9) == 1) {
                 func_80103DFC(arg0, (f32*)pos);
                 _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
@@ -211,7 +211,7 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
             _chexploder_entrypoint_4(arg0, &((Unk80132ED0 *) arg2)->unk0->unk4, 0x1C);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             other = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(other, 3, 0);
             _chexploder_entrypoint_9(other, 4, 1);
@@ -300,7 +300,7 @@ void func_80800850_chphlegm(Actor* arg0)
 s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800A58_chphlegm(arg0);
             break;
 

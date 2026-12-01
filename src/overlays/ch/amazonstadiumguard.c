@@ -155,15 +155,15 @@ s32 func_80800328_chamazonstadiumguard(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_80800488_chamazonstadiumguard(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             return TRUE;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800760_chamazonstadiumguard, arg0->scale);
             return TRUE;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (_glcutDll_entrypoint_20())
             {
                 func_80102424(arg0, 8);
@@ -180,12 +180,12 @@ s32 func_80800328_chamazonstadiumguard(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             _suexpression_entrypoint_7(arg0, 1, 0x30);
             _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 65.0f, 15.0f);
             return TRUE;
 
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             if (actor_getAdditionalMem(arg0, 1))
             {
                 _suexpression_entrypoint_8(arg0, 1);

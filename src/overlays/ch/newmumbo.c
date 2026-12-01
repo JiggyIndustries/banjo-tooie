@@ -227,7 +227,7 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 
 	switch (arg1)
 	{
-		case 0x32:
+		case EVENT_32_PLAYER_GOTO_DONE:
 			switch (arg0->unk70_10)
 			{
 			case 2:
@@ -256,14 +256,14 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 		case EVENT_2E_ACTOR_DIALOG_ENDED:
 			func_808014FC_chnewmumbo(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
 			break;
-		case 0x52:
+		case EVENT_52_DIALOG_CAMERA_FRAMING:
 			_gcdialogcamera_entrypoint_3(D_80801AB8_chnewmumbo, arg0->scale);
 			if ((s32)arg0->unk70_10 < 0xE)
 			{
 				_gcdialogcamera_entrypoint_4(D_80801AC8_chnewmumbo);
 			}
 			break;
-		case 0x57:
+		case EVENT_57_DIALOG_CAMERA_REQUEST:
 			temp2 = (arg2 & 0xFFFF);
 			temp = (arg2 & 0xFFFF0000) >> 0x10;
 
@@ -272,7 +272,7 @@ s32 func_808004E8_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 				func_80800000_chnewmumbo(arg0, temp2, temp);
 			}
 			break;
-		case EVENT_1F_ACTOR_ONSCREEN:
+		case EVENT_1F_ACTOR_PRE_DRAW:
 			sp24 = (NewMumboStruct*)actor_getAdditionalMem(arg0, 0U);
 			actor_predrawMethod(arg0);
 			if (sp24->unk1 != 0)

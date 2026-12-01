@@ -200,12 +200,12 @@ void func_80800768_chsunlightspell(Actor* this, GraphicsBuffers* gfx)
 s32 func_808007CC_chsunlightspell(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             _subaddieDll_entrypoint_0(this);
             func_80800404_chsunlightspell(this, 2);
             return 1;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             actorMarker_mark_delete(this->unk0);
             return 1;
     }

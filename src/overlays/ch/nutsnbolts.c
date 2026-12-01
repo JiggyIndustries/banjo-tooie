@@ -256,7 +256,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
                 func_8080092C_chnutsnbolts(arg0, 5);
             }
             break;
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (arg0->unk78_2) {
                 return FALSE;
             }
@@ -264,7 +264,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
                 func_8080092C_chnutsnbolts(arg0, 7);
             }
             break;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80103DFC(arg0, (f32*)pos);
             if (mem->unk16 == 0) {
                 if (func_8010A430(arg0)) {
@@ -287,7 +287,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
             }
             func_8080092C_chnutsnbolts(arg0, 8);
             break;
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             if (!_subaddieDll_entrypoint_3(arg0) && !func_80107070(arg0, 1)) {
                 func_8080092C_chnutsnbolts(arg0, 0xA);
                 _subaddiefade_entrypoint_3(arg0);
@@ -295,7 +295,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
                 arg0->unk64_24 = arg0->unk64_31 = arg0->unk70_16 & 1;
             }
             break;
-        case 0x8E:
+        case EVENT_8E_THROW_AT_TARGET:
             event_getVec3(sp44);
             ml_getdiff_vec3f(NUTSNBOLTS_DATA(arg0)->velocity, sp44, arg0->position);
             ml_vec3f_set_length(NUTSNBOLTS_DATA(arg0)->velocity, rand_fBounded(1800.0f, 2000.0f));
@@ -307,7 +307,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(arg0);
             break;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             if (arg0->unk6C_9 == 0x440) {
                 event_setPointer(D_80800E10_chnutsnbolts);
                 return 2;

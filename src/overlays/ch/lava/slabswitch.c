@@ -12,8 +12,8 @@ ActorData D_808000A0_chlavaslabswitch = {835, 582, ASSET_8D5_MODEL_HFP_LAVA_SIDE
 // func_80800000_chlavaslabswitch
 s32 chlavaslabswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
-        event_sendToActorsOfType(0x250, 7, 0);
+    if (msg == EVENT_07_ACTIVATE) {
+        event_sendToActorsOfType(0x250, EVENT_07_ACTIVATE, 0);
         _capod_entrypoint_13(arg0->unk0, NULL, 0x16, 0x10);
         return TRUE;
     }

@@ -84,7 +84,7 @@ s32 func_808001F8_chchuffycont(Actor* arg0, s32 msg, s32 arg2)
             arg0->unk64_19 = TRUE;
             break;
 
-        case 0x20:
+        case EVENT_20_OPTION_MENU_CALLBACK:
             option = event_getPointer();
             switch (((s16*)&arg2)[1]) {
                 case 3:

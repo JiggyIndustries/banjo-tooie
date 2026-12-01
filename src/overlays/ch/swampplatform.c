@@ -166,7 +166,7 @@ void func_8080061C_chswampplatform(Actor* this, GraphicsBuffers* gfx)
 
 s32 func_808007A4_chswampplatform(Actor* this, s32 msg, s32 arg2)
 {
-    if (msg == 0x4B) {
+    if (msg == EVENT_4B_MUMBO_MAGIC) {
         if (arg2 == 8 && this->unk70_10 == 0) {
             func_80101FDC(this, 1);
             func_80103110(this, 1);

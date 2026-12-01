@@ -71,13 +71,13 @@ s32 func_808000C4_chhoneycarrier(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_3E_ACTOR_TOUCHED:
             func_80800000_chhoneycarrier(arg0, (Unk80132ED0*)arg2);
             break;
-        case 0x12:
+        case EVENT_12_STICK_TO_FLOOR:
             arg0->unk64_19 = arg2;
             break;
-        case 0x13:
+        case EVENT_13_SET_ITEM_FLAG:
             arg0->unk50 = (f32)arg2;
             break;
-        case 0x55:
+        case EVENT_55_COLLECTABLE_LIGHT:
             arg0->unk6C_0 = light_createNew();
             light_setPosition(arg0->unk6C_0, arg0->position);
             func_800C8D4C(arg0->unk6C_0, D_808003EC_chhoneycarrier);

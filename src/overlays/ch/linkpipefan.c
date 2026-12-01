@@ -152,7 +152,7 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             if (actorList_getFromMarker(*(Unk80132ED0**)&arg2)->unk6C_9 == 0x15C) {
                 func_808003B4_chlinkpipefan(this, 4);
             } else if (this->unk0->unk18_17 == 1 && this->unk70_10 != 4) {
@@ -168,19 +168,19 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             this->unk6C_0 = 8;
             return TRUE;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (this->unk70_10 == 4 && this->unk54 <= 45.0f) {
                 func_808003B4_chlinkpipefan(this, 1);
             }
             return TRUE;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(this);
             func_800DF6BC(ml_map_f(this->unk54, 0.0f, 225.0f, 255.0f, 0.0f), 0xFF);
             modelRender_setAppendageVisibility(1, 1);
             return TRUE;
 
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             other = actorList_getFromMarker(event_getPointer());
             _chskeletonexplode_entrypoint_3(other, 1, 0);
             _chskeletonexplode_entrypoint_4(other, 7);

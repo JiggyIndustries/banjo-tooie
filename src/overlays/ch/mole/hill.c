@@ -357,10 +357,10 @@ s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0x32:
+    case EVENT_32_PLAYER_GOTO_DONE:
         func_8080058C_chmolehill(arg0);
         break;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         actor_predrawMethod(arg0);
         func_80800884_chmolehill(arg0);
         if ((arg0->unk74_29) || (_glcutDll_entrypoint_20() != 0))

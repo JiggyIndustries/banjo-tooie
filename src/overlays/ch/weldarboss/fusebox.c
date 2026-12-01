@@ -66,14 +66,14 @@ s32 func_80800098_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
     f32 pos[3];
 
     switch (msg) {
-        case 5:
+        case EVENT_05_EXPLODE:
             ml_vec3f_copy(pos, this->position);
             ml_translateAngleDist(pos, this->rotation[1], -400.0f);
             _chexploder_entrypoint_3(this, pos, 0xB);
-            event_sendToActorsOfType(0x33D, 0xA, 0);
+            event_sendToActorsOfType(0x33D, EVENT_0A_TRIGGER, 0);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_80800140_chweldarbossfusebox(this);
             break;
 
@@ -115,16 +115,16 @@ void func_808001BC_chweldarbossfusebox(Actor* this)
 s32 func_80800268_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 5:
+        case EVENT_05_EXPLODE:
             if (++this->unk6C_0 == 2) {
                 _chexploder_entrypoint_3(this, this->position, 0xB);
-                event_sendToActorsOfType(0x465, 7, 0);
-                event_sendToActorsOfType(0x3B3, 0x4F, 0);
+                event_sendToActorsOfType(0x465, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(0x3B3, EVENT_4F_FINISHED, 0);
                 func_80800384_chweldarbossfusebox(this);
             }
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             func_8080032C_chweldarbossfusebox(this);
             break;
 
@@ -184,7 +184,7 @@ void func_8080049C_chweldarbossfusebox(Actor* this)
     if (func_80105A5C(this)) {
         func_800C8B84(WELDARBOSSFUSEBOX_DATA(this)->unk10);
         WELDARBOSSFUSEBOX_DATA(this)->unk10 = 0;
-        event_sendToActorsOfType(0x3AE, 5, 0);
+        event_sendToActorsOfType(0x3AE, EVENT_05_EXPLODE, 0);
         actor_mark_delete(this);
     }
 }
@@ -198,7 +198,7 @@ s16 D_808007BC_chweldarbossfusebox[26] = {
 
 s32 func_808005C0_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
 {
-    if (msg == 0xA) {
+    if (msg == EVENT_0A_TRIGGER) {
         func_80103110(this, 1);
         return TRUE;
     }

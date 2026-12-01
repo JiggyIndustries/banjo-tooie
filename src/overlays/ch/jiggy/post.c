@@ -146,9 +146,9 @@ s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
             func_808001C4_chjiggypost(arg0, split->upper, split->lower);
         case EVENT_95_ACTOR_SPAWNED:
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33);
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808003C8_chjiggypost, arg0->scale);
             break;
         default:

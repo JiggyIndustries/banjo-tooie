@@ -35,7 +35,7 @@ void suautobaddies_entrypoint_1(void)
     data = _glcutDll_entrypoint_18();
     for (actor = actorList_getLast(&index); actor != NULL; actor = actorList_getNext(&index))
     {
-        event_sendToActor(actor, 0x49, data);
+        event_sendToActor(actor, EVENT_49_MAP_LOADED, data);
     }
 }
 

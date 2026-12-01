@@ -115,13 +115,13 @@ void func_80800324_chgoldsnakehead(Actor* arg0, s32 arg1)
     count = flag_getMultipleValue(MT_SPECIFIC_FLAG_6_SNAKE_HEADS_SHOT, 3) + 1;
     flag_setMultipleValue(MT_SPECIFIC_FLAG_6_SNAKE_HEADS_SHOT, count, 3);
     if (count == 6) {
-        event_sendToActorsOfType(0x10E, 7, 0);
+        event_sendToActorsOfType(0x10E, EVENT_07_ACTIVATE, 0);
     }
 }
 
 s32 func_808003A8_chgoldsnakehead(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         func_80800324_chgoldsnakehead(arg0, *(s32*)&arg2);
         return TRUE;
     }

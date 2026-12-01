@@ -220,7 +220,7 @@ void func_80800364_chpickups(Actor* arg0)
         {
             if ((arg0->unk0->unk24_22 != 0x37) && (arg0->unk0->unk24_22 == 0x67))
             {
-                event_sendToActorsOfType(0x4A5, 0x7D, 0);
+                event_sendToActorsOfType(0x4A5, EVENT_7D_BOGGY_FISH_LANDED, 0);
                 actor_mark_delete(arg0);
             }
         }

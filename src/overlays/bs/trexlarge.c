@@ -755,7 +755,7 @@ void func_808012EC_bstrexlarge(PlayerState* self)
     if ((sp3C >= 0.3f) && (sp3C <= 0.7f))
     {
         player_getCoords(self, sp28);
-        event_sendToPropActorsNear(sp28, 0x1B, self->unk184);
+        event_sendToPropActorsNear(sp28, EVENT_1B_T_REX_LARGE_ROAR, self->unk184);
     }
     if (baanim_isAt(self, 0.13f) != 0)
     {

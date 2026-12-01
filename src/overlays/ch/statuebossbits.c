@@ -81,7 +81,7 @@ void func_80800038_chstatuebossbits(Actor* this)
                     other = actorList_getFromMarker(this->unk3C);
                     if (other->unk6C_9 == 0x449)
                     {
-                        event_sendToActor(other, 0x40, (s32)this->unk0);
+                        event_sendToActor(other, EVENT_40_ACTOR_KILLED, (s32)this->unk0);
                         if (other->unk54s >= 3)
                         {
                             defeated = TRUE;
@@ -120,7 +120,7 @@ s32 func_80800224_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg)
     {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_80800270_chstatuebossbits(this);
             actorMarker_mark_delete(this->unk0);
             break;
@@ -199,7 +199,7 @@ s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
 
     switch (msg)
     {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             marker = *(Unk80132ED0**)&arg2;
             this->unk54s++;
             func_80800604_chstatuebossbits(this, marker);
@@ -212,13 +212,13 @@ s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
             }
             break;
 
-        case 7:
+        case EVENT_07_ACTIVATE:
             func_80101FDC(this, 3);
             func_80103110(this, 1);
             this->unk58 = 3.0f;
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             other = actorList_getFromMarker(event_getPointer());
             _chexploder_entrypoint_9(other, 2, 0);
             _chexploder_entrypoint_9(other, 5, 1);

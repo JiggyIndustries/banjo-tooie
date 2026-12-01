@@ -59,25 +59,25 @@ void func_80800080_chfreezy(Actor* this)
 s32 func_80800190_chfreezy(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             func_8080003C_chfreezy(this);
             _sufreezy_entrypoint_5(this->unk0, *(Unk80132ED0**)&arg2);
             _sufreezy_entrypoint_4(this->unk0, 0x10);
             func_808006C0_chfreezy(this);
             break;
 
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             _sufreezy_entrypoint_6(this->unk0, arg2);
             break;
 
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             func_8080003C_chfreezy(this);
             _sufreezy_entrypoint_7(this->unk0, arg2);
             _sufreezy_entrypoint_4(this->unk0, 0x10);
             actor_mark_delete(this);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(this, 1))) {
                 actor_mark_delete(this);
             }
@@ -106,7 +106,7 @@ void chfreezy_entrypoint_1(Actor* this, s16 pos[3])
             this->unk7A_2 = TRUE;
             func_80102190(this, 1);
             actor_disableCollision(this);
-            event_sendToActor(this, 3, 0);
+            event_sendToActor(this, EVENT_03_FROZEN, 0);
             _sufreezy_entrypoint_3(this);
             _chbaddiesetup_entrypoint_5(_chfreezy_entrypoint_2, (s32)this->unk0, 0, x, y, z);
         }

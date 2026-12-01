@@ -215,7 +215,7 @@ void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1) {
 }
 
 s32 func_80800634_chlensflare(Actor* arg0, s32 arg1, s32 arg2) {
-    if (arg1 == 0x95) {
+    if (arg1 == EVENT_95_ACTOR_SPAWNED) {
         LENSFLARE_PROBE(arg0) = func_800E8714(0);
         return 1;
     }

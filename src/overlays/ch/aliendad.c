@@ -326,7 +326,7 @@ void func_808000AC_chaliendad(Actor *actor)
             if (func_80101DDC(actor) && timer_reachedZero(&actor->unk58)) {
                 func_80801C60_chaliendad(actor);
 
-                event_sendToActorByMarker(state->unk28[0], 0x4A, 0);
+                event_sendToActorByMarker(state->unk28[0], EVENT_4A_ALIEN_KID_APPEAR, 0);
 
                 func_80102424(actor, 9);
             }
@@ -342,7 +342,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
             while (i < 3) {
                 if (timer_reachedZero(&state->unkC[i])) {
-                    event_sendToActorByMarker(state->unk28[i], 0x4E, 0);
+                    event_sendToActorByMarker(state->unk28[i], EVENT_4E_ALIEN_KID_BEAM_UP, 0);
 
                     state->unk8[i] = 1;
                     state->unkB = 1;
@@ -393,7 +393,7 @@ void func_808000AC_chaliendad(Actor *actor)
             if (timer_done) {
                 ufo_data = _subaddiefind_entrypoint_2(0x45B, 0);
 
-                event_sendToActorByMarker(actor->unk3C, 0x4F, 0);
+                event_sendToActorByMarker(actor->unk3C, EVENT_4F_FINISHED, 0);
 
                 actor->unk3C = 0;
 
@@ -479,18 +479,18 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
 
     state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_80800F28_chaliendad(actor);
             return 1;
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             unpacked_a = (s16 *) &arg;
             func_80801110_chaliendad(actor, unpacked_a[0], unpacked_a[1]);
             return 1;
-        case 0x2F:
+        case EVENT_2F_ACTOR_DIALOG_EVENT:
             unpacked_a = (s16 *) &arg;
             func_80801220_chaliendad(actor, unpacked_a[0], unpacked_a[1]);
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             switch (arg) {
                 case 0:
                     ml_vec3f_copy(spell_pos, actor->position);
@@ -513,16 +513,16 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
                     }
             }
             break;
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             actor_queueSpawnCall(actor, 0);
             func_80801D40_chaliendad(actor, 0x15, 0x30, 0);
             func_80102424(actor, 7);
             actor->unk58 = 6.0f;
             break;
-        case 0x4C:
+        case EVENT_4C_SPELL_EFFECT_ENDED:
             state->unk34 = NULL;
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             switch (arg) {
                 case 7:
                     ml_vec3s_to_vec3f(actor->position, state->unk0);
@@ -545,7 +545,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
                     return 4;
             }
             return 3;
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             if (actor->unk70_10 == 2) {
                 viewport_getPositionAndRotation(actor->position, angles);
                 ml_translateAngleDist_3D(actor->position, angles[0], angles[1], -1000.0f);
@@ -553,13 +553,13 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
                 actor->rotation[0] = angles[0] + 15.0f;
             }
             return 3;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_808025E4_chaliendad, actor->scale);
             return 1;
-        case 0x57:
+        case EVENT_57_DIALOG_CAMERA_REQUEST:
             return func_80801254_chaliendad(actor, arg & 0xFFFF,
                                             (arg & 0xFFFF0000) >> 16);
-        case 0x31:
+        case EVENT_31_RETURNED:
             if (arg == 0x45B) {
                 func_80801D40_chaliendad(actor, 0x1A, 0x30, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12AA_DIALOG_ALIEN_DAD_COMPLETE, 7, actor->position, 0x62);
@@ -571,17 +571,17 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
                 func_80801D40_chaliendad(actor, 0x45, 0x2030, 0);
             }
             break;
-        case 0x29:
+        case EVENT_29_MODEL_LOADED:
             func_80801E28_chaliendad(actor);
             return 1;
-        case 0x2A:
+        case EVENT_2A_MODEL_UNLOADED:
             func_80801E80_chaliendad(actor);
             return 1;
-        case 0x2C:
+        case EVENT_2C_REMOVE:
             func_80801C60_chaliendad(actor);
             actor_mark_delete(actor);
             return 1;
-        case 0xB8:
+        case EVENT_B8_GET_DIALOG_ID:
             return 0x12A9 - func_80801DD0_chaliendad();
         default:
             return 0;
@@ -1050,7 +1050,7 @@ void func_80802058_chaliendad(Actor *actor)
             ml_vec3f_interpolate(actor->position, ALIENDAD2_DATA(actor)->unk10,
                           ALIENDAD2_DATA(actor)->unk0, blend);
             if (timer_done) {
-                event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
+                event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
                 func_80102424(actor, 6);
             }
             break;
@@ -1059,7 +1059,7 @@ void func_80802058_chaliendad(Actor *actor)
             ALIENDAD2_DATA(actor)->unkC += time_getDelta() * 300.0f;
             actor->position[1] += ALIENDAD2_DATA(actor)->unkC * time_getDelta();
             if (takeoff_done) {
-                event_sendToActorsOfType(0x45A, 0x2C, 0);
+                event_sendToActorsOfType(0x45A, EVENT_2C_REMOVE, 0);
                 actor_mark_delete(actor);
             }
     }

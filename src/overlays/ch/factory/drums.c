@@ -433,8 +433,8 @@ s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg)
     Actor *spawned;
 
     switch (msg) {
-        case 0x3E:
-        case 0x3F:
+        case EVENT_3E_ACTOR_TOUCHED:
+        case EVENT_3F_ACTOR_HIT:
             // Hit.
             if (!drum->unk64_29 &&
                 !drum->unk78_2) {
@@ -444,34 +444,34 @@ s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg)
                 sfx_playFadeShorthand(0x7FEFA417, drum->position, 0x04B000FA);
             }
             return 1;
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             // Break apart.
             func_80800CD0_chfactorydrums(drum, 6);
             return 1;
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             // Possess.
             func_80800CD0_chfactorydrums(drum, 2);
             return 1;
-        case 2:
+        case EVENT_02_EVIL_SPIRIT_RELEASE:
             // Release.
             func_80800CD0_chfactorydrums(drum, 8);
             return 1;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             // Deferred message from the attack animation: spawn actor 0x3FF.
             spawned = func_80108528(0x3FF, drum->position, 0, &drum);
             spawned->position[1] += func_80103EF4(drum);
             return 1;
-        case 0x38:
+        case EVENT_38_GET_FREEZY_CONFIG:
             event_setPointer(D_80801044_chfactorydrums);
             return 5;
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _subaddierouteDll_entrypoint_1(drum);
             if (drum->unk74_7 == 0x32) {
                 func_80103140(drum, ASSET_7D0_MODEL_GI_DRUM_2, drum->unk0->unk16);
             }
             func_80800CD0_chfactorydrums(drum, 1);
             return 1;
-        case 0x97:
+        case EVENT_97_EVIL_SPIRIT_ATTACH_POINT:
             // Attach point.
             event_setVec3(D_80801250_chfactorydrums);
             return 1;

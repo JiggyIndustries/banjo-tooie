@@ -61,7 +61,7 @@ void func_80800140_chstatictorch(Actor* arg0)
 s32 func_80800180_chstatictorch(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _suflamefx_entrypoint_0(arg0, 1, 0xF, ASSET_9EB_SPRITE_RED_CIRCLE);
             _suflamefx_entrypoint_7(actor_getAdditionalMem(arg0, 1), arg0->position, 0.4f, 0.5f, 11.0f, 3, 0.95f);
             break;

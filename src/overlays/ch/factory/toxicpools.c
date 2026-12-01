@@ -114,7 +114,7 @@ s32 func_80800190_chfactorytoxicpools(Actor* this, s32 msg, s32 arg2)
     ToxicPoolsSwitchMem* mem;
 
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             mem = actor_getAdditionalMem(this, 1);
             func_80103110(this, 1);
             actor_disableCollision(this);
@@ -123,7 +123,7 @@ s32 func_80800190_chfactorytoxicpools(Actor* this, s32 msg, s32 arg2)
             sfx_playCommandList(this->position, D_80800A18_chfactorytoxicpools);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             _idworldmake_entrypoint_1(func_800BEA88(1), 0x659, 1, 1);
             func_80800270_chfactorytoxicpools(this);
 
@@ -183,11 +183,11 @@ s32 func_808003DC_chfactorytoxicpools(Actor* this, s32 msg, s32 arg2)
     ToxicPoolsSwitchMem* mem;
 
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             func_808004A4_chfactorytoxicpools(this);
             break;
 
-        case 7:
+        case EVENT_07_ACTIVATE:
             mem = actor_getAdditionalMem(this, 1);
             func_80103110(this, 1);
             actor_disableCollision(this);
@@ -195,7 +195,7 @@ s32 func_808003DC_chfactorytoxicpools(Actor* this, s32 msg, s32 arg2)
             func_800F8300(character_getActiveIndex(), 2, this->position);
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
             _glcutDll_entrypoint_6(MAP_1A7_JRL_JOLLY_ROGERS_LAGOON, 0x2A);
             return 4;

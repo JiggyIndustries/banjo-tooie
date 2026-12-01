@@ -60,15 +60,15 @@ s32 chgobiwitchy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     ExpressionState *expression;
 
     switch (msg) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             func_8080024C_chgobiwitchy(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
 
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_3(D_80800458_chgobiwitchy, arg0->scale);
             break;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             expression = _suexpression_entrypoint_7(arg0, 1, 0x38);
             _suexpression_entrypoint_12(expression, 40.0f, 60.0f);
             _suexpression_entrypoint_14(expression, 1.0f, 1.0f);

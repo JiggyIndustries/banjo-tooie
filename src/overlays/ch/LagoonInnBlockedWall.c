@@ -63,7 +63,7 @@ s32 func_808000E0_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2)
     f32 sp34[3];
 
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (_glcutDll_entrypoint_19(0x32)) {
                 arg0->unk58 = 0.4f;
                 func_80103110(arg0, 1);
@@ -72,14 +72,14 @@ s32 func_808000E0_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2)
                 return TRUE;
             }
             break;
-        case 5:
+        case EVENT_05_EXPLODE:
             actor_disableCollision(arg0);
             ml_vec3f_copy(sp34, arg0->position);
             ml_translateAngleDist(sp34, arg0->rotation[1], 100.0f);
             _chexploder_entrypoint_3(arg0, sp34, 3);
             func_800F8300(character_getActiveIndex(), 2, arg0->position);
             return TRUE;
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             if (map_getCurrent() == MAP_ED_JRL_JOLLYS) {
                 func_80101FDC(arg0, 2);
                 func_80103110(arg0, 1);
@@ -110,12 +110,12 @@ void func_8080025C_chLagoonInnBlockedWall(Actor* arg0, s32 arg1)
     func_80109704(arg0, 8, -0x28, 0xC8, 1.85f, 0xB4, 0x3C, 0x50);
     _subaddieaudioquick_entrypoint_2(arg0, sp34, D_80800514_chLagoonInnBlockedWall);
     actor_mark_delete(arg0);
-    event_sendToActorsOfType(0x488, 5, 0);
+    event_sendToActorsOfType(0x488, EVENT_05_EXPLODE, 0);
 }
 
 s32 func_80800398_chLagoonInnBlockedWall(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         func_8080025C_chLagoonInnBlockedWall(arg0, *(s32*)&arg2);
         return TRUE;
     }

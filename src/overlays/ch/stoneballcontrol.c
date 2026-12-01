@@ -301,11 +301,11 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
     local_0 = actor_getAdditionalMem(param_0, 0);
     local_4 = (s16 *) &param_2;
     switch (param_1) {
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             param_0->unk79_4 = 2;
             return 3;
 
-        case 0xE:
+        case EVENT_0E_CAMERA_UPDATE:
             switch (local_0->local_3) {
                 case 0:
                     local_1 = 0.5f;
@@ -328,7 +328,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
 
             return 3;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (local_4[0]) {
                 case ASSET_F4D_DIALOG_STONY_MT_MAYAN_KICKBALL_REPLAY_WIN:
                 case ASSET_F4E_DIALOG_STONY_MT_MAYAN_KICKBALL_REPLAY_LOSE:
@@ -375,7 +375,7 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
 
             break;
 
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             switch (local_4[0]) {
                 case ASSET_F51_DIALOG_STONY_KICKBALL_MULTIPLAYER_WIN:
                     return local_0->local_5;
@@ -384,11 +384,11 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
             }
 
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80800210_chstoneballcontrol(param_0, param_2);
             break;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             switch (local_0->local_3) {
                 case 0:
                 case 1:
@@ -1681,7 +1681,7 @@ s32 func_808036C0_chstoneballcontrol(Actor *kicker, s32 event, s32 data)
 
     reader = actor_getAdditionalMem(kicker, 0);
     switch (event) {
-        case 1:
+        case EVENT_01_EVIL_SPIRIT_POSSESS:
             func_800BD268(reader->local_0, kicker->unk64_27);
             break;
         default:

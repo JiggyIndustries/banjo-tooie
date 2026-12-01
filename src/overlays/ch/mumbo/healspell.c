@@ -103,12 +103,12 @@ void func_80800074_chmumbohealspell(Actor* this)
 s32 func_808003A8_chmumbohealspell(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x4B:
+        case EVENT_4B_MUMBO_MAGIC:
             func_80800450_chmumbohealspell(this, 2);
             func_80103110(this, 1);
             return 1;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x10) {
                 _capod_entrypoint_14();
                 func_80800450_chmumbohealspell(this, 7);
@@ -116,7 +116,7 @@ s32 func_808003A8_chmumbohealspell(Actor* this, s32 msg, s32 arg2)
             }
             return 3;
 
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg2 == 0x71) {
                 func_80800450_chmumbohealspell(this, 9);
                 return 1;
@@ -186,7 +186,7 @@ void func_80800450_chmumbohealspell(Actor* this, s32 state)
 
         case 10:
             _sumumbofx_entrypoint_16(actor_getAdditionalMem(this, 0), 3.0f);
-            event_sendToActorsOfType(0x52D, 0x33, 0);
+            event_sendToActorsOfType(0x52D, EVENT_33_STYRACOSAURUS_KID_HELPED, 0);
             break;
 
         case 11:

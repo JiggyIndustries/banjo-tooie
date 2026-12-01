@@ -199,14 +199,14 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     Actor* found;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             if (_subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg2)) {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);
             }
             return TRUE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             ml_vec3f_copy(to, arg0->position);
             ml_vec3f_copy(from, arg0->position);
             from[1] += 200.0f;
@@ -239,13 +239,13 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
 
-        case 0xF:
+        case EVENT_0F_SKELETON_EXPLODE_CREATED:
             sfx_playFadeShorthand(0x59919413, arg0->position, 0x4B000FA);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80800950_chfantasydrillfield);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, D_80800988_chfantasydrillfield);
             return TRUE;
 
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             if (flag_getValue(DRILLFIELD_DATA(arg0)->index + FLAG_335_CCL_DIRT_PILE_BEANSTALK_SEED_1_BROKEN)) {
                 arg0->unk64_16 = FALSE;
                 actor_disableCollision(arg0);

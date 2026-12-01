@@ -94,15 +94,15 @@ s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_2E_ACTOR_DIALOG_ENDED:
         func_80800054_chboggy(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
         return 1;
-    case EVENT_1F_ACTOR_ONSCREEN:
+    case EVENT_1F_ACTOR_PRE_DRAW:
         func_800DF3E0();
         actor_predrawMethod(arg0);
         modelRender_setAppendageVisibility(3, (arg0->unk70_10 == 1) ? 1 : 2);
         return 1;
-    case 0x7D:
+    case EVENT_7D_BOGGY_FISH_LANDED:
         func_80101FDC(arg0, 2);
         return 1;
-    case 0x3D:
+    case EVENT_3D_SPAWN_QUEUE_CALL:
         if (arg2 == 0x22B)
         {
             _subaddieaudioquick_entrypoint_2(arg0, &BOGGY_DATA(arg0)->unk10, D_80800820_chboggy);

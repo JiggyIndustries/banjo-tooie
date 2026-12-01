@@ -1224,7 +1224,7 @@ s32 chJiggyGameNew_boardHandleEvent(Actor *actor, s32 event, s32 data)
     JiggyGameDialogEvent *dialog = (JiggyGameDialogEvent *) &data;
 
     switch (event) {
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (dialog->local_1[0]) {
                 case 0x14F9:
                 case 0x155F:
@@ -1271,7 +1271,7 @@ s32 chJiggyGameNew_boardHandleEvent(Actor *actor, s32 event, s32 data)
                     }
             }
             break;
-        case 0x30:
+        case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             switch (dialog->local_1[0]) {
                 case 0x14FA:
                 case 0x14FB:

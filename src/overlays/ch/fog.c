@@ -79,7 +79,7 @@ void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx)
             found = _subaddiefind_entrypoint_2(0x176, 0);
             if (found != NULL) {
                 event_setPointer(gfx);
-                event_sendToActorByMarker(found->unk0, 0xAB, 0);
+                event_sendToActorByMarker(found->unk0, EVENT_AB_DRAW, 0);
             }
             modelRender_setAppendageVisibility(3, 1);
             break;
@@ -245,7 +245,7 @@ void func_8080032C_chfog(Actor* this)
 s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x4F:
+        case EVENT_4F_FINISHED:
             _subaddiefade_entrypoint_3(this);
             hudtimer_popWaterType();
             break;

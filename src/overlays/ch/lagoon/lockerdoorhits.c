@@ -39,7 +39,7 @@ void func_80800000_chlagoonlockerdoorhits(Actor* arg0)
 // func_8080010C_chlagoonlockerdoorhits
 s32 chlagoonlockerdoorhits_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
+    if (msg == EVENT_40_ACTOR_KILLED) {
         flag_setValue(FLAG_3A8_JRL_DAVY_JONES_LOCKER_DOOR_BROKEN, TRUE);
         actor_mark_delete(arg0);
         sfx_playCommandList(arg0->position, D_808003CC_chlagoonlockerdoorhits);
@@ -47,7 +47,7 @@ s32 chlagoonlockerdoorhits_eventHandler(Actor* arg0, s32 msg, s32 arg2)
         func_808001B0_chlagoonlockerdoorhits();
         return TRUE;
     }
-    if (msg == 0x95) {
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
         func_8080022C_chlagoonlockerdoorhits(arg0);
         return TRUE;
     }

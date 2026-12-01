@@ -64,7 +64,7 @@ void func_80800150_chgoldstatue(Actor* arg0, s32 arg1)
             } else {
                 _capod_entrypoint_13(arg0->unk0, NULL, 8, 0x20);
             }
-            event_sendToActorsOfType(0x2B0, 0xBB, 2);
+            event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 2);
             func_80800000_chgoldstatue(arg0);
             func_80090734(2, arg0->position);
             break;

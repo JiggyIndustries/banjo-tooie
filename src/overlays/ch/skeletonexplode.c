@@ -304,7 +304,7 @@ void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32
     mem->unkF5 = 0;
     if (marker->unk18_16) {
         event_setPointer(actor->unk0);
-        event_sendToActorByMarker(marker, 0xF, 0);
+        event_sendToActorByMarker(marker, EVENT_0F_SKELETON_EXPLODE_CREATED, 0);
     }
     entry = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++) {
@@ -430,7 +430,7 @@ void func_80800E88_chskeletonexplode(Actor* this)
 s32 func_8080100C_chskeletonexplode(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             func_80800E88_chskeletonexplode(this);
             break;
 

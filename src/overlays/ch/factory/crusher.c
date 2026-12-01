@@ -106,7 +106,7 @@ void func_80800150_chfactorycrusher(Actor* arg0)
                     }
                     func_800F7F98(character_getActiveIndex(), 1);
                     arg0->unk64_20 = TRUE;
-                    event_sendToActorsOfType(0x3EE, 0xB9, 0);
+                    event_sendToActorsOfType(0x3EE, EVENT_B9_WALL_CRUSHER_CRUSH_STARTED, 0);
                     func_8010A624(arg0);
                     func_8010A624(other);
                 }
@@ -186,7 +186,7 @@ s32 func_80800580_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2)
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
-        case 0x95:
+        case EVENT_95_ACTOR_SPAWNED:
             other = _subaddiefind_entrypoint_1(arg0, 0x3BA, -1, 0);
             if (other != NULL) {
                 arg0->unk3C = other->unk0;
@@ -194,13 +194,13 @@ s32 func_80800580_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2)
             mem->unk18 = 0;
             break;
 
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x1E || arg2 == 0x22) {
                 other = func_80800898_chfactorycrusher(arg0);
                 arg0->unk64_19 = FALSE;
                 other->unk64_19 = arg0->unk64_19;
                 func_800F7F98(character_getActiveIndex(), 0);
-                event_sendToActorsOfType(0x3EE, 0xBA, 0);
+                event_sendToActorsOfType(0x3EE, EVENT_BA_WALL_CRUSHER_CRUSH_ENDED, 0);
             }
             return 3;
 
@@ -303,7 +303,7 @@ void func_80800984_chfactorycrusher(Actor* arg0)
 
 s32 func_808009BC_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 7) {
+    if (msg == EVENT_07_ACTIVATE) {
         _chmrtannoy_entrypoint_0();
         _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1340_DIALOG_MR_TANNOY_WALL_CRUSHER_OFF, 4, arg0->position, 0xA3);
         return TRUE;

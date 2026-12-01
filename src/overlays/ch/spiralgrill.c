@@ -25,7 +25,7 @@ s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2) {
     Actor* exploder;
 
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             podArg = 0x10;
             ml_vec3f_copy(position, arg0->position);
             ml_translateAngleDist(position, arg0->rotation[1], 300.0f);
@@ -39,7 +39,7 @@ s32 func_8080003C_chspiralgrill(Actor* arg0, s32 msg, s32 arg2) {
             flag_setValueTrue(FLAG_033_SM_PINK_SNS_EGG_GRATE_BROKEN);
             break;
 
-        case 0x90:
+        case EVENT_90_EXPLODER_CREATED:
             exploder = actorList_getFromMarker(event_getPointer());
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808001C8_chspiralgrill);
             _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);

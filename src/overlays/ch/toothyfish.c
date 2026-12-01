@@ -373,7 +373,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
 
     mem = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             if (arg0->unk64_20) {
                 player = character_getActiveIndex();
                 func_8010573C(arg0, 0.73f);
@@ -401,7 +401,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
             }
             break;
 
-        case 0x32:
+        case EVENT_32_PLAYER_GOTO_DONE:
             arg0->unk64_19 = FALSE;
             break;
 
@@ -409,11 +409,11 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
             func_8080096C_chtoothyfish(arg0, (Unk80132ED0 *) arg2);
             return TRUE;
 
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80801588_chtoothyfish(arg0, arg2);
             return TRUE;
 
-        case EVENT_1F_ACTOR_ONSCREEN:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(arg0);
             for (i = 0; i < 5; i++) {
                 if (mem->unk34[i]) {

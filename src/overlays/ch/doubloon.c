@@ -95,7 +95,7 @@ s32 func_808001D4_chdoubloon(Actor* arg0, s32 arg1, s32 arg2)
             _fxsparkle_entrypoint_1(arg0->position, 0x13U);
             actor_mark_delete(arg0);
             break;
-        case 0x13:
+        case EVENT_13_SET_ITEM_FLAG:
             arg0->unk54s = arg2;
             break;
         default:

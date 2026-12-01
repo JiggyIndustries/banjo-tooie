@@ -80,7 +80,7 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0x7:
+    case EVENT_07_ACTIVATE:
         temp.f = arg2;
         CAULDRONENERGYBARS_DATA(arg0)->unk1C = temp.f;
         arg0->unk58 = temp.f;
@@ -90,7 +90,7 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
         flag_setValueTrue((arg0->unk74_7 == 0x32) ? (FLAG_39A_CK_OPEN) : (FLAG_39B_HAG_1_BATTLE_OPEN));
         return 1;
 
-    case 0x3F:
+    case EVENT_3F_ACTOR_HIT:
         new_var[0] = *(s32*)&arg2;
         func_800EC75C((Unk80132ED0 *) new_var[0], sp30);
         _chelectricfence_entrypoint_1(arg0, sp30);

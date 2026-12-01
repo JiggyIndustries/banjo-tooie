@@ -123,7 +123,7 @@ s32 badeathmatch_entrypoint_5(PlayerState* self, s32 arg1, s32 arg2)
         {
             self->deathmatch->unk20 = arg1;
         }
-        event_sendToAllActors(0x72, msg);
+        event_sendToAllActors(EVENT_72_MULTIPLAYER_AMMO_GAINED, msg);
     }
     return self->deathmatch->unk10[arg1];
 }
@@ -159,7 +159,7 @@ void badeathmatch_entrypoint_8(PlayerState* self, f32 arg1)
     _batimer_set(self, 0xD, arg1);
     if (self->deathmatch->unk21 == 0)
     {
-        event_sendToActorsOfType(0x1CD, 0x76, 0);
+        event_sendToActorsOfType(0x1CD, EVENT_76_GOLDEN_EGG_TIMER_ENDED, 0);
     }
 }
 

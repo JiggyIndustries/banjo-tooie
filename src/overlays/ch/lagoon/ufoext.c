@@ -46,7 +46,7 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
 
     switch (arg1)
     {
-    case 0xB:
+    case EVENT_0B_CAMERA_PATH_ENDED:
         if (arg2 == 0x32)
         {
             flag_setValueTrue(FLAG_0B6_JRL_UFO_LEFT_JRL);
@@ -58,7 +58,7 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
             return 4;
         }
         return 3;
-    case 0x32:
+    case EVENT_32_PLAYER_GOTO_DONE:
         func_808002A4_chlagoonufoext(arg0);
         return 1;
     case EVENT_95_ACTOR_SPAWNED:

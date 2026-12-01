@@ -45,7 +45,7 @@ s32 chtemplebossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     s32 index;
 
     switch (msg) {
-        case 7:
+        case EVENT_07_ACTIVATE:
             index = arg0->unk74_7 - 0x32;
             if (arg2 != index) {
                 return FALSE;
@@ -53,11 +53,11 @@ s32 chtemplebossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             _subaddiedialog_entrypoint_11(arg0->unk0, index ? ASSET_F3B_DIALOG_TARGITZAN_REALLY_SACRED_CHAMBER_OPEN : ASSET_F3A_DIALOG_TARGITZAN_SLIGHTLY_SACRED_CHAMBER_OPEN, 0x106, arg0->position, 0xB2);
             break;
 
-        case 0x2E:
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
             actor_queueSpawnCall2(arg0, 0);
             return TRUE;
 
-        case 0x59:
+        case EVENT_59_SPAWN_QUEUE_CALL_2:
             _capod_entrypoint_14();
             actorMarker_mark_delete(arg0->unk0);
             return TRUE;

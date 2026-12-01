@@ -105,7 +105,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
         if (func_80105A5C(arg0))
         {
             flag_setValueTrue(FLAG_08A_TDL_SCRUT_RETURNED);
-            event_sendToActorsOfType(0x290, 0x33, 2);
+            event_sendToActorsOfType(0x290, EVENT_33_STYRACOSAURUS_KID_HELPED, 2);
             func_80102424(arg0, 4);
         }
         break;
@@ -162,9 +162,9 @@ void func_80800418_chdinofamilymissing(Actor* arg0)
 s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
 {
     switch (msg) {
-        case 0x49:
+        case EVENT_49_MAP_LOADED:
             return func_80800324_chdinofamilymissing(actor, msg_arg);
-        case 0x1F:
+        case EVENT_1F_ACTOR_PRE_DRAW:
             actor_predrawMethod(actor);
             if (D_80800660_chdinofamilymissing[actor->unk70_10].anim_index == ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE) {
                 modelRender_setAppendageVisibility(3, 1);
@@ -174,11 +174,11 @@ s32 func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
             modelRender_setAppendageVisibility(2, 1);
             modelRender_setAppendageVisibility(3, 2);
             return 1;
-        case 0x52:
+        case EVENT_52_DIALOG_CAMERA_FRAMING:
             _gcdialogcamera_entrypoint_4(actor->position);
             _gcdialogcamera_entrypoint_3(D_808006CC_chdinofamilymissing, actor->scale);
             return 3;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             if (msg_arg == 12 && _glcutDll_entrypoint_19(0x35)) {
                 if (flag_getValue(FLAG_189_TDL_SCRAT_ON_CHUFFY) && flag_getValue(FLAG_15E_MUMBO_MAGIC_HEAL_SCRAT)) {
                     _glcutDll_entrypoint_24(0x114, -1, 0x38);

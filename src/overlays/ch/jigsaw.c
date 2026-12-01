@@ -163,13 +163,13 @@ s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
         case EVENT_3E_ACTOR_TOUCHED:
             func_80800000_chjigsaw(arg0, (Unk80132ED0*)arg2);
             break;
-        case 0x12:
+        case EVENT_12_STICK_TO_FLOOR:
             arg0->unk64_19 = arg2;
             break;
-        case 0x13:
+        case EVENT_13_SET_ITEM_FLAG:
             arg0->unk50 = (f32)arg2;
             break;
-        case 0x14:
+        case EVENT_14_PLAY_APPEAR_JINGLE:
             if (arg2 != NULL)
             {
                 arg0->unk58 = 3.0f;
@@ -179,11 +179,11 @@ s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
                 arg0->unk58 = 0.0f;
             }
             break;
-        case 0x3D:
+        case EVENT_3D_SPAWN_QUEUE_CALL:
             _chjigsawcollect_entrypoint_1(&arg0, (s32)arg0->unk50, arg0->unk70_0);
             actor_mark_delete(arg0);
             break;
-        case 0x55:
+        case EVENT_55_COLLECTABLE_LIGHT:
             arg0->unk6C_0 = light_createNew();
             func_800CF9E4((s32)arg0->unk50, 1, arg0->unk6C_0);
             ml_vec3f_copy(sp1C, arg0->position);

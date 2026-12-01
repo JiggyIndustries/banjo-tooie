@@ -107,10 +107,10 @@ void func_80800084_chdinofoot(Actor* arg0)
 s32 func_808002A8_chdinofoot(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3F:
+        case EVENT_3F_ACTOR_HIT:
             func_8080035C_chdinofoot(arg0, *(Unk80132ED0**)&arg2);
             break;
-        case 0xB:
+        case EVENT_0B_CAMERA_PATH_ENDED:
             arg0->unk64_20 = 0;
             func_800FDC28(0);
             return 3;

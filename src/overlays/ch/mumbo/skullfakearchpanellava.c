@@ -42,7 +42,7 @@ void func_80800054_chmumboskullfakearchpanellava(Actor* arg0)
 s32 func_8080008C_chmumboskullfakearchpanellava(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x40:
+        case EVENT_40_ACTOR_KILLED:
             _chexploder_entrypoint_3(arg0, arg0->position, 0xC);
             func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800160_chmumboskullfakearchpanellava);
             sfx_playCommandList(arg0->position, D_808001CC_chmumboskullfakearchpanellava);

@@ -51,7 +51,7 @@ BAD_RETURN(s32) actor_predrawMethod(Actor* arg0)
     if (marker->unk10 != 0) {
         anctrl2 = func_80104248(arg0);
         sp28 = modelbin_getSkeleton(model);
-        event_sendToActor(arg0, 0x9C, (s32) model);
+        event_sendToActor(arg0, EVENT_9C_ACTOR_PRE_SKELETON, (s32) model);
         if (anctrl2 != NULL) {
             if (sp28 != NULL) {
                 if (!arg0->unk7C_12) {
@@ -82,14 +82,14 @@ BAD_RETURN(s32) actor_predrawMethod(Actor* arg0)
     arg0->unk7C_12 = TRUE;
 }
 
-// A pre-draw that hands the actor's model to its event handler as EVENT_1F_ACTOR_ONSCREEN.
+// A pre-draw that hands the actor's model to its event handler as EVENT_1F_ACTOR_PRE_DRAW.
 // func_801017D0
 BAD_RETURN(s32) actor_sendPreDrawEvent(Actor* arg0)
 {
     s32 temp_v0[2];
 
     temp_v0[0] = (s32) actor_getModel(arg0->unk0);
-    event_sendToActor(arg0, EVENT_1F_ACTOR_ONSCREEN, temp_v0[0]);
+    event_sendToActor(arg0, EVENT_1F_ACTOR_PRE_DRAW, temp_v0[0]);
 }
 
 // func_80101808

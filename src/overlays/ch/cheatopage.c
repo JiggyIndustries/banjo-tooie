@@ -49,15 +49,15 @@ void func_80800070_chcheatopage(Actor* arg0)
 s32 func_80800124_chcheatopage(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x3E:
+        case EVENT_3E_ACTOR_TOUCHED:
             func_80800194_chcheatopage(arg0, (Unk80132ED0*)arg2);
             return TRUE;
 
-        case 0x13:
+        case EVENT_13_SET_ITEM_FLAG:
             *(s32*)&arg0->unk50 = *(s32*)&arg2;
             break;
 
-        case 0x14:
+        case EVENT_14_PLAY_APPEAR_JINGLE:
             arg0->unk64_20 = TRUE;
             break;
 
