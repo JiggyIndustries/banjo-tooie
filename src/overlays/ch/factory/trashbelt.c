@@ -59,7 +59,7 @@ void func_808001EC_chfactorytrashbelt(Actor* arg0, GraphicsBuffers* arg1)
     }
 }
 
-ActorData D_808005EC_chfactorytrashbelt = {344, 1027, ASSET_87D_MODEL_GI_TRASH_COMPACTOR_BELT, 1, NULL, chfactorytrashbelt_update, func_80105834, func_808001EC_chfactorytrashbelt,
+ActorData D_808005EC_chfactorytrashbelt = {MARKER_158_GENERIC, PROP_403_GI_TRASH_BELT, ASSET_87D_MODEL_GI_TRASH_COMPACTOR_BELT, 1, NULL, chfactorytrashbelt_update, func_80105834, func_808001EC_chfactorytrashbelt,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0x14, 0, NULL, actor_new, {{-32768,
     1026}}, chfactorytrashbelt_eventHandler, NULL};
 

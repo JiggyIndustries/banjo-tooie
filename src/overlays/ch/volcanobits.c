@@ -59,17 +59,17 @@ s32 func_80800C5C_chvolcanobits(Actor* this, s32 msg, s32 arg2);
 s32 D_80801100_chvolcanobits[3] = {255, 255, 255};
 VolcanoBitsConfig D_8080110C_chvolcanobits[6] = {{4.0f, 600, FLAG_31C_HFP_VOLCANO_SWITCH_1_PRESSED, 0}, {5.0f, 900, FLAG_31D_HFP_VOLCANO_SWITCH_2_PRESSED, 3}, {5.0f, 950, FLAG_31E_HFP_VOLCANO_SWITCH_3_PRESSED, 6}, {3.0f, 500, FLAG_31F_HFP_VOLCANO_SWITCH_4_PRESSED,
     9}, {5.0f, 950, FLAG_320_HFP_VOLCANO_SWITCH_5_PRESSED, 11}, {5.0f, 900, FLAG_321_HFP_VOLCANO_SWITCH_JIGGY_PRESSED, 15}};
-ActorData D_80801154_chvolcanobits = {822, 1060, 0, 1, NULL, func_80800170_chvolcanobits, func_80105834, actor_draw,
+ActorData D_80801154_chvolcanobits = {MARKER_336_HFP_VOLCANO_ROCK_SPAWNER, PROP_424_HFP_VOLCANO_ROCK_SPAWNER, 0, 1, NULL, func_80800170_chvolcanobits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080061C_chvolcanobits, NULL, 0x68, 0, func_80800030_chvolcanobits,
     actor_new, {{-32768, 1538}}, func_8080027C_chvolcanobits, NULL};
-ActorData D_8080119C_chvolcanobits = {823, 1061, ASSET_7BB_MODEL_HFP_VOLCANO_ROCK, 1, NULL, func_80800664_chvolcanobits, func_80105834, actor_draw,
+ActorData D_8080119C_chvolcanobits = {MARKER_337_HFP_VOLCANO_ROCK, PROP_425_HFP_VOLCANO_ROCK, ASSET_7BB_MODEL_HFP_VOLCANO_ROCK, 1, NULL, func_80800664_chvolcanobits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_8080086C_chvolcanobits, func_80108ED0, 0, 0,
     func_8080065C_chvolcanobits, actor_new, {{-32768, 17410}}, func_808008A4_chvolcanobits,
     NULL};
-ActorData D_808011E4_chvolcanobits = {835, 1065, ASSET_945_MODEL_HFP_VOLCANO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808011E4_chvolcanobits = {MARKER_343_SWITCH, PROP_429_HFP_VOLCANO_SWITCH, ASSET_945_MODEL_HFP_VOLCANO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_808009A8_chvolcanobits,
     actor_new, {{-32760, 11282}}, func_80800A04_chvolcanobits, NULL};
-ActorData D_8080122C_chvolcanobits = {344, 1066, 0, 1, NULL, func_80800B20_chvolcanobits, func_80105834, func_8010A730,
+ActorData D_8080122C_chvolcanobits = {MARKER_158_GENERIC, PROP_42A_HFP_VOLCANO_PLATFORM, 0, 1, NULL, func_80800B20_chvolcanobits, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xC, 0, func_80800AEC_chvolcanobits,
     actor_new, {{-32768, 3586}}, func_80800C5C_chvolcanobits, NULL};
 s16 D_80801274_chvolcanobits[10] = {19, 1155, 14, 64, 89, 25, 24, 20, 0, 0};
@@ -107,7 +107,7 @@ void func_80800030_chvolcanobits(Actor* this)
     f32 pos[3];
 
     mem = actor_getAdditionalMem(this, 0);
-    count = _gccubesearch_entrypoint_9(0x154, props, 8);
+    count = _gccubesearch_entrypoint_9(PROP_154_POINT_A_UNKNOWN, props, 8);
     mem->count = 0;
     for (i = 0; i < count; i++) {
         ml_vec3s_to_vec3f(pos, props[i]->position);
@@ -168,7 +168,7 @@ s32 func_8080027C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
                     func_800CD08C(mem->entries[index].id, pos);
                     pos[1] = mem->entries[index].height;
                     mem->entries[index].timer = rand_fBounded(3.0f, 5.0f);
-                    rock = func_80108528(0x425, pos, 0, &this);
+                    rock = func_80108528(PROP_425_HFP_VOLCANO_ROCK, pos, 0, &this);
                     ml_vec3f_assign_value(ROCK_DATA(rock)->velocity, rand_fBounded(-200.0f, 200.0f), rand_fBounded(600.0f, 1200.0f), rand_fBounded(-200.0f, 200.0f));
                     func_80102FDC(rock, rand_fBounded(0.8f, 1.2f));
                     rock->unk54 = (rand_percentChance(0.5f) ? 1.0f : -1.0f) * rand_fBounded(100.0f, 200.0f);
@@ -179,7 +179,7 @@ s32 func_8080027C_chvolcanobits(Actor* this, s32 msg, s32 arg2)
 
                 case 1:
                     ml_vec3f_assign_value(pos, 250.0f, -815.0f, -400.0f);
-                    rock = func_80108528(0x425, pos, 0, &this);
+                    rock = func_80108528(PROP_425_HFP_VOLCANO_ROCK, pos, 0, &this);
                     ml_vec3f_assign_value(ROCK_DATA(rock)->velocity, 0.0f, 1200.0f, 0.0f);
                     func_80102FDC(rock, rand_fBounded(0.8f, 1.2f));
                     rock->unk54 = (rand_percentChance(0.5f) ? 1.0f : -1.0f) * rand_fBounded(100.0f, 200.0f);
@@ -291,7 +291,7 @@ void func_808009A8_chvolcanobits(Actor* this)
     VolcanoBitsConfig* config;
 
     config = func_8080108C_chvolcanobits(this);
-    _subaddiefind_entrypoint_10(this, 0x42A, this->unk74_7);
+    _subaddiefind_entrypoint_10(this, PROP_42A_HFP_VOLCANO_PLATFORM, this->unk74_7);
     _chswitch_entrypoint_7(this, config->flag);
     _chswitch_entrypoint_9(this);
 }
@@ -417,7 +417,7 @@ void func_80800EF0_chvolcanobits(Actor* this)
 
     config = func_8080108C_chvolcanobits(this);
     child = NULL;
-    _subaddiefind_entrypoint_10(this, 0x429, this->unk74_7 + 1);
+    _subaddiefind_entrypoint_10(this, PROP_429_HFP_VOLCANO_SWITCH, this->unk74_7 + 1);
     ml_vec3f_clear(this->position);
     ml_vec3f_clear(PLATFORM_DATA(this)->end);
     ml_vec3f_clear(PLATFORM_DATA(this)->start);

@@ -47,7 +47,7 @@ ActorAnimation D_80801324_chsilo[12] = {
     {1.6f, ASSET_4AA_ANIM_SILO_OPEN, 18},
     {1.7f, ASSET_4AA_ANIM_SILO_OPEN, 132},
 };
-ActorData D_80801384_chsilo = {185, 413, ASSET_917_MODEL_WARP_SILO, 1, D_80801324_chsilo, func_80800B80_chsilo, func_80105834, func_808011C8_chsilo,
+ActorData D_80801384_chsilo = {MARKER_0B9_SILO, PROP_19D_SILO, ASSET_917_MODEL_WARP_SILO, 1, D_80801324_chsilo, func_80800B80_chsilo, func_80105834, func_808011C8_chsilo,
     0x5DC, 0, 0.0f, 0, 0, {{10, 2148}}, func_808009E8_chsilo, func_80108ED0, 0, 0,
     NULL, actor_new, {{-32768, 8194}}, func_80801080_chsilo, NULL};
 
@@ -305,7 +305,7 @@ void func_8080087C_chsilo(Actor* arg0)
 {
     Prop* prop;
 
-    prop = _gccubesearch_entrypoint_1(0x309, arg0->position);
+    prop = _gccubesearch_entrypoint_1(PROP_309_SILO_EXIT_POINT, arg0->position);
     arg0->unk6C_0 = arg0->unk74_7 - 0x32;
     arg0->scale = 1.0f;
     if (prop == NULL) {

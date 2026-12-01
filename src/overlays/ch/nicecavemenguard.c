@@ -37,7 +37,7 @@ ActorAnimation D_808008E8_chnicecavemenguard[7] = {
     {0.66f, ASSET_2F0_ANIM_UNGA_BUNGA_RUN, 1},
     {4.0f, ASSET_2EE_ANIM_UNGA_BUNGA_UNKNOWN, 1},
 };
-ActorData D_80800920_chnicecavemenguard = {782, 933, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_808008E8_chnicecavemenguard, func_80102EC0, func_808000D4_chnicecavemenguard,
+ActorData D_80800920_chnicecavemenguard = {MARKER_30E_NICE_CAVEMEN_GUARD, PROP_3A5_NICE_CAVEMEN_GUARD, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_808008E8_chnicecavemenguard, func_80102EC0, func_808000D4_chnicecavemenguard,
     actor_drawWithPreDrawEvent, 0x5DC, 0, 1.5f, FLAG_186_TDL_OOGLE_BOOGLE_CAVE_GUARD_SCARED_OFF, ASSET_7E7_PALETTE_OOGLE_BOOGLE_WARM, {{16516, 292}}, func_80800388_chnicecavemenguard,
     NULL, 0, 0, func_8080000C_chnicecavemenguard, actor_new, {{-31728, 5138}},
     func_808003A8_chnicecavemenguard, NULL};

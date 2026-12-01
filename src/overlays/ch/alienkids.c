@@ -160,19 +160,19 @@ ActorAnimation D_8080202C_chalienkids[22] = {
     {3.35f, ASSET_327_ANIM_ALIEN_KID_LEAVE, 132},
     {3.35f, ASSET_327_ANIM_ALIEN_KID_LEAVE, 132},
 };
-ActorData D_808020DC_chalienkids = {344, 1110, ASSET_7F6_MODEL_ALIEN_KID_1, 1, D_80801ECC_chalienkids, func_80800058_chalienkids, func_80105834,
+ActorData D_808020DC_chalienkids = {MARKER_158_GENERIC, PROP_456_ALIEN_KID_1, ASSET_7F6_MODEL_ALIEN_KID_1, 1, D_80801ECC_chalienkids, func_80800058_chalienkids, func_80105834,
     func_80800D58_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
     NULL, 0x34, 0, func_80800030_chalienkids, actor_new, {{-32768, 29714}}, func_80800648_chalienkids,
     NULL};
-ActorData D_80802124_chalienkids = {344, 1111, ASSET_7F5_MODEL_ALIEN_KID_2, 1, D_80801F7C_chalienkids, func_808001D0_chalienkids, func_80105834,
+ActorData D_80802124_chalienkids = {MARKER_158_GENERIC, PROP_457_ALIEN_KID_2, ASSET_7F5_MODEL_ALIEN_KID_2, 1, D_80801F7C_chalienkids, func_808001D0_chalienkids, func_80105834,
     func_80800370_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
     NULL, 0x34, 0, func_8080017C_chalienkids, actor_new, {{-32768, 29714}}, func_80800648_chalienkids,
     NULL};
-ActorData D_8080216C_chalienkids = {344, 1112, ASSET_7F7_MODEL_ALIEN_KID_3, 1, D_8080202C_chalienkids, func_80800454_chalienkids, func_80105834,
+ActorData D_8080216C_chalienkids = {MARKER_158_GENERIC, PROP_458_ALIEN_KID_3, ASSET_7F7_MODEL_ALIEN_KID_3, 1, D_8080202C_chalienkids, func_80800454_chalienkids, func_80105834,
     func_80800D58_chalienkids, 0x7D0, 0, 1.4f, 0, 0, {{16388, 288}}, func_80801138_chalienkids,
     NULL, 0x34, 0, func_80800408_chalienkids, actor_new, {{-32768, 29714}}, func_80800648_chalienkids,
     NULL};
-ActorData D_808021B4_chalienkids = {168, 1113, ASSET_7F8_MODEL_HFP_ALIEN_KID_BILL_DRILL_BOULDER, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
+ActorData D_808021B4_chalienkids = {MARKER_0A8_BREAKABLE_UNKNOWN, PROP_459_ALIEN_KID_BILL_DRILL_BOULDER, ASSET_7F8_MODEL_HFP_ALIEN_KID_BILL_DRILL_BOULDER, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80801A50_chalienkids,
     actor_new, {{-32768, 10240}}, func_80801B40_chalienkids, NULL};
 subaddiedialog_UnkStruct2 D_808021FC_chalienkids = {FLAG_371_DIALOG_HFP_ALIEN_KID_3, 0, 250, 183, 0, 12, 6, 60, 10};
@@ -359,7 +359,7 @@ void func_80800454_chalienkids(Actor *actor)
                 _capod_entrypoint_14();
                 _subaddieDll_entrypoint_4(actor, 0);
                 func_80102424(actor, 0x10);
-                event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
+                event_sendToActorsOfType(PROP_45A_ALIEN_DAD, EVENT_31_RETURNED, actor->unk6C_9);
             }
             break;
         case 0x10:
@@ -391,7 +391,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             switch (msg_arg) {
                 case 0:
                 case 1:
-                    helper = spawn_child_actor(0x459, &actor);
+                    helper = spawn_child_actor(PROP_459_ALIEN_KID_BILL_DRILL_BOULDER, &actor);
                     info->unk30 = helper->unk0;
                     helper->unk3C = actor->unk0;
                     helper->rotation[1] = 0.0f;
@@ -409,19 +409,19 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                         _chlifeforcespell_entrypoint_1(&actor, spell_pos, 100, 4.0f, 0x12);
                     break;
                 case 3:
-                    spawned = func_80108528(0x466, actor->position, 0, &actor);
+                    spawned = func_80108528(PROP_466_ALIEN_BEAM, actor->position, 0, &actor);
                     actor->unk3C = spawned->unk0;
             }
             break;
         case EVENT_0A_TRIGGER:
             actor_id = actor->unk6C_9;
-            if (actor_id == 0x456) {
+            if (actor_id == PROP_456_ALIEN_KID_1) {
                 pos_a = D_8080220C_chalienkids;
                 func_800F77E8(character_getActiveIndex(), pos_a.f);
                 func_80102424(actor, 5);
                 actor->unk74_5 = 0;
                 _capod_entrypoint_13(actor->unk0, 0, 0x60, 0x30);
-            } else if (actor_id == 0x457) {
+            } else if (actor_id == PROP_457_ALIEN_KID_2) {
                 pos_b = D_80802218_chalienkids;
                 func_800F77E8(character_getActiveIndex(), pos_b.f);
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12CE_DIALOG_ALIEN_KID_2_FOUND_DEAD, 6, actor->position, 0xB7);
@@ -445,24 +445,24 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
         case EVENT_0B_CAMERA_PATH_ENDED:
             switch (msg_arg) {
                 case 0xC:
-                    event_sendToActorsOfType(0x457, EVENT_4A_ALIEN_KID_APPEAR, 0);
+                    event_sendToActorsOfType(PROP_457_ALIEN_KID_2, EVENT_4A_ALIEN_KID_APPEAR, 0);
                     return 4;
                 case 0xF:
-                    event_sendToActorsOfType(0x458, EVENT_4A_ALIEN_KID_APPEAR, 0);
+                    event_sendToActorsOfType(PROP_458_ALIEN_KID_3, EVENT_4A_ALIEN_KID_APPEAR, 0);
                     return 4;
                 case 0x13:
                     func_808014B0_chalienkids(actor, FLAG_372_HFP_ALIEN_KID_1_SAVED);
                     _subaddieDll_entrypoint_4(actor, 0);
                     func_80102424(actor, 0x10);
                     _capod_entrypoint_14();
-                    event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
+                    event_sendToActorsOfType(PROP_45A_ALIEN_DAD, EVENT_31_RETURNED, actor->unk6C_9);
                     return 4;
                 case 0x16:
                     func_808014B0_chalienkids(actor, FLAG_373_HFP_ALIEN_KID_2_SAVED);
                     _subaddieDll_entrypoint_4(actor, 0);
                     func_80102424(actor, 0x10);
                     _capod_entrypoint_14();
-                    event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
+                    event_sendToActorsOfType(PROP_45A_ALIEN_DAD, EVENT_31_RETURNED, actor->unk6C_9);
                     return 4;
             }
             return 2;
@@ -471,16 +471,16 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             func_80103110(actor, 1);
             _subaddieDll_entrypoint_4(actor, 1);
             switch (actor->unk6C_9) {
-                case 0x456:
+                case PROP_456_ALIEN_KID_1:
                     actor->unk58 = 4.0f;
                     _capod_entrypoint_13(actor->unk0, 0, 0xC, 0x2030);
                     break;
-                case 0x457:
+                case PROP_457_ALIEN_KID_2:
                     actor->unk58 = 2.5f;
                     _capod_entrypoint_14();
                     _capod_entrypoint_13(actor->unk0, 0, 0xF, 0x2030);
                     break;
-                case 0x458:
+                case PROP_458_ALIEN_KID_3:
                     actor->unk58 = 2.0f;
                     func_8010A63C(actor);
                     _capod_entrypoint_14();
@@ -516,12 +516,12 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             info2 = actor_getAdditionalMem(actor, 0);
             info2->unk30 = NULL;
             switch (actor->unk6C_9) {
-                case 0x456:
+                case PROP_456_ALIEN_KID_1:
                     if (!flag_getValue(FLAG_372_HFP_ALIEN_KID_1_SAVED) && !_glcutDll_entrypoint_20()) {
                         actor_queueSpawnCall(actor, 0);
                     }
                     break;
-                case 0x457:
+                case PROP_457_ALIEN_KID_2:
                     if (!flag_getValue(FLAG_373_HFP_ALIEN_KID_2_SAVED) && !flag_getValue(FLAG2_6B4_UNKNOWN) &&
                         !_glcutDll_entrypoint_20()) {
                         actor_queueSpawnCall(actor, 1);
@@ -611,7 +611,7 @@ void func_80800FA4_chalienkids(Actor *actor, s32 marker_id, s32 saved_flag, s32 
         return;
     }
     actor->unk94_16 = 1;
-    _subaddiemarker_entrypoint_1(actor, 0x154, marker_id, &info->unk0, 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, marker_id, &info->unk0, 1);
     if (_glcutDll_entrypoint_20()) {
         func_8010A85C(actor, 1);
         ml_vec3f_copy(actor->position, info->unk0.position);

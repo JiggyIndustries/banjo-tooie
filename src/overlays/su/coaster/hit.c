@@ -86,7 +86,7 @@ void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
     actor = actorList_getFromMarker(collider);
     if (!actor->unk78_2) {
         state = actor_getAdditionalMem(actor, 0);
-        if (other->unk24_22 == 0x27D) {
+        if (other->unk24_22 == MARKER_27D_PLAYER_WAND_GLOW) {
             if (actor->unk70_10 != 0xF)
                 _sucoaster_entrypoint_9(actor, 0xF, 4);
             state->unk18_27 = 1;
@@ -108,7 +108,7 @@ void func_808001C8_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 s32 func_80800208_sucoasterhit(Actor *actor, Unk80132ED0 *other, s32 *unk_2, s32 *damage,
                                s32 *unk_4)
 {
-    s32 normal = other->unk24_22 != 0x27D;
+    s32 normal = other->unk24_22 != MARKER_27D_PLAYER_WAND_GLOW;
     s32 unk_1 = other->unk24_22 == 0;
 
     if (!normal) {
@@ -212,7 +212,7 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
                 switch (hit_type) {
                     case 2:
                         func_80109600(actor, other);
-                        if (other->unk24_22 == 0x26D) {
+                        if (other->unk24_22 == MARKER_26D_FIRE_EGG) {
                             // Matching: another empty block.
                             if (1) {
                             }
@@ -221,7 +221,7 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
                         break;
                     case 1:
                         func_80109600(actor, other);
-                        if (other->unk24_22 == 0x26E) {
+                        if (other->unk24_22 == MARKER_26E_ICE_EGG) {
                             // Matching: empty block, same trick as above.
                             if (1) {
                             }

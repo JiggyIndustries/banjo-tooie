@@ -611,7 +611,7 @@ void func_80800EE4_chhandcart(Actor* arg0, s32 arg1)
     HandcartMemory* sp1C;
 
     sp1C = (HandcartMemory*)actor_getAdditionalMem(arg0, 0U);
-    if ((func_8009EA64() == 0x38A) && (sp1C->unk8FA != 0))
+    if ((func_8009EA64() == PROP_38A_HANDCART) && (sp1C->unk8FA != 0))
     {
         sp1C->unk8FA = 0U;
         func_80800E58_chhandcart(arg0, arg1);
@@ -693,7 +693,7 @@ void func_808010D8_chhandcart(Actor* arg0, s32 arg1) {
 
 void func_8080111C_chhandcart(Actor* arg0)
 {
-    if (func_8009EA64() == 0x38A) 
+    if (func_8009EA64() == PROP_38A_HANDCART) 
     {
         //Position
         func_800907C0(arg0->position);
@@ -1093,7 +1093,7 @@ void func_80801D50_chhandcart(Actor* arg0)
 }
 
 ActorData D_80804DC4_chhandcart = {
-    344, 906, ASSET_67C_MODEL_GGM_HANDCART_1, 2, D_80804808_chhandcart, func_80801D50_chhandcart, func_80801D50_chhandcart,
+    MARKER_158_GENERIC, PROP_38A_HANDCART, ASSET_67C_MODEL_GGM_HANDCART_1, 2, D_80804808_chhandcart, func_80801D50_chhandcart, func_80801D50_chhandcart,
     func_8080256C_chhandcart, 0x5DC, 0, 0.0f, 0, 0, {{8, 100}}, func_80801FF4_chhandcart, NULL,
     0x940, 0, func_80802120_chhandcart, actor_new, {{-0x8000, 2}}, func_80802468_chhandcart,
     NULL
@@ -1105,7 +1105,7 @@ f32 D_80804E38_chhandcart[5] = {0.65f, 0.75f, 0.8f, 0.85f, -1.0f};
 f32 D_80804E4C_chhandcart[4] = {1.4e+02f, 217.0f, 217.0f, 0.0f};
 f32 D_80804E5C_chhandcart[4] = {217.0f, 217.0f, 217.0f, 108.5f};
 ActorData D_80804E6C_chhandcart = {
-    344, 1310, ASSET_67B_MODEL_CANARY_MARY, 2, D_80804730_chhandcart, func_80803794_chhandcart, func_80803794_chhandcart,
+    MARKER_158_GENERIC, PROP_51E_GGM_CANARY_MARY, ASSET_67B_MODEL_CANARY_MARY, 2, D_80804730_chhandcart, func_80803794_chhandcart, func_80803794_chhandcart,
     func_8080436C_chhandcart, 0x9C4, 0x2710, 0.0f, 0, 0, {{136, 1380}}, func_80802B74_chhandcart,
     NULL, 16, 0, func_808028F0_chhandcart, actor_new, {{-31744, 2}}, func_80803FC4_chhandcart,
     NULL
@@ -1122,8 +1122,8 @@ void func_80801FFC_chhandcart(Actor* arg0)
     f32 sp28;
     f32 sp1C[3];
 
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x226, arg0->position), sp1C);
-    temp_v0 = func_80108528(0x51E, sp1C, 0, &arg0);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(PROP_226_POINT_C_UNKNOWN, arg0->position), sp1C);
+    temp_v0 = func_80108528(PROP_51E_GGM_CANARY_MARY, sp1C, 0, &arg0);
     arg0->unk3C = temp_v0->unk0;
     temp_v0->unk3C = arg0->unk0;
     func_80100120(temp_v0);
@@ -1137,11 +1137,11 @@ void func_80802068_chhandcart(Actor* arg0, s32 arg1) {
     }
     if (arg1 != 0)
     {
-        var_v0 = _gccubesearch_entrypoint_1(0x314, arg0->position);
+        var_v0 = _gccubesearch_entrypoint_1(PROP_314_CANARY_MARY_RACE_2_PLAYER_START, arg0->position);
     }
     else
     {
-        var_v0 = _gccubesearch_entrypoint_1(0x313, arg0->position);
+        var_v0 = _gccubesearch_entrypoint_1(PROP_313_CANARY_MARY_RACE_1_PLAYER_START, arg0->position);
     }
     ml_vec3s_to_vec3f(arg0->position, var_v0->position);
     //Controls the rotation of the cart when spawned in normal GGM
@@ -1186,13 +1186,13 @@ void func_80802120_chhandcart(Actor* arg0)
         case 1:
             if (arg0->unk64_19)
             {
-                sp34->unk0 = _glsplinefind_entrypoint_0(0x314, arg0->position);
-                var_v0 = _gccubesearch_entrypoint_1(0x15U, arg0->position);
+                sp34->unk0 = _glsplinefind_entrypoint_0(PROP_314_CANARY_MARY_RACE_2_PLAYER_START, arg0->position);
+                var_v0 = _gccubesearch_entrypoint_1(PROP_015_EXIT_21, arg0->position);
             }
             else
             {
-                sp34->unk0 = _glsplinefind_entrypoint_0(0x313, arg0->position);
-                var_v0 = _gccubesearch_entrypoint_1(0x16U, arg0->position);
+                sp34->unk0 = _glsplinefind_entrypoint_0(PROP_313_CANARY_MARY_RACE_1_PLAYER_START, arg0->position);
+                var_v0 = _gccubesearch_entrypoint_1(PROP_016_EXIT_22, arg0->position);
             }
             // @fake
             if (sp34->unk928[0]) {}
@@ -1204,7 +1204,7 @@ void func_80802120_chhandcart(Actor* arg0)
         case 2:
             if (arg0->unk64_19)
             {
-                var_v0_2 = _gccubesearch_entrypoint_0(PROP_201_CHEATOPAGE_SPAWN, arg0);
+                var_v0_2 = _gccubesearch_entrypoint_0(PROP_201_CHEATO_PAGE_SPAWN, arg0);
             }
             else
             {
@@ -1373,11 +1373,11 @@ void func_8080282C_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
     }
     if ((arg1 != 0) || (arg2 != 0))
     {
-        var_v0 = _gccubesearch_entrypoint_1(0x385, arg0->position);
+        var_v0 = _gccubesearch_entrypoint_1(PROP_385_CANARY_MARY_RACE_2_START, arg0->position);
     }
     else
     {
-        var_v0 = _gccubesearch_entrypoint_1(0x384, arg0->position);
+        var_v0 = _gccubesearch_entrypoint_1(PROP_384_CANARY_MARY_RACE_1_START, arg0->position);
     }
     ml_vec3s_to_vec3f(arg0->position, var_v0->position);
     //Controls the rotation of canary mary when spawned in normal GGM
@@ -1422,11 +1422,11 @@ void func_808028F0_chhandcart(Actor* arg0)
                 //Race Starting (in the Race Map)
                 if (arg0->unk64_19)
                 {
-                    maryMemory->unkC = _glsplinefind_entrypoint_0(0x385, sp2C);
+                    maryMemory->unkC = _glsplinefind_entrypoint_0(PROP_385_CANARY_MARY_RACE_2_START, sp2C);
                 }
                 else
                 {
-                    maryMemory->unkC = _glsplinefind_entrypoint_0(0x384, sp2C);
+                    maryMemory->unkC = _glsplinefind_entrypoint_0(PROP_384_CANARY_MARY_RACE_1_START, sp2C);
                 }
                 func_80800024_chhandcart(0);
                 func_808031D0_chhandcart(arg0, 5);
@@ -1437,7 +1437,7 @@ void func_808028F0_chhandcart(Actor* arg0)
                 func_808031D0_chhandcart(arg0, 0xF);
                 if (arg0->unk64_19)
                 {
-                    maryMemory->unkC = _glsplinefind_entrypoint_0(0x389, sp2C);
+                    maryMemory->unkC = _glsplinefind_entrypoint_0(PROP_389_CANARY_MARY_RACE_2_END_PATH, sp2C);
                 }
                 func_80800214_chhandcart(arg0);
                 break;
@@ -1445,7 +1445,7 @@ void func_808028F0_chhandcart(Actor* arg0)
 
         if (flag_getValue(FLAG_507_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0) //If Canary Mary isn't ready yet
         {
-            maryMemory->unkC = _glsplinefind_entrypoint_0(0x388, arg0->position);
+            maryMemory->unkC = _glsplinefind_entrypoint_0(PROP_388_CANARY_MARY_PRE_RACE_PATH, arg0->position);
             func_801058C4(arg0, (s16)maryMemory->unkC, HANDCART_DATA(arg0)->unkC, 0);
             func_808031D0_chhandcart(arg0, 0x14);
         }
@@ -1457,7 +1457,7 @@ void func_808028F0_chhandcart(Actor* arg0)
     }
     else
     {
-        maryMemory->unkC = _glsplinefind_entrypoint_0(0x384, sp2C);
+        maryMemory->unkC = _glsplinefind_entrypoint_0(PROP_384_CANARY_MARY_RACE_1_START, sp2C);
         func_80802CE8_chhandcart(arg0, 0x18);
     }
     _suexpression_entrypoint_7(arg0, 1, 0x36);

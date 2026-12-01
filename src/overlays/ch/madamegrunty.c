@@ -35,10 +35,10 @@ void func_80800A30_chmadamegrunty(Actor* this);
 
 MadameGruntyPrize D_80800AF0_chmadamegrunty[8] = {{-1, -1, 0, 0.01f}, {ITEM_40_NORMAL_EGGS, ABILITY_31_EGGS_NORMAL, 20, 0.11f}, {ITEM_41_FIRE_EGGS, ABILITY_2C_EGGS_FIRE, 5, 0.11f}, {ITEM_43_GRENADE_EGGS, ABILITY_2D_EGGS_GRENADE, 5, 0.11f},
     {ITEM_46_RED_FEATHER, ABILITY_09_BK_FLYING, 10, 0.11f}, {ITEM_47_GOLD_FEATHER, ABILITY_12_BK_WONDERWING, 5, 0.11f}, {-1, -1, 1, 0.11f}, {-1, -1, -1, 0.33f}};
-ActorData D_80800B50_chmadamegrunty = {428, 335, 0, 1, NULL, func_8080005C_chmadamegrunty, func_80105834, func_8010A730,
+ActorData D_80800B50_chmadamegrunty = {MARKER_1AC_MADAME_GRUNTY_CONTROLLER, PROP_14F_MADAME_GRUNTY_CONTROLLER, 0, 1, NULL, func_8080005C_chmadamegrunty, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_80800018_chmadamegrunty,
     actor_new, {{-32768, 9730}}, func_80800198_chmadamegrunty, NULL};
-ActorData D_80800B98_chmadamegrunty = {172, 980, ASSET_701_MODEL_WW_MADAME_GRUNTY_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800B98_chmadamegrunty = {MARKER_0AC_DOOR, PROP_3D4_WW_MADAME_GRUNTY_DOOR, ASSET_701_MODEL_WW_MADAME_GRUNTY_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A30_chmadamegrunty, actor_new,
     {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{1045, 0.1f, 0.9f}, {1047, 0.15f, 0.9f}, {1063, 0.2f, 1.0f}, {1037, 0.35f, 1.0f},
@@ -92,7 +92,7 @@ void func_8080005C_chmadamegrunty(Actor* this)
             if (timer_reachedZero_dupe(&this->unk58)) {
                 if (_subaddiedialog_entrypoint_16() && _subaddiedialog_entrypoint_11(this->unk0, ASSET_10CB_DIALOG_MADAME_GRUNTY_TENT_OPEN, 0, NULL, 0x43)) {
                     func_8080082C_chmadamegrunty(this, 1);
-                    event_sendToActorsOfType(0x3D4, EVENT_07_ACTIVATE, 0);
+                    event_sendToActorsOfType(PROP_3D4_WW_MADAME_GRUNTY_DOOR, EVENT_07_ACTIVATE, 0);
                     _subaddieDll_entrypoint_4(this, 0);
                 }
             }
@@ -145,7 +145,7 @@ void func_808002BC_chmadamegrunty(Actor* this)
     func_8080082C_chmadamegrunty(this, 4);
     this->unk64_20 = rand_percentChance(0.25f);
     if (this->unk64_20) {
-        event_sendToActorsOfType(0x3D4, EVENT_08_DEACTIVATE, 0);
+        event_sendToActorsOfType(PROP_3D4_WW_MADAME_GRUNTY_DOOR, EVENT_08_DEACTIVATE, 0);
     }
     _capod_entrypoint_14();
 }
@@ -158,7 +158,7 @@ void func_808003B0_chmadamegrunty(Actor* this)
     this->unk58 = 1.5f;
     this->unk64_20 = rand_percentChance(0.25f);
     if (this->unk64_20) {
-        event_sendToActorsOfType(0x3D4, EVENT_08_DEACTIVATE, 0);
+        event_sendToActorsOfType(PROP_3D4_WW_MADAME_GRUNTY_DOOR, EVENT_08_DEACTIVATE, 0);
     }
     _capod_entrypoint_14();
 }

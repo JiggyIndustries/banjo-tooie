@@ -159,11 +159,11 @@ ActorAnimation D_80802DBC_changlerboss[31] = {
     {2.0f, ASSET_3EC_ANIM_LORD_WOO_FAK_FAK_ENTER, 2},
     {2.0f, ASSET_330_ANIM_LORD_WOO_FAK_FAK_SWIM, 1},
 };
-ActorData D_80802EB4_changlerboss = {2, 1117, ASSET_7F9_MODEL_LORD_WOO_FAK_FAK, 1, D_80802DBC_changlerboss, func_808002E0_changlerboss, func_80105834,
+ActorData D_80802EB4_changlerboss = {MARKER_002_LORD_WOO_FAK_FAK, PROP_45D_LORD_WOO_FAK_FAK, ASSET_7F9_MODEL_LORD_WOO_FAK_FAK, 1, D_80802DBC_changlerboss, func_808002E0_changlerboss, func_80105834,
     func_80800FEC_changlerboss, 0, 0x752F, 0.0f, 0, 0, {{0, 1128}}, NULL, func_80108ED0,
     0x130, 0, func_80800018_changlerboss, actor_new, {{-32543, 1026}}, func_80800B7C_changlerboss,
     NULL};
-ActorData D_80802EFC_changlerboss = {344, 1118, ASSET_7FB_MODEL_FLARE, 1, NULL, func_80802888_changlerboss, func_80105834, actor_draw,
+ActorData D_80802EFC_changlerboss = {MARKER_158_GENERIC, PROP_45E_LORD_WOO_FAK_FAK_LIGHT, ASSET_7FB_MODEL_FLARE, 1, NULL, func_80802888_changlerboss, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, NULL, NULL, 0, 0, func_80802844_changlerboss,
     actor_new, {{-32768, 2}}, func_80802A90_changlerboss, NULL};
 s16 D_80802F44_changlerboss[6] = {19, 1682, 24, 2, 0, 0};
@@ -207,11 +207,11 @@ void func_80800018_changlerboss(Actor *actor)
     actor->unk70_0 = 1;
     actor->unk7A_6 = 3;
     ml_vec3f_copy(data->unk11C, actor->position);
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, &data->local_4[0], 1);
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x33, &data->local_4[1], 1);
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x34, (&data->unkD4), 1);
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x35, &data->unkEC, 1);
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x36, &data->unk104, 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x32, &data->local_4[0], 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x33, &data->local_4[1], 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x34, (&data->unkD4), 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x35, &data->unkEC, 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x36, &data->unk104, 1);
     data->local_0 = 1;
     data->local_3 = NULL;
     data->unkA0 = NULL;
@@ -301,7 +301,7 @@ void func_808002E0_changlerboss(Actor *actor)
             actor_setCollision(actor, actor->unk7C_12);
 
             if (timer_reachedZero(&actor->unk58)) {
-                event_sendToActorsOfType(0x46C, EVENT_08_DEACTIVATE, 0);
+                event_sendToActorsOfType(PROP_46C_LORD_WOO_FAK_FAK_DOOR, EVENT_08_DEACTIVATE, 0);
             }
 
             if (!flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
@@ -476,7 +476,7 @@ void func_808002E0_changlerboss(Actor *actor)
             func_80801AF0_changlerboss(actor);
 
             if (data->local_1 == 0) {
-                if (_subaddiefind_entrypoint_2(0x460, 0) == 0) {
+                if (_subaddiefind_entrypoint_2(PROP_460_LORD_WOO_FAK_FAK_BUBBLE, 0) == 0) {
                     func_808012E0_changlerboss(actor, 0xD);
                 }
             }
@@ -497,7 +497,7 @@ void func_808002E0_changlerboss(Actor *actor)
             }
 
             if (func_80101DDC(actor)) {
-                if (--data->local_1 == 0 && _subaddiefind_entrypoint_2(0x460, 0) == 0) {
+                if (--data->local_1 == 0 && _subaddiefind_entrypoint_2(PROP_460_LORD_WOO_FAK_FAK_BUBBLE, 0) == 0) {
                     func_808012E0_changlerboss(actor, 0xD);
                 } else {
                     func_808012E0_changlerboss(actor, 0x11);
@@ -633,7 +633,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg != 0xE) {
                 if (arg == 0x19) {
-                    event_sendToActorsOfType(0x46C, EVENT_07_ACTIVATE, 0);
+                    event_sendToActorsOfType(PROP_46C_LORD_WOO_FAK_FAK_DOOR, EVENT_07_ACTIVATE, 0);
                     func_808021E4_changlerboss(actor, 0xE, 0x10);
                     return 4;
                 }
@@ -1101,7 +1101,7 @@ void func_80801D0C_changlerboss(Actor *actor)
     Actor *light;
 
     data = actor_getAdditionalMem(actor, 0);
-    light = spawn_child_actor(0x298, &actor);
+    light = spawn_child_actor(PROP_298_DUMMY_JIGSAW, &actor);
     light->unk3C = actor->unk0;
     data->unkA0 = light->unk0;
     _subaddieDll_entrypoint_0(light);
@@ -1116,7 +1116,7 @@ Actor *func_80801DA0_changlerboss(Actor *actor)
     AnglerbossMem *data;
     Actor *light;
     data = actor_getAdditionalMem(actor, 0);
-    light = spawn_child_actor(0x45E, &actor);
+    light = spawn_child_actor(PROP_45E_LORD_WOO_FAK_FAK_LIGHT, &actor);
     func_80102FDC(light, actor->scale);
     light->unk3C = actor->unk0;
     data->local_3 = light->unk0;
@@ -1140,7 +1140,7 @@ void func_80801E3C_changlerboss(Actor *actor)
     character_getCoords(((AnglerbossMem *) actor_getAdditionalMem(actor, 0))->unk128, target_pos);
     if (_subaddieskeleton_entrypoint_2(actor->unk0, 0xB, mouth_pos)) {
         data = actor_getAdditionalMem(actor, 0);
-        flare = func_80108528(0x45F, mouth_pos, 0, &actor);
+        flare = func_80108528(PROP_45F_LORD_WOO_FAK_FAK_FLARE, mouth_pos, 0, &actor);
         ml_getdiff_vec3f(ANGLERBOSSSHOT_DATA(flare)->unk10, target_pos, flare->position);
         flare->unk6C_0 = data->unk128;
         if (data->unk92 == 0) {
@@ -1167,7 +1167,7 @@ void func_80801F54_changlerboss(Actor *actor)
         ml_translateAngleDist_3D(spawn_pos, actor->rotation[0] + (rand_fBounded(-10.0f, 10.0f)),
                       actor->rotation[1] + (rand_fBounded(-10.0f, 10.0f)),
                       rand_fBounded(200.0f, 300.0f));
-        bubble = func_80108528(0x460, spawn_pos, 0, &actor);
+        bubble = func_80108528(PROP_460_LORD_WOO_FAK_FAK_BUBBLE, spawn_pos, 0, &actor);
         if (bubble) {
             ml_getdiff_vec3f(ANGLERBOSSSHOT_DATA(bubble)->unk10, bubble->position, bone_pos);
             ml_vec3f_set_length(ANGLERBOSSSHOT_DATA(bubble)->unk10, rand_fBounded(1000.0f, 1400.0f));

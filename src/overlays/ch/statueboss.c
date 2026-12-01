@@ -162,7 +162,7 @@ ActorAnimation D_80802670_chstatueboss[27] = {
     {0.0f, 0, 0},
     {3.6f, ASSET_304_ANIM_TARGITZAN_IDLE_2, 1},
 };
-ActorData D_80802748_chstatueboss = {444, 1095, ASSET_7F4_MODEL_TARGITZAN, 1, D_80802670_chstatueboss, func_80800298_chstatueboss, func_80105834,
+ActorData D_80802748_chstatueboss = {MARKER_1BC_TARGITZAN, PROP_447_TARGITZAN, ASSET_7F4_MODEL_TARGITZAN, 1, D_80802670_chstatueboss, func_80800298_chstatueboss, func_80105834,
     func_80800B74_chstatueboss, 0, 0x752F, 0.0f, 0, 0, {{0, 1376}}, NULL, func_80108ED0,
     0x1D4, 0, func_8080000C_chstatueboss, actor_new, {{-32640, 1026}}, func_80800934_chstatueboss,
     NULL};
@@ -209,11 +209,11 @@ void func_8080000C_chstatueboss(Actor *actor)
     data->unk8A = 0;
     data->unk88 = data->unk8A;
     for (i = 0; i < 4; i++) {
-        _subaddiemarker_entrypoint_1(actor, 0x154, i + 0x32,
+        _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, i + 0x32,
                                      &data->unk10C[i], 1);
     }
-    _subaddiemarker_entrypoint_1(actor, 0x320, 0x32, (&data->unkF4), 1);
-    _subaddiemarker_entrypoint_1(actor, 0x320, 0x33, data->unk16C, 4);
+    _subaddiemarker_entrypoint_1(actor, PROP_320_POINT_B_UNKNOWN, 0x32, (&data->unkF4), 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_320_POINT_B_UNKNOWN, 0x33, data->unk16C, 4);
     unk_0 = character_getActiveIndex();
     if (_glcutDll_entrypoint_20()) {
         for (i = 0; i != 4; i++) {
@@ -366,7 +366,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801AF0_chstatueboss(actor);
             spin_mode = 2;
 
-            if (_subaddiefind_entrypoint_2(0x112, 0) == 0) {
+            if (_subaddiefind_entrypoint_2(PROP_112_WARRIOR_BADDY, 0) == 0) {
                 func_80801C78_chstatueboss(actor);
                 func_80800DA8_chstatueboss(actor, 0xB);
             }
@@ -389,7 +389,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801AF0_chstatueboss(actor);
             spin_mode = 2;
 
-            if (_subaddiefind_entrypoint_2(0x112, 0) == 0) {
+            if (_subaddiefind_entrypoint_2(PROP_112_WARRIOR_BADDY, 0) == 0) {
                 func_80801C78_chstatueboss(actor);
                 func_80800DA8_chstatueboss(actor, 0xF);
             }
@@ -412,7 +412,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801AF0_chstatueboss(actor);
             spin_mode = 2;
 
-            if (_subaddiefind_entrypoint_2(0x112, 0) == 0) {
+            if (_subaddiefind_entrypoint_2(PROP_112_WARRIOR_BADDY, 0) == 0) {
                 func_80801C78_chstatueboss(actor);
                 func_80800DA8_chstatueboss(actor, 0x13);
             }
@@ -436,7 +436,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801AF0_chstatueboss(actor);
             spin_mode = 2;
 
-            if (_subaddiefind_entrypoint_2(0x112, 0) == 0) {
+            if (_subaddiefind_entrypoint_2(PROP_112_WARRIOR_BADDY, 0) == 0) {
                 func_80800DA8_chstatueboss(actor, 0x17);
             }
             break;
@@ -629,7 +629,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
     switch (state) {
         case 2:
             func_80801E24_chstatueboss(actor, 16, 48);
-            event_sendToActorsOfType(0x450, EVENT_08_DEACTIVATE, 0);
+            event_sendToActorsOfType(PROP_450_MT_TARGITZAN_TEMPLE_BOSS_DOOR, EVENT_08_DEACTIVATE, 0);
             return;
         case 3:
             func_80801E24_chstatueboss(actor, 0, 48);
@@ -642,7 +642,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             }
             _chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 4, 1, 0);
             func_80801E24_chstatueboss(actor, 6, 48);
-            event_sendToActorsOfType(0x449, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_449_TARGITZAN_DART_BARRIER, EVENT_07_ACTIVATE, 0);
             actor_queueSpawnCall(actor, 4);
             return;
         case 8:
@@ -1058,7 +1058,7 @@ void func_80801ECC_chstatueboss(Actor *actor)
     StatuebossMem *data;
     Actor *dart;
     data = actor_getAdditionalMem(actor, 0);
-    dart = func_80108528(0x448, data->position, (s32) data->angle, &actor);
+    dart = func_80108528(PROP_448_TARGITZAN_DART, data->position, (s32) data->angle, &actor);
     dart->rotation[1] = data->angle;
     if (!flag_getValue(FLAG2_682_ANTI_TAMPER_TARGITZAN_2))
         STATUEBOSSDART_DATA(dart)->unkC = D_8080264C_chstatueboss[data->phase];
@@ -1081,7 +1081,7 @@ void func_80801F74_chstatueboss(Actor *actor)
         ml_vec3f_getVecFromYaw(pos, angle, 50.0f);
         ml_vec3f_add(pos, actor->position);
         pos[1] += 100.0f;
-        dart = func_80108528(0x448, pos, (s32) angle, &actor);
+        dart = func_80108528(PROP_448_TARGITZAN_DART, pos, (s32) angle, &actor);
         dart->rotation[1] = angle;
         STATUEBOSSDART_DATA(dart)->unkC = D_8080264C_chstatueboss[3];
         angle += 36.0f;
@@ -1091,7 +1091,7 @@ void func_80801F74_chstatueboss(Actor *actor)
     if (game_isReplayMinigame())
         func_80800DA8_chstatueboss(actor, 0x19);
     else {
-        event_sendToActorsOfType(0x450, EVENT_07_ACTIVATE, 0);
+        event_sendToActorsOfType(PROP_450_MT_TARGITZAN_TEMPLE_BOSS_DOOR, EVENT_07_ACTIVATE, 0);
         actor_mark_delete(actor);
     }
     actorMarker_mark_delete(data->unk8C);
@@ -1104,7 +1104,7 @@ void func_808020EC_chstatueboss(Actor *actor)
     Actor *piece;
 
     data = actor_getAdditionalMem(actor, 0);
-    piece = spawn_child_actor(0x44F, &actor);
+    piece = spawn_child_actor(PROP_44F_TARGITZAN_COLLISION, &actor);
     func_80102FDC(piece, actor->scale);
     data->unk8C = piece->unk0;
 }
@@ -1130,7 +1130,7 @@ void func_80802144_chstatueboss(Actor *actor)
             count = 4;
     }
     for (i = 0; i < count; i++) {
-        minion = func_80108528(0x112, data->unk10C[i].position,
+        minion = func_80108528(PROP_112_WARRIOR_BADDY, data->unk10C[i].position,
                                 (s32) data->unk10C[i].rotation, &actor);
         _chappearfx_entrypoint_1(minion, 0x2A, 0, 0.6f);
         func_80100120(minion);
@@ -1148,7 +1148,7 @@ void func_80802268_chstatueboss(Actor *actor)
 
     data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 4; i++) {
-        minion = actor_spawnWithYaw_f32(0x1C8, data->unk16C[i].position,
+        minion = actor_spawnWithYaw_f32(PROP_1C8_NEST_NORMAL_EGGS, data->unk16C[i].position,
                                 (s32) data->unk16C[i].rotation);
         minion->unk74_7 = 0x33;
         if (data->unk1CC == 0)

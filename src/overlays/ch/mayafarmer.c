@@ -40,13 +40,13 @@ s16 D_8080123C_chmayafarmer[8] = {19, 1055, 10, 358, 22, 22000, 0, 0};
 f32 D_8080124C_chmayafarmer[4] = {625.0f, 375.0f, 2.5e+02f, 3.5e+02f};
 f32 D_8080125C_chmayafarmer[4] = {7.5e+02f, 375.0f, 2.5e+02f, 2.5e+02f};
 f32 D_8080126C_chmayafarmer[3] = {3369.0f, 3e+03f, -5688.0f};
-ActorData D_80801278_chmayafarmer = {560, 411, ASSET_660_MODEL_BOVINA, 1, D_808011E0_chmayafarmer, func_80800540_chmayafarmer, NULL, actor_draw,
+ActorData D_80801278_chmayafarmer = {MARKER_230_BOVINA, PROP_19B_BOVINA, ASSET_660_MODEL_BOVINA, 1, D_808011E0_chmayafarmer, func_80800540_chmayafarmer, NULL, actor_draw,
     0xDAC, 0, 5.3333335f, 0, 0, {{128, 352}}, func_80800520_chmayafarmer, NULL, 0,
     0, func_8080085C_chmayafarmer, actor_new, {{-31232, 25730}}, func_80800228_chmayafarmer,
     NULL};
 ActorAnimation D_808012C0_chmayafarmer[5] = {{0.0f, 0, 0}, {0.75f, ASSET_19E_ANIM_GLOBBLE_FLY, 1}, {0.75f, ASSET_19E_ANIM_GLOBBLE_FLY, 1}, {0.4f, ASSET_19F_ANIM_GLOBBLE_HIT, 65}, {0.9f, ASSET_1A0_ANIM_GLOBBLE_DIE, 66}};
 s16 D_808012E8_chmayafarmer[10] = {19, 1179, 22, 5000, 14, 230, 281, 384, 0, 0};
-ActorData D_808012FC_chmayafarmer = {701, 760, ASSET_662_MODEL_GLOBBLE, 1, D_808012C0_chmayafarmer, func_808009A0_chmayafarmer, func_80105834,
+ActorData D_808012FC_chmayafarmer = {MARKER_2BD_GLOBBLE, PROP_2F8_GLOBBLE, ASSET_662_MODEL_GLOBBLE, 1, D_808012C0_chmayafarmer, func_808009A0_chmayafarmer, func_80105834,
     actor_draw, 0xBB8, 0, 0.0f, 0, 0, {{32, 13}}, NULL, func_80108ED0, 0, 0, func_80800B9C_chmayafarmer,
     actor_new, {{-32224, 16512}}, func_808008F8_chmayafarmer, NULL};
 
@@ -178,7 +178,7 @@ s32 func_80800228_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
         for (i = 0; i < (s32)arg0->unk74_7; i++)
         {
             func_800CD08C(id, D_8080126C_chmayafarmer);
-            func_80108528(0x2F8, D_8080126C_chmayafarmer, (s32)rand_fBounded(0.0f, 360.0f), &arg0)->unk3C = arg0->unk0;
+            func_80108528(PROP_2F8_GLOBBLE, D_8080126C_chmayafarmer, (s32)rand_fBounded(0.0f, 360.0f), &arg0)->unk3C = arg0->unk0;
         }
         break;
     default:

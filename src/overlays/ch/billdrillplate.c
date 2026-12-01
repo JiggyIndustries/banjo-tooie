@@ -48,15 +48,15 @@ void func_80800D5C_chbilldrillplate(Actor* arg0);
 s32 func_80800F24_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2);
 
 BillDrillPlateConfig D_808010A0_chbilldrillplate[3] = {{0x106, 0x101, 0x3E8, ASSET_7A8_MODEL_GI_FLOOR_2_PLATFORM, 9, 0x19, FLAG_1C2_GI_FLOOR_2_PLATFORM_UNSCREWED, 0x3D, 0, 1, 0}, {0x10E, 0x10B, 0x1A4,
-    ASSET_7A9_MODEL_GI_PLATFORM, 7, 8, FLAG_1C3_GI_FLOOR_5_PLATFORM_UNSCREWED, 0x3E, 0x210, 0, 1}, {0x109, 0x107, 0x2BC, ASSET_7A9_MODEL_GI_PLATFORM, 0xE, 0xC,
-    FLAG_1C4_GI_BOILER_PLANT_PLATFORM_UNSCREWED, 0x3F, 0x2B0, 0, 0}};
-ActorData D_808010DC_chbilldrillplate = {162, 988, ASSET_79F_MODEL_GI_PLATFORM_SCREW, 1, NULL, func_808000B0_chbilldrillplate, func_80105834, actor_draw,
+    ASSET_7A9_MODEL_GI_PLATFORM, 7, 8, FLAG_1C3_GI_FLOOR_5_PLATFORM_UNSCREWED, 0x3E, PROP_210_SHOCK_SPRING_PAD, 0, 1}, {0x109, 0x107, 0x2BC, ASSET_7A9_MODEL_GI_PLATFORM, 0xE, 0xC,
+    FLAG_1C4_GI_BOILER_PLANT_PLATFORM_UNSCREWED, 0x3F, PROP_2B0_MUMBO_PAD, 0, 0}};
+ActorData D_808010DC_chbilldrillplate = {MARKER_0A2_GI_PLATFORM_SCREW, PROP_3DC_GI_PLATFORM_SCREW, ASSET_79F_MODEL_GI_PLATFORM_SCREW, 1, NULL, func_808000B0_chbilldrillplate, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800024_chbilldrillplate,
     actor_new, {{-32760, 3088}}, func_80800240_chbilldrillplate, NULL};
-ActorData D_80801124_chbilldrillplate = {163, 989, ASSET_7A9_MODEL_GI_PLATFORM, 1, NULL, func_80800408_chbilldrillplate, func_80105834, func_80800924_chbilldrillplate,
+ActorData D_80801124_chbilldrillplate = {MARKER_0A3_GI_FALLING_PLATFORM, PROP_3DD_GI_FALLING_PLATFORM, ASSET_7A9_MODEL_GI_PLATFORM, 1, NULL, func_80800408_chbilldrillplate, func_80105834, func_80800924_chbilldrillplate,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0xC, 0, func_80800358_chbilldrillplate,
     actor_new, {{-32760, 3090}}, func_80800738_chbilldrillplate, NULL};
-ActorData D_8080116C_chbilldrillplate = {164, 990, ASSET_7AD_MODEL_GI_SCREWED_PLATFORM, 1, NULL, func_80800DA4_chbilldrillplate, func_80105834, actor_draw,
+ActorData D_8080116C_chbilldrillplate = {MARKER_0A4_GI_SCREWED_PLATFORM, PROP_3DE_GI_SCREWED_PLATFORM, ASSET_7AD_MODEL_GI_SCREWED_PLATFORM, 1, NULL, func_80800DA4_chbilldrillplate, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800D5C_chbilldrillplate,
     actor_new, {{-32760, 3090}}, func_80800F24_chbilldrillplate, NULL};
 s16 D_808011B4_chbilldrillplate[8] = {19, 1586, 13, 243, 268, 22, 25000, 0};
@@ -167,7 +167,7 @@ void func_808002A0_chbilldrillplate(Actor* arg0)
     s32 remaining;
     BillDrillPlateConfig* config;
 
-    count = _subaddiefind_entrypoint_4(0x3DC, plates, 4);
+    count = _subaddiefind_entrypoint_4(PROP_3DC_GI_PLATFORM_SCREW, plates, 4);
     remaining = count;
     for (i = 0; i < count; i++)
     {
@@ -384,31 +384,31 @@ Actor* func_80800978_chbilldrillplate(Actor* arg0)
         case MAP_101_GI_FLOOR_1:
             ml_vec3f_assign_value(pos, 180.0f, 480.0f, 180.0f);
             ml_vec3f_add(pos, arg0->position);
-            func_80108528(0x473, pos, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos, 0, &arg0);
             ml_vec3f_assign_value(pos, -180.0f, 480.0f, 180.0f);
             ml_vec3f_add(pos, arg0->position);
-            func_80108528(0x473, pos, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos, 0, &arg0);
             ml_vec3f_assign_value(pos, 180.0f, 480.0f, -180.0f);
             ml_vec3f_add(pos, arg0->position);
-            func_80108528(0x473, pos, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos, 0, &arg0);
             ml_vec3f_assign_value(pos, -180.0f, 480.0f, -180.0f);
             ml_vec3f_add(pos, arg0->position);
-            func_80108528(0x473, pos, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos, 0, &arg0);
             break;
 
         case MAP_107_GI_FLOOR_2_ELECTROMAGNET_CHAMBER:
             ml_vec3f_assign_value(pos2, 130.0f, 20.0f, 130.0f);
             ml_vec3f_add(pos2, arg0->position);
-            func_80108528(0x473, pos2, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos2, 0, &arg0);
             ml_vec3f_assign_value(pos2, -130.0f, 20.0f, 130.0f);
             ml_vec3f_add(pos2, arg0->position);
-            func_80108528(0x473, pos2, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos2, 0, &arg0);
             ml_vec3f_assign_value(pos2, 130.0f, 20.0f, -130.0f);
             ml_vec3f_add(pos2, arg0->position);
-            func_80108528(0x473, pos2, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos2, 0, &arg0);
             ml_vec3f_assign_value(pos2, -130.0f, 20.0f, -130.0f);
             ml_vec3f_add(pos2, arg0->position);
-            func_80108528(0x473, pos2, 0, &arg0);
+            func_80108528(PROP_473_EXPLODING_CHAIN_LINKS, pos2, 0, &arg0);
             break;
     }
     return arg0;
@@ -425,7 +425,7 @@ void func_80800B9C_chbilldrillplate(Actor* arg0)
             ml_vec3f_assign_value(pos, 180.0f, 680.0f, 180.0f);
             ml_vec3f_add(pos, arg0->position);
             event_setVec3(pos);
-            event_sendToActorsOfType(0x473, EVENT_05_EXPLODE, 0);
+            event_sendToActorsOfType(PROP_473_EXPLODING_CHAIN_LINKS, EVENT_05_EXPLODE, 0);
             _subaddieaudioquick_entrypoint_2(arg0, pos, D_80801220_chbilldrillplate);
             break;
 
@@ -433,7 +433,7 @@ void func_80800B9C_chbilldrillplate(Actor* arg0)
             ml_vec3f_assign_value(pos2, 130.0f, 220.0f, 130.0f);
             ml_vec3f_add(pos2, arg0->position);
             event_setVec3(pos2);
-            event_sendToActorsOfType(0x473, EVENT_05_EXPLODE, 0);
+            event_sendToActorsOfType(PROP_473_EXPLODING_CHAIN_LINKS, EVENT_05_EXPLODE, 0);
             _subaddieaudioquick_entrypoint_2(arg0, pos2, D_80801220_chbilldrillplate);
             break;
     }

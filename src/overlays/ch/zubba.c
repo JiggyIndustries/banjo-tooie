@@ -29,7 +29,7 @@ ActorAnimation D_808000F0_chzubba[17] = {
     {0.65f, ASSET_3CB_ANIM_ZUBBA_FLY, 1},
     {0.65f, ASSET_3CB_ANIM_ZUBBA_FLY, 1},
 };
-ActorData D_80800178_chzubba = {682, 531, ASSET_85F_MODEL_ZUBBA, 1, D_808000F0_chzubba, func_80800040_chzubba, func_80105834, _sucoasterfly_entrypoint_6,
+ActorData D_80800178_chzubba = {MARKER_2AA_ZUBBA, PROP_213_ZUBBA, ASSET_85F_MODEL_ZUBBA, 1, D_808000F0_chzubba, func_80800040_chzubba, func_80105834, _sucoasterfly_entrypoint_6,
     0x9C4, 0, 1.0f, 0, 0, {{807, 809}}, _sucoasterfly_entrypoint_2, _sucoasterfly_entrypoint_0,
     0, 0, func_8080000C_chzubba, actor_new, {{-32718, 16413}}, _sucoasterfly_eventHandler,
     D_80124564};

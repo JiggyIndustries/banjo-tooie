@@ -65,10 +65,10 @@ void func_808009BC_chklungophial(Actor *actor, GraphicsBuffers *gfx);
 void func_80800820_chklungophial(Actor *arg0);
 s32 func_80800980_chklungophial(Actor *actor, s32 msg, s32 unused);
 
-ActorData D_80800C30_chklungophial = {818, 1058, ASSET_708_MODEL_KLUNGO_POTION, 1, NULL, func_80800204_chklungophial, func_80105834, actor_draw,
+ActorData D_80800C30_chklungophial = {MARKER_332_KLUNGO_POTION, PROP_422_KLUNGO_POTION, ASSET_708_MODEL_KLUNGO_POTION, 1, NULL, func_80800204_chklungophial, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{0, 68}}, NULL, func_80108ED0, 0x14, 0, func_80800018_chklungophial,
     actor_new, {{0, 0}}, func_8080038C_chklungophial, NULL};
-ActorData D_80800C78_chklungophial = {819, 1059, 0xFFFF, 1, NULL, func_80800828_chklungophial, func_80105834, func_808009BC_chklungophial,
+ActorData D_80800C78_chklungophial = {MARKER_333_KLUNGO_PHIAL_TRAIL, PROP_423_KLUNGO_PHIAL_TRAIL, 0xFFFF, 1, NULL, func_80800828_chklungophial, func_80105834, func_808009BC_chklungophial,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, NULL, NULL, 0x70C, 0, func_80800820_chklungophial,
     actor_new, {{-32768, 8194}}, func_80800980_chklungophial, NULL};
 s32 D_80800CC0_chklungophial[3] = {255, 255, 128};
@@ -119,7 +119,7 @@ void func_80800018_chklungophial(Actor *actor)
     func_800C8E54(data->unkC, 250.0f, 600.0f);
     light_setPosition(data->unkC, actor->position);
     // Spawn the trail actor if none exists yet.
-    if (!_subaddiefind_entrypoint_2(0x423, 0)) {
+    if (!_subaddiefind_entrypoint_2(PROP_423_KLUNGO_PHIAL_TRAIL, 0)) {
         ml_vec3f_clear(trail_pos);
         func_80108A30(0x423, trail_pos, 0.0f, 0x32);
     }
@@ -136,7 +136,7 @@ void func_80800204_chklungophial(Actor *actor)
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800CCC_chklungophial);
     if (actor->unk70_10 == 1) {
         dt = time_getDelta();
-        trail = _subaddiefind_entrypoint_2(0x423, 0);
+        trail = _subaddiefind_entrypoint_2(PROP_423_KLUNGO_PHIAL_TRAIL, 0);
         actor->rotation[1] =
             ml_normalizeAngle_f(dt * actor->unk50 + actor->rotation[1]);
         actor->rotation[0] =
@@ -198,7 +198,7 @@ void func_808003C8_chklungophial(Actor *actor, s32 impact)
     _subaddieaudioquick_entrypoint_2(actor, pos, D_80800D18_chklungophial);
     _subaddieaudioquick_entrypoint_2(actor, pos, D_80800D50_chklungophial);
     if (impact == 1) {
-        trail = _subaddiefind_entrypoint_2(0x423, 0);
+        trail = _subaddiefind_entrypoint_2(PROP_423_KLUNGO_PHIAL_TRAIL, 0);
         if (func_808006B4_chklungophial(actor, pos, rot.f)) {
             particle =
                 func_800BABB8(0, pos, NULL, actor->scale * 0.25f, D_80800D6C_chklungophial);

@@ -13,7 +13,7 @@ void func_80800148_chwaterfallfx(Actor* arg0);
 void func_8080000C_chwaterfallfx(Actor* arg0);
 s32 func_808001E4_chwaterfallfx(Actor *arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800410_chwaterfallfx = {344, 443, 0, 1, NULL, func_80800148_chwaterfallfx, func_80102EC0, func_8010A730,
+ActorData D_80800410_chwaterfallfx = {MARKER_158_GENERIC, PROP_1BB_WATERFALL_FX, 0, 1, NULL, func_80800148_chwaterfallfx, func_80102EC0, func_8010A730,
     0x1770, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chwaterfallfx,
     actor_new, {{-32768, 1538}}, func_808001E4_chwaterfallfx, NULL};
 s16 D_80800458_chwaterfallfx[16] = {19, 1004, 1, 400, 3200, 26, 256, 128, 14, 192, 217, 38, 22, 11000, 0, 0};

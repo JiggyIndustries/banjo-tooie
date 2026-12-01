@@ -531,8 +531,8 @@ void func_8080092C_chnewmumbo(Actor *actor)
 
                     case 2:
                         if (actor->unk7C_12 &&
-                            func_800902E4(actor->position, 750.0f, 0x29F, &actor) &&
-                            activePlayer_getHeldProp() == 0x29F && func_80090818()) {
+                            func_800902E4(actor->position, 750.0f, PROP_29F_GLOWBO_HELD, &actor) &&
+                            activePlayer_getHeldProp() == PROP_29F_GLOWBO_HELD && func_80090818()) {
                             actor->unk3C = activePlayer_getHeldMarker();
                             func_80090768(data->unk4);
                             data->unk3 = 3;
@@ -699,7 +699,7 @@ f32 D_80801AE0_chnewmumbo[4] = {0.4798f, 0.52f, 0.56f, -1.0f};
 f32 D_80801AF0_chnewmumbo[3] = {0.2805f, 0.46f, -1.0f};
 f32 D_80801AFC_chnewmumbo[3] = {-65.0f, 5e+01f, -544.0f};
 f32 D_80801B08_chnewmumbo[3] = {65.0f, 7e+01f, -4.1e+02f};
-ActorData D_80801B14_chnewmumbo = {549, 400, ASSET_665_MODEL_MUMBO, 1, D_80801A18_chnewmumbo, func_8080092C_chnewmumbo, func_80105834,
+ActorData D_80801B14_chnewmumbo = {MARKER_225_NEW_MUMBO, PROP_190_NEW_MUMBO, ASSET_665_MODEL_MUMBO, 1, D_80801A18_chnewmumbo, func_8080092C_chnewmumbo, func_80105834,
     func_808007FC_chnewmumbo, 0, 0, 0.0f, 0, 0, {{8200, 356}}, func_8080172C_chnewmumbo,
     NULL, 0x28, 0, func_80801760_chnewmumbo, actor_new, {{-32768, 2}}, func_808004E8_chnewmumbo,
     NULL};

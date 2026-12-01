@@ -39,7 +39,7 @@ void func_8080003C_chbeanstalkseed(Actor* arg0)
     }
 }
 
-ActorData D_80800C00_chbeanstalkseed = {295, 1037, ASSET_8CF_MODEL_BEANSTALK_SEED, 1, D_80800BD0_chbeanstalkseed, func_8080003C_chbeanstalkseed,
+ActorData D_80800C00_chbeanstalkseed = {MARKER_127_BEANSTALK_SEED, PROP_40D_BEANSTALK_SEED, ASSET_8CF_MODEL_BEANSTALK_SEED, 1, D_80800BD0_chbeanstalkseed, func_8080003C_chbeanstalkseed,
     func_80105834, actor_draw, 0x3E8, 0, 0.0f, 0, 0, {{128, 0}}, NULL, func_80108ED0,
     0, 0, func_80800000_chbeanstalkseed, actor_new, {{-32768, 9216}}, func_8080026C_chbeanstalkseed,
     NULL};
@@ -99,7 +99,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
         case 1:
             if (func_80800328_chbeanstalkseed(param_0)) {
                 item = actor_getOrAllocAdditionalMem(param_0, 1, 0x14);
-                _subaddieitem_entrypoint_0(item, 0x481, 0x3E8, 0);
+                _subaddieitem_entrypoint_0(item, PROP_481_PICKUP_BEANSTALK_SEED, 0x3E8, 0);
                 _subaddieitem_entrypoint_2(item);
                 func_80101FDC(param_0, 2);
             }
@@ -107,7 +107,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
         case 2:
             found = actor_getAdditionalMem(param_0, 1);
             if (_subaddieitem_entrypoint_3(param_0, param_0->position, (BaddieItem *) found)) {
-                found = _subaddiefind_entrypoint_2(0x481, 0);
+                found = _subaddiefind_entrypoint_2(PROP_481_PICKUP_BEANSTALK_SEED, 0);
                 if (found != NULL) {
                     param_0->rotation[1] = found->rotation[1];
                     actorMarker_mark_delete(found->unk0);
@@ -223,7 +223,7 @@ void func_80800950_chbeanstalkseed(Actor* arg0, GraphicsBuffers* arg1)
     }
 }
 
-ActorData D_80800C54_chbeanstalkseed = {344, 1152, ASSET_8DD_MODEL_CCL_BEANSTALK, 1, NULL, func_808003D8_chbeanstalkseed, func_80105834, func_80800950_chbeanstalkseed,
+ActorData D_80800C54_chbeanstalkseed = {MARKER_158_GENERIC, PROP_480_CCL_BEANSTALK, ASSET_8DD_MODEL_CCL_BEANSTALK, 1, NULL, func_808003D8_chbeanstalkseed, func_80105834, func_80800950_chbeanstalkseed,
     0x7D0, 0, 0.0f, 0, 0, {{2, 1057}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 9218}}, func_80800A0C_chbeanstalkseed, NULL};
 
@@ -234,7 +234,7 @@ s32 func_80800A0C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
-            event_sendToActorsOfType(0x40E, EVENT_4C_SPELL_EFFECT_ENDED, 0);
+            event_sendToActorsOfType(PROP_40E_RAINBOW, EVENT_4C_SPELL_EFFECT_ENDED, 0);
             return 4;
 
         case EVENT_4B_MUMBO_MAGIC:

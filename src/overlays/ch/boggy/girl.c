@@ -29,7 +29,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2);
 void func_8080093C_chboggygirl(Actor* arg0);
 void func_80800A4C_chboggygirl(Actor* arg0);
 void func_80800ABC_chboggygirl(Actor* arg0);
-s32 func_80800B5C_chboggygirl(s32 arg0);
+s32 func_80800B5C_chboggygirl(PropId arg0);
 
 void chboggygirl_update(Actor *actor);
 void func_8080097C_chboggygirl(Actor* arg0);
@@ -57,7 +57,7 @@ ActorAnimation D_80800C68_chboggygirl[17] = {
     {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 1},
     {0.0f, 0, 0},
 };
-ActorData D_80800CF0_chboggygirl = {403, 321, ASSET_75A_MODEL_SOGGY, 2, D_80800C68_chboggygirl, chboggygirl_update, func_8080097C_chboggygirl,
+ActorData D_80800CF0_chboggygirl = {MARKER_193_SOGGY, PROP_141_SOGGY, ASSET_75A_MODEL_SOGGY, 2, D_80800C68_chboggygirl, chboggygirl_update, func_8080097C_chboggygirl,
     actor_draw, 0x9C4, 0, 1.0f, FLAG_08D_WW_SOGGY_RETURNED, 0, {{16388, 296}}, func_8080091C_chboggygirl,
     NULL, 0x30, 0, func_8080000C_chboggygirl, actor_new, {{-32752, 20502}}, chboggygirl_eventHandler,
     NULL};
@@ -81,7 +81,7 @@ void func_8080000C_chboggygirl(Actor* arg0)
     BOGGY_GIRL_DATA(arg0)->unkC = 240.0f;
     _subaddieDll_entrypoint_1(arg0);
     _subaddierouteDll_entrypoint_3(arg0, &mem->unk8, arg0->position);
-    _subaddieitem_entrypoint_0(&mem->unk18, 0x3CB, 400, 1);
+    _subaddieitem_entrypoint_0(&mem->unk18, PROP_3CB_PICKUP_FRIES, 400, 1);
     mem->unk14 = 0;
     func_8080093C_chboggygirl(arg0);
 }
@@ -100,7 +100,7 @@ void chboggygirl_update(Actor *actor)
     girl_data = actor_getAdditionalMem(actor, 0);
 
     if (flag_getValue(FLAG_0B9_DIALOG_WW_SOGGY)) {
-        if (func_80800B5C_chboggygirl(0x3CB)) {
+        if (func_80800B5C_chboggygirl(PROP_3CB_PICKUP_FRIES)) {
             if (!func_8010CAC0(actor->position, 0x320)) {
                 actor->unk74_30 = 0;
             }
@@ -243,12 +243,12 @@ s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             switch (id) {
                 case 1:
                     if (flag_getValue(FLAG_0B9_DIALOG_WW_SOGGY)) {
-                        return func_80800B5C_chboggygirl(0x3CB) ? 0x108E : 0x108C;
+                        return func_80800B5C_chboggygirl(PROP_3CB_PICKUP_FRIES) ? 0x108E : 0x108C;
                     }
                     return 0x108C;
 
                 case 2:
-                    return func_80800B5C_chboggygirl(0x3CB) ? 0x108E : 0x108C;
+                    return func_80800B5C_chboggygirl(PROP_3CB_PICKUP_FRIES) ? 0x108E : 0x108C;
             }
             break;
 
@@ -281,7 +281,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
             _subaddieDll_entrypoint_4(arg0, 1);
             flag_setValueTrue(FLAG_08D_WW_SOGGY_RETURNED);
             func_80800A4C_chboggygirl(arg0);
-            event_sendToActorsOfType(0x13F, EVENT_23_UNKNOWN, 0);
+            event_sendToActorsOfType(PROP_13F_MRS_BOGGY, EVENT_23_UNKNOWN, 0);
             break;
 
         case ASSET_108F_DIALOG_SOGGY_WW_FRIES_REFUSED:
@@ -312,7 +312,7 @@ void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
             switch (_subaddiedialog_entrypoint_9(arg0, arg1, D_80800C50_chboggygirl, 3)) {
                 case 1:
                     flag_setValueTrue(FLAG_0B9_DIALOG_WW_SOGGY);
-                    if (func_80800B5C_chboggygirl(0x3CB)) {
+                    if (func_80800B5C_chboggygirl(PROP_3CB_PICKUP_FRIES)) {
                         _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108E_DIALOG_SOGGY_WW_SEES_FRIES, 0xE, arg0->position, 0x3C);
                         break;
                     }
@@ -343,7 +343,7 @@ void func_8080093C_chboggygirl(Actor* arg0)
     f32 pos[3];
 
     mem = actor_getAdditionalMem(arg0, 0);
-    mem->unk6 = _glsplinefind_entrypoint_0(0x3A1, pos);
+    mem->unk6 = _glsplinefind_entrypoint_0(PROP_3A1_LEAVE_PATH_START, pos);
     ml_vec3f_to_vec3s(mem->unk0, pos);
 }
 
@@ -393,7 +393,7 @@ void func_80800B28_chboggygirl(Actor* arg0)
         _suexpression_entrypoint_8(arg0, 1);
     }
 }
-s32 func_80800B5C_chboggygirl(s32 arg0)
+s32 func_80800B5C_chboggygirl(PropId arg0)
 {
     s32 character;
 

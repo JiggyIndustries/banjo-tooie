@@ -18,7 +18,7 @@ s32 func_808007A4_chswampplatform(Actor* this, s32 msg, s32 arg2);
 
 s16 D_808009D0_chswampplatform[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 6000, 0};
 s16 D_808009E4_chswampplatform[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
-ActorData D_808009F8_chswampplatform = {344, 654, ASSET_6E8_MODEL_TDL_SWAMP_PLATFORM, 7, NULL, func_808000BC_chswampplatform, func_80105834, func_8080061C_chswampplatform,
+ActorData D_808009F8_chswampplatform = {MARKER_158_GENERIC, PROP_28E_SWAMP_PLATFORM, ASSET_6E8_MODEL_TDL_SWAMP_PLATFORM, 7, NULL, func_808000BC_chswampplatform, func_80105834, func_8080061C_chswampplatform,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chswampplatform,
     actor_new, {{-32768, 9218}}, func_808007A4_chswampplatform, NULL};
 
@@ -146,7 +146,7 @@ void func_8080061C_chswampplatform(Actor* this, GraphicsBuffers* gfx)
 
     if (flag_getValue(FLAG3_9DE_MUMBO_SPELL_CAST)) {
         if (actor_getAdditionalMem(this, 1) != NULL) {
-            count = _subaddiefind_entrypoint_4(0x28E, platforms, 5);
+            count = _subaddiefind_entrypoint_4(PROP_28E_SWAMP_PLATFORM, platforms, 5);
             _sumumbofx_entrypoint_9(actor_getAdditionalMem(this, 1), gfx);
             for (i = 0; i < count; i++) {
                 platforms[i]->position[1] = PLATFORM_DATA(platforms[i])->home[1] - func_80103EF4(platforms[i]) * 0.5f;
@@ -192,7 +192,7 @@ void func_80800804_chswampplatform(Actor* this)
         ? ((PLATFORM_DATA(this)->scale[1] < PLATFORM_DATA(this)->scale[0]) ? PLATFORM_DATA(this)->scale[0] : PLATFORM_DATA(this)->scale[1])
         : PLATFORM_DATA(this)->scale[2];
     size = maxScale * height;
-    count = _subaddiefind_entrypoint_4(0x28E, platforms, 5);
+    count = _subaddiefind_entrypoint_4(PROP_28E_SWAMP_PLATFORM, platforms, 5);
     step = 50 / count;
     if (PLATFORM_DATA(this)->size < size) {
         PLATFORM_DATA(this)->size = size;

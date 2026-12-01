@@ -9,17 +9,17 @@ void func_808002C4_chbilldrillboulder(Actor* arg0);
 s32 func_808003F0_chbilldrillboulder(Actor *actor, s32 msg, s32 msg_data);
 
 ActorData D_80800540_chbilldrillboulder = {
-    343, 271, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
+    MARKER_157_BILL_DRILL_BOULDER, PROP_10F_BILL_DRILL_BOULDER_1, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C4_chbilldrillboulder,
     actor_new, {{-32760, 11280}}, func_808003F0_chbilldrillboulder, NULL
 };
 ActorData D_80800588_chbilldrillboulder = {
-    343, 802, ASSET_793_MODEL_BILL_DRILL_BOULDER_2, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
+    MARKER_157_BILL_DRILL_BOULDER, PROP_322_BILL_DRILL_BOULDER_2, ASSET_793_MODEL_BILL_DRILL_BOULDER_2, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C4_chbilldrillboulder,
     actor_new, {{-32760, 11280}}, func_808003F0_chbilldrillboulder, NULL
 };
 ActorData D_808005D0_chbilldrillboulder = {
-    343, 975, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
+    MARKER_157_BILL_DRILL_BOULDER, PROP_3CF_BILL_DRILL_BOULDER_WITH_ITEM, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_8080026C_chbilldrillboulder, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C4_chbilldrillboulder,
     actor_new, {{-32760, 11280}}, func_808003F0_chbilldrillboulder, NULL
 };
@@ -58,7 +58,7 @@ void func_80800024_chbilldrillboulder(Actor* arg0)
     f32 spawnPos[3];
 
     flag = func_808004D4_chbilldrillboulder(arg0);
-    isAlt = arg0->unk6C_9 == 0x322;
+    isAlt = arg0->unk6C_9 == PROP_322_BILL_DRILL_BOULDER_2;
     data = isAlt ? D_80800684_chbilldrillboulder : D_80800618_chbilldrillboulder;
     func_800BABB8(0, arg0->position, arg0->position, arg0->scale, data);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808006F0_chbilldrillboulder);
@@ -71,11 +71,11 @@ void func_80800024_chbilldrillboulder(Actor* arg0)
                 func_800F77E8(character_getActiveIndex(), pos);
             }
             func_800F7F98(character_getActiveIndex(), 1);
-            _capod_entrypoint_21(_subaddiefind_entrypoint_2(0x117, 0)->unk0, NULL, 0x1D, 0);
+            _capod_entrypoint_21(_subaddiefind_entrypoint_2(PROP_117_MT_DILBERTA, 0)->unk0, NULL, 0x1D, 0);
             flag_setValueTrue(FLAG_05B_DIALOG_MT_DILBERTA);
         }
     }
-    if (arg0->unk6C_9 == 0x3CF) {
+    if (arg0->unk6C_9 == PROP_3CF_BILL_DRILL_BOULDER_WITH_ITEM) {
         id = -1;
         switch (arg0->unk74_7) {
             case 0x33:
@@ -122,16 +122,16 @@ void func_808002C4_chbilldrillboulder(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    if (arg0->unk6C_9 == 0x3CF) {
+    if (arg0->unk6C_9 == PROP_3CF_BILL_DRILL_BOULDER_WITH_ITEM) {
         switch (arg0->unk74_7 - 0x32) {
             case 1:
-                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(PROP_201_CHEATOPAGE_SPAWN, arg0));
+                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(PROP_201_CHEATO_PAGE_SPAWN, arg0));
                 if (collectable_isSpawned(arg0->unk6C_0, TYPE_4_CHEATO)) {
                     actor_mark_delete(arg0);
                 }
                 break;
             case 6:
-                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(PROP_1F7_HONEYCOMB_SPAWN, arg0));
+                arg0->unk6C_0 = _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(PROP_1F7_EMPTY_HONEYCOMB_SPAWN, arg0));
                 if (collectable_isSpawned(arg0->unk6C_0, TYPE_2_EMPTY_HONEYCOMB)) {
                     actor_mark_delete(arg0);
                 }
@@ -173,7 +173,7 @@ s32 func_808004D4_chbilldrillboulder(Actor* arg0)
 {
     s32 id;
 
-    if (arg0->unk6C_9 == 0x3CF) {
+    if (arg0->unk6C_9 == PROP_3CF_BILL_DRILL_BOULDER_WITH_ITEM) {
         return 0;
     }
     id = arg0->unk74_7 - 0x33;

@@ -3,10 +3,10 @@
 void func_808001D0_chbanjocurrent(Actor *actor);
 void func_808005F4_chbanjocurrent(Actor *actor);
 
-ActorData D_808007D0_chbanjocurrent = {344, 465, 0, 2, NULL, func_808001D0_chbanjocurrent, func_80102EC0, func_8010A730,
+ActorData D_808007D0_chbanjocurrent = {MARKER_158_GENERIC, PROP_1D1_WATER_CURRENT_FLOW, 0, 2, NULL, func_808001D0_chbanjocurrent, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     9730}}, NULL, NULL};
-ActorData D_80800818_chbanjocurrent = {344, 470, 0, 1, NULL, func_808005F4_chbanjocurrent, func_80102EC0, func_8010A730,
+ActorData D_80800818_chbanjocurrent = {MARKER_158_GENERIC, PROP_1D6_WATER_CURRENT_RADIAL, 0, 1, NULL, func_808005F4_chbanjocurrent, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     9730}}, NULL, NULL};
 

@@ -8,7 +8,7 @@ void func_80800020_chdiggerbossdeflect(Actor *arg0);
 void func_8080000C_chdiggerbossdeflect(Actor* arg0);
 s32 func_80800028_chdiggerbossdeflect(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800040_chdiggerbossdeflect = {344, 1279, 0, 1, NULL, func_80800020_chdiggerbossdeflect, func_80102EC0, func_8010A730,
+ActorData D_80800040_chdiggerbossdeflect = {MARKER_158_GENERIC, PROP_4FF_HAG_1_BOSS_DEFLECT, 0, 1, NULL, func_80800020_chdiggerbossdeflect, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chdiggerbossdeflect,
     actor_new, {{-32768, 6150}}, func_80800028_chdiggerbossdeflect, NULL};
 

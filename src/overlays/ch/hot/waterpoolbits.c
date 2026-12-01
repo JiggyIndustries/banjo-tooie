@@ -29,16 +29,16 @@ s32 func_808003E0_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2);
 void func_80800718_chhotwaterpoolbits(Actor* arg0);
 void func_808006BC_chhotwaterpoolbits(Actor* arg0);
 
-ActorData D_80800930_chhotwaterpoolbits = {825, 1063, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800930_chhotwaterpoolbits = {MARKER_339_HFP_HOT_POOL_SWITCH, PROP_427_HFP_HOT_POOL_SWITCH, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, func_80108ED0, 0, 0, func_80800030_chhotwaterpoolbits,
     actor_new, {{-32760, 11266}}, func_80800078_chhotwaterpoolbits, NULL};
-ActorData D_80800978_chhotwaterpoolbits = {172, 1064, ASSET_947_MODEL_HFP_HOT_POOL_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800978_chhotwaterpoolbits = {MARKER_0AC_DOOR, PROP_428_HFP_HOT_POOL_DOOR, ASSET_947_MODEL_HFP_HOT_POOL_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, FLAG_167_HFP_DRAINED_HOT_POOL, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800124_chhotwaterpoolbits,
     actor_new, {{-32768, 11266}}, func_808001A8_chhotwaterpoolbits, NULL};
-ActorData D_808009C0_chhotwaterpoolbits = {344, 1081, 0, 1, NULL, func_8080024C_chhotwaterpoolbits, func_80102EC0, func_8010A730,
+ActorData D_808009C0_chhotwaterpoolbits = {MARKER_158_GENERIC, PROP_439_HFP_HOT_POOL_MESH_CONTROLLER, 0, 1, NULL, func_8080024C_chhotwaterpoolbits, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800204_chhotwaterpoolbits,
     actor_new, {{-32768, 3586}}, func_808003E0_chhotwaterpoolbits, NULL};
-ActorData D_80800A08_chhotwaterpoolbits = {344, 1082, 0, 1, NULL, func_80800718_chhotwaterpoolbits, func_80102EC0, func_8010A730,
+ActorData D_80800A08_chhotwaterpoolbits = {MARKER_158_GENERIC, PROP_43A_HFP_HOT_WATER_CONTROLLER, 0, 1, NULL, func_80800718_chhotwaterpoolbits, func_80102EC0, func_8010A730,
     0xBB8, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808006BC_chhotwaterpoolbits,
     actor_new, {{-32768, 1538}}, NULL, NULL};
 s32 D_80800A50_chhotwaterpoolbits[3] = {255, 120, 120};
@@ -85,8 +85,8 @@ s32 func_80800078_chhotwaterpoolbits(Actor* arg0, s32 msg, s32 arg2)
             if (!flag_getValue(FLAG_31B_HFP_WATER_COOLED)) {
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B0_DIALOG_HOT_POOL_WATER_TOO_HOT, 0xF, arg0->position, 0);
             } else {
-                event_sendToActorsOfType(0x428, msg, 0);
-                event_sendToActorsOfType(0x439, EVENT_0A_TRIGGER, 0x427);
+                event_sendToActorsOfType(PROP_428_HFP_HOT_POOL_DOOR, msg, 0);
+                event_sendToActorsOfType(PROP_439_HFP_HOT_POOL_MESH_CONTROLLER, EVENT_0A_TRIGGER, 0x427);
                 func_80103110(arg0, 0);
                 _chswitch_entrypoint_9(arg0);
             }

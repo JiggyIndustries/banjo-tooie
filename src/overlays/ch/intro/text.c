@@ -22,7 +22,7 @@ void func_80800130_chintrotext(Actor *arg0);
 void func_8080000C_chintrotext(Actor* arg0);
 
 UNK_D_808007A0 D_808007A0_chintrotext[3] = {{{0.4f, 2.4f, 0.6f}, 0x19}, {{0.4f, 2.4f, 0.6f}, 0x19}, {{2.5f, 3.5f, 2.5f}, 0x14}};
-ActorData D_808007D0_chintrotext = {789, 944, 0xFFFF, 1, NULL, func_80800154_chintrotext, func_80105834, func_808003EC_chintrotext,
+ActorData D_808007D0_chintrotext = {MARKER_315_INTRO_TEXT, PROP_3B0_INTRO_TEXT, 0xFFFF, 1, NULL, func_80800154_chintrotext, func_80105834, func_808003EC_chintrotext,
     0, 0, 0.0f, 0, 0, {{2112, 1028}}, func_80800130_chintrotext, NULL, 0, 0x40, func_8080000C_chintrotext,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -252,7 +252,7 @@ void chintrotext_entrypoint_3(u32 arg0, s16 arg1, s32 arg2, s32 arg3)
     char* temp_v0_3;
 
     ml_vec3f_clear(sp2C);
-    temp_v0 = actor_spawnWithYaw_f32(0x3B0U, sp2C, 0);
+    temp_v0 = actor_spawnWithYaw_f32(PROP_3B0_INTRO_TEXT, sp2C, 0);
     if (temp_v0 != NULL)
     {
         temp_v0_2 = (introTextMemory*)actor_getAdditionalMem(temp_v0, 1U);

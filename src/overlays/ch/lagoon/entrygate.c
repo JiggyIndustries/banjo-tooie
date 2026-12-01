@@ -10,7 +10,7 @@ typedef struct {
 void chlagoonentrygate_update(Actor* arg0);
 void func_80800000_chlagoonentrygate(Actor* arg0);
 
-ActorData D_80800150_chlagoonentrygate = {172, 914, ASSET_96E_MODEL_IOH_JRL_GATE_ENTRANCE, 1, NULL, chlagoonentrygate_update, func_80105834, actor_draw,
+ActorData D_80800150_chlagoonentrygate = {MARKER_0AC_DOOR, PROP_392_JRL_ENTRY_GATE, ASSET_96E_MODEL_IOH_JRL_GATE_ENTRANCE, 1, NULL, chlagoonentrygate_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chlagoonentrygate,
     actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 

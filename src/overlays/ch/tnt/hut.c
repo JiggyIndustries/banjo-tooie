@@ -12,7 +12,7 @@ void func_80800014_chtnthut(Actor* arg0);
 void func_8080000C_chtnthut(Actor *arg0);
 s32 func_808000B0_chtnthut(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800220_chtnthut = {344, 330, ASSET_6A8_MODEL_GGM_TNT_HUT, 1, NULL, func_80800014_chtnthut, func_80105834, actor_draw,
+ActorData D_80800220_chtnthut = {MARKER_158_GENERIC, PROP_14A_TNT_HUT, ASSET_6A8_MODEL_GGM_TNT_HUT, 1, NULL, func_80800014_chtnthut, func_80105834, actor_draw,
     0, 0xBB8, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtnthut,
     actor_new, {{-32768, 11266}}, func_808000B0_chtnthut, NULL};
 s16 D_80800268_chtnthut[56] = {

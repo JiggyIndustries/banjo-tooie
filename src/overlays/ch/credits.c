@@ -66,7 +66,7 @@ f32 D_8080155C_chcredits = 0.0f;
 f32 D_80801560_chcredits[2][3] = {{357.9f, 0.16f, 0.0f}, {0.15f, 0.16f, 0.0f}};
 f32 D_80801578_chcredits[2][3] = {{-9.29f, 635.68f, 224.39f}, {-3.29f, 568.34f, -99.52f}};
 s32 D_80801590_chcredits[3] = {0, 0, 0};
-ActorData D_8080159C_chcredits = {344, 372, ASSET_9A0_MODEL_TOWER_OF_TRAGEDY_UNKNOWN, 1, NULL, func_80800800_chcredits, func_80105834, func_80801108_chcredits,
+ActorData D_8080159C_chcredits = {MARKER_158_GENERIC, PROP_174_CREDITS, ASSET_9A0_MODEL_TOWER_OF_TRAGEDY_UNKNOWN, 1, NULL, func_80800800_chcredits, func_80105834, func_80801108_chcredits,
     0, 0, 0.0f, 0, 0, {{64, 1028}}, func_80800BCC_chcredits, NULL, 0x280, 0, func_80800BD4_chcredits,
     actor_new, {{-32768, 2}}, NULL, NULL};
 

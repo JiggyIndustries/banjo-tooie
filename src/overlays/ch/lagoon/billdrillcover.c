@@ -6,7 +6,7 @@ void chlagoonbilldrillcover_update(Actor* arg0);
 void func_8080000C_chlagoonbilldrillcover(Actor* arg0);
 s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chlagoonbilldrillcover = {773, 875, ASSET_764_MODEL_JRL_BILL_DRILL_COVER, 1, NULL, chlagoonbilldrillcover_update, func_80105834, actor_draw,
+ActorData D_80800330_chlagoonbilldrillcover = {MARKER_305_JRL_BILL_DRILL_COVER, PROP_36B_JRL_BILL_DRILL_COVER, ASSET_764_MODEL_JRL_BILL_DRILL_COVER, 1, NULL, chlagoonbilldrillcover_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chlagoonbilldrillcover,
     actor_new, {{-32768, 11264}}, chlagoonbilldrillcover_eventHandler, NULL};
 s16 D_80800378_chlagoonbilldrillcover[28] = {
@@ -78,11 +78,11 @@ s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                     break;
 
                 case 3:
-                    actor_spawnWithYaw_f32(0x210, pos, 0x10E);
+                    actor_spawnWithYaw_f32(PROP_210_SHOCK_SPRING_PAD, pos, 0x10E);
                     break;
 
                 case 4:
-                    actor_spawnWithYaw_f32(0x210, pos, 0);
+                    actor_spawnWithYaw_f32(PROP_210_SHOCK_SPRING_PAD, pos, 0);
                     break;
             }
             break;

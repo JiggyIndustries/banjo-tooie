@@ -10,7 +10,7 @@ typedef struct {
 
 void func_80800664_chpawnbroker(Actor*);
 void func_80800694_chpawnbroker(Actor*);
-void func_808006FC_chpawnbroker(Actor*, s32);
+void func_808006FC_chpawnbroker(Actor*, PropId);
 s32 func_808007BC_chpawnbroker(Actor*, subaddiedialog_UnkStruct2 *, subaddiedialog_UnkStruct1 *, s32, s32);
 void func_8080083C_chpawnbroker(Actor*, s32, s32);
 s32 func_80800A50_chpawnbroker(Actor*, s32, s32);
@@ -62,14 +62,14 @@ ActorAnimation D_80800F70_chpawnbroker[9] = {
     {7.85f, ASSET_115_ANIM_PAWNO_IDLE, 1},
 };
 ActorAnimation D_80800FB8_chpawnbroker[3] = {{0.0f, 0, 0}, {8.83f, ASSET_118_ANIM_PAWNOS_REGISTER_SELL, 68}, {8.83f, ASSET_118_ANIM_PAWNOS_REGISTER_SELL, 2}};
-ActorData D_80800FD0_chpawnbroker = {692, 850, ASSET_6C3_MODEL_PAWNO, 2, D_80800F70_chpawnbroker, func_80800024_chpawnbroker, func_80105834,
+ActorData D_80800FD0_chpawnbroker = {MARKER_2B4_PAWNO, PROP_352_PAWNO, ASSET_6C3_MODEL_PAWNO, 2, D_80800F70_chpawnbroker, func_80800024_chpawnbroker, func_80105834,
     actor_draw, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800514_chpawnbroker, NULL,
     0x14, 0, func_80800320_chpawnbroker, actor_new, {{-32256, 9346}}, func_80800534_chpawnbroker,
     NULL};
-ActorData D_80801018_chpawnbroker = {693, 851, ASSET_757_MODEL_JRL_PAWNOS_GLASS_CABINET, 1, NULL, func_80800C70_chpawnbroker, func_80105834, actor_draw,
+ActorData D_80801018_chpawnbroker = {MARKER_2B5_PAWNOS_GLASS_CABINET, PROP_353_PAWNOS_GLASS_CABINET, ASSET_757_MODEL_JRL_PAWNOS_GLASS_CABINET, 1, NULL, func_80800C70_chpawnbroker, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 2052}}, NULL, NULL, 0, 0, func_80800CB4_chpawnbroker,
     actor_new, {{-32768, 9346}}, func_80800D5C_chpawnbroker, NULL};
-ActorData D_80801060_chpawnbroker = {694, 852, ASSET_6C4_MODEL_PAWNOS_REGISTER, 1, D_80800FB8_chpawnbroker, func_80800DE8_chpawnbroker, func_80105834,
+ActorData D_80801060_chpawnbroker = {MARKER_2B6_PAWNOS_REGISTER, PROP_354_PAWNOS_REGISTER, ASSET_6C4_MODEL_PAWNOS_REGISTER, 1, D_80800FB8_chpawnbroker, func_80800DE8_chpawnbroker, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800E34_chpawnbroker,
     actor_new, {{-32768, 8194}}, NULL, NULL};
 subaddiedialog_UnkStruct2 D_808010A8_chpawnbroker = {0, 0, 480, 83, 0, 12, 38, 50, 1};
@@ -163,7 +163,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
             {
                 func_80102424(arg0, 5);
                 //Explode the glass cage
-                event_sendToActorsOfType(0x353, EVENT_05_EXPLODE, 0);
+                event_sendToActorsOfType(PROP_353_PAWNOS_GLASS_CABINET, EVENT_05_EXPLODE, 0);
                 flag_setValueTrue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED);
                 return;
             }
@@ -187,7 +187,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
             {
                 func_80102424(arg0, 8);
                 //Explode the glass cage
-                event_sendToActorsOfType(0x353, EVENT_05_EXPLODE, 0);
+                event_sendToActorsOfType(PROP_353_PAWNOS_GLASS_CABINET, EVENT_05_EXPLODE, 0);
                 flag_setValueTrue(FLAG_0B5_JRL_PAWNOS_CHEATO_PAGE_PURCHASED);
                 return;
             }
@@ -206,7 +206,7 @@ void func_80800320_chpawnbroker(Actor* arg0)
     f32 sp34[3];
     s32 sp30;
 
-    temp_a1 = _gccubesearch_entrypoint_0(0x154U, arg0);
+    temp_a1 = _gccubesearch_entrypoint_0(PROP_154_POINT_A_UNKNOWN, arg0);
     ml_vec3s_to_vec3f(PAWNBROKER_DATA(arg0)->unk0, temp_a1->position);
     if ((collectable_isCollected(0x27U, TYPE_1_JIGGY) != 0) && (collectable_isCollected(0xAU, TYPE_4_CHEATO) != 0))
     {
@@ -250,9 +250,9 @@ void func_80800320_chpawnbroker(Actor* arg0)
     }
     if ((sp44 != 5) && (sp44 != 8))
     {
-        actor_queueSpawnCall(arg0, 0x353U);
+        actor_queueSpawnCall(arg0, PROP_353_PAWNOS_GLASS_CABINET);
     }
-    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0U), 0x4E4U, -1, 3);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0U), PROP_4E4_PICKUP_DOUBLOON, -1, 3);
     _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 0U), flag_getValue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED) != 0 ? 5 : 0x14);
     func_80101FDC(arg0, sp44);
     func_8010A3E8(arg0, 0.8f);
@@ -312,19 +312,19 @@ void func_80800694_chpawnbroker(Actor* arg0)
     _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_808010E4_chpawnbroker, 0.0f);
 }
 
-void func_808006FC_chpawnbroker(Actor* arg0, s32 arg1)
+void func_808006FC_chpawnbroker(Actor* arg0, PropId arg1)
 {
     Actor* temp_v0;
 
     switch (arg1)
     {
-        case 0x136:
+        case PROP_136_CHEATO_PAGE_REAL:
             func_80108528(arg1, PAWNBROKER_DATA(arg0)->unk0, 0xA, &arg0);
             return;
-        case 0x353:
+        case PROP_353_PAWNOS_GLASS_CABINET:
             func_80108528(arg1, PAWNBROKER_DATA(arg0)->unk0, 0, &arg0);
             return;
-        case 0x354:
+        case PROP_354_PAWNOS_REGISTER:
             temp_v0 = spawn_child_actor(arg1, &arg0);
             func_80102FDC(temp_v0, arg0->scale);
             func_80108944(temp_v0, arg0);
@@ -544,7 +544,7 @@ void func_80800CB4_chpawnbroker(Actor* arg0)
     //Have we collected the Cheato page
     else if (collectable_isCollected(0xAU, TYPE_4_CHEATO) == 0)
     {
-        ItemForSale = _subaddiefind_entrypoint_0(arg0->position, 0x136, -1, 0);
+        ItemForSale = _subaddiefind_entrypoint_0(arg0->position, PROP_136_CHEATO_PAGE_REAL, -1, 0);
     }
 #ifdef AVOID_UB
     else {

@@ -52,11 +52,11 @@ ActorAnimation D_8080103C_chbiggafoot[11] = {
     {0.75f, ASSET_38C_ANIM_BIGGAFOOT_DEFEATED, 1},
     {12.54f, ASSET_389_ANIM_BIGGAFOOT_IDLE, 0x401},
 };
-ActorData D_80801094_chbiggafoot = {171, 998, ASSET_81E_MODEL_BIGGAFOOT, 1, D_8080103C_chbiggafoot, func_80800100_chbiggafoot, func_80105834,
+ActorData D_80801094_chbiggafoot = {MARKER_0AB_BIGGAFOOT, PROP_3E6_BIGGAFOOT, ASSET_81E_MODEL_BIGGAFOOT, 1, D_8080103C_chbiggafoot, func_80800100_chbiggafoot, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.6f, 0, 0, {{388, 288}}, func_808004B0_chbiggafoot,
     func_80108ED0, 0, 0, func_80800018_chbiggafoot, actor_new, {{-32768, 29698}},
     func_808004D4_chbiggafoot, NULL};
-ActorData D_808010DC_chbiggafoot = {344, 1102, ASSET_814_MODEL_HFP_ICE_ROCK, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, actor_draw,
+ActorData D_808010DC_chbiggafoot = {MARKER_158_GENERIC, PROP_44E_BIGGAFOOT_ICE_ROCK, ASSET_814_MODEL_HFP_ICE_ROCK, 1, NULL, func_80800D5C_chbiggafoot, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800D38_chbiggafoot, actor_new,
     {{-32768, 2}}, func_80800E2C_chbiggafoot, NULL};
 Vec2f D_80801124_chbiggafoot[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
@@ -107,7 +107,7 @@ void func_80800018_chbiggafoot(Actor* arg0)
             actor_mark_delete(arg0);
             return;
         }
-        _subaddiemarker_entrypoint_1(arg0, 0x320, 0x32, &record, 1);
+        _subaddiemarker_entrypoint_1(arg0, PROP_320_POINT_B_UNKNOWN, 0x32, &record, 1);
         ml_vec3f_copy(BIGGAFOOT_DATA(arg0)->unk0, record.position);
     }
     BIGGAFOOT_DATA(arg0)->unk1C = 3.0f;
@@ -249,7 +249,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
             ml_vec3f_copy(target, arg0->position);
             ml_translateAngleDist(target, arg0->unk50 - 40.0f, 100.0f);
             target[1] += 60.0f;
-            child = func_80108528(0x44E, BIGGAFOOT_DATA(arg0)->unk0, func_800F1DF4(BIGGAFOOT_DATA(arg0)->unk0, target), &arg0);
+            child = func_80108528(PROP_44E_BIGGAFOOT_ICE_ROCK, BIGGAFOOT_DATA(arg0)->unk0, func_800F1DF4(BIGGAFOOT_DATA(arg0)->unk0, target), &arg0);
             child->unk3C = arg0->unk0;
             arg0->unk3C = child->unk0;
             ml_vec3f_copy(CHILD_DATA(child)->target, target);

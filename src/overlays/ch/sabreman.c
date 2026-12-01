@@ -124,13 +124,13 @@ ActorAnimation D_80801C40_chsabreman[26] = {
     {7.8f, ASSET_2FC_ANIM_SABREMAN_IDLE, 1},
 };
 ActorAnimation D_80801D10_chsabreman[4] = {{0.0f, 0, 0}, {5.36f, ASSET_2EC_ANIM_SABREMAN_COMPANION_UNKNOWN, 32}, {5.36f, ASSET_2EC_ANIM_SABREMAN_COMPANION_UNKNOWN, 2}, {5.36f, ASSET_2EC_ANIM_SABREMAN_COMPANION_UNKNOWN, 132}};
-ActorData D_80801D30_chsabreman = {176, 838, ASSET_7EF_MODEL_SABREMAN, 1, D_80801C40_chsabreman, func_80800218_chsabreman, func_80105834,
+ActorData D_80801D30_chsabreman = {MARKER_0B0_SABREMAN, PROP_346_SABREMAN, ASSET_7EF_MODEL_SABREMAN, 1, D_80801C40_chsabreman, func_80800218_chsabreman, func_80105834,
     func_80800CDC_chsabreman, 0xBB8, 0, 2.0f, 0, 0, {{132, 356}}, NULL, func_80108ED0,
     0x824, 0, NULL, actor_new, {{-31744, 16}}, func_808008C8_chsabreman, NULL};
-ActorData D_80801D78_chsabreman = {176, 839, ASSET_7EF_MODEL_SABREMAN, 23, D_80801C40_chsabreman, func_808015D4_chsabreman, func_80105834,
+ActorData D_80801D78_chsabreman = {MARKER_0B0_SABREMAN, PROP_347_SABREMAN_SLEEPING, ASSET_7EF_MODEL_SABREMAN, 23, D_80801C40_chsabreman, func_808015D4_chsabreman, func_80105834,
     func_80801620_chsabreman, 0xBB8, 0, 0.0f, 0, ASSET_7F1_PALETTE_SABREMAN_WARM, {{132, 32}}, NULL, NULL,
     0, 0, func_8080158C_chsabreman, actor_new, {{-31744, 9234}}, NULL, NULL};
-ActorData D_80801DC0_chsabreman = {344, 510, ASSET_7ED_MODEL_SABREMAN_COMPANION, 1, D_80801D10_chsabreman, func_808018DC_chsabreman, func_80105834,
+ActorData D_80801DC0_chsabreman = {MARKER_158_GENERIC, PROP_1FE_SABREMAN_COMPANION, ASSET_7ED_MODEL_SABREMAN_COMPANION, 1, D_80801D10_chsabreman, func_808018DC_chsabreman, func_80105834,
     func_8080193C_chsabreman, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80801864_chsabreman,
     actor_new, {{-32768, 10754}}, func_808019A4_chsabreman, NULL};
 subaddiedialog_UnkStruct2 D_80801E08_chsabreman = {0, 0, 300, 170, 0, 14, 6, 60, 0};
@@ -243,7 +243,7 @@ void func_80800218_chsabreman(Actor *actor)
         case 2:
             if (timer_reachedZero(&actor->unk58)) {
                 func_808011F8_chsabreman(actor, 3);
-                event_sendToActorsOfType(0x1FE, EVENT_0A_TRIGGER, 0);
+                event_sendToActorsOfType(PROP_1FE_SABREMAN_COMPANION, EVENT_0A_TRIGGER, 0);
                 func_8010A85C(actor, 1);
                 actor->unk74_20 = 1;
             }
@@ -308,7 +308,7 @@ void func_80800218_chsabreman(Actor *actor)
 
         case 9:
             if (func_80101E14(actor, 0.23f)) {
-                event_sendToActorsOfType(0x1FE, EVENT_48_SABREMAN_WARMED, 3);
+                event_sendToActorsOfType(PROP_1FE_SABREMAN_COMPANION, EVENT_48_SABREMAN_WARMED, 3);
                 actor->unk64_20 = 1;
             }
 
@@ -492,7 +492,7 @@ s32 func_808008C8_chsabreman(Actor *actor, s32 msg, s32 arg)
 
             switch (arg) {
                 case 0:
-                    companion = spawn_child_actor(0x1FE, &actor);
+                    companion = spawn_child_actor(PROP_1FE_SABREMAN_COMPANION, &actor);
 
                     _subaddielink_entrypoint_1(&data->unk810, companion->unk0);
 
@@ -668,7 +668,7 @@ s32 func_80800F74_chsabreman(s32 unk_0, f32 *pos, f32 *target_pos)
     s32 cube;
 
     if (map_getCurrent() == MAP_127_HFP_LAVA_SIDE) {
-        node = _gccubesearch_entrypoint_15(0x154, 0, pos);
+        node = _gccubesearch_entrypoint_15(PROP_154_POINT_A_UNKNOWN, 0, pos);
         if (node != NULL) {
             ml_vec3s_to_vec3f(target_pos, node->position);
             cube = func_800CBC3C(target_pos);
@@ -695,8 +695,8 @@ void func_80801010_chsabreman(Actor *actor, s32 unk_0)
                 _subaddietaxi_entrypoint_10(actor, unk_0, 15);
                 break;
             case 4:
-                ml_vec3s_to_vec3f(anchor_pos, _gccubesearch_entrypoint_15(0x154, 0, actor->position)->position);
-                node = _gccubesearch_entrypoint_15(0x347, 0, actor->position);
+                ml_vec3s_to_vec3f(anchor_pos, _gccubesearch_entrypoint_15(PROP_154_POINT_A_UNKNOWN, 0, actor->position)->position);
+                node = _gccubesearch_entrypoint_15(PROP_347_SABREMAN_SLEEPING, 0, actor->position);
                 ml_vec3s_copy(data->unk81A, node->position);
                 data->unk818 = node->FlagOrRotation;
                 actor_disableCollision(actor);

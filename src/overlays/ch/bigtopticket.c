@@ -7,8 +7,8 @@ s32 func_8080008C_chbigtopticket(Actor*, s32, s32);
 
 ActorData D_80800120_chbigtopticket =
 {
-	/*0x0*/ 0x0329,
-	/*0x2*/ 0x03C6,
+	/*0x0*/ MARKER_329_BIG_TOP_TICKET,
+	/*0x2*/ PROP_3C6_BIG_TOP_TICKET_REAL,
 	/*0x4*/ ASSET_7BF_MODEL_BIG_TOP_TICKET,
 	/*0x6*/ 0x0001,
 	/*0x8*/ 0x00000000,

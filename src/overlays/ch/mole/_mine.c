@@ -12,8 +12,8 @@ extern MoveData D_808000C0_chmole_mine[] =
 ;
 ActorData D_808000E0_chmole_mine =
 {
-	/*0x0*/ 0x02EA,
-	/*0x2*/ 0x01A8,
+	/*0x0*/ MARKER_2EA_MOLE,
+	/*0x2*/ PROP_1A8_GGM_JAMJARS,
 	/*0x4*/ 0x0,
 	/*0x6*/ 0x1,
 	/*0x8*/ 0,

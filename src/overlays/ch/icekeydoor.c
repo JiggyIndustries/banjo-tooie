@@ -16,7 +16,7 @@ void func_8080057C_chicekeydoor(Actor* arg0, GraphicsBuffers* arg1);
 s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800920_chicekeydoor[8] = {19, 1197, 10, 256, 22, 28000, 0, 0};
-ActorData D_80800930_chicekeydoor = {344, 1298, ASSET_965_MODEL_HFP_ICE_KEY_DOOR, 2, NULL, func_80800000_chicekeydoor, func_80105834, func_8080057C_chicekeydoor,
+ActorData D_80800930_chicekeydoor = {MARKER_158_GENERIC, PROP_512_ICE_KEY_DOOR, ASSET_965_MODEL_HFP_ICE_KEY_DOOR, 2, NULL, func_80800000_chicekeydoor, func_80105834, func_8080057C_chicekeydoor,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2113}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, func_80800318_chicekeydoor, NULL};
 s16 D_80800978_chicekeydoor[44] = {
@@ -129,10 +129,10 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2)
                 actor_queueSpawnCall(arg0, 1);
                 func_80101FDC(arg0, 8);
             } else if (inventory_getValue(ITEM_53_ICE_KEY)) {
-                prop = _gccubesearch_entrypoint_0(0x299, arg0);
+                prop = _gccubesearch_entrypoint_0(PROP_299_POINT_D_UNKNOWN, arg0);
                 _gspropctrl_entrypoint_11(prop, DOOR_DATA(arg0)->unk0);
                 DOOR_DATA(arg0)->unkC = _gspropctrl_entrypoint_12(prop);
-                _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_0(0x511, arg0), splinePos);
+                _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_0(PROP_511_POINT_E_UNKNOWN, arg0), splinePos);
                 DOOR_DATA(arg0)->unk1C = _glsplinefind_entrypoint_3(splinePos);
                 func_80101FDC(arg0, 2);
             } else {
@@ -142,7 +142,7 @@ s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            key = func_80108528(0x513, arg0->position, 0, &arg0);
+            key = func_80108528(PROP_513_ICE_KEY, arg0->position, 0, &arg0);
             key->unk3C = arg0->unk0;
             arg0->unk3C = key->unk0;
             switch (arg2) {

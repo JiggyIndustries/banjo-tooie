@@ -71,7 +71,7 @@ s16 D_80801814_chtoothyfish[34] = {
 };
 f32 D_80801858_chtoothyfish[3] = {0.17f, 0.68f, -1.0f};
 f32 D_80801864_chtoothyfish[3] = {0.43f, 0.91f, -1.0f};
-ActorData D_80801870_chtoothyfish = {724, 783, ASSET_6C5_MODEL_JRL_BIG_FISH, 1, D_808017DC_chtoothyfish, func_808004A4_chtoothyfish, func_808004A4_chtoothyfish,
+ActorData D_80801870_chtoothyfish = {MARKER_2D4_BIG_FISH, PROP_30F_BIG_FISH, ASSET_6C5_MODEL_JRL_BIG_FISH, 1, D_808017DC_chtoothyfish, func_808004A4_chtoothyfish, func_808004A4_chtoothyfish,
     actor_drawWithPreDrawEvent, 0x2EE0, 0x2AF8, 0.0f, 0, 0, {{0, 3176}}, func_80800470_chtoothyfish,
     func_80108ED0, 0x40, 0, func_80800000_chtoothyfish, actor_new, {{0, 0}},
     func_80800B68_chtoothyfish, NULL};
@@ -79,7 +79,7 @@ s16 D_808018B8_chtoothyfish[46] = {
     29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 44, 0, 100, 0, 0, 200, 0, 11, 15, 30, 15, 0, 1, 0, 35, 0, 0, 50, 0, 27, 150,
     200, 7, 1, 21, 0, 204, 43, 384, 640, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0
 };
-ActorData D_80801914_chtoothyfish = {725, 784, ASSET_73A_MODEL_JRL_BIG_FISH_TOOTH_1, 1, NULL, func_8080106C_chtoothyfish, func_80105834, actor_draw,
+ActorData D_80801914_chtoothyfish = {MARKER_2D5_BIG_FISH_TOOTH, PROP_310_BIG_FISH_TOOTH, ASSET_73A_MODEL_JRL_BIG_FISH_TOOTH_1, 1, NULL, func_8080106C_chtoothyfish, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, func_80800EDC_chtoothyfish, NULL, 0, 0, func_80800E04_chtoothyfish,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -311,19 +311,19 @@ void func_8080096C_chtoothyfish(Actor* arg0, Unk80132ED0* marker)
     damage = 0;
     if (arg0->unk7C_12 && marker != NULL) {
         switch (marker->unk24_22) {
-            case 0x26C:
+            case MARKER_26C_NORMAL_EGG:
                 damage = 10;
                 break;
 
-            case 0x26D:
+            case MARKER_26D_FIRE_EGG:
                 damage = 20;
                 break;
 
-            case 0x26F:
+            case MARKER_26F_GRENADE_EGG:
                 damage = 30;
                 break;
 
-            case 0x26E:
+            case MARKER_26E_ICE_EGG:
                 damage = 20;
                 break;
 
@@ -588,7 +588,7 @@ void func_80801588_chtoothyfish(Actor* arg0, s32 i)
     ToothyFishMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    spawned = spawn_child_actor(0x310, &arg0);
+    spawned = spawn_child_actor(PROP_310_BIG_FISH_TOOTH, &arg0);
     flag_setValueTrue(FLAG_4F6_JRL_BIG_FISH_TOOTH_1_KNOCKED_OUT + i);
     mem->unk34[i] = TRUE;
     spawned->unk3C = arg0->unk0;

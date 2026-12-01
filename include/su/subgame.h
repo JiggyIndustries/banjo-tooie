@@ -41,7 +41,7 @@ void _susubgame_entrypoint_5(Actor*, SubGame*, s32, s32, s32);
 void _susubgame_entrypoint_6(Actor*, SubGame*, s32, s32, Unk80132ED0*);
 void _susubgame_entrypoint_8(Actor*, SubGame*, s32, s32, Unk80132ED0*);
 s32 _susubgame_entrypoint_9(void);
-s32 _susubgame_entrypoint_10(Actor *, s32, s32, s32);
+s32 _susubgame_entrypoint_10(Actor *, s32, PropId, s32);
 void _susubgame_entrypoint_11(s32);
 void _susubgame_entrypoint_12(SubGame*, f32*);
 

@@ -23,12 +23,12 @@ s16 D_80800938_chtntbox[10] = {19, 1043, 13, 230, 256, 1, 1000, 6500, 0, 0};
 ActorAnimation D_8080094C_chtntbox[5] = {{0.0f, 0, 0}, {1.2f, ASSET_1EC_ANIM_TNT_BOX_ATTACK, 68}, {1.2f, ASSET_1EC_ANIM_TNT_BOX_ATTACK, 2}, {0.0f, 0, 0}, {1.2f, ASSET_1EC_ANIM_TNT_BOX_ATTACK, 68}};
 Unk80107388Entry D_80800974_chtntbox[5] = {{1, 0}, {0, 0}, {0, 0}, {3, 0}, {4, 0}};
 ActorData D_80800988_chtntbox = {
-    9, 281, ASSET_68F_MODEL_GGM_TNT_BOX, 1, D_8080094C_chtntbox, func_80800044_chtntbox, func_80105834,
+    MARKER_009_TNT_BOX, PROP_119_TNT_BOX, ASSET_68F_MODEL_GGM_TNT_BOX, 1, D_8080094C_chtntbox, func_80800044_chtntbox, func_80105834,
     func_80800358_chtntbox, 0, 0, 0.0f, 0, 0, {{16384, 2104}}, NULL, func_80108ED0, 0, 0,
     func_80800018_chtntbox, actor_new, {{-32736, 9233}}, func_808002FC_chtntbox,
     D_80800974_chtntbox
 };
-ActorData D_808009D0_chtntbox = {62, 512, ASSET_64B_MODEL_GGM_TNT_BOX_PROJECTILE, 1, NULL, func_80800624_chtntbox, func_80105834, actor_draw, 0,
+ActorData D_808009D0_chtntbox = {MARKER_03E_TNT_BOX_PROJECTILE, PROP_200_TNT_BOX_PROJECTILE, ASSET_64B_MODEL_GGM_TNT_BOX_PROJECTILE, 1, NULL, func_80800624_chtntbox, func_80105834, actor_draw, 0,
     0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     16}}, NULL, NULL};
 s16 D_80800A18_chtntbox[18] = {29, ASSET_6A3_MODEL_UNKNOWN, 20, 45, 600, 800, 34, 102, 128, 51, 76, 30, 20, 20, 13, 60, 0, 0};
@@ -174,7 +174,7 @@ void func_808004F8_chtntbox(Actor* this)
     f32 reach;
     s32 color[4];
 
-    box = spawn_child_actor(0x200, &this);
+    box = spawn_child_actor(PROP_200_TNT_BOX_PROJECTILE, &this);
     func_8010D254(TNTBOX_DATA(box)->target);
     box->position[1] += 180.0f;
     reach = func_80103EAC(this);

@@ -14,7 +14,7 @@ void func_8080000C_chtntdetonator(Actor* this);
 s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2);
 
 ActorAnimation D_80800690_chtntdetonator[3] = {{0.0f, 0, 0}, {1.0f, ASSET_9B_ANIM_TNT_PLUNGER_PRESS, 68}, {1.0f, ASSET_9B_ANIM_TNT_PLUNGER_PRESS, 2}};
-ActorData D_808006A8_chtntdetonator = {344, 329, ASSET_6A1_MODEL_DETONATOR_TNT, 1, D_80800690_chtntdetonator, func_80800054_chtntdetonator, func_80105834,
+ActorData D_808006A8_chtntdetonator = {MARKER_158_GENERIC, PROP_149_TNT_DETONATOR, ASSET_6A1_MODEL_DETONATOR_TNT, 1, D_80800690_chtntdetonator, func_80800054_chtntdetonator, func_80105834,
     func_80800148_chtntdetonator, 0x320, 0, 0.0f, 0, 0, {{0, 6}}, NULL, NULL, 0,
     0, func_8080000C_chtntdetonator, actor_new, {{-32744, 9218}}, func_80800400_chtntdetonator,
     NULL};
@@ -156,26 +156,26 @@ s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2)
         cameraId = -1;
         switch (target->unk6C_9)
         {
-        case 0x145:
+        case PROP_145_TNT_BLOCKAGE:
             idx = target->unk74_7 - 0x32;
             cameraId = D_80800790_chtntdetonator[idx];
             break;
-        case 0x14B:
+        case PROP_14B_TNT_MINE_CELL_DOOR:
             cameraId = 0;
             break;
-        case 0x14A:
+        case PROP_14A_TNT_HUT:
             cameraId = 0x41;
             break;
         }
         if (cameraId != -1)
         {
             marker = NULL;
-            if (target->unk6C_9 == 0x145)
+            if (target->unk6C_9 == PROP_145_TNT_BLOCKAGE)
             {
                 idx = target->unk74_7 - 0x32;
                 if (idx == 2)
                 {
-                    found = _subaddiefind_entrypoint_2(0x2A3, 0);
+                    found = _subaddiefind_entrypoint_2(PROP_2A3_SAUCER_OF_PERIL_CRATE, 0);
                     if (found != NULL)
                     {
                         marker = found->unk0;
@@ -213,14 +213,14 @@ s32 chtntdetonator_entrypoint_1(Actor* this, s32 flag)
 
     if (flag_getValue(flag))
     {
-        if (_subaddiefind_entrypoint_7(this, 0x149, 800) != -1)
+        if (_subaddiefind_entrypoint_7(this, PROP_149_TNT_DETONATOR, 800) != -1)
         {
             actorMarker_mark_delete(this->unk3C);
         }
         actor_mark_delete(this);
         return FALSE;
     }
-    plunger = _subaddiefind_entrypoint_7(this, 0x149, 800) ? actorList_getFromMarker(this->unk3C) : NULL;
+    plunger = _subaddiefind_entrypoint_7(this, PROP_149_TNT_DETONATOR, 800) ? actorList_getFromMarker(this->unk3C) : NULL;
     if (plunger != NULL)
     {
         plunger->unk3C = this->unk0;

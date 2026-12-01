@@ -31,10 +31,10 @@ s32 func_80800580_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2);
 void func_80800984_chfactorycrusher(Actor* arg0);
 s32 func_808009BC_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800A50_chfactorycrusher = {799, 954, ASSET_74A_MODEL_GI_WALL_CRUSHER, 1, NULL, func_80800150_chfactorycrusher, func_80105834, func_8080067C_chfactorycrusher,
+ActorData D_80800A50_chfactorycrusher = {MARKER_31F_GI_WALL_CRUSHER, PROP_3BA_GI_WALL_CRUSHER, ASSET_74A_MODEL_GI_WALL_CRUSHER, 1, NULL, func_80800150_chfactorycrusher, func_80105834, func_8080067C_chfactorycrusher,
     0, 0, 0.0f, 0, 0, {{8192, 1024}}, NULL, NULL, 0x1C, 0, func_80800018_chfactorycrusher,
     actor_new, {{-32760, 1026}}, func_80800580_chfactorycrusher, NULL};
-ActorData D_80800A98_chfactorycrusher = {835, 955, ASSET_942_MODEL_BANJO_KAZOOIE_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800A98_chfactorycrusher = {MARKER_343_SWITCH, PROP_3BB_WALL_CRUSHER_BANJO_KAZOOIE_SWITCH, ASSET_942_MODEL_BANJO_KAZOOIE_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800984_chfactorycrusher,
     actor_new, {{-32760, 11282}}, func_808009BC_chfactorycrusher, NULL};
 s16 D_80800AE0_chfactorycrusher[16] = {
@@ -106,7 +106,7 @@ void func_80800150_chfactorycrusher(Actor* arg0)
                     }
                     func_800F7F98(character_getActiveIndex(), 1);
                     arg0->unk64_20 = TRUE;
-                    event_sendToActorsOfType(0x3EE, EVENT_B9_WALL_CRUSHER_CRUSH_STARTED, 0);
+                    event_sendToActorsOfType(PROP_3EE_GI_EMP_SPELL, EVENT_B9_WALL_CRUSHER_CRUSH_STARTED, 0);
                     func_8010A624(arg0);
                     func_8010A624(other);
                 }
@@ -187,7 +187,7 @@ s32 func_80800580_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2)
     mem = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
         case EVENT_95_ACTOR_SPAWNED:
-            other = _subaddiefind_entrypoint_1(arg0, 0x3BA, -1, 0);
+            other = _subaddiefind_entrypoint_1(arg0, PROP_3BA_GI_WALL_CRUSHER, -1, 0);
             if (other != NULL) {
                 arg0->unk3C = other->unk0;
             }
@@ -200,7 +200,7 @@ s32 func_80800580_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2)
                 arg0->unk64_19 = FALSE;
                 other->unk64_19 = arg0->unk64_19;
                 func_800F7F98(character_getActiveIndex(), 0);
-                event_sendToActorsOfType(0x3EE, EVENT_BA_WALL_CRUSHER_CRUSH_ENDED, 0);
+                event_sendToActorsOfType(PROP_3EE_GI_EMP_SPELL, EVENT_BA_WALL_CRUSHER_CRUSH_ENDED, 0);
             }
             return 3;
 

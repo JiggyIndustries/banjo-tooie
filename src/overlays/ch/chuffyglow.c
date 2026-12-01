@@ -30,7 +30,7 @@ Vec3f D_8080055C_chchuffyglow = {{0.0f, 0.0f, 0.0f}};
 ChuffyGlowOffsets D_80800568_chchuffyglow = {{{0.0f, -0.052f, 7.84f}, {0.0f, -0.035f, 1.66f}, {0.0f, -0.519f, -4.74f}, {0.0f,
     -0.26f, -10.82f}, {0.0f, -0.474f, -17.03f}}};
 Vec3f D_808005A4_chchuffyglow = {{0.0f, 2.91f, 4.3f}};
-ActorData D_808005B0_chchuffyglow = {723, 782, ASSET_739_MODEL_CHUFFY_GLOW, 1, D_80800530_chchuffyglow, func_80800180_chchuffyglow, func_80105834,
+ActorData D_808005B0_chchuffyglow = {MARKER_2D3_CHUFFY_GLOW, PROP_30E_CHUFFY_GLOW, ASSET_739_MODEL_CHUFFY_GLOW, 1, D_80800530_chchuffyglow, func_80800180_chchuffyglow, func_80105834,
     func_80800000_chchuffyglow, 0, 0, 0.0f, 0, 0, {{0, 5132}}, func_80800484_chchuffyglow,
     NULL, 0x98, 0, func_8080048C_chchuffyglow, actor_new, {{-32768, 2}}, NULL,
     NULL};
@@ -136,7 +136,7 @@ void chchuffyglow_entrypoint_0(s32 param_0)
     Actor *caller;
     s32 pad[2];
     caller = actorList_getFromMarker(*(Unk80132ED0 **) &param_0);
-    spawn_child_actor(0x30E, &caller)->unk3C = caller->unk0;
+    spawn_child_actor(PROP_30E_CHUFFY_GLOW, &caller)->unk3C = caller->unk0;
 }
 
 ActorData* chchuffyglow_entrypoint_1(void)

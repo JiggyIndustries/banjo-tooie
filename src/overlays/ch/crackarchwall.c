@@ -7,7 +7,7 @@ s16 D_808000F0_chcrackarchwall[32] = {
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 2330, 0
 };
 s16 D_80800130_chcrackarchwall[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0};
-ActorData D_80800144_chcrackarchwall = {172, 299, ASSET_8F9_MODEL_HFP_CRACK_ARCH_WALL, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800144_chcrackarchwall = {MARKER_0AC_DOOR, PROP_12B_CRACK_ARCH_WALL, ASSET_8F9_MODEL_HFP_CRACK_ARCH_WALL, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     11264}}, func_80800000_chcrackarchwall, NULL};
 

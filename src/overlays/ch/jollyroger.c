@@ -68,16 +68,16 @@ ActorAnimation D_80801318_chjollyroger[8] = {
     {9.0f, ASSET_156_ANIM_MERRY_MAGGIE_IDLE, 1},
     {9.0f, ASSET_156_ANIM_MERRY_MAGGIE_IDLE, 1},
 };
-ActorData D_80801358_chjollyroger = {755, 864, ASSET_6D6_MODEL_JOLLY_ROGER, 1, D_808012C8_chjollyroger, func_80800024_chjollyroger, func_80105834,
+ActorData D_80801358_chjollyroger = {MARKER_2F3_JOLLY_ROGER, PROP_360_JOLLY_ROGER, ASSET_6D6_MODEL_JOLLY_ROGER, 1, D_808012C8_chjollyroger, func_80800024_chjollyroger, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1312}}, func_80800DB8_chjollyroger, NULL,
     0x14, 0, func_808002E8_chjollyroger, actor_new, {{-32256, 9474}}, func_80800370_chjollyroger,
     NULL};
-ActorData D_808013A0_chjollyroger = {756, 865, ASSET_6D8_MODEL_MERRY_MAGGIE, 1, D_80801318_chjollyroger, func_80800930_chjollyroger, func_80800930_chjollyroger,
+ActorData D_808013A0_chjollyroger = {MARKER_2F4_MERRY_MAGGIE, PROP_361_MERRY_MAGGIE, ASSET_6D8_MODEL_MERRY_MAGGIE, 1, D_80801318_chjollyroger, func_80800930_chjollyroger, func_80800930_chjollyroger,
     actor_draw, 0, 0, 1.5f, 0, 0, {{4, 288}}, func_80800DB8_chjollyroger, NULL,
     0, 0, func_80800AEC_chjollyroger, actor_new, {{-32768, 1282}}, func_80800BA0_chjollyroger,
     NULL};
 ActorData D_808013E8_chjollyroger = {
-    412, 874, ASSET_763_MODEL_JRL_JOLLYS_ROOM_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN, 0,
+    MARKER_19C_JOLLYS_ROOM_DOOR, PROP_36A_JOLLYS_ROOM_DOOR, ASSET_763_MODEL_JRL_JOLLYS_ROOM_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN, 0,
     {{0, 0}}, NULL, func_80108ED0, 0, 0, func_8080103C_chjollyroger, actor_new, {{-32760,
     11264}}, func_808010A0_chjollyroger, NULL
 };
@@ -172,7 +172,7 @@ void func_808002E8_chjollyroger(Actor* arg0)
     } else if (flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED)) {
         func_80102424(arg0, 4);
     }
-    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0), 0x4E4, -1, 3);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0), PROP_4E4_PICKUP_DOUBLOON, -1, 3);
     _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 0), 2);
 }
 
@@ -271,7 +271,7 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
             func_80102424(arg0, flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) ? 8 : 7);
             return;
         case ASSET_1004_DIALOG_JOLLY_ROGER_RENT_ROOM_PAID:
-            event_sendToActorsOfType(0x36A, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_36A_JOLLYS_ROOM_DOOR, EVENT_07_ACTIVATE, 0);
             func_80800F3C_chjollyroger(arg0, 3, 0x10);
             return;
     }
@@ -449,7 +449,7 @@ void func_80800E6C_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
         case 3:
             _capod_entrypoint_8(1);
             JOLLYROGER_DATA(arg0)->unk10 = 2;
-            _gcdialogcamera_entrypoint_3((arg0->unk6C_9 == 0x360) ? D_808012A8_chjollyroger : D_808012B8_chjollyroger, arg0->scale);
+            _gcdialogcamera_entrypoint_3((arg0->unk6C_9 == PROP_360_JOLLY_ROGER) ? D_808012A8_chjollyroger : D_808012B8_chjollyroger, arg0->scale);
             _gcdialogcamera_entrypoint_4(arg0->position);
             _gcdialogcamera_entrypoint_5(arg0->rotation);
             _gcdialogcamera_entrypoint_8();
@@ -507,7 +507,7 @@ s32 func_808010A0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
             func_80801194_chjollyroger(arg0);
             break;
         case EVENT_40_ACTOR_KILLED:
-            actor = _subaddiefind_entrypoint_2(0x360, NULL);
+            actor = _subaddiefind_entrypoint_2(PROP_360_JOLLY_ROGER, NULL);
             ml_vec3f_copy(pos, arg0->position);
             ml_translateAngleDist(pos, arg0->rotation[1] - 90.0f, 100.0f);
             pos[1] += 25.0f;

@@ -17,16 +17,16 @@ void func_808002CC_chstatuebossbits(Actor* this);
 s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2);
 void func_8080064C_chstatuebossbits(Actor* this);
 
-ActorData D_808006F0_chstatuebossbits = {353, 1096, ASSET_664_MODEL_MT_DART, 1, NULL, func_80800038_chstatuebossbits, func_80105834, actor_draw,
+ActorData D_808006F0_chstatuebossbits = {MARKER_161_DART, PROP_448_TARGITZAN_DART, ASSET_664_MODEL_MT_DART, 1, NULL, func_80800038_chstatuebossbits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800030_chstatuebossbits,
     actor_new, {{-32704, 0}}, func_80800224_chstatuebossbits, NULL};
-ActorData D_80800738_chstatuebossbits = {674, 1097, ASSET_7C2_MODEL_TARGITZAN_DART_BARRIER, 2, NULL, func_80800360_chstatuebossbits, func_80105834, func_8080040C_chstatuebossbits,
+ActorData D_80800738_chstatuebossbits = {MARKER_2A2_TARGITZAN_DART_BARRIER, PROP_449_TARGITZAN_DART_BARRIER, ASSET_7C2_MODEL_TARGITZAN_DART_BARRIER, 2, NULL, func_80800360_chstatuebossbits, func_80105834, func_8080040C_chstatuebossbits,
     0, 0, 0.0f, FLAG_36F_MT_TARGITZAN_DEFEATED, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_808002CC_chstatuebossbits,
     actor_new, {{-32760, 3074}}, func_808004D8_chstatuebossbits, NULL};
-ActorData D_80800780_chstatuebossbits = {172, 1104, ASSET_83F_MODEL_MT_TARGITZAN_TEMPLE_BOSS_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800780_chstatuebossbits = {MARKER_0AC_DOOR, PROP_450_MT_TARGITZAN_TEMPLE_BOSS_DOOR, ASSET_83F_MODEL_MT_TARGITZAN_TEMPLE_BOSS_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, FLAG_36F_MT_TARGITZAN_DEFEATED, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080064C_chstatuebossbits,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_808007C8_chstatuebossbits = {344, 1103, ASSET_7C3_MODEL_TARGITZAN_COLLISION, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+ActorData D_808007C8_chstatuebossbits = {MARKER_158_GENERIC, PROP_44F_TARGITZAN_COLLISION, ASSET_7C3_MODEL_TARGITZAN_COLLISION, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 3072}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 3074}}, NULL,
     NULL};
 s16 D_80800810_chstatuebossbits[30] = {
@@ -79,7 +79,7 @@ void func_80800038_chstatuebossbits(Actor* this)
                 if (this->unk3C != NULL)
                 {
                     other = actorList_getFromMarker(this->unk3C);
-                    if (other->unk6C_9 == 0x449)
+                    if (other->unk6C_9 == PROP_449_TARGITZAN_DART_BARRIER)
                     {
                         event_sendToActor(other, EVENT_40_ACTOR_KILLED, (s32)this->unk0);
                         if (other->unk54s >= 3)

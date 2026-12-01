@@ -23,7 +23,7 @@ s16 D_80800918_chtorpedo[28] = {
     -40, 40, 40, 40, 282, 0, 0
 };
 s32 D_80800950_chtorpedo[3] = {0xFF, 0xC0, 0x40};
-ActorData D_8080095C_chtorpedo = {634, 360, ASSET_627_MODEL_SUBMARINE_TORPEDO, 1, NULL, func_808003DC_chtorpedo, func_80105834, actor_draw,
+ActorData D_8080095C_chtorpedo = {MARKER_27A_TORPEDO, PROP_168_TORPEDO, ASSET_627_MODEL_SUBMARINE_TORPEDO, 1, NULL, func_808003DC_chtorpedo, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800394_chtorpedo, func_80108ED0, 0x34, 0,
     NULL, actor_new, {{0, 0}}, func_80800720_chtorpedo, NULL};
 
@@ -162,7 +162,7 @@ Unk80132ED0 *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation,
         ml_vec3f_set_length(dir, 1.0f);
         ml_vec3f_add(spawn_pos, dir);
     }
-    torpedo = actor_spawnWithYaw_f32(0x168, spawn_pos, 0);
+    torpedo = actor_spawnWithYaw_f32(PROP_168_TORPEDO, spawn_pos, 0);
     local = actor_getAdditionalMem(torpedo, 0);
     if (1) {
     }
@@ -179,7 +179,7 @@ Unk80132ED0 *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation,
     _sumissilehome_entrypoint_0(torpedo, &local->missile);
     _sumissilehome_entrypoint_3(torpedo, &local->missile, argument);
     if (map_getCurrent() == MAP_181_JRL_SEA_BOTTOM_CAVERN)
-        _sumissilehome_entrypoint_1(torpedo, &local->missile, 0x1C7);
+        _sumissilehome_entrypoint_1(torpedo, &local->missile, MARKER_1C7_MINI_SUB_CHALLENGE_SHRAPNEL);
     else if (func_800EA068(0x20))
         _sumissilehome_entrypoint_4(torpedo, &local->missile, 1);
     _sumissilehome_entrypoint_2(torpedo, &local->missile, 4000.0f);

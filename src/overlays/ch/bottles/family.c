@@ -43,15 +43,15 @@ ActorAnimation D_80800D80_chbottlesfamily[6] = {
     {6.6f, ASSET_4B1_ANIM_SPECCY_IDLE, 0},
 };
 ActorAnimation D_80800DB0_chbottlesfamily[6] = {{0.0f, 0, 0}, {6.6f, ASSET_4B7_ANIM_GOGGLES_IDLE, 0}, {6.6f, ASSET_4B7_ANIM_GOGGLES_IDLE, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {6.6f, ASSET_4B7_ANIM_GOGGLES_IDLE, 0}};
-ActorData D_80800DE0_chbottlesfamily = {344, 1083, ASSET_90B_MODEL_MRS_BOTTLES, 1, D_80800D50_chbottlesfamily, func_80800080_chbottlesfamily,
+ActorData D_80800DE0_chbottlesfamily = {MARKER_158_GENERIC, PROP_43B_MRS_BOTTLES, ASSET_90B_MODEL_MRS_BOTTLES, 1, D_80800D50_chbottlesfamily, func_80800080_chbottlesfamily,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800024_chbottlesfamily, actor_new, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
-ActorData D_80800E28_chbottlesfamily = {344, 1084, ASSET_919_MODEL_SPECCY, 1, D_80800D80_chbottlesfamily, func_808001B0_chbottlesfamily,
+ActorData D_80800E28_chbottlesfamily = {MARKER_158_GENERIC, PROP_43C_SPECCY, ASSET_919_MODEL_SPECCY, 1, D_80800D80_chbottlesfamily, func_808001B0_chbottlesfamily,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{4, 289}}, func_8080086C_chbottlesfamily,
     NULL, 0x10, 0, func_80800124_chbottlesfamily, actor_new, {{-32768, 1042}},
     func_8080046C_chbottlesfamily, NULL};
-ActorData D_80800E70_chbottlesfamily = {344, 1085, ASSET_91A_MODEL_GOGGLES, 1, D_80800DB0_chbottlesfamily, func_80800630_chbottlesfamily,
+ActorData D_80800E70_chbottlesfamily = {MARKER_158_GENERIC, PROP_43D_GOGGLES, ASSET_91A_MODEL_GOGGLES, 1, D_80800DB0_chbottlesfamily, func_80800630_chbottlesfamily,
     func_80105834, actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_8080086C_chbottlesfamily,
     NULL, 0, 0, func_80800600_chbottlesfamily, actor_new, {{-32768, 1026}}, func_80800720_chbottlesfamily,
     NULL};
@@ -302,7 +302,7 @@ void func_8080088C_chbottlesfamily(Actor* arg0, s32 arg1, s32 arg2)
 		}
 		break;
 	}
-	if (arg0->unk6C_9 == 0x43C)
+	if (arg0->unk6C_9 == PROP_43C_SPECCY)
 	{
 		if (rand_percentChance(0.5f) != 0)
 		{
@@ -337,10 +337,10 @@ s32 func_808009F0_chbottlesfamily(Actor* arg0, subaddiedialog_UnkStruct0 *arg1)
 s32 func_80800A44_chbottlesfamily(Actor* arg0)
 {
     switch (arg0->unk6C_9) {
-        case 0x43C:
+        case PROP_43C_SPECCY:
             return 0xB0;
 
-        case 0x43D:
+        case PROP_43D_GOGGLES:
             return 0xB1;
     }
     return 0xAF;
@@ -351,18 +351,18 @@ void func_80800A84_chbottlesfamily(Actor* arg0)
     f32 position[3];
 
     switch (arg0->unk6C_9) {
-        case 0x43D:
+        case PROP_43D_GOGGLES:
             _gcdialogcamera_entrypoint_3(D_80800F88_chbottlesfamily, arg0->scale);
             _gcdialogcamera_entrypoint_5(arg0->rotation);
             break;
 
-        case 0x43C:
+        case PROP_43C_SPECCY:
             ml_vec3f_assign_value(position, 0.0f, func_8010CD28(arg0), 0.0f);
             _gcdialogcamera_entrypoint_3(D_80800F98_chbottlesfamily, arg0->scale);
             _gcdialogcamera_entrypoint_5(position);
             break;
 
-        case 0x43B:
+        case PROP_43B_MRS_BOTTLES:
             _gcdialogcamera_entrypoint_3(D_80800FA8_chbottlesfamily, arg0->scale * 3.0f);
             _gcdialogcamera_entrypoint_5(arg0->rotation);
             break;

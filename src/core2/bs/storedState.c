@@ -165,7 +165,7 @@ void func_8009EADC(s32 arg0) {
     D_80127068.unk18 = arg0;
 }
 
-void func_8009EAE8(s32 arg0) {
+void func_8009EAE8(PropId arg0) {
     D_80127068.unk14 = arg0;
 }
 

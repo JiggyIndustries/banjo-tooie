@@ -11,7 +11,7 @@ void func_80800000_chscreenadjust(Actor* arg0);
 void func_8080037C_chscreenadjust(Actor* arg0, GraphicsBuffers* gfx);
 s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800430_chscreenadjust = {344, 488, 0xFFFF, 1, NULL, func_80800000_chscreenadjust, func_80102EC0, func_8080037C_chscreenadjust,
+ActorData D_80800430_chscreenadjust = {MARKER_158_GENERIC, PROP_1E8_SCREEN_ADJUST, 0xFFFF, 1, NULL, func_80800000_chscreenadjust, func_80102EC0, func_8080037C_chscreenadjust,
     0, 0, 0.0f, 0, 0, {{64, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     8194}}, func_8080016C_chscreenadjust, NULL};
 

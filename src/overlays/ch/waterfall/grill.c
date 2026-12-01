@@ -10,7 +10,7 @@ void chwaterfallgrill_update(Actor* arg0);
 void func_8080008C_chwaterfallgrill(Actor* arg0);
 s32 chwaterfallgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chwaterfallgrill = {172, 283, ASSET_681_MODEL_GGM_WATERFALL_CAVERN_GATE, 1, NULL, chwaterfallgrill_update, func_80105834, actor_draw,
+ActorData D_80800330_chwaterfallgrill = {MARKER_0AC_DOOR, PROP_11B_WATERFALL_GRILL, ASSET_681_MODEL_GGM_WATERFALL_CAVERN_GATE, 1, NULL, chwaterfallgrill_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080008C_chwaterfallgrill,
     actor_new, {{-32760, 9218}}, chwaterfallgrill_eventHandler, NULL};
 
@@ -81,7 +81,7 @@ s32 chwaterfallgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 void chwaterfallgrill_entrypoint_0(s32 arg0, Unk80132ED0 *arg1)
 {
     if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
-        event_sendToActorsOfType(0x11B, EVENT_08_DEACTIVATE, 0);
+        event_sendToActorsOfType(PROP_11B_WATERFALL_GRILL, EVENT_08_DEACTIVATE, 0);
     } else {
         flag_setValueFalse(FLAG3_9F2_GGM_WATERFALL_CAVERN_GATE_DOOR_OPEN);
     }

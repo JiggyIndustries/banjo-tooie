@@ -49,7 +49,7 @@ ActorAnimation D_80800F50_chnewshovel[10] = {
 };
 Unk80107388Entry D_80800FA0_chnewshovel[5] = {{1, 0}, {7, 0}, {7, 0}, {8, 0}, {9, 0}};
 ActorData D_80800FB4_chnewshovel = {
-    10, 282, ASSET_66F_MODEL_GGM_SHOVEL, 1, D_80800F50_chnewshovel, func_8080004C_chnewshovel, func_80102EC0,
+    MARKER_00A_NEW_SHOVEL, PROP_11A_NEW_SHOVEL, ASSET_66F_MODEL_GGM_SHOVEL, 1, D_80800F50_chnewshovel, func_8080004C_chnewshovel, func_80102EC0,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 0.6f, 0, 0, {{17157, 801}}, func_80800310_chnewshovel, func_80108ED0,
     20, 0, func_8080000C_chnewshovel, actor_new, {{-32736, 5149}}, func_80800330_chnewshovel,
     D_80800FA0_chnewshovel

@@ -25,7 +25,7 @@ void func_8080000C_chconga(Actor* arg0);
 s32 func_808002A0_chconga(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800670_chconga[6] = {{0.0f, 0, 0}, {6.7f, ASSET_FE_ANIM_CONGA_IDLE, 0}, {6.7f, ASSET_FE_ANIM_CONGA_IDLE, 0}, {6.7f, ASSET_FE_ANIM_CONGA_IDLE, 0}, {0.8f, ASSET_3ED_ANIM_CONGA_LEAVE, 0}, {6.7f, ASSET_FE_ANIM_CONGA_IDLE, 0}};
-ActorData D_808006A0_chconga = {437, 819, ASSET_693_MODEL_BIG_TOP_CONGA, 1, D_80800670_chconga, func_80800118_chconga, func_80800118_chconga,
+ActorData D_808006A0_chconga = {MARKER_1B5_CONGA, PROP_333_CONGA, ASSET_693_MODEL_BIG_TOP_CONGA, 1, D_80800670_chconga, func_80800118_chconga, func_80800118_chconga,
     actor_draw, 0, 0, 3.0f, 0, 0, {{4, 288}}, func_80800280_chconga, NULL, 0x14,
     0, func_8080000C_chconga, actor_new, {{-32768, 1042}}, func_808002A0_chconga,
     NULL};
@@ -59,7 +59,7 @@ void func_8080000C_chconga(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0), 0x4E2, -1, 3);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 0), PROP_4E2_PICKUP_BIG_TOP_TICKET, -1, 3);
     _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 0), 4);
 }
 
@@ -88,7 +88,7 @@ void func_80800118_chconga(Actor* arg0)
                 func_80102424(arg0, 2);
                 _subaddiedialog_entrypoint_11(arg0->unk0, CONGA_DATA(arg0)->textId, 0xE, arg0->position, 0x52);
                 if (ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM) && ability_getValue(ABILITY_2D_EGGS_GRENADE)) {
-                    event_sendToActorsOfType(0x46E, EVENT_07_ACTIVATE, 0);
+                    event_sendToActorsOfType(PROP_46E_MR_PATCH_DOOR, EVENT_07_ACTIVATE, 0);
                 }
             }
             break;
@@ -153,7 +153,7 @@ void func_80800374_chconga(Actor* arg0, s32 arg1, s32 arg2)
         case ASSET_1101_DIALOG_CONGA_BIG_TOP_ENTRY:
             func_80102424(arg0, 4);
             func_80105A9C(arg0, 400.0f);
-            event_sendToActorsOfType(0x13C, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_13C_MR_PATCH, EVENT_0A_TRIGGER, 0);
             break;
 
         default:
@@ -205,7 +205,7 @@ void func_80800538_chconga(Actor* arg0)
         }
     }
     if (_subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808006F8_chconga) == 0x1101) {
-        event_sendToActorsOfType(0x46E, EVENT_07_ACTIVATE, 0);
+        event_sendToActorsOfType(PROP_46E_MR_PATCH_DOOR, EVENT_07_ACTIVATE, 0);
     }
 }
 

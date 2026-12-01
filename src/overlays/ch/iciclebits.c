@@ -6,7 +6,7 @@ void func_808000D0_chiciclebits(Actor* arg0);
 void func_8080000C_chiciclebits(Actor* arg0);
 s32 func_80800240_chiciclebits(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808003A0_chiciclebits = {175, 1052, ASSET_7B1_MODEL_HFP_ICICLE_GROTTO_CEILING_ICICLE_1, 1, NULL, func_808000D0_chiciclebits, func_80105834, actor_draw,
+ActorData D_808003A0_chiciclebits = {MARKER_0AF_ICICLE_BITS, PROP_41C_ICICLE_BITS, ASSET_7B1_MODEL_HFP_ICICLE_GROTTO_CEILING_ICICLE_1, 1, NULL, func_808000D0_chiciclebits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chiciclebits,
     actor_new, {{-32768, 3072}}, func_80800240_chiciclebits, NULL};
 IcicleBitsInfo D_808003E8_chiciclebits[7] = {{{53, 20, -18}, FLAG_1ED_HFP_ICICLE_GROTTO_CEILING_ICICLE_1_FALLEN, ASSET_7B1_MODEL_HFP_ICICLE_GROTTO_CEILING_ICICLE_1}, {{53, 21, -14}, FLAG_1EE_HFP_ICICLE_GROTTO_CEILING_ICICLE_2_FALLEN, ASSET_7B2_MODEL_HFP_ICICLE_GROTTO_CEILING_ICICLE_2}, {{53, 22, -9}, FLAG_1EF_HFP_ICICLE_GROTTO_CEILING_ICICLE_3_FALLEN,
@@ -87,7 +87,7 @@ s32 func_80800240_chiciclebits(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            podless = !event_sendToActorsOfType(0x41C, EVENT_43_ICICLE_ALREADY_BROKEN, 0);
+            podless = !event_sendToActorsOfType(PROP_41C_ICICLE_BITS, EVENT_43_ICICLE_ALREADY_BROKEN, 0);
             _subaddieaudioquick_entrypoint_2(arg0, NULL, D_808004B8_chiciclebits);
             _subaddieaudioquick_entrypoint_2(arg0, NULL, D_808004C8_chiciclebits);
             actor_disableCollision(arg0);

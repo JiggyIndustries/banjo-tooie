@@ -106,7 +106,7 @@ s16 D_80801518_chfactorytoxiccloud[34] = {
 };
 f32 D_8080155C_chfactorytoxiccloud[3] = {0.0f, 100.0f, 0.0f};
 ActorData D_80801568_chfactorytoxiccloud = {
-    278, 1023, ASSET_709_MODEL_GI_TOXIC_CLOUD, 2, D_8080144C_chfactorytoxiccloud, chfactorytoxiccloud_update,
+    MARKER_116_GI_TOXIC_CLOUD, PROP_3FF_GI_TOXIC_CLOUD, ASSET_709_MODEL_GI_TOXIC_CLOUD, 2, D_8080144C_chfactorytoxiccloud, chfactorytoxiccloud_update,
     func_80105834, func_80800C7C_chfactorytoxiccloud, 0xFA0, 0, 0.0f, 0, 0, {{162, 609}}, NULL,
     func_80108ED0, 324, 0, func_80800000_chfactorytoxiccloud, actor_new, {{-32736, 21517}},
     chfactorytoxiccloud_eventHandler, D_80801420_chfactorytoxiccloud
@@ -573,7 +573,7 @@ s32 func_808012C4_chfactorytoxiccloud(Actor *actor)
     f32 own_dist;
     f32 player_pos[3];
 
-    count = _subaddiefind_entrypoint_4(0x3FF, clouds, 10);
+    count = _subaddiefind_entrypoint_4(PROP_3FF_GI_TOXIC_CLOUD, clouds, 10);
     if (count >= 2) {
         is_nearest = 1;
         character_getCoords(character_getActiveIndex(), player_pos);

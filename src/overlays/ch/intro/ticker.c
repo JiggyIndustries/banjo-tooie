@@ -79,7 +79,7 @@ IntroTickerLink sIntroTickerLinks[28] = {
     {MAP_196_CS_GRUNTY_HEAD_PLAYING, -5},
     {MAP_18B_CS_STARTUP_INTRO, -1},
 };
-ActorData D_80800934_chintroticker = {709, 884, 0, 1, NULL, chIntroTicker_update, func_80105834, func_8010A730,
+ActorData D_80800934_chintroticker = {MARKER_2C5_INTRO_TICKER, PROP_374_INTRO_TICKER, 0, 1, NULL, chIntroTicker_update, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, func_808003BC_chintroticker, NULL, 0, 0, chIntroTicker_init,
     actor_new, {{-32768, 514}}, NULL, NULL};
 

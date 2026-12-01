@@ -31,18 +31,18 @@ subaddiedialog_UnkStruct1 D_80800BC0_chburgerstand[5] = {{1, ASSET_10AA_DIALOG_B
 ActorAnimation D_80800BE8_chburgerstand[5] = {{0.0f, 0, 0}, {18.5f, ASSET_DC_ANIM_BIG_AL_IDLE, 1}, {18.5f, ASSET_DC_ANIM_BIG_AL_IDLE, 1}, {1.75f, ASSET_DD_ANIM_BIG_AL_SERVE, 2}, {18.5f, ASSET_DC_ANIM_BIG_AL_IDLE, 1}};
 ActorAnimation D_80800C10_chburgerstand[3] = {{0.0f, 0, 0}, {1.75f, ASSET_D9_ANIM_BURGER_SERVE, 68}, {1.75f, ASSET_D9_ANIM_BURGER_SERVE, 2}};
 ActorData D_80800C28_chburgerstand = {
-    439, 811, ASSET_6AE_MODEL_BIG_AL, 1, D_80800BE8_chburgerstand, func_808000C4_chburgerstand, func_80105834,
+    MARKER_1B7_BIG_AL, PROP_32B_BIG_AL, ASSET_6AE_MODEL_BIG_AL, 1, D_80800BE8_chburgerstand, func_808000C4_chburgerstand, func_80105834,
     actor_draw, 0x7D0, 0, 0.0f, 0, 0, {{16384, 352}}, func_80800284_chburgerstand, NULL, 0, 0,
     func_80800030_chburgerstand, actor_new, {{-0x8000, 25618}}, func_808002A4_chburgerstand,
     NULL
 };
-ActorData D_80800C70_chburgerstand = {440, 812, ASSET_6AF_MODEL_BURGER_1, 1, D_80800C10_chburgerstand, func_80102EC0, func_80105834, actor_draw,
+ActorData D_80800C70_chburgerstand = {MARKER_1B8_BURGER, PROP_32C_BURGER, ASSET_6AF_MODEL_BURGER_1, 1, D_80800C10_chburgerstand, func_80102EC0, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808009C4_chburgerstand, actor_new,
     {{-32752, 10258}}, NULL, NULL};
-ActorData D_80800CB8_chburgerstand = {172, 815, ASSET_774_MODEL_ALS_BURGERS_TOP, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800CB8_chburgerstand = {MARKER_0AC_DOOR, PROP_32F_ALS_BURGERS_TOP, ASSET_774_MODEL_ALS_BURGERS_TOP, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808009CC_chburgerstand,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800D00_chburgerstand = {835, 816, ASSET_760_MODEL_ALS_BURGERS_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800D00_chburgerstand = {MARKER_343_SWITCH, PROP_330_ALS_BURGERS_SWITCH, ASSET_760_MODEL_ALS_BURGERS_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800A8C_chburgerstand,
     actor_new, {{-32768, 11282}}, func_80800AB8_chburgerstand, NULL};
 s16 D_80800D48_chburgerstand[4] = {19, 1023, 0, 0};
@@ -86,7 +86,7 @@ void func_80800030_chburgerstand(Actor* arg0)
         arg0->unk64_16 = flag_getValue(FLAG_09F_WW_BURGER_STAND_OPEN);
     }
     func_80103110(arg0, arg0->unk64_16);
-    other = _subaddiefind_entrypoint_2(0x32F, 0);
+    other = _subaddiefind_entrypoint_2(PROP_32F_ALS_BURGERS_TOP, 0);
     if (other) {
         ml_vec3f_copy(BURGER_DATA(arg0)->unk0, other->position);
         BURGER_DATA(arg0)->unk0[1] = arg0->position[1];
@@ -303,7 +303,7 @@ void func_80800940_chburgerstand(Actor* arg0)
     Actor* other;
     s32 color[3];
 
-    other = spawn_child_actor(0x32C, &arg0);
+    other = spawn_child_actor(PROP_32C_BURGER, &arg0);
     func_80102FDC(other, arg0->scale);
     _subaddiefade_entrypoint_9(arg0, color);
     _subaddiefade_entrypoint_11(other, color);
@@ -345,8 +345,8 @@ s32 func_80800AB8_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_07_ACTIVATE:
-            event_sendToActorsOfType(0x32F, EVENT_07_ACTIVATE, 0);
-            event_sendToActorsOfType(0x32B, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_32F_ALS_BURGERS_TOP, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_32B_BIG_AL, EVENT_0A_TRIGGER, 0);
             break;
 
         default:

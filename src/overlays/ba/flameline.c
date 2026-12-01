@@ -134,6 +134,6 @@ void baflameline_entrypoint_7(PlayerState* self)
     for (i = 0; i < 3; i++)
     {
         ml_vec3f_interpolate(sp68, self->flameline->unk0, sp74, (i + 0.5f) / 3.0f);
-        func_8008EEC4(self, sp68, 45.0f, 0x26D);
+        func_8008EEC4(self, sp68, 45.0f, MARKER_26D_FIRE_EGG);
     }
 }

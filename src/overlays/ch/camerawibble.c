@@ -12,7 +12,7 @@ void func_8080006C_chcamerawibble(Actor* arg0);
 void func_8080004C_chcamerawibble(Actor* arg0);
 void func_8080000C_chcamerawibble(Actor* arg0);
 
-ActorData D_808000E0_chcamerawibble = {344, 328, 0, 1, NULL, func_8080004C_chcamerawibble, func_80105834, func_8010A730,
+ActorData D_808000E0_chcamerawibble = {MARKER_158_GENERIC, PROP_148_CAMERA_WIBBLE, 0, 1, NULL, func_8080004C_chcamerawibble, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chcamerawibble, actor_new,
     {{-32768, 1538}}, NULL, NULL};
 

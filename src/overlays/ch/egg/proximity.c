@@ -54,7 +54,7 @@ void cheggproximity_update(Actor *actor);
 void func_80800164_cheggproximity(Actor *actor, GraphicsBuffers *gfx);
 s32 cheggproximity_eventHandler(Actor *actor, s32 msg, s32 param_2);
 
-ActorData D_80800CE0_cheggproximity = {365, 352, ASSET_9C5_SPRITE_PROXIMITY_EGG, 1, NULL, cheggproximity_update, func_80105834, func_80800164_cheggproximity,
+ActorData D_80800CE0_cheggproximity = {MARKER_16D_PROXIMITY_EGG, PROP_160_PROXIMITY_EGG, ASSET_9C5_SPRITE_PROXIMITY_EGG, 1, NULL, cheggproximity_update, func_80105834, func_80800164_cheggproximity,
     0, 0, 1.0f, 0, 0, {{0, 4}}, _suegg_entrypoint_2, func_80108ED0, 0x4C, 0xAC, _suegg_entrypoint_5,
     actor_new, {{-32768, 16}}, cheggproximity_eventHandler, NULL};
 s16 D_80800D28_cheggproximity[12] = {19, 1630, 22, 14000, 1, 300, 2000, 0, 0, 0, 0, 0};
@@ -67,7 +67,7 @@ Actor *cheggproximity_entrypoint_1(f32 *param_0, f32 *param_1, f32 *velocity, s3
 {
     Actor *egg;
     _sueggmove_entrypoint_10(param_0, param_1);
-    egg = _suegg_entrypoint_11(0x160, param_1, param_3);
+    egg = _suegg_entrypoint_11(PROP_160_PROXIMITY_EGG, param_1, param_3);
     egg->scale = 0.25f;
     egg->rotation[1] = ml_atan2_deg(velocity[0], velocity[2]);
     _sueggmove_entrypoint_5(egg, 0);
@@ -179,7 +179,7 @@ void cheggproximity_update(Actor *actor)
     if (base->hit && !base->unk39_6) {
         prox = actor_getAdditionalMem(actor, 1);
         if (prox->unkA8)
-            event_sendToActorsOfType(0x2C4, EVENT_74_PROXIMITY_EGG_REMOVED, (s32) actor->unk0);
+            event_sendToActorsOfType(PROP_2C4_FPS_GAME, EVENT_74_PROXIMITY_EGG_REMOVED, (s32) actor->unk0);
         if (actor->unk70_10 == 6)
             _chbaddiesetup_entrypoint_1((void (*)()) _cheggproximity_entrypoint_2, (s32) actor->unk0);
         else
@@ -281,7 +281,7 @@ void func_80800718_cheggproximity(Actor *actor, s32 new_state)
             prox->unkA8 =1;
             _suegg_entrypoint_23(actor);
             base->timer = 1.0f;
-            event_sendToActorsOfType(0x2C4, EVENT_73_PROXIMITY_EGG_PLACED, (s32) actor->unk0);
+            event_sendToActorsOfType(PROP_2C4_FPS_GAME, EVENT_73_PROXIMITY_EGG_PLACED, (s32) actor->unk0);
             break;
         case 4:
             base->timer = 3.5f;
@@ -392,7 +392,7 @@ s32 func_80800BF4_cheggproximity(Actor *actor)
     player = prox->best;
     if (player >= 0 && prox->state[player] == 2) {
         if (((EggProximityMem2 *) actor_getAdditionalMem(actor, 1))->unkA8) {
-            event_sendToActorsOfType(0x2C4, EVENT_74_PROXIMITY_EGG_REMOVED, (s32) actor->unk0);
+            event_sendToActorsOfType(PROP_2C4_FPS_GAME, EVENT_74_PROXIMITY_EGG_REMOVED, (s32) actor->unk0);
         }
         func_800F7664(player, ITEM_45_PROXIMITY_EGGS, 1);
         _sueggmisc_entrypoint_2(actor->position, 6);

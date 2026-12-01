@@ -16,7 +16,7 @@ void changlerbossflare_update(Actor* arg0);
 void func_8080000C_changlerbossflare(Actor* arg0);
 s32 changlerbossflare_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800480_changlerbossflare = {680, 1119, ASSET_7FB_MODEL_FLARE, 1, NULL, changlerbossflare_update, func_80105834, actor_draw,
+ActorData D_80800480_changlerbossflare = {MARKER_2A8_LORD_WOO_FAK_FAK_FLARE, PROP_45F_LORD_WOO_FAK_FAK_FLARE, ASSET_7FB_MODEL_FLARE, 1, NULL, changlerbossflare_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossflare,
     actor_new, {{0, 0}}, changlerbossflare_eventHandler, NULL};
 s16 D_808004C8_changlerbossflare[10] = {19, 1504, 27, 24, 2, 13, 320, 345, 0, 0};

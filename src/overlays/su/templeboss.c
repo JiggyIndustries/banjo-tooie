@@ -33,9 +33,9 @@ void sutempleboss_entrypoint_0(Prop* arg0, s32* map, s32* exit)
             break;
         case MAP_178_MT_INSIDE_TARGITZAN_TEMPLE:
             ml_vec3s_to_vec3f(pos, arg0->position);
-            ml_vec3s_to_vec3f(other, _gccubesearch_entrypoint_15(1, 0, pos)->position);
+            ml_vec3s_to_vec3f(other, _gccubesearch_entrypoint_15(PROP_001_EXIT_1, 0, pos)->position);
             dist = ml_vec3f_distance_sq(pos, other);
-            ml_vec3s_to_vec3f(other, _gccubesearch_entrypoint_15(2, 0, pos)->position);
+            ml_vec3s_to_vec3f(other, _gccubesearch_entrypoint_15(PROP_002_EXIT_2, 0, pos)->position);
             side = (dist < ml_vec3f_distance_sq(pos, other)) ? 0 : 1;
             if (collectable_isCollected(JIGGY_2_MT_TARGITZAN_SLIGHTLY_SACRED_CHAMBER, TYPE_1_JIGGY)) {
                 if (flag_getValue(FLAG3_9D2_UNKNOWN)) {

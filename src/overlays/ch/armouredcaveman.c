@@ -24,7 +24,7 @@ ActorAnimation D_80800AE0_charmouredcaveman[8] = {
     {1.5f, ASSET_433_ANIM_ROCKNUT_DIE, 132},
     {3.2f, ASSET_431_ANIM_ROCKNUT_OW, 1},
 };
-ActorData D_80800B20_charmouredcaveman = {787, 939, ASSET_8FF_MODEL_ROCKNUT, 1, D_80800AE0_charmouredcaveman, func_808000EC_charmouredcaveman,
+ActorData D_80800B20_charmouredcaveman = {MARKER_313_ARMORED_CAVEMAN, PROP_3AB_ARMORED_CAVEMAN, ASSET_8FF_MODEL_ROCKNUT, 1, D_80800AE0_charmouredcaveman, func_808000EC_charmouredcaveman,
     func_80105834, actor_draw, 0x5DC, 0, 2.4f, 0, 0, {{16512, 292}}, NULL, func_80108ED0,
     0, 0, func_8080000C_charmouredcaveman, actor_new, {{-31728, 17424}}, func_80800370_charmouredcaveman,
     NULL};
@@ -147,7 +147,7 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
             other = *(Unk80132ED0**)&arg2;
-            if (other->unk24_22 == 0x270 && !_sueggmisc_entrypoint_0(other) && arg0->unk0->unk18_17 == 1) {
+            if (other->unk24_22 == MARKER_270_CLOCKWORK_EGG && !_sueggmisc_entrypoint_0(other) && arg0->unk0->unk18_17 == 1) {
                 func_800EC398(other, otherPos);
                 if (func_800F2094(func_800F1DF4(arg0->position, otherPos), arg0->rotation[1]) > 100.0f) {
                     func_80109600(arg0, other);

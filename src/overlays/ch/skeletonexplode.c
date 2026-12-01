@@ -37,7 +37,7 @@ s16 D_808010D8_chskeletonexplode[12] = {19, 1114, 13, 230, 256, 22, 8000, 1, 150
 s16 D_808010F0_chskeletonexplode[12] = {19, 1035, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
 s16 D_80801108_chskeletonexplode[12] = {19, 1055, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
 s16 D_80801120_chskeletonexplode[12] = {19, 1184, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
-ActorData D_80801138_chskeletonexplode = {708, 772, 0xFFFF, 1, NULL, func_808001BC_chskeletonexplode, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80801138_chskeletonexplode = {MARKER_2C4_SKELETON_EXPLODE, PROP_304_SKELETON_EXPLODE, 0xFFFF, 1, NULL, func_808001BC_chskeletonexplode, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{128, 1060}}, func_80800034_chskeletonexplode, NULL, 0, 0xF8,
     func_80800000_chskeletonexplode, actor_new, {{-32640, 2}}, func_8080100C_chskeletonexplode,
     NULL};
@@ -285,7 +285,7 @@ void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32
     pos[1] = y;
     pos[2] = z;
     other = actorList_getFromMarker(marker);
-    actor = spawn_child_actor(0x304, &other);
+    actor = spawn_child_actor(PROP_304_SKELETON_EXPLODE, &other);
     other = actorList_getFromMarker(marker);
     mem = actor_getAdditionalMem(actor, 1);
     func_808004DC_chskeletonexplode(actor, other, arg4, arg5);

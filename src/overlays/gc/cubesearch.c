@@ -2,22 +2,22 @@
 
 s32 gccubesearch_entrypoint_7(s32 *ids, Prop **out, s32 max);
 s32 gccubesearch_entrypoint_8(s32 *ids, Prop **out, s32 max, f32 *pos);
-Prop *gccubesearch_entrypoint_14(s32 id, s32 *pos);
+Prop *gccubesearch_entrypoint_14(PropId id, s32 *pos);
 
 Prop *gccubesearch_entrypoint_4(s32 *id, f32 *pos, s32 nearby);
 s32 func_80800160_gccubesearch(s32 arg0, s32 arg1, s32 arg2);
 Prop *gccubesearch_entrypoint_0(PropId id, Actor *pos);
 Prop *gccubesearch_entrypoint_1(PropId id, f32 pos[3]);
-int gccubesearch_entrypoint_2(s32 id, s32 *out);
-s32 gccubesearch_entrypoint_3(s32 id, f32 out[3]);
+int gccubesearch_entrypoint_2(PropId id, s32 *out);
+s32 gccubesearch_entrypoint_3(PropId id, f32 out[3]);
 Prop * gccubesearch_entrypoint_5(s32 *id, f32 *pos);
 int gccubesearch_entrypoint_9(PropId id, Prop **out, s32 max);
 int gccubesearch_entrypoint_10(PropId id, u32 limit);
-s32 gccubesearch_entrypoint_11(s32 id, f32 (*out)[3], s32 max);
-s32 func_80800590_gccubesearch(f32 *out, s32 id, f32 *ref, f32 (*dist_fn)(f32 *, f32 *));
-s32 gccubesearch_entrypoint_12(f32 *out, s32 id, f32 *ref);
-int gccubesearch_entrypoint_13(f32 *out, s32 id, f32 *ref);
-Prop *gccubesearch_entrypoint_15(s32 id, s32 unk_0, f32 *pos);
+s32 gccubesearch_entrypoint_11(PropId id, f32 (*out)[3], s32 max);
+s32 func_80800590_gccubesearch(f32 *out, PropId id, f32 *ref, f32 (*dist_fn)(f32 *, f32 *));
+s32 gccubesearch_entrypoint_12(f32 *out, PropId id, f32 *ref);
+int gccubesearch_entrypoint_13(f32 *out, PropId id, f32 *ref);
+Prop *gccubesearch_entrypoint_15(PropId id, s32 unk_0, f32 *pos);
 s32 gccubesearch_entrypoint_16(s32 *param_0, Cube **param_1, Prop **param_2, s32 param_3, s32 param_4);
 Prop *gccubesearch_entrypoint_17(s32 key, Cube **out_cube);
 s32 gccubesearch_entrypoint_18(s32 next, s32 *pos, s32 *param_2, s32 *flag, s32 *cell, s32 *index, Prop **prop);
@@ -48,7 +48,7 @@ Prop *gccubesearch_entrypoint_1(PropId id, f32 pos[3])
 }
 
 // Finds the first prop with this id anywhere and copies its position (as s32) to out.
-int gccubesearch_entrypoint_2(s32 id, s32 *out)
+int gccubesearch_entrypoint_2(PropId id, s32 *out)
 {
     Prop *prop;
     if ((prop = gccubesearch_entrypoint_14(id, NULL)) != NULL) {
@@ -60,7 +60,7 @@ int gccubesearch_entrypoint_2(s32 id, s32 *out)
     return 0;
 }
 
-s32 gccubesearch_entrypoint_3(s32 id, f32 out[3])
+s32 gccubesearch_entrypoint_3(PropId id, f32 out[3])
 {
     s32 pos[3];
 
@@ -182,7 +182,7 @@ int gccubesearch_entrypoint_10(PropId id, u32 limit)
     return matches;
 }
 
-s32 gccubesearch_entrypoint_11(s32 id, f32 (*out)[3], s32 max)
+s32 gccubesearch_entrypoint_11(PropId id, f32 (*out)[3], s32 max)
 {
     s32 count = 0;
     Cube *cube;
@@ -197,7 +197,7 @@ s32 gccubesearch_entrypoint_11(s32 id, f32 (*out)[3], s32 max)
 }
 
 // Finds the prop position with the smallest dist_fn(ref, pos) and stores it in out.
-s32 func_80800590_gccubesearch(f32 *out, s32 id, f32 *ref, f32 (*dist_fn)(f32 *, f32 *))
+s32 func_80800590_gccubesearch(f32 *out, PropId id, f32 *ref, f32 (*dist_fn)(f32 *, f32 *))
 {
     f32 positions[40][3];
     s32 i;
@@ -225,18 +225,18 @@ s32 func_80800590_gccubesearch(f32 *out, s32 id, f32 *ref, f32 (*dist_fn)(f32 *,
     return 1;
 }
 
-s32 gccubesearch_entrypoint_12(f32 *out, s32 id, f32 *ref)
+s32 gccubesearch_entrypoint_12(f32 *out, PropId id, f32 *ref)
 {
     return func_80800590_gccubesearch(out, id, ref, ml_vec3f_distance_sq);
 }
 
-int gccubesearch_entrypoint_13(f32 *out, s32 id, f32 *ref)
+int gccubesearch_entrypoint_13(f32 *out, PropId id, f32 *ref)
 {
     return func_80800590_gccubesearch(out, id, ref, ml_vec3f_horizontal_distance_squared_zero_likely);
 }
 
 // Finds the first prop with this id: first in the cubes around pos (if given), then in all cubes.
-Prop *gccubesearch_entrypoint_14(s32 id, s32 *pos)
+Prop *gccubesearch_entrypoint_14(PropId id, s32 *pos)
 {
     s32 cell[3];
     Prop *prop;
@@ -287,7 +287,7 @@ Prop *gccubesearch_entrypoint_14(s32 id, s32 *pos)
 
 // Finds a prop with this id in the cubes around pos; unk_0 != 0 also requires it to match the value
 // in the top 11 bits of the word at 0x10.
-Prop *gccubesearch_entrypoint_15(s32 id, s32 unk_0, f32 *pos)
+Prop *gccubesearch_entrypoint_15(PropId id, s32 unk_0, f32 *pos)
 {
     s32 cell[3];
     s32 i;

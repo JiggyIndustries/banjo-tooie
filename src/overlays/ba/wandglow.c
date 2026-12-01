@@ -26,7 +26,7 @@ void bawandglow_entrypoint_3(PlayerState *self, f32 arg1) {
     if (obj != NULL) {
         func_8008F880(obj, self->wandglow->unk0);
     }
-    func_8008EEC4(self, self->wandglow->unk0, arg1, 0x27D);
+    func_8008EEC4(self, self->wandglow->unk0, arg1, MARKER_27D_PLAYER_WAND_GLOW);
 }
 
 void bawandglow_entrypoint_4(PlayerState *self) {

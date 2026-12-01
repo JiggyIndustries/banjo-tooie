@@ -9,10 +9,10 @@ void func_808002B0_chgate1doors(Actor* arg0);
 s16 D_80800480_chgate1doors[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 5000, 0};
 s16 D_80800494_chgate1doors[10] = {19, 1009, 10, 256, 22, 28000, 1, 1250, 5000, 0};
 s16 D_808004A8_chgate1doors[8] = {19, 1197, 22, 25000, 1, 250, 5000, 0};
-ActorData D_808004B8_chgate1doors = {86, 296, ASSET_654_MODEL_MT_JADE_SNAKE_GROVE_GATE_1, 1, NULL, func_80800128_chgate1doors, func_80105834, actor_draw,
+ActorData D_808004B8_chgate1doors = {MARKER_056_MT_JADE_SNAKE_GROVE_GATE_1, PROP_128_MT_JADE_SNAKE_GROVE_GATE_1, ASSET_654_MODEL_MT_JADE_SNAKE_GROVE_GATE_1, 1, NULL, func_80800128_chgate1doors, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_808000A4_chgate1doors,
     actor_new, {{-32768, 11264}}, func_80800000_chgate1doors, NULL};
-ActorData D_80800500_chgate1doors = {87, 297, ASSET_655_MODEL_MT_JADE_SNAKE_GROVE_GATE_2, 1, NULL, func_80800334_chgate1doors, func_80105834, actor_draw,
+ActorData D_80800500_chgate1doors = {MARKER_057_MT_JADE_SNAKE_GROVE_GATE_2, PROP_129_MT_JADE_SNAKE_GROVE_GATE_2, ASSET_655_MODEL_MT_JADE_SNAKE_GROVE_GATE_2, 1, NULL, func_80800334_chgate1doors, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_808002B0_chgate1doors,
     actor_new, {{-32768, 11264}}, func_80800000_chgate1doors, NULL};
 
@@ -50,7 +50,7 @@ void func_808000A4_chgate1doors(Actor* arg0)
         func_80101FDC(arg0, 3);
         return;
     }
-    other = _subaddiefind_entrypoint_0(arg0->position, 0x129, -1, 0);
+    other = _subaddiefind_entrypoint_0(arg0->position, PROP_129_MT_JADE_SNAKE_GROVE_GATE_2, -1, 0);
     if (other != NULL) {
         other->unk3C = arg0->unk0;
         arg0->unk3C = other->unk0;
@@ -103,7 +103,7 @@ void func_808002B0_chgate1doors(Actor* arg0)
         func_80101FDC(arg0, 3);
         return;
     }
-    other = _subaddiefind_entrypoint_0(arg0->position, 0x128, -1, 0);
+    other = _subaddiefind_entrypoint_0(arg0->position, PROP_128_MT_JADE_SNAKE_GROVE_GATE_1, -1, 0);
     if (other != NULL) {
         other->unk3C = arg0->unk0;
         arg0->unk3C = other->unk0;

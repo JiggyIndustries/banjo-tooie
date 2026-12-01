@@ -62,7 +62,7 @@ s16 D_80800F20_chmole_training[2] = {0x14, 0xD};
 s16 D_80800F24_chmole_training[2] = {0xE, 0xF};
 s16 D_80800F28_chmole_training[2] = {0x10, 0x11};
 s16 D_80800F2C_chmole_training[2] = {0x12, 0x13};
-ActorData D_80800F30_chmole_training = {746, 425, 0xFFFF, 1, NULL, func_80800088_chmole_training, NULL, func_80800034_chmole_training,
+ActorData D_80800F30_chmole_training = {MARKER_2EA_MOLE, PROP_1A9_BOTTLES_TRAINING, 0xFFFF, 1, NULL, func_80800088_chmole_training, NULL, func_80800034_chmole_training,
     0x1F4, 0, 0.0f, 0, 0, {{10, 4}}, func_80800000_chmole_training, NULL, 0, 0, func_80800C70_chmole_training,
     actor_new, {{-32768, 8194}}, NULL, NULL};
 

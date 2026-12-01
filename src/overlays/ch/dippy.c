@@ -59,10 +59,10 @@ ActorAnimation D_80801500_chdippy[16] = {
     {1.6f, ASSET_2DE_ANIM_DIPPY_ENTER_3, 2},
     {5.7f, ASSET_2DC_ANIM_DIPPY_TALK_2, 1},
 };
-ActorData D_80801580_chdippy = {832, 1069, ASSET_7E9_MODEL_DIPPY, 5, D_80801500_chdippy, func_808000D8_chdippy, func_80105834, actor_draw,
+ActorData D_80801580_chdippy = {MARKER_340_DIPPY, PROP_42D_DIPPY, ASSET_7E9_MODEL_DIPPY, 5, D_80801500_chdippy, func_808000D8_chdippy, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 1096}}, NULL, NULL, 0, 0, func_80800018_chdippy,
     actor_new, {{-32768, 1026}}, func_80800374_chdippy, NULL};
-ActorData D_808015C8_chdippy = {344, 1089, ASSET_8DF_MODEL_TDL_DIPPYS_POOL_FILL, 2, NULL, func_80800D9C_chdippy, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808015C8_chdippy = {MARKER_158_GENERIC, PROP_441_TDL_DIPPYS_POOL_FILL, ASSET_8DF_MODEL_TDL_DIPPYS_POOL_FILL, 2, NULL, func_80800D9C_chdippy, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{2, 7232}}, NULL, NULL, 0, 0, func_80800D84_chdippy, actor_new,
     {{-32768, 9218}}, func_80801110_chdippy, NULL};
 s16 D_80801610_chdippy[8] = {19, 1300, 2, 24, 13, 51, 76, 0};
@@ -107,7 +107,7 @@ void func_80800018_chdippy(Actor* arg0)
     {
         var_a2 = _chcredits_entrypoint_1() == 0x61;
     }
-    _gccubesearch_entrypoint_3(0x3AD, sp2C);
+    _gccubesearch_entrypoint_3(PROP_3AD_DIPPY_BOUND_POINT, sp2C);
     arg0->unk70_25 = func_800CBC3C(sp2C) + 1;
     arg0->unk70_4 = 1;
     if (flag_getValue(FLAG_327_TDL_DIPPYS_POOL_FULL) != 0)

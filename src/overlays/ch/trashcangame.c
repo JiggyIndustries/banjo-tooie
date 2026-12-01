@@ -212,7 +212,7 @@ void func_80800180_chtrashcangame(Actor *actor)
             func_800D2498(0xF8, func_80800014_chtrashcangame(actor, 0), 0);
             break;
         case 13:
-            if (!_subaddiefind_entrypoint_2(0x21F, 0))
+            if (!_subaddiefind_entrypoint_2(PROP_21F_JIGGY_REAL, 0))
                 func_808003D0_chtrashcangame(actor, 14);
             break;
         case 14:
@@ -269,7 +269,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             func_808017F0_chtrashcangame(actor, end_dialog, 0xF);
             func_80800000_chtrashcangame(actor);
             _gcfrontend_entrypoint_9(0x72);
-            event_sendToActorsOfType(0x533, EVENT_08_DEACTIVATE, 0);
+            event_sendToActorsOfType(PROP_533_CCL_TRASH_CAN_DOOR_INSIDE, EVENT_08_DEACTIVATE, 0);
             break;
         case 8:
             func_8080189C_chtrashcangame(actor);
@@ -322,7 +322,7 @@ void func_80800728_chtrashcangame(Actor *actor)
 {
     s32 score;
     func_800FDC28(0);
-    event_sendToActorsOfType(0x533, EVENT_07_ACTIVATE, 0);
+    event_sendToActorsOfType(PROP_533_CCL_TRASH_CAN_DOOR_INSIDE, EVENT_07_ACTIVATE, 0);
     if (game_isReplayMinigame() != 0) {
         score = func_80800014_chtrashcangame(actor, 0);
         if (score == minigameRecords_get(RECORD_86_TRASH_CAN_GERMS_SCORE)) {
@@ -428,7 +428,7 @@ s32 func_80800B64_chtrashcangame(f32 *pos)
     f32 radius;
 
     radius = 300.0f;
-    return _subaddiefind_entrypoint_5(0x476, found, 50, pos, radius, ml_vec3f_horizontal_distance_squared_zero_likely);
+    return _subaddiefind_entrypoint_5(PROP_476_GARBAGE_CREATURE, found, 50, pos, radius, ml_vec3f_horizontal_distance_squared_zero_likely);
 }
 
 void func_80800BA8_chtrashcangame(Actor *param_0)
@@ -712,10 +712,10 @@ s16 D_80803174_chtrashcangame[32] = {
     272, 29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 2, 3072, 3840, 27, 100, 200, 22, 1536, 44, 0, 50, 0, 0, 100, 0, 34, 51,
     51, 1024, 1280, 21, 102, 128, 43, 768, 1024, 0
 };
-ActorData D_808031B4_chtrashcangame = {344, 1141, ASSET_808_MODEL_GUFFO, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
+ActorData D_808031B4_chtrashcangame = {MARKER_158_GENERIC, PROP_475_GUFFO, ASSET_808_MODEL_GUFFO, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
     actor_draw, 0, 0, 1.0f, 0, 0, {{0, 265}}, NULL, func_80108ED0, 0, 0, NULL,
     actor_new, {{-32768, 9218}}, func_8080093C_chtrashcangame, NULL};
-ActorData D_808031FC_chtrashcangame = {344, 1308, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, actor_draw,
+ActorData D_808031FC_chtrashcangame = {MARKER_158_GENERIC, PROP_51C_TRASH_CAN_MP_CONTROLLER, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, func_80108ED0, 0, 0, func_80801CF0_chtrashcangame,
     actor_new, {{-32768, 9730}}, func_808020D8_chtrashcangame, NULL};
 ActorAnimation D_80803244_chtrashcangame[5] = {{0.0f, 0, 0}, {0.5f, ASSET_361_ANIM_GERM_APPEAR, 74}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 9}, {3.0f, ASSET_362_ANIM_GERM_MOVE, 74}, {0.5f, ASSET_361_ANIM_GERM_APPEAR, 146}};
@@ -739,13 +739,13 @@ s16 D_80803364_chtrashcangame[24] = {
 u8 D_80803394_chtrashcangame[4] = {180, 100, 100, 255};
 u8 D_80803398_chtrashcangame[4] = {100, 180, 100, 255};
 u8 D_8080339C_chtrashcangame[4] = {100, 100, 180, 255};
-ActorData D_808033A0_chtrashcangame = {290, 1142, ASSET_806_MODEL_GARBAGE_CREATURE_3, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
+ActorData D_808033A0_chtrashcangame = {MARKER_122_GARBAGE_CREATURE, PROP_476_GARBAGE_CREATURE, ASSET_806_MODEL_GARBAGE_CREATURE_3, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 13}}, NULL, func_80108ED0, 0, 0, func_808021BC_chtrashcangame,
     actor_new, {{-32736, 4096}}, func_8080292C_chtrashcangame, NULL};
-ActorData D_808033E8_chtrashcangame = {344, 1294, ASSET_8D2_MODEL_CCL_TRASH_CAN_KAZOOIE_KEEP_OUT, 1, NULL, func_80802C40_chtrashcangame, func_80105834, actor_draw,
+ActorData D_808033E8_chtrashcangame = {MARKER_158_GENERIC, PROP_50E_CCL_TRASH_CAN_KAZOOIE_KEEP_OUT, ASSET_8D2_MODEL_CCL_TRASH_CAN_KAZOOIE_KEEP_OUT, 1, NULL, func_80802C40_chtrashcangame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9216}}, NULL, NULL};
-ActorData D_80803430_chtrashcangame = {172, 1331, ASSET_8CC_MODEL_CCL_TRASH_CAN_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80803430_chtrashcangame = {MARKER_0AC_DOOR, PROP_533_CCL_TRASH_CAN_DOOR_INSIDE, ASSET_8CC_MODEL_CCL_TRASH_CAN_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, actor_new,
     {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
@@ -790,7 +790,7 @@ void func_808019EC_chtrashcangame(Actor *actor, s32 mode)
                 ml_vec3f_assign_value(pos, 1050.0f, 0.0f, 500.0f);
                 spawn_slot = 4;
         }
-        garbage = func_80108528(0x476, pos, 0, &actor);
+        garbage = func_80108528(PROP_476_GARBAGE_CREATURE, pos, 0, &actor);
         garbage->scale = 0.5f;
         func_80103140(garbage, (u16) model_id, garbage->unk0->unk16);
         func_80102424(garbage, garbage->unk70_10);

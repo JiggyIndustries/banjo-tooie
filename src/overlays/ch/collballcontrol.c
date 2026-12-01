@@ -192,7 +192,7 @@ s32 D_80804CF0_chcollballcontrol[5][6] = {0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x0
 s32 D_80804D68_chcollballcontrol[5] = {0x2D, 0x2D, 0x2D, 0x0, 0x3C};
 s32 D_80804D7C_chcollballcontrol[5] = {0x4, 0x4, 0x4, 0x1, 0x4};
 CollballCountRecord D_80804D90_chcollballcontrol = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-ActorData D_80804DA8_chcollballcontrol = {63, 414, ASSET_637_MODEL_SHADOW_1, 1, NULL, func_808006FC_chcollballcontrol, func_80105834, func_8010A730,
+ActorData D_80804DA8_chcollballcontrol = {MARKER_03F_COLL_BALL_CONTROL, PROP_19E_COLL_BALL_CONTROL, ASSET_637_MODEL_SHADOW_1, 1, NULL, func_808006FC_chcollballcontrol, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, func_80801038_chcollballcontrol, NULL, 0x40, 0, func_80800DD8_chcollballcontrol,
     actor_new, {{-32768, 514}}, func_808002B8_chcollballcontrol, NULL};
 u8 D_80804DF0_chcollballcontrol[4] = {255, 255, 255, 200};
@@ -280,20 +280,20 @@ void func_808001B8_chcollballcontrol(Actor *controller, s32 kind)
     switch (kind) {
         case 1:
         case 6:
-            ball = spawn_child_actor(0x1A1, &controller);
+            ball = spawn_child_actor(PROP_1A1_COLL_BALL_KICKBALL_1, &controller);
             break;
         case 5:
-            ball = spawn_child_actor(0x1A1, &controller);
+            ball = spawn_child_actor(PROP_1A1_COLL_BALL_KICKBALL_1, &controller);
             ball->unk64_19 = 1;
             break;
         case 3:
-            ball = spawn_child_actor(0x1A3, &controller);
+            ball = spawn_child_actor(PROP_1A3_COLL_BALL_KICKBALL_3, &controller);
             break;
         case 2:
-            ball = spawn_child_actor(0x1A2, &controller);
+            ball = spawn_child_actor(PROP_1A2_COLL_BALL_KICKBALL_2, &controller);
             break;
         case 4:
-            ball = spawn_child_actor(0x1A2, &controller);
+            ball = spawn_child_actor(PROP_1A2_COLL_BALL_KICKBALL_2, &controller);
             ball->unk64_19 = 1;
     }
 
@@ -655,7 +655,7 @@ void func_80800DD8_chcollballcontrol(Actor *actor)
             case 2:
                 break;
             case 1:
-                ball = spawn_child_actor(0x19F, &actor);
+                ball = spawn_child_actor(PROP_19F_COLL_BALL_YELLOW_STONY, &actor);
                 data->unk10[j] = ball->unk0;
                 ball->unk3C = actor->unk0;
         }
@@ -769,21 +769,21 @@ void func_80801350_chcollballcontrol(Actor *actor, CollballCountRecord *counts)
         for (; entry < end; entry++) {
             if (entry->unkA_0) {
                 switch (entry->unk0->unk24_22) {
-                    case 0x44:
+                    case MARKER_044_COLL_BALL_KICKBALL_1:
                         if (actorList_getFromMarker(entry->unk0)->unk64_19) {
                             counts->local_0[5]++;
                         } else {
                             counts->local_0[1]++;
                         }
                         break;
-                    case 0x43:
+                    case MARKER_043_COLL_BALL_KICKBALL_2:
                         if (actorList_getFromMarker(entry->unk0)->unk64_19) {
                             counts->local_0[4]++;
                         } else {
                             counts->local_0[2]++;
                         }
                         break;
-                    case 0x42:
+                    case MARKER_042_COLL_BALL_KICKBALL_3:
                         counts->local_0[3]++;
                 }
             }
@@ -870,7 +870,7 @@ void func_80801764_chcollballcontrol(Actor *actor, s32 new_state)
             _sukickball_entrypoint_11(actorList_getFromMarker(actor->unk3C), data->unk20);
         }
     }
-    if (actor->unk70_10 == 3 && new_state == 2 && actor->unk0->unk24_22 == 0x42) {
+    if (actor->unk70_10 == 3 && new_state == 2 && actor->unk0->unk24_22 == MARKER_042_COLL_BALL_KICKBALL_3) {
         data->unk14 = 20.0f;
         data->unk18 = 2.0f;
         _subaddiefade_entrypoint_3(actor);
@@ -884,10 +884,10 @@ void func_80801764_chcollballcontrol(Actor *actor, s32 new_state)
         func_800B4470(actor->position, 0, D_80804DF0_chcollballcontrol, 1, 0.75f, 0.0f, 125, 250,
                       0);
         switch (actor->unk0->unk24_22) {
-            case 0x44:
+            case MARKER_044_COLL_BALL_KICKBALL_1:
                 func_80802264_chcollballcontrol(actor, 1);
                 break;
-            case 0x43:
+            case MARKER_043_COLL_BALL_KICKBALL_2:
                 func_80802264_chcollballcontrol(actor, 2);
                 break;
         }
@@ -998,7 +998,7 @@ void func_80801A20_chcollballcontrol(Actor *actor)
             ml_translateAngleDist(actor->position, actor->rotation[1],
                                   COLLBALLCONTROL2_DATA(actor)->unkC * time_getDelta());
             COLLBALLCONTROL2_DATA(actor)->unkC -= 6.0f;
-            if (actor->unk0->unk24_22 == 0x42) {
+            if (actor->unk0->unk24_22 == MARKER_042_COLL_BALL_KICKBALL_3) {
                 if (COLLBALLCONTROL2_DATA(actor)->unkC < 600.0f) {
                     data->unk14 += data->unk18;
                     data->unk18 += 0.5f;
@@ -1032,7 +1032,7 @@ void func_80801A20_chcollballcontrol(Actor *actor)
                                (tilt_z * COLLBALLCONTROL2_DATA(actor)->unkC)) /
                               30.0f;
     }
-    if (actor->unk0->unk24_22 == 0x42) {
+    if (actor->unk0->unk24_22 == MARKER_042_COLL_BALL_KICKBALL_3) {
         if (actor->unk70_10 != 4 && actor->unk70_10 != 6 && actor->unk7C_12) {
             if (rand_f() < 0.1f)
                 func_808022F0_chcollballcontrol(data->unk8);
@@ -1074,7 +1074,7 @@ void func_808021D4_chcollballcontrol(Actor *actor)
     Actor *controller;
 
     controller = actorList_getFromMarker(actor->unk3C);
-    if (actor->unk0->unk24_22 == 0x42) {
+    if (actor->unk0->unk24_22 == MARKER_042_COLL_BALL_KICKBALL_3) {
         func_80802324_chcollballcontrol(actor->position);
         func_80802A50_chcollballcontrol(actor);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80804C64_chcollballcontrol);
@@ -1207,16 +1207,16 @@ void func_80802764_chcollballcontrol(Actor *ball)
             if (entry->unkA_0) {
                 other_info = entry->unk0;
                 if (other_info != ball->unk0) {
-                    if (0x44 == other_info->unk24_22 ||
-                        0x42 == other_info->unk24_22 ||
-                        0x43 == other_info->unk24_22) {
+                    if (MARKER_044_COLL_BALL_KICKBALL_1 == other_info->unk24_22 ||
+                        MARKER_042_COLL_BALL_KICKBALL_3 == other_info->unk24_22 ||
+                        MARKER_043_COLL_BALL_KICKBALL_2 == other_info->unk24_22) {
                         func_808028D0_chcollballcontrol(ball, actorList_getFromMarker(other_info));
                     }
                     if (other_info->unk24_22 == 0) {
                         func_80802964_chcollballcontrol(
                             ball, other_info->unk18_5);
                     }
-                    if (0x40 == other_info->unk24_22) {
+                    if (MARKER_040_COLL_BALL_YELLOW_STONY == other_info->unk24_22) {
                         func_808029D8_chcollballcontrol(ball, actorList_getFromMarker(other_info));
                     }
                 }
@@ -1293,16 +1293,16 @@ void func_80802AF8_chcollballcontrol(Actor *ball, s32 side)
     controller = actorList_getFromMarker(ball->unk3C);
     func_80802A50_chcollballcontrol(ball);
     switch (ball->unk0->unk24_22) {
-        case 0x44:
+        case MARKER_044_COLL_BALL_KICKBALL_1:
             if (ball->unk64_19)
                 _sukickball_entrypoint_9(controller, D_80804F2C_chcollballcontrol[side], 5);
             else
                 _sukickball_entrypoint_9(controller, D_80804F2C_chcollballcontrol[side], 1);
             break;
-        case 0x42:
+        case MARKER_042_COLL_BALL_KICKBALL_3:
             _sukickball_entrypoint_9(controller, D_80804F2C_chcollballcontrol[side], 3);
             break;
-        case 0x43:
+        case MARKER_043_COLL_BALL_KICKBALL_2:
             if (ball->unk64_19)
                 _sukickball_entrypoint_9(controller, D_80804F2C_chcollballcontrol[side], 4);
             else
@@ -1398,13 +1398,13 @@ void func_80802CE0_chcollballcontrol(Actor *ball)
                 target->unk64_20 = 0;
             }
             switch (ball->unk0->unk24_22) {
-                case 0x44:
+                case MARKER_044_COLL_BALL_KICKBALL_1:
                     _sukickball_entrypoint_10(controller, state->unk20, 1);
                     break;
-                case 0x42:
+                case MARKER_042_COLL_BALL_KICKBALL_3:
                     _sukickball_entrypoint_10(controller, state->unk20, 3);
                     break;
-                case 0x43:
+                case MARKER_043_COLL_BALL_KICKBALL_2:
                     _sukickball_entrypoint_10(controller, state->unk20, 2);
                 default:
                     break;
@@ -1415,13 +1415,13 @@ void func_80802CE0_chcollballcontrol(Actor *ball)
     }
 }
 
-ActorData D_80804F58_chcollballcontrol = {68, 417, ASSET_670_MODEL_KICKBALL_1, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80804F58_chcollballcontrol = {MARKER_044_COLL_BALL_KICKBALL_1, PROP_1A1_COLL_BALL_KICKBALL_1, ASSET_670_MODEL_KICKBALL_1, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80804FA0_chcollballcontrol = {66, 419, ASSET_677_MODEL_KICKBALL_3, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80804FA0_chcollballcontrol = {MARKER_042_COLL_BALL_KICKBALL_3, PROP_1A3_COLL_BALL_KICKBALL_3, ASSET_677_MODEL_KICKBALL_3, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{0, 6}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80804FE8_chcollballcontrol = {67, 418, ASSET_672_MODEL_KICKBALL_2, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80804FE8_chcollballcontrol = {MARKER_043_COLL_BALL_KICKBALL_2, PROP_1A2_COLL_BALL_KICKBALL_2, ASSET_672_MODEL_KICKBALL_2, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
     actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_80805030_chcollballcontrol[13] = {
@@ -1999,11 +1999,11 @@ Actor *func_8080451C_chcollballcontrol(Actor *kicker)
     f32 target_angle;
     f32 target_speed;
 
-    ball = _subaddiefind_entrypoint_0(kicker->position, 0x1A1, -1, &dist);
+    ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1A1_COLL_BALL_KICKBALL_1, -1, &dist);
     if (ball == NULL) {
-        ball = _subaddiefind_entrypoint_0(kicker->position, 0x1A2, -1, &dist);
+        ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1A2_COLL_BALL_KICKBALL_2, -1, &dist);
         if (ball == NULL) {
-            ball = _subaddiefind_entrypoint_0(kicker->position, 0x1A3, -1, &dist);
+            ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1A3_COLL_BALL_KICKBALL_3, -1, &dist);
             if (ball == NULL) {
                 return NULL;
             }
@@ -2013,16 +2013,16 @@ Actor *func_8080451C_chcollballcontrol(Actor *kicker)
                ball->unk70_10 == 6 || ball->unk70_10 == 4 || ball->unk70_10 == 3) {
         switch (ball->unk70_10) {
             case 2:
-                alt_ball = _subaddiefind_entrypoint_0(kicker->position, 0x1A1, 2, &dist);
+                alt_ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1A1_COLL_BALL_KICKBALL_1, 2, &dist);
                 break;
             case 3:
-                alt_ball = _subaddiefind_entrypoint_0(kicker->position, 0x1A1, 3, &dist);
+                alt_ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1A1_COLL_BALL_KICKBALL_1, 3, &dist);
                 break;
             case 6:
-                alt_ball = _subaddiefind_entrypoint_0(kicker->position, 0x1A1, 6, &dist);
+                alt_ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1A1_COLL_BALL_KICKBALL_1, 6, &dist);
                 break;
             case 4:
-                alt_ball = _subaddiefind_entrypoint_0(kicker->position, 0x1A1, 4, &dist);
+                alt_ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1A1_COLL_BALL_KICKBALL_1, 4, &dist);
         }
         if (alt_ball && (alt_ball->unk70_10 == 1 || alt_ball->unk70_10 == 3)) {
             ball = alt_ball;
@@ -2097,7 +2097,7 @@ void func_8080486C_chcollballcontrol(Actor *kicker)
     kicker->rotation[1] = ml_normalizeAngle_f(kicker->rotation[1]);
 }
 
-ActorData D_808050CC_chcollballcontrol = {64, 415, ASSET_66A_MODEL_YELLOW_STONY, 11, D_80805030_chcollballcontrol, func_80803484_chcollballcontrol,
+ActorData D_808050CC_chcollballcontrol = {MARKER_040_COLL_BALL_YELLOW_STONY, PROP_19F_COLL_BALL_YELLOW_STONY, ASSET_66A_MODEL_YELLOW_STONY, 11, D_80805030_chcollballcontrol, func_80803484_chcollballcontrol,
     func_80105834, _sukickball_entrypoint_1, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808044F4_chcollballcontrol,
     NULL, 0x18, 0, func_80804420_chcollballcontrol, actor_new, {{-32768, 3}},
     func_80803420_chcollballcontrol, NULL};

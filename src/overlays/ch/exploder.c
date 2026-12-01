@@ -111,7 +111,7 @@ void func_80800078_chexploder(Actor *actor);
 void func_8080000C_chexploder(Actor *actor);
 s32 func_808000C0_chexploder(Actor *actor, s32 msg, s32 data);
 
-ActorData D_80801AE0_chexploder = {344, 511, 0xFFFF, 1, NULL, func_80800014_chexploder, func_80102EC0, actor_drawWithPreDrawEvent,
+ActorData D_80801AE0_chexploder = {MARKER_158_GENERIC, PROP_1FF_EXPLODER, 0xFFFF, 1, NULL, func_80800014_chexploder, func_80102EC0, actor_drawWithPreDrawEvent,
     0, 0x752F, 0.0f, 0, 0, {{0, 1056}}, func_80800078_chexploder, NULL, 0x60, 0,
     func_8080000C_chexploder, actor_new, {{-32640, 9218}}, func_808000C0_chexploder,
     NULL};
@@ -542,7 +542,7 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
     if (&marker) {
     }
     source = actorList_getFromMarker(marker);
-    actor = spawn_child_actor(0x1FF, &source);
+    actor = spawn_child_actor(PROP_1FF_EXPLODER, &source);
     head = actor_getAdditionalMem(actor, 0);
     EXPLODER_DATA(actor)->center[0] = x;
     EXPLODER_DATA(actor)->center[1] = y;
@@ -594,7 +594,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     pos[1] = spawn->y;
     pos[2] = spawn->z;
     scale = spawn->scale;
-    actor = actor_spawnWithYaw_f32(0x1FF, pos, yaw);
+    actor = actor_spawnWithYaw_f32(PROP_1FF_EXPLODER, pos, yaw);
     // Matching: empty test forces marker to be stored to its home slot.
     if (&marker) {
     }

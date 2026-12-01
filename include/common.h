@@ -4,6 +4,8 @@
 #include "types.h"
 #include "actorevents.h"
 #include "assets.h"
+#include "markers.h"
+#include "props.h"
 
 struct UNKfunc_800DBEB0_ARG0;
 struct Unk80132ED0;
@@ -78,7 +80,7 @@ typedef struct Unk80132ED0 {
             /* 0x22 */ s16 unk22;
         };
     };
-    /* 0x24 */ u32 unk24_22 : 10;
+    /* 0x24 */ u32 unk24_22 : 10; //MarkerId
     /* 0x24 */ u32 unk24_16 : 6;
     /* 0x24 */ u32 unk24_7 : 9;
 	/* 0x24 */ u32 unk24_0 : 7;
@@ -345,7 +347,7 @@ typedef struct {
 struct Unk80107388Entry;
 
 typedef struct ActorData {
-    s16 unk0;
+    s16 unk0; //MarkerId
     s16 unk2; //PropId
     u16 Model;
     s16 unk6;

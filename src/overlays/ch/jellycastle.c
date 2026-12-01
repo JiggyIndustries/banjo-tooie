@@ -2,7 +2,7 @@
 
 void func_80800000_chjellycastle(Actor* arg0);
 
-ActorData D_808000A0_chjellycastle = {344, 1292, ASSET_92D_MODEL_JELLY_CASTLE, 1, NULL, func_80800000_chjellycastle, func_80105834, actor_draw,
+ActorData D_808000A0_chjellycastle = {MARKER_158_GENERIC, PROP_50C_JELLY_CASTLE, ASSET_92D_MODEL_JELLY_CASTLE, 1, NULL, func_80800000_chjellycastle, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{2, 7176}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, NULL, NULL};
 

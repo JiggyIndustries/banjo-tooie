@@ -7,7 +7,7 @@ s16 D_8080012C_chsparkle[28] = {
     43, 102, 128, 44, 0, 50, 0, 0, 100, 0, 39, -200, -200, 200, 200, 34, 64, 76, 25, 38, 21, 51,
     179, 51, 2, 282, 0, 0
 };
-ActorData D_80800164_chsparkle = {344, 1238, 0, 1, NULL, func_80800000_chsparkle, func_80105834, func_8010A730, 0,
+ActorData D_80800164_chsparkle = {MARKER_158_GENERIC, PROP_4D6_SPARKLE, 0, 1, NULL, func_80800000_chsparkle, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 

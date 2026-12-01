@@ -24,7 +24,7 @@ typedef struct {
 void func_808000C0_chfloater(Actor *actor);
 void func_8080000C_chfloater(Actor* arg0);
 
-ActorData D_808002A0_chfloater = {683, 841, 0xFFFF, 1, NULL, func_8080000C_chfloater, func_80102EC0, actor_draw,
+ActorData D_808002A0_chfloater = {MARKER_2AB_FLOATER, PROP_349_FLOATER, 0xFFFF, 1, NULL, func_8080000C_chfloater, func_80102EC0, actor_draw,
     0x28A, 0, 0.0f, 0, 0, {{0, 18436}}, NULL, NULL, 0x54, 0, func_808000C0_chfloater,
     actor_new, {{-32768, 17426}}, NULL, NULL};
 

@@ -42,36 +42,36 @@ void chbounce_entrypoint_6(s32 arg0, f32* arg1);
 void func_80800F74_chbounce(Actor* actor);
 
 
-BounceConfig D_80800FE0_chbounce[34] = {{0x21, 500, 1, 1028, 1.8f, 20000, 100, 50, 500, 250, 100, 50, 0.6f, 0.0f}, {0x2D,
-    528, 1, 0, 1.25f, 16000, 0, 0, 200, 0, 0, 0, 0.2f, 315.0f}, {1, 553, 1, 1001,
-    1.25f, 18000, 50, 150, 500, 250, 50, 150, 0.6f, 0.0f}, {0x21, 553, 1, 1001, 1.25f,
-    18000, 0, 0, 750, 250, 0, 0, 0.6f, 0.0f}, {0x21, 553, 2, 1001, 1.25f, 18000,
-    50, 150, 500, 250, 50, 150, 0.6f, 0.0f}, {0x21, 553, 3, 1001, 1.25f, 18000, 50,
-    150, 500, 250, 50, 150, 0.6f, 0.0f}, {0x481, 553, 1, 1028, 1.2f, 20000, 250,
-    0, 200, 0, 0, 0, 0.6f, 0.0f}, {0x481, 553, 1, 1028, 1.2f, 20000, 350, 0, 350,
-    0, 0, 0, 0.6f, 0.0f}, {0x481, 553, 1, 1028, 1.2f, 20000, 450, 0, 400, 0, 0, 0,
-    0.6f, 0.0f}, {0x481, 553, 1, 1028, 1.2f, 20000, 550, 0, 450, 0, 0, 0, 0.6f, 0.0f},
-    {0x481, 553, 1, 1028, 1.2f, 20000, 650, 0, 500, 0, 0, 0, 0.6f, 0.0f}, {0x681,
-    553, 1, 1028, 1.2f, 20000, 250, 0, 200, 0, 0, 0, 0.0f, 0.0f}, {0x681, 553, 1,
-    1028, 1.2f, 20000, 350, 0, 350, 0, 0, 0, 0.0f, 0.0f}, {0x681, 553, 1, 1028, 1.2f,
-    20000, 450, 0, 400, 0, 0, 0, 0.0f, 0.0f}, {0x681, 553, 1, 1028, 1.2f, 20000,
-    550, 0, 450, 0, 0, 0, 0.0f, 0.0f}, {0x681, 553, 1, 1028, 1.2f, 20000, 650, 0,
-    500, 0, 0, 0, 0.0f, 0.0f}, {0x480, 553, 1, 1028, 1.2f, 20000, 250, 0, 200, 0,
-    0, 0, 0.5f, 0.0f}, {0x480, 553, 1, 1028, 1.2f, 20000, 300, 0, 250, 0, 0, 0, 0.5f,
-    0.0f}, {0x480, 553, 1, 1028, 1.2f, 20000, 400, 0, 325, 0, 0, 0, 0.5f, 0.0f},
-    {0x480, 553, 1, 1028, 1.2f, 20000, 650, 0, 450, 0, 0, 0, 0.5f, 0.0f}, {0x480,
-    553, 1, 1028, 1.2f, 20000, 950, 0, 500, 0, 0, 0, 0.5f, 0.0f}, {0, 457, 1, 1048,
-    1.25f, 16000, 20, 30, 500, 500, 20, 30, 0.6f, 0.0f}, {0, 459, 1, 1048, 1.25f,
-    16000, 20, 30, 500, 500, 20, 30, 0.6f, 0.0f}, {0, 460, 1, 1048, 1.25f, 16000,
-    20, 30, 500, 500, 20, 30, 0.6f, 0.0f}, {0x21, 407, 1, 1001, 1.25f, 18000, 0,
-    0, 750, 250, 0, 0, 0.6f, 0.0f}, {0x21, 406, 1, 1001, 1.25f, 18000, 0, 0, 750,
+BounceConfig D_80800FE0_chbounce[34] = {{0x21, PROP_1F4_JINJO_REAL, 1, 1028, 1.8f, 20000, 100, 50, 500, 250, 100, 50, 0.6f, 0.0f}, {0x2D,
+    PROP_210_SHOCK_SPRING_PAD, 1, 0, 1.25f, 16000, 0, 0, 200, 0, 0, 0, 0.2f, 315.0f}, {1, PROP_229_HONEYCOMB, 1, 1001,
+    1.25f, 18000, 50, 150, 500, 250, 50, 150, 0.6f, 0.0f}, {0x21, PROP_229_HONEYCOMB, 1, 1001, 1.25f,
+    18000, 0, 0, 750, 250, 0, 0, 0.6f, 0.0f}, {0x21, PROP_229_HONEYCOMB, 2, 1001, 1.25f, 18000,
+    50, 150, 500, 250, 50, 150, 0.6f, 0.0f}, {0x21, PROP_229_HONEYCOMB, 3, 1001, 1.25f, 18000, 50,
+    150, 500, 250, 50, 150, 0.6f, 0.0f}, {0x481, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 250,
+    0, 200, 0, 0, 0, 0.6f, 0.0f}, {0x481, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 350, 0, 350,
+    0, 0, 0, 0.6f, 0.0f}, {0x481, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 450, 0, 400, 0, 0, 0,
+    0.6f, 0.0f}, {0x481, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 550, 0, 450, 0, 0, 0, 0.6f, 0.0f},
+    {0x481, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 650, 0, 500, 0, 0, 0, 0.6f, 0.0f}, {0x681,
+    PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 250, 0, 200, 0, 0, 0, 0.0f, 0.0f}, {0x681, PROP_229_HONEYCOMB, 1,
+    1028, 1.2f, 20000, 350, 0, 350, 0, 0, 0, 0.0f, 0.0f}, {0x681, PROP_229_HONEYCOMB, 1, 1028, 1.2f,
+    20000, 450, 0, 400, 0, 0, 0, 0.0f, 0.0f}, {0x681, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000,
+    550, 0, 450, 0, 0, 0, 0.0f, 0.0f}, {0x681, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 650, 0,
+    500, 0, 0, 0, 0.0f, 0.0f}, {0x480, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 250, 0, 200, 0,
+    0, 0, 0.5f, 0.0f}, {0x480, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 300, 0, 250, 0, 0, 0, 0.5f,
+    0.0f}, {0x480, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 400, 0, 325, 0, 0, 0, 0.5f, 0.0f},
+    {0x480, PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 650, 0, 450, 0, 0, 0, 0.5f, 0.0f}, {0x480,
+    PROP_229_HONEYCOMB, 1, 1028, 1.2f, 20000, 950, 0, 500, 0, 0, 0, 0.5f, 0.0f}, {0, PROP_1C9_NEST_FIRE_EGGS, 1, 1048,
+    1.25f, 16000, 20, 30, 500, 500, 20, 30, 0.6f, 0.0f}, {0, PROP_1CB_NEST_GRENADE_EGGS, 1, 1048, 1.25f,
+    16000, 20, 30, 500, 500, 20, 30, 0.6f, 0.0f}, {0, PROP_1CC_NEST_CLOCKWORK_EGGS, 1, 1048, 1.25f, 16000,
+    20, 30, 500, 500, 20, 30, 0.6f, 0.0f}, {0x21, PROP_197_SKILL_STOP_HONEYCOMB, 1, 1001, 1.25f, 18000, 0,
+    0, 750, 250, 0, 0, 0.6f, 0.0f}, {0x21, PROP_196_RANDOM_STOP_HONEYCOMB, 1, 1001, 1.25f, 18000, 0, 0, 750,
     250, 0, 0, 0.6f, 0.0f}, {0xC80, 0, 1, 1028, 1.2f, 20000, 250, 0, 1000, 0, 0,
     0, 0.5f, 0.0f}, {0x2400, 0, 1, 1577, 1.0f, 14000, 50, 30, 1000, 50, 50, 30, 0.5f,
-    0.0f}, {0x1021, 543, 1, 1001, 1.25f, 16000, 0, 0, 500, 250, 100, 50, 0.6f, 0.0f},
-    {0x1024, 543, 1, 1001, 1.25f, 16000, 0, 0, 500, 250, 0, 0, 0.6f, 0.0f}, {0x1024,
-    543, 1, 1001, 1.25f, 16000, 0, 0, 0, 0, 0, 0, 0.6f, 0.0f}, {0x29, 543, 1, 1001,
-    1.25f, 16000, 300, 0, 500, 250, -300, -100, 0.6f, 1.8e+02f}, {0x29, 543, 1, 1001,
-    1.25f, 16000, -100, -100, 750, 250, -300, -100, 0.6f, 0.0f}, {0x401, 553, 1,
+    0.0f}, {0x1021, PROP_21F_JIGGY_REAL, 1, 1001, 1.25f, 16000, 0, 0, 500, 250, 100, 50, 0.6f, 0.0f},
+    {0x1024, PROP_21F_JIGGY_REAL, 1, 1001, 1.25f, 16000, 0, 0, 500, 250, 0, 0, 0.6f, 0.0f}, {0x1024,
+    PROP_21F_JIGGY_REAL, 1, 1001, 1.25f, 16000, 0, 0, 0, 0, 0, 0, 0.6f, 0.0f}, {0x29, PROP_21F_JIGGY_REAL, 1, 1001,
+    1.25f, 16000, 300, 0, 500, 250, -300, -100, 0.6f, 1.8e+02f}, {0x29, PROP_21F_JIGGY_REAL, 1, 1001,
+    1.25f, 16000, -100, -100, 750, 250, -300, -100, 0.6f, 0.0f}, {0x401, PROP_229_HONEYCOMB, 1,
     1001, 1.25f, 18000, 300, 100, 600, 250, 300, 100, 0.6f, 0.0f}};
 f32 D_808014A8_chbounce = 4e+02f;
 s16 D_808014AC_chbounce[10] = {33, 29, 30, 1, 200, 3000, 0, 0, 0, 0};
@@ -114,31 +114,31 @@ s32 func_80800078_chbounce(void)
     sp20 = _gclevel_entrypoint_3(0x10);
     sp1C = _gclevel_entrypoint_3(0x12);
     if (cheat_isActive(CHEAT_9_HONEYKING)) {
-        return 0x229;
+        return PROP_229_HONEYCOMB;
     }
     if (func_800EA068(0x8000)) {
-        return 0x229;
+        return PROP_229_HONEYCOMB;
     }
     if (!sp20 && !sp1C) {
-        return 0x229;
+        return PROP_229_HONEYCOMB;
     }
     if (sp20) {
         if (!flag_getAndSetValue(FLAG_031_SKILL_STOP_HONEYCOMB_SEEN, 1)) {
-            return 0x197;
+            return PROP_197_SKILL_STOP_HONEYCOMB;
         }
         if (rand < 0.04998779297f) {
-            return 0x197;
+            return PROP_197_SKILL_STOP_HONEYCOMB;
         }
     }
     if (sp1C) {
         if (!flag_getAndSetValue(FLAG_030_RANDOM_STOP_HONEYCOMB_SEEN, 1)) {
-            return 0x196;
+            return PROP_196_RANDOM_STOP_HONEYCOMB;
         }
         if (rand < 0.04998779297f) {
-            return 0x196;
+            return PROP_196_RANDOM_STOP_HONEYCOMB;
         }
     }
-    return 0x229;
+    return PROP_229_HONEYCOMB;
 }
 
 // Spawns the bouncing actors of table entry type_idx and gives them a random initial velocity.
@@ -173,7 +173,7 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
         }
         if (i == 0 && first != NULL) {
             actor = actorList_getFromMarker(first);
-        } else if (entry->actorId != 0x229) {
+        } else if (entry->actorId != PROP_229_HONEYCOMB) {
             actor = actor_spawnWithYaw_f32(entry->actorId, pos, 0);
         } else {
             actor = actor_spawnWithYaw_f32(func_80800078_chbounce(), pos, 0);
@@ -271,18 +271,18 @@ Actor* chbounce_entrypoint_7(s32 arg0, f32* arg1, PropId arg2)
             mem->unk2C = 1.8f;
             mem->unk2A = 20000;
             break;
-        case PROP_136_CHEATOPAGE_REAL:
-        case PROP_3C6_TICKET_REAL:
+        case PROP_136_CHEATO_PAGE_REAL:
+        case PROP_3C6_BIG_TOP_TICKET_REAL:
             mem->sfxId = 0x404;
             mem->unk2C = 1.8f;
             mem->unk2A = 20000;
             break;
-        case 0x513:
+        case PROP_513_ICE_KEY:
             mem->sfxId = 0x3E9;
             mem->unk2C = 1.0f;
             mem->unk2A = 16000;
             break;
-        case 0x517:
+        case PROP_517_SECRET_EGGS:
             mem->sfxId = 0x53D;
             mem->unk2C = 1.6f;
             mem->unk2A = 16000;

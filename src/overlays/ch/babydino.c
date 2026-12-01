@@ -28,7 +28,7 @@ ActorAnimation D_80800728_chbabydino[9] = {
     {0.45f, ASSET_14C_ANIM_STYRACOSAURUS_FAMILY_WALK, 0},
     {6.5f, ASSET_14D_ANIM_STYRACOSAURUS_FAMILY_IDLE, 0},
 };
-ActorData D_80800770_chbabydino = {393, 312, ASSET_6CC_MODEL_SCRUT, 1, D_80800728_chbabydino, func_8080011C_chbabydino, func_8080011C_chbabydino,
+ActorData D_80800770_chbabydino = {MARKER_189_WW_SCRUT, PROP_138_WW_SCRUT, ASSET_6CC_MODEL_SCRUT, 1, D_80800728_chbabydino, func_8080011C_chbabydino, func_8080011C_chbabydino,
     actor_drawWithPreDrawEvent, 0, 0, 2.5f, 0, 0, {{16388, 288}}, func_8080028C_chbabydino, NULL,
     0, 0, func_8080000C_chbabydino, actor_new, {{-32768, 1106}}, func_808002AC_chbabydino,
     NULL};

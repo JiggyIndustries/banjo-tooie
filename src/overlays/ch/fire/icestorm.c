@@ -84,10 +84,10 @@ void func_80800360_chfireicestorm(Actor *arg0);
 
 s16 D_80800E80_chfireicestorm[10] = {19, 1537, 13, 243, 268, 24, 1, 1000, 5000, 0};
 s16 D_80800E94_chfireicestorm[10] = {19, 1539, 13, 243, 268, 24, 1, 1000, 5000, 0};
-ActorData D_80800EA8_chfireicestorm = {344, 1276, 0, 1, NULL, func_808001CC_chfireicestorm, func_80102EC0, func_8010A730,
+ActorData D_80800EA8_chfireicestorm = {MARKER_158_GENERIC, PROP_4FC_HFP_FIRE_ICE_STORM_CONTROLLER, 0, 1, NULL, func_808001CC_chfireicestorm, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800360_chfireicestorm, NULL, 0, 0, func_80800018_chfireicestorm,
     actor_new, {{-32768, 9730}}, func_80800384_chfireicestorm, NULL};
-ActorData D_80800EF0_chfireicestorm = {344, 1277, 0xFFFF, 1, NULL, func_80800A50_chfireicestorm, func_80102EC0, actor_draw,
+ActorData D_80800EF0_chfireicestorm = {MARKER_158_GENERIC, PROP_4FD_HFP_FIRE_ICE_STORM_ROCK, 0xFFFF, 1, NULL, func_80800A50_chfireicestorm, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108EE8, 0, 0, func_80800A40_chfireicestorm,
     actor_new, {{0, 0}}, func_80800BA4_chfireicestorm, NULL};
 s16 D_80800F38_chfireicestorm[10] = {19, 1155, 22, 16000, 14, 307, 368, 384, 0, 0};
@@ -148,9 +148,9 @@ void func_80800018_chfireicestorm(Actor *actor)
     }
     actor->unk64_19 = flag_getValue(FLAG_049_HFP_STONE_BUILDING_BROKEN) != 0 || actor->unk64_20 != 0;
     if (!actor->unk64_19) {
-        _subaddiemarker_entrypoint_1(actor, 0x320, 0x32, &marker, 1);
+        _subaddiemarker_entrypoint_1(actor, PROP_320_POINT_B_UNKNOWN, 0x32, &marker, 1);
         ml_vec3f_copy(FIREICESTORM_DATA(actor)->unk0, marker.position);
-        _subaddiemarker_entrypoint_1(actor, 0x320, 0x33, &marker, 1);
+        _subaddiemarker_entrypoint_1(actor, PROP_320_POINT_B_UNKNOWN, 0x33, &marker, 1);
         ml_vec3f_copy(FIREICESTORM_DATA(actor)->unk10, marker.position);
     }
 }
@@ -301,7 +301,7 @@ Actor *func_80800608_chfireicestorm(Actor *actor)
     spawn_pos[0] += rand_fBounded(-100.0f, 100.0f);
     spawn_pos[1] += 2500.0f;
     spawn_pos[2] += rand_fBounded(-100.0f, 100.0f);
-    rock = func_80108528(0x4FD, spawn_pos, 0, &actor);
+    rock = func_80108528(PROP_4FD_HFP_FIRE_ICE_STORM_ROCK, spawn_pos, 0, &actor);
     rock->unk64_20 = actor->unk64_20;
     func_80102FDC(rock, rand_fBounded(0.95f, 1.25f));
     ml_getdiff_vec3f(FIREICESTORM2_DATA(rock)->unk10, player_pos, spawn_pos);
@@ -325,7 +325,7 @@ Actor *func_808007EC_chfireicestorm(Actor *actor)
 
     ml_vec3f_copy(start_pos, FIREICESTORM_DATA(actor)->unk0);
     ml_vec3f_copy(target_pos, FIREICESTORM_DATA(actor)->unk10);
-    rock = func_80108528(0x4FD, start_pos, 0, &actor);
+    rock = func_80108528(PROP_4FD_HFP_FIRE_ICE_STORM_ROCK, start_pos, 0, &actor);
     rock->unk3C = actor->unk0;
     rock->unk64_20 = 0;
     rock->unk64_19 = 1;
@@ -400,7 +400,7 @@ void func_80800A50_chfireicestorm(Actor *actor)
                                             D_80800F38_chfireicestorm);
         if (hit) {
             if (actor->unk64_19)
-                event_sendToActorsOfType(0x4A4, EVENT_40_ACTOR_KILLED, 0);
+                event_sendToActorsOfType(PROP_4A4_HFP_EXPLODE_BUILDING, EVENT_40_ACTOR_KILLED, 0);
             func_80800D0C_chfireicestorm(actor);
         } else if (timer_reachedZero(&actor->unk58)) {
             _subaddiefade_entrypoint_3(actor);

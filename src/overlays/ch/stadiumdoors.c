@@ -4,7 +4,7 @@ void func_808000FC_chstadiumdoors(Actor* arg0);
 void func_80800000_chstadiumdoors(Actor* arg0);
 
 s16 D_80800270_chstadiumdoors[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
-ActorData D_80800280_chstadiumdoors = {597, 370, ASSET_65D_MODEL_MT_MAYAN_KICKBALL_STADIUM_DOOR, 1, NULL, func_808000FC_chstadiumdoors, func_80105834, actor_draw,
+ActorData D_80800280_chstadiumdoors = {MARKER_255_STADIUM_DOORS, PROP_172_STADIUM_DOORS, ASSET_65D_MODEL_MT_MAYAN_KICKBALL_STADIUM_DOOR, 1, NULL, func_808000FC_chstadiumdoors, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{8, 2052}}, NULL, NULL, 0, 0, func_80800000_chstadiumdoors,
     actor_new, {{-32760, 2}}, NULL, NULL};
 

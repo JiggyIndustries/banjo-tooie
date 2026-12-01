@@ -21,16 +21,16 @@ void func_80800634_chhoney(Actor* arg0);
 void func_80800244_chhoney(Actor* arg0);
 s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80801020_chhoney[4] = {553, 406, 407, -1};
+s16 D_80801020_chhoney[4] = {PROP_229_HONEYCOMB, PROP_196_RANDOM_STOP_HONEYCOMB, PROP_197_SKILL_STOP_HONEYCOMB, -1};
 s16 D_80801028_chhoney[8] = {19, 1623, 22, 10000, 290, 2, 29, 0};
 s16 D_80801038_chhoney[8] = {19, 1657, 22, 18000, 1, 1500, 2500, 0};
-ActorData D_80801048_chhoney = {85, 553, ASSET_704_MODEL_HONEYCOMB_1, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
+ActorData D_80801048_chhoney = {MARKER_055_HONEYCOMB, PROP_229_HONEYCOMB, ASSET_704_MODEL_HONEYCOMB_1, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16384, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
     actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
-ActorData D_80801090_chhoney = {555, 406, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
+ActorData D_80801090_chhoney = {MARKER_22B_RANDOM_STOP_HONEYCOMB, PROP_196_RANDOM_STOP_HONEYCOMB, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
     actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
-ActorData D_808010D8_chhoney = {556, 407, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
+ActorData D_808010D8_chhoney = {MARKER_22C_SKILL_STOP_HONEYCOMB, PROP_197_SKILL_STOP_HONEYCOMB, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16544, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
     actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
 
@@ -111,14 +111,14 @@ void func_80800244_chhoney(Actor* arg0)
     _subaddieDll_entrypoint_4(arg0, !arg0->unk78_5);
     arg0->scale = 0.5f;
     switch (arg0->unk0->unk24_22) {
-        case 0x55:
+        case MARKER_055_HONEYCOMB:
             arg0->unk79_4 = 0;
             break;
-        case 0x22C:
+        case MARKER_22C_SKILL_STOP_HONEYCOMB:
             arg0->unk79_4 = 2;
             HONEY_DATA(arg0)->unk14 = func_80800000_chhoney();
             break;
-        case 0x22B:
+        case MARKER_22B_RANDOM_STOP_HONEYCOMB:
             arg0->unk79_4 = 1;
             HONEY_DATA(arg0)->unk14 = func_80800000_chhoney();
             break;
@@ -179,7 +179,7 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2)
             break;
         case EVENT_1F_ACTOR_PRE_DRAW:
             func_8010DD20(arg0, arg0->unk78_3 ? 2 : 3, (ModelBin *) arg2);
-            if (arg0->unk0->unk24_22 != 0x55) {
+            if (arg0->unk0->unk24_22 != MARKER_055_HONEYCOMB) {
                 modelRender_setAppendageVisibility(3, arg0->unk79_4);
             }
             break;
@@ -188,9 +188,9 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2)
             arg0->unk64_20 = 1 - arg0->unk78_3;
             func_80109EEC(arg0, 0x44);
             switch (arg0->unk0->unk24_22) {
-                case 0x55:
-                case 0x22B:
-                case 0x22C:
+                case MARKER_055_HONEYCOMB:
+                case MARKER_22B_RANDOM_STOP_HONEYCOMB:
+                case MARKER_22C_SKILL_STOP_HONEYCOMB:
                     if (!arg0->unk78_5) {
                         D_80127194++;
                         if (D_80127194 >= 11) {
@@ -257,10 +257,10 @@ void func_80800754_chhoney(Actor* arg0)
     f32 pos[3];
 
     switch (arg0->unk0->unk24_22) {
-        case 0x55:
+        case MARKER_055_HONEYCOMB:
             break;
-        case 0x22B:
-        case 0x22C:
+        case MARKER_22B_RANDOM_STOP_HONEYCOMB:
+        case MARKER_22C_SKILL_STOP_HONEYCOMB:
             if (arg0->unk7C_12) {
                 for (i = 0; i < 4; i++) {
                     if (rand_percentChance(0.03f)) {
@@ -356,7 +356,7 @@ void func_80800A5C_chhoney(Actor* arg0)
             } else {
                 actor_enableCollision(arg0);
             }
-            if ((arg0->unk0->unk24_22 == 0x22B || arg0->unk0->unk24_22 == 0x22C) && func_8010CAC0(arg0->position, 500) && max) {
+            if ((arg0->unk0->unk24_22 == MARKER_22B_RANDOM_STOP_HONEYCOMB || arg0->unk0->unk24_22 == MARKER_22C_SKILL_STOP_HONEYCOMB) && func_8010CAC0(arg0->position, 500) && max) {
                 func_8008FBE0(1);
             }
             func_80800754_chhoney(arg0);

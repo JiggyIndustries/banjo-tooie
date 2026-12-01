@@ -10,7 +10,7 @@ typedef struct {
 void func_8080005C_chcamwaypoint(Actor* arg0);
 void func_8080000C_chcamwaypoint(Actor* arg0);
 
-ActorData D_80800130_chcamwaypoint = {344, 477, 0, 1, NULL, func_8080005C_chcamwaypoint, func_80102EC0, func_8010A730,
+ActorData D_80800130_chcamwaypoint = {MARKER_158_GENERIC, PROP_1DD_CAM_WAYPOINT, 0, 1, NULL, func_8080005C_chcamwaypoint, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chcamwaypoint, actor_new,
     {{-32768, 9730}}, NULL, NULL};
 

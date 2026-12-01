@@ -14,15 +14,15 @@ s32 func_808007F4_chjiggytemple(Actor* this, s32 msg, s32 arg2);
 void func_800B5450_raw(s32);
 
 ActorAnimation D_808008B0_chjiggytemple[3] = {{0.0f, 0, 0}, {16.79f, ASSET_4C9_ANIM_JIGGYWIGGY_DISCIPLE_IDLE, 0}, {16.79f, ASSET_4C9_ANIM_JIGGYWIGGY_DISCIPLE_IDLE, 0}};
-ActorData D_808008C8_chjiggytemple = {344, 486, ASSET_937_MODEL_DISCIPLE_JIGGYWIGGY, 1, D_808008B0_chjiggytemple, func_80800034_chjiggytemple, func_80102EC0,
+ActorData D_808008C8_chjiggytemple = {MARKER_158_GENERIC, PROP_1E6_DISCIPLE_JIGGYWIGGY, ASSET_937_MODEL_DISCIPLE_JIGGYWIGGY, 1, D_808008B0_chjiggytemple, func_80800034_chjiggytemple, func_80102EC0,
     actor_draw, 0x3E8, 0, 0.0f, 0, 0, {{0, 296}}, func_808000A8_chjiggytemple,
     NULL, 0, 0, NULL, actor_new, {{-32768, 9218}}, func_808000B0_chjiggytemple,
     NULL};
 subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {FLAG_3ED_DIALOG_IOH_JIGGYWIGGY_DISCIPLE, 300, ASSET_1505_DIALOG_JIGGYWIGGY_DISCIPLE_FIRST_MEET, ASSET_1506_DIALOG_JIGGYWIGGY_DISCIPLE_REPEAT, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
-ActorData D_8080092C_chjiggytemple = {172, 487, ASSET_968_MODEL_IOH_JIGGYWIGGY_TEMPLE_DOOR, 1, NULL, _chdoor_update, func_80102EC0, actor_draw, 0,
+ActorData D_8080092C_chjiggytemple = {MARKER_0AC_DOOR, PROP_1E7_IOH_JIGGYWIGGY_TEMPLE_DOOR, ASSET_968_MODEL_IOH_JIGGYWIGGY_TEMPLE_DOOR, 1, NULL, _chdoor_update, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, actor_new,
     {{-32768, 9218}}, func_80800438_chjiggytemple, NULL};
-ActorData D_80800974_chjiggytemple = {344, 1202, ASSET_81B_MODEL_BEAM, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
+ActorData D_80800974_chjiggytemple = {MARKER_158_GENERIC, PROP_4B2_JIGGY_TEMPLE_BEAM, ASSET_81B_MODEL_BEAM, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
     0, 0x4E20, 0.0f, 0, 0, {{2, 1024}}, func_80800784_chjiggytemple, NULL, 0, 0,
     NULL, actor_new, {{-32768, 1026}}, func_808007F4_chjiggytemple, NULL};
 s16 D_808009BC_chjiggytemple[10] = {19, 1651, 32, 2, 22, 13000, 10, 217, 0, 0};
@@ -108,7 +108,7 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
 
         case EVENT_2F_ACTOR_DIALOG_EVENT:
             if (!flag_getValue(FLAG_532_IOH_JIGGYWIGGY_TEMPLE_DOOR_OPEN)) {
-                event_sendToActorsOfType(0x1E7, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(PROP_1E7_IOH_JIGGYWIGGY_TEMPLE_DOOR, EVENT_07_ACTIVATE, 0);
                 func_800C01A8(0x6B, 0);
                 _capod_entrypoint_13(this->unk0, NULL, 5, 0x2020);
             }

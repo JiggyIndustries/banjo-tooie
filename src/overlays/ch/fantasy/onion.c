@@ -19,7 +19,7 @@ void func_808000BC_chfantasyonion(Actor* arg0);
 
 ActorAnimation D_80800730_chfantasyonion[3] = {{0.0f, 0, 0}, {1.3f, ASSET_40A_ANIM_CCL_ONION_IDLE, 1}, {1.3f, ASSET_40A_ANIM_CCL_ONION_IDLE, 1}};
 f32 D_80800748_chfantasyonion[3] = {0.0f, 0.0f, 0.0f};
-ActorData D_80800754_chfantasyonion = {344, 1151, ASSET_89F_MODEL_CCL_ONION, 1, D_80800730_chfantasyonion, chfantasyonion_update, func_80105834,
+ActorData D_80800754_chfantasyonion = {MARKER_158_GENERIC, PROP_47F_CCL_ONION, ASSET_89F_MODEL_CCL_ONION, 1, D_80800730_chfantasyonion, chfantasyonion_update, func_80105834,
     func_80800624_chfantasyonion, 0, 0, 0.0f, 0, 0, {{128, 2080}}, func_808006E0_chfantasyonion,
     func_80108ED0, 0, 0, func_808000BC_chfantasyonion, actor_new, {{-32736, 17410}},
     NULL, NULL};

@@ -59,7 +59,7 @@ ActorAnimation D_80800A90_chmrsboggy[9] = {
     {2.1f, ASSET_3EE_ANIM_MRS_BOGGY_IDLE_KIDS_RETURNED, 1},
     {0.8f, ASSET_104_ANIM_MRS_BOGGY_WALK, 1},
 };
-ActorData D_80800AD8_chmrsboggy = {401, 319, ASSET_6B7_MODEL_MRS_BOGGY, 1, D_80800A90_chmrsboggy, func_80102EC0, func_80800088_chmrsboggy,
+ActorData D_80800AD8_chmrsboggy = {MARKER_191_MRS_BOGGY, PROP_13F_MRS_BOGGY, ASSET_6B7_MODEL_MRS_BOGGY, 1, D_80800A90_chmrsboggy, func_80102EC0, func_80800088_chmrsboggy,
     actor_draw, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
     NULL, 0, 0, func_8080000C_chmrsboggy, actor_new, {{-31728, 29718}}, (s32 (*)(Actor *, s32, s32)) func_808002B0_chmrsboggy,
     NULL};
@@ -121,7 +121,7 @@ void func_80800088_chmrsboggy(Actor* arg0)
                     _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_109E_DIALOG_MRS_BOGGY_WW_COMPLETE, 0x4E, position, 0x3E);
                     func_80102424(arg0, 7);
                 } else {
-                    func_80800878_chmrsboggy(arg0, 0xE, 0x31, _subaddiefind_entrypoint_2(0x142, 0)->unk0);
+                    func_80800878_chmrsboggy(arg0, 0xE, 0x31, _subaddiefind_entrypoint_2(PROP_142_GROGGY, 0)->unk0);
                     func_80102424(arg0, 1);
                 }
             }
@@ -179,7 +179,7 @@ s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
         case EVENT_B8_GET_DIALOG_ID:
             return func_80800990_chmrsboggy() ? 0x109C : 0x109B;
         case EVENT_95_ACTOR_SPAWNED:
-            MRSBOGGY_DATA(actor)->unk14 = _glsplinefind_entrypoint_0(0x357, MRSBOGGY_DATA(actor)->unk0);
+            MRSBOGGY_DATA(actor)->unk14 = _glsplinefind_entrypoint_0(PROP_357_TERRY_BABY_PATH_START, MRSBOGGY_DATA(actor)->unk0);
             break;
         case EVENT_23_UNKNOWN:
             if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) {
@@ -225,7 +225,7 @@ void func_808005D8_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
     s32 result;
 
     if (arg1 == 0x109D) {
-        func_80102424(_subaddiefind_entrypoint_2(0x142, 0), 0xE);
+        func_80102424(_subaddiefind_entrypoint_2(PROP_142_GROGGY, 0), 0xE);
         func_80102424(arg0, 5);
         func_80800878_chmrsboggy(arg0, 0x99, 0x30, NULL);
         return;

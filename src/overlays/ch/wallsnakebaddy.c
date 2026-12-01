@@ -32,7 +32,7 @@ u8 D_80800798_chwallsnakebaddy[4] = {95, 150, 10, 230};
 s16 D_8080079C_chwallsnakebaddy[6] = {19, 1055, 22, 17000, 0, 0};
 s16 D_808007A8_chwallsnakebaddy[6] = {19, 1045, 22, 17000, 0, 0};
 ActorData D_808007B4_chwallsnakebaddy = {
-    345, 273, ASSET_666_MODEL_SNAPDRAGON, 1, D_808006A0_chwallsnakebaddy, func_80800000_chwallsnakebaddy, func_80105834,
+    MARKER_159_WALL_SNAKE_BADDY, PROP_111_WALL_SNAKE_BADDY, ASSET_666_MODEL_SNAPDRAGON, 1, D_808006A0_chwallsnakebaddy, func_80800000_chwallsnakebaddy, func_80105834,
     func_8080027C_chwallsnakebaddy, 0x7D0, 0, 0.0f, 0, 0, {{0, 34}}, NULL, func_80108ED0, 0, 0,
     func_80800650_chwallsnakebaddy, actor_new, {{-32720, 9233}}, func_808005D8_chwallsnakebaddy,
     D_808006E0_chwallsnakebaddy

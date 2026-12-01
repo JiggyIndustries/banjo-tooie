@@ -1,6 +1,6 @@
 #include "core2/climb.h"
 
-s32 D_80117EB0[4] = {353, -1, 0, 0};
+s32 D_80117EB0[4] = {PROP_161_CLIMB_EXIT, -1, 0, 0};
 
 s32 func_80098530(void) 
 {

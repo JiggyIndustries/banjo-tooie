@@ -47,10 +47,10 @@ void func_8008EE88(PlayerState* self, f32 arg1)
 	f32 pos[3];
 
 	player_getCoords(self, pos);
-	func_8008EEC4(self, pos, arg1, 0x270);
+	func_8008EEC4(self, pos, arg1, MARKER_270_CLOCKWORK_EGG);
 }
 
-void func_8008EEC4(PlayerState* self, f32* pos, f32 arg2, s32 arg3)
+void func_8008EEC4(PlayerState* self, f32* pos, f32 arg2, MarkerId arg3)
 {
 	func_800CB840(1, self->unk184);
 	func_80109C4C(pos, arg2, 2, func_8008EE1C, self->unk184, func_8008E938(self), arg3);

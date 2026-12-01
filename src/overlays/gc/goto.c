@@ -6,7 +6,7 @@ s8 D_80800710_gcgoto[16] = {3, 15, 1, 2, 14, 13, 30, 4, 5, 0, 6, 9, -1, 0, 0, 0}
 s8 D_80800720_gcgoto[12] = {39, 32, 10, 17, 18, 12, 31, 7, -1, 0, 0, 0};
 s8 D_8080072C_gcgoto[16] = {27, 20, 19, 34, 36, 37, 21, 23, 40, 35, 22, 33, 16, 11, -1, 0};
 s8 D_8080073C_gcgoto[4] = {8, 38, -1, 0};
-s32 D_80800740_gcgoto[4] = {589, 590, 591, -1};
+s32 D_80800740_gcgoto[4] = {PROP_24D_TRANSITION_WALK_TARGET, PROP_24E_TRANSITION_WALK_DIRECTION, PROP_24F_TRANSITION_WALK_DIRECTION_FLAT, -1};
 
 s32 func_80800000_gcgoto(s8* list, s16 id)
 {

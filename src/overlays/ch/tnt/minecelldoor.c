@@ -5,7 +5,7 @@ void func_808000F4_chtntminecelldoor(Actor* arg0);
 void func_8080000C_chtntminecelldoor(Actor* arg0);
 s32 func_80800034_chtntminecelldoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800140_chtntminecelldoor = {172, 331, ASSET_6AB_MODEL_GGM_GLOOMY_CAVERNS_CELL_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800140_chtntminecelldoor = {MARKER_0AC_DOOR, PROP_14B_TNT_MINE_CELL_DOOR, ASSET_6AB_MODEL_GGM_GLOOMY_CAVERNS_CELL_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chtntminecelldoor, actor_new,
     {{-32760, 11266}}, func_80800034_chtntminecelldoor, NULL};
 s16 D_80800188_chtntminecelldoor[36] = {

@@ -53,7 +53,7 @@ s16 D_80801238_chpufferfish[40] = {
 s16 D_80801288_chpufferfish[8] = {19, 1275, 10, 204, 22, 30000, 27, 0};
 s16 D_80801298_chpufferfish[8] = {19, 1457, 27, 1, 1000, 3000, 0, 0};
 ActorData D_808012A8_chpufferfish = {
-    304, 666, ASSET_6E6_MODEL_PUFFERFISH, 1, D_80801174_chpufferfish, func_80800040_chpufferfish, func_80105834,
+    MARKER_130_PUFFERFISH, PROP_29A_PUFFERFISH, ASSET_6E6_MODEL_PUFFERFISH, 1, D_80801174_chpufferfish, func_80800040_chpufferfish, func_80105834,
     actor_draw, 0x1770, 0, 0.0f, 0, 0, {{32, 353}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chpufferfish, actor_new, {{-32704, 21517}}, func_808003C8_chpufferfish,
     D_80801160_chpufferfish

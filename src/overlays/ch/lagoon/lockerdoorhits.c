@@ -16,7 +16,7 @@ s16 D_808003F8_chlagoonlockerdoorhits[28] = {17, 0, 25, 5, 0, 10, -13, -3, 9, -3
     -9, 21, -4, -8, 0, -10, -27, 0};
 u8 D_80800430_chlagoonlockerdoorhits[44] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xA, 0xB, 0xC, 0xD, 0xE, 4, 1, 7, 3, 8, 2, 0xB, 5, 0xA,
     6, 0xD, 9, 0xE, 0xC, 2, 8, 0xB, 4, 0xA, 1, 0xD, 6, 0xE, 5, 3, 0xC, 9, 7, 0, 0};
-ActorData D_8080045C_chlagoonlockerdoorhits = {885, 1174, 0xFFFF, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+ActorData D_8080045C_chlagoonlockerdoorhits = {MARKER_375_JRL_LOCKER_DOOR_HITS, PROP_496_JRL_LOCKER_DOOR_HITS, 0xFFFF, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chlagoonlockerdoorhits,
     actor_new, {{-32768, 11266}}, chlagoonlockerdoorhits_eventHandler, NULL};
 

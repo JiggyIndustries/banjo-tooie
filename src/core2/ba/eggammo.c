@@ -34,7 +34,7 @@ void func_80094390(PlayerState *player)
         (_batimer_decrement(player, 0xD) != 0)) {
         func_8009E9F0(0.0f);
         func_80094430(player, 0);
-        event_sendToActorsOfType(0x1CD, EVENT_76_GOLDEN_EGG_TIMER_ENDED, 0);
+        event_sendToActorsOfType(PROP_1CD_NEST_GOLDEN_EGGS, EVENT_76_GOLDEN_EGG_TIMER_ENDED, 0);
     }
 
     if (gcdialog_hasCurrentTextId() == 0) {

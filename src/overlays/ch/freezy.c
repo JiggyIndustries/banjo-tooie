@@ -10,7 +10,7 @@ void func_80800080_chfreezy(Actor* this);
 void func_8080000C_chfreezy(Actor* this);
 s32 func_80800190_chfreezy(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_80800700_chfreezy = {758, 867, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_80800080_chfreezy, func_80105834, actor_draw,
+ActorData D_80800700_chfreezy = {MARKER_2F6_FREEZY, PROP_363_FREEZY, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_80800080_chfreezy, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16, 0}}, NULL, func_80108ED0, 0, 8, func_8080000C_chfreezy,
     actor_new, {{-32736, 0}}, func_80800190_chfreezy, NULL};
 s16 D_80800748_chfreezy[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 0, 0, 0};
@@ -121,7 +121,7 @@ void chfreezy_entrypoint_2(Unk80132ED0* marker, s32 setScale, s32 x, s32 y, s32 
     owner = actorList_getFromMarker(marker);
     freezy = _chnewfreezy_entrypoint_0(owner->unk0, x, y, z);
     if (freezy == NULL) {
-        freezy = spawn_child_actor(0x363, &owner);
+        freezy = spawn_child_actor(PROP_363_FREEZY, &owner);
     } else {
         owner = actorList_getFromMarker(marker);
     }
@@ -135,7 +135,7 @@ void chfreezy_entrypoint_2(Unk80132ED0* marker, s32 setScale, s32 x, s32 y, s32 
 
 void func_8080044C_chfreezy(Actor* this, Actor* owner, s32 setScale)
 {
-    if (this->unk0->unk24_22 == 0x2F6) {
+    if (this->unk0->unk24_22 == MARKER_2F6_FREEZY) {
         ml_vec3f_copy(this->rotation, owner->rotation);
         func_80103DFC(owner, this->position);
         func_808004B8_chfreezy(this, owner, setScale);
@@ -147,7 +147,7 @@ void func_808004B8_chfreezy(Actor* this, Actor* owner, s32 setScale)
     f32 size;
     f32 ratio;
 
-    if (this->unk0->unk24_22 == 0x2F6) {
+    if (this->unk0->unk24_22 == MARKER_2F6_FREEZY) {
         size = func_800EC708(owner->unk0);
         ratio = func_800EC708(this->unk0) / this->scale;
         this->unk50 = size / ratio;

@@ -91,7 +91,7 @@ void func_80800118_chsecreteggs(Actor* arg0)
             {
                 flag_setValueTrue(FLAG_3E7_SNS_YELLOW_EGG_HATCHED);
 
-                event_sendToActorsOfType(0x514, EVENT_18_HATCH, arg0->unk7A_5 ? 1 : 0);
+                event_sendToActorsOfType(PROP_514_HEGGY, EVENT_18_HATCH, arg0->unk7A_5 ? 1 : 0);
             }
             _subaddiefade_entrypoint_3(arg0);
         }
@@ -99,7 +99,7 @@ void func_80800118_chsecreteggs(Actor* arg0)
     }
 }
 
-ActorData D_8080050C_chsecreteggs = {344, 1303, ASSET_976_MODEL_YELLOW_EGG, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
+ActorData D_8080050C_chsecreteggs = {MARKER_158_GENERIC, PROP_517_SECRET_EGGS, ASSET_976_MODEL_YELLOW_EGG, 1, D_80800490_chsecreteggs, func_80800118_chsecreteggs, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
     func_808000C0_chsecreteggs, actor_new, {{-32768, 1026}}, func_80800328_chsecreteggs,
     NULL};

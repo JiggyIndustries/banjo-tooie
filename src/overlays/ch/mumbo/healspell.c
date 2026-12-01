@@ -74,7 +74,7 @@ void func_80800074_chmumbohealspell(Actor* this)
             break;
 
         case 9:
-            target = _subaddiefind_entrypoint_2(0x52D, 0);
+            target = _subaddiefind_entrypoint_2(PROP_52D_SCRAT_HEALED, 0);
             if (target != NULL) {
                 fx = actor_getAdditionalMem(this, 0);
                 _sumumbofx_entrypoint_7(fx, func_80103EAC(target), 0, 0x3C, target->position, NULL, NULL);
@@ -86,7 +86,7 @@ void func_80800074_chmumbohealspell(Actor* this)
             break;
 
         case 10:
-            target2 = _subaddiefind_entrypoint_2(0x52D, 0);
+            target2 = _subaddiefind_entrypoint_2(PROP_52D_SCRAT_HEALED, 0);
             fx = actor_getAdditionalMem(this, 0);
             _sumumbofx_entrypoint_7(fx, func_80103EAC(target2), 0, 0x3C, target2->position, NULL, NULL);
             _sumumbofx_entrypoint_14(actor_getAdditionalMem(this, 0));
@@ -186,7 +186,7 @@ void func_80800450_chmumbohealspell(Actor* this, s32 state)
 
         case 10:
             _sumumbofx_entrypoint_16(actor_getAdditionalMem(this, 0), 3.0f);
-            event_sendToActorsOfType(0x52D, EVENT_33_STYRACOSAURUS_KID_HELPED, 0);
+            event_sendToActorsOfType(PROP_52D_SCRAT_HEALED, EVENT_33_STYRACOSAURUS_KID_HELPED, 0);
             break;
 
         case 11:
@@ -209,7 +209,7 @@ void func_80800740_chmumbohealspell(Actor* this)
     _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 0), 1400.0f, 500.0f, 0, 0x3C, sp38, sp2C, sp44);
 }
 
-ActorData D_80800900_chmumbohealspell = {344, 1240, 0xFFFF, 1, NULL, func_80800074_chmumbohealspell, func_80105834, func_80800800_chmumbohealspell,
+ActorData D_80800900_chmumbohealspell = {MARKER_158_GENERIC, PROP_4D8_MUMBO_HEAL_SPELL, 0xFFFF, 1, NULL, func_80800074_chmumbohealspell, func_80105834, func_80800800_chmumbohealspell,
     0, 0, 2.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chmumbohealspell,
     actor_new, {{-32768, 1024}}, func_808003A8_chmumbohealspell, NULL};
 

@@ -45,7 +45,7 @@ s16 D_80800EA8_chfloaty[36] = {
     29, ASSET_9E6_SPRITE_BROWN_SPARKLE, 27, -700, 300, 45, 100, 200, 13, 30, 22, 4098, 39, 0, 100, 0, 200, 34, 0, 0, 76, 153,
     21, 51, 179, 43, 192, 256, 4, 153, 7, 3, 49, -10, -10, 0
 };
-ActorData D_80800EF0_chfloaty = {344, 1158, ASSET_924_MODEL_FLOATUS, 1, D_80800E08_chfloaty, func_80800118_chfloaty, func_80105834,
+ActorData D_80800EF0_chfloaty = {MARKER_158_GENERIC, PROP_486_FLOATY, ASSET_924_MODEL_FLOATUS, 1, D_80800E08_chfloaty, func_80800118_chfloaty, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{128, 292}}, func_80800C4C_chfloaty, func_80108ED0,
     0, 0, NULL, actor_new, {{-31232, 16384}}, func_8080090C_chfloaty, NULL};
 
@@ -247,7 +247,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
             }
             return 1;
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            spawned = func_80108528(0x486, actor->position, (s32) actor->rotation[1], &actor);
+            spawned = func_80108528(PROP_486_FLOATY, actor->position, (s32) actor->rotation[1], &actor);
             func_808006AC_chfloaty(spawned, 3);
             spawned->unk74_7 = actor->unk74_7;
             return 1;

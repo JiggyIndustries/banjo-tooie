@@ -5,7 +5,7 @@ extern ActorAnimation D_8011A248[];
 void func_80800094_chminelightswitch(Actor* arg0);
 s32 func_80800000_chminelightswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000C0_chminelightswitch = {711, 770, ASSET_6A7_MODEL_GGM_MINE_LIGHT_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
+ActorData D_808000C0_chminelightswitch = {MARKER_2C7_GGM_MINE_LIGHT_SWITCH, PROP_302_GGM_MINE_LIGHT_SWITCH, ASSET_6A7_MODEL_GGM_MINE_LIGHT_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800094_chminelightswitch,
     actor_new, {{-32768, 11266}}, func_80800000_chminelightswitch, NULL};
 

@@ -13,11 +13,11 @@ void func_80800868_chjigsawbitcont(Actor* this);
 
 s16 D_808009A0_chjigsawbitcont[4] = {19, 1001, 24, 0};
 JigsawBitContEntry D_808009A8_chjigsawbitcont[1] = {{17, 3, 0.5f, 2.5f, FLAG_40F_GGM_JIGGY_BOULDER_PIECES_RELEASED, FLAG_410_GGM_JIGGY_BOULDER_PIECE_1_COLLECTED}};
-ActorData D_808009B8_chjigsawbitcont = {612, 384, 0, 1, NULL, func_80800214_chjigsawbitcont, func_80105834, func_8010A730,
+ActorData D_808009B8_chjigsawbitcont = {MARKER_264_GGM_JIGGY_BOULDER_PIECE_CONTROLLER, PROP_180_GGM_JIGGY_BOULDER_PIECE_CONTROLLER, 0, 1, NULL, func_80800214_chjigsawbitcont, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0x28, 0, func_808002E4_chjigsawbitcont,
     actor_new, {{-32768, 514}}, func_80800084_chjigsawbitcont, NULL};
 s16 D_80800A00_chjigsawbitcont[20] = {29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 12, 20, 34, 76, 102, 25, 12, 42, 0, 2, 128, 192, 21, 0, 2, 22, 4, 0};
-ActorData D_80800A28_chjigsawbitcont = {611, 383, ASSET_6A5_MODEL_GGM_JIGGY_BOULDER_PIECE, 1, NULL, func_808006D8_chjigsawbitcont, func_80105834, actor_draw,
+ActorData D_80800A28_chjigsawbitcont = {MARKER_263_GGM_JIGGY_BOULDER_PIECE, PROP_17F_GGM_JIGGY_BOULDER_PIECE, ASSET_6A5_MODEL_GGM_JIGGY_BOULDER_PIECE, 1, NULL, func_808006D8_chjigsawbitcont, func_80105834, actor_draw,
     0x5DC, 0, 0.8f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800868_chjigsawbitcont,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -107,7 +107,7 @@ void func_808002E4_chjigsawbitcont(Actor* this)
         return;
     }
     mem->collected = 0;
-    count = _gccubesearch_entrypoint_9(0x312, props, 3);
+    count = _gccubesearch_entrypoint_9(PROP_312_GGM_JIGGY_BOULDER_PIECE_SPAWN, props, 3);
     for (i = 0; i < count; i++) {
         ml_vec3s_to_vec3f(mem->positions[i], props[i]->position);
     }
@@ -235,7 +235,7 @@ void func_80800890_chjigsawbitcont(Actor* this, s32 index, s32 arg2)
     Actor* bit;
     JigsawBitContMem* mem;
 
-    bit = spawn_child_actor(0x17F, &this);
+    bit = spawn_child_actor(PROP_17F_GGM_JIGGY_BOULDER_PIECE, &this);
     mem = actor_getAdditionalMem(this, 0);
     bit->unk6C_0 = index;
     ml_vec3f_copy(BIT_DATA(bit)->home, mem->positions[bit->unk6C_0]);

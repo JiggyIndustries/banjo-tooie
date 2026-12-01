@@ -5,7 +5,7 @@ void func_808000A8_chminelobbydoor(Actor* arg0);
 void func_8080000C_chminelobbydoor(Actor* arg0);
 s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001F0_chminelobbydoor = {172, 697, ASSET_850_MODEL_GGM_ORDNANCE_STORAGE_ENTRANCE_DOOR, 4, NULL, func_808000A8_chminelobbydoor, func_80105834, actor_draw,
+ActorData D_808001F0_chminelobbydoor = {MARKER_0AC_DOOR, PROP_2B9_GGM_LOBBY_DOOR, ASSET_850_MODEL_GGM_ORDNANCE_STORAGE_ENTRANCE_DOOR, 4, NULL, func_808000A8_chminelobbydoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_8080000C_chminelobbydoor,
     actor_new, {{-32760, 9234}}, func_8080018C_chminelobbydoor, NULL};
 

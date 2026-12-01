@@ -10,10 +10,10 @@ void func_80800000_chwaspstatue(Actor* this);
 s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2);
 void func_80800544_chwaspstatue(Actor* this);
 
-ActorData D_80800740_chwaspstatue = {850, 1039, ASSET_8D0_MODEL_CCL_ZUBBA_STATUE, 1, NULL, func_8080003C_chwaspstatue, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80800740_chwaspstatue = {MARKER_352_CCL_ZUBBA_STATUE, PROP_40F_CCL_ZUBBA_STATUE, ASSET_8D0_MODEL_CCL_ZUBBA_STATUE, 1, NULL, func_8080003C_chwaspstatue, func_80105834, actor_drawWithPreDrawEvent,
     0x3E8, 0x36B0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_80800000_chwaspstatue,
     actor_new, {{-32768, 9216}}, func_80800350_chwaspstatue, NULL};
-ActorData D_80800788_chwaspstatue = {853, 1041, ASSET_8D1_MODEL_CCL_ZUBBAS_NEST_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800788_chwaspstatue = {MARKER_355_CCL_ZUBBAS_NEST_DOOR, PROP_411_CCL_ZUBBAS_NEST_DOOR, ASSET_8D1_MODEL_CCL_ZUBBAS_NEST_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800544_chwaspstatue,
     actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
@@ -97,7 +97,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
             comusic_playTrack(0x10);
             func_800D2498(0xFF, 0, 0);
             _subaddiedialog_entrypoint_11(this->unk0, ASSET_1418_DIALOG_ZUBBA_STATUE_NEST_OPEN, 0xF, this->position, 0x6D);
-            event_sendToActorsOfType(0x411, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_411_CCL_ZUBBAS_NEST_DOOR, EVENT_07_ACTIVATE, 0);
             flag_setValueTrue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN);
             this->unk58 = 2.0f;
             func_800CE88C(0, 0);

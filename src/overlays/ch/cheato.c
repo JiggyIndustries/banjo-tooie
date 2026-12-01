@@ -39,7 +39,7 @@ ActorAnimation D_80800E60_chcheato[7] = {
     {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
     {0.8f, ASSET_220_ANIM_CHEATO_IDLE, 0},
 };
-ActorData D_80800E98_chcheato = {390, 309, ASSET_787_MODEL_CHEATO, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
+ActorData D_80800E98_chcheato = {MARKER_186_CHEATO, PROP_135_CHEATO, ASSET_787_MODEL_CHEATO, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
     func_8080035C_chcheato, 0, 0, 2.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0x14, func_8080000C_chcheato,
     actor_new, {{-32768, 1154}}, func_80800204_chcheato, NULL};
 subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {FLAG_068_DIALOG_CHEATO, 350, ASSET_1142_DIALOG_CHEATO_MEET, 0, 0x201, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 55, 0, 14, 8, 0, 2};
@@ -51,7 +51,7 @@ ActorData* chcheato_entrypoint_0(void) {
 
 void func_8080000C_chcheato(Actor* arg0)
 {
-    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 1U), 0x4E3U, -1, 3);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(arg0, 1U), PROP_4E3_PICKUP_CHEATO_PAGE, -1, 3);
     _subaddieitem_entrypoint_1(actor_getAdditionalMem(arg0, 1U), 5);
     func_8010A828(arg0, 9U);
 }

@@ -1,8 +1,8 @@
 #include "su/baddiefind.h"
 
-Actor* subaddiefind_entrypoint_11(s32, s32);
+Actor* subaddiefind_entrypoint_11(PropId, s32);
 
-Actor* subaddiefind_entrypoint_0(f32* arg0, s32 propId, s32 arg2, f32* arg3)
+Actor* subaddiefind_entrypoint_0(f32* arg0, PropId propId, s32 arg2, f32* arg3)
 {
     Actor* var_v0;
     Actor* var_s3;
@@ -17,7 +17,7 @@ Actor* subaddiefind_entrypoint_0(f32* arg0, s32 propId, s32 arg2, f32* arg3)
     var_v0 = actorList_getLast(&sp54);
     while (var_v0 != NULL)
     {
-        if (((propId == var_v0->unk6C_9) || (propId < 0)) && (arg2 != (var_v0->unk70_10)) && (var_v0->unk6C_9 != 0x215) && (var_v0->unk6C_9 != 0x243) && !(var_v0->unk64_17))
+        if (((propId == var_v0->unk6C_9) || (propId < 0)) && (arg2 != (var_v0->unk70_10)) && (var_v0->unk6C_9 != PROP_215_PLAYER_SHADOW) && (var_v0->unk6C_9 != PROP_243_BAD_SHAD) && !(var_v0->unk64_17))
         {
             //Get Distance between given coords and actor coords with matching propId
             temp_f0 = ml_vec3f_distance_sq(arg0, var_v0->position);
@@ -38,7 +38,7 @@ Actor* subaddiefind_entrypoint_0(f32* arg0, s32 propId, s32 arg2, f32* arg3)
     return var_s3;
 }
 
-Actor* subaddiefind_entrypoint_1(Actor* arg0, s32 arg1, s32 arg2, f32* arg3)
+Actor* subaddiefind_entrypoint_1(Actor* arg0, PropId arg1, s32 arg2, f32* arg3)
 {
     Actor* var_s5;
     Actor* var_v0;
@@ -51,7 +51,7 @@ Actor* subaddiefind_entrypoint_1(Actor* arg0, s32 arg1, s32 arg2, f32* arg3)
     var_v0 = actorList_getLast(&sp48);
     while (var_v0 != NULL)
     {
-        if (((arg1 == var_v0->unk6C_9) || (arg1 < 0)) && (arg2 != var_v0->unk70_10) && (var_v0->unk6C_9 != 0x215) && (var_v0->unk6C_9 != 0x243) && !(var_v0->unk64_17) && (var_v0->unk0 != arg0->unk0))
+        if (((arg1 == var_v0->unk6C_9) || (arg1 < 0)) && (arg2 != var_v0->unk70_10) && (var_v0->unk6C_9 != PROP_215_PLAYER_SHADOW) && (var_v0->unk6C_9 != PROP_243_BAD_SHAD) && !(var_v0->unk64_17) && (var_v0->unk0 != arg0->unk0))
         {
             temp_f0 = ml_vec3f_distance(arg0->position, var_v0->position);
             if (temp_f0 < var_f20)
@@ -69,7 +69,7 @@ Actor* subaddiefind_entrypoint_1(Actor* arg0, s32 arg1, s32 arg2, f32* arg3)
     return var_s5;
 }
 
-Actor* subaddiefind_entrypoint_2(s32 propId, s32* arg1)
+Actor* subaddiefind_entrypoint_2(PropId propId, s32* arg1)
 {
     Actor* var_v0;
     s32 sp20;
@@ -90,7 +90,7 @@ Actor* subaddiefind_entrypoint_2(s32 propId, s32* arg1)
     return NULL;
 }
 
-Actor* subaddiefind_entrypoint_3(s32 propId, s32* arg1)
+Actor* subaddiefind_entrypoint_3(PropId propId, s32* arg1)
 {
     Actor* var_v0;
 
@@ -106,7 +106,7 @@ Actor* subaddiefind_entrypoint_3(s32 propId, s32* arg1)
     return NULL;
 }
 
-s32 subaddiefind_entrypoint_4(s32 propId, Actor** arg1, s32 arg2)
+s32 subaddiefind_entrypoint_4(PropId propId, Actor** arg1, s32 arg2)
 {
     Actor* var_v0;
     s32 sp38;
@@ -131,7 +131,7 @@ s32 subaddiefind_entrypoint_4(s32 propId, Actor** arg1, s32 arg2)
     return var_s1;
 }
 
-s32 subaddiefind_entrypoint_5(s32 propId, Actor** arg1, s32 arg2, f32* arg3, f32 arg4, f32 (*arg5)(f32*, f32*))
+s32 subaddiefind_entrypoint_5(PropId propId, Actor** arg1, s32 arg2, f32* arg3, f32 arg4, f32 (*arg5)(f32*, f32*))
 {
     Actor* var_v0;
     s32 sp48;
@@ -189,7 +189,7 @@ s32 subaddiefind_entrypoint_6(s16* arg0, Actor** arg1, s32 arg2)
     return var_s1;
 }
 
-s32 subaddiefind_entrypoint_7(Actor* arg0, s32 propId, s32 arg2)
+s32 subaddiefind_entrypoint_7(Actor* arg0, PropId propId, s32 arg2)
 {
     f32 sp24;
     Actor* temp_v0;
@@ -223,7 +223,7 @@ Actor* subaddiefind_entrypoint_8(s32 arg0)
     return NULL;
 }
 
-s32 subaddiefind_entrypoint_9(s32 propId)
+s32 subaddiefind_entrypoint_9(PropId propId)
 {
     Actor* var_v0;
     s32 var_s0;
@@ -242,7 +242,7 @@ s32 subaddiefind_entrypoint_9(s32 propId)
     return var_s0;
 }
 
-s32 subaddiefind_entrypoint_10(Actor* arg0, s32 propId, s32 arg2)
+s32 subaddiefind_entrypoint_10(Actor* arg0, PropId propId, s32 arg2)
 {
     Actor* temp_v0;
     temp_v0 = subaddiefind_entrypoint_11(propId, arg2);
@@ -250,7 +250,7 @@ s32 subaddiefind_entrypoint_10(Actor* arg0, s32 propId, s32 arg2)
     return arg0->unk3C != 0 ? 1 : 0;
 }
 
-Actor* subaddiefind_entrypoint_11(s32 propId, s32 arg1)
+Actor* subaddiefind_entrypoint_11(PropId propId, s32 arg1)
 {
     Actor* sp28[20];
     s32 count;

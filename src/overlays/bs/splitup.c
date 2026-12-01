@@ -94,7 +94,7 @@ void func_8080012C_bssplitup(PlayerState *self, s32 arg1) {
             break;
         case 2:
             player_getCoords(self, pos);
-            _subaddiefind_entrypoint_5(0x156, actors, 2, pos, 800.0f, ml_vec3f_distance_sq);
+            _subaddiefind_entrypoint_5(PROP_156_SPLIT_UP_PAD_KAZOOIE, actors, 2, pos, 800.0f, ml_vec3f_distance_sq);
             ml_vec3f_copy(pos, actors[0]->position);
             _bamovegoto_entrypoint_0(self);
             _bamovegoto_entrypoint_12(self, pos);

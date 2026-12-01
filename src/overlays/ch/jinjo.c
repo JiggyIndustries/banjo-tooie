@@ -43,11 +43,11 @@ s16 D_80801358_chjinjo[8] = {19, 1028, 10, 460, 22, 18000, 0, 0};
 s16 D_80801368_chjinjo[10] = {114, 21, 17, 116, 18, 112, 19, 20, 115, 0};
 s16 D_8080137C_chjinjo[10] = {774, 27, 19, 1040, 1, 500, 2000, 22, 10000, 0};
 u16 D_80801390_chjinjo[10] = {ASSET_1525_DIALOG_JINJO_JV_FAMILY_COMPLETE_WHITE, ASSET_1526_DIALOG_JINJO_JV_FAMILY_COMPLETE_ORANGE, ASSET_1527_DIALOG_JINJO_JV_FAMILY_COMPLETE_YELLOW, ASSET_1528_DIALOG_JINJO_JV_FAMILY_COMPLETE_BROWN, ASSET_1529_DIALOG_JINJO_JV_FAMILY_COMPLETE_GREEN, ASSET_152A_DIALOG_JINJO_JV_FAMILY_COMPLETE_RED, ASSET_152B_DIALOG_JINJO_JV_FAMILY_COMPLETE_BLUE, ASSET_152C_DIALOG_JINJO_JV_FAMILY_COMPLETE_PURPLE, ASSET_152D_DIALOG_JINJO_JV_FAMILY_COMPLETE_BLACK, 0};
-ActorData D_808013A4_chjinjo = {90, 500, ASSET_643_MODEL_JINJO, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
+ActorData D_808013A4_chjinjo = {MARKER_05A_JINJO, PROP_1F4_JINJO_REAL, ASSET_643_MODEL_JINJO, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
     0x9C4, 0, 0.8f, 0, 0, {{128, 292}}, func_80800120_chjinjo, func_80108ED0, 0,
     0, func_80800000_chjinjo, actor_new, {{-31728, 24576}}, func_80800C10_chjinjo,
     NULL};
-ActorData D_808013EC_chjinjo = {884, 1167, ASSET_643_MODEL_JINJO, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
+ActorData D_808013EC_chjinjo = {MARKER_374_JINJO_IN_HOME, PROP_48F_JINJO_IN_HOME, ASSET_643_MODEL_JINJO, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
     0x9C4, 0, 0.8f, 0, 0, {{128, 288}}, NULL, NULL, 0, 0, func_80800000_chjinjo,
     actor_new, {{-31728, 25602}}, func_80800C10_chjinjo, NULL};
 
@@ -60,7 +60,7 @@ void func_80800000_chjinjo(Actor* arg0)
     {
         actor_mark_delete(arg0);
     }
-    if (arg0->unk6C_9 == 0x48F)
+    if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME)
     {
         var_v0 = chjinjo_entrypoint_2(-1);
     }
@@ -68,7 +68,7 @@ void func_80800000_chjinjo(Actor* arg0)
     {
         var_v0 = func_800D0CC8(arg0->unk6C_0);
     }
-    if (arg0->unk6C_9 == 0x48F && (collectable_getNumJinjoCollectedColor(var_v0) <= arg0->rotation[1]))
+    if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME && (collectable_getNumJinjoCollectedColor(var_v0) <= arg0->rotation[1]))
     {
         actor_mark_delete(arg0);
     }
@@ -162,7 +162,7 @@ void func_808002E0_chjinjo(Actor* arg0)
     {
         func_8010D254(sp74);
     }
-    if (arg0->unk6C_9 == 0x48F)
+    if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME)
     {
         func_8010C908(arg0, arg0->position);
     }
@@ -434,7 +434,7 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
         arg0->unk64_20 = 1;
         break;
     dummy:
-        if (arg0->unk6C_9 == 0x48F)
+        if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME)
         {
             var_v0 = chjinjo_entrypoint_2(-1);
         }
@@ -459,7 +459,7 @@ void func_80800F14_chjinjo(Actor* arg0)
 {
     if (func_80101E14(arg0, 0.2f) != 0)
     {
-        if (arg0->unk6C_9 == 0x48F)
+        if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME)
         {
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801348_chjinjo);
             return;
@@ -470,7 +470,7 @@ void func_80800F14_chjinjo(Actor* arg0)
 
 void func_80800F80_chjinjo(Actor* arg0)
 {
-    if (arg0->unk6C_9 != 0x48F)
+    if (arg0->unk6C_9 != PROP_48F_JINJO_IN_HOME)
     {
         _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801330_chjinjo, 0.2f);
     }

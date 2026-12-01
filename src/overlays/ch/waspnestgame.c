@@ -93,10 +93,10 @@ ActorAnimation D_80801F30_chwaspnestgame[8] = {
 };
 u16 D_80801F70_chwaspnestgame[4] = {ASSET_85F_MODEL_ZUBBA, ASSET_76B_MODEL_ZUBBA_RED, ASSET_76C_MODEL_ZUBBA_GREEN, ASSET_76D_MODEL_ZUBBA_BLUE};
 s16 D_80801F78_chwaspnestgame[4] = {0x18, 0x14, 0x10, 0x0};
-ActorData D_80801F80_chwaspnestgame = {344, 483, 0, 1, NULL, func_8080047C_chwaspnestgame, func_80102EC0, func_8010A730,
+ActorData D_80801F80_chwaspnestgame = {MARKER_158_GENERIC, PROP_1E3_ZUBBA_SHOOTOUT_CONTROLLER, 0, 1, NULL, func_8080047C_chwaspnestgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800400_chwaspnestgame, NULL, 0x60, 0, func_808002EC_chwaspnestgame,
     actor_new, {{-32768, 9218}}, func_80800724_chwaspnestgame, NULL};
-ActorData D_80801FC8_chwaspnestgame = {450, 484, ASSET_85F_MODEL_ZUBBA, 1, D_80801F30_chwaspnestgame, func_80801A10_chwaspnestgame, func_80102EC0,
+ActorData D_80801FC8_chwaspnestgame = {MARKER_1C2_ZUBBA_SHOOTOUT_ZUBBA, PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, ASSET_85F_MODEL_ZUBBA, 1, D_80801F30_chwaspnestgame, func_80801A10_chwaspnestgame, func_80102EC0,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 260}}, func_808019D4_chwaspnestgame, func_80108ED0,
     0, 0, func_80801954_chwaspnestgame, actor_new, {{-32736, 0}}, func_80801B9C_chwaspnestgame,
     NULL};
@@ -147,7 +147,7 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
             record = minigameRecords_submit(0, RECORD_87_ZUBBAS_HIVE_SCORE, WASPNESTGAME2_DATA(actor)->unkC);
             func_80090708(2);
             _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
-            event_sendToActorsOfType(0x1E4, EVENT_45_MINIGAME_CLEAR, 0);
+            event_sendToActorsOfType(PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, EVENT_45_MINIGAME_CLEAR, 0);
             if (game_isReplayMinigame()) {
                 if (record == 1) {
                     dialog_id = ASSET_144E_DIALOG_ZUBBA_SHOOTOUT_REPLAY_NEW_BEST_SCORE;
@@ -209,14 +209,14 @@ void func_808002EC_chwaspnestgame(Actor *actor)
     s32 i;
     MarkerRecord marker;
     state = actor_getAdditionalMem(actor, 0);
-    _subaddiemarker_entrypoint_0(actor, 0x201, &marker, 1);
+    _subaddiemarker_entrypoint_0(actor, PROP_201_CHEATO_PAGE_SPAWN, &marker, 1);
     ml_vec3f_copy(WASPNESTGAME2_DATA(actor)->unk0, marker.position);
     for (i = 0; i < 2; i++) {
         ml_vec3f_clear(state->pos[i]);
         state->distance[i] = -1.0f;
     }
     for (i = 0; i < 3; i++) {
-        _subaddiemarker_entrypoint_1(actor, 0x1C0, i + 0x33, &marker, 1);
+        _subaddiemarker_entrypoint_1(actor, PROP_1C0_SPAWN_POINT, i + 0x33, &marker, 1);
         ml_vec3f_copy(state->nests[i], marker.position);
     }
     _susubgame_entrypoint_0(actor, &state->unk24, 0);
@@ -351,7 +351,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                                                 ((s16 *) &arg)[1]);
         case EVENT_2F_ACTOR_DIALOG_EVENT:
             index = ((s16 *) &arg)[1];
-            event_sendToActorsOfType(0x1E4, EVENT_45_MINIGAME_CLEAR, 0);
+            event_sendToActorsOfType(PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, EVENT_45_MINIGAME_CLEAR, 0);
             _susubgame_entrypoint_6(actor, &data->unk24, D_80801F78_chwaspnestgame[index - 1],
                                     0x20, 0);
             actor_queueSpawnCall(actor, -index);
@@ -365,7 +365,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            event_sendToActorsOfType(0x1E4, EVENT_45_MINIGAME_CLEAR, 0);
+            event_sendToActorsOfType(PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, EVENT_45_MINIGAME_CLEAR, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x99);
             func_80101FDC(actor, 3);
             break;
@@ -379,7 +379,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
 Actor *func_80800AF8_chwaspnestgame(Actor *controller, f32 *pos, f32 *target, s32 type)
 {
     Actor *zubba;
-    zubba = func_80108528(0x1E4, pos, 0, &controller);
+    zubba = func_80108528(PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, pos, 0, &controller);
     zubba->unk3C = controller->unk0;
     ml_vec3f_copy(WASPNESTGAME_DATA(zubba)->unk0, target);
     zubba->unk6C_0 = type;
@@ -522,12 +522,12 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
                 _susubgame_entrypoint_6(controller, &state->unk24, 0xC, 0x20, 0);
             } else {
                 next_dialog = ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN;
-                event_sendToActorsOfType(0x1E4, EVENT_45_MINIGAME_CLEAR, 0);
+                event_sendToActorsOfType(PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, EVENT_45_MINIGAME_CLEAR, 0);
             }
             break;
 
         case ASSET_1409_DIALOG_ZUBBA_SHOOTOUT_INSTRUCTIONS:
-            event_sendToActorsOfType(0x1E4, EVENT_45_MINIGAME_CLEAR, 0);
+            event_sendToActorsOfType(PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, EVENT_45_MINIGAME_CLEAR, 0);
             _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
 
         case ASSET_1449_DIALOG_ZUBBA_SHOOTOUT_RETRY:

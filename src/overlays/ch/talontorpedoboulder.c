@@ -22,7 +22,7 @@ s16 D_80800240_chtalontorpedoboulder[58] = {
     50, 100, 32, -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1050, 3856, 29, ASSET_92F_MODEL_TALON_TORPEDO_BOULDER_PIECE, 20, 22,
     -31354, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 3866, 0, 0
 };
-ActorData D_808002B4_chtalontorpedoboulder = {267, 1138, ASSET_92A_MODEL_TALON_TORPEDO_BOULDER, 1, NULL, func_80102EC0, func_80105834, func_80800194_chtalontorpedoboulder,
+ActorData D_808002B4_chtalontorpedoboulder = {MARKER_10B_TALON_TORPEDO_BOULDER, PROP_472_TALON_TORPEDO_BOULDER, ASSET_92A_MODEL_TALON_TORPEDO_BOULDER, 1, NULL, func_80102EC0, func_80105834, func_80800194_chtalontorpedoboulder,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtalontorpedoboulder,
     actor_new, {{-32760, 3088}}, func_80800070_chtalontorpedoboulder, NULL};
 s16 D_808002FC_chtalontorpedoboulder[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};

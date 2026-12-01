@@ -201,7 +201,7 @@ s16 D_80805308_chintrochar[4] = {0x44, 0x45, 0x46, 0};
 s16 D_80805310_chintrochar[4] = {0x47, 0x48, 0x49, 0};
 IntroCharDrawPair D_80805318_chintrochar = {152.0f, 114.0f};
 f32 D_80805320_chintrochar[3] = {0.0f, 0.0f, 0.0f};
-ActorData D_8080532C_chintrochar = {4, 791, 0xFFFF, 2, NULL, NULL, chIntroChar_update, chIntroChar_draw,
+ActorData D_8080532C_chintrochar = {MARKER_004_INTRO_CHAR, PROP_317_INTRO_CHAR, 0xFFFF, 2, NULL, NULL, chIntroChar_update, chIntroChar_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800648_chintrochar, NULL, 0, 0, chIntroChar_init,
     actor_new, {{-32768, 2}}, chintrochar_eventHandler, NULL};
 s32 D_80805374_chintrochar[2] = {0x9, 0xC};
@@ -1445,7 +1445,7 @@ s32 chintrochar_eventHandler(Actor *actor, s32 cmd, s32 arg)
             if (flags & 0x20000) {
                 state = actor_getAdditionalMem(actor, 2);
                 for (i = 0; i != 2; i++) {
-                    spawned = func_80108528(0x50A, actor->position, 10, &actor);
+                    spawned = func_80108528(PROP_50A_LIGHT_HALO, actor->position, 10, &actor);
                     state->unk104[i] = spawned->unk0;
                     func_80103110(spawned, 1);
                     func_80102FDC(spawned, 1.5f);

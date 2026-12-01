@@ -8,7 +8,7 @@ s16 D_80800140_chmineentrygrille[32] = {
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
 };
 s16 D_80800180_chmineentrygrille[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
-ActorData D_80800194_chmineentrygrille = {172, 915, ASSET_969_MODEL_IOH_GGM_GRILL_ENTRANCE, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_393_GGM_OPEN,
+ActorData D_80800194_chmineentrygrille = {MARKER_0AC_DOOR, PROP_393_GGM_ENTRY_GRILLE, ASSET_969_MODEL_IOH_GGM_GRILL_ENTRANCE, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_393_GGM_OPEN,
     0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000C4_chmineentrygrille, actor_new,
     {{-32768, 10242}}, func_80800000_chmineentrygrille, NULL};
 

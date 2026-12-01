@@ -57,7 +57,7 @@ void func_80800194_suautobaddies(void)
         if (game_isBottlesRevenge() || map == MAP_AF_SM_SPIRAL_MOUNTAIN)
         {
             flag_setValueTrue(FLAG2_6A7_UNKNOWN);
-            _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, 0x153, 0, 0, 0);
+            _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, PROP_153_EVIL_SPIRIT, 0, 0, 0);
         }
         else
         {
@@ -85,7 +85,7 @@ void func_80800298_suautobaddies(void)
         if (map != MAP_19C_CS_CREDITS && map != MAP_19D_CS_CHARACTER_PARADE)
         {
             ml_vec3f_clear(position);
-            actor_spawnWithYaw_f32(0x174, position, 0);
+            actor_spawnWithYaw_f32(PROP_174_CREDITS, position, 0);
         }
     }
 }

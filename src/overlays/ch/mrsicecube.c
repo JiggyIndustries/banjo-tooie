@@ -23,9 +23,9 @@ subaddiedialog_UnkStruct1 D_808008F0_chmrsicecube[4] = {
     {512, ASSET_12D8_DIALOG_MILDRED_ICE_CUBE_MEET_AS_BANJO, 1, 0},
     {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-u16 D_80800910_chmrsicecube[17][2] = {{0x1F4, 0x1E}, {0x229, 3}, {0x136, 0x1E}, {0x4A6, 6}, {0x1C9, 0x15}, {0x1CA, 0x16},
-    {0x1CB, 0x16}, {0x1CC, 0x17}, {0x1CE, 0x16}, {0x1CF, 0x16}, {0x1D7, 0x1E}, {0x211,
-    6}, {0x19C, 0}, {0x1D8, 0x1E}, {0x1E9, 6}, {0x210, 1}, {0x2B0, 1}};
+u16 D_80800910_chmrsicecube[17][2] = {{PROP_1F4_JINJO_REAL, 0x1E}, {PROP_229_HONEYCOMB, 3}, {PROP_136_CHEATO_PAGE_REAL, 0x1E}, {PROP_4A6_FEATHER_NEST, 6}, {PROP_1C9_NEST_FIRE_EGGS, 0x15}, {PROP_1CA_NEST_ICE_EGGS, 0x16},
+    {PROP_1CB_NEST_GRENADE_EGGS, 0x16}, {PROP_1CC_NEST_CLOCKWORK_EGGS, 0x17}, {PROP_1CE_NEST_RED_FEATHERS, 0x16}, {PROP_1CF_NEST_GOLD_FEATHERS, 0x16}, {PROP_1D7_NOTE, 0x1E}, {PROP_211_BEEHIVE,
+    6}, {PROP_19C_BAD_JINJO, 0}, {PROP_1D8_TREBLE_CLEF, 0x1E}, {PROP_1E9_EGG_NEST, 6}, {PROP_210_SHOCK_SPRING_PAD, 1}, {PROP_2B0_MUMBO_PAD, 1}};
 ActorAnimation D_80800954_chmrsicecube[9] = {
     {0.0f, 0, 0},
     {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 68},
@@ -37,11 +37,11 @@ ActorAnimation D_80800954_chmrsicecube[9] = {
     {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 2},
     {1.3f, ASSET_4A9_ANIM_ICE_CUBE_UNKNOWN, 1},
 };
-ActorData D_8080099C_chmrsicecube = {167, 993, ASSET_916_MODEL_MILDRED_ICE_CUBE, 2, D_80800954_chmrsicecube, func_808000BC_chmrsicecube, func_80105834,
+ActorData D_8080099C_chmrsicecube = {MARKER_0A7_MILDRED_ICE_CUBE, PROP_3E1_MILDRED_ICE_CUBE, ASSET_916_MODEL_MILDRED_ICE_CUBE, 2, D_80800954_chmrsicecube, func_808000BC_chmrsicecube, func_80105834,
     func_808003BC_chmrsicecube, 0x3E8, 0, 0.0f, 0, 0, {{0, 2336}}, NULL, func_80108ED0,
     0xC, 0, func_80800018_chmrsicecube, actor_new, {{-32640, 25602}}, func_80800260_chmrsicecube,
     NULL};
-ActorData D_808009E4_chmrsicecube = {168, 994, ASSET_7AC_MODEL_HFP_ICE_CUBE, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
+ActorData D_808009E4_chmrsicecube = {MARKER_0A8_BREAKABLE_UNKNOWN, PROP_3E2_HFP_ICE_CUBE, ASSET_7AC_MODEL_HFP_ICE_CUBE, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
     0, 0, 0.0f, 0, 0, {{0, 2176}}, NULL, func_80108ED0, 0xC, 0, func_80800018_chmrsicecube,
     actor_new, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
@@ -212,7 +212,7 @@ void func_808003BC_chmrsicecube(Actor* arg0, GraphicsBuffers *arg1)
     }
 }
 
-Actor* func_8080043C_chmrsicecube(Actor* arg0, s32 arg1, f32* arg2)
+Actor* func_8080043C_chmrsicecube(Actor* arg0, PropId arg1, f32* arg2)
 {
     Actor* temp_v0;
 

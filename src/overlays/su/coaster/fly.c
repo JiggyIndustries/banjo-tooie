@@ -691,14 +691,14 @@ void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hi
         switch (type) {
             case 2:
                 func_80109600(actor, hitter);
-                if (hitter->unk24_22 == 0x26D) {
+                if (hitter->unk24_22 == MARKER_26D_FIRE_EGG) {
                     // Matching: ^ 0 makes the argument a fresh value for uopt.
                     _chflamer_entrypoint_1(actor, (Unk80132ED0 *) ((intptr_t) hitter ^ 0));
                 }
                 break;
             case 1:
                 func_80109600(actor, hitter);
-                if (hitter->unk24_22 == 0x26E) {
+                if (hitter->unk24_22 == MARKER_26E_ICE_EGG) {
                     // Matching: ^ 0 makes the argument a fresh value for uopt.
                     func_800EC370((Unk80132ED0 *) ((intptr_t) hitter ^ 0), freeze_data);
                     _chfreezy_entrypoint_1(actor, freeze_data);

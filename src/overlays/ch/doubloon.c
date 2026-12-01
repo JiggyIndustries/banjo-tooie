@@ -9,7 +9,7 @@ s32 func_808001D4_chdoubloon(Actor*, s32, s32);
 s16 D_80800290_chdoubloon[8] = {27, 19, 1588, 2, 20, 22, 28000, 0};
 ActorData D_808002A0_chdoubloon =
 {
-    /*0x0*/ 0x0134,
+    /*0x0*/ MARKER_134_DOUBLOON,
     /*0x2*/ PROP_4E5_DOUBLOON_REAL,
     /*0x4*/ ASSET_7C0_MODEL_DOUBLOON,
     /*0x6*/ 0x0001,

@@ -46,12 +46,12 @@ ActorAnimation D_80800E54_chseaweedbaddy[12] = {
     {0.75f, ASSET_1D3_ANIM_SEAWEED_BADDY_IDLE, 1},
 };
 ActorData D_80800EB4_chseaweedbaddy = {
-    751, 860, ASSET_6CE_MODEL_JRL_SEAWEED_BADDY_1, 1, D_80800E54_chseaweedbaddy, func_80800018_chseaweedbaddy, func_80105834,
+    MARKER_2EF_SEAWEED_BADDY_1, PROP_35C_SEAWEED_BADDY_1, ASSET_6CE_MODEL_JRL_SEAWEED_BADDY_1, 1, D_80800E54_chseaweedbaddy, func_80800018_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0xBB8, 0, 1.5f, 0, 0, {{773, 552}}, NULL, func_80108ED0, 0, 32,
     func_80800498_chseaweedbaddy, actor_new, {{-32736, 17437}}, func_80800554_chseaweedbaddy,
     D_80800E40_chseaweedbaddy
 };
-ActorData D_80800EFC_chseaweedbaddy = {752, 861, ASSET_6CF_MODEL_JRL_SEAWEED_BADDY_2, 11, D_80800E54_chseaweedbaddy, func_8080043C_chseaweedbaddy, func_80105834,
+ActorData D_80800EFC_chseaweedbaddy = {MARKER_2F0_SEAWEED_BADDY_2, PROP_35D_SEAWEED_BADDY_2, ASSET_6CF_MODEL_JRL_SEAWEED_BADDY_2, 11, D_80800E54_chseaweedbaddy, func_8080043C_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0x320, 0, 1.5f, 0, 0, {{0, 8}}, NULL, NULL, 0,
     0, func_8080065C_chseaweedbaddy, actor_new, {{-32768, 9218}}, NULL, NULL};
 s16 D_80800F44_chseaweedbaddy[6] = {19, 1279, 13, 499, 512, 0};
@@ -340,7 +340,7 @@ void func_808009BC_chseaweedbaddy(Actor* arg0)
     f32 temp;
     s32 pad;
 
-    count = _subaddiefind_entrypoint_5(0x35D, found, 8, arg0->position, 3500.0f, ml_vec3f_distance_sq);
+    count = _subaddiefind_entrypoint_5(PROP_35D_SEAWEED_BADDY_2, found, 8, arg0->position, 3500.0f, ml_vec3f_distance_sq);
     i = 0;
     while (i < count) {
         if (mlAbsF(found[i]->position[1] - arg0->position[1]) > 800.0f) {

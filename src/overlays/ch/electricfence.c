@@ -12,7 +12,7 @@ void func_80800060_chelectricfence(Actor* arg0);
 void func_8080000C_chelectricfence(Actor* arg0);
 s32 func_8080010C_chelectricfence(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_808004C0_chelectricfence = {817, 979, ASSET_79D_MODEL_WW_ELECTRIC_FENCE, 1, NULL, func_80800060_chelectricfence, func_80105834, actor_draw,
+ActorData D_808004C0_chelectricfence = {MARKER_331_ELECTRIC_BARRIER, PROP_3D3_ELECTRIC_FENCE, ASSET_79D_MODEL_WW_ELECTRIC_FENCE, 1, NULL, func_80800060_chelectricfence, func_80105834, actor_draw,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chelectricfence,
     actor_new, {{-32768, 8192}}, func_8080010C_chelectricfence, NULL};
 s16 D_80800508_chelectricfence[10] = {19, 1463, 14, 243, 268, 25, 22, 18000, 0, 0};

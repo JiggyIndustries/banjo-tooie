@@ -27,7 +27,7 @@ ActorAnimation D_80800060_chlagoonpirate[19] = {
     {3.3f, ASSET_350_ANIM_PIRATE_IDLE, 1},
     {0.6f, ASSET_33A_ANIM_PIRATE_RUN, 1},
 };
-ActorData D_808000F8_chlagoonpirate = {811, 969, ASSET_7FE_MODEL_PIRATE, 1, D_80800060_chlagoonpirate, _sucoaster_update, func_80105834,
+ActorData D_808000F8_chlagoonpirate = {MARKER_32B_JRL_PIRATE, PROP_3C9_JRL_PIRATE, ASSET_7FE_MODEL_PIRATE, 1, D_80800060_chlagoonpirate, _sucoaster_update, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 0.8f, 0, 0, {{17157, 809}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chlagoonpirate, actor_new,
     {{-31694, 20509}}, _sucoaster_eventHandler, D_80124550};

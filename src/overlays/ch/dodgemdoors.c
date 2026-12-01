@@ -5,7 +5,7 @@ void func_80800000_chdodgemdoors(Actor* arg0);
 s32 func_808000A0_chdodgemdoors(Actor* arg0, s32 msg, s32 arg2);
 
 s16 D_80800360_chdodgemdoors[10] = {19, 1308, 10, 256, 22, 28000, 1, 500, 5000, 0};
-ActorData D_80800374_chdodgemdoors = {172, 775, ASSET_767_MODEL_WW_DODGEMS_1V1_DOOR, 1, NULL, func_8080026C_chdodgemdoors, func_80105834, actor_draw,
+ActorData D_80800374_chdodgemdoors = {MARKER_0AC_DOOR, PROP_307_DODGEM_DOORS, ASSET_767_MODEL_WW_DODGEMS_1V1_DOOR, 1, NULL, func_8080026C_chdodgemdoors, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{8, 4100}}, NULL, NULL, 0, 0, func_80800000_chdodgemdoors,
     actor_new, {{-32760, 18}}, func_808000A0_chdodgemdoors, NULL};
 

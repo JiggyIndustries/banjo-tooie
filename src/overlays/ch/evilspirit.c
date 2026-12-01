@@ -133,7 +133,7 @@ ActorAnimation D_808021F8_chevilspirit[15] = {
     {5.0f, ASSET_3EF_ANIM_EVIL_SPIRIT_IDLE_2, 1},
     {5.0f, ASSET_3EF_ANIM_EVIL_SPIRIT_IDLE_2, 1},
 };
-ActorData D_80802270_chevilspirit = {394, 339, ASSET_90F_MODEL_EVIL_SPIRIT, 1, D_808021F8_chevilspirit, func_80800104_chevilspirit, func_80105834,
+ActorData D_80802270_chevilspirit = {MARKER_18A_EVIL_SPIRIT, PROP_153_EVIL_SPIRIT, ASSET_90F_MODEL_EVIL_SPIRIT, 1, D_808021F8_chevilspirit, func_80800104_chevilspirit, func_80105834,
     func_80800718_chevilspirit, 0, 0, 0.0f, 0, 0, {{2048, 4352}}, func_808005B4_chevilspirit,
     NULL, 0x58, 0, func_8080000C_chevilspirit, actor_new, {{-32768, 1026}}, func_808005EC_chevilspirit,
     NULL};
@@ -818,7 +818,7 @@ void func_80801C04_chevilspirit(Actor *actor)
     }
     // Spiral Mountain.
     if (map_getCurrent() == MAP_AF_SM_SPIRAL_MOUNTAIN) {
-        _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, &marker, 1);
+        _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x32, &marker, 1);
         if (!game_isBottlesRevenge()) {
             // Tower of Tragedy finished: the actor is deleted.
             if (flag_getValue(FLAG_03B_KING_JINGALING_REVIVED)) {

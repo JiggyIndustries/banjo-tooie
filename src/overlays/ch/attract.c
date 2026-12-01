@@ -26,7 +26,7 @@ AttractInfo D_80800468_chattract[5] = {{0, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0.0f, 0
     94, 0.0f, 1}, {ASSET_85A_MODEL_PRESS_START_SIGN, 0, 1, 5.0f, 2.0f, 0.2f, 152, 171, 0.0f, 0}, {ASSET_859_MODEL_ATTRACT_MODE_UNKNOWN, 1,
     0, 0.0f, 0.0f, 0.1f, 274, 198, 2.8e+02f, 0}, {ASSET_85B_MODEL_NO_CONTROLLER_SIGN, 0, 1, 5.0f, 2.0f, 0.2f,
     152, 171, 0.0f, 0}};
-ActorData D_808004F4_chattract = {344, 1205, 0, 2, D_80800440_chattract, func_80800014_chattract, func_80102EC0, func_80800204_chattract,
+ActorData D_808004F4_chattract = {MARKER_158_GENERIC, PROP_4B5_ATTRACT, 0, 2, D_80800440_chattract, func_80800014_chattract, func_80102EC0, func_80800204_chattract,
     0, 0, 0.0f, 0, 0, {{2112, 1028}}, NULL, NULL, 0, 0, func_8080000C_chattract,
     actor_new, {{-32768, 2}}, func_808002AC_chattract, NULL};
 
@@ -116,7 +116,7 @@ void chattract_entrypoint_2(s32 arg0)
 {
     Actor* temp_v0;
 
-    temp_v0 = actor_spawnWithYaw_s32(0x4B5, B_80800540_chattract, 0);
+    temp_v0 = actor_spawnWithYaw_s32(PROP_4B5_ATTRACT, B_80800540_chattract, 0);
     if (temp_v0 != 0)
     {
         temp_v0->unk74_7 = arg0 + 1;

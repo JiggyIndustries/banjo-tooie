@@ -11,7 +11,7 @@ typedef struct {
 void func_808004D0_chhellterskelter(Actor* arg0);
 void func_80800540_chhellterskelter(Actor* arg0);
 void func_808005E0_chhellterskelter(Actor* arg0);
-void func_80800680_chhellterskelter(Actor* arg0, s32 arg1);
+void func_80800680_chhellterskelter(Actor* arg0, PropId arg1);
 
 extern ActorAnimation D_8011A270[];
 
@@ -24,13 +24,13 @@ void func_808002F0_chhellterskelter(Actor* arg0);
 void func_808002E8_chhellterskelter(Actor *arg0);
 
 ActorAnimation D_808007B0_chhellterskelter[3] = {{0.0f, 0, 0}, {10.53f, ASSET_100_ANIM_HOTHEAD_CHASE, 0x400}, {10.53f, ASSET_100_ANIM_HOTHEAD_CHASE, 0}};
-ActorData D_808007C8_chhellterskelter = {672, 825, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, actor_draw,
+ActorData D_808007C8_chhellterskelter = {MARKER_2A0_HELLTER_SKELTER_CONTROLLER, PROP_339_HELLTER_SKELTER_CONTROLLER, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800024_chhellterskelter,
     actor_new, {{-32768, 1538}}, func_80800158_chhellterskelter, NULL};
-ActorData D_80800810_chhellterskelter = {835, 827, ASSET_752_MODEL_SHOCK_PAD_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800810_chhellterskelter = {MARKER_343_SWITCH, PROP_33B_HELLTER_SKELTER_SHOCK_PAD_SWITCH, ASSET_752_MODEL_SHOCK_PAD_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800274_chhellterskelter,
     actor_new, {{-32768, 11266}}, func_80800294_chhellterskelter, NULL};
-ActorData D_80800858_chhellterskelter = {673, 826, ASSET_6B8_MODEL_HOTHEAD, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
+ActorData D_80800858_chhellterskelter = {MARKER_2A1_HELLTER_SKELTER_HOTHEAD, PROP_33A_HELLTER_SKELTER_HOTHEAD, ASSET_6B8_MODEL_HOTHEAD, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
     actor_draw, 0, 0, 0.0f, 0, 0, {{2, 4384}}, NULL, func_80108ED0, 0, 0, func_808002E8_chhellterskelter,
     actor_new, {{-32768, 1024}}, NULL, NULL};
 s16 D_808008A0_chhellterskelter[6] = {19, 1596, 13, 243, 268, 0};
@@ -66,13 +66,13 @@ void func_80800024_chhellterskelter(Actor* arg0)
     Prop* propA;
     Prop* propB;
 
-    propA = _gccubesearch_entrypoint_0(0x154, arg0);
-    propB = _gccubesearch_entrypoint_0(0x320, arg0);
+    propA = _gccubesearch_entrypoint_0(PROP_154_POINT_A_UNKNOWN, arg0);
+    propB = _gccubesearch_entrypoint_0(PROP_320_POINT_B_UNKNOWN, arg0);
     ml_vec3s_to_vec3f(HS_DATA(arg0)->unk0, propA->position);
     ml_vec3s_to_vec3f(HS_DATA(arg0)->unk10, propB->position);
     if (flag_getValue(FLAG3_A4B_WW_HELLTER_SKELTER_SHOCK_PAD_SWITCH_PRESSED)) {
         arg0->unk64_20 = FALSE;
-        actor_queueSpawnCall(arg0, 0x210);
+        actor_queueSpawnCall(arg0, PROP_210_SHOCK_SPRING_PAD);
     }
 }
 
@@ -87,7 +87,7 @@ void func_808000A8_chhellterskelter(Actor* arg0)
         arg0->unk64_19 = FALSE;
     }
     if (timer_reachedZero_dupe(&arg0->unk58)) {
-        actor_queueSpawnCall(arg0, 0x33A);
+        actor_queueSpawnCall(arg0, PROP_33A_HELLTER_SKELTER_HOTHEAD);
         arg0->unk58 = rand_fBounded(6.0f, 8.0f);
     }
 }
@@ -117,7 +117,7 @@ s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_95_ACTOR_SPAWNED:
             if (arg0->unk3C == NULL) {
-                _subaddiefind_entrypoint_10(arg0, 0x210, 0);
+                _subaddiefind_entrypoint_10(arg0, PROP_210_SHOCK_SPRING_PAD, 0);
             }
             break;
 
@@ -135,7 +135,7 @@ void func_80800274_chhellterskelter(Actor *arg0)
 s32 func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2)
 {
     if (arg1 == EVENT_07_ACTIVATE) {
-        event_sendToActorsOfType(0x339, EVENT_0A_TRIGGER, 0);
+        event_sendToActorsOfType(PROP_339_HELLTER_SKELTER_CONTROLLER, EVENT_0A_TRIGGER, 0);
     }
     return _chswitch_entrypoint_10(arg0, arg1, arg2);
 }
@@ -219,7 +219,7 @@ void func_808005E0_chhellterskelter(Actor* arg0)
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800974_chhellterskelter);
 }
 
-void func_80800680_chhellterskelter(Actor* arg0, s32 arg1)
+void func_80800680_chhellterskelter(Actor* arg0, PropId arg1)
 {
     f32 rotation[2];
     Actor* child;
@@ -227,7 +227,7 @@ void func_80800680_chhellterskelter(Actor* arg0, s32 arg1)
     Actor* spawned;
 
     switch (arg1) {
-        case 0x33A:
+        case PROP_33A_HELLTER_SKELTER_HOTHEAD:
             marker = arg0->unk0;
             rotation[0] = 0.0f;
             rotation[1] = arg0->rotation[1];
@@ -237,7 +237,7 @@ void func_80800680_chhellterskelter(Actor* arg0, s32 arg1)
             func_80105A9C(child, 700.0f);
             break;
 
-        case 0x210:
+        case PROP_210_SHOCK_SPRING_PAD:
             spawned = func_80108528(arg1, HS_DATA(arg0)->unk10, 0, &arg0);
             func_80102FDC(spawned, 0.7f);
             if (arg0->unk64_20) {

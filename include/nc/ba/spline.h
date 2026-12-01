@@ -27,7 +27,7 @@ typedef struct nc_ba_spline_s {
     /* 0x0C */ f32 unkC[3];
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C[3];
-    /* 0x28 */ s32 unk28;
+    /* 0x28 */ PropId unk28;
     /* 0x2C */ u8 unk2C;
     /* 0x2D */ u8 unk2D;
     /* 0x2E */ u8 unk2E;

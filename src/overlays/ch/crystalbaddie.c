@@ -39,7 +39,7 @@ ActorAnimation D_80800624_chcrystalbaddie[8] = {
     {0.6f, ASSET_38D_ANIM_CRYSTAL_BADDY_APPEAR, 68},
 };
 ActorData D_80800664_chcrystalbaddie = {
-    772, 1062, ASSET_88F_MODEL_CRYSTAL_BADDY, 1, D_80800624_chcrystalbaddie, func_80800054_chcrystalbaddie, func_80105834,
+    MARKER_304_CRYSTAL_BADDY, PROP_426_CRYSTAL_BADDY, ASSET_88F_MODEL_CRYSTAL_BADDY, 1, D_80800624_chcrystalbaddie, func_80800054_chcrystalbaddie, func_80105834,
     func_8080038C_chcrystalbaddie, 0x7D0, 0, 0.0f, 0, 0, {{17028, 289}},
     func_80800384_chcrystalbaddie, func_80108ED0, 16, 0, func_8080000C_chcrystalbaddie,
     actor_new, {{-32720, 20509}}, func_808002E0_chcrystalbaddie, D_80800610_chcrystalbaddie

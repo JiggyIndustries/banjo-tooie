@@ -31,13 +31,13 @@
 #include "player.h"
 
 s32 func_8008F4F0(PlayerState *, Unk80132ED0 *);
-s32 func_8008F568(PlayerState*, s32, Actor**);
-void func_8008F6B8(PlayerState*, s32);
-void func_8008F748(PlayerState *, s32, Actor *);
-void inventory_incrementByProp(PlayerState *, s32);
-void func_8008F7B4(PlayerState *, s32);
-s32 inventory_getValueByProp(PlayerState *, s32);
-void inventory_showValueByProp(PlayerState *, s32);
+s32 func_8008F568(PlayerState*, PropId, Actor**);
+void func_8008F6B8(PlayerState*, PropId);
+void func_8008F748(PlayerState *, PropId, Actor *);
+void inventory_incrementByProp(PlayerState *, PropId);
+void func_8008F7B4(PlayerState *, PropId);
+s32 inventory_getValueByProp(PlayerState *, PropId);
+void inventory_showValueByProp(PlayerState *, PropId);
 void func_8008F880(Unk80132ED0*, f32*);
 
 #endif // __BA_CARRIEDOBJ_H__

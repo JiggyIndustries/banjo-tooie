@@ -22,7 +22,7 @@ typedef struct BaddieItem {
     f32 timer;
 } BaddieItem;
 
-void _subaddieitem_entrypoint_0(BaddieItem *, s32, s32, s32);
+void _subaddieitem_entrypoint_0(BaddieItem *, PropId, s32, s32);
 void _subaddieitem_entrypoint_1(BaddieItem *, s32);
 void _subaddieitem_entrypoint_2(BaddieItem *);
 s32 _subaddieitem_entrypoint_3(Actor*, f32*, BaddieItem *);

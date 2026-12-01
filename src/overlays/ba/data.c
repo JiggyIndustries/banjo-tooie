@@ -665,16 +665,16 @@ s32 badata_entrypoint_32(PlayerState *self) {
 
 s32 badata_entrypoint_33(PlayerState *self) {
     switch (func_8009EA64()) {
-        case 0x305:
+        case PROP_305_DODGEM_CAR:
             return 0x12A;
 
-        case 0x171:
+        case PROP_171_CLOCKWORK_MOUSE:
             return 0x7C;
         
-        case 0x2A2:
+        case PROP_2A2_SAUCER_OF_PERIL:
             return 0x12B;
         
-        case 0x38A:
+        case PROP_38A_HANDCART:
             return 0xB7;
     }
     return 0xB7;

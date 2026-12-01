@@ -233,36 +233,36 @@ s32 inventory_getDefaultMaxCount(s32 arg0)
 }
 
 // func_800D1B34
-s32 inventory_getInventIdFromPropId(s32 arg0)
+s32 inventory_getInventIdFromPropId(PropId arg0)
 {
     switch (arg0)
     {
-    case 0x29F:
+    case PROP_29F_GLOWBO_HELD:
         return ITEM_48_GLOWBO;
-    case 0x523:
+    case PROP_523_MEGA_GLOWBO_HELD:
         return ITEM_54_MEGA_GLOWBO;
-    case 0x1D9:
+    case PROP_1D9_PICKUP_GOLD_RELIC:
         return ITEM_4F_GOLD_RELIC;
-    case 0x3CA:
+    case PROP_3CA_PICKUP_BURGER:
         return ITEM_4B_BURGER;
-    case 0x3CB:
+    case PROP_3CB_PICKUP_FRIES:
         return ITEM_4C_FRIES;
-    case 0x40D:
-    case 0x481:
+    case PROP_40D_BEANSTALK_SEED:
+    case PROP_481_PICKUP_BEANSTALK_SEED:
         return ITEM_50_BEANSTALK_SEED;
-    case 0x4E2:
+    case PROP_4E2_PICKUP_BIG_TOP_TICKET:
         return ITEM_4D_BIG_TOP_TICKET;
-    case 0x4E3:
+    case PROP_4E3_PICKUP_CHEATO_PAGE:
         return ITEM_4A_CHEATO_PAGE;
-    case 0x4E4:
+    case PROP_4E4_PICKUP_DOUBLOON:
         return ITEM_4E_DOUBLOON;
-    case 0x4BA:
-    case 0x4D7:
+    case PROP_4BA_BOGGY_FISH:
+    case PROP_4D7_PICKUP_BOGGY_FISH:
         return ITEM_51_BOGGY_FISH;
-    case 0x515:
-    case 0x516:
+    case PROP_515_PICKUP_BLUE_EGG:
+    case PROP_516_PICKUP_PINK_EGG:
         return ITEM_52_SNS_EGG;
-    case 0x4B7:
+    case PROP_4B7_PICKUP_EMPTY_HONEYCOMB:
         return ITEM_49_EMPTY_HONEYCOMB;
     default:
         return 0;

@@ -33,7 +33,7 @@ ActorAnimation D_80800370_chdiggerground[19] = {
     {5.5f, ASSET_1E7_ANIM_DIGGER_GROUND_IDLE, 1},
     {1.0f, ASSET_1E8_ANIM_DIGGER_GROUND_RUN, 1},
 };
-ActorData D_80800408_chdiggerground = {418, 305, ASSET_671_MODEL_DIGGER_GROUND, 4, D_80800370_chdiggerground, func_8080000C_chdiggerground, func_80105834,
+ActorData D_80800408_chdiggerground = {MARKER_1A2_DIGGER_GROUND, PROP_131_DIGGER_GROUND, ASSET_671_MODEL_DIGGER_GROUND, 4, D_80800370_chdiggerground, func_8080000C_chdiggerground, func_80105834,
     func_808001C8_chdiggerground, 0xBB8, 0, 1.0f, 0, 0, {{17157, 800}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_80800070_chdiggerground, actor_new,
     {{-31694, 20511}}, func_80800168_chdiggerground, D_80124550};

@@ -89,7 +89,7 @@ s16 D_80801208_chfactorydrums[36] = {
 };
 f32 D_80801250_chfactorydrums[3] = {0.0f, 250.0f, 0.0f};
 ActorData D_8080125C_chfactorydrums = {
-    277, 1008, ASSET_7CF_MODEL_GI_DRUM_1, 1, D_80800FF4_chfactorydrums, chfactorydrums_update, func_80105834,
+    MARKER_115_GI_DRUMS, PROP_3F0_GI_DRUMS, ASSET_7CF_MODEL_GI_DRUM_1, 1, D_80800FF4_chfactorydrums, chfactorydrums_update, func_80105834,
     actor_draw, 0xBB8, 0, 1.5f, 0, 0, {{17285, 545}}, NULL, func_80108ED0, 12, 0,
     func_808003A8_chfactorydrums, actor_new, {{-32766, 21533}}, chfactorydrums_eventHandler,
     D_80800FE0_chfactorydrums
@@ -104,14 +104,14 @@ s32 func_80800000_chfactorydrums(Actor *drum)
     s32 i;
 
     count = 0;
-    found = _subaddiefind_entrypoint_4(0x3FF, actors, 10);
+    found = _subaddiefind_entrypoint_4(PROP_3FF_GI_TOXIC_CLOUD, actors, 10);
     for (i = 0; i < found; i++) {
         if (func_800CC338(actors[i]->position, drum->unk70_25 - 1,
                           drum->unk70_4 - 1)) {
             count++;
         }
     }
-    found = _subaddiefind_entrypoint_4(0x3F0, actors, 10);
+    found = _subaddiefind_entrypoint_4(PROP_3F0_GI_DRUMS, actors, 10);
     for (i = 0; i < found; i++) {
         if (actors[i]->unk70_10 == 5 &&
             func_800CC338(actors[i]->position, drum->unk70_25 - 1,
@@ -133,7 +133,7 @@ s32 func_80800130_chfactorydrums(Actor *drum)
     f32 drum_vec[3];
     f32 other_vec[3];
     result = 1;
-    found = _subaddiefind_entrypoint_4(0x3F0, drums, 10);
+    found = _subaddiefind_entrypoint_4(PROP_3F0_GI_DRUMS, drums, 10);
     for (i = 0; i < found; i++) {
         if ((drums[i]->unk70_10 == 3 || drums[i]->unk70_10 == 5) &&
             drum != drums[i]) {
@@ -458,7 +458,7 @@ s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg)
             return 1;
         case EVENT_3D_SPAWN_QUEUE_CALL:
             // Deferred message from the attack animation: spawn actor 0x3FF.
-            spawned = func_80108528(0x3FF, drum->position, 0, &drum);
+            spawned = func_80108528(PROP_3FF_GI_TOXIC_CLOUD, drum->position, 0, &drum);
             spawned->position[1] += func_80103EF4(drum);
             return 1;
         case EVENT_38_GET_FREEZY_CONFIG:

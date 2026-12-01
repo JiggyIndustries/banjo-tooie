@@ -165,11 +165,11 @@ s16 D_80802644_chtntmineshoot[38] = {
     29, ASSET_9BB_SPRITE_PROP_UNKNOWN, 24, 0, 9, 3072, 3072, 44, 0, 0, 0, 0, 30, 0, 10, -200, 0, -200, 200, 0, 200, 22, 16,
     34, 256, 640, 512, 1280, 21, 25, 230, 30, 50, 50, 43, 768, 768, 0
 };
-ActorData D_80802690_chtntmineshoot = {363, 702, ASSET_8FC_MODEL_DYNAMITE, 1, D_80802550_chtntmineshoot, func_80800280_chtntmineshoot, func_80105834,
+ActorData D_80802690_chtntmineshoot = {MARKER_16B_GGM_DYNAMITE, PROP_2BE_GGM_DYNAMITE, ASSET_8FC_MODEL_DYNAMITE, 1, D_80802550_chtntmineshoot, func_80800280_chtntmineshoot, func_80105834,
     func_808006D0_chtntmineshoot, 0x7D0, 0, 1.0f, 0, 0, {{4, 35}}, NULL, func_80108ED0,
     0x24, 0, func_80800228_chtntmineshoot, actor_new, {{-32768, 1028}}, func_808005AC_chtntmineshoot,
     NULL};
-ActorData D_808026D8_chtntmineshoot = {344, 700, 0, 1, NULL, func_808011D4_chtntmineshoot, func_80105834, actor_draw,
+ActorData D_808026D8_chtntmineshoot = {MARKER_158_GENERIC, PROP_2BC_GGM_ORDNANCE_STORAGE_CONTROLLER, 0, 1, NULL, func_808011D4_chtntmineshoot, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801604_chtntmineshoot, NULL, 0x18, 0, func_80800E10_chtntmineshoot,
     actor_new, {{-32768, 1538}}, func_80801714_chtntmineshoot, NULL};
 extern s16 D_8080272C_chtntmineshoot[36];
@@ -334,12 +334,12 @@ s32 func_808005AC_chtntmineshoot(Actor *actor, s32 event, s32 event_arg)
             func_808004BC_chtntmineshoot(actor, 5);
             break;
         case EVENT_40_ACTOR_KILLED:
-            event_sendToActorsOfType(0x2BC, EVENT_05_EXPLODE, 0);
+            event_sendToActorsOfType(PROP_2BC_GGM_ORDNANCE_STORAGE_CONTROLLER, EVENT_05_EXPLODE, 0);
             func_808004BC_chtntmineshoot(actor, 5);
             func_80800078_chtntmineshoot(actor->position, 0.95f);
             break;
         case EVENT_3F_ACTOR_HIT:
-            event_sendToActorsOfType(0x2BC, EVENT_4F_FINISHED, 0);
+            event_sendToActorsOfType(PROP_2BC_GGM_ORDNANCE_STORAGE_CONTROLLER, EVENT_4F_FINISHED, 0);
             func_808004BC_chtntmineshoot(actor, 4);
             func_80800BF4_chtntmineshoot(actor, 2);
             break;
@@ -580,7 +580,7 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
                 _gcfrontend_entrypoint_9(0x63);
                 func_800CE8D8(0, actor->unk74_7, actor->unk74_7);
                 func_800CE88C(0, 1);
-                event_sendToActorsOfType(0x2BE, EVENT_0A_TRIGGER, 0);
+                event_sendToActorsOfType(PROP_2BE_GGM_DYNAMITE, EVENT_0A_TRIGGER, 0);
                 break;
             case 4:
                 func_800FE820(1.0f);
@@ -612,7 +612,7 @@ void func_80800E64_chtntmineshoot(Actor *actor, s32 state)
                 data->unk8 = 0.0f;
                 func_800D2498(0xCC, (s32) data->unk8, 0);
                 func_800D2498(0x102, data->unk0, 0);
-                event_sendToActorsOfType(0x2BE, EVENT_0A_TRIGGER, 0);
+                event_sendToActorsOfType(PROP_2BE_GGM_DYNAMITE, EVENT_0A_TRIGGER, 0);
                 break;
             case 11:
                 switch (minigameRecords_submit(1, RECORD_95_ORDNANCE_STORAGE_TIME, (s32) data->unk8)) {
@@ -703,7 +703,7 @@ void func_80801318_chtntmineshoot(Actor *actor)
         case 1:
             if (timer_reachedZero(&actor->unk58)) {
                 sfxSource_triggerCallbackByIndex(data->unkC);
-                event_sendToActorsOfType(0x2BE, EVENT_05_EXPLODE, 0);
+                event_sendToActorsOfType(PROP_2BE_GGM_DYNAMITE, EVENT_05_EXPLODE, 0);
                 func_80801974_chtntmineshoot(actor, ASSET_FA3_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_LOSE);
                 data->unk10 = 2;
             }
@@ -739,7 +739,7 @@ void func_8080146C_chtntmineshoot(Actor *actor)
         case 1:
             if (timer_reachedZero(&actor->unk58)) {
                 sfxSource_triggerCallbackByIndex(data->unkC);
-                event_sendToActorsOfType(0x2BE, EVENT_05_EXPLODE, 0);
+                event_sendToActorsOfType(PROP_2BE_GGM_DYNAMITE, EVENT_05_EXPLODE, 0);
                 data->unk10 = 2;
             }
             break;
@@ -789,12 +789,12 @@ s32 func_80801658_chtntmineshoot(Actor **actor_ref)
     actor = *actor_ref;
     unk_0 = actor->unk0;
     if (!collectable_isSpawned(JIGGY_F_GGM_ORDNANCE_STORAGE, TYPE_1_JIGGY) || game_isReplayMinigame()) {
-        count = _gccubesearch_entrypoint_9(0x2BA, found, 20);
+        count = _gccubesearch_entrypoint_9(PROP_2BA_FIRST_PERSON_SPAWN_POINT, found, 20);
     } else {
         count = 0;
     }
     for (i = 0; i < count; i++) {
-        func_801085CC(0x2BE, found[i]->position, found[i]->FlagOrRotation);
+        func_801085CC(PROP_2BE_GGM_DYNAMITE, found[i]->position, found[i]->FlagOrRotation);
     }
     *actor_ref = actorList_getFromMarker(unk_0);
     return count;
@@ -942,7 +942,7 @@ s16 D_8080272C_chtntmineshoot[36] = {
     29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 0, 3927, 4807, 1, -20, -20, -50, 20, -40, -50, 44, -20, 100, -300, 20, 200,
     -400, 22, 11264, 34, 256, 450, 640, 768, 21, 40, 220, 43, 1026, 1026, 0, 0
 };
-ActorData D_80802774_chtntmineshoot = {344, 701, 0, 1, NULL, func_80801D6C_chtntmineshoot, func_80105834, actor_draw,
+ActorData D_80802774_chtntmineshoot = {MARKER_158_GENERIC, PROP_2BD_GGM_ORDNANCE_STORAGE_ENTRANCE_TRIGGER, 0, 1, NULL, func_80801D6C_chtntmineshoot, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80801C18_chtntmineshoot, NULL, 0, 0, func_80801C10_chtntmineshoot,
     actor_new, {{-32768, 514}}, func_80801DEC_chtntmineshoot, NULL};
 MineEntry D_808027BC_chtntmineshoot[4] = {
@@ -959,7 +959,7 @@ s16 D_8080287C_chtntmineshoot[36] = {
     25, 35, 46, 43, 76, 128, 21, 102, 179, 22, 4, 0, 0
 };
 s16 D_808028C4_chtntmineshoot[16] = {272, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
-ActorData D_808028E4_chtntmineshoot = {344, 707, ASSET_84C_MODEL_GGM_TNT_PART_2, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
+ActorData D_808028E4_chtntmineshoot = {MARKER_158_GENERIC, PROP_2C3_GGM_TNT_DEBRIS, ASSET_84C_MODEL_GGM_TNT_PART_2, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
     0, 0, 0.0f, 0, 0, {{0, 64}}, NULL, NULL, 0, 0, func_80802140_chtntmineshoot,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 
@@ -1083,7 +1083,7 @@ void func_80801F90_chtntmineshoot(Actor **actor, s32 kind)
 
     // Matching: "entry = base + 1" is needed for the match.
     for (i = 0; i < 5;) {
-        spawned = spawn_child_actor(0x2C3, actor);
+        spawned = spawn_child_actor(PROP_2C3_GGM_TNT_DEBRIS, actor);
         color_ptr = (s32 *) &(*actor)->unk98;
         *(s32 *) &spawned->unk98 = *color_ptr;
         func_80101FDC(spawned, entry->f00);

@@ -9,7 +9,7 @@ Vec2f D_80800828_chbkcart[6] = {{0.0f, 0.2f}, {0.15f, 1.0f}, {0.35f, 0.8f}, {0.5
 f32 D_80800858_chbkcart[3] = {0.0f, 0.5f, -1.0f};
 Vec3f D_80800864_chbkcart = {{1.5f, -0.00235f, 0.3f}};
 f32 D_80800870_chbkcart[4] = {1e+02f, 1e+02f, 5e+01f, 5e+01f};
-ActorData D_80800880_chbkcart = {855, 1306, ASSET_910_MODEL_BK_N64_CARTRIDGE, 2, D_80800800_chbkcart, func_80800130_chbkcart, func_80105834,
+ActorData D_80800880_chbkcart = {MARKER_357_BK_CART, PROP_51A_BK_CART, ASSET_910_MODEL_BK_N64_CARTRIDGE, 2, D_80800800_chbkcart, func_80800130_chbkcart, func_80105834,
     actor_draw, 0x1388, 0, 0.6f, 0, 0, {{773, 801}}, NULL, func_80108ED0, 0xC,
     0, func_80800000_chbkcart, actor_new, {{-32766, 5140}}, func_808004DC_chbkcart,
     NULL};
@@ -139,19 +139,19 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
             _chbounce_entrypoint_3(func_8010CD50(arg0, character_getActiveIndex()) + 150.0f);
             switch (arg0->unk74_7 - 0x32) {
                 case 0:
-                    bounce = _chbounce_entrypoint_7(0x14, arg0->position, 0x513);
+                    bounce = _chbounce_entrypoint_7(0x14, arg0->position, PROP_513_ICE_KEY);
                     bounce->rotation[0] = 90.0f;
                     bounce->scale = 0.5f;
                     break;
 
                 case 1:
-                    bounce = _chbounce_entrypoint_7(0x12, arg0->position, 0x517);
+                    bounce = _chbounce_entrypoint_7(0x12, arg0->position, PROP_517_SECRET_EGGS);
                     func_80103140(bounce, ASSET_975_MODEL_BLUE_EGG, arg0->unk0->unk16);
                     func_80102424(bounce, 1);
                     break;
 
                 case 2:
-                    bounce = _chbounce_entrypoint_7(0x12, arg0->position, 0x517);
+                    bounce = _chbounce_entrypoint_7(0x12, arg0->position, PROP_517_SECRET_EGGS);
                     func_80103140(bounce, ASSET_974_MODEL_PINK_EGG, arg0->unk0->unk16);
                     func_80102424(bounce, 1);
                     break;

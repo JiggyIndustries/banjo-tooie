@@ -13,7 +13,7 @@ void func_80800190_chbonfirecavern(Actor* arg0);
 void func_8080000C_chbonfirecavern(Actor* arg0);
 s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800200_chbonfirecavern = {785, 937, ASSET_6FB_MODEL_UNKNOWN, 2, NULL, func_80800190_chbonfirecavern, func_80105834, _chfirefx_entrypoint_4,
+ActorData D_80800200_chbonfirecavern = {MARKER_311_BONFIRE_CAVERN, PROP_3A9_BONFIRE_CAVERN, ASSET_6FB_MODEL_UNKNOWN, 2, NULL, func_80800190_chbonfirecavern, func_80105834, _chfirefx_entrypoint_4,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_8080000C_chbonfirecavern,
     actor_new, {{-32768, 17408}}, func_80800080_chbonfirecavern, NULL};
 s16 D_80800248_chbonfirecavern[44] = {

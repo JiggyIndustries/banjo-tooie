@@ -35,10 +35,10 @@ void func_808002E0_chcablecar(Actor* arg0);
 s32 func_80800424_chcablecar(Actor* arg0, s32 msg, s32 arg2);
 void func_80800E30_chcablecar(Actor* arg0);
 
-ActorData D_80800EB0_chcablecar = {677, 830, ASSET_77D_MODEL_WW_CABLE_CAR, 1, NULL, func_80800018_chcablecar, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80800EB0_chcablecar = {MARKER_2A5_WW_CABLE_CAR, PROP_33E_WW_CABLE_CAR, ASSET_77D_MODEL_WW_CABLE_CAR, 1, NULL, func_80800018_chcablecar, func_80105834, actor_drawWithPreDrawEvent,
     0x9C4, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0x44, 0, func_808002E0_chcablecar,
     actor_new, {{-32768, 17410}}, func_80800424_chcablecar, NULL};
-ActorData D_80800EF8_chcablecar = {835, 831, ASSET_77F_MODEL_WW_CABLE_CAR_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800EF8_chcablecar = {MARKER_343_SWITCH, PROP_33F_WW_CABLE_CAR_SWITCH, ASSET_77F_MODEL_WW_CABLE_CAR_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 18444}}, NULL, NULL, 0, 0, func_80800E30_chcablecar, actor_new,
     {{-32768, 10242}}, _chswitch_entrypoint_10, NULL};
 f32 D_80800F40_chcablecar[3] = {0.35f, 0.85f, -1.0f};
@@ -436,7 +436,7 @@ void func_80800DC8_chcablecar(Actor* arg0)
 {
     Actor* child;
 
-    child = spawn_child_actor(0x33F, &arg0);
+    child = spawn_child_actor(PROP_33F_WW_CABLE_CAR_SWITCH, &arg0);
     func_80102FDC(child, arg0->scale);
     _subaddieDll_entrypoint_4(child, arg0->unk7C);
     child->rotation[0] = arg0->rotation[0];

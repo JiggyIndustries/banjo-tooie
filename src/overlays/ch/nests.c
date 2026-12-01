@@ -49,34 +49,34 @@ void func_808009F8_chnests(Actor*);
 void func_80800A00_chnests(Actor*, GraphicsBuffers *);
 void func_80800A6C_chnests(Actor*);
 void func_80800B80_chnests(Actor*);
-void func_80800BD8_chnests(Actor*, s32, f32, f32);
+void func_80800BD8_chnests(Actor*, MarkerId, f32, f32);
 void func_80800C3C_chnests(Actor*);
 void func_80800D8C_chnests(Actor*, GraphicsBuffers *);
 void func_80800ED8_chnests(Actor*);
 void func_80800F08_chnests(Actor*);
 
 D_80801118_chnestsUnk D_80801118_chnests[]={ 
-    {0x01CE,ABILITY_31_EGGS_NORMAL,0x0003,0x0004,FLAG_02B_DIALOG_EGG,ITEM_40_NORMAL_EGGS,20,0x02},
-    {0x01CF,ABILITY_2C_EGGS_FIRE,0x0004,0x006A,0x0000,ITEM_41_FIRE_EGGS,10,0x01},
-    {0x01D1,ABILITY_2D_EGGS_GRENADE,0x000C,0x006C,0x0000,ITEM_43_GRENADE_EGGS,10,0x05},
-    {0x01D0,ABILITY_2F_EGGS_ICE,0x0003,0x006B,0x0000,ITEM_42_ICE_EGGS,10,0x03},
-    {0x01D2,ABILITY_2E_EGGS_CLOCKWORK,0x0004,0x0069,0x0000,ITEM_44_CLOCKWORK_KAZOOIE_EGGS,1,0x07},
+    {MARKER_1CE_NEST_NORMAL_EGGS,ABILITY_31_EGGS_NORMAL,0x0003,0x0004,FLAG_02B_DIALOG_EGG,ITEM_40_NORMAL_EGGS,20,0x02},
+    {MARKER_1CF_NEST_FIRE_EGGS,ABILITY_2C_EGGS_FIRE,0x0004,0x006A,0x0000,ITEM_41_FIRE_EGGS,10,0x01},
+    {MARKER_1D1_NEST_GRENADE_EGGS,ABILITY_2D_EGGS_GRENADE,0x000C,0x006C,0x0000,ITEM_43_GRENADE_EGGS,10,0x05},
+    {MARKER_1D0_NEST_ICE_EGGS,ABILITY_2F_EGGS_ICE,0x0003,0x006B,0x0000,ITEM_42_ICE_EGGS,10,0x03},
+    {MARKER_1D2_NEST_CLOCKWORK_EGGS,ABILITY_2E_EGGS_CLOCKWORK,0x0004,0x0069,0x0000,ITEM_44_CLOCKWORK_KAZOOIE_EGGS,1,0x07},
     {0xFFFF,0x0000,0x0000,0x0000,0x0000,0x0,0x0,0x0},
-    {0x01D5,0x0000,0x0004,0x0003,FLAG_02C_DIALOG_RED_FEATHER,ITEM_46_RED_FEATHER,20,0x02},
-    {0x01D6,0x0000,0x0005,0x0006,FLAG_02D_DIALOG_GOLD_FEATHER,ITEM_47_GOLD_FEATHER,2,0x01},
+    {MARKER_1D5_NEST_RED_FEATHERS,0x0000,0x0004,0x0003,FLAG_02C_DIALOG_RED_FEATHER,ITEM_46_RED_FEATHER,20,0x02},
+    {MARKER_1D6_NEST_GOLD_FEATHERS,0x0000,0x0005,0x0006,FLAG_02D_DIALOG_GOLD_FEATHER,ITEM_47_GOLD_FEATHER,2,0x01},
     {0xFFFF,0x0000,0x0000,0x0000,0x0000,0x0,0x0,0x0},
     {0xFFFE,0x0000,0x0000,0x0000,0x0000,0x0,0x0,0x0},
-    {0x01D4,0x0000,0x0005,0x0004,0x0000,0x0,0x0,0x04},
-    {0x01D3,0x0000,0x0003,0x0078,0x0000,ITEM_45_PROXIMITY_EGGS,0x05,0x08},
-    {0x01D9,0x0000,0x0005,0x0001,FLAG_029_DIALOG_NOTE,0x00,5,0x00},
-    {0x01DA,0x0000,0x0005,0x0014,FLAG_02E_DIALOG_TREBLE_CLEF,0x00,20,0x00}
+    {MARKER_1D4_NEST_GOLDEN_EGGS,0x0000,0x0005,0x0004,0x0000,0x0,0x0,0x04},
+    {MARKER_1D3_NEST_PROXIMITY_EGGS,0x0000,0x0003,0x0078,0x0000,ITEM_45_PROXIMITY_EGGS,0x05,0x08},
+    {MARKER_1D9_NOTE,0x0000,0x0005,0x0001,FLAG_029_DIALOG_NOTE,0x00,5,0x00},
+    {MARKER_1DA_TREBLE_CLEF,0x0000,0x0005,0x0014,FLAG_02E_DIALOG_TREBLE_CLEF,0x00,20,0x00}
 };
 s16 D_808011DC_chnests[][2] = { {0xA,0xF},{0x14,0x1E},{0x2D,0x3C} };
 
 ActorData D_808011E8_chnests =
 {
-    /*0x0*/ 0x1CE,
-    /*0x2*/ PROP_1C8_NEST_BLUE_EGGS,
+    /*0x0*/ MARKER_1CE_NEST_NORMAL_EGGS,
+    /*0x2*/ PROP_1C8_NEST_NORMAL_EGGS,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
@@ -104,7 +104,7 @@ ActorData D_808011E8_chnests =
 
 ActorData D_80801230_chnests =
 {
-    /*0x0*/ 0x1CF,
+    /*0x0*/ MARKER_1CF_NEST_FIRE_EGGS,
     /*0x2*/ PROP_1C9_NEST_FIRE_EGGS,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
@@ -133,7 +133,7 @@ ActorData D_80801230_chnests =
 
 ActorData D_80801278_chnests =
 {
-    /*0x0*/ 0x1D0,
+    /*0x0*/ MARKER_1D0_NEST_ICE_EGGS,
     /*0x2*/ PROP_1CA_NEST_ICE_EGGS,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
@@ -162,7 +162,7 @@ ActorData D_80801278_chnests =
 
 ActorData D_808012C0_chnests =
 {
-    /*0x0*/ 0x1D1,
+    /*0x0*/ MARKER_1D1_NEST_GRENADE_EGGS,
     /*0x2*/ PROP_1CB_NEST_GRENADE_EGGS,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
@@ -191,7 +191,7 @@ ActorData D_808012C0_chnests =
 
 ActorData D_80801308_chnests =
 {
-    /*0x0*/ 0x1D2,
+    /*0x0*/ MARKER_1D2_NEST_CLOCKWORK_EGGS,
     /*0x2*/ PROP_1CC_NEST_CLOCKWORK_EGGS,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
@@ -220,8 +220,8 @@ ActorData D_80801308_chnests =
 
 ActorData D_80801350_chnests =
 {
-    /*0x0*/ 0x1D4,
-    /*0x2*/ PROP_1CD_NEST_GOLD_EGGS,
+    /*0x0*/ MARKER_1D4_NEST_GOLDEN_EGGS,
+    /*0x2*/ PROP_1CD_NEST_GOLDEN_EGGS,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
@@ -249,7 +249,7 @@ ActorData D_80801350_chnests =
 
 ActorData D_80801398_chnests =
 {
-    /*0x0*/ 0x1D3,
+    /*0x0*/ MARKER_1D3_NEST_PROXIMITY_EGGS,
     /*0x2*/ PROP_2B8_NEST_PROXIMITY_EGGS,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
@@ -278,7 +278,7 @@ ActorData D_80801398_chnests =
 
 ActorData D_808013E0_chnests =
 {
-    /*0x0*/ 0x1D5,
+    /*0x0*/ MARKER_1D5_NEST_RED_FEATHERS,
     /*0x2*/ PROP_1CE_NEST_RED_FEATHERS,
     /*0x4*/ ASSET_6EF_MODEL_NEST_FEATHERS,
     /*0x6*/ 0x3,
@@ -307,7 +307,7 @@ ActorData D_808013E0_chnests =
 
 ActorData D_80801428_chnests =
 {
-    /*0x0*/ 0x1D6,
+    /*0x0*/ MARKER_1D6_NEST_GOLD_FEATHERS,
     /*0x2*/ PROP_1CF_NEST_GOLD_FEATHERS,
     /*0x4*/ ASSET_6EF_MODEL_NEST_FEATHERS,
     /*0x6*/ 0x3,
@@ -336,7 +336,7 @@ ActorData D_80801428_chnests =
 
 ActorData D_80801470_chnests =
 {
-    /*0x0*/ 0x1D9,
+    /*0x0*/ MARKER_1D9_NOTE,
     /*0x2*/ PROP_1D7_NOTE,
     /*0x4*/ ASSET_6EC_MODEL_MUSIC_NOTE,
     /*0x6*/ 0x2,
@@ -365,7 +365,7 @@ ActorData D_80801470_chnests =
 
 ActorData D_808014B8_chnests =
 {
-    /*0x0*/ 0x1DA,
+    /*0x0*/ MARKER_1DA_TREBLE_CLEF,
     /*0x2*/ PROP_1D8_TREBLE_CLEF,
     /*0x4*/ ASSET_6ED_MODEL_TREBLE_CLEF,
     /*0x6*/ 0x2,
@@ -393,8 +393,8 @@ ActorData D_808014B8_chnests =
 };
 ActorData D_80801500_chnests =
 {
-    /*0x0*/ 0x1C5,
-    /*0x2*/ PROP_1E9_EGGNEST,
+    /*0x0*/ MARKER_1C5_EGG_NEST,
+    /*0x2*/ PROP_1E9_EGG_NEST,
     /*0x4*/ ASSET_6EA_MODEL_NEST_EGGS,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
@@ -421,8 +421,8 @@ ActorData D_80801500_chnests =
 };
 ActorData D_80801548_chnests =
 {
-    /*0x0*/ 0x1C6,
-    /*0x2*/ PROP_4A6_FEATHERNEST,
+    /*0x0*/ MARKER_1C6_FEATHER_NEST,
+    /*0x2*/ PROP_4A6_FEATHER_NEST,
     /*0x4*/ ASSET_6EF_MODEL_NEST_FEATHERS,
     /*0x6*/ 0x3,
     /*0x8*/ 0,
@@ -604,11 +604,11 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
             }
             switch (arg0->unk0->unk24_22)
             {
-            case 0x1D9:
-            case 0x1DA:
+            case MARKER_1D9_NOTE:
+            case MARKER_1DA_TREBLE_CLEF:
                 func_80800670_chnests(arg0, temp2);
                 break;
-            case 0x1D4:
+            case MARKER_1D4_NEST_GOLDEN_EGGS:
                 func_800F7C0C(temp2->unk18_5, 0x5F, arg0->rotation[1]);
                 if (arg0->unk74_7 == 0x32)
                 {
@@ -637,7 +637,7 @@ s32 func_808003F4_chnests(Actor* arg0, s32 eventType, s32 arg2)
             }
             break;
         case EVENT_95_ACTOR_SPAWNED:
-		    if ((arg0->unk6C_9 != PROP_1E9_EGGNEST) && (arg0->unk6C_9 != PROP_4A6_FEATHERNEST))
+		    if ((arg0->unk6C_9 != PROP_1E9_EGG_NEST) && (arg0->unk6C_9 != PROP_4A6_FEATHER_NEST))
 		    {
                 func_80103110(arg0, 0U);
             }
@@ -849,7 +849,7 @@ void func_80800BA0_chnests(Actor* arg0, s32 arg1)
     arg0->unk0->unk24_22 = (D_80801118_chnests[arg1].unk0);
 }
 
-void func_80800BD8_chnests(Actor* arg0, s32 arg1, f32 arg2, f32 arg3)
+void func_80800BD8_chnests(Actor* arg0, MarkerId arg1, f32 arg2, f32 arg3)
 {
     Unk80132ED0* temp_v0;
 
@@ -932,12 +932,12 @@ void func_80800D8C_chnests(Actor* arg0, GraphicsBuffers *arg1)
 
 void func_80800ED8_chnests(Actor* arg0)
 {
-    func_80800BD8_chnests(arg0, 0x1CE, 1.0f, 1.0f);
+    func_80800BD8_chnests(arg0, MARKER_1CE_NEST_NORMAL_EGGS, 1.0f, 1.0f);
 }
 
 void func_80800F08_chnests(Actor* arg0)
 {
-    func_80800BD8_chnests(arg0, 0x1D5, 1.0f, 1.0f);
+    func_80800BD8_chnests(arg0, MARKER_1D5_NEST_RED_FEATHERS, 1.0f, 1.0f);
 }
 //Blue Eggs
 ActorData* chnests_entrypoint_0(void)
@@ -1005,7 +1005,7 @@ ActorData* chnests_entrypoint_12(void)
     return &D_80801548_chnests;
 }
 
-u8 chnests_entrypoint_13(s32 arg0)
+u8 chnests_entrypoint_13(MarkerId arg0)
 {
     s32 index = 1;
     s32 size = 0xE;
@@ -1022,10 +1022,10 @@ u8 chnests_entrypoint_13(s32 arg0)
 //Is Egg Nest
 int func_80801014_chnests(Actor* arg0)
 {
-	return arg0->unk6C_9 == PROP_1C8_NEST_BLUE_EGGS || arg0->unk6C_9 == PROP_1C9_NEST_FIRE_EGGS || arg0->unk6C_9 == PROP_1CA_NEST_ICE_EGGS || arg0->unk6C_9 == PROP_1CB_NEST_GRENADE_EGGS || arg0->unk6C_9 == PROP_1CC_NEST_CLOCKWORK_EGGS || arg0->unk6C_9 == PROP_1CD_NEST_GOLD_EGGS || arg0->unk6C_9 == PROP_2B8_NEST_PROXIMITY_EGGS || arg0->unk6C_9 == PROP_1E9_EGGNEST;
+	return arg0->unk6C_9 == PROP_1C8_NEST_NORMAL_EGGS || arg0->unk6C_9 == PROP_1C9_NEST_FIRE_EGGS || arg0->unk6C_9 == PROP_1CA_NEST_ICE_EGGS || arg0->unk6C_9 == PROP_1CB_NEST_GRENADE_EGGS || arg0->unk6C_9 == PROP_1CC_NEST_CLOCKWORK_EGGS || arg0->unk6C_9 == PROP_1CD_NEST_GOLDEN_EGGS || arg0->unk6C_9 == PROP_2B8_NEST_PROXIMITY_EGGS || arg0->unk6C_9 == PROP_1E9_EGG_NEST;
 }
 //Is Feather Nest
 int func_808010A0_chnests(Actor* arg0)
 {
-	return (arg0->unk6C_9 == PROP_1CE_NEST_RED_FEATHERS || arg0->unk6C_9 == PROP_1CF_NEST_GOLD_FEATHERS || arg0->unk6C_9 == PROP_4A6_FEATHERNEST);
+	return (arg0->unk6C_9 == PROP_1CE_NEST_RED_FEATHERS || arg0->unk6C_9 == PROP_1CF_NEST_GOLD_FEATHERS || arg0->unk6C_9 == PROP_4A6_FEATHER_NEST);
 }

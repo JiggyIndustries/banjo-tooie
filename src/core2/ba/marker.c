@@ -179,7 +179,7 @@ s32 func_8008E974(PlayerState* self)
 	return self->unkC->unk0->unk28_9 ? TRUE : FALSE;
 }
 
-void func_8008E9A0(PlayerState* arg0, s32 arg1)
+void func_8008E9A0(PlayerState* arg0, PropId arg1)
 {
 	arg0->unkC->unk4 = arg1;
 }

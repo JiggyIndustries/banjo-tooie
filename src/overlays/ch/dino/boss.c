@@ -98,11 +98,11 @@ ActorAnimation D_80802A68_chdinoboss[27] = {
     {1.0f, ASSET_15F_ANIM_TERRY_ATTACK, 66}, {4.4f, ASSET_161_ANIM_TERRY_FLY, 1},   {4.4f, ASSET_161_ANIM_TERRY_FLY, 1},   {4.4f, ASSET_161_ANIM_TERRY_FLY, 1},   {0.9f, ASSET_15E_ANIM_TERRY_HOVER, 1},  {1.0f, ASSET_15D_ANIM_TERRY_LAND, 770},
     {11.73f, ASSET_1C1_ANIM_TERRY_LOSE, 1}, {11.73f, ASSET_1C1_ANIM_TERRY_LOSE, 1}, {7.23f, ASSET_1F7_ANIM_TERRY_DEFEATED_IDLE, 1}, {7.23f, ASSET_1F7_ANIM_TERRY_DEFEATED_IDLE, 1},  {0.5f, ASSET_15C_ANIM_TERRY_HIT, 2},  {0.5f, ASSET_15C_ANIM_TERRY_HIT, 2},
     {9.8f, ASSET_163_ANIM_TERRY_IDLE, 1},  {4.4f, ASSET_161_ANIM_TERRY_FLY, 1},   {9.8f, ASSET_163_ANIM_TERRY_IDLE, 1}};
-ActorData D_80802B40_chdinoboss = {762, 879, ASSET_6DA_MODEL_TERRY, 1, D_80802A68_chdinoboss, func_80800220_chdinoboss, func_80105834,
+ActorData D_80802B40_chdinoboss = {MARKER_2FA_TERRY, PROP_36F_TERRY, ASSET_6DA_MODEL_TERRY, 1, D_80802A68_chdinoboss, func_80800220_chdinoboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{1, 1384}}, NULL, func_80108ED0, 0x178, 0,
     func_80800018_chdinoboss, actor_new, {{-32735, 1056}}, func_80800C50_chdinoboss,
     NULL};
-ActorData D_80802B88_chdinoboss = {159, 984, 0, 1, NULL, func_80802684_chdinoboss, func_80105834, func_8010A730, 0,
+ActorData D_80802B88_chdinoboss = {MARKER_09F_TDL_TERRY_FLIGHT_PAD_SPAWNER, PROP_3D8_TDL_TERRY_FLIGHT_PAD_SPAWNER, 0, 1, NULL, func_80802684_chdinoboss, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_808025E8_chdinoboss, actor_new,
     {{-32768, 1538}}, func_808026D0_chdinoboss, NULL};
 subaddiedialog_UnkStruct0 D_80802BD0_chdinoboss = {0, 0x9C4, 0, ASSET_17B7_DIALOG_TERRY_EGGS_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, 87, 0, 14, 34, 40, 21};
@@ -172,7 +172,7 @@ void func_80800018_chdinoboss(Actor *actor)
     if (!game_isReplayMinigame() && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
     }
-    boss->unk0 = _gccubesearch_entrypoint_9(0x154, actor_ids, 20);
+    boss->unk0 = _gccubesearch_entrypoint_9(PROP_154_POINT_A_UNKNOWN, actor_ids, 20);
     i = 0;
     dst = boss->unk4;
     id_iter = actor_ids;
@@ -237,7 +237,7 @@ void func_80800220_chdinoboss(Actor *actor)
                         func_80800F70_chdinoboss(actor, 2);
                     }
 
-                    event_sendToActorsOfType(0x461, EVENT_08_DEACTIVATE, 0);
+                    event_sendToActorsOfType(PROP_461_TDL_TERRYS_NEST_ENTRANCE_GRILL, EVENT_08_DEACTIVATE, 0);
                 }
             }
 
@@ -319,7 +319,7 @@ void func_80800220_chdinoboss(Actor *actor)
             func_80801D08_chdinoboss(actor, 2);
             func_808017D0_chdinoboss(actor);
 
-            if (!_subaddiefind_entrypoint_2(0x398, 0) && timer_reachedZero(&actor->unk58)) {
+            if (!_subaddiefind_entrypoint_2(PROP_398_TERRY_PHLEGM, 0) && timer_reachedZero(&actor->unk58)) {
                 func_80800F70_chdinoboss(actor, 0xA);
                 actor->unk58 = 12.0f;
             }
@@ -398,7 +398,7 @@ void func_80800220_chdinoboss(Actor *actor)
         case 14:
             func_80801D08_chdinoboss(actor, 0);
 
-            if (!_subaddiefind_entrypoint_2(0x399, 0) && timer_reachedZero_dupe(&actor->unk58)) {
+            if (!_subaddiefind_entrypoint_2(PROP_399_MUCOID, 0) && timer_reachedZero_dupe(&actor->unk58)) {
                 func_80800F70_chdinoboss(actor, 0xF);
                 flag_setValueFalse(TDL_TERRYS_NEST_SPECIFIC_FLAG_0_MUCOID_ATTACK_ACTIVE);
             }
@@ -795,8 +795,8 @@ void func_80801408_chdinoboss(Actor *actor, s32 dialog_id, s32 result)
             collectable_spawnItem(JIGGY_2C_TDL_BOSS_TERRY, TYPE_1_JIGGY, 0, 1, 0);
             func_8080248C_chdinoboss(actor, 0xB, 0x10);
             func_80800F70_chdinoboss(actor, 0x14);
-            event_sendToActorsOfType(0x461, EVENT_07_ACTIVATE, 0);
-            event_sendToActorsOfType(0x469, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_461_TDL_TERRYS_NEST_ENTRANCE_GRILL, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_469_TDL_TERRYS_NEST_FLOOR_GRILL, EVENT_07_ACTIVATE, 0);
             break;
         case ASSET_17B7_DIALOG_TERRY_EGGS_REMINDER:
         case ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION:
@@ -916,7 +916,7 @@ void func_80801900_chdinoboss(Actor *actor)
             boss->unk4[boss->unkF4[boss->unk120]]);
     _subaddieskeleton_entrypoint_1(actor, 5, bone_pos);
     func_800F18FC(bone_pos, target_pos, angles);
-    goo = func_80108528(0x398, bone_pos, (s32) angles[1], &actor);
+    goo = func_80108528(PROP_398_TERRY_PHLEGM, bone_pos, (s32) angles[1], &actor);
     func_80102FDC(goo, rand_fBounded(2.0f, 4.0f));
     ml_getdiff_vec3f(PHLEGM_DATA(goo)->velocity, target_pos, bone_pos);
     ml_vec3f_set_length(PHLEGM_DATA(goo)->velocity, 3500.0f);
@@ -1266,7 +1266,7 @@ void func_808025E8_chdinoboss(Actor *actor)
     despawn = 1;
     actor->actorData[4] = -1;
     if (!_glcutDll_entrypoint_19(0x33)) {
-        if (flag_getValue(FLAG_0E5_TDL_TERRY_DEFEATED) && map_id == 0x112 && !_subaddiefind_entrypoint_2(0x234, 0)) {
+        if (flag_getValue(FLAG_0E5_TDL_TERRY_DEFEATED) && map_id == 0x112 && !_subaddiefind_entrypoint_2(PROP_234_FLIGHT_PAD, 0)) {
             actor_queueSpawnCall(actor, 0);
             despawn = 0;
         }
@@ -1336,7 +1336,7 @@ void func_80802864_chdinoboss(Actor *actor, s32 msg_data)
     Actor *fx;
 
     if (msg_data == 0) {
-        fx = func_80108528(0x234, D_80802CA8_chdinoboss, 0x5A, &actor);
+        fx = func_80108528(PROP_234_FLIGHT_PAD, D_80802CA8_chdinoboss, 0x5A, &actor);
         func_80102FDC(fx, 0.8f);
         if (_glcutDll_entrypoint_19(0x33) != 0) {
             _chappearfx_entrypoint_1(fx, 0x22, 2, 1.0f);

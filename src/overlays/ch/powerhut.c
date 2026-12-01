@@ -32,7 +32,7 @@ s32 chpowerhut_entrypoint_0(Actor* arg0, PowerHutConfig* config)
     PowerHutMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    ml_vec3s_to_vec3f(POWERHUT_DATA(arg0)->unk0, _gccubesearch_entrypoint_0(0x154, arg0)->position);
+    ml_vec3s_to_vec3f(POWERHUT_DATA(arg0)->unk0, _gccubesearch_entrypoint_0(PROP_154_POINT_A_UNKNOWN, arg0)->position);
     mem->unk4 = config->unk8;
     mem->unk0 = time_secondsToFrames(1.5f);
     mem->state = 1;
@@ -206,7 +206,7 @@ void func_80800698_chpowerhut(Actor* arg0, PowerHutConfig* config)
             func_80018820(0, 2.0f, 1.0f);
             func_800E15CC(0, 20.0f, 0.9f);
             flag_setValueTrue(config->flag);
-            event_sendToActorsOfType(0x33D, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_33D_CABLE_SPARK, EVENT_0A_TRIGGER, 0);
             break;
 
         case 3:

@@ -11,8 +11,8 @@ extern MoveData D_808000C0_chmole_hailfire[] =
 };
 ActorData D_808000E0_chmole_hailfire =
 {
-	/*0x0*/ 0x02EA,
-	/*0x2*/ 0x0184,
+	/*0x0*/ MARKER_2EA_MOLE,
+	/*0x2*/ PROP_184_HFP_JAMJARS,
 	/*0x4*/ 0x0000,
 	/*0x6*/ 0x0001,
 	/*0x8*/ 0x00000000,

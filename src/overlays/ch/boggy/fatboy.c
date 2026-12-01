@@ -34,7 +34,7 @@ void func_80800C5C_chboggyfatboy(Actor* arg0, s32 arg1);
 void func_80800D84_chboggyfatboy(Actor* arg0);
 void func_80800E80_chboggyfatboy(Actor* arg0);
 void func_80800F40_chboggyfatboy(Actor* arg0);
-s32 func_80800FE0_chboggyfatboy(s32 arg0);
+s32 func_80800FE0_chboggyfatboy(PropId arg0);
 
 void chboggyfatboy_update(Actor *actor);
 s32 func_80800BA0_chboggyfatboy(s32 arg0, f32* arg1, f32* arg2);
@@ -65,7 +65,7 @@ ActorAnimation D_80801154_chboggyfatboy[17] = {
     {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
     {0.0f, 0, 0},
 };
-ActorData D_808011DC_chboggyfatboy = {404, 322, ASSET_75B_MODEL_GROGGY, 1, D_80801154_chboggyfatboy, chboggyfatboy_update, func_8080052C_chboggyfatboy,
+ActorData D_808011DC_chboggyfatboy = {MARKER_194_GROGGY, PROP_142_GROGGY, ASSET_75B_MODEL_GROGGY, 1, D_80801154_chboggyfatboy, chboggyfatboy_update, func_8080052C_chboggyfatboy,
     actor_draw, 0x9C4, 0, 2.0f, 0, 0, {{16388, 356}}, func_80800978_chboggyfatboy,
     func_80108ED0, 0x24, 0, NULL, actor_new, {{-32752, 20500}}, chboggyfatboy_eventHandler,
     NULL};
@@ -105,7 +105,7 @@ s32 func_80800018_chboggyfatboy(Actor* arg0)
 
 void func_80800078_chboggyfatboy(Actor* arg0)
 {
-    _subaddieitem_entrypoint_0(&((BoggyFatboyMem*)actor_getAdditionalMem(arg0, 0))->unkC, 0x3CA, 400, 1);
+    _subaddieitem_entrypoint_0(&((BoggyFatboyMem*)actor_getAdditionalMem(arg0, 0))->unkC, PROP_3CA_PICKUP_BURGER, 400, 1);
 }
 
 // func_808000AC_chboggyfatboy
@@ -128,7 +128,7 @@ void chboggyfatboy_update(Actor *actor)
             if (flag_getValue(FLAG_0BA_DIALOG_WW_GROGGY)) {
                 if (flag_getValue(FLAG_0BB_WW_GROGGY_FED)) {
                     actor->unk74_30 = 1;
-                } else if (func_80800FE0_chboggyfatboy(0x3CA) &&
+                } else if (func_80800FE0_chboggyfatboy(PROP_3CA_PICKUP_BURGER) &&
                            !func_8010CAC0(actor->position, 800)) {
                     actor->unk74_30 = 0;
                 }
@@ -219,7 +219,7 @@ void func_8080052C_chboggyfatboy(Actor* arg0)
     _sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
     if (func_80105A5C(arg0)) {
         if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) != 3) {
-            event_sendToActorsOfType(0x13F, EVENT_4F_FINISHED, 0);
+            event_sendToActorsOfType(PROP_13F_MRS_BOGGY, EVENT_4F_FINISHED, 0);
         }
         actor_mark_delete(arg0);
     }
@@ -263,7 +263,7 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             switch (id) {
                 case 1:
                     if (flag_getValue(FLAG_0BA_DIALOG_WW_GROGGY)) {
-                        return func_80800FE0_chboggyfatboy(0x3CA) ? 0x1093 : 0x1092;
+                        return func_80800FE0_chboggyfatboy(PROP_3CA_PICKUP_BURGER) ? 0x1093 : 0x1092;
                     }
                     return character_includedInTransformMask(character_getActiveIndex(), 0x200) ? 0x110F : 0x1091;
 
@@ -271,7 +271,7 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                     if (flag_getValue(FLAG_0BB_WW_GROGGY_FED)) {
                         return 0x1096;
                     }
-                    return func_80800FE0_chboggyfatboy(0x3CA) ? 0x1093 : 0x1092;
+                    return func_80800FE0_chboggyfatboy(PROP_3CA_PICKUP_BURGER) ? 0x1093 : 0x1092;
             }
             break;
 
@@ -320,7 +320,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
         default:
             if (_subaddiedialog_entrypoint_9(arg0, arg1, D_80801128_chboggyfatboy, 4) == 1) {
                 flag_setValueTrue(FLAG_0BA_DIALOG_WW_GROGGY);
-                if (func_80800FE0_chboggyfatboy(0x3CA)) {
+                if (func_80800FE0_chboggyfatboy(PROP_3CA_PICKUP_BURGER)) {
                     _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1093_DIALOG_GROGGY_WW_SEES_BURGERS, 0xE, arg0->position, 0x3D);
                 } else {
                     func_800C01A8(0x64, 0);
@@ -369,13 +369,13 @@ void func_808009E0_chboggyfatboy(Actor* arg0)
         func_80800078_chboggyfatboy(arg0);
         func_80102FDC(arg0, 1.0f);
     }
-    other = _subaddiefind_entrypoint_2(0x13F, NULL);
+    other = _subaddiefind_entrypoint_2(PROP_13F_MRS_BOGGY, NULL);
     if (other != NULL) {
         arg0->unk3C = other->unk0;
     } else {
         arg0->unk3C = NULL;
     }
-    if (func_80800FE0_chboggyfatboy(0x3CA) && !flag_getValue(FLAG_0BB_WW_GROGGY_FED)) {
+    if (func_80800FE0_chboggyfatboy(PROP_3CA_PICKUP_BURGER) && !flag_getValue(FLAG_0BB_WW_GROGGY_FED)) {
         flag_setValueFalse(FLAG_0BA_DIALOG_WW_GROGGY);
     }
     func_801088A8(arg0, 0x10002000, 0, NULL);
@@ -399,7 +399,7 @@ s32 func_80800BA0_chboggyfatboy(s32 arg0, f32* arg1, f32* arg2)
 {
     Actor* other;
 
-    other = _subaddiefind_entrypoint_2(0x13F, NULL);
+    other = _subaddiefind_entrypoint_2(PROP_13F_MRS_BOGGY, NULL);
     if (other != NULL && func_800CBC3C(arg1) + 1 == (s32)other->unk70_25) {
         ml_vec3f_copy(arg2, other->position);
         ml_translateAngleDist(arg2, other->rotation[1] - 45.0f, 180.0f);
@@ -426,7 +426,7 @@ void func_80800C5C_chboggyfatboy(Actor* arg0, s32 arg1)
             break;
 
         case 4:
-            other = _subaddiefind_entrypoint_2(0x13F, NULL);
+            other = _subaddiefind_entrypoint_2(PROP_13F_MRS_BOGGY, NULL);
             ml_vec3f_copy(pos, other->position);
             ml_translateAngleDist(pos, other->rotation[1] - 45.0f, 180.0f);
             actor_disableCollision(arg0);
@@ -434,7 +434,7 @@ void func_80800C5C_chboggyfatboy(Actor* arg0, s32 arg1)
             break;
 
         case 6:
-            _subaddiefind_entrypoint_2(0x13F, NULL);
+            _subaddiefind_entrypoint_2(PROP_13F_MRS_BOGGY, NULL);
             func_80102424(arg0, 0xC);
             actor_disableCollision(arg0);
             arg0->unk64_20 = TRUE;
@@ -493,7 +493,7 @@ void func_80800FAC_chboggyfatboy(Actor* arg0)
         _suexpression_entrypoint_8(arg0, 1);
     }
 }
-s32 func_80800FE0_chboggyfatboy(s32 arg0)
+s32 func_80800FE0_chboggyfatboy(PropId arg0)
 {
     s32 character;
 

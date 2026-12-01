@@ -242,7 +242,7 @@ void actor_mark_delete(Actor* actor)
 	actor->unk64_17 = 1;
 	D_80135A50++;
 	temp_a2 = actor->unk40;
-	if (temp_a2 != 0 && actor->unk6C_9 != 0x243)
+	if (temp_a2 != 0 && actor->unk6C_9 != PROP_243_BAD_SHAD)
 	{
 		temp_v0 = actorList_getFromMarker(actor->unk40);
 		temp_v0->unk64_17 = 1;

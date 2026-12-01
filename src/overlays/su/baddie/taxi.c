@@ -61,8 +61,8 @@ s16 D_80800D74_subaddietaxi[32] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 204, 256, 34, 128, 153, 204, 256, 21, 0, 38, 25, 0, 7, 45, 150, 200, 30, 30, 30,
     32, -32640, -32576, 11, 20, 50, 5, 0, 0, 0
 };
-s16 D_80800DB4_subaddietaxi[22] = {-0x1,  0x142, 0x291, 0x28C, 0x28C, 0x28C, 0x28C, 0x3D6,
-                                   0x3D6, 0x3D6, 0x3D6, 0x346, 0x291, 0x486, 0x486, 0x486,
+s16 D_80800DB4_subaddietaxi[22] = {-0x1,  PROP_142_GROGGY, PROP_291_SCRAT_SICK, PROP_28C_GI_BATTERY, PROP_28C_GI_BATTERY, PROP_28C_GI_BATTERY, PROP_28C_GI_BATTERY, PROP_3D6_TERRY_BABY,
+                                   PROP_3D6_TERRY_BABY, PROP_3D6_TERRY_BABY, PROP_3D6_TERRY_BABY, PROP_346_SABREMAN, PROP_291_SCRAT_SICK, PROP_486_FLOATY, PROP_486_FLOATY, PROP_486_FLOATY,
                                    0x0,   0x0,   0x0,   0x0,   0x0,   0x0};
 
 // Init flight data: start[3], target[3], saved scale, timer. Actor shrinks to 0.05.

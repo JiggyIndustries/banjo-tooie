@@ -27,6 +27,6 @@
 #include "fx/sparkle.h"
 #include "gl/eeprom.h"
 
-u8 _chnests_entrypoint_13(s32);
+u8 _chnests_entrypoint_13(MarkerId);
 
 #endif

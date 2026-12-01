@@ -7,10 +7,10 @@ s32 func_80800050_chicestationbits(Actor* arg0, s32 msg, s32 arg2);
 void func_808000D4_chicestationbits(Actor* arg0);
 s32 func_808001E0_chicestationbits(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800280_chicestationbits = {835, 1050, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800280_chicestationbits = {MARKER_343_SWITCH, PROP_41A_HFP_ICY_TRAIN_STATION_SWITCH, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80800018_chicestationbits,
     actor_new, {{-32768, 11266}}, func_80800050_chicestationbits, NULL};
-ActorData D_808002C8_chicestationbits = {172, 1051, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw,
+ActorData D_808002C8_chicestationbits = {MARKER_0AC_DOOR, PROP_41B_HFP_ICE_TRAIN_STATION_DOOR, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_808000D4_chicestationbits,
     actor_new, {{-32768, 11266}}, func_808001E0_chicestationbits, NULL};
 

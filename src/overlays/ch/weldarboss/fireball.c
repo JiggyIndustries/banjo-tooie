@@ -19,7 +19,7 @@ void func_8080000C_chweldarbossfireball(Actor* arg0);
 s32 func_80800284_chweldarbossfireball(Actor* arg0, s32 msg, s32 arg2);
 
 f32 B_808004E0_chweldarbossfireball[3];
-ActorData D_80800410_chweldarbossfireball = {768, 292, ASSET_89C_MODEL_WELDAR_FIREBALL, 1, NULL, func_808000C4_chweldarbossfireball, func_80105834, func_808001B4_chweldarbossfireball,
+ActorData D_80800410_chweldarbossfireball = {MARKER_300_WELDAR_BOSS_FIREBALL, PROP_124_WELDAR_BOSS_FIREBALL, ASSET_89C_MODEL_WELDAR_FIREBALL, 1, NULL, func_808000C4_chweldarbossfireball, func_80105834, func_808001B4_chweldarbossfireball,
     0, 0, 0.0f, 0, 0, {{0, 4100}}, func_8080017C_chweldarbossfireball, func_80108ED0,
     0, 0, func_8080000C_chweldarbossfireball, actor_new, {{0, 0}}, func_80800284_chweldarbossfireball,
     NULL};

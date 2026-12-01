@@ -29,14 +29,14 @@ void func_80800B24_chcactusofstrength(Actor* arg0);
 s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800CE0_chcactusofstrength[4] = {{0.0f, 0, 0}, {0.35f, ASSET_D4_ANIM_SWITCH_DOWN, 68}, {0.3f, ASSET_D4_ANIM_SWITCH_DOWN, 2}, {0.25f, ASSET_D5_ANIM_SWITCH_UP, 2}};
-ActorData D_80800D00_chcactusofstrength = {395, 313, ASSET_754_MODEL_WW_CACTUS_OF_STRENGTH_PART_1, 1, D_80800CE0_chcactusofstrength, func_80800024_chcactusofstrength,
+ActorData D_80800D00_chcactusofstrength = {MARKER_18B_WW_CACTUS_OF_STRENGTH_PART_1, PROP_139_WW_CACTUS_OF_STRENGTH_PART_1, ASSET_754_MODEL_WW_CACTUS_OF_STRENGTH_PART_1, 1, D_80800CE0_chcactusofstrength, func_80800024_chcactusofstrength,
     func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
     0, 0, func_80800108_chcactusofstrength, actor_new, {{-32768, 11264}}, func_808001C4_chcactusofstrength,
     NULL};
-ActorData D_80800D48_chcactusofstrength = {397, 315, ASSET_78E_MODEL_WW_CACTUS_OF_STRENGTH_PART_2, 1, NULL, func_80800200_chcactusofstrength, func_80105834, actor_draw,
+ActorData D_80800D48_chcactusofstrength = {MARKER_18D_WW_CACTUS_OF_STRENGTH_PART_2, PROP_13B_WW_CACTUS_OF_STRENGTH_PART_2, ASSET_78E_MODEL_WW_CACTUS_OF_STRENGTH_PART_2, 1, NULL, func_80800200_chcactusofstrength, func_80105834, actor_draw,
     0x1F4, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003EC_chcactusofstrength,
     actor_new, {{-32768, 1026}}, func_80800440_chcactusofstrength, NULL};
-ActorData D_80800D90_chcactusofstrength = {396, 314, ASSET_77C_MODEL_WW_CACTUS_OF_STRENGTH_PART_3, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, actor_draw,
+ActorData D_80800D90_chcactusofstrength = {MARKER_18C_WW_CACTUS_OF_STRENGTH_PART_3, PROP_13A_WW_CACTUS_OF_STRENGTH_PART_3, ASSET_77C_MODEL_WW_CACTUS_OF_STRENGTH_PART_3, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800B24_chcactusofstrength,
     actor_new, {{-32768, 11266}}, func_80800B90_chcactusofstrength, NULL};
 s16 D_80800DD8_chcactusofstrength[24] = {
@@ -110,7 +110,7 @@ void func_80800110_chcactusofstrength(Actor* arg0, s32 arg1)
             _gcaudiolist_entrypoint_0(0);
             func_80103110(arg0, 1);
             arg0->unk6C_0 = 8;
-            event_sendToActorsOfType(0x13B, EVENT_0A_TRIGGER, type);
+            event_sendToActorsOfType(PROP_13B_WW_CACTUS_OF_STRENGTH_PART_2, EVENT_0A_TRIGGER, type);
         }
     }
 }
@@ -199,7 +199,7 @@ s32 func_80800440_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
             func_800F7F98(character_getActiveIndex(), 0);
             return 3;
         case EVENT_95_ACTOR_SPAWNED:
-            found = _subaddiefind_entrypoint_0(arg0->position, 0x13A, -1, 0);
+            found = _subaddiefind_entrypoint_0(arg0->position, PROP_13A_WW_CACTUS_OF_STRENGTH_PART_3, -1, 0);
             if (found != NULL) {
                 arg0->unk3C = found->unk0;
             }
@@ -372,7 +372,7 @@ s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
             actor_mark_delete(arg0);
             break;
         case EVENT_95_ACTOR_SPAWNED:
-            found = _subaddiefind_entrypoint_0(arg0->position, 0x13B, -1, 0);
+            found = _subaddiefind_entrypoint_0(arg0->position, PROP_13B_WW_CACTUS_OF_STRENGTH_PART_2, -1, 0);
             if (found != NULL) {
                 arg0->unk3C = found->unk0;
             }

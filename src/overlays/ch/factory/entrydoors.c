@@ -13,7 +13,7 @@ void func_808001A0_chfactoryentrydoors(Actor* arg0);
 void func_8080014C_chfactoryentrydoors(Actor* arg0);
 s32 func_808001F0_chfactoryentrydoors(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808002B0_chfactoryentrydoors = {172, 1163, ASSET_971_MODEL_IOH_GI_DOOR_ENTRANCE_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808002B0_chfactoryentrydoors = {MARKER_0AC_DOOR, PROP_48B_GI_ENTRY_DOORS, ASSET_971_MODEL_IOH_GI_DOOR_ENTRANCE_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactoryentrydoors,
     actor_new, {{-32768, 9218}}, func_808000CC_chfactoryentrydoors, NULL};
 s16 D_808002F8_chfactoryentrydoors[76] = {
@@ -23,7 +23,7 @@ s16 D_808002F8_chfactoryentrydoors[76] = {
     230, 43, 2560, 2560, 4, 166, 7, 6, 3, 1047, 15000, 8, 230, 256, 282, 0
 };
 s16 D_80800390_chfactoryentrydoors[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
-ActorData D_808003A0_chfactoryentrydoors = {344, 1243, ASSET_973_MODEL_NO_ENTRY_SIGN, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, actor_draw,
+ActorData D_808003A0_chfactoryentrydoors = {MARKER_158_GENERIC, PROP_4DB_NO_ENTRY_SIGN, ASSET_973_MODEL_NO_ENTRY_SIGN, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_397_GI_OPEN, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080014C_chfactoryentrydoors,
     actor_new, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, NULL};
 
@@ -76,7 +76,7 @@ void func_8080014C_chfactoryentrydoors(Actor* arg0)
 void func_808001A0_chfactoryentrydoors(Actor* arg0)
 {
     if (timer_reachedZero_dupe(&arg0->unk58)) {
-        event_sendToActorsOfType(0x48B, EVENT_07_ACTIVATE, ENTRYDOORS_DATA(arg0)->unk1C);
+        event_sendToActorsOfType(PROP_48B_GI_ENTRY_DOORS, EVENT_07_ACTIVATE, ENTRYDOORS_DATA(arg0)->unk1C);
         actor_mark_delete(arg0);
     }
 }

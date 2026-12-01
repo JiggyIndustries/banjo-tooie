@@ -58,7 +58,7 @@ FreezyConfig D_80800A3C_ch2dbaddy[8] = {
     {70, 3.8f, 2, 68},
 };
 ActorData D_80800A9C_ch2dbaddy = {
-    759, 1124, 0, 19, D_80800984_ch2dbaddy, func_808000A0_ch2dbaddy, func_80105834,
+    MARKER_2F7_2D_BADDY, PROP_464_2D_BADDY, 0, 19, D_80800984_ch2dbaddy, func_808000A0_ch2dbaddy, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17159, 809}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_ch2dbaddy, actor_new, {{-31694, 21533}},
     func_808002A8_ch2dbaddy, D_80800970_ch2dbaddy

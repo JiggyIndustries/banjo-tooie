@@ -5,7 +5,7 @@ void func_808000A8_chfactorysmoke(Actor* arg0);
 void chfactorysmoke_update(Actor* arg0);
 void func_8080000C_chfactorysmoke(Actor* arg0);
 
-ActorData D_80800100_chfactorysmoke = {157, 981, 0, 1, NULL, chfactorysmoke_update, func_80105834, func_8010A730,
+ActorData D_80800100_chfactorysmoke = {MARKER_09D_GI_SMOKE, PROP_3D5_GI_SMOKE, 0, 1, NULL, chfactorysmoke_update, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chfactorysmoke, actor_new,
     {{-32768, 1538}}, NULL, NULL};
 s16 D_80800148_chfactorysmoke[52] = {

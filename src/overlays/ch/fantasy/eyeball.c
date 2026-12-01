@@ -116,7 +116,7 @@ s16 D_80801EEC_chfantasyeyeball[30] = {
     22, 5510, 14, 50, 100, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 256, 512, 39,
     0, -400, 0, 400, 49, -50, -100, 794, 0
 };
-ActorData D_80801F28_chfantasyeyeball = {271, 1154, ASSET_893_MODEL_EYEBALLUS_JIGGIUM_PLANT, 1, D_80801E30_chfantasyeyeball, func_808000D8_chfantasyeyeball,
+ActorData D_80801F28_chfantasyeyeball = {MARKER_10F_EYEBALLUS_JIGGIUM_PLANT, PROP_482_EYEBALLUS_JIGGIUM_PLANT, ASSET_893_MODEL_EYEBALLUS_JIGGIUM_PLANT, 1, D_80801E30_chfantasyeyeball, func_808000D8_chfantasyeyeball,
     func_80105834, actor_drawWithPreDrawEvent, 0x1B58, 0, 0.0f, 0, 0, {{130, 608}}, NULL, func_80108ED0,
     8, 0, func_80800000_chfantasyeyeball, actor_new, {{-31742, 28676}}, func_80800B68_chfantasyeyeball,
     NULL};
@@ -129,7 +129,7 @@ s16 D_80801FC0_chfantasyeyeball[36] = {
     784, 22, 5510, 14, 30, 30, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 128, 256,
     39, 0, -400, 0, 400, 47, 76, 38, 0, 0, 38, 0, 40, 0, 0
 };
-ActorData D_80802008_chfantasyeyeball = {272, 1155, ASSET_894_MODEL_EYEBALLUS_JIGGIUM_PLANT_SEED, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80802008_chfantasyeyeball = {MARKER_110_EYEBALLUS_JIGGIUM_PLANT_SEED, PROP_483_EYEBALLUS_JIGGIUM_PLANT_SEED, ASSET_894_MODEL_EYEBALLUS_JIGGIUM_PLANT_SEED, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{128, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 0}}, func_80801A50_chfantasyeyeball, NULL};
 
@@ -486,7 +486,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                     return 1;
                 case 1:
                     func_80801740_chfantasyeyeball(actor, spawn_pos);
-                    seed = func_80108528(0x483, spawn_pos, 0, &actor);
+                    seed = func_80108528(PROP_483_EYEBALLUS_JIGGIUM_PLANT_SEED, spawn_pos, 0, &actor);
                     character_getCoords(character_getActiveIndex(), spawn_pos);
                     spawn_pos[1] += 40.0f;
                     seed->unk58 = ml_vec3f_distance(seed->position, spawn_pos) / 1200.0f;
@@ -500,7 +500,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
                     return 1;
                 case 2:
                     func_80801740_chfantasyeyeball(actor, burst_pos);
-                    burst_actor = func_80108528(0x483, burst_pos, 0, &actor);
+                    burst_actor = func_80108528(PROP_483_EYEBALLUS_JIGGIUM_PLANT_SEED, burst_pos, 0, &actor);
                     burst_actor->scale = 3.0f;
                     _chskeletonexplode_entrypoint_7(burst_actor, burst_actor->position);
                     return 1;
@@ -553,7 +553,7 @@ s32 func_80800FEC_chfantasyeyeball(Actor *actor)
     s32 i;
     s32 key;
 
-    count = _subaddiefind_entrypoint_4(0x482, plants, 15);
+    count = _subaddiefind_entrypoint_4(PROP_482_EYEBALLUS_JIGGIUM_PLANT, plants, 15);
     best = -1;
     best_key = 255;
     for (i = 0; i < count; i++) {
@@ -690,7 +690,7 @@ f32 func_808016B4_chfantasyeyeball(Actor *actor)
     Actor *plants[10];
     s32 alive = 0;
     s32 i;
-    for (i = _subaddiefind_entrypoint_4(0x482, plants, 10) - 1; i >= 0; i--) {
+    for (i = _subaddiefind_entrypoint_4(PROP_482_EYEBALLUS_JIGGIUM_PLANT, plants, 10) - 1; i >= 0; i--) {
         if ((s32) plants[i]->unk70_10 < 7)
             alive++;
     }

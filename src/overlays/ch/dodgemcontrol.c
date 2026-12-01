@@ -133,7 +133,7 @@ s16 D_80804D5C_chdodgemcontrol[12] = {19, 1305, 13, 243, 268, 22, 18000, 1, 3500
 s16 D_80804D74_chdodgemcontrol[12] = {19, 1579, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
 s16 D_80804D8C_chdodgemcontrol[12] = {19, 1206, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
 s16 D_80804DA4_chdodgemcontrol[8] = {19, 1301, 30, 1, 3500, 5000, 0, 0};
-ActorData D_80804DB4_chdodgemcontrol = {715, 774, 0, 1, NULL, func_8080010C_chdodgemcontrol, func_80105834, actor_draw,
+ActorData D_80804DB4_chdodgemcontrol = {MARKER_2CB_DODGEM_CONTROLLER, PROP_306_DODGEM_CONTROLLER, 0, 1, NULL, func_8080010C_chdodgemcontrol, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_808015E8_chdodgemcontrol, NULL, 0xC8, 0, func_808013D0_chdodgemcontrol,
     actor_new, {{-32768, 1538}}, func_80800938_chdodgemcontrol, NULL};
 
@@ -270,7 +270,7 @@ void func_808004E4_chdodgemcontrol(Actor *actor, s32 index)
     Actor *light;
     s32 flag;
 
-    light = spawn_child_actor(0x37F, &actor);
+    light = spawn_child_actor(PROP_37F_DODGEM_TWINKLY, &actor);
     data = actor_getAdditionalMem(actor, 0);
     light->unk3C = actor->unk0;
     data->unkAC[index] = 1;
@@ -677,7 +677,7 @@ DodgemColor D_80804EB4_chdodgemcontrol = {{0, 0, 0}};
 DodgemColor D_80804EC0_chdodgemcontrol = {{0, 0, 0}};
 s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
 u16 D_80804ED4_chdodgemcontrol[4] = {0x7C7, 0x7C6, 0x7C5, 0x0};
-ActorData D_80804EDC_chdodgemcontrol = {508, 895, ASSET_7C5_MODEL_TWINKLY_BLUE, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
+ActorData D_80804EDC_chdodgemcontrol = {MARKER_1FC_DODGEM_TWINKLY, PROP_37F_DODGEM_TWINKLY, ASSET_7C5_MODEL_TWINKLY_BLUE, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{2, 4}}, func_80801F00_chdodgemcontrol, NULL,
     0, 0, func_80801F2C_chdodgemcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_80804F24_chdodgemcontrol[8] = {
@@ -695,7 +695,7 @@ f32 D_80804F74_chdodgemcontrol[4] = {0.1483f, 0.3f, 0.468f, -1.0f};
 f32 D_80804F84_chdodgemcontrol[4] = {0.07f, 0.24f, 0.4f, -1.0f};
 f32 D_80804F94_chdodgemcontrol[3] = {0.08f, 0.88f, -1.0f};
 Vec3f D_80804FA0_chdodgemcontrol = {0.0f, 0.0f, 0.0f};
-ActorData D_80804FAC_chdodgemcontrol = {714, 773, ASSET_6BA_MODEL_WW_DODGEM_CAR, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
+ActorData D_80804FAC_chdodgemcontrol = {MARKER_2CA_DODGEM_CAR, PROP_305_DODGEM_CAR, ASSET_6BA_MODEL_WW_DODGEM_CAR, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 4}}, func_8080455C_chdodgemcontrol, NULL,
     0x20, 0, func_8080440C_chdodgemcontrol, actor_new, {{-32768, 2}}, func_8080207C_chdodgemcontrol,
     NULL};
@@ -872,7 +872,7 @@ Actor *func_80801844_chdodgemcontrol(Actor *actor)
     i = 0;
     car_ids = data->unk0;
     for (; i < car_count; i++, car_ids++) {
-        car = spawn_child_actor(0x305, &actor);
+        car = spawn_child_actor(PROP_305_DODGEM_CAR, &actor);
         car->unk3C = actor->unk0;
         *car_ids = car->unk0;
         car->unk79_4 = mode;

@@ -10,7 +10,7 @@ void func_80800118_chballoonbomb(Actor* arg0);
 void func_8080000C_chballoonbomb(Actor* arg0);
 s32 func_808001F8_chballoonbomb(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808004B0_chballoonbomb = {399, 317, ASSET_93E_MODEL_BALLOON_BOMB, 1, NULL, func_80800118_chballoonbomb, func_80105834, actor_draw,
+ActorData D_808004B0_chballoonbomb = {MARKER_18F_BALLOON_BOMB, PROP_13D_BALLOON_BOMB, ASSET_93E_MODEL_BALLOON_BOMB, 1, NULL, func_80800118_chballoonbomb, func_80105834, actor_draw,
     0, 0x752F, 0.8f, 0, 0, {{0, 1030}}, NULL, func_80108ED0, 4, 0, func_8080000C_chballoonbomb,
     actor_new, {{0, 0}}, func_808001F8_chballoonbomb, NULL};
 s16 D_808004F8_chballoonbomb[10] = {19, 1043, 10, 230, 24, 1, 8000, 20000, 0, 0};

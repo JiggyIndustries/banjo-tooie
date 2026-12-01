@@ -32,7 +32,7 @@ ActorAnimation D_808010B0_chnastycavemen[7] = {
     {0.66f, ASSET_2F0_ANIM_UNGA_BUNGA_RUN, 1},
     {3.5f, ASSET_2F4_ANIM_UNGA_BUNGA_RELIC_GONE, 1},
 };
-ActorData D_808010E8_chnastycavemen = {478, 474, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
+ActorData D_808010E8_chnastycavemen = {MARKER_1DE_UNGA_BUNGA_RELIC_GUARD, PROP_1DA_UNGA_BUNGA_RELIC_GUARD, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
     func_80800B10_chnastycavemen, 0, 0, 0.0f, 0, 0, {{4, 1056}}, NULL, NULL, 0x58,
     0, NULL, actor_new, {{-31744, 21522}}, func_808009BC_chnastycavemen, NULL};
 s16 D_80801130_chnastycavemen[4] = {19, 1462, 0, 0};
@@ -45,7 +45,7 @@ s16 D_80801174_chnastycavemen[4] = {19, 1047, 0, 0};
 f32 D_8080117C_chnastycavemen[4] = {0.2385f, 0.358f, 0.3946f, -1.0f};
 s16 D_8080118C_chnastycavemen[4] = {19, 1047, 0, 0};
 ActorAnimation D_80801194_chnastycavemen[5] = {{0.0f, 0, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}, {0.6333333f, ASSET_2F6_ANIM_UNGA_BUNGA_WALK, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}};
-ActorData D_808011BC_chnastycavemen = {344, 475, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
+ActorData D_808011BC_chnastycavemen = {MARKER_158_GENERIC, PROP_1DB_UNGA_BUNGA_ENTRANCE_GUARD, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
     func_80800E68_chnastycavemen, 0xBB8, 0, 1.0f, 0, 0, {{4, 32}}, func_8080103C_chnastycavemen,
     NULL, 0, 0, NULL, actor_new, {{-32768, 17426}}, func_80800E90_chnastycavemen,
     NULL};
@@ -63,7 +63,7 @@ int func_8080000C_chnastycavemen(void)
 
 int func_80800060_chnastycavemen(void)
 {
-    return activePlayer_getHeldProp() == 0x1D9 || character_getInventByProp(character_getActiveIndex(), 0x1D9);
+    return activePlayer_getHeldProp() == 0x1D9 || character_getInventByProp(character_getActiveIndex(), PROP_1D9_PICKUP_GOLD_RELIC);
 }
 
 s32 func_808000AC_chnastycavemen(s32 arg0, s32* map, s32* exit)
@@ -96,7 +96,7 @@ s32 func_8080010C_chnastycavemen(Actor* arg0)
 
     if (func_80800060_chnastycavemen())
     {
-        func_800900D0(0x1D9);
+        func_800900D0(PROP_1D9_PICKUP_GOLD_RELIC);
     }
     switch (activePlayer_getTransformation())
     {
@@ -245,7 +245,7 @@ void func_8080067C_chnastycavemen(Actor *actor)
     if (actor->unk70_10 != 6) {
         func_8008FB10(actor->position, 150.0f, 0.0f, 100.0f);
         if (func_800F55FC(character_getActiveIndex()) & 0x08000000) {
-            func_800902E4(actor->position, -1.0f, 0x1D9, &actor);
+            func_800902E4(actor->position, -1.0f, PROP_1D9_PICKUP_GOLD_RELIC, &actor);
         }
     }
     switch (actor->unk70_10) {
@@ -332,9 +332,9 @@ s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2)
                     actorMarker_mark_delete(arg0->unk0);
                     return TRUE;
                 }
-                if (!character_getInventByProp(character_getActiveIndex(), 0x1D9))
+                if (!character_getInventByProp(character_getActiveIndex(), PROP_1D9_PICKUP_GOLD_RELIC))
                 {
-                    prop = _gccubesearch_entrypoint_1(0x1C0, arg0->position);
+                    prop = _gccubesearch_entrypoint_1(PROP_1C0_SPAWN_POINT, arg0->position);
                     _gspropctrl_entrypoint_11(prop, NASTY_DATA(arg0)->unk0);
                     func_80108A30(0x1D9, NASTY_DATA(arg0)->unk0, prop->FlagOrRotation, 0);
                     return TRUE;

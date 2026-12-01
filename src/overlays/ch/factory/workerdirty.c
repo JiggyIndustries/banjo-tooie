@@ -43,7 +43,7 @@ void chfactoryworkerdirty_entrypoint_3(Unk80132ED0 *handle, f32 param_1);
 void func_80800340_chfactoryworkerdirty(Actor* arg0);
 
 ActorAnimation D_80800ED0_chfactoryworkerdirty[5] = {{0.0f, 0, 0}, {5.9f, ASSET_35D_ANIM_SKIVVY_IDLE, 1}, {1.9f, ASSET_123_ANIM_SKIVVY_UNDRESSED, 10}, {0.12f, ASSET_14B_ANIM_SKIVVY_NAKED_IDLE, 1}, {2.7f, ASSET_35E_ANIM_SKIVVY_WASHED_IDLE, 1}};
-ActorData D_80800EF8_chfactoryworkerdirty = {638, 368, ASSET_802_MODEL_SKIVVY_DIRTY, 1, D_80800ED0_chfactoryworkerdirty, chfactoryworkerdirty_update,
+ActorData D_80800EF8_chfactoryworkerdirty = {MARKER_27E_SKIVVY, PROP_170_SKIVVY_DIRTY, ASSET_802_MODEL_SKIVVY_DIRTY, 1, D_80800ED0_chfactoryworkerdirty, chfactoryworkerdirty_update,
     func_80105834, actor_draw, 0x7D0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800340_chfactoryworkerdirty,
     NULL, 0x14, 0, func_8080025C_chfactoryworkerdirty, actor_new, {{-32768, 9234}},
     chfactoryworkerdirty_eventHandler, NULL};
@@ -312,7 +312,7 @@ void func_80800864_chfactoryworkerdirty(Actor *actor)
 {
     FactoryWorkerdirtyMem *state;
     state = actor_getAdditionalMem(actor, 0);
-    _subaddielink_entrypoint_1(&state->unk0, spawn_child_actor(0x239, &actor)->unk0);
+    _subaddielink_entrypoint_1(&state->unk0, spawn_child_actor(PROP_239_SKIVVY_WEAR, &actor)->unk0);
 }
 
 // Actor message handler.

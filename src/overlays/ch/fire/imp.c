@@ -28,7 +28,7 @@ ActorAnimation D_80800170_chfireimp[17] = {
     {4.0f, ASSET_189_ANIM_TIPTUP_UNKNOWN_SHARED, 1},
     {4.0f, ASSET_189_ANIM_TIPTUP_UNKNOWN_SHARED, 1},
 };
-ActorData D_808001F8_chfireimp = {685, 1122, ASSET_6B8_MODEL_HOTHEAD, 1, D_80800170_chfireimp, chfireimp_update, func_80105834,
+ActorData D_808001F8_chfireimp = {MARKER_2AD_FIRE_IMP, PROP_462_FIRE_IMP, ASSET_6B8_MODEL_HOTHEAD, 1, D_80800170_chfireimp, chfireimp_update, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 1.0f, 0, 0, {{807, 4905}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chfireimp, actor_new, {{-32718,
     16477}}, _sucoasterfly_eventHandler, D_80124564};

@@ -281,7 +281,7 @@ void func_80092778(PlayerState* arg0)
     func_8009312C(arg0, sp1C);
 }
 
-void func_800927C4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4)
+void func_800927C4(PropId arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4)
 {
     PlayerState* temp_s0;
     f32 sp28[3];

@@ -4,7 +4,7 @@ void func_80800228_chmineproplight(Actor *arg0);
 void func_80800168_chmineproplight(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chmineproplight(Actor* arg0);
 
-ActorData D_80800240_chmineproplight = {344, 588, 0xFFFF, 1, NULL, func_80800228_chmineproplight, func_80105834, func_80800168_chmineproplight,
+ActorData D_80800240_chmineproplight = {MARKER_158_GENERIC, PROP_24C_GGM_MINE_PROP_LIGHT, 0xFFFF, 1, NULL, func_80800228_chmineproplight, func_80105834, func_80800168_chmineproplight,
     0, 0, 0.0f, 0, 0, {{10, 2052}}, NULL, NULL, 0, 0, func_8080000C_chmineproplight,
     actor_new, {{-32760, 10258}}, NULL, NULL};
 

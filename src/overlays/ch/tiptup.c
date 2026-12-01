@@ -56,14 +56,14 @@ ActorAnimation D_808013E0_chtiptup[8] = {
     {2.0f, ASSET_185_ANIM_TIPTUP_BABY_UPSIDE_DOWN, 1},
 };
 ActorAnimation D_80801420_chtiptup[5] = {{0.0f, 0, 0}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 68}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 2}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 132}, {7.18f, ASSET_183_ANIM_TIPTUP_EGG_HATCH, 2}};
-ActorData D_80801448_chtiptup = {697, 856, ASSET_6C8_MODEL_TIPTUP, 1, D_808013A8_chtiptup, func_80102EC0, func_80800024_chtiptup,
+ActorData D_80801448_chtiptup = {MARKER_2B9_TIPTUP, PROP_358_TIPTUP, ASSET_6C8_MODEL_TIPTUP, 1, D_808013A8_chtiptup, func_80102EC0, func_80800024_chtiptup,
     actor_draw, 0x5DC, 0, 1.6f, 0, 0, {{4, 256}}, func_808002C8_chtiptup, NULL,
     0, 0, func_80800200_chtiptup, actor_new, {{-31232, 17426}}, func_808002F4_chtiptup,
     NULL};
-ActorData D_80801490_chtiptup = {698, 857, ASSET_6C7_MODEL_TIPTUP_BABY, 1, D_808013E0_chtiptup, func_80102EC0, func_808009B4_chtiptup,
+ActorData D_80801490_chtiptup = {MARKER_2BA_TIPTUP_BABY, PROP_359_TIPTUP_BABY, ASSET_6C7_MODEL_TIPTUP_BABY, 1, D_808013E0_chtiptup, func_80102EC0, func_808009B4_chtiptup,
     actor_draw, 0x5DC, 0, 0.0f, 0, 0, {{4, 320}}, NULL, func_80108ED0, 0, 0, func_80800C70_chtiptup,
     actor_new, {{-31744, 1042}}, func_80800D78_chtiptup, NULL};
-ActorData D_808014D8_chtiptup = {699, 858, ASSET_6C6_MODEL_TIPTUP_EGG, 1, D_80801420_chtiptup, func_80800FE8_chtiptup, func_80800FE8_chtiptup,
+ActorData D_808014D8_chtiptup = {MARKER_2BB_TIPTUP_EGG, PROP_35A_TIPTUP_EGG, ASSET_6C6_MODEL_TIPTUP_EGG, 1, D_80801420_chtiptup, func_80800FE8_chtiptup, func_80800FE8_chtiptup,
     actor_draw, 0x5DC, 0, 0.0f, 0, 0, {{4, 104}}, NULL, func_80108ED0, 0, 0, func_808010CC_chtiptup,
     actor_new, {{-32256, 9232}}, func_80801180_chtiptup, NULL};
 s16 D_80801520_chtiptup[6] = {19, 1047, 22, 16000, 0, 0};
@@ -153,7 +153,7 @@ void func_80800200_chtiptup(Actor* arg0)
     }
     arg0->unk6C_0 = _subaddiesect_entrypoint_1(arg0);
     _subaddiesect_entrypoint_2(arg0, arg0->unk6C_0, 0);
-    found = _subaddiefind_entrypoint_2(0x359, NULL);
+    found = _subaddiefind_entrypoint_2(PROP_359_TIPTUP_BABY, NULL);
     if (found != NULL) {
         arg0->unk3C = found->unk0;
     }
@@ -443,7 +443,7 @@ s32 func_80800D78_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
             func_800FC660(0xE);
             break;
         case EVENT_95_ACTOR_SPAWNED:
-            tiptup = _subaddiefind_entrypoint_2(0x358, NULL);
+            tiptup = _subaddiefind_entrypoint_2(PROP_358_TIPTUP, NULL);
             if (tiptup != NULL) {
                 arg0->unk3C = tiptup->unk0;
             }
@@ -549,7 +549,7 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
             func_808008B4_chtiptup(tiptup, 0xB, 0x820);
             break;
         case EVENT_95_ACTOR_SPAWNED:
-            found = _subaddiefind_entrypoint_2(0x359, NULL);
+            found = _subaddiefind_entrypoint_2(PROP_359_TIPTUP_BABY, NULL);
             if (found != NULL) {
                 arg0->unk3C = found->unk0;
             } else {
@@ -557,7 +557,7 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
             }
             break;
         case EVENT_40_ACTOR_KILLED:
-            actor = _subaddiefind_entrypoint_2(0x358, NULL);
+            actor = _subaddiefind_entrypoint_2(PROP_358_TIPTUP, NULL);
             if (actor != NULL && actor->unk70_10 == 1) {
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1045_DIALOG_TIPTUP_EGG_ATTACKED, 0xE, actor->position, 0x54);
                 func_80102424(actor, 2);

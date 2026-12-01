@@ -199,7 +199,7 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
         return 1;
     case EVENT_3D_SPAWN_QUEUE_CALL:
         func_80800238_chhumba(arg0, sp20);
-        temp_v0 = spawn_child_actor(0x29F, &arg0);
+        temp_v0 = spawn_child_actor(PROP_29F_GLOWBO_HELD, &arg0);
         ml_vec3f_copy(HUMBA_DATA(temp_v0)->unk0, sp20);
         func_8010D254(temp_v0->position);
         temp_v0->unk74_30 = 1;
@@ -616,10 +616,10 @@ void func_80801260_chhumba(Actor* arg0)
 Vec3f D_808026FC_chhumba[4] = {{{321.0f, -3e+01f, -407.0f}}, {{-354.0f, -3e+01f, -407.0f}}, {{-6.4e+02f, -7e+01f,
     245.0f}}, {{6.4e+02f, -7e+01f, 245.0f}}};
 f32 D_8080272C_chhumba[3] = {0.0f, 0.0f, 0.0f};
-ActorData D_80802738_chhumba = {513, 673, ASSET_675_MODEL_WUMBA, 1, D_808025A4_chhumba, func_808015DC_chhumba, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80802738_chhumba = {MARKER_201_WUMBA, PROP_2A1_WUMBA, ASSET_675_MODEL_WUMBA, 1, D_808025A4_chhumba, func_808015DC_chhumba, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{8, 1388}}, func_808021F4_chhumba, NULL, 0, 0, NULL, actor_new,
     {{-32768, 2}}, func_80800450_chhumba, NULL};
-ActorData D_80802780_chhumba = {344, 897, ASSET_824_MODEL_WUMBAS_WIGWAM_UNKNOWN, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+ActorData D_80802780_chhumba = {MARKER_158_GENERIC, PROP_381_WUMBAS_WIGWAM_UNKNOWN, ASSET_824_MODEL_WUMBAS_WIGWAM_UNKNOWN, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{0, 7180}}, NULL, NULL, 0, 0, func_80802234_chhumba, actor_new, {{-32768,
     2050}}, NULL, NULL};
 
@@ -766,11 +766,11 @@ void func_808015DC_chhumba(Actor* arg0)
             }
             if (arg0->unk74_29)
             {
-                var_a2 = 0x523;
+                var_a2 = PROP_523_MEGA_GLOWBO_HELD;
             }
             else
             {
-                var_a2 = 0x29F;
+                var_a2 = PROP_29F_GLOWBO_HELD;
             }
             if (func_800902E4(arg0->position, 2500.0f, var_a2, &arg0) != 0)
             {
@@ -945,7 +945,7 @@ void func_80801F74_chhumba(Actor* arg0)
     Prop* sp24;
     enum map_e currentMap;
 
-    sp24 = _gccubesearch_entrypoint_1(0x226, arg0->position);
+    sp24 = _gccubesearch_entrypoint_1(PROP_226_POINT_C_UNKNOWN, arg0->position);
     currentMap = map_getCurrent();
     arg0->unk74_7 = 0;
     if (sp24 == NULL)
@@ -970,7 +970,7 @@ void func_80801F74_chhumba(Actor* arg0)
         break;
     }
     if (currentMap != MAP_135_HFP_WUMBA) {
-        actor_spawnWithYaw_f32(0x381U, D_8080272C_chhumba, 0);
+        actor_spawnWithYaw_f32(PROP_381_WUMBAS_WIGWAM_UNKNOWN, D_8080272C_chhumba, 0);
     }
     if (_glcutDll_entrypoint_20() != 0)
     {

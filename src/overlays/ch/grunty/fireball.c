@@ -15,7 +15,7 @@ void func_80800030_chgruntyfireball(Actor* actor);
 void func_8080000C_chgruntyfireball(Actor* actor);
 s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2);
 
-ActorData D_80800480_chgruntyfireball = {443, 1266, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800030_chgruntyfireball, func_80102EC0, func_8010A73C,
+ActorData D_80800480_chgruntyfireball = {MARKER_1BB_GRUNTY_FIREBALL, PROP_4F2_GRUNTY_FIREBALL, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800030_chgruntyfireball, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireball,
     actor_new, {{-32768, 2}}, func_80800130_chgruntyfireball, NULL};
 s16 D_808004C8_chgruntyfireball[12] = {19, 1326, 24, 1, 1000, 8000, 14, 192, 217, 358, 0, 0};

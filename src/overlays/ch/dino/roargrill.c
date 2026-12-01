@@ -13,7 +13,7 @@ s32 chdinoroargrill_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 /* roar messages to send in order (0x1D, 0x1E), 0-terminated */
 u8 D_80800250_chdinoroargrill[8] = {EVENT_1D_T_REX_SHORT_ROAR, EVENT_1D_T_REX_SHORT_ROAR, EVENT_1E_T_REX_LONG_ROAR, EVENT_1D_T_REX_SHORT_ROAR, EVENT_1E_T_REX_LONG_ROAR, EVENT_1E_T_REX_LONG_ROAR, 0, 0};
-ActorData D_80800258_chdinoroargrill = {172, 1186, ASSET_7C4_MODEL_GRILL_1, 1, NULL, chdinoroargrill_update, func_80105834, actor_draw,
+ActorData D_80800258_chdinoroargrill = {MARKER_0AC_DOOR, PROP_4A2_TDL_ROAR_GRILL, ASSET_7C4_MODEL_GRILL_1, 1, NULL, chdinoroargrill_update, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG3_A22_TDL_ROAR_GRILL_OPEN, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800000_chdinoroargrill,
     actor_new, {{-32768, 9234}}, chdinoroargrill_eventHandler, NULL};
 

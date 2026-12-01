@@ -14,17 +14,17 @@ void func_80800828_chbouncycastle(Actor *arg0);
 s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800910_chbouncycastle[4] = {{0.0f, 0, 0}, {7.0f, ASSET_112_ANIM_INFLATABLE_CASTLE_INFLATE, 68}, {7.0f, ASSET_112_ANIM_INFLATABLE_CASTLE_INFLATE, 10}, {7.0f, ASSET_112_ANIM_INFLATABLE_CASTLE_INFLATE, 132}};
-ActorData D_80800930_chbouncycastle = {686, 844, ASSET_6BD_MODEL_WW_INFLATABLE_CASTLE, 1, D_80800910_chbouncycastle, func_80800254_chbouncycastle, func_80105834,
+ActorData D_80800930_chbouncycastle = {MARKER_2AE_WW_INFLATABLE_CASTLE, PROP_34C_WW_INFLATABLE_CASTLE, ASSET_6BD_MODEL_WW_INFLATABLE_CASTLE, 1, D_80800910_chbouncycastle, func_80800254_chbouncycastle, func_80105834,
     func_80800198_chbouncycastle, 0, 0, 0.0f, 0, 0, {{0, 7176}}, NULL, NULL, 0x1C,
     0, func_8080045C_chbouncycastle, actor_new, {{-32768, 9218}}, func_80800308_chbouncycastle,
     NULL};
-ActorData D_80800978_chbouncycastle = {691, 849, 0, 1, NULL, func_808006C4_chbouncycastle, func_80105834, actor_draw,
+ActorData D_80800978_chbouncycastle = {MARKER_2B3_WW_CRAZY_CASTLE_STOCKADE_CONTROLLER, PROP_351_WW_CRAZY_CASTLE_STOCKADE_CONTROLLER, 0, 1, NULL, func_808006C4_chbouncycastle, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800670_chbouncycastle, actor_new,
     {{-32768, 1538}}, func_80800774_chbouncycastle, NULL};
-ActorData D_808009C0_chbouncycastle = {172, 967, ASSET_7A0_MODEL_WW_CRAZY_CASTLE_LOBBY_BARRIER, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+ActorData D_808009C0_chbouncycastle = {MARKER_0AC_DOOR, PROP_3C7_WW_CRAZY_CASTLE_LOBBY_BK_BARRIER, ASSET_7A0_MODEL_WW_CRAZY_CASTLE_LOBBY_BARRIER, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, actor_new,
     {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
-ActorData D_80800A08_chbouncycastle = {172, 968, ASSET_7A0_MODEL_WW_CRAZY_CASTLE_LOBBY_BARRIER, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+ActorData D_80800A08_chbouncycastle = {MARKER_0AC_DOOR, PROP_3C8_WW_CRAZY_CASTLE_LOBBY_KAZOOIE_BARRIER, ASSET_7A0_MODEL_WW_CRAZY_CASTLE_LOBBY_BARRIER, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, actor_new,
     {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
 s16 D_80800A50_chbouncycastle[6] = {19, 1274, 24, 2, 17, 0};
@@ -150,7 +150,7 @@ s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
             data = actor_getAdditionalMem(arg0, 0);
-            spawned = func_80108528(0x210, data->unk4.position, data->unk4.rotation, &arg0);
+            spawned = func_80108528(PROP_210_SHOCK_SPRING_PAD, data->unk4.position, data->unk4.rotation, &arg0);
             spawned->unk74_7 = data->unk4.type;
             _chappearfx_entrypoint_1(spawned, 0x22, 1, 1.0f);
             break;
@@ -166,7 +166,7 @@ void func_8080045C_chbouncycastle(Actor* arg0)
     BouncyCastleData* data;
 
     data = actor_getAdditionalMem(arg0, 0);
-    _subaddiemarker_entrypoint_0(arg0, 0x154, &data->unk4, 1);
+    _subaddiemarker_entrypoint_0(arg0, PROP_154_POINT_A_UNKNOWN, &data->unk4, 1);
     if (!flag_getValue(FLAG_0B2_WW_CRAZY_CASTLE_INFLATED)) {
         func_80102424(arg0, 1);
         func_80101EE4(arg0, 0.2159091f);
@@ -254,8 +254,8 @@ s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
     s32 id;
 
     if (msg == EVENT_95_ACTOR_SPAWNED) {
-        state = (arg0->unk6C_9 == 0x3C7) ? 1 : 0xB;
-        id = (arg0->unk6C_9 == 0x3C7) ? 2 : 1;
+        state = (arg0->unk6C_9 == PROP_3C7_WW_CRAZY_CASTLE_LOBBY_BK_BARRIER) ? 1 : 0xB;
+        id = (arg0->unk6C_9 == PROP_3C7_WW_CRAZY_CASTLE_LOBBY_BK_BARRIER) ? 2 : 1;
         if (func_8010D278() == state) {
             func_800BF744(id, 0);
             func_8010A624(arg0);

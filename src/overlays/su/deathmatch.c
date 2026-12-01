@@ -24,7 +24,7 @@ s32 sudeathmatch_entrypoint_0(s32 player, f32 position[3], f32 rotation[3])
             character_getCoords(i, others[count++]);
         }
     }
-    numProps = _gccubesearch_entrypoint_9(0x2B7, B_80800300_sudeathmatch, 40);
+    numProps = _gccubesearch_entrypoint_9(PROP_2B7_MP_SPAWN_POINT, B_80800300_sudeathmatch, 40);
     if (numProps == 0) {
         return FALSE;
     }

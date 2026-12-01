@@ -17,21 +17,21 @@ s16 D_80800200_chfactorylinkgrill[34] = {
 };
 s16 D_80800244_chfactorylinkgrill[6] = {19, 1184, 22, 28000, 0, 0};
 ActorData D_80800250_chfactorylinkgrill = {
-    284, 1000, ASSET_881_MODEL_GRILL_2, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    MARKER_11C_GI_LINK_GRILL, PROP_3E8_GI_LINK_GRILL, ASSET_881_MODEL_GRILL_2, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
     3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactorylinkgrill, actor_new, {{-32760,
     11280}}, func_8080006C_chfactorylinkgrill, NULL
 };
-ActorData D_80800298_chfactorylinkgrill = {835, 1009, ASSET_889_MODEL_GI_DOOR_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_80800298_chfactorylinkgrill = {MARKER_343_SWITCH, PROP_3F1_GI_LINK_GRILL_SWITCH, ASSET_889_MODEL_GI_DOOR_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, func_80108ED0, 0, 0,
     func_80800124_chfactorylinkgrill, actor_new, {{-32760, 11282}}, func_80800150_chfactorylinkgrill,
     NULL};
-ActorData D_808002E0_chfactorylinkgrill = {172, 1018, ASSET_887_MODEL_GI_DOOR, 1, D_8011A220, _chdoor_update, func_80105834, actor_draw,
+ActorData D_808002E0_chfactorylinkgrill = {MARKER_0AC_DOOR, PROP_3FA_GI_LINK_GRILL_DOOR, ASSET_887_MODEL_GI_DOOR, 1, D_8011A220, _chdoor_update, func_80105834, actor_draw,
     0x9C4, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808001B0_chfactorylinkgrill,
     actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 
 void func_80800000_chfactorylinkgrill(Actor* arg0)
 {
-    arg0->unk79_4 = _gccubesearch_entrypoint_10(0x3E8, arg0->unk6C_21);
+    arg0->unk79_4 = _gccubesearch_entrypoint_10(PROP_3E8_GI_LINK_GRILL, arg0->unk6C_21);
     if (flag_getValue(arg0->unk79_4 + FLAG_1C0_GI_FLOOR_2_GRATE_1_BLOWN_OPEN)) {
         actor_mark_delete(arg0);
     }
@@ -67,7 +67,7 @@ void func_80800124_chfactorylinkgrill(Actor* arg0)
 s32 func_80800150_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == EVENT_07_ACTIVATE) {
-        event_sendToActorsOfType(0x3FA, EVENT_07_ACTIVATE, 0);
+        event_sendToActorsOfType(PROP_3FA_GI_LINK_GRILL_DOOR, EVENT_07_ACTIVATE, 0);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }

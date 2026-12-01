@@ -31,7 +31,7 @@ s16 D_80800920_chfactoryroofbits[36] = {
     -20, 20, 40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 1306, 0
 };
 s16 D_80800968_chfactoryroofbits[6] = {19, 1184, 22, 28000, 0, 0};
-ActorData D_80800974_chfactoryroofbits = {291, 651, ASSET_710_MODEL_GI_ROOF_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800974_chfactoryroofbits = {MARKER_123_GI_ROOF_BREAKABLE, PROP_28B_GI_ROOF_BREAKABLE, ASSET_710_MODEL_GI_ROOF_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_196_GI_OUTSIDE_ROOF_BREAKABLE_BROKEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactoryroofbits,
     actor_new, {{-32768, 11264}}, func_8080003C_chfactoryroofbits, NULL};
 s16 D_808009BC_chfactoryroofbits[32] = {
@@ -39,10 +39,10 @@ s16 D_808009BC_chfactoryroofbits[32] = {
     400, 400, 10, -75, 15, -75, 75, 50, 75, 21, 0, 204, 0, 0
 };
 s16 D_808009FC_chfactoryroofbits[6] = {19, 1165, 22, 28000, 0, 0};
-ActorData D_80800A08_chfactoryroofbits = {309, 1010, ASSET_70E_MODEL_GI_OUTSIDE_WINDOW, 1, NULL, func_80102EC0, func_80105834, func_808005DC_chfactoryroofbits,
+ActorData D_80800A08_chfactoryroofbits = {MARKER_135_GI_OUTSIDE_BREAKABLE, PROP_3F2_GI_OUTSIDE_BREAKABLE, ASSET_70E_MODEL_GI_OUTSIDE_WINDOW, 1, NULL, func_80102EC0, func_80105834, func_808005DC_chfactoryroofbits,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808003C4_chfactoryroofbits,
     actor_new, {{-32768, 11264}}, func_80800414_chfactoryroofbits, NULL};
-ActorData D_80800A50_chfactoryroofbits = {172, 1011, ASSET_70D_MODEL_GI_OUTSIDE_SWITCH_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800A50_chfactoryroofbits = {MARKER_0AC_DOOR, PROP_3F3_GI_OUTSIDE_SWITCH_DOOR, ASSET_70D_MODEL_GI_OUTSIDE_SWITCH_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800624_chfactoryroofbits,
     actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 
@@ -156,7 +156,7 @@ s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     if (msg == EVENT_40_ACTOR_KILLED) {
         marker = *(Unk80132ED0**)&arg2;
         if (marker->unk18_16) {
-            if (actorList_getFromMarker(marker)->unk6C_9 == 0x15D) {
+            if (actorList_getFromMarker(marker)->unk6C_9 == PROP_15D_GRENADE_EGG) {
                 temp = func_800B53A4(0x20);
                 func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2] * 0.5f, D_808009BC_chfactoryroofbits);
                 func_800BA930(temp, -200, 400, -200, 200, 800, 200);
@@ -215,11 +215,11 @@ s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
             { f32 pos[3] = {-2.26e+03f, 5.5e+03f, -1139.0f};
-            func_80108528(0x3F3, pos, 0x10E, &arg0);
+            func_80108528(PROP_3F3_GI_OUTSIDE_SWITCH_DOOR, pos, 0x10E, &arg0);
             break; }
 
         case EVENT_95_ACTOR_SPAWNED:
-            if (_subaddiefind_entrypoint_2(0x3F3, 0) == NULL) {
+            if (_subaddiefind_entrypoint_2(PROP_3F3_GI_OUTSIDE_SWITCH_DOOR, 0) == NULL) {
                 actor_queueSpawnCall(arg0, 0);
             }
             break;
@@ -227,13 +227,13 @@ s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
     return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-ActorData D_80800AA4_chfactoryroofbits = {835, 1012, ASSET_889_MODEL_GI_DOOR_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_80800AA4_chfactoryroofbits = {MARKER_343_SWITCH, PROP_3F4_GI_OUTSIDE_DOOR_SWITCH, ASSET_889_MODEL_GI_DOOR_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808006E8_chfactoryroofbits,
     actor_new, {{-32768, 11266}}, func_80800708_chfactoryroofbits, NULL};
-ActorData D_80800AEC_chfactoryroofbits = {835, 1140, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800AEC_chfactoryroofbits = {MARKER_343_SWITCH, PROP_474_GI_TRAIN_STATION_SWITCH, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007B8_chfactoryroofbits,
     actor_new, {{-32768, 11282}}, func_808007E4_chfactoryroofbits, NULL};
-ActorData D_80800B34_chfactoryroofbits = {172, 1241, ASSET_8CD_MODEL_EMERGENCY_EXIT_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800B34_chfactoryroofbits = {MARKER_0AC_DOOR, PROP_4D9_GI_EMERGENCY_EXIT_DOOR, ASSET_8CD_MODEL_EMERGENCY_EXIT_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_80800840_chfactoryroofbits,
     actor_new, {{-32768, 11282}}, func_80800890_chfactoryroofbits, NULL};
 

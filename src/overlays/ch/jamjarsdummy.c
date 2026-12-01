@@ -20,7 +20,7 @@ void func_80800240_chjamjarsdummy(Actor* arg0);
 f32 D_80800300_chjamjarsdummy[3] = {5.0f, 5.0f, 5.0f};
 ActorAnimation D_8080030C_chjamjarsdummy[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.8f, ASSET_299_ANIM_CLAW_CLAMBER_BOOTS_IDLE, 1}, {0.8f, ASSET_214_ANIM_SPRINGY_STEP_SHOES_IDLE, 1}};
 JamJarsDummyType D_8080032C_chjamjarsdummy[3] = {{ASSET_7AA_MODEL_SPRINGY_STEP_SHOES, 2}, {ASSET_832_MODEL_CLAW_CLAMBER_BOOTS, 3}, {ASSET_6FB_MODEL_UNKNOWN, 1}};
-ActorData D_80800338_chjamjarsdummy = {344, 183, ASSET_7D1_MODEL_TINTOP, 1, D_8080030C_chjamjarsdummy, func_808000E0_chjamjarsdummy, func_80105834,
+ActorData D_80800338_chjamjarsdummy = {MARKER_158_GENERIC, PROP_0B7_JAMJARS_DUMMY, ASSET_7D1_MODEL_TINTOP, 1, D_8080030C_chjamjarsdummy, func_808000E0_chjamjarsdummy, func_80105834,
     func_808002AC_chjamjarsdummy, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800238_chjamjarsdummy,
     NULL, 0, 0, func_80800240_chjamjarsdummy, actor_new, {{-32768, 2}}, NULL,
     NULL};

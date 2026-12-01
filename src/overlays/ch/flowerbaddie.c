@@ -45,7 +45,7 @@ FreezyConfig D_80800BCC_chflowerbaddie[6] = {
     {73, 1.8f, 0, 74},
 };
 ActorData D_80800C14_chflowerbaddie = {
-    425, 1131, ASSET_895_MODEL_FLOWER_BADDY, 1, D_80800B70_chflowerbaddie, func_8080005C_chflowerbaddie, func_80105834,
+    MARKER_1A9_FLOWER_BADDY, PROP_46B_FLOWER_BADDY, ASSET_895_MODEL_FLOWER_BADDY, 1, D_80800B70_chflowerbaddie, func_8080005C_chflowerbaddie, func_80105834,
     func_80800610_chflowerbaddie, 0x7D0, 0, 0.6f, 0, 0, {{773, 545}}, NULL, func_80108ED0, 16, 0,
     func_8080000C_chflowerbaddie, actor_new, {{-32734, 21533}}, func_80800380_chflowerbaddie,
     D_80800BB8_chflowerbaddie

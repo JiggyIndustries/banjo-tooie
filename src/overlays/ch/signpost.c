@@ -8,7 +8,7 @@ void func_80800058_chsignpost(Actor* arg0);
 void func_8080000C_chsignpost(Actor* arg0);
 s32 func_8080019C_chsignpost(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_808002E0_chsignpost = {557, 408, ASSET_7A2_MODEL_MYSTERY_SIGN, 1, NULL, func_80800058_chsignpost, NULL, actor_draw, 0x1C2,
+ActorData D_808002E0_chsignpost = {MARKER_22D_SIGNPOST, PROP_198_SIGNPOST, ASSET_7A2_MODEL_MYSTERY_SIGN, 1, NULL, func_80800058_chsignpost, NULL, actor_draw, 0x1C2,
     0, 1.5f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chsignpost, actor_new,
     {{-32248, 9298}}, func_8080019C_chsignpost, NULL};
 f32 D_80800328_chsignpost[6] = {2.6e+02f, 175.0f, 175.0f, 75.0f, 0.0f, 0.0f};

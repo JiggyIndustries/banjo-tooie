@@ -53,10 +53,10 @@ subaddiedialog_UnkStruct2 D_80800800_chboggy = {FLAG_437_DIALOG_HFP_BOGGY, 0, 40
 subaddiedialog_UnkStruct2 D_80800810_chboggy = {FLAG_439_DIALOG_HFP_BOGGY_FED, 0, 400, 71, 0, 12, 3, 100, 0};
 s16 D_80800820_chboggy[8] = {19, 1072, 10, 307, 22, 32700, 0, 0};
 s16 D_80800830_chboggy[8] = {774, 19, 1638, 23, 8000, 9000, 15, 0};
-ActorData D_80800840_chboggy = {889, 1189, ASSET_8F1_MODEL_BOGGY, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
+ActorData D_80800840_chboggy = {MARKER_379_BOGGY, PROP_4A5_BOGGY, ASSET_8F1_MODEL_BOGGY, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
     0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, actor_new,
     {{-32768, 13318}}, func_808000EC_chboggy, NULL};
-ActorData D_80800888_chboggy = {344, 1328, ASSET_5EE_MODEL_HFP_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800888_chboggy = {MARKER_158_GENERIC, PROP_530_BOGGYS_IGLOO_UNKNOWN, ASSET_5EE_MODEL_HFP_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_80800634_chboggy, actor_new, {{-32760,
     11266}}, NULL, NULL};
 
@@ -131,8 +131,8 @@ void func_80800220_chboggy(Actor* arg0)
         if (flag_getValue(FLAG_447_HFP_BOGGY_ASKED_FOR_FISH))
         {
             // 400 horizontally, at any height. From the igloo's lower floor too?
-            func_800902E4(arg0->position, 400.0f, 0x4D7, &arg0);
-            if ((character_getInventByProp(character_getActiveIndex(), 0x4D7) || (activePlayer_getHeldProp() == 0x4D7)) && func_80090818())
+            func_800902E4(arg0->position, 400.0f, PROP_4D7_PICKUP_BOGGY_FISH, &arg0);
+            if ((character_getInventByProp(character_getActiveIndex(), PROP_4D7_PICKUP_BOGGY_FISH) || (activePlayer_getHeldProp() == PROP_4D7_PICKUP_BOGGY_FISH)) && func_80090818())
             {
                 func_80090768(arg0->actorData);
                 inventory_showValue(ITEM_51_BOGGY_FISH);

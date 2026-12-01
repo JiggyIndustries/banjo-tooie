@@ -36,7 +36,7 @@ Unk80132ED0* func_8008E938(PlayerState*);
 void func_8008E944(PlayerState *);
 void func_8008E95C(PlayerState *);
 s32 func_8008E974(PlayerState*);
-void func_8008E9A0(PlayerState *, s32);
+void func_8008E9A0(PlayerState *, PropId);
 s32 func_8008E9AC(PlayerState*);
 s32 func_8008E9B8(PlayerState*, s32**);
 CallbackTable *func_8008ED70(void);

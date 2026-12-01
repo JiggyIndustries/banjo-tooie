@@ -818,12 +818,12 @@ PlayerState* func_800F6308(s32 arg0, s32 arg1, f32* arg2)
 }
 
 // func_800F6388
-void character_incrementInventByProp(s32 arg0, s32 arg1)
+void character_incrementInventByProp(s32 arg0, PropId arg1)
 {
     inventory_incrementByProp(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F63B4(s32 arg0, s32 arg1)
+void func_800F63B4(s32 arg0, PropId arg1)
 {
     func_8008F7B4(D_80135490.unk0[arg0], arg1);
 }
@@ -1208,7 +1208,7 @@ s32 func_800F71D4(u32 arg0)
     return func_8008E37C(D_80135490.unk0[arg0]);
 }
 
-s32 func_800F7200(s32 arg0, f32 *arg1, f32 arg2, s32 arg3, Actor **arg4) {
+s32 func_800F7200(s32 arg0, f32 *arg1, f32 arg2, PropId arg3, Actor **arg4) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
     if ((arg2 < 0.0f) || (func_8008DDEC(sp1C, arg1, arg2) != 0)) {
@@ -1217,7 +1217,7 @@ s32 func_800F7200(s32 arg0, f32 *arg1, f32 arg2, s32 arg3, Actor **arg4) {
     return 0;
 }
 
-s32 func_800F7270(s32 arg0, f32* arg1, f32 arg2, f32 arg3, s32 arg4, Actor **arg5) {
+s32 func_800F7270(s32 arg0, f32* arg1, f32 arg2, f32 arg3, PropId arg4, Actor **arg5) {
     if (func_8008DEA4(D_80135490.unk0[arg0], arg1, arg3) != 0) {
         return func_800F7200(arg0, arg1, arg2, arg4, arg5);
     }
@@ -1684,7 +1684,7 @@ void func_800F8358(s32 arg0, s32 arg1) {
     _baduo_entrypoint_7(D_80135490.unk0[arg0], 3);
 }
 
-void func_800F838C(s32 arg0, s32 arg1, Actor *arg2)
+void func_800F838C(s32 arg0, PropId arg1, Actor *arg2)
 {
     func_8008F748(D_80135490.unk0[arg0], arg1, arg2);
 }

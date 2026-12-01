@@ -6,7 +6,7 @@ void func_808001E8_chhotfloorsmoke(Actor* arg0, f32 arg1[3]);
 void chhotfloorsmoke_update(Actor* arg0);
 void func_8080000C_chhotfloorsmoke(Actor* arg0);
 
-ActorData D_808002D0_chhotfloorsmoke = {435, 806, 0, 1, NULL, chhotfloorsmoke_update, func_80105834, func_8010A730,
+ActorData D_808002D0_chhotfloorsmoke = {MARKER_1B3_HFP_HOT_FLOOR_SMOKE, PROP_326_HFP_HOT_FLOOR_SMOKE, 0, 1, NULL, chhotfloorsmoke_update, func_80105834, func_8010A730,
     0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_8080000C_chhotfloorsmoke,
     actor_new, {{-32768, 1538}}, NULL, NULL};
 s16 D_80800318_chhotfloorsmoke[28] = {

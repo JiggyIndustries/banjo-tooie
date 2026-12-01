@@ -39,7 +39,7 @@ f32 D_80800BD0_chmoley[4] = {1.5e+02f, 65.0f, 65.0f, 25.0f};
 MoleyAnimationTriggers D_80800BE0_chmoley = {{0.6999f, 0.7399f, 0.7699f, -1.0f}};
 MoleyAnimationTriggers D_80800BF0_chmoley = {{0.8799f, 0.8999f, 0.9175f, -1.0f}};
 MoleyAnimationTriggers D_80800C00_chmoley = {{0.1899f, 0.2399f, 0.2699f, -1.0f}};
-ActorData D_80800C10_chmoley = {183, 399, ASSET_7D6_MODEL_JAMJARS, 1, D_80800B60_chmoley, func_80800274_chmoley, func_80105834, func_808000AC_chmoley,
+ActorData D_80800C10_chmoley = {MARKER_0B7_JAMJARS, PROP_18F_JAMJARS, ASSET_7D6_MODEL_JAMJARS, 1, D_80800B60_chmoley, func_80800274_chmoley, func_80105834, func_808000AC_chmoley,
     0x9C4, 0, 0.0f, 0, 0, {{0, 332}}, func_8080088C_chmoley, NULL, 0, 0, func_808008C0_chmoley,
     actor_new, {{-32768, 8194}}, func_80800000_chmoley, NULL};
 

@@ -168,7 +168,7 @@ s16 D_80804434_chevilmumbo[2] = {18, -1};
 s16 D_80804438_chevilmumbo[2] = {1, -1};
 s16 D_8080443C_chevilmumbo[2] = {18, -1};
 s16 D_80804440_chevilmumbo[16] = {1, 18, 24, 26, 20, 10, 12, 6, 14, 8, 16, 28, 22, 30, 61, -1};
-ActorData D_80804460_chevilmumbo = {91, 892, ASSET_665_MODEL_MUMBO, 1, D_80804090_chevilmumbo, func_8080129C_chevilmumbo, func_80105834,
+ActorData D_80804460_chevilmumbo = {MARKER_05B_MINGY_JONGO, PROP_37C_MINGY_JONGO, ASSET_665_MODEL_MUMBO, 1, D_80804090_chevilmumbo, func_8080129C_chevilmumbo, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 356}}, func_808023E8_chevilmumbo, func_80108ED0,
     0x98, 0, func_8080241C_chevilmumbo, actor_new, {{-32768, 1024}}, func_80802618_chevilmumbo,
     NULL};
@@ -177,15 +177,15 @@ s16 D_808044A8_chevilmumbo[30] = {
     -200, 200, 200, 0
 };
 s32 D_808044E4_chevilmumbo[3] = {0xFF, 0x60, 0xFF};
-ActorData D_808044F0_chevilmumbo = {92, 893, ASSET_69D_MODEL_MINGY_JONGO_SPELL, 1, NULL, func_808030AC_chevilmumbo, func_80105834, func_808035A8_chevilmumbo,
+ActorData D_808044F0_chevilmumbo = {MARKER_05C_MINGY_JONGO_SPELL, PROP_37D_MINGY_JONGO_SPELL, ASSET_69D_MODEL_MINGY_JONGO_SPELL, 1, NULL, func_808030AC_chevilmumbo, func_80105834, func_808035A8_chevilmumbo,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, func_80803358_chevilmumbo, func_80108ED0, 0, 0,
     func_80803388_chevilmumbo, actor_new, {{0, 0}}, func_808034C8_chevilmumbo,
     NULL};
 f32 D_80804538_chevilmumbo[3] = {661.0f, 0.0f, 310.0f};
-ActorData D_80804544_chevilmumbo = {93, 894, ASSET_823_MODEL_CCL_UNKNOWN, 1, NULL, func_80803700_chevilmumbo, func_80105834, actor_draw,
+ActorData D_80804544_chevilmumbo = {MARKER_05D_MINGY_JONGO_UNKNOWN, PROP_37E_MINGY_JONGO_UNKNOWN, ASSET_823_MODEL_CCL_UNKNOWN, 1, NULL, func_80803700_chevilmumbo, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, func_80803918_chevilmumbo, NULL, 0, 0, func_80803920_chevilmumbo,
     actor_new, {{-32768, 2}}, func_8080395C_chevilmumbo, NULL};
-ActorData D_8080458C_chevilmumbo = {344, 896, ASSET_6B6_MODEL_WAND_GLOW, 1, NULL, func_80803B50_chevilmumbo, func_80105834, func_8080398C_chevilmumbo,
+ActorData D_8080458C_chevilmumbo = {MARKER_158_GENERIC, PROP_380_MINGY_JONGO_WAND_GLOW, ASSET_6B6_MODEL_WAND_GLOW, 1, NULL, func_80803B50_chevilmumbo, func_80105834, func_8080398C_chevilmumbo,
     0x7D0, 0, 0.0f, 0, 0, {{2, 4}}, func_80803B48_chevilmumbo, NULL, 0, 0, func_80803B28_chevilmumbo,
     actor_new, {{-32768, 2}}, func_80803C88_chevilmumbo, NULL};
 
@@ -1245,7 +1245,7 @@ void func_8080241C_chevilmumbo(Actor *actor)
         actor_mark_delete(actor);
         return;
     }
-    state->unk91 = _gccubesearch_entrypoint_9(0x226, props, 10);
+    state->unk91 = _gccubesearch_entrypoint_9(PROP_226_POINT_C_UNKNOWN, props, 10);
     for (i = 0; i < state->unk91; i++) {
         ml_vec3s_to_vec3f(state->unk0[i], props[i]->position);
     }
@@ -1441,7 +1441,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                 case 2: {
                     Actor *spawned;
                     if (actor->unk7C_12) {
-                        spawned = spawn_child_actor(0x380, &actor);
+                        spawned = spawn_child_actor(PROP_380_MINGY_JONGO_WAND_GLOW, &actor);
                         spawned->unk3C = actor->unk0;
                     }
                     break;
@@ -1456,14 +1456,14 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                         spawn_pos[1] += 100.0f;
                     }
 
-                    spawned = func_80108528(0x37D, spawn_pos, 0, &actor);
+                    spawned = func_80108528(PROP_37D_MINGY_JONGO_SPELL, spawn_pos, 0, &actor);
                     spawned->unk3C = actor->unk0;
                     break;
                 }
 
                 case 0: {
                     Actor *spawned;
-                    spawned = func_80108528(0x37E, D_80804400_chevilmumbo, 0, &actor);
+                    spawned = func_80108528(PROP_37E_MINGY_JONGO_UNKNOWN, D_80804400_chevilmumbo, 0, &actor);
                     spawned->unk3C = actor->unk0;
                 }
             }

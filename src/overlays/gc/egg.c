@@ -24,7 +24,7 @@ eggStruct D_80800200_gcegg[] = {
     {0x0271,0x0071,0x015F,0x0004,0x07,ITEM_40_NORMAL_EGGS,0x3C,0x01,0x05,0x00}
 };
 
-s32 gcegg_entrypoint_0(s32 arg0)
+s32 gcegg_entrypoint_0(MarkerId arg0)
 {
     s32 eggType;
     for (eggType = 0; eggType < 8; eggType++)
@@ -37,7 +37,7 @@ s32 gcegg_entrypoint_0(s32 arg0)
     return 0;
 }
 
-s32 gcegg_entrypoint_1(s32 arg0)
+s32 gcegg_entrypoint_1(PropId arg0)
 {
     s32 eggType;
     for (eggType = 0; eggType < 8; eggType++)

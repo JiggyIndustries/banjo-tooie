@@ -81,7 +81,7 @@ f32 D_8080146C_chglowbo[18] = { 400.0f,
 Vec3f D_808014B4_chglowbo = { { 1.0f, -0.002f, 0.35f } };
 ActorData D_808014C0_chglowbo =
 {
-    /*0x0*/ 0x0039,
+    /*0x0*/ MARKER_039_GLOWBO,
     /*0x2*/ PROP_21B_GLOWBO_REAL,
     /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0002,
@@ -113,8 +113,8 @@ s16 D_80801508_chglowbo[28] = {
 };
 ActorData D_80801540_chglowbo =
 {
-    /*0x0*/ 0x01FF,
-    /*0x2*/ 0x029F,
+    /*0x0*/ MARKER_1FF_GLOWBO_HELD,
+    /*0x2*/ PROP_29F_GLOWBO_HELD,
     /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0004,
     /*0x8*/ D_808013C8_chglowbo,
@@ -141,8 +141,8 @@ ActorData D_80801540_chglowbo =
 };
 ActorData D_80801588_chglowbo =
 {
-    /*0x0*/ 0x01FF,
-    /*0x2*/ 0x0523,
+    /*0x0*/ MARKER_1FF_GLOWBO_HELD,
+    /*0x2*/ PROP_523_MEGA_GLOWBO_HELD,
     /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0004,
     /*0x8*/ D_808013C8_chglowbo,
@@ -169,8 +169,8 @@ ActorData D_80801588_chglowbo =
 };
 ActorData D_808015D0_chglowbo =
 {
-    /*0x0*/ 0x0200,
-    /*0x2*/ 0x02A0,
+    /*0x0*/ MARKER_200_GLOWBO_RELEASED,
+    /*0x2*/ PROP_2A0_GLOWBO_RELEASED,
     /*0x4*/ ASSET_766_MODEL_GLOWBO,
     /*0x6*/ 0x0008,
     /*0x8*/ D_808013C8_chglowbo,
@@ -613,14 +613,14 @@ ActorData* chglowbo_entrypoint_3(void)
 
 Actor* chglowbo_entrypoint_4(void)
 {
-    return actor_spawnWithYaw_f32(0x2A0, D_80801618_chglowbo, rand_fBounded(0.0f, 359.0f));
+    return actor_spawnWithYaw_f32(PROP_2A0_GLOWBO_RELEASED, D_80801618_chglowbo, rand_fBounded(0.0f, 359.0f));
 }
 
 Actor* chglowbo_entrypoint_5(void)
 {
     f32 sp1C[3];
     func_8008FE94(1, sp1C);
-    return actor_spawnWithYaw_f32(0x2A0U, sp1C, (s32)rand_fBounded(0.0f, 359.0f));
+    return actor_spawnWithYaw_f32(PROP_2A0_GLOWBO_RELEASED, sp1C, (s32)rand_fBounded(0.0f, 359.0f));
 }
 
 void chglowbo_entrypoint_6(void) 

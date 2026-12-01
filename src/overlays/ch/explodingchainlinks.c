@@ -7,7 +7,7 @@ void func_80800034_chexplodingchainlinks(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chexplodingchainlinks(Actor *arg0);
 s32 func_80800070_chexplodingchainlinks(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800170_chexplodingchainlinks = {344, 1139, ASSET_7BC_MODEL_GI_CHAIN_LINKS, 1, NULL, func_80800014_chexplodingchainlinks, func_80105834, func_80800034_chexplodingchainlinks,
+ActorData D_80800170_chexplodingchainlinks = {MARKER_158_GENERIC, PROP_473_EXPLODING_CHAIN_LINKS, ASSET_7BC_MODEL_GI_CHAIN_LINKS, 1, NULL, func_80800014_chexplodingchainlinks, func_80105834, func_80800034_chexplodingchainlinks,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chexplodingchainlinks,
     actor_new, {{-32768, 2}}, func_80800070_chexplodingchainlinks, NULL};
 s16 D_808001B8_chexplodingchainlinks[28] = {

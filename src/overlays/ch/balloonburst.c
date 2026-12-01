@@ -84,14 +84,14 @@ void func_808015D4_chballoonburst(Actor *actor);
 void func_8080154C_chballoonburst(Actor *actor);
 s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg);
 
-ActorData D_80801C40_chballoonburst = {689, 847, 0, 1, NULL, func_80800098_chballoonburst, func_80105834, func_8010A730,
+ActorData D_80801C40_chballoonburst = {MARKER_2B1_BALLOON_BURST_CONTROLLER, PROP_34F_BALLOON_BURST_CONTROLLER, 0, 1, NULL, func_80800098_chballoonburst, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{64, 0}}, func_808008F0_chballoonburst, NULL, 0x54C, 0, func_80800024_chballoonburst,
     actor_new, {{-32768, 1538}}, func_808001FC_chballoonburst, NULL};
-ActorData D_80801C88_chballoonburst = {689, 1100, 0xFFFF, 1, NULL, func_80800F4C_chballoonburst, func_80105834, func_808010D8_chballoonburst,
+ActorData D_80801C88_chballoonburst = {MARKER_2B1_BALLOON_BURST_CONTROLLER, PROP_44C_BALLOON_BURST_MULTIPLAYER_CONTROLLER, 0xFFFF, 1, NULL, func_80800F4C_chballoonburst, func_80105834, func_808010D8_chballoonburst,
     0, 0, 0.0f, 0, 0, {{64, 1024}}, func_808008F0_chballoonburst, NULL, 0x54C, 0,
     func_80800EDC_chballoonburst, actor_new, {{-32768, 1026}}, func_8080110C_chballoonburst,
     NULL};
-ActorData D_80801CD0_chballoonburst = {690, 848, 0xFFFF, 1, NULL, func_808015D4_chballoonburst, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80801CD0_chballoonburst = {MARKER_2B2_BALLOON_BURST_BALLOON, PROP_350_BALLOON_BURST_BALLOON, 0xFFFF, 1, NULL, func_808015D4_chballoonburst, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080154C_chballoonburst,
     actor_new, {{-32736, 128}}, func_808017A4_chballoonburst, NULL};
 s16 D_80801D18_chballoonburst[8] = {19, 1275, 24, 1, 2000, 5000, 0, 0};
@@ -330,7 +330,7 @@ void func_80800790_chballoonburst(Actor *actor)
     func_800BF744(2, 0);
     func_800F4CEC(player, 0x77);
     if ((actor->unk70_10 == 1)) {
-        if (_susubgame_entrypoint_10(actor, 2, 0x320, FLAG_1AE_DIALOG_WW_BALLOON_BURST_INSTRUCTIONS) != 0) {
+        if (_susubgame_entrypoint_10(actor, 2, PROP_320_POINT_B_UNKNOWN, FLAG_1AE_DIALOG_WW_BALLOON_BURST_INSTRUCTIONS) != 0) {
             _chintrotext_entrypoint_2(1);
             _susubgame_entrypoint_6(actor, &state->unk18, 0, 0x20, 0);
         } else {
@@ -445,7 +445,7 @@ void func_80800BE8_chballoonburst(Actor *actor, s32 forced_color)
         pos[1] = rand_fBounded(100.0f, 200.0f);
         pos[2] = rand_fBounded(-1800.0f, 1800.0f);
     }
-    balloon = func_80108528(0x350, pos, (s32) rand_fBounded(0.0f, 360.0f), &actor);
+    balloon = func_80108528(PROP_350_BALLOON_BURST_BALLOON, pos, (s32) rand_fBounded(0.0f, 360.0f), &actor);
     roll = rand_f();
     if (roll < 0.1666f) {
         color = 0;
@@ -515,7 +515,7 @@ void func_80800F4C_chballoonburst(Actor *actor)
             }
             return;
         case 3:
-            if (_subaddiefind_entrypoint_9(0x350) < 8) {
+            if (_subaddiefind_entrypoint_9(PROP_350_BALLOON_BURST_BALLOON) < 8) {
                 if (timer_reachedZeroRepeating(&actor->unk58,
                                   rand_fBounded(0.5f, 1.0f) / (f32) _gcstatusDll_entrypoint_11())) {
                     actor_queueSpawnCall(actor, -1);

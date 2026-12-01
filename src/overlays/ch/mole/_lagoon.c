@@ -12,8 +12,8 @@ MoveData D_808000C0_chmole_lagoon[] =
 };
 ActorData D_808000F0_chmole_lagoon =
 {
-	/*0x0*/ 0x02EA,
-	/*0x2*/ 0x0315,
+	/*0x0*/ MARKER_2EA_MOLE,
+	/*0x2*/ PROP_315_JRL_JAMJARS,
 	/*0x4*/ 0x0000,
 	/*0x6*/ 0x0001,
 	/*0x8*/ 0x00000000,

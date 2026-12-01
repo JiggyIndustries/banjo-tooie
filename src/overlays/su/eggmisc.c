@@ -6,13 +6,13 @@ s32 sueggmisc_entrypoint_0(Unk80132ED0* marker)
         return FALSE;
     }
     switch ((s32)marker->unk24_22) {
-        case 0x16D:
-        case 0x26C:
-        case 0x26D:
-        case 0x26E:
+        case MARKER_16D_PROXIMITY_EGG:
+        case MARKER_26C_NORMAL_EGG:
+        case MARKER_26D_FIRE_EGG:
+        case MARKER_26E_ICE_EGG:
             return TRUE;
-        case 0x26F:
-        case 0x270:
+        case MARKER_26F_GRENADE_EGG:
+        case MARKER_270_CLOCKWORK_EGG:
             return marker->unk24_22 == actor_getActorData(actorList_getFromMarker(marker))->unk0;
     }
     return FALSE;

@@ -22,7 +22,7 @@ s16 D_80800990_chworlddoors[36] = {
 s16 D_808009D8_chworlddoors[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
 s16 D_808009E8_chworlddoors[8] = {19, 1193, 2, 30, 10, 256, 0, 0};
 s32 D_808009F8_chworlddoors[3] = {255, 255, 255};
-ActorData D_80800A04_chworlddoors = {344, 1307, ASSET_966_MODEL_IOH_WORLD_OPENING_UNKNOWN, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
+ActorData D_80800A04_chworlddoors = {MARKER_158_GENERIC, PROP_51B_WORLD_DOORS, ASSET_966_MODEL_IOH_WORLD_OPENING_UNKNOWN, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, func_80800750_chworlddoors, func_80108ED0, 0,
     0, NULL, actor_new, {{-32704, 1026}}, func_808006A8_chworlddoors, NULL};
 
@@ -47,7 +47,7 @@ s32 func_80800068_chworlddoors(Actor *actor)
     Prop **prop;
 
     world_prop = _sujiggy_entrypoint_22(actor->unk79_4);
-    count = _gccubesearch_entrypoint_9(0x4DC, prop_ids, 2);
+    count = _gccubesearch_entrypoint_9(PROP_4DC_WORLD_DOORS_START, prop_ids, 2);
     i = 0;
     if (count > 0) {
         prop = prop_ids;
@@ -62,7 +62,7 @@ s32 func_80800068_chworlddoors(Actor *actor)
         } while (i != count);
         i = 0;
     }
-    count = _gccubesearch_entrypoint_9(0x4DD, prop_ids, 2);
+    count = _gccubesearch_entrypoint_9(PROP_4DD_WORLD_DOORS_END, prop_ids, 2);
     if (count > 0) {
         prop = prop_ids;
         do {

@@ -20,16 +20,16 @@ void func_808007A4_chtrashcompactor(Actor* this);
 s32 func_808007DC_chtrashcompactor(Actor* this, s32 msg, s32 arg2);
 void func_8080081C_chtrashcompactor(Actor* this);
 
-ActorData D_808008D0_chtrashcompactor = {793, 948, ASSET_746_MODEL_GI_TRASH_COMPACTOR, 1, NULL, func_808000BC_chtrashcompactor, func_80105834, actor_draw,
+ActorData D_808008D0_chtrashcompactor = {MARKER_319_GI_TRASH_COMPACTOR, PROP_3B4_GI_TRASH_COMPACTOR, ASSET_746_MODEL_GI_TRASH_COMPACTOR, 1, NULL, func_808000BC_chtrashcompactor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800030_chtrashcompactor,
     actor_new, {{-32760, 1042}}, func_80800684_chtrashcompactor, NULL};
-ActorData D_80800918_chtrashcompactor = {794, 949, ASSET_747_MODEL_GI_TRASH_COMPACTOR_PART, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800918_chtrashcompactor = {MARKER_31A_GI_TRASH_COMPACTOR_PART, PROP_3B5_GI_TRASH_COMPACTOR_PART, ASSET_747_MODEL_GI_TRASH_COMPACTOR_PART, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32760, 2066}}, NULL,
     NULL};
-ActorData D_80800960_chtrashcompactor = {835, 950, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800960_chtrashcompactor = {MARKER_343_SWITCH, PROP_3B6_TRASH_COMPACTOR_BANJO_SWITCH, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007A4_chtrashcompactor,
     actor_new, {{-32760, 11282}}, func_808007DC_chtrashcompactor, NULL};
-ActorData D_808009A8_chtrashcompactor = {172, 951, ASSET_7A3_MODEL_GI_TRASH_COMPACTOR_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808009A8_chtrashcompactor = {MARKER_0AC_DOOR, PROP_3B7_GI_TRASH_COMPACTOR_DOOR, ASSET_7A3_MODEL_GI_TRASH_COMPACTOR_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_8080081C_chtrashcompactor,
     actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 f32 D_808009F0_chtrashcompactor[3] = {0.0f, 1e+03f, 0.0f};
@@ -85,7 +85,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
             if (-2500.0f < pos[0] && -800.0f < pos[2]) {
                 this->unk64_19 = TRUE;
                 _capod_entrypoint_13(this->unk0, NULL, 8, 0x10);
-                event_sendToActorsOfType(0x3A7, EVENT_0A_TRIGGER, 1);
+                event_sendToActorsOfType(PROP_3A7_GI_LIGHT, EVENT_0A_TRIGGER, 1);
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(this->unk0, ASSET_1334_DIALOG_MR_TANNOY_TRASH_COMPACTOR_INTRUDER, 0x44, this->position, 0xA3);
                 flag_setValueTrue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER);
@@ -230,7 +230,7 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
 
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            actor = spawn_child_actor(0x3B5, &this);
+            actor = spawn_child_actor(PROP_3B5_GI_TRASH_COMPACTOR_PART, &this);
             if (actor != NULL) {
                 func_80108944(actor, this);
                 actor->position[1] += TRASHCOMPACTOR_DATA(this)->height;
@@ -242,7 +242,7 @@ s32 func_80800684_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
             this->unk3C = NULL;
             actor_queueSpawnCall(this, 0);
             if (!flag_getValue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER)) {
-                event_sendToActorsOfType(0x3A7, EVENT_0A_TRIGGER, 0);
+                event_sendToActorsOfType(PROP_3A7_GI_LIGHT, EVENT_0A_TRIGGER, 0);
             }
             break;
 
@@ -275,7 +275,7 @@ void func_808007A4_chtrashcompactor(Actor* this)
 s32 func_808007DC_chtrashcompactor(Actor* this, s32 msg, s32 arg2)
 {
     if (msg == EVENT_07_ACTIVATE) {
-        return event_sendToActorsOfType(0x3B7, EVENT_07_ACTIVATE, 0);
+        return event_sendToActorsOfType(PROP_3B7_GI_TRASH_COMPACTOR_DOOR, EVENT_07_ACTIVATE, 0);
     }
     return _chswitch_entrypoint_10(this, msg, arg2);
 }

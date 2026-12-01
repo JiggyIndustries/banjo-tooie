@@ -48,7 +48,7 @@ struct Unk8010FB34 *func_8008FFE8(void);
 f32 func_80090010(void);
 void func_80090038(Prop *, Unk80132ED0*);
 s32 func_80090080(void);
-void func_800900D0(s32);
+void func_800900D0(PropId);
 s32 func_80090128(void);
 s32 func_80090150(void);
 //Does the current character match given transformation
@@ -58,7 +58,7 @@ s32 func_80090200(void);
 s32 func_80090248(void);
 s32 func_80090270(void);
 s32 func_80090298(void);
-s32 func_800902E4(f32*, f32, s32, Actor**);
+s32 func_800902E4(f32*, f32, PropId, Actor**);
 void func_8009032C(s32);
 void func_80090358(f32*, f32, void*, Unk80132ED0 *);
 s32 func_800903D0(f32[3]);

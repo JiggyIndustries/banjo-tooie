@@ -19,13 +19,13 @@ void func_808003E0_chgoldsnakehead(Actor* arg0);
 void func_80800440_chgoldsnakehead(Actor* arg0);
 
 s16 D_808004F0_chgoldsnakehead[12] = {19, 1009, 13, 204, 256, 22, 28000, 1, 1250, 5000, 0, 0};
-ActorData D_80800508_chgoldsnakehead = {341, 269, ASSET_658_MODEL_MT_GOLD_SNAKE_HEAD, 1, NULL, func_8080015C_chgoldsnakehead, func_80105834, func_808002B4_chgoldsnakehead,
+ActorData D_80800508_chgoldsnakehead = {MARKER_155_MT_GOLD_SNAKE_HEAD, PROP_10D_MT_GOLD_SNAKE_HEAD, ASSET_658_MODEL_MT_GOLD_SNAKE_HEAD, 1, NULL, func_8080015C_chgoldsnakehead, func_80105834, func_808002B4_chgoldsnakehead,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800024_chgoldsnakehead,
     actor_new, {{-32768, 11264}}, func_808003A8_chgoldsnakehead, NULL};
-ActorData D_80800550_chgoldsnakehead = {172, 270, ASSET_657_MODEL_MT_TREASURE_CHAMBER_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800550_chgoldsnakehead = {MARKER_0AC_DOOR, PROP_10E_MT_TREASURE_CHAMBER_DOOR, ASSET_657_MODEL_MT_TREASURE_CHAMBER_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003E0_chgoldsnakehead,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800598_chgoldsnakehead = {172, 1225, ASSET_657_MODEL_MT_TREASURE_CHAMBER_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800598_chgoldsnakehead = {MARKER_0AC_DOOR, PROP_4C9_MT_TREASURE_CHAMBER_TOP_DOOR, ASSET_657_MODEL_MT_TREASURE_CHAMBER_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800440_chgoldsnakehead,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 
@@ -48,14 +48,14 @@ void func_80800024_chgoldsnakehead(Actor* arg0)
     Actor* other;
     s32 iter;
 
-    prop = _gccubesearch_entrypoint_1(0x1EA, arg0->position);
+    prop = _gccubesearch_entrypoint_1(PROP_1EA_MT_GOLD_SNAKE_HEAD_MIRROR, arg0->position);
     if (flag_getValue(FLAG_18B_MT_TREASURE_CHAMBER_DOOR_OPEN)) {
         actor_mark_delete(arg0);
         return;
     }
     _gspropctrl_entrypoint_11(prop, pos);
     if (pos[2] <= arg0->position[2]) {
-        for (other = _subaddiefind_entrypoint_2(0x10D, &iter); other != NULL; other = _subaddiefind_entrypoint_3(0x10D, &iter)) {
+        for (other = _subaddiefind_entrypoint_2(PROP_10D_MT_GOLD_SNAKE_HEAD, &iter); other != NULL; other = _subaddiefind_entrypoint_3(PROP_10D_MT_GOLD_SNAKE_HEAD, &iter)) {
             if (other->unk74_7 == arg0->unk74_7 && other != arg0) {
                 break;
             }
@@ -115,7 +115,7 @@ void func_80800324_chgoldsnakehead(Actor* arg0, s32 arg1)
     count = flag_getMultipleValue(MT_SPECIFIC_FLAG_6_SNAKE_HEADS_SHOT, 3) + 1;
     flag_setMultipleValue(MT_SPECIFIC_FLAG_6_SNAKE_HEADS_SHOT, count, 3);
     if (count == 6) {
-        event_sendToActorsOfType(0x10E, EVENT_07_ACTIVATE, 0);
+        event_sendToActorsOfType(PROP_10E_MT_TREASURE_CHAMBER_DOOR, EVENT_07_ACTIVATE, 0);
     }
 }
 

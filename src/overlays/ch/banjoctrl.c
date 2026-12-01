@@ -31,7 +31,7 @@ void func_80800160_chbanjoctrl(Actor* arg0);
 void func_8080012C_chbanjoctrl(Actor* arg0);
 void func_8080000C_chbanjoctrl(Actor* arg0);
 
-ActorData D_80801270_chbanjoctrl = {178, 333, 0, 14, NULL, func_80800160_chbanjoctrl, func_80105834, func_8010A730,
+ActorData D_80801270_chbanjoctrl = {MARKER_0B2_BANJO_CTRL, PROP_14D_BANJO_CTRL, 0, 14, NULL, func_80800160_chbanjoctrl, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_8080012C_chbanjoctrl, NULL, 0, 0, func_8080000C_chbanjoctrl,
     actor_new, {{-32768, 1538}}, NULL, NULL};
 f32 D_808012B8_chbanjoctrl[3] = {0.0f, 0.0f, 0.0f};

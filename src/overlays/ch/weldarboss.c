@@ -219,11 +219,11 @@ ActorAnimation D_808045F0_chweldarboss[52] = {
 };
 ActorAnimation D_80804790_chweldarboss[5] = {{0.0f, 0, 0}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}};
 s16 D_808047B8_chweldarboss[6] = {19, 1053, 13, 192, 217, 0};
-ActorData D_808047C4_chweldarboss = {760, 1125, ASSET_817_MODEL_WELDAR, 1, D_808045F0_chweldarboss, func_8080030C_chweldarboss, func_80105834,
+ActorData D_808047C4_chweldarboss = {MARKER_2F8_WELDAR, PROP_465_WELDAR, ASSET_817_MODEL_WELDAR, 1, D_808045F0_chweldarboss, func_8080030C_chweldarboss, func_80105834,
     func_80801944_chweldarboss, 0, 0, 0.0f, 0, 0, {{0, 1384}}, func_808002BC_chweldarboss,
     func_80108ED0, 0xB8, 0, func_80800018_chweldarboss, actor_new, {{-32255,
     1152}}, func_808014CC_chweldarboss, NULL};
-ActorData D_8080480C_chweldarboss = {344, 1128, ASSET_86B_MODEL_WELDAR_TORCH_LIGHT, 1, D_80804790_chweldarboss, func_80803EA4_chweldarboss, func_80105834,
+ActorData D_8080480C_chweldarboss = {MARKER_158_GENERIC, PROP_468_WELDAR_TORCH_LIGHT, ASSET_86B_MODEL_WELDAR_TORCH_LIGHT, 1, D_80804790_chweldarboss, func_80803EA4_chweldarboss, func_80105834,
     func_8080412C_chweldarboss, 0, 0, 0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0x10,
     0, func_80803E50_chweldarboss, actor_new, {{-32768, 1026}}, func_808040F4_chweldarboss,
     NULL};
@@ -302,8 +302,8 @@ void func_80800018_chweldarboss(Actor *actor)
             }
         }
     }
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, &data->unk0, 1);
-    _subaddiemarker_entrypoint_1(actor, 0x154, 0x33, &data->unk18, 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x32, &data->unk0, 1);
+    _subaddiemarker_entrypoint_1(actor, PROP_154_POINT_A_UNKNOWN, 0x33, &data->unk18, 1);
     actor->rotation[1] = func_80102D78(actor, data->unk0.position);
     ml_vec3f_copy(data->unk38, actor->position);
     _subaddielink_entrypoint_0(&data->unk30);
@@ -391,7 +391,7 @@ void func_8080030C_chweldarboss(Actor *actor)
         case 2:
             if (data->unk70 == 0) {
                 data->unk70 = 1;
-                event_sendToActorsOfType(0x431, EVENT_08_DEACTIVATE, 0);
+                event_sendToActorsOfType(PROP_431_GI_WELDAR_BASEMENT_DOOR, EVENT_08_DEACTIVATE, 0);
             }
             break;
 
@@ -600,8 +600,8 @@ void func_8080030C_chweldarboss(Actor *actor)
 
         case 20: {
             s32 minion_count;
-            minion_count = _subaddiefind_entrypoint_9(0x43E) + _subaddiefind_entrypoint_9(0x43F) +
-                       _subaddiefind_entrypoint_9(0x440);
+            minion_count = _subaddiefind_entrypoint_9(PROP_43E_NUTS_N_BOLTS_1) + _subaddiefind_entrypoint_9(PROP_43F_NUTS_N_BOLTS_2) +
+                       _subaddiefind_entrypoint_9(PROP_440_NUTS_N_BOLTS_3);
             func_80802F14_chweldarboss(actor, 0);
             if (minion_count == 0) {
                 func_80801AA0_chweldarboss(actor, 0x15);
@@ -933,7 +933,7 @@ void func_8080030C_chweldarboss(Actor *actor)
         case 47:
             if (timer_reachedZero(&actor->unk58)) {
                 flag_setValueTrue(FLAG_18C_GI_WELDAR_DEFEATED);
-                event_sendToActorsOfType(0x345, EVENT_05_EXPLODE, 0);
+                event_sendToActorsOfType(PROP_345_GI_FUSE_BOX_1, EVENT_05_EXPLODE, 0);
             }
             break;
 
@@ -1145,11 +1145,11 @@ void func_80801AA0_chweldarboss(Actor *actor, s32 state)
             func_800BF744(1, 1);
             func_800FDC28(1);
             func_80803CF0_chweldarboss(actor, 0, 0x30);
-            event_sendToActorsOfType(0x341, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_341_GI_WELDAR_BOSS_DOOR, EVENT_07_ACTIVATE, 0);
             break;
         case 4:
             actor->unk7A_6 = 1;
-            event_sendToActorsOfType(0x341, EVENT_08_DEACTIVATE, 0);
+            event_sendToActorsOfType(PROP_341_GI_WELDAR_BOSS_DOOR, EVENT_08_DEACTIVATE, 0);
             func_80803CF0_chweldarboss(actor, 0xB, 0x30);
             break;
         case 5:
@@ -1269,7 +1269,7 @@ void func_80801AA0_chweldarboss(Actor *actor, s32 state)
                 _gcfrontend_entrypoint_10();
             } else {
                 func_80803CF0_chweldarboss(actor, 0x1D, 0x30);
-                event_sendToActorsOfType(0x431, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(PROP_431_GI_WELDAR_BASEMENT_DOOR, EVENT_07_ACTIVATE, 0);
             }
     }
     if (update_camera) {
@@ -1294,13 +1294,13 @@ void func_80801F30_chweldarboss(Actor *actor, s32 dialog_id, s32 answer)
             func_80801AA0_chweldarboss(actor, 7);
             func_800FDC28(7);
             func_800BF744(1, 0);
-            obj = _subaddiefind_entrypoint_2(0x3A7, &iter);
+            obj = _subaddiefind_entrypoint_2(PROP_3A7_GI_LIGHT, &iter);
             if (obj != NULL) {
                 do {
                     if (obj->position[2] < -2600.0f) {
                         actor_mark_delete(obj);
                     }
-                    obj = _subaddiefind_entrypoint_3(0x3A7, &iter);
+                    obj = _subaddiefind_entrypoint_3(PROP_3A7_GI_LIGHT, &iter);
                 } while (obj != NULL);
             }
             return;
@@ -1363,7 +1363,7 @@ int func_80802100_chweldarboss(Actor *actor, s32 pod_id)
             break;
         case 0x29:
             func_80803CF0_chweldarboss(actor, 0x32, 0x30);
-            event_sendToActorsOfType(0x46A, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_46A_GI_FUSE_BOX_SPARK, EVENT_0A_TRIGGER, 0);
             result = 4;
     }
 
@@ -1393,12 +1393,12 @@ void func_8080227C_chweldarboss(Actor *actor, s32 kind)
 
     switch (kind) {
         case 0:
-            light = func_80108528(0x468, actor->position, 0, &actor);
+            light = func_80108528(PROP_468_WELDAR_TORCH_LIGHT, actor->position, 0, &actor);
             _subaddielink_entrypoint_1(&data->unk30, light->unk0);
             light->unk3C = actor->unk0;
             break;
         case 1:
-            fireball = func_80108528(0x124, data->unk44, 0, &actor);
+            fireball = func_80108528(PROP_124_WELDAR_BOSS_FIREBALL, data->unk44, 0, &actor);
             func_8010D09C(data->unk78, WELDARBOSS_DATA(fireball)->unk0, 0.8f);
             fireball->unk3C = actor->unk0;
             break;

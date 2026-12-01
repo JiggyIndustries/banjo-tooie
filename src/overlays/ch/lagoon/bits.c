@@ -20,22 +20,22 @@ s16 D_808007D0_chlagoonbits[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32568,
     -16192, 14, 80, 100, 0
 };
-ActorData D_80800804_chlagoonbits = {408, 870, ASSET_75F_MODEL_JRL_ATLANTIS_BREAKABLE_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800804_chlagoonbits = {MARKER_198_JRL_ATLANTIS_BREAKABLE_UNKNOWN_1, PROP_366_JRL_ATLANTIS_BREAKABLE_UNKNOWN_1, ASSET_75F_MODEL_JRL_ATLANTIS_BREAKABLE_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_0CE_JRL_ATLANTIS_BREAKABLE_1_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800048_chlagoonbits,
     actor_new, {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_8080084C_chlagoonbits = {770, 871, ASSET_761_MODEL_JRL_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_8080084C_chlagoonbits = {MARKER_302_JRL_BREAKABLE_UNKNOWN, PROP_367_JRL_SMUGGLERS_CAVERN_BREAKABLE_UNKNOWN, ASSET_761_MODEL_JRL_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800050_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_80800894_chlagoonbits = {770, 872, ASSET_761_MODEL_JRL_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800894_chlagoonbits = {MARKER_302_JRL_BREAKABLE_UNKNOWN, PROP_368_JRL_ATLANTIS_BREAKABLE_UNKNOWN_2, ASSET_761_MODEL_JRL_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800050_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_808008DC_chlagoonbits = {771, 873, ASSET_762_MODEL_JRL_DRILLABLE, 1, NULL, func_808001F4_chlagoonbits, func_80105834, actor_draw,
+ActorData D_808008DC_chlagoonbits = {MARKER_303_JRL_DRILLABLE_UNKNOWN, PROP_369_JRL_DRILLABLE_UNKNOWN, ASSET_762_MODEL_JRL_DRILLABLE, 1, NULL, func_808001F4_chlagoonbits, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_0CD_JRL_DRILLABLE_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808000A4_chlagoonbits,
     actor_new, {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_80800924_chlagoonbits = {769, 876, ASSET_786_MODEL_JRL_MONUMENT, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800924_chlagoonbits = {MARKER_301_JRL_MONUMENT, PROP_36C_JRL_MONUMENT, ASSET_786_MODEL_JRL_MONUMENT, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808000AC_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-ActorData D_8080096C_chlagoonbits = {761, 877, ASSET_765_MODEL_JRL_SUNKEN_SHIP_JINJO_BOX, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_8080096C_chlagoonbits = {MARKER_2F9_JRL_SUNKEN_SHIP_JINJO_BOX, PROP_36D_JRL_SUNKEN_SHIP_JINJO_BOX, ASSET_765_MODEL_JRL_SUNKEN_SHIP_JINJO_BOX, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80800108_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
 s16 D_808009B4_chlagoonbits[12] = {27, 19, 1268, 10, 204, 22, 28000, 1, 1250, 2500, 0, 0};
@@ -82,7 +82,7 @@ void func_80800048_chlagoonbits(Actor *arg0)
 }
 void func_80800050_chlagoonbits(Actor* arg0)
 {
-    if (flag_getValue((arg0->unk6C_9 == 0x368) ? FLAG_0CB_JRL_ATLANTIS_BREAKABLE_2_BROKEN : FLAG_0CC_JRL_SMUGGLERS_CAVERN_BREAKABLE_BROKEN)) {
+    if (flag_getValue((arg0->unk6C_9 == PROP_368_JRL_ATLANTIS_BREAKABLE_UNKNOWN_2) ? FLAG_0CB_JRL_ATLANTIS_BREAKABLE_2_BROKEN : FLAG_0CC_JRL_SMUGGLERS_CAVERN_BREAKABLE_BROKEN)) {
         actor_mark_delete(arg0);
     }
 }
@@ -132,20 +132,20 @@ void func_808001F4_chlagoonbits(Actor* arg0)
 void func_8080023C_chlagoonbits(Actor* arg0)
 {
     switch (arg0->unk6C_9) {
-        case 0x366:
+        case PROP_366_JRL_ATLANTIS_BREAKABLE_UNKNOWN_1:
             func_808002CC_chlagoonbits(arg0);
             break;
-        case 0x367:
-        case 0x368:
+        case PROP_367_JRL_SMUGGLERS_CAVERN_BREAKABLE_UNKNOWN:
+        case PROP_368_JRL_ATLANTIS_BREAKABLE_UNKNOWN_2:
             func_80800360_chlagoonbits(arg0);
             break;
-        case 0x369:
+        case PROP_369_JRL_DRILLABLE_UNKNOWN:
             func_8080041C_chlagoonbits(arg0);
             break;
-        case 0x36C:
+        case PROP_36C_JRL_MONUMENT:
             func_808004B0_chlagoonbits(arg0);
             break;
-        case 0x36D:
+        case PROP_36D_JRL_SUNKEN_SHIP_JINJO_BOX:
             func_80800548_chlagoonbits(arg0);
             break;
     }
@@ -168,7 +168,7 @@ void func_80800360_chlagoonbits(Actor* arg0)
     s32 flag;
     f32 pos[3];
 
-    if (arg0->unk6C_9 == 0x368) {
+    if (arg0->unk6C_9 == PROP_368_JRL_ATLANTIS_BREAKABLE_UNKNOWN_2) {
         flag = FLAG_0CB_JRL_ATLANTIS_BREAKABLE_2_BROKEN;
     } else {
         flag = FLAG_0CC_JRL_SMUGGLERS_CAVERN_BREAKABLE_BROKEN;
@@ -219,8 +219,8 @@ void func_808005D0_chlagoonbits(Actor* arg0, s32 arg1)
         actor_mark_delete(arg0);
     }
     if (arg1 == 0) {
-        func_80102FDC(actor_spawnWithYaw_f32(0x156, D_80800A88_chlagoonbits, 0), 0.9f);
-        func_80102FDC(actor_spawnWithYaw_f32(0x157, D_80800A7C_chlagoonbits, 0), 0.9f);
+        func_80102FDC(actor_spawnWithYaw_f32(PROP_156_SPLIT_UP_PAD_KAZOOIE, D_80800A88_chlagoonbits, 0), 0.9f);
+        func_80102FDC(actor_spawnWithYaw_f32(PROP_157_SPLIT_UP_PAD_BANJO, D_80800A7C_chlagoonbits, 0), 0.9f);
     }
 }
 
@@ -259,7 +259,7 @@ s32 func_80800658_chlagoonbits(Actor* arg0, s32 msg, s32 arg2)
 
 void func_80800730_chlagoonbits(Actor* arg0, s32 arg1)
 {
-    if (arg0->unk6C_9 == 0x369) {
+    if (arg0->unk6C_9 == PROP_369_JRL_DRILLABLE_UNKNOWN) {
         if (_subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg1)) {
             func_80103110(arg0, 1);
             func_80101FDC(arg0, 2);

@@ -13,8 +13,8 @@ void func_808000B8_cheggfire(Actor* arg0);
 void func_80800228_cheggfire(Actor* arg0);
 ActorData D_808003BC_cheggfire =
 {
-    /*0x0*/ 0x26D,
-    /*0x2*/ 0x15B,
+    /*0x0*/ MARKER_26D_FIRE_EGG,
+    /*0x2*/ PROP_15B_FIRE_EGG,
     /*0x4*/ ASSET_9C1_SPRITE_FIRE_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
@@ -129,7 +129,7 @@ Actor* cheggfire_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
     Actor* temp_v0;
     _sueggmove_entrypoint_10(arg0, arg1);
-    temp_v0 = _suegg_entrypoint_11(0x15B, arg1, arg3);
+    temp_v0 = _suegg_entrypoint_11(PROP_15B_FIRE_EGG, arg1, arg3);
     temp_v0->scale = 0.134f;
     _suegg_entrypoint_1(temp_v0, 30.0f);
     _sueggmove_entrypoint_5(temp_v0, 1);
@@ -143,7 +143,7 @@ Actor* cheggfire_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3) {
     Actor* temp_v0;
 
     _sueggmove_entrypoint_10(arg0, arg1);
-    temp_v0 = _suegg_entrypoint_11(0x15B, arg1, arg3);
+    temp_v0 = _suegg_entrypoint_11(PROP_15B_FIRE_EGG, arg1, arg3);
     temp_v0->scale = 0.25f;
     _sueggmove_entrypoint_5(temp_v0, 0);
     _sueggmove_entrypoint_6(temp_v0, 0.0f, -100000.0f);

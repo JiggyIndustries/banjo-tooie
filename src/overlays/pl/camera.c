@@ -1,6 +1,6 @@
 #include "pl/camera.h"
 
-s32 D_80800510_plcamera[4] = {1224, -1, 0, 0};
+s32 D_80800510_plcamera[4] = {PROP_4C8_TRANSITION_CAMERA, -1, 0, 0};
 
 void plcamera_entrypoint_0(s32 arg0)
 {

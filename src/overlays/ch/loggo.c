@@ -23,11 +23,11 @@ subaddiedialog_UnkStruct1 D_808005E0_chloggo[6] = {
 };
 subaddiedialog_UnkStruct1 D_80800610_chloggo[2] = {{0x601, ASSET_1368_DIALOG_LOGGO_DONE, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
 ActorAnimation D_80800620_chloggo[5] = {{0.0f, 0, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}, {0.8f, ASSET_238_ANIM_LOGGO_IDLE, 0}};
-ActorData D_80800648_chloggo = {173, 1077, ASSET_63E_MODEL_LOGGO, 1, D_80800620_chloggo, func_808000AC_chloggo, func_80105834, actor_draw,
+ActorData D_80800648_chloggo = {MARKER_0AD_LOGGO, PROP_435_LOGGO, ASSET_63E_MODEL_LOGGO, 1, D_80800620_chloggo, func_808000AC_chloggo, func_80105834, actor_draw,
     0, 0, 2.5f, 0, 0, {{16384, 2316}}, NULL, func_80108ED0, 0, 0, func_80800018_chloggo,
     actor_new, {{-32768, 9362}}, func_808001B8_chloggo, NULL};
 ActorData D_80800690_chloggo = {
-    342, 1078, ASSET_7AF_MODEL_GI_LOGGO_TOILET_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_181_GI_LOGGO_TOILET_DOOR_BLOWN_OPEN, 0,
+    MARKER_156_GI_LOGGO_TOILET_DOOR, PROP_436_GI_LOGGO_TOILET_DOOR, ASSET_7AF_MODEL_GI_LOGGO_TOILET_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_181_GI_LOGGO_TOILET_DOOR_BLOWN_OPEN, 0,
     {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808004F8_chloggo, actor_new, {{-32760,
     10256}}, func_80800528_chloggo, NULL
 };
@@ -48,7 +48,7 @@ ActorData* chloggo_entrypoint_1(void)
 }
 void func_80800018_chloggo(Actor* this)
 {
-    ml_vec3s_to_vec3f(LOGGO_DATA(this)->spawnPosition, _gccubesearch_entrypoint_0(PROP_201_CHEATOPAGE_SPAWN, this)->position);
+    ml_vec3s_to_vec3f(LOGGO_DATA(this)->spawnPosition, _gccubesearch_entrypoint_0(PROP_201_CHEATO_PAGE_SPAWN, this)->position);
     if (_glcutDll_entrypoint_20()) {
         func_80102424(this, 4);
     } else if (collectable_isSpawned(CHEATO_PAGE_10_GI_LOGGO, TYPE_4_CHEATO)) {

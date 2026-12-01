@@ -20,7 +20,7 @@ void func_8080000C_chbadshad(Actor* arg0);
 void _chbaddiesetup_entrypoint_5_raw(void (*)(), Unk80132ED0 *, f32, s32, s32, s32);
 #endif
 
-ActorData D_80800A10_chbadshad = {155, 579, ASSET_637_MODEL_SHADOW_1, 1, NULL, chbadshad_update, func_80105834, func_808000E0_chbadshad,
+ActorData D_80800A10_chbadshad = {MARKER_09B_BAD_SHAD, PROP_243_BAD_SHAD, ASSET_637_MODEL_SHADOW_1, 1, NULL, chbadshad_update, func_80105834, func_808000E0_chbadshad,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
@@ -195,7 +195,7 @@ void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z)
     pos[2] = z;
     if (!owner->unk64_17) {
         scale = *(f32 *) &scale_in;
-        shadow = spawn_child_actor(0x243, &owner);
+        shadow = spawn_child_actor(PROP_243_BAD_SHAD, &owner);
         if (shadow) {
             shadow->unk14 = owner->unk14;
             SHAD_DATA(shadow)->dist = func_8080028C_chbadshad(owner, shadow, pos);

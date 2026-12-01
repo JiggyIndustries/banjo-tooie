@@ -106,23 +106,23 @@ s16 D_80801E50_chmonsterinterior[4] = {3, 2, 1, 0};
 ActorAnimation D_80801E58_chmonsterinterior[5] = {
     {0.0f, 0, 0}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 0x4A}, {4.0f, ASSET_362_ANIM_GERM_MOVE, 9}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 0x92}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 9},
 };
-ActorData D_80801E80_chmonsterinterior = {344, 1105, 0, 1, NULL, func_808000BC_chmonsterinterior, func_80105834, actor_draw,
+ActorData D_80801E80_chmonsterinterior = {MARKER_158_GENERIC, PROP_451_CHOMPAS_BELLY_CONTROLLER, 0, 1, NULL, func_808000BC_chmonsterinterior, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080060C_chmonsterinterior, NULL, 0x544, 0,
     func_8080003C_chmonsterinterior, actor_new, {{-32768, 1538}}, func_808002D4_chmonsterinterior,
     NULL};
-ActorData D_80801EC8_chmonsterinterior = {344, 1109, 0xFFFF, 1, NULL, func_80800E0C_chmonsterinterior, func_80105834, func_8080101C_chmonsterinterior,
+ActorData D_80801EC8_chmonsterinterior = {MARKER_158_GENERIC, PROP_455_CHOMPAS_BELLY_MULTIPLAYER_CONTROLLER, 0xFFFF, 1, NULL, func_80800E0C_chmonsterinterior, func_80105834, func_8080101C_chmonsterinterior,
     0, 0, 0.0f, 0, 0, {{64, 1025}}, func_8080060C_chmonsterinterior, NULL, 0x544,
     0, func_80800DA4_chmonsterinterior, actor_new, {{-32768, 1026}}, func_80801050_chmonsterinterior,
     NULL};
-ActorData D_80801F10_chmonsterinterior = {678, 1106, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80801F10_chmonsterinterior = {MARKER_2A6_CHOMPAS_BELLY_GERM, PROP_452_CHOMPAS_BELLY_GERM_3_POINTS, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
     0x2C, 0, func_808013D0_chmonsterinterior, actor_new, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
     NULL};
-ActorData D_80801F58_chmonsterinterior = {678, 1107, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80801F58_chmonsterinterior = {MARKER_2A6_CHOMPAS_BELLY_GERM, PROP_453_CHOMPAS_BELLY_GERM_2_POINTS, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
     0x2C, 0, func_808013D0_chmonsterinterior, actor_new, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
     NULL};
-ActorData D_80801FA0_chmonsterinterior = {678, 1108, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80801FA0_chmonsterinterior = {MARKER_2A6_CHOMPAS_BELLY_GERM, PROP_454_CHOMPAS_BELLY_GERM_1_POINT, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
     0x2C, 0, func_808013D0_chmonsterinterior, actor_new, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
     NULL};
@@ -523,10 +523,10 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
             if (func_800CEAD0(actor->unk6C_0)) {
                 func_808011BC_chmonsterinterior(actor);
             } else {
-                count = _subaddiefind_entrypoint_9(0x453);
-                state = _subaddiefind_entrypoint_9(0x452);
+                count = _subaddiefind_entrypoint_9(PROP_453_CHOMPAS_BELLY_GERM_2_POINTS);
+                state = _subaddiefind_entrypoint_9(PROP_452_CHOMPAS_BELLY_GERM_3_POINTS);
 
-                if (_subaddiefind_entrypoint_9(0x454) + state + count < 5) {
+                if (_subaddiefind_entrypoint_9(PROP_454_CHOMPAS_BELLY_GERM_1_POINT) + state + count < 5) {
                     interval = rand_fBounded(0.5f, 1.0f);
                     if (timer_reachedZeroRepeating(&actor->unk58,
                                       interval / (f32) _gcstatusDll_entrypoint_11())) {

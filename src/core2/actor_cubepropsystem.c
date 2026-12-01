@@ -357,7 +357,7 @@ void func_800EBE74(s32 position[3], Unk80132ED0* marker, s32 arg2)
 }
 
 // marker_init?
-Unk80132ED0* func_800EBED4(s32* position, s32 arg1, s32 arg2, s32 arg3)
+Unk80132ED0* func_800EBED4(s32* position, s32 arg1, MarkerId arg2, s32 arg3)
 {
     Unk80132ED0* marker;
 
@@ -372,7 +372,7 @@ Unk80132ED0* func_800EBED4(s32* position, s32 arg1, s32 arg2, s32 arg3)
     return marker;
 }
 
-Unk80132ED0* func_800EBF8C(f32 position[3], s32 arg1, s32 arg2, s32 arg3)
+Unk80132ED0* func_800EBF8C(f32 position[3], s32 arg1, MarkerId arg2, s32 arg3)
 {
     s32 pos[3];
 
@@ -380,7 +380,7 @@ Unk80132ED0* func_800EBF8C(f32 position[3], s32 arg1, s32 arg2, s32 arg3)
     return func_800EBED4(pos, arg1, arg2, arg3);
 }
 
-Unk80132ED0* func_800EBFD4(f32 a0[3], s32 a1, s32 a2)
+Unk80132ED0* func_800EBFD4(f32 a0[3], s32 a1, MarkerId a2)
 {
 	return func_800EBF8C(a0, a1, a2, 0);
 }

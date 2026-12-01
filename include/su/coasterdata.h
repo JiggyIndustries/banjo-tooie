@@ -33,6 +33,6 @@ CoasterData* _sucoasterdata_entrypoint_1(s32);
 s32 _sucoasterdata_entrypoint_2(u32);
 s32 _sucoasterdata_entrypoint_3(u32);
 s32 _sucoasterdata_entrypoint_4(u32);
-void* _sucoasterdata_entrypoint_5(u32, s32, s32*);
+void* _sucoasterdata_entrypoint_5(u32, PropId, s32*);
 
 #endif

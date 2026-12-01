@@ -22,13 +22,13 @@ void func_808003F8_chweldarbossfusebox(Actor* this);
 s32 func_808005C0_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2);
 
 s16 D_80800660_chweldarbossfusebox[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
-ActorData D_80800670_chweldarbossfusebox = {344, 837, ASSET_86C_MODEL_GI_FUSE_BOX_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800670_chweldarbossfusebox = {MARKER_158_GENERIC, PROP_345_GI_FUSE_BOX_1, ASSET_86C_MODEL_GI_FUSE_BOX_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_80800024_chweldarbossfusebox, actor_new,
     {{-32760, 11282}}, func_80800098_chweldarbossfusebox, NULL};
-ActorData D_808006B8_chweldarbossfusebox = {344, 942, ASSET_871_MODEL_GI_FUSE_BOX_2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_808006B8_chweldarbossfusebox = {MARKER_158_GENERIC, PROP_3AE_GI_FUSE_BOX_2, ASSET_871_MODEL_GI_FUSE_BOX_2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_808001BC_chweldarbossfusebox, actor_new,
     {{-32760, 11282}}, func_80800268_chweldarbossfusebox, NULL};
-ActorData D_80800700_chweldarbossfusebox = {344, 1130, 0, 1, NULL, func_80102EC0, func_8080049C_chweldarbossfusebox, func_8010A730,
+ActorData D_80800700_chweldarbossfusebox = {MARKER_158_GENERIC, PROP_46A_GI_FUSE_BOX_SPARK, 0, 1, NULL, func_80102EC0, func_8080049C_chweldarbossfusebox, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_808003F8_chweldarbossfusebox,
     actor_new, {{-32768, 3586}}, func_808005C0_chweldarbossfusebox, NULL};
 s16 D_80800748_chweldarbossfusebox[36] = {
@@ -70,7 +70,7 @@ s32 func_80800098_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
             ml_vec3f_copy(pos, this->position);
             ml_translateAngleDist(pos, this->rotation[1], -400.0f);
             _chexploder_entrypoint_3(this, pos, 0xB);
-            event_sendToActorsOfType(0x33D, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_33D_CABLE_SPARK, EVENT_0A_TRIGGER, 0);
             break;
 
         case EVENT_90_EXPLODER_CREATED:
@@ -107,7 +107,7 @@ void func_808001BC_chweldarbossfusebox(Actor* this)
         actor_mark_delete(this);
         return;
     }
-    if (_subaddiemarker_entrypoint_1(this, 0x320, 0x35, &record, 1)) {
+    if (_subaddiemarker_entrypoint_1(this, PROP_320_POINT_B_UNKNOWN, 0x35, &record, 1)) {
         ml_vec3f_copy(WELDARBOSSFUSEBOX_DATA(this)->unk0, record.position);
     }
 }
@@ -118,8 +118,8 @@ s32 func_80800268_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2)
         case EVENT_05_EXPLODE:
             if (++this->unk6C_0 == 2) {
                 _chexploder_entrypoint_3(this, this->position, 0xB);
-                event_sendToActorsOfType(0x465, EVENT_07_ACTIVATE, 0);
-                event_sendToActorsOfType(0x3B3, EVENT_4F_FINISHED, 0);
+                event_sendToActorsOfType(PROP_465_WELDAR, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(PROP_3B3_GI_FAN_2, EVENT_4F_FINISHED, 0);
                 func_80800384_chweldarbossfusebox(this);
             }
             break;
@@ -184,7 +184,7 @@ void func_8080049C_chweldarbossfusebox(Actor* this)
     if (func_80105A5C(this)) {
         func_800C8B84(WELDARBOSSFUSEBOX_DATA(this)->unk10);
         WELDARBOSSFUSEBOX_DATA(this)->unk10 = 0;
-        event_sendToActorsOfType(0x3AE, EVENT_05_EXPLODE, 0);
+        event_sendToActorsOfType(PROP_3AE_GI_FUSE_BOX_2, EVENT_05_EXPLODE, 0);
         actor_mark_delete(this);
     }
 }

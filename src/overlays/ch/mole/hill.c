@@ -193,7 +193,7 @@ void func_80800160_chmolehill(Actor* arg0)
     }
 }
 
-ActorData D_80800B70_chmolehill = {184, 583, ASSET_7D7_MODEL_JAMJARS_MOLEHILL, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
+ActorData D_80800B70_chmolehill = {MARKER_0B8_MOLEHILL, PROP_247_MOLEHILL, ASSET_7D7_MODEL_JAMJARS_MOLEHILL, 1, D_80800AEC_chmolehill, func_80800160_chmolehill, func_80105834,
     actor_drawWithPreDrawEvent, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, actor_new,
     {{-32768, 8194}}, func_808009A0_chmolehill, NULL};
 
@@ -205,7 +205,7 @@ void chmolehill_entrypoint_0(Unk80132ED0* arg0)
 
     sp24 = actorList_getFromMarker(arg0);
     if (arg0) {}
-    temp_v0 = spawn_child_actor(0x18F, &sp24);
+    temp_v0 = spawn_child_actor(PROP_18F_JAMJARS, &sp24);
     sp24->unk3C = temp_v0->unk0;
     temp_v0->unk3C = sp24->unk0;
     func_80108944(temp_v0, sp24);

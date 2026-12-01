@@ -493,18 +493,18 @@ GameSelectState D_80807DD0_chgameselect[10] = {0,
                                                     0,
                                                     0x0,
                                                     0x0};
-ActorData D_80807FD8_chgameselect = {344, 1191, 0, 9, NULL, func_8080015C_chgameselect, func_80102EC0, func_8010A730,
+ActorData D_80807FD8_chgameselect = {MARKER_158_GENERIC, PROP_4A7_GAME_SELECT_CONTROLLER, 0, 9, NULL, func_8080015C_chgameselect, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800440_chgameselect, NULL, 0, 0, func_8080000C_chgameselect,
     actor_new, {{-32768, 9218}}, func_80800228_chgameselect, NULL};
 ActorAnimation D_80808020_chgameselect[3] = {{0.0f, 0, 0}, {1.0f, ASSET_3D0_ANIM_JIGGY_CURSOR_IDLE, 9}, {2.6f, ASSET_3D4_ANIM_JIGGY_CURSOR_WIN, 74}};
-ActorData D_80808038_chgameselect = {344, 1195, ASSET_862_MODEL_CURSOR, 1, D_80808020_chgameselect, func_80800E24_chgameselect, func_80102EC0,
+ActorData D_80808038_chgameselect = {MARKER_158_GENERIC, PROP_4AB_GAME_SELECT_CURSOR, ASSET_862_MODEL_CURSOR, 1, D_80808020_chgameselect, func_80800E24_chgameselect, func_80102EC0,
     func_808012E4_chgameselect, 0, 0, 0.0f, 0, 0, {{0, 1092}}, NULL, NULL, 0xD8,
     0, func_80800D74_chgameselect, actor_new, {{-32640, 18}}, func_808011B4_chgameselect,
     NULL};
 ActorAnimation D_80808080_chgameselect[5] = {{0.0f, 0, 0}, {0.0f, ASSET_35B_ANIM_GAME_SELECT_ITEM_HIGHLIGHT, 68}, {0.0f, 0, 0}, {3.75f, ASSET_35B_ANIM_GAME_SELECT_ITEM_HIGHLIGHT, 9}, {3.75f, ASSET_35B_ANIM_GAME_SELECT_ITEM_HIGHLIGHT, 10}};
 GameSelectPair D_808080A8_chgameselect[8] = {ASSET_80C_MODEL_FILE_1_FRAME, 0x8, ASSET_80D_MODEL_FILE_2_FRAME, 0x9, ASSET_80E_MODEL_FILE_3_FRAME, 0xA, ASSET_80F_MODEL_FILE_CAMERA, 0x2,
                                              ASSET_813_MODEL_FILE_WASTEBASKET, 0x3, ASSET_812_MODEL_FILE_MULTIPLAYER, 0x4, ASSET_811_MODEL_FILE_GAMESETTINGS, 0x5, ASSET_810_MODEL_FILE_REPLAYMODE, 0x6};
-ActorData D_808080C8_chgameselect = {344, 1192, 0, 1, D_80808080_chgameselect, func_80801AC4_chgameselect, func_80102EC0,
+ActorData D_808080C8_chgameselect = {MARKER_158_GENERIC, PROP_4A8_GAME_SELECT_ITEM, 0, 1, D_80808080_chgameselect, func_80801AC4_chgameselect, func_80102EC0,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 1060}}, NULL, NULL, 0, 0, NULL, actor_new,
     {{-32640, 8194}}, func_80801BA8_chgameselect, NULL};
 f32 D_80808110_chgameselect[8][11] = {
@@ -519,13 +519,13 @@ f32 D_80808110_chgameselect[8][11] = {
 u16 D_80808270_chgameselect[8] = {0x411, 0x411, 0x411, 0x564, 0x627, 0x564, 0x564, 0x564};
 u8 D_80808280_chgameselect[8] = {0x9, 0x9, 0x9, 0x12, 0x14, 0x12, 0x12, 0x12};
 f32 D_80808288_chgameselect[4] = {0.08f, 0.47f, 0.64f, -1.0f};
-ActorData D_80808298_chgameselect = {344, 1193, 0xFFFF, 1, NULL, func_80802248_chgameselect, func_80102EC0, func_808025CC_chgameselect,
+ActorData D_80808298_chgameselect = {MARKER_158_GENERIC, PROP_4A9_GAME_SELECT_FILE_TEXT_BOX, 0xFFFF, 1, NULL, func_80802248_chgameselect, func_80102EC0, func_808025CC_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80802480_chgameselect, NULL, 0, 0, func_808021E4_chgameselect,
     actor_new, {{-32768, 8194}}, func_808025EC_chgameselect, NULL};
-ActorData D_808082E0_chgameselect = {344, 1194, 0xFFFF, 1, NULL, func_80802530_chgameselect, func_80102EC0, func_808025CC_chgameselect,
+ActorData D_808082E0_chgameselect = {MARKER_158_GENERIC, PROP_4AA_GAME_SELECT_MENU_TEXT_BOX, 0xFFFF, 1, NULL, func_80802530_chgameselect, func_80102EC0, func_808025CC_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80802588_chgameselect, NULL, 0, 0, func_808024D4_chgameselect,
     actor_new, {{-32768, 8194}}, func_808025EC_chgameselect, NULL};
-ActorData D_80808328_chgameselect = {344, 1196, 0xFFFF, 1, NULL, func_808027DC_chgameselect, func_80102EC0, func_80802994_chgameselect,
+ActorData D_80808328_chgameselect = {MARKER_158_GENERIC, PROP_4AC_GAME_SELECT_MENU, 0xFFFF, 1, NULL, func_808027DC_chgameselect, func_80102EC0, func_80802994_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_808029D8_chgameselect, NULL, 0, 0, func_808027D4_chgameselect,
     actor_new, {{-32768, 8194}}, func_80802A0C_chgameselect, NULL};
 GameSelectHook D_80808370_chgameselect[6] = {
@@ -561,11 +561,11 @@ GameSelEntry D_80808424_chgameselect[12] = {
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
     0x4, 0x0,  0x8, -0x1, ASSET_18F5_DIALOG_MULTIPLAYER_GAME_LENGTHS, 0x0,    D_80808408_chgameselect,
     0x4, 0xA,  0x8, -0x1, ASSET_18F5_DIALOG_MULTIPLAYER_GAME_LENGTHS, 0x0,    D_80808408_chgameselect};
-ActorData D_808084B4_chgameselect = {344, 1206, 0xFFFF, 1, NULL, func_80806D98_chgameselect, func_80102EC0, func_80806FAC_chgameselect,
+ActorData D_808084B4_chgameselect = {MARKER_158_GENERIC, PROP_4B6_GAME_SELECT_SCOREBOARD, 0xFFFF, 1, NULL, func_80806D98_chgameselect, func_80102EC0, func_80806FAC_chgameselect,
     0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80807030_chgameselect, NULL, 0x28, 0, func_80806C54_chgameselect,
     actor_new, {{-32768, 8194}}, func_808070C0_chgameselect, NULL};
 s16 D_808084FC_chgameselect[4] = {255, 255, 255, 0};
-ActorData D_80808504_chgameselect = {344, 1209, 0, 1, NULL, func_80807900_chgameselect, func_80102EC0, func_8010A730,
+ActorData D_80808504_chgameselect = {MARKER_158_GENERIC, PROP_4B9_GAME_SELECT_CAMERA, 0, 1, NULL, func_80807900_chgameselect, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_808079C8_chgameselect, NULL, 0, 0, func_808078F0_chgameselect,
     actor_new, {{-32768, 8194}}, func_808079D0_chgameselect, NULL};
 
@@ -599,14 +599,14 @@ void func_8080000C_chgameselect(Actor* arg0) {
         func_800AA00C();
     }
     func_80803638_chgameselect();
-    actor_queueSpawnCall(arg0, 0x4ABU);
+    actor_queueSpawnCall(arg0, PROP_4AB_GAME_SELECT_CURSOR);
     for (var_s0 = 0; var_s0 < 8; var_s0++) {
         actor_queueSpawnCall(arg0, var_s0);
     }
-    actor_queueSpawnCall(arg0, 0x4AAU);
-    actor_queueSpawnCall(arg0, 0x4A9U);
-    actor_queueSpawnCall(arg0, 0x4ACU);
-    actor_queueSpawnCall(arg0, 0x4B9U);
+    actor_queueSpawnCall(arg0, PROP_4AA_GAME_SELECT_MENU_TEXT_BOX);
+    actor_queueSpawnCall(arg0, PROP_4A9_GAME_SELECT_FILE_TEXT_BOX);
+    actor_queueSpawnCall(arg0, PROP_4AC_GAME_SELECT_MENU);
+    actor_queueSpawnCall(arg0, PROP_4B9_GAME_SELECT_CAMERA);
     GAMESELECT_DATA(arg0)->unk1C = NULL;
     arg0->unk58 = 0.1f;
     //I didn't want to mess with the actor data until I saw this happening multiple times
@@ -675,7 +675,7 @@ s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
         }
         else
         {
-            temp_v0 = func_80108528(0x4A8, B_80808578_chgameselect, 0, &arg0);
+            temp_v0 = func_80108528(PROP_4A8_GAME_SELECT_ITEM, B_80808578_chgameselect, 0, &arg0);
             temp_v0->unk79_4 = arg2;
             func_808020CC_chgameselect(temp_v0, func_80803D60_chgameselect(arg2));
         }
@@ -1266,7 +1266,7 @@ void func_80801AC4_chgameselect(Actor *actor)
         if ((unk_0 = func_80103C94(actor)) != NULL) {
             func_800B237C(unk_0, pos, &unk_1);
             event_setVec3(pos);
-            if (event_sendToActorsOfType(0x4AB, EVENT_31_RETURNED, actor->unk79_4)) {
+            if (event_sendToActorsOfType(PROP_4AB_GAME_SELECT_CURSOR, EVENT_31_RETURNED, actor->unk79_4)) {
                 actor->unk64_20 = 1;
             }
         }
@@ -1442,7 +1442,7 @@ void func_8080218C_chgameselect(s32 slot, s32 flag)
         event.half.b = 1;
     else
         event.half.b = 0;
-    event_sendToActorsOfType(0x4A8, EVENT_21_UNKNOWN, event.word);
+    event_sendToActorsOfType(PROP_4A8_GAME_SELECT_ITEM, EVENT_21_UNKNOWN, event.word);
 }
 
 ActorData* chgameselect_entrypoint_3(void)
@@ -2261,7 +2261,7 @@ void func_80803D00_chgameselect(s32 unk_0, s32 unk_1)
 
     packed.half.a = unk_1;
     packed.half.b = unk_0;
-    if (!event_sendToActorsOfType(0x4B9, EVENT_21_UNKNOWN, packed.word)) {
+    if (!event_sendToActorsOfType(PROP_4B9_GAME_SELECT_CAMERA, EVENT_21_UNKNOWN, packed.word)) {
         func_800A5800(unk_0);
         _cadbfunc_entrypoint_0(pos);
         _cadbfunc_entrypoint_2(rot);
@@ -3977,7 +3977,7 @@ void func_80807900_chgameselect(Actor *actor)
         func_800F16AC(rot, actor->rotation, GAMESELECTACTOR_DATA(actor)->unk10,
                       GAMESELECTACTOR_DATA(actor)->unk1C);
         viewport_setPositionAndRotation(pos, rot);
-        event_sendToActorsOfType(0x4AB, EVENT_23_UNKNOWN, 0);
+        event_sendToActorsOfType(PROP_4AB_GAME_SELECT_CURSOR, EVENT_23_UNKNOWN, 0);
     }
 }
 

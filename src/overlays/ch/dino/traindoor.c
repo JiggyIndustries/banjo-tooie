@@ -3,7 +3,7 @@
 void func_80800000_chdinotraindoor(Actor* arg0);
 s32 chdinotraindoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001D0_chdinotraindoor = {172, 1179, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw,
+ActorData D_808001D0_chdinotraindoor = {MARKER_0AC_DOOR, PROP_49B_TDL_TRAIN_DOOR, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chdinotraindoor,
     actor_new, {{-32760, 11266}}, chdinotraindoor_eventHandler, NULL};
 

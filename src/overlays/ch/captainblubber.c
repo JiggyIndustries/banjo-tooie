@@ -54,7 +54,7 @@ CaptainBlubberF32x3 D_80801710_chcaptainblubber = {{0.42f, 0.92f, -1.0f}};
 CaptainBlubberF32x7 D_8080171C_chcaptainblubber = {{0.06f, 0.15f, 0.24f, 0.33f, 0.42f, 0.51f, -1.0f}};
 CaptainBlubberF32x3 D_80801738_chcaptainblubber = {{0.66f, 0.77f, -1.0f}};
 s16 D_80801744_chcaptainblubber[20] = {29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, 25700, 20600, 0};
-ActorData D_8080176C_chcaptainblubber = {300, 660, ASSET_6DB_MODEL_BLUBBER, 1, D_80801650_chcaptainblubber, NULL, func_808001F0_chcaptainblubber,
+ActorData D_8080176C_chcaptainblubber = {MARKER_12C_CAPTAIN_BLUBBER, PROP_294_CAPTAIN_BLUBBER, ASSET_6DB_MODEL_BLUBBER, 1, D_80801650_chcaptainblubber, NULL, func_808001F0_chcaptainblubber,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16, 288}}, func_808014C8_chcaptainblubber,
     NULL, 0, 0, func_808000CC_chcaptainblubber, actor_new, {{-32256, 1154}},
     func_80800580_chcaptainblubber, NULL};
@@ -76,7 +76,7 @@ void func_80800078_chcaptainblubber(Actor* arg0)
     BaddieItem *item;
 
     item = actor_getOrAllocAdditionalMem(arg0, 0, 0x14);
-    _subaddieitem_entrypoint_0(item, 0x4E4, 1000, 3);
+    _subaddieitem_entrypoint_0(item, PROP_4E4_PICKUP_DOUBLOON, 1000, 3);
     _subaddieitem_entrypoint_2(item);
     func_80102424(arg0, 5);
 }
@@ -90,7 +90,7 @@ void func_808000CC_chcaptainblubber(Actor* arg0)
         func_80102424(arg0, 0xB);
         return;
     }
-    prop = _gccubesearch_entrypoint_1(0x299, arg0->position);
+    prop = _gccubesearch_entrypoint_1(PROP_299_POINT_D_UNKNOWN, arg0->position);
     if (prop == NULL) {
         actorMarker_mark_delete(arg0->unk0);
         return;
@@ -303,7 +303,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            spawned = func_80108528(0x1F0, CAPTAINBLUBBER_DATA(arg0)->unk0, arg0->unk54, &arg0);
+            spawned = func_80108528(PROP_1F0_CRATE_1, CAPTAINBLUBBER_DATA(arg0)->unk0, arg0->unk54, &arg0);
             spawned->unk74_7 = 0x33;
             if (func_800DB9B0()) {
                 _chappearfx_entrypoint_1(spawned, 0x20, 0, 1.0f);

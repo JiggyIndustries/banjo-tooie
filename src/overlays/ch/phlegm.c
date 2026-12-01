@@ -24,14 +24,14 @@ void func_80800848_chphlegm(Actor *arg0);
 s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800B40_chphlegm[3] = {{0.0f, 0, 0}, {0.87f, ASSET_1BC_ANIM_MUCOID_SPAWN, 2}, {0.55f, ASSET_1BD_ANIM_MUCOID_WALK, 1}};
-ActorData D_80800B58_chphlegm = {763, 920, 0xFFFF, 1, NULL, func_808000C4_chphlegm, func_80105834, actor_draw,
+ActorData D_80800B58_chphlegm = {MARKER_2FB_TERRY_PHLEGM, PROP_398_TERRY_PHLEGM, 0xFFFF, 1, NULL, func_808000C4_chphlegm, func_80105834, actor_draw,
     0, 0x752F, 0.8f, 0, 0, {{20, 1028}}, NULL, func_80108ED0, 0, 0, func_80800024_chphlegm,
     actor_new, {{-32704, 0}}, func_8080026C_chphlegm, NULL};
-ActorData D_80800BA0_chphlegm = {764, 921, ASSET_6DD_MODEL_MUCOID, 1, D_80800B40_chphlegm, func_808003B4_chphlegm, func_80105834,
+ActorData D_80800BA0_chphlegm = {MARKER_2FC_MUCOID, PROP_399_MUCOID, ASSET_6DD_MODEL_MUCOID, 1, D_80800B40_chphlegm, func_808003B4_chphlegm, func_80105834,
     func_80800704_chphlegm, 0, 0, 0.8f, 0, 0, {{788, 1316}}, NULL, func_80108ED0,
     0, 0, func_80800354_chphlegm, actor_new, {{-32736, 15}}, func_808005E4_chphlegm,
     NULL};
-ActorData D_80800BE8_chphlegm = {778, 928, 0, 1, NULL, func_80800850_chphlegm, func_80105834, func_8010A730, 0, 0,
+ActorData D_80800BE8_chphlegm = {MARKER_30A_TERRY_SPIT_CONTROLLER, PROP_3A0_TERRY_SPIT_CONTROLLER, 0, 1, NULL, func_80800850_chphlegm, func_80105834, func_8010A730, 0, 0,
     0.0f, FLAG_0E5_TDL_TERRY_DEFEATED, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, actor_new,
     {{-32768, 1538}}, func_808009DC_chphlegm, NULL};
 Vec2f D_80800C30_chphlegm[4] = {{0.0f, 0.75f}, {0.3f, 0.5f}, {0.8f, 1.0f}, {1.0f, 0.75f}};
@@ -113,7 +113,7 @@ s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            func_80102FDC(spawn_child_actor(0x399, &arg0), arg0->scale);
+            func_80102FDC(spawn_child_actor(PROP_399_MUCOID, &arg0), arg0->scale);
             break;
 
         case EVENT_40_ACTOR_KILLED:
@@ -172,7 +172,7 @@ void func_808003B4_chphlegm(Actor* arg0)
                 }
                 func_80102BF8(arg0, 0.15f, 120.0f, 360.0f);
                 if (flag_getValue(TDL_TERRYS_NEST_SPECIFIC_FLAG_0_MUCOID_ATTACK_ACTIVE) && timer_reachedZero_dupe(&arg0->unk58)) {
-                    n = _subaddiefind_entrypoint_4(0x399, list, 10);
+                    n = _subaddiefind_entrypoint_4(PROP_399_MUCOID, list, 10);
                     count = n;
                     for (i = 0; i < n; i++) {
                         if (!list[i]->unk64_30) {
@@ -330,7 +330,7 @@ void func_80800A58_chphlegm(Actor* arg0)
     ml_vec3f_copy(target, playerPos);
     ml_vec3f_copy(start, playerPos);
     start[1] += 2500.0f;
-    spawned = func_80108528(0x398, start, 0, &arg0);
+    spawned = func_80108528(PROP_398_TERRY_PHLEGM, start, 0, &arg0);
     func_80102FDC(spawned, rand_fBounded(3.0f, 4.0f));
     ml_getdiff_vec3f(PHLEGM_DATA(spawned)->velocity, target, start);
     ml_vec3f_set_length(PHLEGM_DATA(spawned)->velocity, 3500.0f);

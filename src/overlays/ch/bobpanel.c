@@ -3,7 +3,7 @@
 void func_80800000_chbobpanel(Actor* arg0);
 s32 func_8080004C_chbobpanel(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_808000C0_chbobpanel = {344, 1330, ASSET_8C8_MODEL_BOB_CONTROL, 1, NULL, func_80800000_chbobpanel, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808000C0_chbobpanel = {MARKER_158_GENERIC, PROP_532_BOB_PANEL, ASSET_8C8_MODEL_BOB_CONTROL, 1, NULL, func_80800000_chbobpanel, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 4096}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 1026}}, func_8080004C_chbobpanel, NULL};
 

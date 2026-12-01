@@ -15,7 +15,7 @@ TimetableEntry D_80800730_chtimetable[7] = {
     {0x12A, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY, 0xCFA, FLAG2_6BB_TRAIN_DESTINATION_HFP_ICY, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED},
 };
 f32 D_808007BC_chtimetable[4] = {260.0f, 175.0f, 175.0f, 75.0f};
-ActorData D_808007CC_chtimetable = {344, 898, ASSET_931_MODEL_CHUFFY_SIGN, 1, NULL, func_80800404_chtimetable, NULL, actor_draw,
+ActorData D_808007CC_chtimetable = {MARKER_158_GENERIC, PROP_382_TIMETABLE, ASSET_931_MODEL_CHUFFY_SIGN, 1, NULL, func_80800404_chtimetable, NULL, actor_draw,
     0, 0, 1.5f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800058_chtimetable,
     actor_new, {{-32768, 9298}}, func_808005B8_chtimetable, NULL};
 

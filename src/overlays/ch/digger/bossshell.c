@@ -14,10 +14,10 @@ void func_8080045C_chdiggerbossshell(Actor* arg0);
 void func_8080044C_chdiggerbossshell(Actor* arg0);
 s32 func_808004C8_chdiggerbossshell(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800560_chdiggerbossshell = {445, 1267, ASSET_904_MODEL_HAG_1_SHELL, 1, NULL, func_808000B4_chdiggerbossshell, func_80102EC0, actor_draw,
+ActorData D_80800560_chdiggerbossshell = {MARKER_1BD_HAG_1_SHELL, PROP_4F3_HAG_1_SHELL, ASSET_904_MODEL_HAG_1_SHELL, 1, NULL, func_808000B4_chdiggerbossshell, func_80102EC0, actor_draw,
     0, 0, 8.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800018_chdiggerbossshell,
     actor_new, {{-32640, 0}}, func_80800188_chdiggerbossshell, NULL};
-ActorData D_808005A8_chdiggerbossshell = {684, 1268, 0xFFFF, 1, NULL, func_8080045C_chdiggerbossshell, func_80102EC0, actor_draw,
+ActorData D_808005A8_chdiggerbossshell = {MARKER_2AC_HAG_1_SHELL_PIECE, PROP_4F4_HAG_1_SHELL_PIECE, 0xFFFF, 1, NULL, func_8080045C_chdiggerbossshell, func_80102EC0, actor_draw,
     0, 0, 3.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080044C_chdiggerbossshell,
     actor_new, {{0, 0}}, func_808004C8_chdiggerbossshell, NULL};
 s16 D_808005F0_chdiggerbossshell[8] = {19, 1043, 13, 243, 268, 24, 0, 0};
@@ -129,7 +129,7 @@ Actor* func_80800330_chdiggerbossshell(Actor* arg0)
     pos[1] += 60.0f;
     for (i = 0; i < 4; i++)
     {
-        child = func_80108528(0x4F4, pos, (s32)angle, &arg0);
+        child = func_80108528(PROP_4F4_HAG_1_SHELL_PIECE, pos, (s32)angle, &arg0);
         func_80102FDC(child, arg0->scale);
         func_80103140(child, (u16)(i + 0x905), 0);
         BOSSSHELL_DATA(child)->unkC = BOSSSHELL_DATA(arg0)->unkC;

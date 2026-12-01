@@ -42,11 +42,11 @@ ActorAnimation D_80800FF0_chhoneyb[6] = {
     {6.67f, ASSET_4AD_ANIM_HONEY_B_IDLE, 0},
     {6.67f, ASSET_4AD_ANIM_HONEY_B_IDLE, 0},
 };
-ActorData D_80801020_chhoneyb = {344, 1200, ASSET_918_MODEL_HONEY_B, 1, D_80800FF0_chhoneyb, func_808002AC_chhoneyb, func_80102EC0,
+ActorData D_80801020_chhoneyb = {MARKER_158_GENERIC, PROP_4B0_HONEY_B, ASSET_918_MODEL_HONEY_B, 1, D_80800FF0_chhoneyb, func_808002AC_chhoneyb, func_80102EC0,
     actor_draw, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800240_chhoneyb, NULL, 0,
     0x2C, func_80800194_chhoneyb, actor_new, {{-32768, 9218}}, func_80800968_chhoneyb,
     NULL};
-ActorData D_80801068_chhoneyb = {344, 1208, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, actor_drawWithPreDrawEvent,
+ActorData D_80801068_chhoneyb = {MARKER_158_GENERIC, PROP_4B8_HONEY_B_HONEYCOMB, ASSET_705_MODEL_HONEYCOMB_2, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, actor_drawWithPreDrawEvent,
     0, 0, 1.6f, 0, 0, {{128, 0}}, NULL, NULL, 0, 0, func_80800C34_chhoneyb, actor_new,
     {{-32768, 9346}}, func_80800C78_chhoneyb, NULL};
 f32 D_808010B0_chhoneyb[4] = {450.0f, 250.0f, 200.0f, 200.0f};
@@ -109,11 +109,11 @@ void func_80800194_chhoneyb(Actor* arg0)
 {
     MarkerRecord sp28;
 
-    if (_subaddiemarker_entrypoint_0(arg0, 0x1C1, &sp28, 1) != 0)
+    if (_subaddiemarker_entrypoint_0(arg0, PROP_1C1_SUBGAME_POINT_UNKNOWN, &sp28, 1) != 0)
     {
         ml_vec3f_copy(HONEYB_DATA(arg0)->unk0, sp28.position);
     }
-    _subaddieitem_entrypoint_0(&((HoneybMem*)actor_getAdditionalMem(arg0, 1))->item, 0x4B7, 0x258, 3);
+    _subaddieitem_entrypoint_0(&((HoneybMem*)actor_getAdditionalMem(arg0, 1))->item, PROP_4B7_PICKUP_EMPTY_HONEYCOMB, 0x258, 3);
     func_80800058_chhoneyb(arg0);
     _susubgame_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1), 0);
     _susubgame_entrypoint_12(actor_getAdditionalMem(arg0, 1), D_808010B0_chhoneyb);
@@ -226,7 +226,7 @@ void func_8080062C_chhoneyb(Actor* arg0)
     func_800A1658(activePlayer_getTransformation());
     func_80800058_chhoneyb(arg0);
 
-    event_sendToActorsOfType(0x4B8, EVENT_23_UNKNOWN, func_80800B78_chhoneyb());
+    event_sendToActorsOfType(PROP_4B8_HONEY_B_HONEYCOMB, EVENT_23_UNKNOWN, func_80800B78_chhoneyb());
 }
 
 void func_80800680_chhoneyb(Actor* arg0)

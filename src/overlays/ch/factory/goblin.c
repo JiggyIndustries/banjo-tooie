@@ -30,7 +30,7 @@ ActorAnimation D_80800200_chfactorygoblin[19] = {
     {3.5f, ASSET_34E_ANIM_GI_GOBLIN_IDLE, 1},
     {0.8f, ASSET_349_ANIM_GI_GOBLIN_RUN, 1},
 };
-ActorData D_80800298_chfactorygoblin = {806, 963, ASSET_7FF_MODEL_GOBLIN, 1, D_80800200_chfactorygoblin, _sucoaster_update, func_80105834,
+ActorData D_80800298_chfactorygoblin = {MARKER_326_GI_GOBLIN, PROP_3C3_GI_GOBLIN, ASSET_7FF_MODEL_GOBLIN, 1, D_80800200_chfactorygoblin, _sucoaster_update, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.6f, 0, 0, {{17157, 809}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chfactorygoblin, actor_new,
     {{-31694, 20509}}, chfactorygoblin_eventHandler, D_80124550};

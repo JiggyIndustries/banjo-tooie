@@ -51,10 +51,10 @@ void func_80800EC8_chminisubgame(Actor* arg0);
 Prop* B_80801590_chminisubgame[0x3C];
 MiniSubConfig D_80801400_chminisubgame[3] = {{ASSET_76E_MODEL_MINI_SUB_CHALLENGE_MINE_RED, {200, 300}, {70, 70}, 50}, {ASSET_76F_MODEL_MINI_SUB_CHALLENGE_MINE_GREEN, {200, 300}, {70, 70}, 75}, {ASSET_770_MODEL_MINI_SUB_CHALLENGE_MINE_BLUE, {200,
     300}, {70, 70}, 100}};
-ActorData D_80801424_chminisubgame = {344, 1197, 0, 1, NULL, func_808000C8_chminisubgame, func_80102EC0, func_8010A730,
+ActorData D_80801424_chminisubgame = {MARKER_158_GENERIC, PROP_4AD_MINI_SUB_CHALLENGE_CONTROLLER, 0, 1, NULL, func_808000C8_chminisubgame, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800430_chminisubgame, NULL, 0x324, 0, func_80800018_chminisubgame,
     actor_new, {{-32768, 9218}}, func_80800484_chminisubgame, NULL};
-ActorData D_8080146C_chminisubgame = {455, 1198, ASSET_76E_MODEL_MINI_SUB_CHALLENGE_MINE_RED, 3, NULL, func_80800EC8_chminisubgame, func_80105834, actor_draw,
+ActorData D_8080146C_chminisubgame = {MARKER_1C7_MINI_SUB_CHALLENGE_SHRAPNEL, PROP_4AE_MINI_SUB_CHALLENGE_SHRAPNEL, ASSET_76E_MODEL_MINI_SUB_CHALLENGE_MINE_RED, 3, NULL, func_80800EC8_chminisubgame, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 260}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32736, 0}}, func_80801058_chminisubgame, NULL};
 s16 D_808014B4_chminisubgame[30] = {
@@ -85,7 +85,7 @@ void func_80800018_chminisubgame(Actor* arg0)
     s32 i;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    MINISUBGAME_DATA(arg0)->propCount = _gccubesearch_entrypoint_9(0x1C0, B_80801590_chminisubgame, 0x3C);
+    MINISUBGAME_DATA(arg0)->propCount = _gccubesearch_entrypoint_9(PROP_1C0_SPAWN_POINT, B_80801590_chminisubgame, 0x3C);
     for (i = 0; i < MINISUBGAME_DATA(arg0)->propCount; i++) {
         _gspropctrl_entrypoint_11(B_80801590_chminisubgame[i], mem->position[i]);
     }
@@ -116,7 +116,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                 func_800BF99C(0, 0x5AA, 1);
                 func_80090708(2);
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-                event_sendToActorsOfType(0x4AE, EVENT_3E_ACTOR_TOUCHED, 0);
+                event_sendToActorsOfType(PROP_4AE_MINI_SUB_CHALLENGE_SHRAPNEL, EVENT_3E_ACTOR_TOUCHED, 0);
                 if (game_isReplayMinigame()) {
                     if (sp38 == 1) {
                         textId[0] = 0x104A;
@@ -248,7 +248,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
                 mem->state[index] = 1;
                 MINISUBGAME_DATA(arg0)->count++;
             }
-            sub = func_80108528(0x4AE, position, 0, &arg0);
+            sub = func_80108528(PROP_4AE_MINI_SUB_CHALLENGE_SHRAPNEL, position, 0, &arg0);
             sub->unk3C = arg0->unk0;
             if (index >= 0) {
                 viewport_getPosition_vec3f(target);
@@ -328,7 +328,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
                 return FALSE;
             }
             func_800BF99C(0, 0x5AA, 1);
-            event_sendToActorsOfType(0x4AE, EVENT_3E_ACTOR_TOUCHED, 0);
+            event_sendToActorsOfType(PROP_4AE_MINI_SUB_CHALLENGE_SHRAPNEL, EVENT_3E_ACTOR_TOUCHED, 0);
             _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, 0x22);
             func_80101FDC(arg0, 3);
             break;

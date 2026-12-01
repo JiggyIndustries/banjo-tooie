@@ -7,7 +7,7 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2);
 u8 D_80800470_chjinjovillagecamera1[12] = {0x10, 0x18, 0, 0x16, 0xD, 6, 3, 0xA, 0x13, 0, 0, 0};
 u8 D_8080047C_chjinjovillagecamera1[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 D_80800488_chjinjovillagecamera1[12] = {4, 5, 1, 9, 6, 8, 3, 7, 2, 0, 0, 0};
-ActorData D_80800494_chjinjovillagecamera1 = {344, 1166, 0, 1, NULL, func_808003C0_chjinjovillagecamera1, func_80105834, func_8010A730,
+ActorData D_80800494_chjinjovillagecamera1 = {MARKER_158_GENERIC, PROP_48E_JINJO_VILLAGE_CAMERA_1, 0, 1, NULL, func_808003C0_chjinjovillagecamera1, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 1028}}, NULL, NULL, 0, 0, func_80800310_chjinjovillagecamera1,
     actor_new, {{-32768, 8194}}, func_80800078_chjinjovillagecamera1, NULL};
 
@@ -112,7 +112,7 @@ void func_80800310_chjinjovillagecamera1(Actor* arg0)
         complete = (collected == total);
         if (_glcutDll_entrypoint_19(0x84)) {
             if (!complete || total == 1) {
-                event_sendToActorsOfType(0x48F, EVENT_7E_JINJO_FAMILY_INCOMPLETE, 0);
+                event_sendToActorsOfType(PROP_48F_JINJO_IN_HOME, EVENT_7E_JINJO_FAMILY_INCOMPLETE, 0);
             }
         } else if (complete) {
             func_800FDC28(0x12);

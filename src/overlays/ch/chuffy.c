@@ -139,7 +139,7 @@ ActorAnimation D_808023EC_chchuffy[9] = {
     {14.0f, ASSET_99_ANIM_CHUFFY_DEPART, 74},
     {14.0f, ASSET_9A_ANIM_CHUFFY_ARRIVE, 74},
 };
-ActorData D_80802434_chchuffy = {517, 677, ASSET_6A9_MODEL_CHUFFY, 1, D_808023EC_chchuffy, func_808009CC_chchuffy, func_80105834,
+ActorData D_80802434_chchuffy = {MARKER_205_CHUFFY, PROP_2A5_CHUFFY, ASSET_6A9_MODEL_CHUFFY, 1, D_808023EC_chchuffy, func_808009CC_chchuffy, func_80105834,
     func_808019A4_chchuffy, 0, 0, 0.0f, 0, 0, {{136, 1124}}, func_80801C78_chchuffy,
     func_80108EE8, 0x2AC, 0, func_80801B8C_chchuffy, actor_new, {{-32640, 2}},
     func_80800864_chchuffy, NULL};
@@ -180,14 +180,14 @@ s16 D_80802630_chchuffy[38] = {
 };
 s16 D_8080267C_chchuffy[10] = {0x206, 0x13, 0x4DC, 0x7, 0x16, 0x0, 0x1, 0x1F4, 0x1388, 0x0};
 s16 D_80802690_chchuffy[10] = {19, 1216, 22, 32000, 10, 230, 1, 500, 5000, 0};
-s32 D_808026A4_chchuffy[2] = {1275, -1};
+s32 D_808026A4_chchuffy[2] = {PROP_4FB_CHUFFY_CAB_DOOR_LANDING, -1};
 f32 D_808026AC_chchuffy[3] = {-7.5e+02f, 1e+02f, -858.0f};
 f32 D_808026B8_chchuffy[3] = {-7.5e+02f, 2.2e+02f, -858.0f};
 f32 D_808026C4_chchuffy[3] = {-8.7e+02f, 324.0f, -1035.0f};
 f32 D_808026D0_chchuffy[3] = {-6.5e+02f, 7.7e+02f, -835.0f};
 f32 D_808026DC_chchuffy[3] = {115.0f, 303.0f, -1292.0f};
 f32 D_808026E8_chchuffy[3] = {465.0f, 7.6e+02f, -851.0f};
-ActorData D_808026F4_chchuffy = {731, 790, 0, 1, NULL, func_80802164_chchuffy, func_80105834, func_8010A73C, 0, 0,
+ActorData D_808026F4_chchuffy = {MARKER_2DB_CHUFFY_CAB_DOOR, PROP_316_CHUFFY_CAB_DOOR, 0, 1, NULL, func_80802164_chchuffy, func_80105834, func_8010A73C, 0, 0,
     0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_80801F84_chchuffy, actor_new,
     {{-32768, 2}}, func_80801FA4_chchuffy, NULL};
 
@@ -418,7 +418,7 @@ s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info)
 
     switch (event) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            door = spawn_child_actor(0x316, &actor);
+            door = spawn_child_actor(PROP_316_CHUFFY_CAB_DOOR, &actor);
             actor->unk3C = door->unk0;
             door->unk3C = actor->unk0;
             break;

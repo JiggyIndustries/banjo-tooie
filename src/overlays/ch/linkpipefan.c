@@ -21,7 +21,7 @@ s16 D_80800994_chlinkpipefan[6] = {19, 1224, 22, 28000, 27, 0};
 s16 D_808009A0_chlinkpipefan[6] = {19, 1323, 22, 20000, 27, 0};
 s16 D_808009AC_chlinkpipefan[6] = {19, 1184, 22, 28000, 27, 0};
 s16 D_808009B8_chlinkpipefan[8] = {19, 1350, 10, 128, 22, 28000, 27, 0};
-ActorData D_808009C8_chlinkpipefan = {307, 668, ASSET_6F1_MODEL_WATER_SUPPLY_PIPE_FAN, 2, NULL, func_80800080_chlinkpipefan, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808009C8_chlinkpipefan = {MARKER_133_LINK_PIPE_FAN, PROP_29C_LINK_PIPE_FAN, ASSET_6F1_MODEL_WATER_SUPPLY_PIPE_FAN, 2, NULL, func_80800080_chlinkpipefan, func_80105834, actor_drawWithPreDrawEvent,
     0x1770, 0, 0.0f, 0, 0, {{130, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chlinkpipefan,
     actor_new, {{-32768, 1024}}, func_80800638_chlinkpipefan, NULL};
 
@@ -153,7 +153,7 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_3F_ACTOR_HIT:
-            if (actorList_getFromMarker(*(Unk80132ED0**)&arg2)->unk6C_9 == 0x15C) {
+            if (actorList_getFromMarker(*(Unk80132ED0**)&arg2)->unk6C_9 == PROP_15C_ICE_EGG) {
                 func_808003B4_chlinkpipefan(this, 4);
             } else if (this->unk0->unk18_17 == 1 && this->unk70_10 != 4) {
                 func_808003B4_chlinkpipefan(this, 3);

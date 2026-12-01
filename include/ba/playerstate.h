@@ -14,7 +14,7 @@ struct player_state_s;
 
 typedef struct ba_unknown_c_s {
     Unk80132ED0* unk0;
-	s32 unk4;
+	PropId unk4;
     s32 unk8;
 	s32 unkC[3];
 	s32 unk18;

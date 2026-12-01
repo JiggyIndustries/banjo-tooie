@@ -28,7 +28,7 @@ extern void bitfield_setBit(BitFieldBuffer *, s32, s32);
 extern void bitfield_setAll(BitFieldBuffer *, s32);
 
 int func_800CE1A8(s32 *actor_pos, s32 *prop_pos, s32 radius);
-int func_800CE21C(s32 marker_id);
+int func_800CE21C(MarkerId marker_id);
 
 BitFieldBuffer D_8012B020;
 u8 D_8012B028[0x8];
@@ -108,7 +108,7 @@ int func_800CE1A8(s32 *actor_pos, s32 *prop_pos, s32 radius)
 }
 
 // Maps a marker id to a trigger type, -1 if none.
-int func_800CE21C(s32 marker_id)
+int func_800CE21C(MarkerId marker_id)
 {
     s32 i;
     for (i = 0; i < 7; i++) {

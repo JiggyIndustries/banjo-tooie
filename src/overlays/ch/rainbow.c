@@ -125,7 +125,7 @@ void func_80800270_chrainbow(Actor* this, s32 state)
             break;
 
         case 3:
-            event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 0xC);
+            event_sendToActorsOfType(PROP_2B0_MUMBO_PAD, EVENT_BB_MUMBO_MAGIC_DONE, 0xC);
             _capod_entrypoint_13(this->unk0, this->unk0, 9, 0x810);
             this->unk58 = 0.0f;
             break;
@@ -305,7 +305,7 @@ void func_80800CD4_chrainbow(Actor* this)
     s32 found;
     s32 i;
 
-    i = _subaddiefind_entrypoint_4(0x480, actors, 3) - 1;
+    i = _subaddiefind_entrypoint_4(PROP_480_CCL_BEANSTALK, actors, 3) - 1;
     found = FALSE;
     for (; i >= 0; i--) {
         if (event_sendToActorByMarker(actors[i]->unk0, EVENT_4B_MUMBO_MAGIC, 0)) {
@@ -352,7 +352,7 @@ s32 func_80800D88_chrainbow(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_95_ACTOR_SPAWNED:
-            actor = _subaddiefind_entrypoint_2(0x2B0, NULL);
+            actor = _subaddiefind_entrypoint_2(PROP_2B0_MUMBO_PAD, NULL);
             if (actor != NULL) {
                 this->unk3C = actor->unk0;
             }
@@ -370,7 +370,7 @@ void func_80800EB4_chrainbow(Actor* this, GraphicsBuffers* arg1)
     }
 }
 
-ActorData D_80801010_chrainbow = {357, 1038, ASSET_8CE_MODEL_RAINBOW_BRIDGE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
+ActorData D_80801010_chrainbow = {MARKER_165_RAINBOW, PROP_40E_RAINBOW, ASSET_8CE_MODEL_RAINBOW_BRIDGE, 1, NULL, func_8080003C_chrainbow, func_80105834, func_80800EB4_chrainbow,
     0, 0x4E20, 0.0f, 0, 0, {{2, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chrainbow,
     actor_new, {{-32768, 1026}}, func_80800D88_chrainbow, NULL};
 

@@ -23,7 +23,7 @@ s32 func_80800000_chminelight(Actor* this, s32 msg, s32 arg2);
 s16 D_80800660_chminelight[10] = {19, 1276, 13, 243, 268, 22, 12000, 2, 0, 0};
 s16 D_80800674_chminelight[10] = {19, 1276, 13, 243, 268, 22, 6000, 2, 0, 0};
 s32 D_80800688_chminelight[9] = {3, 4, 5, 6, 7, 8, 9, 10, 11};
-ActorData D_808006AC_chminelight = {712, 771, 0, 4, NULL, func_8080011C_chminelight, func_80105834, func_8010A730, 0,
+ActorData D_808006AC_chminelight = {MARKER_2C8_GGM_MINE_LIGHT, PROP_303_GGM_MINE_LIGHT, 0, 4, NULL, func_8080011C_chminelight, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808004CC_chminelight, NULL, 0x1B, 0, func_808004D4_chminelight,
     actor_new, {{-32768, 2}}, func_80800000_chminelight, NULL};
 

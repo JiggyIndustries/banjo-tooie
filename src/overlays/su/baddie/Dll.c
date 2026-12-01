@@ -106,7 +106,7 @@ void subaddieDll_entrypoint_9(Unk80132ED0* marker, s32 flag)
     subaddieDll_entrypoint_8(marker);
 }
 
-void subaddieDll_entrypoint_10(s32 propId, s16 bounds[4])
+void subaddieDll_entrypoint_10(PropId propId, s16 bounds[4])
 {
     s32 ids[2];
     s32 i;

@@ -6,11 +6,11 @@ s32 func_808000B8_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2);
 void func_808000EC_chminegrill2switches(Actor* arg0);
 s32 func_80800110_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800150_chminegrill2switches = {835, 1181, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_80800150_chminegrill2switches = {MARKER_343_SWITCH, PROP_49D_MINE_GRILL_BANJO_SWITCH, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
     0, func_80800094_chminegrill2switches, actor_new, {{-32760, 11266}}, func_808000B8_chminegrill2switches,
     NULL};
-ActorData D_80800198_chminegrill2switches = {835, 1182, ASSET_7B9_MODEL_KAZOOIE_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_80800198_chminegrill2switches = {MARKER_343_SWITCH, PROP_49E_MINE_GRILL_KAZOOIE_SWITCH, ASSET_7B9_MODEL_KAZOOIE_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
     0, func_808000EC_chminegrill2switches, actor_new, {{-32760, 11266}}, func_80800110_chminegrill2switches,
     NULL};
@@ -25,7 +25,7 @@ s32 func_80800030_chminegrill2switches(Actor* arg0, s32 msg, s32 arg2, s32 onMsg
 {
     switch (msg) {
         case EVENT_07_ACTIVATE:
-            event_sendToActorsOfType(0x4C2, onMsg, 0);
+            event_sendToActorsOfType(PROP_4C2_MINE_GRILL_DOOR, onMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);

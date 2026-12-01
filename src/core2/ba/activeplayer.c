@@ -240,13 +240,13 @@ void func_800900A8(void)
     func_800F6018(character_getActiveIndex());
 }
 
-void func_800900D0(s32 arg0)
+void func_800900D0(PropId arg0)
 {
     func_800F63B4(character_getActiveIndex(),arg0);
 }
 
 // func_800900FC
-void activePlayer_getInventByProp(s32 arg0)
+void activePlayer_getInventByProp(PropId arg0)
 {
     character_getInventByProp(character_getActiveIndex(),arg0);
 }
@@ -307,7 +307,7 @@ void func_800902BC(void)
     func_800F70EC(character_getActiveIndex());
 }
 
-s32 func_800902E4(f32* arg0, f32 arg1, s32 arg2, Actor** arg3)
+s32 func_800902E4(f32* arg0, f32 arg1, PropId arg2, Actor** arg3)
 {
     return func_800F7200(character_getActiveIndex(), arg0, arg1, arg2, arg3);
 }

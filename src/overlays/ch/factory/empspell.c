@@ -110,7 +110,7 @@ void chfactoryempspell_update(Actor *actor)
                 _capod_entrypoint_13(actor->unk0, 0, 0xA, 0x810);
                 actor->unk64_20 = 0;
                 flag_setValueTrue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE);
-                event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 0xB);
+                event_sendToActorsOfType(PROP_2B0_MUMBO_PAD, EVENT_BB_MUMBO_MAGIC_DONE, 0xB);
                 func_80101FDC(actor, 3);
                 flag_setValueTrue(FLAG_57F_MUMBO_MAGIC_EMP_WALL_CRUSHERS);
             }
@@ -144,8 +144,8 @@ void chfactoryempspell_update(Actor *actor)
             Actor *crusher_a;
             Actor *crusher_b;
             MumboFx *fx;
-            crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
-            crusher_b = _subaddiefind_entrypoint_3(0x3BA, &count);
+            crusher_a = _subaddiefind_entrypoint_2(PROP_3BA_GI_WALL_CRUSHER, &count);
+            crusher_b = _subaddiefind_entrypoint_3(PROP_3BA_GI_WALL_CRUSHER, &count);
             fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
             func_80801C00_chfactoryempspell(actor, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
@@ -179,8 +179,8 @@ void chfactoryempspell_update(Actor *actor)
             Actor *crusher_b;
             MumboFx *fx;
             f32 level;
-            crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
-            crusher_b = _subaddiefind_entrypoint_3(0x3BA, &count);
+            crusher_a = _subaddiefind_entrypoint_2(PROP_3BA_GI_WALL_CRUSHER, &count);
+            crusher_b = _subaddiefind_entrypoint_3(PROP_3BA_GI_WALL_CRUSHER, &count);
             fx = actor_getAdditionalMem(actor, 0);
             level = 1.0f - _sumumbofx_entrypoint_26(fx);
             FACTORYCRUSHER_DATA(crusher_a)->unk1C = level;
@@ -203,7 +203,7 @@ void chfactoryempspell_update(Actor *actor)
             s32 count;
             Actor *crusher_a;
             MumboFx *fx;
-            crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
+            crusher_a = _subaddiefind_entrypoint_2(PROP_3BA_GI_WALL_CRUSHER, &count);
             fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
             func_808012C0_chfactoryempspell(0.07f, 0.05f);
@@ -218,7 +218,7 @@ void chfactoryempspell_update(Actor *actor)
             s32 count;
             Actor *crusher_a;
             MumboFx *fx;
-            crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
+            crusher_a = _subaddiefind_entrypoint_2(PROP_3BA_GI_WALL_CRUSHER, &count);
             fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
             func_808012C0_chfactoryempspell(0.07f, 0.05f);
@@ -236,7 +236,7 @@ void chfactoryempspell_update(Actor *actor)
             s32 count;
             Actor *crusher_a;
             MumboFx *fx;
-            crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
+            crusher_a = _subaddiefind_entrypoint_2(PROP_3BA_GI_WALL_CRUSHER, &count);
             fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
             func_80801C00_chfactoryempspell(actor, FACTORYCRUSHER_DATA(crusher_a)->unk1C);
@@ -256,8 +256,8 @@ void chfactoryempspell_update(Actor *actor)
             s32 count;
             Actor *crusher_a;
             Actor *crusher_b;
-            crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
-            crusher_b = _subaddiefind_entrypoint_3(0x3BA, &count);
+            crusher_a = _subaddiefind_entrypoint_2(PROP_3BA_GI_WALL_CRUSHER, &count);
+            crusher_b = _subaddiefind_entrypoint_3(PROP_3BA_GI_WALL_CRUSHER, &count);
             _sumumbofx_entrypoint_1(actor, 0);
             func_80101FDC(crusher_a, 1);
             func_80101FDC(crusher_b, 1);
@@ -304,8 +304,8 @@ s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg)
 
             flag_setValue(FLAG3_9DE_MUMBO_SPELL_CAST, flag_getValue(FLAG3_A06_MUMBO_MAGIC_EMP_ELECTROMAGNET_ACTIVE) || flag_getValue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE));
             if (flag_getValue(FLAG3_A05_MUMBO_MAGIC_EMP_WALL_CRUSHERS_ACTIVE)) {
-                crusher_a = _subaddiefind_entrypoint_2(0x3BA, &i);
-                crusher_b = _subaddiefind_entrypoint_3(0x3BA, &i);
+                crusher_a = _subaddiefind_entrypoint_2(PROP_3BA_GI_WALL_CRUSHER, &i);
+                crusher_b = _subaddiefind_entrypoint_3(PROP_3BA_GI_WALL_CRUSHER, &i);
                 func_80801F30_chfactoryempspell(actor);
                 func_80101FDC(actor, 9);
                 func_80101FDC(crusher_a, 5);
@@ -515,7 +515,7 @@ f32 D_808023E4_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 4.7e+03f};
 s32 D_808023F0_chfactoryempspell[3] = {0xC8, 0xC8, 0xFF};
 s32 D_808023FC_chfactoryempspell[3] = {0x3C, 0x3C, 0x3C};
 s16 D_80802408_chfactoryempspell[6] = {19, 1216, 2, 22, 23000, 0};
-ActorData D_80802414_chfactoryempspell = {344, 1006, ASSET_88A_MODEL_GI_WALL_CRUSHER_BELT, 1, NULL, chfactoryempspell_update, func_80105834, func_80800C7C_chfactoryempspell,
+ActorData D_80802414_chfactoryempspell = {MARKER_158_GENERIC, PROP_3EE_GI_EMP_SPELL, ASSET_88A_MODEL_GI_WALL_CRUSHER_BELT, 1, NULL, chfactoryempspell_update, func_80105834, func_80800C7C_chfactoryempspell,
     0x1F40, 0, 0.0f, 0, 0, {{2050, 1024}}, func_80801FE0_chfactoryempspell, NULL,
     0, 0x70, NULL, actor_new, {{-32768, 1026}}, chfactoryempspell_eventHandler,
     NULL};

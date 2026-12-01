@@ -42,11 +42,11 @@ ActorAnimation D_80801130_chkingjinjo[12] = {
     {12.29f, ASSET_3A9_ANIM_KING_JINGALING_IDLE, 1},
 };
 ActorAnimation D_80801190_chkingjinjo[3] = {{0.0f, 0, 0}, {12.29f, ASSET_3AA_ANIM_JINGALING_COUCH_IDLE, 1}, {0.0f, 0, 0}};
-ActorData D_808011A8_chkingjinjo = {59, 1080, ASSET_896_MODEL_KING_JINGALING, 3, D_80801130_chkingjinjo, func_80800194_chkingjinjo, func_80105834,
+ActorData D_808011A8_chkingjinjo = {MARKER_03B_KING_JINGALING, PROP_438_KING_JINGALING, ASSET_896_MODEL_KING_JINGALING, 3, D_80801130_chkingjinjo, func_80800194_chkingjinjo, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 2.0f, 0, 0, {{901, 1312}}, func_808009D0_chkingjinjo, func_80108ED0,
     0x10, 0, func_80800018_chkingjinjo, actor_new, {{-32768, 1026}}, func_80800634_chkingjinjo,
     NULL};
-ActorData D_808011F0_chkingjinjo = {344, 327, ASSET_898_MODEL_JINGALING_COUCH, 1, D_80801190_chkingjinjo, func_80800E58_chkingjinjo, func_80105834,
+ActorData D_808011F0_chkingjinjo = {MARKER_158_GENERIC, PROP_147_JINGALING_COUCH, ASSET_898_MODEL_JINGALING_COUCH, 1, D_80801190_chkingjinjo, func_80800E58_chkingjinjo, func_80105834,
     func_80800F74_chkingjinjo, 0, 0, 0.0f, 0, 0, {{128, 1284}}, NULL, NULL, 0, 0,
     func_80800D80_chkingjinjo, actor_new, {{-32768, 9218}}, func_80800F60_chkingjinjo,
     NULL};
@@ -82,7 +82,7 @@ void func_80800018_chkingjinjo(Actor* arg0)
         func_80102424(arg0, 0xB);
         arg0->unk74_20 = FALSE;
     } else if (flag_getValue(FLAG_360_JINGALING_LIFE_SAPPED)) {
-        _subaddiemarker_entrypoint_1(arg0, 0x154, 0x32, &record, 1);
+        _subaddiemarker_entrypoint_1(arg0, PROP_154_POINT_A_UNKNOWN, 0x32, &record, 1);
         ml_vec3f_copy(arg0->position, record.position);
         arg0->rotation[1] = rand_fBounded(0.0f, 360.0f);
         _subaddieDll_entrypoint_1(arg0);
@@ -217,7 +217,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
-            other = _subaddiefind_entrypoint_2(0x147, NULL);
+            other = _subaddiefind_entrypoint_2(PROP_147_JINGALING_COUCH, NULL);
             if (other != NULL) {
                 arg0->unk3C = other->unk0;
             } else {
@@ -229,7 +229,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             } else {
                 if (!flag_getValue(FLAG_1A5_DIALOG_JV_KING_JINGALING) && !flag_getValue(FLAG_03B_KING_JINGALING_REVIVED) && !_glcutDll_entrypoint_20()) {
                     player = character_getActiveIndex();
-                    _subaddiemarker_entrypoint_1(arg0, 0x154, 0x33, &record, 1);
+                    _subaddiemarker_entrypoint_1(arg0, PROP_154_POINT_A_UNKNOWN, 0x33, &record, 1);
                     func_800F497C(player);
                     func_800F49A8(player, 1);
                     func_800F49D4(player, actor_sendGotoDone, arg0->unk0);
@@ -241,7 +241,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
             }
             if (arg0->unk70_10 == 2) {
                 player2 = character_getActiveIndex();
-                _subaddiemarker_entrypoint_1(arg0, 0x154, 0x34, &record2, 1);
+                _subaddiemarker_entrypoint_1(arg0, PROP_154_POINT_A_UNKNOWN, 0x34, &record2, 1);
                 func_800F497C(player2);
                 func_800F49A8(player2, 1);
                 func_800F49D4(player2, actor_sendGotoDone, arg0->unk0);

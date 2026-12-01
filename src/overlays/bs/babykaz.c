@@ -660,7 +660,7 @@ void func_80801384_bsbabykaz(PlayerState* self)
             if (done) {
                 player_getCoords_Dupe(self, position);
                 if (D_8012762C == LEVEL_18_CLOUD_CUCKOOLAND) {
-                    result = event_sendToActorsOfType(0x418, EVENT_39_CLOCKWORK_EXPLODED, 0);
+                    result = event_sendToActorsOfType(PROP_418_CCL_SUPERSTASH_SWITCH, EVENT_39_CLOCKWORK_EXPLODED, 0);
                 } else {
                     result = 0;
                 }

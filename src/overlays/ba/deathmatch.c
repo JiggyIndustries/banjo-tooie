@@ -159,7 +159,7 @@ void badeathmatch_entrypoint_8(PlayerState* self, f32 arg1)
     _batimer_set(self, 0xD, arg1);
     if (self->deathmatch->unk21 == 0)
     {
-        event_sendToActorsOfType(0x1CD, EVENT_76_GOLDEN_EGG_TIMER_ENDED, 0);
+        event_sendToActorsOfType(PROP_1CD_NEST_GOLDEN_EGGS, EVENT_76_GOLDEN_EGG_TIMER_ENDED, 0);
     }
 }
 

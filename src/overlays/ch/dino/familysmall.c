@@ -57,7 +57,7 @@ s16 D_80800EE8_chdinofamilysmall[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 6
 s16 D_80800EFC_chdinofamilysmall[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 f32 D_80800F10_chdinofamilysmall[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800F20_chdinofamilysmall = {
-    298, 658, ASSET_89A_MODEL_SCRIT, 2, D_80800E90_chdinofamilysmall, func_80800090_chdinofamilysmall,
+    MARKER_12A_SCRIT, PROP_292_SCRIT, ASSET_89A_MODEL_SCRIT, 2, D_80800E90_chdinofamilysmall, func_80800090_chdinofamilysmall,
     func_80105834, func_80800C10_chdinofamilysmall, 0x1388, 0, 2.0f, 0, 0, {{128, 256}}, NULL, NULL,
     0, 0, func_80800000_chdinofamilysmall, actor_new, {{-0x8000, 21510}},
     func_80800AF4_chdinofamilysmall, NULL
@@ -276,7 +276,7 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, s32 arg)
     switch (msg) {
         case EVENT_0B_CAMERA_PATH_ENDED:
             _capod_entrypoint_14();
-            event_sendToActorsOfType(0x290, EVENT_33_STYRACOSAURUS_KID_HELPED, 1);
+            event_sendToActorsOfType(PROP_290_SCROTTY, EVENT_33_STYRACOSAURUS_KID_HELPED, 1);
             return 4;
         case EVENT_4B_MUMBO_MAGIC:
             func_80101FDC(actor, 2);

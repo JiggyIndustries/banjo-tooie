@@ -55,7 +55,7 @@ ActorAnimation D_808011E0_chamazongoldhordeofficial[12] = {
     {6.1f, ASSET_3E3_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
     {6.1f, ASSET_3E3_ANIM_CHIEF_BLOATAZIN_IDLE, 1},
 };
-ActorData D_80801240_chamazongoldhordeofficial = {350, 277, ASSET_66B_MODEL_CHIEF_BLOATAZIN, 2, D_808011E0_chamazongoldhordeofficial, func_80800150_chamazongoldhordeofficial,
+ActorData D_80801240_chamazongoldhordeofficial = {MARKER_15E_CHIEF_BLOATAZIN, PROP_115_CHIEF_BLOATAZIN, ASSET_66B_MODEL_CHIEF_BLOATAZIN, 2, D_808011E0_chamazongoldhordeofficial, func_80800150_chamazongoldhordeofficial,
     func_80105834, actor_draw, 0, 0, 2.0f, 0, 0, {{0, 352}}, func_80800630_chamazongoldhordeofficial,
     NULL, 0x84, 0, func_8080000C_chamazongoldhordeofficial, actor_new, {{-32768,
     130}}, func_808006F8_chamazongoldhordeofficial, NULL};
@@ -85,10 +85,10 @@ void func_8080000C_chamazongoldhordeofficial(Actor* arg0)
 
     mem = actor_getAdditionalMem(arg0, 0);
     func_8010A3E8(arg0, 0.65f);
-    _subaddieDll_entrypoint_10(0x125, mem->bounds);
+    _subaddieDll_entrypoint_10(PROP_125_CHIEF_BLOATAZIN_WANDER_BOX_CORNER, mem->bounds);
     mem->target[0] = -999;
     mem->unk6A = 1;
-    mem->count = _gccubesearch_entrypoint_9(0x122, props, 15);
+    mem->count = _gccubesearch_entrypoint_9(PROP_122_MT_POINT_UNKNOWN, props, 15);
     for (i = 0; i < mem->count; i++)
     {
         mem->x[i] = props[i]->position[0];
@@ -97,7 +97,7 @@ void func_8080000C_chamazongoldhordeofficial(Actor* arg0)
         mem->unk58[i] = props[i]->FlagOrRotation / 2;
     }
     func_80800DB4_chamazongoldhordeofficial(arg0, -1);
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x127, arg0->position), GOLDHORDEOFFICIAL_DATA(arg0)->unk0);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(PROP_127_MT_HOME_POINT, arg0->position), GOLDHORDEOFFICIAL_DATA(arg0)->unk0);
     _susubgame_entrypoint_0(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 0);
     _susubgame_entrypoint_12(&GOLDHORDEOFFICIAL_MEM(arg0)->game, D_808011C0_chamazongoldhordeofficial);
 }
@@ -194,8 +194,8 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
     case 11:
         func_8010CEAC(arg0);
         func_80800E94_chamazongoldhordeofficial(arg0);
-        func_800902E4(arg0->position, 500.0f, 0x1D9, &arg0);
-        if (activePlayer_getHeldProp() == 0x1D9 && func_80090818())
+        func_800902E4(arg0->position, 500.0f, PROP_1D9_PICKUP_GOLD_RELIC, &arg0);
+        if (activePlayer_getHeldProp() == PROP_1D9_PICKUP_GOLD_RELIC && func_80090818())
         {
             ml_vec3f_getVecFromYaw(pos2, func_8010CD28(arg0), 200.0f);
             ml_vec3f_add(pos2, arg0->position);
@@ -338,7 +338,7 @@ void func_80800A84_chamazongoldhordeofficial(Actor* arg0)
 
 int func_80800C18_chamazongoldhordeofficial(void)
 {
-    return character_getInventByProp(character_getActiveIndex(), 0x1D9) || activePlayer_getHeldProp() == 0x1D9;
+    return character_getInventByProp(character_getActiveIndex(), PROP_1D9_PICKUP_GOLD_RELIC) || activePlayer_getHeldProp() == PROP_1D9_PICKUP_GOLD_RELIC;
 }
 
 s32 func_80800C60_chamazongoldhordeofficial(Actor* arg0)
@@ -455,6 +455,6 @@ void func_80801060_chamazongoldhordeofficial(Actor* arg0)
 
     ml_vec3f_getVecFromYaw(pos, arg0->rotation[1], 200.0f);
     ml_vec3f_add(pos, arg0->position);
-    other = func_80108528(0x1D9, pos, 0, &arg0);
+    other = func_80108528(PROP_1D9_PICKUP_GOLD_RELIC, pos, 0, &arg0);
     other->rotation[1] = mlDiffDegF(arg0->rotation[1], 180.0f);
 }

@@ -2,7 +2,7 @@
 #include "gc/cubeDll.h"
 #include "gs/propprop.h"
 
-Prop* gspropmarker_entrypoint_0(Cube *arg0, s32 arg1)
+Prop* gspropmarker_entrypoint_0(Cube *arg0, PropId arg1)
 {
     Prop* var_v1;
     Prop* temp_v0;
@@ -61,7 +61,7 @@ s32 gspropmarker_entrypoint_1(Cube *arg0, s32 *arg1, Prop **arg2, s32 arg3)
     return var_t0;
 }
 
-s32 gspropmarker_entrypoint_2(Cube *arg0, s32 arg1, f32 arg2[][3], s32 arg3)
+s32 gspropmarker_entrypoint_2(Cube *arg0, PropId arg1, f32 arg2[][3], s32 arg3)
 {
     s32 var_t0;
     Prop* currentProp;

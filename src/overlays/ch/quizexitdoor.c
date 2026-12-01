@@ -4,7 +4,7 @@ void func_80800000_chquizexitdoor(Actor* arg0);
 void func_80800124_chquizexitdoor(Actor *arg0);
 s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800190_chquizexitdoor = {344, 1229, ASSET_94E_MODEL_CK_TOWER_OF_TRAGEDY_EXIT_DOOR, 1, NULL, func_80800000_chquizexitdoor, func_80105834, actor_draw,
+ActorData D_80800190_chquizexitdoor = {MARKER_158_GENERIC, PROP_4CD_QUIZ_EXIT_DOOR, ASSET_94E_MODEL_CK_TOWER_OF_TRAGEDY_EXIT_DOOR, 1, NULL, func_80800000_chquizexitdoor, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_440_CK_TOWER_OF_TRAGEDY_EXIT_DOOR_OPEN, 0, {{0, 0}}, func_80800124_chquizexitdoor, NULL, 0, 0, NULL,
     actor_new, {{-32768, 1026}}, func_8080012C_chquizexitdoor, NULL};
 

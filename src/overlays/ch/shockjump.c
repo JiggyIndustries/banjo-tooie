@@ -5,10 +5,10 @@ void func_80800228_chshockjump(Actor* arg0);
 s32 func_80800018_chshockjump(Actor *arg0, s32 arg1, s32 arg2);
 s32 func_808000AC_chshockjump(Actor *arg0, s32 arg1, s32 arg2);
 
-ActorData D_808002B0_chshockjump = {212, 528, ASSET_635_MODEL_SHOCK_SPRING_PAD, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
+ActorData D_808002B0_chshockjump = {MARKER_0D4_SHOCK_SPRING_PAD, PROP_210_SHOCK_SPRING_PAD, ASSET_635_MODEL_SHOCK_SPRING_PAD, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
     0, 0, 0.0f, 0, 0, {{16512, 6144}}, NULL, func_80108ED0, 0, 0, func_80800228_chshockjump,
     actor_new, {{-32760, 11282}}, func_80800018_chshockjump, NULL};
-ActorData D_808002F8_chshockjump = {69, 564, ASSET_636_MODEL_FLIGHT_PAD, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
+ActorData D_808002F8_chshockjump = {MARKER_045_FLIGHT_PAD, PROP_234_FLIGHT_PAD, ASSET_636_MODEL_FLIGHT_PAD, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
     0, 0, 0.0f, 0, 0, {{16512, 6144}}, NULL, func_80108ED0, 0, 0, func_80800228_chshockjump,
     actor_new, {{-32760, 11282}}, func_808000AC_chshockjump, NULL};
 s16 D_80800340_chshockjump[16] = {19, 1165, 13, 217, 243, 24, 1, 5000, 12000, 0, 0, 0, 0, 0, 0, 0};

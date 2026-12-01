@@ -5,7 +5,7 @@ extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
 void func_8080000C_changlerbossdoor(Actor* arg0);
 
-ActorData D_80800110_changlerbossdoor = {172, 1132, ASSET_944_MODEL_JRL_LORD_WOO_FAK_FAK_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800110_changlerbossdoor = {MARKER_0AC_DOOR, PROP_46C_LORD_WOO_FAK_FAK_DOOR, ASSET_944_MODEL_JRL_LORD_WOO_FAK_FAK_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, FLAG_377_JRL_LORD_WOO_FAK_FAK_DEFEATED, 0, {{0, 1040}}, NULL, NULL, 0, 0, func_8080000C_changlerbossdoor,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 

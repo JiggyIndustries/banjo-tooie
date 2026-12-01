@@ -40,17 +40,17 @@ ActorAnimation D_80800E78_chfriesstand[7] = {
 };
 ActorAnimation D_80800EB0_chfriesstand[3] = {{0.0f, 0, 0}, {2.25f, ASSET_DB_ANIM_FRIES_SERVE, 68}, {2.25f, ASSET_DB_ANIM_FRIES_SERVE, 2}};
 ActorData D_80800EC8_chfriesstand = {
-    441, 813, ASSET_6AD_MODEL_SALTY_JOE, 1, D_80800E78_chfriesstand, func_808000C4_chfriesstand, func_80105834,
+    MARKER_1B9_SALTY_JOE, PROP_32D_SALTY_JOE, ASSET_6AD_MODEL_SALTY_JOE, 1, D_80800E78_chfriesstand, func_808000C4_chfriesstand, func_80105834,
     actor_draw, 0x7D0, 0, 0.0f, 0, 0, {{16384, 352}}, func_80800398_chfriesstand, NULL, 0, 0,
     func_80800030_chfriesstand, actor_new, {{-0x8000, 25618}}, func_808003B8_chfriesstand, NULL
 };
-ActorData D_80800F10_chfriesstand = {442, 814, ASSET_6B0_MODEL_FRIES_1, 1, D_80800EB0_chfriesstand, func_80102EC0, func_80105834, actor_draw,
+ActorData D_80800F10_chfriesstand = {MARKER_1BA_FRIES, PROP_32E_FRIES, ASSET_6B0_MODEL_FRIES_1, 1, D_80800EB0_chfriesstand, func_80102EC0, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800C34_chfriesstand, actor_new,
     {{-32752, 10258}}, NULL, NULL};
-ActorData D_80800F58_chfriesstand = {172, 817, ASSET_775_MODEL_JOES_FRIES_TOP, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800F58_chfriesstand = {MARKER_0AC_DOOR, PROP_331_JOES_FRIES_TOP, ASSET_775_MODEL_JOES_FRIES_TOP, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_80800C3C_chfriesstand,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800FA0_chfriesstand = {835, 818, ASSET_93D_MODEL_WW_FRIES_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800FA0_chfriesstand = {MARKER_343_SWITCH, PROP_332_JOES_FRIES_SWITCH, ASSET_93D_MODEL_WW_FRIES_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800CF0_chfriesstand,
     actor_new, {{-32768, 11282}}, func_80800D1C_chfriesstand, NULL};
 s16 D_80800FE8_chfriesstand[4] = {19, 1023, 0, 0};
@@ -92,7 +92,7 @@ void func_80800030_chfriesstand(Actor* arg0)
         arg0->unk64_16 = flag_getValue(FLAG_0A0_WW_FRIES_STAND_OPEN);
     }
     func_80103110(arg0, arg0->unk64_16);
-    other = _subaddiefind_entrypoint_2(0x331, 0);
+    other = _subaddiefind_entrypoint_2(PROP_331_JOES_FRIES_TOP, 0);
     if (other) {
         ml_vec3f_copy(FRIES_DATA(arg0)->unk0, other->position);
         FRIES_DATA(arg0)->unk0[1] = arg0->position[1];
@@ -360,7 +360,7 @@ void func_80800BB0_chfriesstand(Actor* arg0)
     Actor* other;
     s32 color[3];
 
-    other = spawn_child_actor(0x32E, &arg0);
+    other = spawn_child_actor(PROP_32E_FRIES, &arg0);
     func_80102FDC(other, arg0->scale);
     _subaddiefade_entrypoint_9(arg0, color);
     _subaddiefade_entrypoint_11(other, color);
@@ -401,8 +401,8 @@ s32 func_80800D1C_chfriesstand(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_07_ACTIVATE:
-            event_sendToActorsOfType(0x331, EVENT_07_ACTIVATE, 0);
-            event_sendToActorsOfType(0x32D, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_331_JOES_FRIES_TOP, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_32D_SALTY_JOE, EVENT_0A_TRIGGER, 0);
             break;
 
         default:

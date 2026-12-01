@@ -4,7 +4,7 @@ void func_80800068_chjiggypost(Actor* arg0);
 void func_8080000C_chjiggypost(Actor *arg0);
 s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800380_chjiggypost = {344, 1199, ASSET_977_MODEL_JIGGY_COST_SIGN, 1, NULL, func_80800068_chjiggypost, func_80102EC0, actor_draw,
+ActorData D_80800380_chjiggypost = {MARKER_158_GENERIC, PROP_4AF_JIGGY_POST, ASSET_977_MODEL_JIGGY_COST_SIGN, 1, NULL, func_80800068_chjiggypost, func_80102EC0, actor_draw,
     0xFA, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chjiggypost,
     actor_new, {{-32760, 9298}}, func_808002DC_chjiggypost, NULL};
 f32 D_808003C8_chjiggypost[6] = {260.0f, 175.0f, 175.0f, 75.0f, 0.0f, 0.0f};

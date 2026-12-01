@@ -131,7 +131,7 @@ ActorAnimation D_80803030_chfantasyathlete[36] = {
 f32 D_80803150_chfantasyathlete[3] = {1.395e+04f, 4045.0f, -1.399e+04f};
 AthleteCurve6 D_8080315C_chfantasyathlete = {{{0.0f, 0.4f}, {0.2f, 1.0f}, {0.3f, 1.0f}, {0.5f, 0.4f}, {0.7f, 1.0f}, {0.8f, 1.0f}}};
 AthleteCurve5 D_8080318C_chfantasyathlete = {{{0.16f, 0.0f}, {0.2f, 0.75f}, {0.43f, 1.0f}, {0.7f, 0.75f}, {0.64f, 0.0f}}};
-ActorData D_808031B4_chfantasyathlete = {344, 1143, ASSET_89E_MODEL_MR_FIT, 1, D_80803030_chfantasyathlete, func_80802DA8_chfantasyathlete,
+ActorData D_808031B4_chfantasyathlete = {MARKER_158_GENERIC, PROP_477_MR_FIT, ASSET_89E_MODEL_MR_FIT, 1, D_80803030_chfantasyathlete, func_80802DA8_chfantasyathlete,
     func_80800314_chfantasyathlete, actor_drawWithPreDrawEvent, 0xBB8, 0, 1.5f, 0, 0, {{132, 256}},
     NULL, func_80108ED0, 0xB0, 0, func_80800060_chfantasyathlete, actor_new,
     {{-31744, 17410}}, func_808011E4_chfantasyathlete, NULL};
@@ -162,7 +162,7 @@ void func_80800060_chfantasyathlete(Actor *this)
     local = actor_getAdditionalMem(this, 0);
     if (!collectable_isSpawned(JIGGY_48_CCL_MR_FIT, TYPE_1_JIGGY)) {
         func_80801654_chfantasyathlete(this, local);
-        _gccubesearch_entrypoint_9(0x47B, props, 2);
+        _gccubesearch_entrypoint_9(PROP_47B_MR_FIT_SPRINT_LINE, props, 2);
         _gspropctrl_entrypoint_11(props[0], vec);
         _gspropctrl_entrypoint_11(props[1], local->lane[2].start);
         func_808015D8_chfantasyathlete(vec, local->lane[2].start, local->lane[2].mid,
@@ -172,7 +172,7 @@ void func_80800060_chfantasyathlete(Actor *this)
                 func_8080094C_chfantasyathlete(this, 0x16);
             }
         } else {
-            _gccubesearch_entrypoint_9(0x47A, props, 2);
+            _gccubesearch_entrypoint_9(PROP_47A_MR_FIT_SACK_RACE_LINE, props, 2);
             _gspropctrl_entrypoint_11(props[0], local->lane[1].start);
             _gspropctrl_entrypoint_11(props[1], vec);
             func_808015D8_chfantasyathlete(vec, local->lane[1].start, local->lane[1].mid,
@@ -182,7 +182,7 @@ void func_80800060_chfantasyathlete(Actor *this)
                     func_8080094C_chfantasyathlete(this, 8);
                 }
             } else {
-                _gccubesearch_entrypoint_9(0x478, props, 2);
+                _gccubesearch_entrypoint_9(PROP_478_MR_FIT_HIGH_JUMP_LINE, props, 2);
                 _gspropctrl_entrypoint_11(props[1], local->lane[0].start);
                 _gspropctrl_entrypoint_11(props[0], vec);
                 func_808015D8_chfantasyathlete(vec, local->lane[0].start, local->lane[0].mid,
@@ -877,7 +877,7 @@ void func_80801654_chfantasyathlete(Actor *actor, FantasyAthleteMem *paths)
     f32 pos[3];
     s32 index;
 
-    count = _gccubesearch_entrypoint_9(0x479, props, 10);
+    count = _gccubesearch_entrypoint_9(PROP_479_MR_FIT_PATH_START, props, 10);
     for (i = 0; i < count; i++) {
         index = _gspropctrl_entrypoint_8(props[i]) - 0x32;
         _gspropctrl_entrypoint_11(props[i], pos);

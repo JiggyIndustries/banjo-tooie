@@ -5,7 +5,7 @@ void func_808000AC_chjigsawdance(Actor* arg0);
 void func_80800000_chjigsawdance(Actor* arg0);
 
 ActorAnimation D_80800460_chjigsawdance[5] = {{0.0f, 0, 0}, {2.0f, 0, 0}, {1.5f, ASSET_76_ANIM_JIGSAW_DANCE_HOLD, 0}, {1.5f, ASSET_76_ANIM_JIGSAW_DANCE_HOLD, 0}, {5.0f, ASSET_30_ANIM_JIGSAW_DANCE_DANCE, 0}};
-ActorData D_80800488_chjigsawdance = {104, 556, ASSET_60F_MODEL_JIGGY_DANCE, 1, D_80800460_chjigsawdance, chjigsawdance_update, func_80105834,
+ActorData D_80800488_chjigsawdance = {MARKER_068_JIGSAW_DANCE, PROP_22C_JIGSAW_DANCE, ASSET_60F_MODEL_JIGGY_DANCE, 1, D_80800460_chjigsawdance, chjigsawdance_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808000AC_chjigsawdance, NULL,
     0, 0, func_80800000_chjigsawdance, actor_new, {{-32768, 2}}, NULL, NULL};
 

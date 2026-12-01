@@ -13,8 +13,8 @@ void func_80800000_chboggyfish(Actor*, unkStructBoggyFish*);
 ActorAnimation D_80800210_chboggyfish[2] = {{0.0f, 0, 0}, {1.2f, ASSET_444_ANIM_BOGGY_FISH_IDLE, 73}};
 ActorData D_80800220_chboggyfish =
 {
-	/*0x0*/ 0x037A,
-	/*0x2*/ PROP_4BA_BOGGYFISH,
+	/*0x0*/ MARKER_37A_BOGGY_FISH,
+	/*0x2*/ PROP_4BA_BOGGY_FISH,
 	/*0x4*/ ASSET_8FA_MODEL_BOGGY_FISH,
 	/*0x6*/ 0x0001,
 	/*0x8*/ D_80800210_chboggyfish,
@@ -46,7 +46,7 @@ void func_80800000_chboggyfish(Actor* arg0, unkStructBoggyFish* arg1)
 {
 	if ((arg1->unk24 >> 0x16) == 0)
 	{
-		character_incrementInventByProp(character_getActiveIndex(), 0x4BA);
+		character_incrementInventByProp(character_getActiveIndex(), PROP_4BA_BOGGY_FISH);
 		inventory_incrementValue(ITEM_51_BOGGY_FISH);
 		comusic_playTrack(0xEU);
 		flag_setValueTrue(FLAG_438_HFP_BOGGYS_FISH_COLLECTED);

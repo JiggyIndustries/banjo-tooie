@@ -99,7 +99,7 @@ s32 func_8080000C_chfactorybattery(Actor *actor)
     f32 snap_pos[3];
     s32 result;
 
-    result = _gccubesearch_entrypoint_12(snap_pos, 0x28C, actor->position);
+    result = _gccubesearch_entrypoint_12(snap_pos, PROP_28C_GI_BATTERY, actor->position);
     ml_vec3f_copy(actor->position, snap_pos);
     return result;
 }
@@ -341,12 +341,12 @@ s16 D_80801B60_chfactorybattery[12] = {19, 1237, 22, 10000, 13, 204, 230, 1, 200
 s16 D_80801B78_chfactorybattery[8] = {19, 1326, 13, 307, 358, 22, 14000, 0};
 Vec2f D_80801B88_chfactorybattery[4] = {{0.0f, 0.0f}, {0.4f, 0.0f}, {0.8f, 1.0f}, {1.0f, 0.0f}};
 ActorData D_80801BA8_chfactorybattery = {
-    292, 652, ASSET_7E4_MODEL_GI_BATTERY, 6, D_80801AC4_chfactorybattery, func_80800AB8_chfactorybattery, func_80105834,
+    MARKER_124_GI_BATTERY, PROP_28C_GI_BATTERY, ASSET_7E4_MODEL_GI_BATTERY, 6, D_80801AC4_chfactorybattery, func_80800AB8_chfactorybattery, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.5f, 0, 0, {{132, 357}}, func_808014C0_chfactorybattery,
     func_80108ED0, 0, 0, NULL, actor_new, {{-0x8000, 21509}}, func_80801040_chfactorybattery,
     D_80801AB0_chfactorybattery
 };
-ActorData D_80801BF0_chfactorybattery = {282, 1019, ASSET_87B_MODEL_GI_BATTERY_DOOR, 1, NULL, func_80801728_chfactorybattery, func_80105834, actor_draw,
+ActorData D_80801BF0_chfactorybattery = {MARKER_11A_GI_BATTERY_DOOR, PROP_3FB_GI_BATTERY_DOOR, ASSET_87B_MODEL_GI_BATTERY_DOOR, 1, NULL, func_80801728_chfactorybattery, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_8080150C_chfactorybattery,
     actor_new, {{-32760, 25618}}, func_80801804_chfactorybattery, NULL};
 

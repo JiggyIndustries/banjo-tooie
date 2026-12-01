@@ -11,7 +11,7 @@ s32 func_808002E8_chanemone(Actor* this, s32 msg, s32 arg2);
 s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags);
 
 ActorAnimation D_808008B0_chanemone[5] = {{0.0f, 0, 0}, {0.8f, ASSET_14E_ANIM_ANEMONE_IDLE, 1}, {1.5f, ASSET_14F_ANIM_ANEMONE_HIT, 2}, {1.5f, ASSET_14F_ANIM_ANEMONE_HIT, 132}, {2.6f, ASSET_150_ANIM_ANEMONE_HIT_EXIT, 2}};
-ActorData D_808008D8_chanemone = {754, 863, ASSET_6D2_MODEL_JRL_ANEMONE, 1, D_808008B0_chanemone, func_8080000C_chanemone, func_80105834,
+ActorData D_808008D8_chanemone = {MARKER_2F2_ANEMONE, PROP_35F_ANEMONE, ASSET_6D2_MODEL_JRL_ANEMONE, 1, D_808008B0_chanemone, func_8080000C_chanemone, func_80105834,
     actor_draw, 0x1194, 0, 0.0f, 0, 0, {{0, 40}}, NULL, func_80108ED0, 0, 0, func_80800260_chanemone,
     actor_new, {{-32720, 25680}}, func_808002E8_chanemone, NULL};
 s16 D_80800920_chanemone[10] = {19, 1590, 10, 230, 1, 800, 2000, 22, 18000, 0};

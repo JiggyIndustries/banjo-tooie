@@ -35,7 +35,7 @@ ActorAnimation D_80800970_chjadesnake[10] = {
 f32 D_808009C0_chjadesnake[7] = {0.1f, 0.25f, 0.4f, 0.55f, 0.75f, 0.9f, -1.0f};
 f32 D_808009DC_chjadesnake[2] = {0.64f, -1.0f};
 f32 D_808009E4_chjadesnake[4] = {3.8e+02f, 0.0f, 2.7e+02f, 0.0f};
-ActorData D_808009F4_chjadesnake = {340, 268, ASSET_65F_MODEL_SSSLUMBER, 1, D_80800970_chjadesnake, func_80800150_chjadesnake, func_80105834,
+ActorData D_808009F4_chjadesnake = {MARKER_154_SSSLUMBER, PROP_10C_SSSLUMBER, ASSET_65F_MODEL_SSSLUMBER, 1, D_80800970_chjadesnake, func_80800150_chjadesnake, func_80105834,
     func_80800770_chjadesnake, 0, 0, 0.0f, 0, 0, {{8, 46}}, NULL, func_80108ED0,
     0, 0, func_80800000_chjadesnake, actor_new, {{-32768, 8192}}, func_808007DC_chjadesnake,
     NULL};

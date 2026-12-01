@@ -12,7 +12,7 @@ s16 D_808007FC_chstinger[36] = {
     22, 4096, 24, 0, 3, 0, 0, 43, 230, 256, 33, 0, 0, 0, 282, 0
 };
 s16 D_80800844_chstinger[22] = {29, ASSET_9E4_SPRITE_RED_SPARKLE, 21, 25, 76, 22, 4096, 34, 204, 204, 7, 7, 39, 0, 800, 0, 800, 43, 38, 38, 0, 0};
-ActorData D_80800870_chstinger = {639, 367, ASSET_837_MODEL_BEE_STINGER, 1, NULL, func_80800420_chstinger, func_80105834, actor_draw,
+ActorData D_80800870_chstinger = {MARKER_27F_STINGER, PROP_16F_STINGER, ASSET_837_MODEL_BEE_STINGER, 1, NULL, func_80800420_chstinger, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_8080025C_chstinger, func_80108ED0, 0x2C, 0,
     NULL, actor_new, {{-32768, 8192}}, func_80800774_chstinger, NULL};
 
@@ -201,7 +201,7 @@ Unk80132ED0* chstinger_entrypoint_0(f32 position[3], f32 arg1[3], f32 velocity[3
         ml_vec3f_set_length(diff, 1.0f);
         ml_vec3f_add(position, diff);
     }
-    actor = actor_spawnWithYaw_f32(0x16F, position, 0);
+    actor = actor_spawnWithYaw_f32(PROP_16F_STINGER, position, 0);
     local = actor_getAdditionalMem(actor, 0);
     STINGER_DATA(actor)->unk1C = 0.0f;
     ml_vec3f_copy(STINGER_DATA(actor)->velocity, velocity);

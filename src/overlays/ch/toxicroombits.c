@@ -46,7 +46,7 @@ s16 D_80800F54_chtoxicroombits[38] = {
     100, -100, 31, 255, 2560, 20482, 10, -20, -50, -20, 20, 50, 20, 22, 4, 0, 0
 };
 s16 D_80800FA0_chtoxicroombits[8] = {19, 1184, 22, 28000, 1, 200, 6000, 0};
-ActorData D_80800FB0_chtoxicroombits = {270, 1002, ASSET_884_MODEL_GI_QUALITY_CONTROL_TOXIC_TARGET, 1, NULL, NULL, func_80105834, func_808001D4_chtoxicroombits, 0,
+ActorData D_80800FB0_chtoxicroombits = {MARKER_10E_GI_QUALITY_CONTROL_TARGET, PROP_3EA_GI_QUALITY_CONTROL_TARGET, ASSET_884_MODEL_GI_QUALITY_CONTROL_TOXIC_TARGET, 1, NULL, NULL, func_80105834, func_808001D4_chtoxicroombits, 0,
     0, 0.0f, 0, 0, {{8320, 68}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2048}}, func_80800000_chtoxicroombits, NULL};
 ToxicRoomBitsEntry D_80800FF8_chtoxicroombits[6] = {{4, 0x4B}, {3, 0x44}, {2, 0x3D}, {2, 0x36}, {1, 0x2F}, {1, 0x28}};
@@ -66,8 +66,8 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
                 if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                     flag_setValueTrue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
                     actor_queueSpawnCall(this, 0);
-                    event_sendToActorsOfType(0x3A7, EVENT_0A_TRIGGER, 1);
-                    event_sendToActorsOfType(0x3EB, EVENT_34_TOXIC_ROOM_TARGET_HIT, 0);
+                    event_sendToActorsOfType(PROP_3A7_GI_LIGHT, EVENT_0A_TRIGGER, 1);
+                    event_sendToActorsOfType(PROP_3EB_GI_QUALITY_CONTROL_BELT, EVENT_34_TOXIC_ROOM_TARGET_HIT, 0);
                 }
             } else {
                 func_800BBCB8(this->position, NULL, 1.0f, 5, D_80800F0C_chtoxicroombits);
@@ -76,7 +76,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
                     if (!func_808004F0_chtoxicroombits()) {
                         comusic_playTrack(0x10);
                         collectable_spawnItem(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY, this->position, 5, NULL);
-                        event_sendToActorsOfType(0x3EB, EVENT_34_TOXIC_ROOM_TARGET_HIT, 1);
+                        event_sendToActorsOfType(PROP_3EB_GI_QUALITY_CONTROL_BELT, EVENT_34_TOXIC_ROOM_TARGET_HIT, 1);
                     } else {
                         comusic_playTrack(0xE);
                     }
@@ -91,7 +91,7 @@ s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
             pos = D_80800F00_chtoxicroombits;
-            TOXICROOMBITSSPAWN_DATA(actor_spawnWithYaw_f32(0x178, pos.f, 0))->unk1C = 8.0f;
+            TOXICROOMBITSSPAWN_DATA(actor_spawnWithYaw_f32(PROP_178_FOG, pos.f, 0))->unk1C = 8.0f;
             return TRUE;
     }
     return FALSE;
@@ -191,7 +191,7 @@ void func_80800630_chtoxicroombits(Actor* this)
     s32 i;
     s32 count;
 
-    count = _subaddiefind_entrypoint_4(0x3EA, found, 20);
+    count = _subaddiefind_entrypoint_4(PROP_3EA_GI_QUALITY_CONTROL_TARGET, found, 20);
     if (TOXICROOMBITS_DATA(this)->unk1C + 0.05f < func_80800458_chtoxicroombits()) {
         TOXICROOMBITS_DATA(this)->unk1C = TOXICROOMBITS_DATA(this)->unk1C + 0.05f;
     } else if (func_80800458_chtoxicroombits() < TOXICROOMBITS_DATA(this)->unk1C - 0.05f) {
@@ -270,7 +270,7 @@ void func_80800A2C_chtoxicroombits(Actor* this, GraphicsBuffers* gfx)
 
 Vec3f D_8080101C_chtoxicroombits = {{0.0f, 0.0f, 0.0f}};
 f32 D_80801028_chtoxicroombits[3] = {-4e+02f, 397.0f, 2e+03f};
-ActorData D_80801034_chtoxicroombits = {344, 1003, 0xFFFF, 1, NULL, func_80800630_chtoxicroombits, func_80105834, func_80800A2C_chtoxicroombits,
+ActorData D_80801034_chtoxicroombits = {MARKER_158_GENERIC, PROP_3EB_GI_QUALITY_CONTROL_BELT, 0xFFFF, 1, NULL, func_80800630_chtoxicroombits, func_80105834, func_80800A2C_chtoxicroombits,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800540_chtoxicroombits,
     actor_new, {{-32768, 1026}}, func_80800CB0_chtoxicroombits, NULL};
 
@@ -331,7 +331,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            actor = actor_spawnWithYaw_f32(0x3EA, D_80801028_chtoxicroombits, 0xB4);
+            actor = actor_spawnWithYaw_f32(PROP_3EA_GI_QUALITY_CONTROL_TARGET, D_80801028_chtoxicroombits, 0xB4);
             func_80109F08(actor, 0x40);
             if (arg2 >= 100) {
                 func_80103140(actor, ASSET_885_MODEL_GI_QUALITY_CONTROL_TARGET, actor->unk0->unk16);

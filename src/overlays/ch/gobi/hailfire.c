@@ -18,11 +18,11 @@ ActorAnimation D_80800730_chgobihailfire[9] = {
     {0.6f, ASSET_49C_ANIM_GOBI_STOOD_ON, 2},
 };
 ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, ASSET_4A0_ANIM_GOBI_UNKNOWN, 2}};
-ActorData D_80800788_chgobihailfire = {392, 995, ASSET_788_MODEL_GOBI, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
+ActorData D_80800788_chgobihailfire = {MARKER_188_GOBI, PROP_3E3_HFP_GOBI, ASSET_788_MODEL_GOBI, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
     actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
     func_80800018_chgobihailfire, actor_new, {{-32768, 1040}}, func_8080032C_chgobihailfire,
     NULL};
-ActorData D_808007D0_chgobihailfire = {344, 1280, ASSET_912_MODEL_GOBI_HFP_UNKNOWN, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
+ActorData D_808007D0_chgobihailfire = {MARKER_158_GENERIC, PROP_500_GOBI_HFP_UNKNOWN, ASSET_912_MODEL_GOBI_HFP_UNKNOWN, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2050}}, NULL, NULL};
 s16 D_80800818_chgobihailfire[12] = {19, 1226, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};
@@ -161,7 +161,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
             return 3;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            child = spawn_child_actor(0x500, &arg0);
+            child = spawn_child_actor(PROP_500_GOBI_HFP_UNKNOWN, &arg0);
             func_80102FDC(child, arg0->scale);
             arg0->unk3C = child->unk0;
             func_80101EE4(arg0, 0.0f);

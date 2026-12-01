@@ -160,7 +160,7 @@ void func_80800124_chpotogoldgame(Actor *actor)
             }
             break;
         case 4:
-            if (actor->unk64_20 && !_subaddiefind_entrypoint_2(0x1CD, 0)) {
+            if (actor->unk64_20 && !_subaddiefind_entrypoint_2(PROP_1CD_NEST_GOLDEN_EGGS, 0)) {
                 actor->unk64_20 = 0;
                 if (character_includedInTransformMask(character_getActiveIndex(), 0x10220)) {
                     func_80800434_chpotogoldgame(actor, 12);
@@ -412,7 +412,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
             if (!actor->unk64_20) {
-                spawned = func_80108528(0x1CD, actor->position, 0, &actor);
+                spawned = func_80108528(PROP_1CD_NEST_GOLDEN_EGGS, actor->position, 0, &actor);
 
                 spawned->unk74_7 = 50;
 
@@ -688,7 +688,7 @@ void func_8080117C_chpotogoldgame(Actor *actor)
 {
     f32 pos[3];
 
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(PROP_201_CHEATOPAGE_SPAWN, actor->position), pos);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(PROP_201_CHEATO_PAGE_SPAWN, actor->position), pos);
     collectable_spawnItem(CHEATO_PAGE_17_CCL_POT_O_GOLD, TYPE_4_CHEATO, pos, 1, 0);
     func_80802124_chpotogoldgame(actor, 5, 0x10);
 }
@@ -731,7 +731,7 @@ void func_80801244_chpotogoldgame(Actor *actor)
             off += (s32) sizeof(PotogoldgameEgg);
         } while (off < 10 * (s32) sizeof(PotogoldgameEgg) && ((PotogoldgameEgg *) ((u8 *) base + off))->unk14 != 0);
     }
-    n = _subaddiefind_entrypoint_4(0x15F, objs, 10);
+    n = _subaddiefind_entrypoint_4(PROP_15F_GOLDEN_EGG, objs, 10);
     i = 0;
     if (n > 0) {
         do {
@@ -829,7 +829,7 @@ int func_808016E8_chpotogoldgame(f32 *pos, s32 *layer, s32 *sector, s32 *slot)
     return 1;
 }
 
-ActorData D_80802578_chpotogoldgame = {355, 1029, 0, 1, NULL, func_80800124_chpotogoldgame, func_80105834, func_8010A730,
+ActorData D_80802578_chpotogoldgame = {MARKER_163_POT_O_GOLD_GAME, PROP_405_POT_O_GOLD_GAME, 0, 1, NULL, func_80800124_chpotogoldgame, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0x67, 10 * sizeof(PotogoldgameEgg), func_80800000_chpotogoldgame,
     actor_new, {{-32768, 9216}}, func_80800A94_chpotogoldgame, NULL};
 
@@ -880,16 +880,16 @@ void chpotogoldgame_entrypoint_2(Prop *unk_0, Unk80132ED0 *unk_1)
     Actor *actor;
     actor = actorList_getFromMarker(unk_1);
     switch (actor->unk6C_9) {
-        case 0x15A:
+        case PROP_15A_NORMAL_EGG:
             flag = FLAG3_9F6_CCL_POT_O_GOLD_NORMAL_EGG_HIT;
             break;
-        case 0x15B:
+        case PROP_15B_FIRE_EGG:
             flag = FLAG3_9F7_CCL_POT_O_GOLD_FIRE_EGG_HIT;
             break;
-        case 0x15C:
+        case PROP_15C_ICE_EGG:
             flag = FLAG3_9F8_CCL_POT_O_GOLD_ICE_EGG_HIT;
             break;
-        case 0x15D:
+        case PROP_15D_GRENADE_EGG:
             flag = FLAG3_9F9_CCL_POT_O_GOLD_GRENADE_EGG_HIT;
             break;
         default:

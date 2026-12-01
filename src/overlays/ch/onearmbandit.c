@@ -55,12 +55,12 @@ FreezyConfig D_80801280_chonearmbandit[5] = {
     {66, 1.75f, 2, 67},
 };
 ActorData D_808012BC_chonearmbandit = {
-    406, 324, ASSET_6C9_MODEL_WW_ONE_ARM_BANDIT, 1, D_80801228_chonearmbandit, func_8080007C_chonearmbandit, func_80105834,
+    MARKER_196_ONE_ARM_BANDIT, PROP_144_ONE_ARM_BANDIT, ASSET_6C9_MODEL_WW_ONE_ARM_BANDIT, 1, D_80801228_chonearmbandit, func_8080007C_chonearmbandit, func_80105834,
     func_8080063C_chonearmbandit, 0x9C4, 0, 2.0f, 0, 0, {{17157, 609}}, NULL, func_80108ED0, 0, 12,
     func_80800018_chonearmbandit, actor_new, {{-32718, 20509}}, func_80800520_chonearmbandit,
     D_80801214_chonearmbandit
 };
-ActorData D_80801304_chonearmbandit = {750, 859, ASSET_6CA_MODEL_WW_ONE_ARM_BANDIT_PROJECTILE, 1, NULL, func_80800EBC_chonearmbandit, func_80105834, func_80801040_chonearmbandit,
+ActorData D_80801304_chonearmbandit = {MARKER_2EE_ONE_ARM_BANDIT_PROJECTILE, PROP_35B_ONE_ARM_BANDIT_PROJECTILE, ASSET_6CA_MODEL_WW_ONE_ARM_BANDIT_PROJECTILE, 1, NULL, func_80800EBC_chonearmbandit, func_80105834, func_80801040_chonearmbandit,
     0, 0, 1.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800F80_chonearmbandit,
     actor_new, {{-32768, 1040}}, func_80801008_chonearmbandit, NULL};
 s16 D_8080134C_chonearmbandit[4] = {19, 1325, 24, 0};
@@ -358,7 +358,7 @@ void func_80800AB8_chonearmbandit(Actor* arg0)
         ml_vec3f_copy(pos, arg0->position);
         pos[1] += arg0->scale * 60.0f;
     }
-    child = func_80108528(0x35B, pos, (s32)arg0->rotation[1], &arg0);
+    child = func_80108528(PROP_35B_ONE_ARM_BANDIT_PROJECTILE, pos, (s32)arg0->rotation[1], &arg0);
     func_80102FDC(child, arg0->scale);
     func_8010D09C(character_getActiveIndex(), target, 0.8f);
     target[1] += 60.0f;

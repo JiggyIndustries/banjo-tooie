@@ -25,7 +25,7 @@ ActorAnimation D_808007E0_chdinofoot[7] = {
     {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 68},
     {1.183f, ASSET_16A_ANIM_STOMPONADON_STOMP, 2},
 };
-ActorData D_80800818_chdinofoot = {757, 866, ASSET_6D3_MODEL_STOMPONADON, 1, D_808007E0_chdinofoot, func_80800084_chdinofoot, func_80105834,
+ActorData D_80800818_chdinofoot = {MARKER_2F5_STOMPONADON, PROP_362_STOMPONADON, ASSET_6D3_MODEL_STOMPONADON, 1, D_808007E0_chdinofoot, func_80800084_chdinofoot, func_80105834,
     func_80800310_chdinofoot, 0, 0, 0.0f, 0, 0, {{0, 1056}}, NULL, func_80108ED0,
     0, 0, func_8080000C_chdinofoot, actor_new, {{-32640, 1168}}, func_808002A8_chdinofoot,
     NULL};

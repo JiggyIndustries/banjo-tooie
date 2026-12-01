@@ -41,7 +41,7 @@ s16 D_80800D4C_chgoldfish[36] = {
     29, ASSET_9DE_SPRITE_WHITE_SPARKLE, 21, 25, 28, 10, -12, 0, -12, 12, 2, 12, 27, -400, -800, 34, 51, 64, 12, 12, 44, -20,
     50, -20, 20, 250, 20, 39, 400, 400, 800, 800, 43, 102, 128, 0
 };
-ActorData D_80800D94_chgoldfish = {268, 1007, ASSET_6FA_MODEL_ROYSTEN, 1, D_80800CC0_chgoldfish, chgoldfish_update, func_80105834,
+ActorData D_80800D94_chgoldfish = {MARKER_10C_GOLDFISH, PROP_3EF_GOLDFISH, ASSET_6FA_MODEL_ROYSTEN, 1, D_80800CC0_chgoldfish, chgoldfish_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
     actor_new, {{-32768, 1024}}, func_808004AC_chgoldfish, NULL};
 

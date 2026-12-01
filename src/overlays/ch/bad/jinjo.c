@@ -61,7 +61,7 @@ FreezyConfig D_8080124C_chbadjinjo[5] = {
     {6, 0.75f, 2, 10},
 };
 ActorData D_80801288_chbadjinjo = {
-    561, 412, ASSET_643_MODEL_JINJO, 1, D_808011F4_chbadjinjo, chbadjinjo_update, func_80105834,
+    MARKER_231_BAD_JINJO, PROP_19C_BAD_JINJO, ASSET_643_MODEL_JINJO, 1, D_808011F4_chbadjinjo, chbadjinjo_update, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 0.8f, 0, 0, {{644, 801}}, func_80800DF0_chbadjinjo, func_80108ED0, 40,
     0, func_80800358_chbadjinjo, actor_new, {{-32718, 20493}}, chbadjinjo_eventHandler,
     D_808011E0_chbadjinjo
@@ -219,9 +219,9 @@ void chbadjinjo_update(Actor* arg0)
     }
     if (mem->unk20 > 0.0f) {
         mem->unk20 -= dt;
-        arg0->unk0->unk24_22 = 0x232;
+        arg0->unk0->unk24_22 = MARKER_232_BAD_JINJO_ATTACK;
     } else {
-        arg0->unk0->unk24_22 = 0x231;
+        arg0->unk0->unk24_22 = MARKER_231_BAD_JINJO;
     }
     timer_reachedZero(&arg0->unk58);
     func_8010D254(target);

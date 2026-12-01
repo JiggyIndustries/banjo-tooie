@@ -23,10 +23,10 @@ void func_808001CC_chboxingglove(Actor* arg0);
 void func_808002AC_chboxingglove(Actor* arg0);
 
 ActorAnimation D_808006E0_chboxingglove[5] = {{0.0f, 0, 0}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 68}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 68}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 2}, {1.5f, ASSET_20B_ANIM_BOXING_GLOVE_PUNCH, 68}};
-ActorData D_80800708_chboxingglove = {436, 318, ASSET_776_MODEL_WW_BOXING_GLOVE, 1, D_808006E0_chboxingglove, func_80800018_chboxingglove, func_80105834,
+ActorData D_80800708_chboxingglove = {MARKER_1B4_BOXING_GLOVE, PROP_13E_BOXING_GLOVE, ASSET_776_MODEL_WW_BOXING_GLOVE, 1, D_808006E0_chboxingglove, func_80800018_chboxingglove, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{769, 36}}, NULL, NULL, 0x40, 0, func_80800168_chboxingglove,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80800750_chboxingglove = {429, 878, ASSET_629_MODEL_MOLEHILL, 1, NULL, func_808001CC_chboxingglove, func_80105834, actor_draw,
+ActorData D_80800750_chboxingglove = {MARKER_1AD_BOXING_GLOVE_MOLEHILL, PROP_36E_BOXING_GLOVE_MOLEHILL, ASSET_629_MODEL_MOLEHILL, 1, NULL, func_808001CC_chboxingglove, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_808002AC_chboxingglove,
     actor_new, {{-32768, 2}}, NULL, NULL};
 s16 D_80800798_chboxingglove[4] = {19, 1234, 0, 0};
@@ -87,7 +87,7 @@ void func_80800168_chboxingglove(Actor* arg0)
     arg0->unk64_16 = FALSE;
     arg0->unk58 = 1.0f;
     BOXINGGLOVE_DATA(arg0)->unk10 = arg0->position[1];
-    piston = _subaddiefind_entrypoint_2(0x36E, &iter);
+    piston = _subaddiefind_entrypoint_2(PROP_36E_BOXING_GLOVE_MOLEHILL, &iter);
     arg0->unk3C = piston->unk0;
     piston->unk3C = arg0->unk0;
     func_80800630_chboxingglove(arg0);
@@ -221,7 +221,7 @@ void func_80800630_chboxingglove(Actor* arg0)
     BoxingGlovePost* posts;
 
     posts = actor_getAdditionalMem(arg0, 0);
-    count = _subaddiefind_entrypoint_4(0x34D, found, 4);
+    count = _subaddiefind_entrypoint_4(PROP_34D_SPOTLIGHT, found, 4);
     for (i = 0; i < count; i++) {
         ml_vec3f_copy(posts[i].position, found[i]->position);
         posts[i].radius = found[i]->scale * 150.0f;

@@ -327,17 +327,17 @@ void idbounce_entrypoint_4(IdBounceData *data, s32 mesh_id, GlIdMake *param_2, s
         data->inv_scale = 1.0f / actor->scale;
         ml_vec3f_copy(data->origin, actor->position);
         switch (actor->unk6C_9) {
-            case 0x34C:
+            case PROP_34C_WW_INFLATABLE_CASTLE:
                 data->mode = 2;
                 break;
-            case 0x47E:
-            case 0x4C4:
-            case 0x4C5:
-            case 0x4C6:
-            case 0x4C7:
-            case 0x50B:
-            case 0x50C:
-            case 0x531:
+            case PROP_47E_JELLY_PLATFORM:
+            case PROP_4C4_WW_TENT_1:
+            case PROP_4C5_WW_TENT_2:
+            case PROP_4C6_CCL_BOUNCE_1:
+            case PROP_4C7_CCL_BOUNCE_2:
+            case PROP_50B_CRASH_MAT:
+            case PROP_50C_JELLY_CASTLE:
+            case PROP_531_JRL_JUKEBOX_UNKNOWN:
                 data->mode = 3;
                 break;
             default:

@@ -8,11 +8,11 @@ void func_808000DC_chplatuegrill(Actor* arg0);
 void func_808000A0_chplatuegrill(Actor* arg0);
 s32 func_80800148_chplatuegrill(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001D0_chplatuegrill = {344, 1304, ASSET_96A_MODEL_IOH_PLATEAU_GRILL, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_808001D0_chplatuegrill = {MARKER_158_GENERIC, PROP_518_IOH_PLATEAU_GRILL, ASSET_96A_MODEL_IOH_PLATEAU_GRILL, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x1F40, 0.0f, FLAG_3EA_IOH_PLATEAU_GRILL_OPEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chplatuegrill,
     actor_new, {{-32768, 9218}}, _chdoor_eventHandler, NULL};
 ActorAnimation D_80800218_chplatuegrill[4] = {{0.0f, 0, 0}, {0.4f, ASSET_8E_ANIM_SWITCH_PRESS, 68}, {0.4f, ASSET_8E_ANIM_SWITCH_PRESS, 2}, {0.01f, ASSET_8E_ANIM_SWITCH_PRESS, 2}};
-ActorData D_80800238_chplatuegrill = {273, 1305, ASSET_99B_MODEL_FIRE_EGG_SWITCH, 1, D_80800218_chplatuegrill, func_808000DC_chplatuegrill, func_80105834,
+ActorData D_80800238_chplatuegrill = {MARKER_111_FIRE_EGG_SWITCH, PROP_519_FIRE_EGG_SWITCH, ASSET_99B_MODEL_FIRE_EGG_SWITCH, 1, D_80800218_chplatuegrill, func_808000DC_chplatuegrill, func_80105834,
     actor_draw, 0, 0x1388, 0.0f, 0, 0, {{0, 2088}}, NULL, func_80108ED0, 0, 0,
     func_808000A0_chplatuegrill, actor_new, {{-32766, 9216}}, func_80800148_chplatuegrill,
     NULL};
@@ -45,7 +45,7 @@ void func_808000DC_chplatuegrill(Actor* arg0)
         case 3:
             if (func_80101DDC(arg0)) {
                 func_80102424(arg0, 2);
-                event_sendToActorsOfType(0x518, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(PROP_518_IOH_PLATEAU_GRILL, EVENT_07_ACTIVATE, 0);
             }
             break;
 

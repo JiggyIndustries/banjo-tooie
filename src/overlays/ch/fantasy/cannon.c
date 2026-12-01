@@ -70,11 +70,11 @@ s16 D_80800CF8_chfantasycannon[28] = {
     128, 43, 102, 128, 794, 0
 };
 ActorData D_80800D30_chfantasycannon = {
-    344, 1149, ASSET_892_MODEL_CCL_CANNON_PLANT, 1, D_80800CC0_chfantasycannon, func_80800228_chfantasycannon, func_80105834,
+    MARKER_158_GENERIC, PROP_47D_CCL_CANNON_PLANT, ASSET_892_MODEL_CCL_CANNON_PLANT, 1, D_80800CC0_chfantasycannon, func_80800228_chfantasycannon, func_80105834,
     actor_draw, 500, 0, 0.0f, 0, 0, {{0, 9}}, NULL, func_80108ED0, 36, 0,
     func_8080010C_chfantasycannon, actor_new, {{-0x8000, 25600}}, NULL, NULL
 };
-ActorData D_80800D78_chfantasycannon = {344, 1150, ASSET_92E_MODEL_JELLY_PLATFORM, 1, NULL, func_80800BDC_chfantasycannon, func_80105834, func_80800B84_chfantasycannon,
+ActorData D_80800D78_chfantasycannon = {MARKER_158_GENERIC, PROP_47E_JELLY_PLATFORM, ASSET_92E_MODEL_JELLY_PLATFORM, 1, NULL, func_80800BDC_chfantasycannon, func_80105834, func_80800B84_chfantasycannon,
     0x258, 0, 0.0f, 0, 0, {{2, 6152}}, NULL, func_80108ED0, 0, 0, func_80800BA4_chfantasycannon,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 
@@ -122,7 +122,7 @@ void func_8080010C_chfantasycannon(Actor *actor)
     s32 found = 0;
     s32 prop_count;
     s32 i;
-    prop_count = _gccubesearch_entrypoint_9(0x47E, props, 20);
+    prop_count = _gccubesearch_entrypoint_9(PROP_47E_JELLY_PLATFORM, props, 20);
     if (!_subaddieDll_entrypoint_1(actor)) {
         actorMarker_mark_delete(actor->unk0);
         return;
@@ -244,7 +244,7 @@ void func_80800544_chfantasycannon(Actor *actor, s32 state)
             break;
         case 3:
             if (flag_getValue(FLAG_1E1_CCL_RAINBOW_SPAWNED)) {
-                ccl_actor = _subaddiefind_entrypoint_2(0x40E, 0);
+                ccl_actor = _subaddiefind_entrypoint_2(PROP_40E_RAINBOW, 0);
                 if (ccl_actor)
                     func_8010A624(ccl_actor);
             }
@@ -293,7 +293,7 @@ void func_80800544_chfantasycannon(Actor *actor, s32 state)
             viMgr_setRetracesPerFrame(actor->unk50s);
             func_80800028_chfantasycannon(actor);
             if (flag_getValue(FLAG_1E1_CCL_RAINBOW_SPAWNED)) {
-                ccl_actor2 = _subaddiefind_entrypoint_2(0x40E, 0);
+                ccl_actor2 = _subaddiefind_entrypoint_2(PROP_40E_RAINBOW, 0);
                 if (ccl_actor2)
                     func_8010A63C(ccl_actor2);
             }

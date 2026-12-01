@@ -5,7 +5,7 @@ void func_808003D4_chjujubagfx(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800174_chjujubagfx(Actor* arg0);
 void func_80800100_chjujubagfx(Actor* arg0);
 
-ActorData D_80800470_chjujubagfx = {702, 761, ASSET_63F_MODEL_JUJU_BAG_FX, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
+ActorData D_80800470_chjujubagfx = {MARKER_2BE_JUJU_BAG_FX, PROP_2F9_JUJU_BAG_FX, ASSET_63F_MODEL_JUJU_BAG_FX, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
     0x1388, 0, 0.0f, 0, 0, {{0, 4}}, func_80800174_chjujubagfx, NULL, 0, 0, func_80800100_chjujubagfx,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -43,7 +43,7 @@ void func_8080000C_chjujubagfx(Actor* arg0, s32 arg1)
 void func_80800100_chjujubagfx(Actor* arg0)
 {
     if (func_8010D278() != 0xD) {
-        arg0->unk3C = _subaddiefind_entrypoint_0(arg0->position, 0x190, -1, 0)->unk0;
+        arg0->unk3C = _subaddiefind_entrypoint_0(arg0->position, PROP_190_NEW_MUMBO, -1, 0)->unk0;
     } else {
         func_8008FE94(1, arg0->position);
     }
@@ -113,7 +113,7 @@ Actor* chjujubagfx_entrypoint_1(void)
     f32 sp1C[3];
 
     func_8010D254(sp1C);
-    return actor_spawnWithYaw_f32(0x2F9, sp1C, 0);
+    return actor_spawnWithYaw_f32(PROP_2F9_JUJU_BAG_FX, sp1C, 0);
 }
 
 void chjujubagfx_entrypoint_2(void)

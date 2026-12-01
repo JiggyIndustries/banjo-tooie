@@ -123,7 +123,7 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data);
 void func_80801780_chfpsgame(Actor *actor, GraphicsBuffers *player);
 void func_8080090C_chfpsgame(Actor *arg0);
 
-ActorData D_808021A0_chfpsgame = {344, 708, 0xFFFF, 1, NULL, func_808008D4_chfpsgame, func_80105834, func_80801780_chfpsgame,
+ActorData D_808021A0_chfpsgame = {MARKER_158_GENERIC, PROP_2C4_FPS_GAME, 0xFFFF, 1, NULL, func_808008D4_chfpsgame, func_80105834, func_80801780_chfpsgame,
     0, 0, 0.0f, 0, 0, {{2112, 1024}}, func_8080090C_chfpsgame, NULL, 0x6B8, 0, func_808002FC_chfpsgame,
     actor_new, {{-32768, -31742}}, func_80800914_chfpsgame, NULL};
 
@@ -193,7 +193,7 @@ void func_8080019C_chfpsgame(Actor **actor_slot)
 
     actor = *actor_slot;
     saved_id = actor->unk0;
-    cube_count = _gccubesearch_entrypoint_9(0x2BA, cubes, 28);
+    cube_count = _gccubesearch_entrypoint_9(PROP_2BA_FIRST_PERSON_SPAWN_POINT, cubes, 28);
     unk_0 = map_getCurrent();
     unk_1 = _gcstatusDll_entrypoint_19();
     for (i = 0; i < cube_count; i++) {
@@ -202,25 +202,25 @@ void func_8080019C_chfpsgame(Actor **actor_slot)
                 spawn_id = 0;
                 break;
             case 1:
-                spawn_id = 0x1C8;
+                spawn_id = PROP_1C8_NEST_NORMAL_EGGS;
                 break;
             case 2:
-                spawn_id = 0x1C9;
+                spawn_id = PROP_1C9_NEST_FIRE_EGGS;
                 break;
             case 3:
-                spawn_id = 0x1CA;
+                spawn_id = PROP_1CA_NEST_ICE_EGGS;
                 break;
             case 4:
-                spawn_id = 0x1CB;
+                spawn_id = PROP_1CB_NEST_GRENADE_EGGS;
                 break;
             case 5:
-                spawn_id = 0x1CC;
+                spawn_id = PROP_1CC_NEST_CLOCKWORK_EGGS;
                 break;
             case 6:
-                spawn_id = 0x2B8;
+                spawn_id = PROP_2B8_NEST_PROXIMITY_EGGS;
                 break;
             case 7:
-                spawn_id = 0x1CD;
+                spawn_id = PROP_1CD_NEST_GOLDEN_EGGS;
         }
         if (spawn_id != 0) {
             spawned = func_801085CC(spawn_id, cubes[i]->position, cubes[i]->FlagOrRotation);

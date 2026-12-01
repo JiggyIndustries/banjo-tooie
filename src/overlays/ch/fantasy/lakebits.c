@@ -35,7 +35,7 @@ s16 D_808009DC_chfantasylakebits[42] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4624, 24, 0, 7, 3840, 7680, 27, -600, -400, 44, -150, 0, -150, 150, 0, 150, 14,
     100, 100, 34, 128, 128, 384, 768, 21, 51, 128, 43, 204, 307, 47, 53, 102, 53, 0, 0, 0, 204, 0
 };
-ActorData D_80800A30_chfantasylakebits = {344, 1045, 0, 1, NULL, func_8080007C_chfantasylakebits, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80800A30_chfantasylakebits = {MARKER_158_GENERIC, PROP_415_CCL_LAKE_DRAIN, 0, 1, NULL, func_8080007C_chfantasylakebits, func_80105834, actor_drawWithPreDrawEvent,
     0, 0x3A98, 0.0f, 0, 0, {{0, 4096}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, func_80800570_chfantasylakebits, NULL};
 s16 D_80800A78_chfantasylakebits[30] = {
@@ -44,7 +44,7 @@ s16 D_80800A78_chfantasylakebits[30] = {
 };
 s16 D_80800AB4_chfantasylakebits[20] = {29, ASSET_92F_MODEL_TALON_TORPEDO_BOULDER_PIECE, 20, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 0};
 s16 D_80800ADC_chfantasylakebits[10] = {19, 1043, 10, 230, 22, 28000, 2, 27, 0, 0};
-ActorData D_80800AF0_chfantasylakebits = {267, 1044, ASSET_92A_MODEL_TALON_TORPEDO_BOULDER, 1, NULL, NULL, func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0,
+ActorData D_80800AF0_chfantasylakebits = {MARKER_10B_TALON_TORPEDO_BOULDER, PROP_414_CCL_TALON_TORPEDO_BOULDER, ASSET_92A_MODEL_TALON_TORPEDO_BOULDER, 1, NULL, NULL, func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0,
     {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808006F4_chfantasylakebits, actor_new,
     {{-32768, 11264}}, func_8080073C_chfantasylakebits, NULL};
 
@@ -250,7 +250,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
                 func_800BBCB8(actor->position, actor->position, actor->scale, 8,
                               D_80800AB4_chfantasylakebits);
                 sfx_playCommandList(actor->position, D_80800ADC_chfantasylakebits);
-                event_sendToActorsOfType(0x415, EVENT_36_LAKE_STOPPER_DESTROYED, 0);
+                event_sendToActorsOfType(PROP_415_CCL_LAKE_DRAIN, EVENT_36_LAKE_STOPPER_DESTROYED, 0);
                 _chskeletonexplode_entrypoint_7(actor, actor->position);
                 flag_setValueTrue(FLAG3_9FC_CCL_LAKE_STOPPER_DESTROYED);
                 return 1;

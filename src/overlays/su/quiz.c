@@ -493,7 +493,7 @@ int suquiz_entrypoint_26(void)
 
 void suquiz_entrypoint_27(void)
 {
-    actor_spawnWithYaw_f32(0x217, D_808010F0_suquiz, 0);
+    actor_spawnWithYaw_f32(PROP_217_QUIZ_REMOTE_CTRL, D_808010F0_suquiz, 0);
 }
 
 void suquiz_entrypoint_28(s32 param_0, s32 param_1, f32 *param_2)

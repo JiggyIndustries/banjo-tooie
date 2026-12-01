@@ -16,17 +16,17 @@ void func_80800024_chcrate(Actor* arg0);
 s32 func_80800064_chcrate(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800410_chcrate = {
-    42, 496, ASSET_6A2_MODEL_CRATE_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    MARKER_02A_CRATE, PROP_1F0_CRATE_1, ASSET_6A2_MODEL_CRATE_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
     2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760, 11280}},
     func_80800064_chcrate, NULL
 };
 ActorData D_80800458_chcrate = {
-    831, 956, ASSET_6FE_MODEL_CRATE_2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+    MARKER_33F_CRATE_2, PROP_3BC_CRATE_2, ASSET_6FE_MODEL_CRATE_2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{16384, 2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760,
     11280}}, func_80800064_chcrate, NULL
 };
 ActorData D_808004A0_chcrate = {
-    42, 962, ASSET_700_MODEL_CRATE_3, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
+    MARKER_02A_CRATE, PROP_3C2_CRATE_3, ASSET_700_MODEL_CRATE_3, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
     2064}}, NULL, func_80108ED0, 0, 0, func_80800024_chcrate, actor_new, {{-32760, 11280}},
     func_80800064_chcrate, NULL
 };
@@ -36,7 +36,7 @@ s16 D_80800508_chcrate[26] = {
     29, ASSET_6A3_MODEL_UNKNOWN, 20, 6, 0, 45, 450, 550, 27, -600, -400, 34, 128, 153, 76, 102, 30, 20, 20, 31,
     -32640, -32768, 13, 100, 0, 0
 };
-s16 D_8080053C_chcrate[10] = {0, 538, 558, 987, 362, 528, 529, 0, 1190, 489};
+s16 D_8080053C_chcrate[10] = {0, PROP_21A_TURBO_TRAINERS, PROP_22E_WADING_BOOTS, PROP_3DB_SPRINGY_STEP_SHOES, PROP_16A_CLAW_CLAMBER_BOOTS, PROP_210_SHOCK_SPRING_PAD, PROP_211_BEEHIVE, 0, PROP_4A6_FEATHER_NEST, PROP_1E9_EGG_NEST};
 
 ActorData* chcrate_entrypoint_0(void)
 {

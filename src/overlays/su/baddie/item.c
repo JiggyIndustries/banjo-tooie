@@ -2,7 +2,7 @@
 
 void func_80800224_subaddieitem(Actor* arg0, BaddieItem* item, Actor* arg2);
 
-void subaddieitem_entrypoint_0(BaddieItem* arg0, s32 item, s32 range, s32 flags)
+void subaddieitem_entrypoint_0(BaddieItem* arg0, PropId item, s32 range, s32 flags)
 {
     arg0->state = 0;
     arg0->item = item;

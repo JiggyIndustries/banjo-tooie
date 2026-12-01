@@ -352,7 +352,7 @@ void func_80800B2C_bssub(PlayerState* self)
 void func_80800BD8_bssub(PlayerState* self) {
     _baspin_entrypoint_3(self);
     if (_batimer_decrement(self, 9) != 0) {
-        event_sendToActorsOfType(0x2C4, EVENT_71_MULTIPLAYER_RESPAWN, self->unk184);
+        event_sendToActorsOfType(PROP_2C4_FPS_GAME, EVENT_71_MULTIPLAYER_RESPAWN, self->unk184);
     }
 }
 

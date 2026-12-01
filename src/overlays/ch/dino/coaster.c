@@ -55,7 +55,7 @@ FreezyConfig D_80800468_chdinocoaster[10] = {
     {72, 1.5f, 2, 1},
     {78, 1.2f, 2, 1},
 };
-ActorData D_808004E0_chdinocoaster = {766, 923, ASSET_706_MODEL_TDL_ENEMY_UNKNOWN, 1, D_808003C0_chdinocoaster, func_80800064_chdinocoaster, func_80105834,
+ActorData D_808004E0_chdinocoaster = {MARKER_2FE_DINO_COASTER, PROP_39B_DINO_COASTER, ASSET_706_MODEL_TDL_ENEMY_UNKNOWN, 1, D_808003C0_chdinocoaster, func_80800064_chdinocoaster, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.5f, 0, 0, {{17285, 801}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chdinocoaster, actor_new,
     {{-31694, 20509}}, func_808001C8_chdinocoaster, D_80124550};

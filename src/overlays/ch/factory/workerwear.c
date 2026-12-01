@@ -15,7 +15,7 @@ void func_80800100_chfactoryworkerwear(Actor* arg0);
 s32 chfactoryworkerwear_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800410_chfactoryworkerwear[5] = {{0.0f, 0, 0}, {0.4f, ASSET_35D_ANIM_SKIVVY_IDLE, 1}, {0.4f, ASSET_2A0_ANIM_SKIVVY_OUTFIT_MOVE, 1}, {0.6f, ASSET_2A1_ANIM_SKIVVY_OUTFIT_SPIN, 1}, {0.4f, ASSET_2A0_ANIM_SKIVVY_OUTFIT_MOVE, 1}};
-ActorData D_80800438_chfactoryworkerwear = {638, 569, ASSET_83D_MODEL_SKIVVY_OUTFIT_DIRTY, 1, D_80800410_chfactoryworkerwear, chfactoryworkerwear_update,
+ActorData D_80800438_chfactoryworkerwear = {MARKER_27E_SKIVVY, PROP_239_SKIVVY_WEAR, ASSET_83D_MODEL_SKIVVY_OUTFIT_DIRTY, 1, D_80800410_chfactoryworkerwear, chfactoryworkerwear_update,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800124_chfactoryworkerwear,
     NULL, 0x28, 0, func_80800100_chfactoryworkerwear, actor_new, {{-32768, 9234}},
     chfactoryworkerwear_eventHandler, NULL};

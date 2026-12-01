@@ -20,7 +20,7 @@ void func_80800320_chstarspinnerstar(Actor* this);
 s32 func_808003F8_chstarspinnerstar(Actor* this, s32 msg, s32 arg2);
 
 f32 B_80800710_chstarspinnerstar[3];
-ActorData D_808006B0_chstarspinnerstar = {447, 822, ASSET_779_MODEL_WW_STAR_SPINNER_STAR, 1, NULL, func_8080000C_chstarspinnerstar, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808006B0_chstarspinnerstar = {MARKER_1BF_STAR_SPINNER_STAR, PROP_336_STAR_SPINNER_STAR, ASSET_779_MODEL_WW_STAR_SPINNER_STAR, 1, NULL, func_8080000C_chstarspinnerstar, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0, 0, func_80800320_chstarspinnerstar,
     actor_new, {{-32768, 1042}}, func_808003F8_chstarspinnerstar, NULL};
 s16 D_808006F8_chstarspinnerstar[12] = {19, 1248, 10, 204, 22, 7000, 0, 0, 0, 0, 0, 0};
@@ -90,7 +90,7 @@ void func_8080000C_chstarspinnerstar(Actor* this)
 
 void func_80800320_chstarspinnerstar(Actor* this)
 {
-    this->unk3C = _subaddiefind_entrypoint_0(this->position, 0x337, -1, 0)->unk0;
+    this->unk3C = _subaddiefind_entrypoint_0(this->position, PROP_337_WW_STAR_SPINNER_POWER_CONTROLLER, -1, 0)->unk0;
     STAR_DATA(this)->light = _chstarspinnerctrl_entrypoint_3(this, func_80800660_chstarspinnerstar(this));
     this->unk54 = this->rotation[1];
     ml_vec3f_copy(STAR_DATA(this)->home, this->position);

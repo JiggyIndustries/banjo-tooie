@@ -117,10 +117,10 @@ void actorCollision_applyDamage(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 
                 if (func_80102FA0(info, 0x1000000))
                     func_80109600(actor, attacker);
         }
-        if (func_80102FA0(info, 0x80020000) && attacker->unk24_22 == 0x26D) {
+        if (func_80102FA0(info, 0x80020000) && attacker->unk24_22 == MARKER_26D_FIRE_EGG) {
             _chflamer_entrypoint_1(actor, attacker);
         }
-        if (func_80102FA0(info, 0x200) && attacker->unk24_22 == 0x26E) {
+        if (func_80102FA0(info, 0x200) && attacker->unk24_22 == MARKER_26E_ICE_EGG) {
             func_800EC370(attacker, unk_1);
             _chfreezy_entrypoint_1(actor, unk_1);
         }
@@ -161,7 +161,7 @@ void actorCollision_applyDamage(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 
             marker_callCollisionFunc(victim, attacker, health_idx);
         }
         if (health_idx && knockback) {
-            func_800C4B7C(actor->unk6C_9 == 0x31E ? 0x41F : 0x415);
+            func_800C4B7C(actor->unk6C_9 == PROP_31E_EEL ? 0x41F : 0x415);
             func_8010D930(1, actor->unk70_0, actor->position, D_8012460C);
             if (func_80102FA0(info, 0x2000000) || func_80102FA0(info, 0x1000000)) {
                 _subaddiejoy_entrypoint_10(actor, 1.0f, 0.25f);
@@ -362,7 +362,7 @@ void func_80109C20(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32))
     func_801099D0(arg0, arg1, arg2, arg3, 0, NULL);
 }
 
-void func_80109C4C(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5, s32 arg6)
+void func_80109C4C(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5, MarkerId arg6)
 {
     s32 pad;
     s32 id;
@@ -490,7 +490,7 @@ void func_80109FE8(Actor* arg0, s32 arg1)
 }
 
 // Nearest marker of the given kind (-1 = any) whose target point lies inside the cone.
-Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, s32 kind)
+Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, MarkerId kind)
 {
     Cube **cubes;
     s32 mask;

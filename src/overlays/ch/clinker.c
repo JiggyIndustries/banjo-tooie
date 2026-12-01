@@ -64,17 +64,17 @@ s16 D_8080148C_chclinker[36] = {
     1040, 29, ASSET_84E_MODEL_CLINKER_PART, 1, 0, -200, 0, 0, -400, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -250, -250, 250,
     250, 36, 128, 192, 21, 0, 194, 43, 256, 386, 4, 102, 7, 2, 0
 };
-ActorData D_808014D4_chclinker = {364, 705, ASSET_84D_MODEL_CLINKER_ENEMY, 1, D_808013F0_chclinker, func_80800088_chclinker, func_80105834,
+ActorData D_808014D4_chclinker = {MARKER_16C_CLINKER, PROP_2C1_CLINKER, ASSET_84D_MODEL_CLINKER_ENEMY, 1, D_808013F0_chclinker, func_80800088_chclinker, func_80105834,
     func_80800368_chclinker, 0x5DC, 0, 0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0,
     0xC, 0, func_80800000_chclinker, actor_new, {{-32768, 9216}}, func_808002B0_chclinker,
     NULL};
 s16 D_8080151C_chclinker[12] = {19, 1659, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
 s16 D_80801534_chclinker[12] = {19, 1660, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
 u8 D_8080154C_chclinker[4] = {4, 5, 0, 0};
-ActorData D_80801550_chclinker = {344, 703, 0, 1, NULL, func_808007BC_chclinker, func_80105834, actor_draw, 0,
+ActorData D_80801550_chclinker = {MARKER_158_GENERIC, PROP_2BF_CLINKERS_CAVERN_CONTROLLER, 0, 1, NULL, func_808007BC_chclinker, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808008C0_chclinker, NULL, 0x1C, 0, func_80800574_chclinker,
     actor_new, {{-32768, 1538}}, (s32 (*)(Actor *, s32, s32)) func_80800E1C_chclinker, NULL};
-ActorData D_80801598_chclinker = {344, 704, 0, 1, NULL, func_8080112C_chclinker, func_80105834, actor_draw, 0,
+ActorData D_80801598_chclinker = {MARKER_158_GENERIC, PROP_2C0_CLINKERS_CAVERN_ENTRANCE_CONTROLLER, 0, 1, NULL, func_8080112C_chclinker, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_80801004_chclinker, NULL, 0, 0, func_80800FFC_chclinker,
     actor_new, {{-32768, 514}}, func_808011A8_chclinker, NULL};
 
@@ -145,7 +145,7 @@ s32 func_808002B0_chclinker(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            event_sendToActorsOfType(0x2BF, EVENT_4F_FINISHED, 0);
+            event_sendToActorsOfType(PROP_2BF_CLINKERS_CAVERN_CONTROLLER, EVENT_4F_FINISHED, 0);
             func_80800304_chclinker(arg0, 2);
             break;
 
@@ -207,9 +207,9 @@ s32 func_8080045C_chclinker(Actor** arg0)
 
     actor = *arg0;
     ctrl = actor->unk0;
-    count = _gccubesearch_entrypoint_9(0x2BA, props, 0x28);
+    count = _gccubesearch_entrypoint_9(PROP_2BA_FIRST_PERSON_SPAWN_POINT, props, 0x28);
     for (i = 0; i < count; i++) {
-        actor = func_801085CC(0x2C1, props[i]->position, props[i]->FlagOrRotation);
+        actor = func_801085CC(PROP_2C1_CLINKER, props[i]->position, props[i]->FlagOrRotation);
         actor->scale = props[i]->unkC_0 * 0.01f;
         mem = actor_getAdditionalMem(actor, 0);
         mem->ctrl = ctrl;
@@ -513,7 +513,7 @@ s32 func_80800E1C_chclinker(Actor *this, s32 msg, ClinkerArg arg)
             }
             break;
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            this->unk3C = spawn_child_actor(0x178, &this)->unk0;
+            this->unk3C = spawn_child_actor(PROP_178_FOG, &this)->unk0;
             break;
         case EVENT_30_ACTOR_DIALOG_GET_VALUE:
             return func_80800C9C_chclinker(this, arg.h.a, arg.h.b);

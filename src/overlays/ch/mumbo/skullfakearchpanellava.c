@@ -13,11 +13,11 @@ s16 D_80800160_chmumboskullfakearchpanellava[54] = {
 };
 s16 D_808001CC_chmumboskullfakearchpanellava[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_808001E0_chmumboskullfakearchpanellava = {
-    172, 640, ASSET_8E2_MODEL_MUMBOS_SKULL_FAKE_ARCH_PANEL, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{4096,
+    MARKER_0AC_DOOR, PROP_280_MUMBOS_SKULL_FAKE_ARCH_PANEL, ASSET_8E2_MODEL_MUMBOS_SKULL_FAKE_ARCH_PANEL, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{4096,
     2048}}, NULL, func_80108ED0, 0, 0, func_80800054_chmumboskullfakearchpanellava, actor_new,
     {{-32760, 11264}}, func_8080008C_chmumboskullfakearchpanellava, NULL
 };
-ActorData D_80800228_chmumboskullfakearchpanellava = {172, 1173, ASSET_8E3_MODEL_MUMBOS_SKULL_ARCH_PANEL, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+ActorData D_80800228_chmumboskullfakearchpanellava = {MARKER_0AC_DOOR, PROP_495_MUMBOS_SKULL_ARCH_PANEL, ASSET_8E3_MODEL_MUMBOS_SKULL_ARCH_PANEL, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{4096, 3072}}, NULL, NULL, 0, 0, func_8080012C_chmumboskullfakearchpanellava,
     actor_new, {{-32760, 11266}}, NULL, NULL};
 

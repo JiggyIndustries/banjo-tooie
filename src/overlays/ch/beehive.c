@@ -16,7 +16,7 @@ s16 D_80800320_chbeehive[34] = {
     358, 34, 512, 640, 1024, 1152, 24, 0, 0, 128, 128, 0
 };
 f32 D_80800364_chbeehive[4] = {0.45f, 0.55f, 0.6f, -1.0f};
-ActorData D_80800374_chbeehive = {80, 529, ASSET_615_MODEL_BEEHIVE, 1, D_80800310_chbeehive, func_80800078_chbeehive, func_80105834,
+ActorData D_80800374_chbeehive = {MARKER_050_BEEHIVE, PROP_211_BEEHIVE, ASSET_615_MODEL_BEEHIVE, 1, D_80800310_chbeehive, func_80800078_chbeehive, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 0.0f, 0, 0, {{16896, -30456}}, NULL, func_80108ED0,
     0, 0, func_80800000_chbeehive, actor_new, {{-32728, 12308}}, func_80800268_chbeehive,
     NULL};

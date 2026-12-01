@@ -44,7 +44,7 @@ void func_80800264_chlagoonfish(Actor *actor);
 void func_808001A0_chlagoonfish(Actor *actor);
 s32 chlagoonfish_eventHandler(Actor *actor, s32 msg, s32 arg);
 
-ActorData D_80800B70_chlagoonfish = {740, 799, ASSET_73F_MODEL_FISH_1, 1, NULL, chlagoonfish_update, func_80105834, func_80800908_chlagoonfish,
+ActorData D_80800B70_chlagoonfish = {MARKER_2E4_JRL_FISH, PROP_31F_JRL_FISH, ASSET_73F_MODEL_FISH_1, 1, NULL, chlagoonfish_update, func_80105834, func_80800908_chlagoonfish,
     0x1D4C, 0, 0.0f, 0, 0, {{0, 1025}}, func_80800264_chlagoonfish, NULL, 0, 0, func_808001A0_chlagoonfish,
     actor_new, {{-32768, 17410}}, chlagoonfish_eventHandler, NULL};
 

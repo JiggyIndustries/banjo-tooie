@@ -5,7 +5,7 @@ s32 ncstart_entrypoint_0(s32 arg0, f32* position, f32* rotation)
     Prop* prop;
     s32 id;
 
-    id = 0x29;
+    id = PROP_029_CAMERA_START;
     if (demo_isActive()) {
         if (arg0 > 0 && arg0 < 9) {
             id = arg0 + 0xAD;

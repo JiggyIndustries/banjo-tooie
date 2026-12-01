@@ -69,12 +69,12 @@ s16 D_80801330_chlavahand[56] = {
 s32 D_808013A0_chlavahand[12] = {0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
                                  0x30, 0x31, 0x32, 0x33, 0x34, 0x35};
 ActorData D_808013D0_chlavahand = {
-    265, 1001, ASSET_925_MODEL_HOTHAND_2, 1, D_808012C0_chlavahand, func_80800124_chlavahand, func_80105834,
+    MARKER_109_HFP_LAVA_HAND, PROP_3E9_HFP_LAVA_HAND, ASSET_925_MODEL_HOTHAND_2, 1, D_808012C0_chlavahand, func_80800124_chlavahand, func_80105834,
     func_80800D8C_chlavahand, 0x5DC, 0, 0.0f, 0, 0, {{2, 104}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chlavahand, actor_new, {{-32736, 1025}}, func_80800AAC_chlavahand,
     D_80801310_chlavahand
 };
-ActorData D_80801418_chlavahand = {344, 1024, ASSET_927_MODEL_HOTHAND_FLAME_1, 1, NULL, func_80800E0C_chlavahand, func_80105834, func_8010A730,
+ActorData D_80801418_chlavahand = {MARKER_158_GENERIC, PROP_400_HFP_LAVA_HAND_FLAME, ASSET_927_MODEL_HOTHAND_FLAME_1, 1, NULL, func_80800E0C_chlavahand, func_80105834, func_8010A730,
     0x5DC, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
@@ -324,12 +324,12 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, s32 event_data)
 
     switch (event) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            child = func_80108528(0x400, actor->position, 0, &actor);
+            child = func_80108528(PROP_400_HFP_LAVA_HAND_FLAME, actor->position, 0, &actor);
             func_80103140(child, ASSET_927_MODEL_HOTHAND_FLAME_1, 0);
             child->unk3C = actor->unk0;
             actor->unk3C = child->unk0;
             child->unk50s = actor->unk0->unk12_1;
-            child = func_80108528(0x400, actor->position, 0, &actor);
+            child = func_80108528(PROP_400_HFP_LAVA_HAND_FLAME, actor->position, 0, &actor);
             func_80103140(child, ASSET_926_MODEL_HOTHAND_FLAME_2, 0);
             child->unk3C = actor->unk0;
             child->unk50s = actor->unk0->unk12_1;

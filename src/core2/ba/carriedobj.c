@@ -15,7 +15,7 @@ s32 func_8008F4F0(PlayerState* self, Unk80132ED0 *arg1)
 	return 0;
 }
 
-s32 func_8008F568(PlayerState* self, s32 arg1, Actor** arg2)
+s32 func_8008F568(PlayerState* self, PropId arg1, Actor** arg2)
 {
 	Unk80132ED0* marker = (*arg2)->unk0;
 	Unk80132ED0 *held;
@@ -43,7 +43,7 @@ s32 func_8008F568(PlayerState* self, s32 arg1, Actor** arg2)
 	return 1;
 }
 
-void func_8008F62C(s32 arg0, s32 arg1)
+void func_8008F62C(s32 arg0, PropId arg1)
 {
 	PlayerState* player;
 	Actor* actor;
@@ -60,7 +60,7 @@ void func_8008F62C(s32 arg0, s32 arg1)
 	}
 }
 
-void func_8008F6B8(PlayerState* self, s32 arg1)
+void func_8008F6B8(PlayerState* self, PropId arg1)
 {
 	Unk80132ED0 *held;
 	Actor* actor;
@@ -80,7 +80,7 @@ void func_8008F6B8(PlayerState* self, s32 arg1)
 	}
 }
 
-void func_8008F748(PlayerState* self, s32 arg1, Actor* arg2)
+void func_8008F748(PlayerState* self, PropId arg1, Actor* arg2)
 {
 	f32 pos[3];
 
@@ -89,11 +89,11 @@ void func_8008F748(PlayerState* self, s32 arg1, Actor* arg2)
 }
 
 // func_8008F788
-void inventory_incrementByProp(PlayerState *arg0, s32 arg1) {
+void inventory_incrementByProp(PlayerState *arg0, PropId arg1) {
 	inventory_incrementValue(inventory_getInventIdFromPropId(arg1));
 }
 
-void func_8008F7B4(PlayerState* self, s32 arg1)
+void func_8008F7B4(PlayerState* self, PropId arg1)
 {
 	Unk80132ED0 *held;
 	Actor* actor;
@@ -111,12 +111,12 @@ void func_8008F7B4(PlayerState* self, s32 arg1)
 }
 
 // func_8008F828
-s32 inventory_getValueByProp(PlayerState *arg0, s32 arg1) {
+s32 inventory_getValueByProp(PlayerState *arg0, PropId arg1) {
 	return inventory_getValue(inventory_getInventIdFromPropId(arg1));
 }
 
 // func_8008F854
-void inventory_showValueByProp(PlayerState *arg0, s32 arg1)
+void inventory_showValueByProp(PlayerState *arg0, PropId arg1)
 {
 	inventory_showValue(inventory_getInventIdFromPropId(arg1));
 }

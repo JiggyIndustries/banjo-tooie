@@ -36,7 +36,7 @@ s32 func_808002C0_chdumbwaiterlift(Actor* arg0, s32 arg1, s32 arg2);
 
 DumbwaiterLiftEntry D_80800BC0_chdumbwaiterlift[5] = {{257, 15, FLAG3_A09_GI_SERVICE_ELEVATOR_FROM_FLOOR_1, 0x1C, 0x8E}, {262, 15, FLAG3_A0A_GI_SERVICE_ELEVATOR_FROM_FLOOR_2, 5, 0x40}, {264, 9, FLAG3_A0B_GI_SERVICE_ELEVATOR_FROM_FLOOR_3, 2, 0x10},
     {267, 9, FLAG3_A0C_GI_SERVICE_ELEVATOR_FROM_FLOOR_4, 3, 4}, {270, 9, FLAG3_A0D_GI_SERVICE_ELEVATOR_FROM_FLOOR_5, 1, 0xC}};
-ActorData D_80800BE8_chdumbwaiterlift = {166, 992, ASSET_7AB_MODEL_GI_SERVICE_ELEVATOR, 1, NULL, func_80800044_chdumbwaiterlift, func_80105834, func_8080035C_chdumbwaiterlift,
+ActorData D_80800BE8_chdumbwaiterlift = {MARKER_0A6_DUMBWAITER_LIFT, PROP_3E0_DUMBWAITER_LIFT, ASSET_7AB_MODEL_GI_SERVICE_ELEVATOR, 1, NULL, func_80800044_chdumbwaiterlift, func_80105834, func_8080035C_chdumbwaiterlift,
     0x1F4, 0, 0.0f, 0, 0, {{8192, 2052}}, func_80800268_chdumbwaiterlift, NULL, 0,
     0, func_8080000C_chdumbwaiterlift, actor_new, {{-32760, 1042}}, func_808002C0_chdumbwaiterlift,
     NULL};

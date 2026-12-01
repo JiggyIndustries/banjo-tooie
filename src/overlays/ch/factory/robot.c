@@ -115,17 +115,17 @@ ActorAnimation D_808028D0_chfactoryrobot[11] = {
     {1.5f, ASSET_2B5_ANIM_TINTOP_IDLE, 1},
 };
 ActorData D_80802928_chfactoryrobot = {
-    801, 957, ASSET_7E3_MODEL_GI_SECURITY_CAMERA, 1, NULL, func_80800058_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent, 0xDAC, 0,
+    MARKER_321_GI_SECURITY_CAMERA, PROP_3BD_GI_SECURITY_CAMERA, ASSET_7E3_MODEL_GI_SECURITY_CAMERA, 1, NULL, func_80800058_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent, 0xDAC, 0,
     0.0f, 0, 0, {{0, 288}}, NULL, func_80108ED0, 0, 0, func_80800024_chfactoryrobot, actor_new,
     {{-0x8000, 17424}}, func_80800360_chfactoryrobot, D_808028A8_chfactoryrobot
 };
 ActorData D_80802970_chfactoryrobot = {
-    802, 958, ASSET_7D1_MODEL_TINTOP, 1, D_808028D0_chfactoryrobot, func_80800920_chfactoryrobot, func_80105834,
+    MARKER_322_TINTOP, PROP_3BE_TINTOP, ASSET_7D1_MODEL_TINTOP, 1, D_808028D0_chfactoryrobot, func_80800920_chfactoryrobot, func_80105834,
     func_80800FFC_chfactoryrobot, 0xDAC, 0, 1.5f, 0, 0, {{17317, 800}},
     func_80800DC4_chfactoryrobot, func_80108ED0, 64, 0, func_808007C4_chfactoryrobot, actor_new,
     {{-32734, 21535}}, func_80800E40_chfactoryrobot, D_808028BC_chfactoryrobot
 };
-ActorData D_808029B8_chfactoryrobot = {803, 959, ASSET_874_MODEL_GI_TINTOP_TUBE, 1, NULL, func_80801D7C_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_808029B8_chfactoryrobot = {MARKER_323_GI_TINTOP_TUBE, PROP_3BF_GI_TINTOP_TUBE, ASSET_874_MODEL_GI_TINTOP_TUBE, 1, NULL, func_80801D7C_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2049}}, func_8080219C_chfactoryrobot, NULL, 0x18,
     0, func_80801D08_chfactoryrobot, actor_new, {{-32760, 21526}}, func_80802240_chfactoryrobot,
     NULL};
@@ -319,7 +319,7 @@ void func_80800508_chfactoryrobot(Actor* arg0)
     Actor* temp_v0;
 
     //Find Robot Tube
-    _subaddiefind_entrypoint_10(arg0, 0x3BF, arg0->unk74_7);
+    _subaddiefind_entrypoint_10(arg0, PROP_3BF_GI_TINTOP_TUBE, arg0->unk74_7);
     temp_v0 = actorList_getFromMarker(arg0->unk3C);
     temp_v0->unk3C = arg0->unk0;
     func_80101FDC(temp_v0, 1U);
@@ -1117,7 +1117,7 @@ s32 func_80802240_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
     {
         case EVENT_3D_SPAWN_QUEUE_CALL:
             //Get Robot
-            temp_v0 = func_80108528(0x3BE, arg0->position, 0, &arg0);
+            temp_v0 = func_80108528(PROP_3BE_TINTOP, arg0->position, 0, &arg0);
             if (temp_v0 != NULL)
             {
                 temp_v0->unk74_7 = arg0->unk74_7;
@@ -1161,7 +1161,7 @@ s32 func_80802398_chfactoryrobot(Actor* arg0)
     if (arg0->unk7A_5) {
         return 0;
     }
-    if (_subaddiefind_entrypoint_10(arg0, 0x3BF, arg0->unk74_7) == 0)
+    if (_subaddiefind_entrypoint_10(arg0, PROP_3BF_GI_TINTOP_TUBE, arg0->unk74_7) == 0)
     {
         return 0;
     }
@@ -1243,7 +1243,7 @@ void func_808025D4_chfactoryrobot(Actor* arg0)
         sp2C[1] += 300.0f;
         func_800D1254(JIGGY_39_GI_FLOOR_1_GUARDED, TYPE_1_JIGGY, sp2C);
     }
-    else if (_subaddiefind_entrypoint_10(arg0, 0x3BD, arg0->unk74_7) == 0)
+    else if (_subaddiefind_entrypoint_10(arg0, PROP_3BD_GI_SECURITY_CAMERA, arg0->unk74_7) == 0)
     {
         func_80101FDC(arg0, 3U);
         func_80103110(arg0, 0U);

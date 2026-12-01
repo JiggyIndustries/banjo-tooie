@@ -19,10 +19,10 @@ void func_80800330_chbottlesparty(Actor* arg0);
 void func_80800234_chbottlesparty(Actor* arg0);
 s32 func_808003E4_chbottlesparty(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800410_chbottlesparty = {172, 1272, ASSET_781_MODEL_JV_GRILL, 1, NULL, func_8080005C_chbottlesparty, func_80105834, actor_draw,
+ActorData D_80800410_chbottlesparty = {MARKER_0AC_DOOR, PROP_4F8_BOTTLES_PARTY_GRILL, ASSET_781_MODEL_JV_GRILL, 1, NULL, func_8080005C_chbottlesparty, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800018_chbottlesparty,
     actor_new, {{-32760, 9218}}, func_8080009C_chbottlesparty, NULL};
-ActorData D_80800458_chbottlesparty = {344, 1273, 0, 1, NULL, func_80800330_chbottlesparty, func_80105834, actor_draw,
+ActorData D_80800458_chbottlesparty = {MARKER_158_GENERIC, PROP_4F9_BOTTLES_PARTY_LIGHT, 0, 1, NULL, func_80800330_chbottlesparty, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800234_chbottlesparty, actor_new,
     {{-32768, 9218}}, func_808003E4_chbottlesparty, NULL};
 f32 D_808004A0_chbottlesparty[4] = {267.0f, 267.0f, 267.0f, 133.5f};

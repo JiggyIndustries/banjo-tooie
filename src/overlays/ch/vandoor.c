@@ -16,7 +16,7 @@ void func_8080000C_chvandoor(Actor* arg0);
 s32 func_80800280_chvandoor(Actor* arg0, s32 msg, s32 arg2);
 
 Actor* B_80800690_chvandoor[8];
-ActorData D_80800640_chvandoor = {172, 972, ASSET_7A5_MODEL_WW_VAN_DOOR, 1, NULL, func_80800104_chvandoor, func_80105834, actor_draw,
+ActorData D_80800640_chvandoor = {MARKER_0AC_DOOR, PROP_3CC_VAN_DOOR, ASSET_7A5_MODEL_WW_VAN_DOOR, 1, NULL, func_80800104_chvandoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chvandoor,
     actor_new, {{-32768, 11282}}, func_80800280_chvandoor, NULL};
 s16 D_80800688_chvandoor[4] = {19, 1287, 0, 0};
@@ -72,7 +72,7 @@ void func_80800104_chvandoor(Actor* arg0)
 
         case 3:
             if (func_8080044C_chvandoor(arg0)) {
-                event_sendToActorsOfType(0x3CC, EVENT_08_DEACTIVATE, arg0->unk74_7);
+                event_sendToActorsOfType(PROP_3CC_VAN_DOOR, EVENT_08_DEACTIVATE, arg0->unk74_7);
             }
             break;
 
@@ -97,7 +97,7 @@ s32 func_80800280_chvandoor(Actor* arg0, s32 msg, s32 arg2)
             if (arg0->unk70_10 == 1) {
                 character_getCoords(arg2, pos);
                 if (ml_vec3f_distance_sq(pos, arg0->position) < 250000.0f) {
-                    event_sendToActorsOfType(0x3CC, EVENT_07_ACTIVATE, arg0->unk74_7);
+                    event_sendToActorsOfType(PROP_3CC_VAN_DOOR, EVENT_07_ACTIVATE, arg0->unk74_7);
                 }
             }
             break;
@@ -164,7 +164,7 @@ s32 func_8080044C_chvandoor(Actor* arg0)
         return FALSE;
     }
     character_getCoords(player, pos);
-    for (door = _subaddiefind_entrypoint_2(0x3CC, &iter); door != NULL; door = _subaddiefind_entrypoint_3(0x3CC, &iter)) {
+    for (door = _subaddiefind_entrypoint_2(PROP_3CC_VAN_DOOR, &iter); door != NULL; door = _subaddiefind_entrypoint_3(PROP_3CC_VAN_DOOR, &iter)) {
         if (arg0->unk74_7 == door->unk74_7) {
             B_80800690_chvandoor[count++] = door;
         }

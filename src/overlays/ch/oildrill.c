@@ -69,11 +69,11 @@ s16 D_80801450_choildrill[32] = {
 };
 f32 D_80801490_choildrill[3] = {-5.53e+03f, 3015.0f, 4.6e+03f};
 f32 D_8080149C_choildrill[3] = {-6.23e+03f, 2.98e+03f, 6.52e+03f};
-ActorData D_808014A8_choildrill = {344, 1156, ASSET_91F_MODEL_HFP_OIL_DRILL, 2, D_808012B0_choildrill, func_80800104_choildrill, func_80105834,
+ActorData D_808014A8_choildrill = {MARKER_158_GENERIC, PROP_484_HFP_OIL_DRILL, ASSET_91F_MODEL_HFP_OIL_DRILL, 2, D_808012B0_choildrill, func_80800104_choildrill, func_80105834,
     func_80800F08_choildrill, 0xFA0, 0x4E20, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0,
     0, 0, func_80800000_choildrill, actor_new, {{-32768, 1026}}, func_80800BCC_choildrill,
     NULL};
-ActorData D_808014F0_choildrill = {344, 1157, ASSET_932_MODEL_HFP_OIL_DRILL_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_808014F0_choildrill = {MARKER_158_GENERIC, PROP_485_HFP_OIL_DRILL_SWITCH, ASSET_932_MODEL_HFP_OIL_DRILL_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808010C0_choildrill,
     actor_new, {{-32768, 11266}}, func_80801110_choildrill, NULL};
 
@@ -415,7 +415,7 @@ s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2)
             }
             return 0;
         case EVENT_07_ACTIVATE:
-            event_sendToActorsOfType(0x484, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_484_HFP_OIL_DRILL, EVENT_0A_TRIGGER, 0);
             break;
     }
     return _chswitch_entrypoint_10(arg0, arg1, arg2);

@@ -27,7 +27,7 @@ ActorAnimation D_80800040_chlilterry[17] = {
     {0.58f, ASSET_168_ANIM_TERRY_BABY_FLY, 1},
     {0.58f, ASSET_168_ANIM_TERRY_BABY_FLY, 1},
 };
-ActorData D_808000C8_chlilterry = {765, 922, ASSET_6D7_MODEL_TERRY_BABY_1, 1, D_80800040_chlilterry, _sucoasterfly_entrypoint_3, func_80105834,
+ActorData D_808000C8_chlilterry = {MARKER_2FD_LIL_TERRY, PROP_39A_LIL_TERRY, ASSET_6D7_MODEL_TERRY_BABY_1, 1, D_80800040_chlilterry, _sucoasterfly_entrypoint_3, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 2.0f, 0, 0, {{805, 809}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chlilterry, actor_new, {{-32718,
     16413}}, _sucoasterfly_eventHandler, D_80124564};

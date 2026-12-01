@@ -59,20 +59,20 @@ ActorAnimation D_80800F20_chprisonbits[11] = {
     {5.2f, ASSET_1D9_ANIM_DILBERTA_IDLE, 1},
     {5.2f, ASSET_1D9_ANIM_DILBERTA_IDLE, 1},
 };
-ActorData D_80800F78_chprisonbits = {14, 286, ASSET_647_MODEL_MT_PRISON_COMPOUND_CELL_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800F78_chprisonbits = {MARKER_00E_MT_PRISON_COMPOUND_CELL_DOOR, PROP_11E_MT_PRISON_COMPOUND_CELL_DOOR, ASSET_647_MODEL_MT_PRISON_COMPOUND_CELL_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800224_chprisonbits, actor_new,
     {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800FC0_chprisonbits = {15, 287, ASSET_644_MODEL_MT_STAR_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800FC0_chprisonbits = {MARKER_00F_MT_STAR_SWITCH, PROP_11F_MT_STAR_SWITCH, ASSET_644_MODEL_MT_STAR_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 7, func_808000C0_chprisonbits,
     actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
-ActorData D_80801008_chprisonbits = {19, 288, ASSET_645_MODEL_MT_MOON_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80801008_chprisonbits = {MARKER_013_MT_MOON_SWITCH, PROP_120_MT_MOON_SWITCH, ASSET_645_MODEL_MT_MOON_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_808001E0_chprisonbits,
     actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
-ActorData D_80801050_chprisonbits = {21, 289, ASSET_646_MODEL_MT_SUN_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80801050_chprisonbits = {MARKER_015_MT_SUN_SWITCH, PROP_121_MT_SUN_SWITCH, ASSET_646_MODEL_MT_SUN_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800200_chprisonbits,
     actor_new, {{-32768, 11266}}, func_808002A0_chprisonbits, NULL};
 f32 D_80801098_chprisonbits[4] = {8e+01f, 8e+01f, 8e+01f, 1e+01f};
-ActorData D_808010A8_chprisonbits = {54, 279, ASSET_66D_MODEL_DILBERTA, 3, D_80800F20_chprisonbits, func_80800518_chprisonbits, func_8080090C_chprisonbits,
+ActorData D_808010A8_chprisonbits = {MARKER_036_MT_DILBERTA, PROP_117_MT_DILBERTA, ASSET_66D_MODEL_DILBERTA, 3, D_80800F20_chprisonbits, func_80800518_chprisonbits, func_8080090C_chprisonbits,
     actor_draw, 0x9C4, 0, 1.0f, 0, 0, {{0, 289}}, func_80800970_chprisonbits,
     NULL, 0x34, 0, func_8080044C_chprisonbits, actor_new, {{-32768, 17538}},
     func_808009C4_chprisonbits, NULL};
@@ -106,7 +106,7 @@ void func_8080005C_chprisonbits(Actor* arg0, enum flag_e flag, s32 offset)
 {
     Actor* center;
 
-    center = _subaddiefind_entrypoint_2(0x120, NULL);
+    center = _subaddiefind_entrypoint_2(PROP_120_MT_MOON_SWITCH, NULL);
     arg0->position[0] = center->position[0] + offset;
     arg0->position[2] = center->position[2];
     func_8080003C_chprisonbits(arg0, flag);
@@ -168,7 +168,7 @@ s32 func_808002A0_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_07_ACTIVATE:
-            event_sendToActorsOfType(0x11F, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_11F_MT_STAR_SWITCH, EVENT_0A_TRIGGER, 0);
             break;
 
         case EVENT_0A_TRIGGER:
@@ -208,7 +208,7 @@ void func_80800344_chprisonbits(Actor* arg0)
         }
         if (mem->code[++mem->index] == 0) {
             flag_setValueTrue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN);
-            event_sendToActorsOfType(0x11E, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_11E_MT_PRISON_COMPOUND_CELL_DOOR, EVENT_07_ACTIVATE, 0);
         }
     } else if (func_80800280_chprisonbits(MT_PRISON_COMPOUND_SPECIFIC_FLAG_0_STAR_SWITCH_PRESSED)
                || func_80800280_chprisonbits(MT_PRISON_COMPOUND_SPECIFIC_FLAG_1_MOON_SWITCH_PRESSED)
@@ -233,7 +233,7 @@ void func_8080044C_chprisonbits(Actor* arg0)
         return;
     }
     func_80800DAC_chprisonbits(arg0);
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_0(0x127, arg0), mem->unk10);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_0(PROP_127_MT_HOME_POINT, arg0), mem->unk10);
 }
 
 // Dilberta's main behaviour.
@@ -311,7 +311,7 @@ void func_80800518_chprisonbits(Actor *actor)
                 PRISONBITS_DATA(actor)->unkC = 300.0f;
                 func_8010BF4C(actor, home, 300.0f, 6, 0x1005);
                 if (ml_vec3f_within_horizontal_distance(actor->position, 100.0f, target) != 0) {
-                    func_801058C4(actor, _glsplinefind_entrypoint_1(0x127),
+                    func_801058C4(actor, _glsplinefind_entrypoint_1(PROP_127_MT_HOME_POINT),
                                   PRISONBITS_DATA(actor)->unkC, 1);
                 }
             }
@@ -461,7 +461,7 @@ void chprisonbits_entrypoint_5(Prop *arg0, Unk80132ED0 *arg1)
 {
     Actor* actor;
 
-    actor = _subaddiefind_entrypoint_2(0x117, NULL);
+    actor = _subaddiefind_entrypoint_2(PROP_117_MT_DILBERTA, NULL);
     if (actor != NULL && !flag_getValue(FLAG2_6A4_DIALOG_MT_DILBERTA_CALL_FOR_HELP)) {
         _susubgame_entrypoint_6(actor, &((PrisonBitsMem*)actor_getAdditionalMem(actor, 0))->game, 2, 0x430, NULL);
         _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F4F_DIALOG_DILBERTA_MT_CALL_FOR_HELP, 0x44, actor->position, 0x32);

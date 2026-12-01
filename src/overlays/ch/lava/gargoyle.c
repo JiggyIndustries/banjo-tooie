@@ -62,7 +62,7 @@ s16 D_80800D3C_chlavagargoyle[32] = {
     32, -30841, -30816, 10, -100, 25, -100, 100, 75, 100, 0
 };
 ActorData D_80800D7C_chlavagargoyle = {
-    269, 1025, ASSET_900_MODEL_GARGOYLE, 1, D_80800CF0_chlavagargoyle, func_80800054_chlavagargoyle, func_80105834,
+    MARKER_10D_GARGOYLE, PROP_401_GARGOYLE, ASSET_900_MODEL_GARGOYLE, 1, D_80800CF0_chlavagargoyle, func_80800054_chlavagargoyle, func_80105834,
     actor_draw, 0x1F40, 0, 0.0f, 0, 0, {{128, 544}}, NULL, func_80108ED0, 0, 0,
     func_80800000_chlavagargoyle, actor_new, {{-32734, 17425}}, func_80800394_chlavagargoyle,
     D_80800D18_chlavagargoyle
@@ -161,7 +161,7 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
     switch (msg) {
         // Fire: spawn the fireball (actor 0x402) aimed at the player.
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            fireball = func_80108528(0x402, actor->position, 0, &actor);
+            fireball = func_80108528(PROP_402_GARGOYLE_FIREBALL, actor->position, 0, &actor);
             character_getCoords(character_getActiveIndex(), player_pos);
             fireball_pos = fireball->position;
             fireball->unk58 = ml_vec3f_distance(fireball_pos, player_pos) / 1100.0f;
@@ -300,7 +300,7 @@ s16 D_80800ED8_chlavagargoyle[36] = {
     29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 76, 230, 34, 102, 102, 25, 25, 43, 192, 192, 27, 400, 400, 24, 0,
     0, 3840, 3840, 23, 128, 44, 0, 100, 0, 0, 200, 0, 0, 0
 };
-ActorData D_80800F20_chlavagargoyle = {266, 1026, ASSET_890_MODEL_HFP_GARGOYLE_FIREBALL, 1, NULL, func_808006EC_chlavagargoyle, func_80105834, actor_draw,
+ActorData D_80800F20_chlavagargoyle = {MARKER_10A_GARGOYLE_FIREBALL, PROP_402_GARGOYLE_FIREBALL, ASSET_890_MODEL_HFP_GARGOYLE_FIREBALL, 1, NULL, func_808006EC_chlavagargoyle, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800A2C_chlavagargoyle, NULL};
 

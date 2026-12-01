@@ -13,7 +13,7 @@ void func_808000C8_chlifeforcespell(Actor* arg0);
 void func_8080028C_chlifeforcespell(Actor* arg0, GraphicsBuffers* arg1);
 void func_8080000C_chlifeforcespell(Actor* arg0);
 
-ActorData D_80800460_chlifeforcespell = {344, 1116, 0xFFFF, 1, NULL, func_808000C8_chlifeforcespell, func_80105834, func_8080028C_chlifeforcespell,
+ActorData D_80800460_chlifeforcespell = {MARKER_158_GENERIC, PROP_45C_LIFE_FORCE_SPELL, 0xFFFF, 1, NULL, func_808000C8_chlifeforcespell, func_80105834, func_8080028C_chlifeforcespell,
     0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chlifeforcespell,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 
@@ -97,7 +97,7 @@ Unk80132ED0 *chlifeforcespell_entrypoint_1(Actor** arg0, f32* position, s32 arg2
 {
     Actor* spell;
 
-    spell = func_80108528(0x45C, position, 0, arg0);
+    spell = func_80108528(PROP_45C_LIFE_FORCE_SPELL, position, 0, arg0);
     SPELL_DATA(spell)->unkC = arg2;
     spell->unk6C_0 = arg4;
     SPELL_DATA(spell)->unk10 = arg3;

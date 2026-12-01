@@ -103,7 +103,7 @@ ActorAnimation D_80801840_chfishshootgame[14] = {
     {0.0f, 0, 0},
 };
 f32 D_808018B0_chfishshootgame[4] = {190.0f, 160.0f, 160.0f, 100.0f};
-ActorData D_808018C0_chfishshootgame = {344, 446, ASSET_6D1_MODEL_CHRIS_P_BACON, 1, D_80801840_chfishshootgame, func_80800D48_chfishshootgame, func_80102EC0,
+ActorData D_808018C0_chfishshootgame = {MARKER_158_GENERIC, PROP_1BE_CHRIS_P_BACON, ASSET_6D1_MODEL_CHRIS_P_BACON, 1, D_80801840_chfishshootgame, func_80800D48_chfishshootgame, func_80102EC0,
     actor_draw, 0x1388, 0, 2.0f, 0, 0, {{0, 256}}, func_80800178_chfishshootgame,
     NULL, 0xC8, 0, NULL, actor_new, {{-32768, 1026}}, func_80801110_chfishshootgame,
     NULL};
@@ -133,12 +133,12 @@ void func_8080000C_chfishshootgame(Actor *actor)
         return;
     }
     ml_vec3f_copy(data->unk0, actor->position);
-    data->unk34 = _gccubesearch_entrypoint_9(0x1C0, cube_ids, 20);
+    data->unk34 = _gccubesearch_entrypoint_9(PROP_1C0_SPAWN_POINT, cube_ids, 20);
     data->unk32 = -1;
     for (i = 0; i < data->unk34; i++) {
         _gspropctrl_entrypoint_10(cube_ids[i], data->unk36[i]);
     }
-    cube_ids[0] = _gccubesearch_entrypoint_0(0x1C1, actor);
+    cube_ids[0] = _gccubesearch_entrypoint_0(PROP_1C1_SUBGAME_POINT_UNKNOWN, actor);
     _gspropctrl_entrypoint_11(cube_ids[0], data->unkC);
     data->unk20 = mapModel_getWaterSurfaceY(actor->position);
     data->unk28 =
@@ -456,7 +456,7 @@ ActorAnimation D_808019D0_chfishshootgame[6] = {
     {2.16f, ASSET_1C4_ANIM_TEMPLE_OF_FISHES_FISH_DIE, 2},
     {1.0f, ASSET_1C2_ANIM_TEMPLE_OF_FISHES_FISH_SWIM, 0},
 };
-ActorData D_80801A00_chfishshootgame = {456, 447, ASSET_6DE_MODEL_JRL_TEMPLE_OF_FISHES_FISH, 1, D_808019D0_chfishshootgame, func_808015DC_chfishshootgame, func_80102EC0,
+ActorData D_80801A00_chfishshootgame = {MARKER_1C8_JRL_TEMPLE_OF_FISHES_FISH, PROP_1BF_JRL_TEMPLE_OF_FISHES_FISH, ASSET_6DE_MODEL_JRL_TEMPLE_OF_FISHES_FISH, 1, D_808019D0_chfishshootgame, func_808015DC_chfishshootgame, func_80102EC0,
     actor_draw, 0x1388, 0, 3.0f, 0, 0, {{0, 268}}, NULL, func_80108ED0, 0, 0,
     func_80801568_chfishshootgame, actor_new, {{-32736, 0}}, func_80801768_chfishshootgame,
     NULL};
@@ -464,7 +464,7 @@ s16 D_80801A48_chfishshootgame[14] = {44, -40, -40, -40, 40, 40, 40, 34, 12, 23,
 s16 D_80801A64_chfishshootgame[4] = {19, 1373, 27, 0};
 s16 D_80801A6C_chfishshootgame[4] = {19, 1372, 27, 0};
 s16 D_80801A74_chfishshootgame[4] = {19, 1180, 27, 0};
-ActorData D_80801A7C_chfishshootgame = {344, 464, ASSET_6F3_MODEL_CHRIS_P_BACON_UNKNOWN, 1, D_80801840_chfishshootgame, func_80102EC0, func_80102EC0, actor_draw,
+ActorData D_80801A7C_chfishshootgame = {MARKER_158_GENERIC, PROP_1D0_CHRIS_P_BACON_UNKNOWN, ASSET_6F3_MODEL_CHRIS_P_BACON_UNKNOWN, 1, D_80801840_chfishshootgame, func_80102EC0, func_80102EC0, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 
@@ -492,7 +492,7 @@ void func_80800A90_chfishshootgame(Actor *actor, f32 *out_pos)
 void func_80800AF0_chfishshootgame(Actor *param_0)
 {
     Actor *temp;
-    temp = func_80108528(0x1D0, param_0->position, 0, &param_0);
+    temp = func_80108528(PROP_1D0_CHRIS_P_BACON_UNKNOWN, param_0->position, 0, &param_0);
     param_0->unk3C = temp->unk0;
 }
 
@@ -511,7 +511,7 @@ void func_80800B30_chfishshootgame(Actor *actor)
     } else if (data->unk0[1] < spawn_pos[1]) {
         spawn_pos[1] = data->unk0[1];
     }
-    fish = func_80108528(0x1BF, spawn_pos, 0, &actor);
+    fish = func_80108528(PROP_1BF_JRL_TEMPLE_OF_FISHES_FISH, spawn_pos, 0, &actor);
     fish->unk3C = actor->unk0;
     fish->unk58 = data->unk18 * 100.0f + 100.0f;
     fish->unk50 = data->unk20;

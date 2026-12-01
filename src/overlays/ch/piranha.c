@@ -60,13 +60,13 @@ void func_80800280_chpiranha(Actor *actor);
 s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2);
 
 s16 D_80801B10_chpiranha[40] = {29, ASSET_63A_MODEL_BEE, 22, 2, 4, 128, 7, 3, 8, 204, 256, 3, 1047, 10000, 42, 0, 2, 512, 640, 21, 0, 166, 27, -1800, -1800, 35, 64, 39, -600, -600, 600, 600, 44, -300, 750, -300, 300, 900, 300, 0};
-ActorData D_80801B60_chpiranha = {705, 764, ASSET_73F_MODEL_FISH_1, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+ActorData D_80801B60_chpiranha = {MARKER_2C1_PIRANHA_1, PROP_2FC_PIRANHA_1, ASSET_73F_MODEL_FISH_1, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
-ActorData D_80801BA8_chpiranha = {706, 765, ASSET_73F_MODEL_FISH_1, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+ActorData D_80801BA8_chpiranha = {MARKER_2C2_PIRANHA_2, PROP_2FD_PIRANHA_2, ASSET_73F_MODEL_FISH_1, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
-ActorData D_80801BF0_chpiranha = {707, 766, ASSET_73F_MODEL_FISH_1, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+ActorData D_80801BF0_chpiranha = {MARKER_2C3_PIRANHA_3, PROP_2FE_PIRANHA_3, ASSET_73F_MODEL_FISH_1, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};
 
@@ -156,7 +156,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
     if (actor->unk3C != 0) {
         Actor *guard;
-        if (actor->unk3C->unk24_22 == 0x22F) {
+        if (actor->unk3C->unk24_22 == MARKER_22F_BAD_BEEHIVE) {
             guard = actorList_getFromMarker(actor->unk3C);
             ml_vec3f_copy(school->target, guard->position);
             school->target[1] += 250.0f;
@@ -200,7 +200,7 @@ void func_808002A0_chpiranha(Actor *actor)
             if (actor->unk3C != 0) {
                 guard = actorList_getFromMarker(actor->unk3C);
 
-                if (actor->unk3C->unk24_22 == 0x22F) {
+                if (actor->unk3C->unk24_22 == MARKER_22F_BAD_BEEHIVE) {
                     ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, school->target);
 
                     ml_vec3f_copy(actor->position, school->target);
@@ -231,7 +231,7 @@ void func_808002A0_chpiranha(Actor *actor)
             }
 
             if (actor->unk3C != 0) {
-                if (actor->unk3C->unk24_22 == 0x22F) {
+                if (actor->unk3C->unk24_22 == MARKER_22F_BAD_BEEHIVE) {
                     ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, school->target);
 
                     ml_vec3f_copy(actor->position, school->target);
@@ -256,7 +256,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
             PIRANHA_DATA(actor)->unk0[1] += 50.0f;
 
-            if (actor->unk0->unk24_22 == 0x2C2) {
+            if (actor->unk0->unk24_22 == MARKER_2C2_PIRANHA_2) {
                 actor->unk58 += dt;
 
                 if (dist_sq < 2500.0f && actor->unk58 > 0.5f && (actor->unk6C_0 > 0.0f) &&
@@ -312,7 +312,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
             actor->unk58 += dt;
 
-            if (actor->unk0->unk24_22 == 0x2C2) {
+            if (actor->unk0->unk24_22 == MARKER_2C2_PIRANHA_2) {
                 if (actor->unk58 > 0.5f && (actor->unk6C_0 > 0.0f) && func_8010D284() != 3 &&
                     func_80800CAC_chpiranha() > 5000.0f) {
                     func_80090434(0xD);
@@ -357,7 +357,7 @@ void func_808002A0_chpiranha(Actor *actor)
         case 5:
             ml_vec3f_copy(PIRANHA_DATA(actor)->unk0, school->target);
 
-            if (actor->unk0->unk24_22 != 0x2C2) {
+            if (actor->unk0->unk24_22 != MARKER_2C2_PIRANHA_2) {
                 if (dist_sq < 2500.0f) {
                     func_80800218_chpiranha(actor, 2);
                 }
@@ -418,7 +418,7 @@ void func_80800DD0_chpiranha(Actor *actor, PiranhaFish *fish)
     f32 speed_max;
 
     if (actor->unk70_10 != 7) {
-        radius = actor->unk70_10 == 4 ? (actor->unk0->unk24_22 == 0x2C2 ? 150.0f : 50.0f)
+        radius = actor->unk70_10 == 4 ? (actor->unk0->unk24_22 == MARKER_2C2_PIRANHA_2 ? 150.0f : 50.0f)
                                          : (actor->unk70_10 == 3 ? 100.0f : 150.0f);
         speed_min = actor->unk70_10 == 1 ? 20.0f : 40.0f;
         speed_max = actor->unk70_10 == 1 ? 40.0f : 80.0f;
@@ -444,7 +444,7 @@ void func_80800EFC_chpiranha(Actor *actor, f32 *anchor, f32 radius)
     if (1) {
     }
     if (actor->unk70_10 != 7) {
-        if (actor->unk0->unk24_22 != 0x2C2) {
+        if (actor->unk0->unk24_22 != MARKER_2C2_PIRANHA_2) {
             if (actor->unk70_10 == 5) {
                 speed_min = 20.0f;
             } else {
@@ -488,7 +488,7 @@ void func_8080106C_chpiranha(Actor *actor)
     i = 0;
     fish = school->fish;
     for (; i < actor->unk6C_0; i++, fish++) {
-        if (actor->unk0->unk24_22 == 0x2C1) {
+        if (actor->unk0->unk24_22 == MARKER_2C1_PIRANHA_1) {
             // Matching: x and y are separate temporaries for the match.
             x = rand_fBounded(-150.0f, 150.0f);
             y = rand_fBounded(-150.0f, 150.0f);
@@ -580,7 +580,7 @@ void func_8080154C_chpiranha(Actor *actor)
     if (!func_8010C500(actor)) {
         give_up = 1;
     }
-    if (actor->unk0->unk24_22 != 0x2C2) {
+    if (actor->unk0->unk24_22 != MARKER_2C2_PIRANHA_2) {
         if (!func_8010C9B0(actor->position, 900)) {
             give_up = 1;
         }
@@ -617,15 +617,15 @@ Actor *func_808016D0_chpiranha(Actor *actor)
     f32 found_dist;
     s32 pad;
 
-    nearest = _subaddiefind_entrypoint_0(actor->position, 0x211, -1, &nearest_dist);
-    found = _subaddiefind_entrypoint_0(actor->position, 0x199, -1, &found_dist);
+    nearest = _subaddiefind_entrypoint_0(actor->position, PROP_211_BEEHIVE, -1, &nearest_dist);
+    found = _subaddiefind_entrypoint_0(actor->position, PROP_199_PIRANHA_GUARD_TARGET_UNKNOWN, -1, &found_dist);
     if (found && !nearest)
         nearest = found;
     if (found && nearest && (found_dist < nearest_dist || nearest_dist > 500.0f)) {
         nearest = found;
         nearest_dist = found_dist;
     }
-    found = _subaddiefind_entrypoint_0(actor->position, 0x19A, -1, &found_dist);
+    found = _subaddiefind_entrypoint_0(actor->position, PROP_19A_BAD_BEEHIVE, -1, &found_dist);
     if (found && !nearest)
         nearest = found;
     if (found && nearest && (found_dist < nearest_dist || nearest_dist > 500.0f)) {
@@ -655,7 +655,7 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
         guard = func_808016D0_chpiranha(actor);
         school->floor_y = actor->position[1];
         ml_vec3f_copy(school->target, actor->unk3C ? guard->position : actor->position);
-        if (actor->unk0->unk24_22 == 0x2C1)
+        if (actor->unk0->unk24_22 == MARKER_2C1_PIRANHA_1)
             school->target[1] += 250.0f;
         else
             school->target[1] += 100.0f;
@@ -674,7 +674,7 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
         school->drawn = 1;
         if (actor->unk3C)
             flag_setValue(FLAG_034_PIRANHA_GUARD_UNUSED, 1);
-        if (actor->unk0->unk24_22 == 0x2C1)
+        if (actor->unk0->unk24_22 == MARKER_2C1_PIRANHA_1)
             func_80800218_chpiranha(actor, actor->unk3C ? 1 : 2);
         else
             func_80800218_chpiranha(actor, actor->unk3C ? 7 : 2);

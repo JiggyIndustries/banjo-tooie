@@ -17,7 +17,7 @@ subaddiedialog_UnkStruct1 D_808004B0_chdingpot[5] = {
     {0xFFFEDFFF, ASSET_120F_DIALOG_NPC_REFUSE_STRANGER, 3, 0},
 };
 ActorAnimation D_808004D8_chdingpot[5] = {{0.0f, 0, 0}, {6.4f, ASSET_2B0_ANIM_DINGPOT_IDLE, 1}, {6.4f, ASSET_2B0_ANIM_DINGPOT_IDLE, 1}, {3.4f, ASSET_2B1_ANIM_DINGPOT_PLAYER_INSIDE, 2}, {1.0f, ASSET_2B2_ANIM_DINGPOT_LAUNCH, 2}};
-ActorData D_80800500_chdingpot = {815, 977, ASSET_7A7_MODEL_DINGPOT, 1, D_808004D8_chdingpot, func_80800040_chdingpot, func_80105834,
+ActorData D_80800500_chdingpot = {MARKER_32F_DINGPOT, PROP_3D1_DINGPOT, ASSET_7A7_MODEL_DINGPOT, 1, D_808004D8_chdingpot, func_80800040_chdingpot, func_80105834,
     actor_draw, 0x9C4, 0, 4.0f, 0, 0, {{0, 2312}}, NULL, NULL, 0, 0, func_8080000C_chdingpot,
     actor_new, {{-32768, 1026}}, func_8080021C_chdingpot, NULL};
 f32 D_80800548_chdingpot[8] = {0.571f, 0.608f, 0.645f, 0.685f, 0.716f, 0.75f, 0.791f, -1.0f};

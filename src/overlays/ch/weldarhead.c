@@ -18,7 +18,7 @@ void func_8080000C_chweldarhead(Actor* this);
 s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2);
 
 f32 D_808004E0_chweldarhead[4] = {146.0f, 146.0f, 146.0f, 73.0f};
-ActorData D_808004F0_chweldarhead = {344, 326, ASSET_870_MODEL_WELDAR_HEAD, 1, NULL, func_80800170_chweldarhead, func_80105834, actor_draw,
+ActorData D_808004F0_chweldarhead = {MARKER_158_GENERIC, PROP_146_WELDAR_HEAD, ASSET_870_MODEL_WELDAR_HEAD, 1, NULL, func_80800170_chweldarhead, func_80105834, actor_draw,
     0x3E8, 0, 2.4f, 0, 0, {{0, 1280}}, NULL, NULL, 0x30, 0, func_8080000C_chweldarhead,
     actor_new, {{-32768, 1026}}, func_808001E4_chweldarhead, NULL};
 subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, ASSET_120F_DIALOG_NPC_REFUSE_STRANGER, 0, 181, 0, 12, 0, 0, 2};
@@ -41,11 +41,11 @@ void func_8080000C_chweldarhead(Actor* this)
         actor_mark_delete(this);
         return;
     }
-    _subaddiemarker_entrypoint_1(this, 0x320, 0x32, &mem->marker, 1);
+    _subaddiemarker_entrypoint_1(this, PROP_320_POINT_B_UNKNOWN, 0x32, &mem->marker, 1);
     if (flag_getAndSetValue(FLAG3_9C9_UNKNOWN, 0)) {
         player = character_getActiveIndex();
-        _subaddiemarker_entrypoint_1(this, 0x320, 0x33, &record1, 1);
-        _subaddiemarker_entrypoint_1(this, 0x320, 0x34, &record2, 1);
+        _subaddiemarker_entrypoint_1(this, PROP_320_POINT_B_UNKNOWN, 0x33, &record1, 1);
+        _subaddiemarker_entrypoint_1(this, PROP_320_POINT_B_UNKNOWN, 0x34, &record2, 1);
         func_800F8294(player, record1.position);
         func_800F497C(player);
         func_800F49D4(player, actor_sendGotoDone, this->unk0);
@@ -97,7 +97,7 @@ s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2)
             return 3;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            spawned = func_80108528(0x210, mem->marker.position, mem->marker.rotation, &this);
+            spawned = func_80108528(PROP_210_SHOCK_SPRING_PAD, mem->marker.position, mem->marker.rotation, &this);
             func_80102FDC(spawned, mem->marker.value);
             if (this->unk64_20) {
                 _chappearfx_entrypoint_1(spawned, 0x22, 1, 1.0f);

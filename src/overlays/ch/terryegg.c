@@ -64,15 +64,15 @@ ActorAnimation D_808012C0_chterryegg[13] = {
     {3.93f, ASSET_1FB_ANIM_TERRY_BABY_UNKNOWN, 1},
     {8.6f, ASSET_1FA_ANIM_TERRY_BABY_IDLE, 1},
 };
-ActorData D_80801328_chterryegg = {786, 938, ASSET_702_MODEL_TERRY_EGG, 1, D_80801280_chterryegg, func_808000A8_chterryegg, func_80105834,
+ActorData D_80801328_chterryegg = {MARKER_312_TERRY_EGG, PROP_3AA_TERRY_EGG, ASSET_702_MODEL_TERRY_EGG, 1, D_80801280_chterryegg, func_808000A8_chterryegg, func_80105834,
     actor_drawWithPreDrawEvent, 0x3E8, 0, 0.8f, 0, ASSET_7BD_PALETTE_TERRY_EGG_1, {{16384, 2056}}, NULL, NULL, 0, 0x810,
     func_80800030_chterryegg, actor_new, {{-32255, 9218}}, func_8080023C_chterryegg,
     NULL};
-ActorData D_80801370_chterryegg = {158, 982, ASSET_703_MODEL_TERRY_BABY_2, 1, D_808012C0_chterryegg, func_808005C4_chterryegg, func_808009B4_chterryegg,
+ActorData D_80801370_chterryegg = {MARKER_09E_TERRY_BABY, PROP_3D6_TERRY_BABY, ASSET_703_MODEL_TERRY_BABY_2, 1, D_808012C0_chterryegg, func_808005C4_chterryegg, func_808009B4_chterryegg,
     actor_draw, 0x7D0, 0, 0.4f, 0, 0, {{16388, 260}}, NULL, func_80108ED0, 4,
     0, func_8080057C_chterryegg, actor_new, {{-32768, 16}}, func_80800A2C_chterryegg,
     NULL};
-ActorData D_808013B8_chterryegg = {158, 983, ASSET_703_MODEL_TERRY_BABY_2, 11, D_808012C0_chterryegg, func_80800C48_chterryegg, func_80105834,
+ActorData D_808013B8_chterryegg = {MARKER_09E_TERRY_BABY, PROP_3D7_TERRY_BABY_IN_NEST, ASSET_703_MODEL_TERRY_BABY_2, 11, D_808012C0_chterryegg, func_80800C48_chterryegg, func_80105834,
     actor_draw, 0x7D0, 0, 0.4f, 0, 0, {{20608, 8448}}, NULL, NULL, 0, 0, NULL,
     actor_new, {{-32256, 9234}}, func_80800C70_chterryegg, NULL};
 s16 D_80801400_chterryegg[8] = {19, 1023, 13, 294, 320, 22, 12000, 0};
@@ -103,7 +103,7 @@ void func_80800030_chterryegg(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    _glsplinefind_entrypoint_0(0x357U, arg0->position);
+    _glsplinefind_entrypoint_0(PROP_357_TERRY_BABY_PATH_START, arg0->position);
     func_80103014(arg0);
     func_80800CF4_chterryegg(arg0, 4.0f);
 }
@@ -228,7 +228,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
             _subaddiepalette_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 1U), ASSET_7BD_PALETTE_TERRY_EGG_1);
             TERRYEGG_DATA(arg0)->unk10 = 255.0f;
         }
-        _subaddiefind_entrypoint_7(arg0, 0x3D6, 0x64);
+        _subaddiefind_entrypoint_7(arg0, PROP_3D6_TERRY_BABY, 0x64);
         break;
     default:
         return 0;
@@ -310,7 +310,7 @@ void func_808005C4_chterryegg(Actor *actor)
             if (_subaddietaxi_entrypoint_1(actor, actor->unk74_7 - 0x2B)) {
                 func_80102424(actor, 0xB);
                 flag_setValueTrue(actor->unk74_7 - 0x32 + FLAG_175_TDL_TERRY_EGG_1_RETURNED);
-                event_sendToActorsOfType(0x36F, EVENT_31_RETURNED, actor->unk74_7 - 0x32);
+                event_sendToActorsOfType(PROP_36F_TERRY, EVENT_31_RETURNED, actor->unk74_7 - 0x32);
             }
             break;
         case 10:
@@ -418,7 +418,7 @@ void func_80800C08_chterryegg(Actor* arg0)
     s32* sp1C;
 
     sp1C = actor_getAdditionalMem(arg0, 0U);
-    *sp1C = _glsplinefind_entrypoint_0(0x357U, arg0->position);
+    *sp1C = _glsplinefind_entrypoint_0(PROP_357_TERRY_BABY_PATH_START, arg0->position);
 }
 
 void func_80800C48_chterryegg(Actor* arg0)
@@ -460,7 +460,7 @@ void func_80800D88_chterryegg(s32 arg0, f32* arg1)
     s32 index;
     s32 temp_v0;
 
-    temp_v0 = _gccubesearch_entrypoint_9(0x3D7, B_80801460_chterryegg, 4);
+    temp_v0 = _gccubesearch_entrypoint_9(PROP_3D7_TERRY_BABY_IN_NEST, B_80801460_chterryegg, 4);
     for (index = 0; index < temp_v0; index++)
     {
         if ((arg0 + 0x2B) == (B_80801460_chterryegg[index]->unk6_7))

@@ -13,7 +13,7 @@ void chtempleinternaldoor_update(Actor* arg0);
 void func_8080000C_chtempleinternaldoor(Actor* arg0);
 s32 chtempleinternaldoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001C0_chtempleinternaldoor = {172, 694, ASSET_840_MODEL_MT_TARGITZAN_TEMPLE_DOOR_1, 1, NULL, chtempleinternaldoor_update, func_80105834, actor_draw,
+ActorData D_808001C0_chtempleinternaldoor = {MARKER_0AC_DOOR, PROP_2B6_MT_TEMPLE_INTERNAL_DOOR, ASSET_840_MODEL_MT_TARGITZAN_TEMPLE_DOOR_1, 1, NULL, chtempleinternaldoor_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtempleinternaldoor,
     actor_new, {{-32768, 9218}}, chtempleinternaldoor_eventHandler, NULL};
 TempleInternalDoorInfo D_80800208_chtempleinternaldoor[13] = {{ASSET_83F_MODEL_MT_TARGITZAN_TEMPLE_BOSS_DOOR, 1.9e+02f}, {ASSET_840_MODEL_MT_TARGITZAN_TEMPLE_DOOR_1, 1.9e+02f}, {ASSET_841_MODEL_MT_TARGITZAN_TEMPLE_DOOR_2, 205.0f}, {ASSET_842_MODEL_MT_TARGITZAN_TEMPLE_DOOR_3, 1.5e+02f}, {ASSET_843_MODEL_MT_TARGITZAN_TEMPLE_DOOR_4,

@@ -11,8 +11,8 @@ MoveData D_808000C0_chmole_cuckoo[] =
 };
 ActorData D_808000D0_chmole_cuckoo = 
 {
-	/*0x0*/ 0x02EA,
-	/*0x2*/ 0x0376,
+	/*0x0*/ MARKER_2EA_MOLE,
+	/*0x2*/ PROP_376_CCL_JAMJARS,
 	/*0x4*/ 0x0,
 	/*0x6*/ 0x1,
 	/*0x8*/ 0,

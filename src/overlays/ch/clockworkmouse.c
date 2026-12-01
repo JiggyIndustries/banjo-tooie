@@ -446,7 +446,7 @@ void func_80800C64_chclockworkmouse(Actor *actor) {
     Unk80100094 *sp1C;
 
     sp1C = ((Unk80100094 *)actor_getAdditionalMem(actor, 0));
-    if ((func_8009EA64() == 0x171) && (sp1C->unk100 != 0)) {
+    if ((func_8009EA64() == PROP_171_CLOCKWORK_MOUSE) && (sp1C->unk100 != 0)) {
         sp1C->unk100 = 0;
         func_80800C14_chclockworkmouse(actor);
         CLOCKWORK_DATA(actor)->unkC = 0.0f;
@@ -523,7 +523,7 @@ void func_80800E8C_chclockworkmouse(Actor *actor, s32 arg1) {
 }
 
 void func_80800ED0_chclockworkmouse(Actor *actor) {
-    if (func_8009EA64() == 0x171) {
+    if (func_8009EA64() == PROP_171_CLOCKWORK_MOUSE) {
         func_800907C0(actor->position);
         activePlayer_setRotation(actor->rotation);
     }
@@ -733,7 +733,7 @@ void func_80801588_chclockworkmouse(Actor* actor) {
     }
 }
 
-ActorData D_80803E48_chclockworkmouse = {344, 369, ASSET_8A0_MODEL_CLOCKWORK_MOUSE_1, 17, NULL, func_80801588_chclockworkmouse, func_80801588_chclockworkmouse,
+ActorData D_80803E48_chclockworkmouse = {MARKER_158_GENERIC, PROP_171_CLOCKWORK_MOUSE, ASSET_8A0_MODEL_CLOCKWORK_MOUSE_1, 17, NULL, func_80801588_chclockworkmouse, func_80801588_chclockworkmouse,
     func_80801CFC_chclockworkmouse, 0x5DC, 0, 0.0f, 0, 0, {{8, 36}}, func_80801848_chclockworkmouse,
     NULL, 0x120, 0, func_808018BC_chclockworkmouse, actor_new, {{-32768, 2}},
     func_80801BF0_chclockworkmouse, NULL};
@@ -743,7 +743,7 @@ f32 D_80803EB0_chclockworkmouse[3] = {0.0f, 0.5f, -1.0f};
 f32 D_80803EBC_chclockworkmouse[5] = {0.65f, 0.75f, 0.8f, 0.85f, -1.0f};
 f32 D_80803ED0_chclockworkmouse[4] = {140.0f, 217.0f, 217.0f, 0.0f};
 f32 D_80803EE0_chclockworkmouse[4] = {217.0f, 217.0f, 217.0f, 108.5f};
-ActorData D_80803EF0_chclockworkmouse = {344, 899, ASSET_67B_MODEL_CANARY_MARY, 17, D_80803984_chclockworkmouse, func_80802CC8_chclockworkmouse,
+ActorData D_80803EF0_chclockworkmouse = {MARKER_158_GENERIC, PROP_383_CCL_CANARY_MARY, ASSET_67B_MODEL_CANARY_MARY, 17, D_80803984_chclockworkmouse, func_80802CC8_chclockworkmouse,
     func_80802CC8_chclockworkmouse, func_8080364C_chclockworkmouse, 0x9C4, 0x2710,
     0.0f, 0, 0, {{136, 1380}}, func_80802170_chclockworkmouse, NULL, 0x10, 0, func_80801FC8_chclockworkmouse,
     actor_new, {{-31744, 2}}, func_808032F8_chclockworkmouse, NULL};
@@ -756,8 +756,8 @@ void func_80801850_chclockworkmouse(Actor *actor) {
     s32 pad;
     f32 sp1C[3];
 
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x226, actor->position), sp1C);
-    temp_v0 = func_80108528(0x383, sp1C, 0, &actor);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(PROP_226_POINT_C_UNKNOWN, actor->position), sp1C);
+    temp_v0 = func_80108528(PROP_383_CCL_CANARY_MARY, sp1C, 0, &actor);
     actor->unk3C = temp_v0->unk0;
     temp_v0->unk3C = actor->unk0;
     func_80100120(temp_v0);
@@ -783,16 +783,16 @@ void func_808018BC_chclockworkmouse(Actor* actor) {
         break;
     case 1:
         if (actor->unk64_19) {
-            sp24->unk0.shorts.unk0 = _glsplinefind_entrypoint_0(0x314, actor->position);
+            sp24->unk0.shorts.unk0 = _glsplinefind_entrypoint_0(PROP_314_CANARY_MARY_RACE_2_PLAYER_START, actor->position);
         } else {
-            sp24->unk0.shorts.unk0 = _glsplinefind_entrypoint_0(0x313, actor->position);
+            sp24->unk0.shorts.unk0 = _glsplinefind_entrypoint_0(PROP_313_CANARY_MARY_RACE_1_PLAYER_START, actor->position);
         }
         func_801058C4(actor, sp24->unk0.shorts.unk0, CLOCKWORK_DATA(actor)->unkC, 0);
         func_8080111C_chclockworkmouse(actor);
         break;
     case 2:
         if (actor->unk64_19) {
-            prop = _gccubesearch_entrypoint_0(PROP_201_CHEATOPAGE_SPAWN, actor);
+            prop = _gccubesearch_entrypoint_0(PROP_201_CHEATO_PAGE_SPAWN, actor);
         } else {
             prop = _gccubesearch_entrypoint_0(PROP_1F6_JIGGY_SPAWN, actor);
         }
@@ -944,9 +944,9 @@ void func_80801FC8_chclockworkmouse(Actor* actor) {
         break;
     case 1:
         if (actor->unk64_19) {
-            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x385, sp2C);
+            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(PROP_385_CANARY_MARY_RACE_2_START, sp2C);
         } else {
-            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x384, sp2C);
+            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(PROP_384_CANARY_MARY_RACE_1_START, sp2C);
         }
         func_80800024_chclockworkmouse(0);
         func_808026E0_chclockworkmouse(actor, 5);
@@ -954,13 +954,13 @@ void func_80801FC8_chclockworkmouse(Actor* actor) {
     case 2:
         func_808026E0_chclockworkmouse(actor, 0xF);
         if (actor->unk64_19) {
-            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x389, sp2C);
+            sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(PROP_389_CANARY_MARY_RACE_2_END_PATH, sp2C);
         }
         func_8080019C_chclockworkmouse(actor);
         break;
     }
     if ((collectable_isSpawned(CHEATO_PAGE_4_GGM_CANARY_MARY, TYPE_4_CHEATO) != 0) && (flag_getValue(FLAG_504_CCL_CANARY_MARY_ARRIVED) == 0)) {
-        sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(0x388, actor->position);
+        sp28->unkC.shorts[0] = _glsplinefind_entrypoint_0(PROP_388_CANARY_MARY_PRE_RACE_PATH, actor->position);
         func_801058C4(actor, sp28->unkC.shorts[0], CLOCKWORK_DATA(actor)->unkC, 0);
         if (_glcutDll_entrypoint_19(0x55) != 0) {
             func_808026E0_chclockworkmouse(actor, 0x14);

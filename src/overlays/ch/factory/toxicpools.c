@@ -34,14 +34,14 @@ s32 func_808003DC_chfactorytoxicpools(Actor* this, s32 msg, s32 arg2);
 void func_80800670_chfactorytoxicpools(Actor* this);
 void func_8080057C_chfactorytoxicpools(Actor* this);
 
-ActorData D_80800940_chfactorytoxicpools = {835, 964, ASSET_7C1_MODEL_GI_WASTE_DISPOSAL_SWITCH, 1, D_8011A270, func_808000D0_chfactorytoxicpools, func_80102EC0,
+ActorData D_80800940_chfactorytoxicpools = {MARKER_343_SWITCH, PROP_3C4_GI_WASTE_DISPOSAL_SWITCH, ASSET_7C1_MODEL_GI_WASTE_DISPOSAL_SWITCH, 1, D_8011A270, func_808000D0_chfactorytoxicpools, func_80102EC0,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 8, func_80800024_chfactorytoxicpools,
     actor_new, {{-32760, 11282}}, func_80800190_chfactorytoxicpools, NULL};
-ActorData D_80800988_chfactorytoxicpools = {835, 965, ASSET_749_MODEL_SWITCH_UNKNOWN, 1, D_8011A298, func_80800338_chfactorytoxicpools, func_80102EC0,
+ActorData D_80800988_chfactorytoxicpools = {MARKER_343_SWITCH, PROP_3C5_GI_TOXIC_WASTE_SWITCH, ASSET_749_MODEL_SWITCH_UNKNOWN, 1, D_8011A298, func_80800338_chfactorytoxicpools, func_80102EC0,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, _chswitch_entrypoint_0, 0,
     8, func_808002B8_chfactorytoxicpools, actor_new, {{-32760, 9232}}, func_808003DC_chfactorytoxicpools,
     NULL};
-ActorData D_808009D0_chfactorytoxicpools = {52, 1074, 0, 1, NULL, func_80800670_chfactorytoxicpools, func_80102EC0, func_8010A730,
+ActorData D_808009D0_chfactorytoxicpools = {MARKER_034_GI_TOXIC_POOL_CONTROLLER, PROP_432_GI_TOXIC_POOL_CONTROLLER, 0, 1, NULL, func_80800670_chfactorytoxicpools, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xE4, 0, func_8080057C_chfactorytoxicpools,
     actor_new, {{-32768, 9730}}, NULL, NULL};
 s16 D_80800A18_chfactorytoxicpools[16] = {19, 1386, 24, 10, 192, 12, 0, 1843, 192, 268, 21, 51, 1868, 128, 20, 0};
@@ -236,7 +236,7 @@ void func_8080057C_chfactorytoxicpools(Actor* this)
     f32 pos[3];
 
     mem = actor_getAdditionalMem(this, 0);
-    mem->count = _gccubesearch_entrypoint_9(0x154, props, 8);
+    mem->count = _gccubesearch_entrypoint_9(PROP_154_POINT_A_UNKNOWN, props, 8);
     for (i = 0; i < mem->count; i++) {
         ml_vec3s_to_vec3f(pos, props[i]->position);
         mem->entries[i].id = func_800CBC3C(pos);

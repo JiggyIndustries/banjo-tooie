@@ -100,14 +100,14 @@ ActorAnimation D_80800FCC_chmineprospector[9] = {
     {2.8f, ASSET_2A4_ANIM_BULLION_BILL_IDLE_2, 9},
 };
 ActorAnimation D_80801014_chmineprospector[3] = {{0.0f, 0, 0}, {0.3f, ASSET_1DA_ANIM_DILBERTA_WALK, 1}, {2.1f, ASSET_1DB_ANIM_DILBERTA_UNKNOWN, 1}};
-ActorData D_8080102C_chmineprospector = {405, 323, ASSET_790_MODEL_BULLION_BILL, 1, D_80800FCC_chmineprospector, func_80800024_chmineprospector,
+ActorData D_8080102C_chmineprospector = {MARKER_195_BULLION_BILL, PROP_143_BULLION_BILL, ASSET_790_MODEL_BULLION_BILL, 1, D_80800FCC_chmineprospector, func_80800024_chmineprospector,
     func_80105834, func_80800340_chmineprospector, 0, 0, 0.0f, 0, 0, {{16384, 290}},
     func_80800E00_chmineprospector, NULL, 0x14, 0, func_8080029C_chmineprospector,
     actor_new, {{-32256, 1426}}, func_80800398_chmineprospector, NULL};
-ActorData D_80801074_chmineprospector = {422, 337, ASSET_791_MODEL_GGM_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80801074_chmineprospector = {MARKER_1A6_BULLION_BILL_UNKNOWN, PROP_151_BULLION_BILL_UNKNOWN, ASSET_791_MODEL_GGM_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800DF8_chmineprospector, actor_new,
     {{-32760, 3090}}, NULL, NULL};
-ActorData D_808010BC_chmineprospector = {423, 338, ASSET_66D_MODEL_DILBERTA, 1, D_80801014_chmineprospector, func_80102EC0, func_80800AF0_chmineprospector,
+ActorData D_808010BC_chmineprospector = {MARKER_1A7_GGM_DILBERTA, PROP_152_GGM_DILBERTA, ASSET_66D_MODEL_DILBERTA, 1, D_80801014_chmineprospector, func_80102EC0, func_80800AF0_chmineprospector,
     actor_draw, 0, 0, 1.0f, 0, 0, {{16388, 288}}, func_80800E00_chmineprospector,
     NULL, 0, 0, func_80800BF4_chmineprospector, actor_new, {{-32256, 1426}},
     func_80800CD4_chmineprospector, NULL};
@@ -205,7 +205,7 @@ void func_8080029C_chmineprospector(Actor *param_0)
     state = actor_getAdditionalMem(param_0, 0);
     ml_vec3f_copy(MINEPROSPECTOR_DATA(param_0)->unk10, param_0->position);
 
-    if (_subaddiemarker_entrypoint_0(param_0, 0x152, &marker_pos, 1) != 0) {
+    if (_subaddiemarker_entrypoint_0(param_0, PROP_152_GGM_DILBERTA, &marker_pos, 1) != 0) {
         ml_vec3f_copy(state->unk0, marker_pos.position);
         state->unkC = marker_pos.rotation;
     }
@@ -381,7 +381,7 @@ void func_808008A4_chmineprospector(Actor *param_0)
     local_3 = actor_getAdditionalMem(param_0, 0);
     local_2[0] = 0.0f;
     local_2[1] = local_3->unkC;
-    local_0 = func_8010856C(0x152, local_3->unk0, local_2);
+    local_0 = func_8010856C(PROP_152_GGM_DILBERTA, local_3->unk0, local_2);
     func_80108944(local_0, actorList_getFromMarker(local_1));
     func_80105A9C(local_0, 450.0f);
 
@@ -461,7 +461,7 @@ void func_80800AF0_chmineprospector(Actor *param_0)
                 _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_F91_DIALOG_DILBERTA_GGM_RETURNED, 6, param_0->position, 0x32);
             }
             if (func_80105998(param_0, 0.6f)) {
-                event_sendToActorsOfType(0x143, EVENT_31_RETURNED, 0);
+                event_sendToActorsOfType(PROP_143_BULLION_BILL, EVENT_31_RETURNED, 0);
             }
             if (func_80105A5C(param_0)) {
                 func_80102424(param_0, 2);

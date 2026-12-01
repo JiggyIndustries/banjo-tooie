@@ -15,7 +15,7 @@ s16 D_80800270_chfloorbubbles[46] = {
     29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 44, 0, 50, 0, 0, 70, 0, 27, 150, 200, 7, 1, 21, 0, 204, 43, 384, 640, 10,
     -12, -100, -12, 12, 0, 12, 32, -1, -257, 34, 30, 38, 20, 25, 47, 64, 64, 0, 0, 25, 0, 51, 0
 };
-ActorData D_808002CC_chfloorbubbles = {527, 687, ASSET_674_MODEL_ENEMY_TORCH, 1, NULL, func_80800000_chfloorbubbles, func_80105834, func_8010A730,
+ActorData D_808002CC_chfloorbubbles = {MARKER_20F_FLOOR_BUBBLES, PROP_2AF_FLOOR_BUBBLES, ASSET_674_MODEL_ENEMY_TORCH, 1, NULL, func_80800000_chfloorbubbles, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{0, 0}}, func_80800244_chfloorbubbles, NULL, 0x78, 0,
     func_8080010C_chfloorbubbles, actor_new, {{-32768, 1538}}, NULL, NULL};
 

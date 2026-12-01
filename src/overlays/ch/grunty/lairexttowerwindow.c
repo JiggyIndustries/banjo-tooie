@@ -11,7 +11,7 @@ s16 D_808000D0_chgruntylairexttowerwindow[54] = {
     -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 6426, 0, 0
 };
 s16 D_8080013C_chgruntylairexttowerwindow[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0};
-ActorData D_80800150_chgruntylairexttowerwindow = {172, 907, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800150_chgruntylairexttowerwindow = {MARKER_0AC_DOOR, PROP_38B_GRUNTY_LAIR_EXT_TOWER_WINDOW, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chgruntylairexttowerwindow,
     actor_new, {{-32768, 10240}}, func_80800008_chgruntylairexttowerwindow, NULL};
 

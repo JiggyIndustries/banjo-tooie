@@ -2,7 +2,7 @@
 
 Prop* B_808001E0_subaddiemarker[40];
 
-s32 subaddiemarker_entrypoint_0(Actor *arg0, s32 propId, MarkerRecord* record, s32 arg3)
+s32 subaddiemarker_entrypoint_0(Actor *arg0, PropId propId, MarkerRecord* record, s32 arg3)
 {
     s32 count;
     s32 i;
@@ -18,7 +18,7 @@ s32 subaddiemarker_entrypoint_0(Actor *arg0, s32 propId, MarkerRecord* record, s
     return count;
 }
 
-s32 subaddiemarker_entrypoint_1(Actor *arg0, s32 propId, s32 type, MarkerRecord* record, s32 arg4)
+s32 subaddiemarker_entrypoint_1(Actor *arg0, PropId propId, s32 type, MarkerRecord* record, s32 arg4)
 {
     s32 count;
     s32 found;

@@ -486,7 +486,7 @@ void func_80099B94(PlayerState *player)
                 player_affectCurrentHealth(player, -func_80099A58(player));
                 if (player->deathmatch) {
                     if (player_getCurrentHealth(player) == 0)
-                        event_sendToActorsOfType(708, EVENT_70_MULTIPLAYER_KILL,
+                        event_sendToActorsOfType(PROP_2C4_FPS_GAME, EVENT_70_MULTIPLAYER_KILL,
                                                  player->unk184 * 16 | func_80099A70(player));
                     if (player_getTransformation(player) == TRANSFORM_6_BEE) {
                         state = _badata_entrypoint_26(player);

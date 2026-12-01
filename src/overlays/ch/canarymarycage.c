@@ -20,7 +20,7 @@ s16 D_80800628_chcanarymarycage[32] = {
     512, 1024, 512, 768, 43, 1024, 1792, 22, 4, 0, 0
 };
 s16 D_80800668_chcanarymarycage[6] = {19, 1224, 22, 32000, 0, 0};
-ActorData D_80800674_chcanarymarycage = {602, 374, ASSET_67D_MODEL_CANARY_MARY_CAGE, 1, NULL, func_8080018C_chcanarymarycage, func_80105834, func_8010A730,
+ActorData D_80800674_chcanarymarycage = {MARKER_25A_CANARY_MARY_CAGE, PROP_176_CANARY_MARY_CAGE, ASSET_67D_MODEL_CANARY_MARY_CAGE, 1, NULL, func_8080018C_chcanarymarycage, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{8, 3076}}, func_808002E0_chcanarymarycage, func_80108ED0,
     8, 0, func_80800284_chcanarymarycage, actor_new, {{-32768, 8192}}, func_80800410_chcanarymarycage,
     NULL};

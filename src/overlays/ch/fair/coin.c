@@ -11,7 +11,7 @@ typedef struct {
 void func_80800000_chfaircoin(Actor* arg0);
 
 s16 D_80800150_chfaircoin[6] = {19, 1008, 22, 28000, 0, 0};
-ActorData D_8080015C_chfaircoin = {632, 358, ASSET_7D2_MODEL_WW_COIN, 1, NULL, func_80800000_chfaircoin, func_80105834, actor_draw,
+ActorData D_8080015C_chfaircoin = {MARKER_278_WW_COIN, PROP_166_WW_COIN, ASSET_7D2_MODEL_WW_COIN, 1, NULL, func_80800000_chfaircoin, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 
@@ -33,7 +33,7 @@ Actor* chfaircoin_entrypoint_0(f32* arg0, f32* arg1, f32 arg2)
 {
     Actor* temp_v0;
 
-    temp_v0 = actor_spawnWithYaw_f32(0x166U, arg0, 0);
+    temp_v0 = actor_spawnWithYaw_f32(PROP_166_WW_COIN, arg0, 0);
     ml_vec3f_copy(FAIRCOIN_DATA(temp_v0)->unk0, arg1);
     ml_vec3f_copy(FAIRCOIN_DATA(temp_v0)->unk10, arg0);
     FAIRCOIN_DATA(temp_v0)->unkC = arg2;

@@ -7,7 +7,7 @@ void func_80800014_chkingjinjobits(Actor* arg0);
 void func_8080000C_chkingjinjobits(Actor *arg0);
 s32 func_8080029C_chkingjinjobits(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800A80_chkingjinjobits = {344, 1259, 0, 1, NULL, func_80800014_chkingjinjobits, func_80105834, func_8010A730,
+ActorData D_80800A80_chkingjinjobits = {MARKER_158_GENERIC, PROP_4EB_KING_JINJO_BITS, 0, 1, NULL, func_80800014_chkingjinjobits, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chkingjinjobits,
     actor_new, {{-32768, 9730}}, func_8080029C_chkingjinjobits, NULL};
 f32 D_80800AC8_chkingjinjobits[3] = {0.0f, 1.8e+03f, 0.0f};
@@ -143,7 +143,7 @@ void func_80800354_chkingjinjobits(Actor* arg0)
                 keep = TRUE;
             } else if (!func_800DB9B0() && !lifeSapped && !towerFinished && map_getCurrentExit() == 1 && collected) {
                 player = character_getActiveIndex();
-                _subaddiemarker_entrypoint_1(arg0, 0x154, 0x32, &record, 1);
+                _subaddiemarker_entrypoint_1(arg0, PROP_154_POINT_A_UNKNOWN, 0x32, &record, 1);
                 func_800F497C(player);
                 func_800F49A8(player, 1);
                 func_800F49D4(player, actor_sendGotoDone, arg0->unk0);

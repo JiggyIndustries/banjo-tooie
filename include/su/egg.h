@@ -12,7 +12,7 @@ s16 _suegg_entrypoint_6(Unk80132ED0 *, f32 *, s32 *);
 s16 _suegg_entrypoint_7(Unk80132ED0*);
 s32 _suegg_entrypoint_8(Actor*);
 s32 _suegg_entrypoint_9(Actor*, s32);
-Actor* _suegg_entrypoint_11(s32, f32 *, s32);
+Actor* _suegg_entrypoint_11(PropId, f32 *, s32);
 s32 _suegg_entrypoint_12(Actor*);
 s32 _suegg_entrypoint_13(Actor*);
 s32 _suegg_entrypoint_14(Actor*);

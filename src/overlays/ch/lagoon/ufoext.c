@@ -34,7 +34,7 @@ s16 D_80800500_chlagoonufoext[8] = {19, 1520, 22, 18000, 1, 10000, 15000, 0};
 s16 D_80800510_chlagoonufoext[10] = {19, 1247, 22, 12000, 27, 258, 1, 10000, 15000, 0};
 s16 D_80800524_chlagoonufoext[10] = {19, 1205, 10, 217, 22, 25000, 1, 10000, 15000, 0};
 ActorAnimation D_80800538_chlagoonufoext[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {30.0f, ASSET_1CD_ANIM_UFO_TAKEOFF, 0}};
-ActorData D_80800558_chlagoonufoext = {344, 450, ASSET_6FC_MODEL_UFO, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
+ActorData D_80800558_chlagoonufoext = {MARKER_158_GENERIC, PROP_1C2_JRL_UFO_EXT, ASSET_6FC_MODEL_UFO, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
     func_8080047C_chlagoonufoext, 0, 0, 0.0f, 0, 0, {{0, 5126}}, func_80800168_chlagoonufoext,
     NULL, 0x18, 0, func_808001D8_chlagoonufoext, actor_new, {{-32768, 1026}},
     func_80800000_chlagoonufoext, NULL};
@@ -112,7 +112,7 @@ void func_808001D8_chlagoonufoext(Actor* arg0)
     {
         arg0->unk6C_0 = _subaddiesect_entrypoint_1(arg0);
     }
-    if (_subaddiemarker_entrypoint_0(arg0, 0x1C0, &sp28, 1) != 0)
+    if (_subaddiemarker_entrypoint_0(arg0, PROP_1C0_SPAWN_POINT, &sp28, 1) != 0)
     {
         ml_vec3f_copy(LAGOONUFOEXT_DATA(arg0)->unk10, sp28.position);
     }

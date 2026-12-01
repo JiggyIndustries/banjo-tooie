@@ -214,7 +214,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         func_80801228_chdinofamilymother(arg0);
         break;
     case 2:
-        if ((_subaddiefind_entrypoint_2(0x52D, 0) != NULL) || (_subaddiefind_entrypoint_2(0x291, 0) != NULL))
+        if ((_subaddiefind_entrypoint_2(PROP_52D_SCRAT_HEALED, 0) != NULL) || (_subaddiefind_entrypoint_2(PROP_291_SCRAT_SICK, 0) != NULL))
         {
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 0, 0x10);
             if (character_getTransform(character_getActiveIndex()) == TRANSFORM_A_BANJO)
@@ -225,7 +225,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
             {
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BC_DIALOG_SCROTTY_SCRAT_SICK, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
             }
-            event_sendToActorsOfType(0x291, EVENT_37_RESTART_ANIM, 0);
+            event_sendToActorsOfType(PROP_291_SCRAT_SICK, EVENT_37_RESTART_ANIM, 0);
             break;
         }
     case 3:
@@ -301,7 +301,7 @@ s16 D_80801440_chdinofamilymother[26] = {
     29, ASSET_8A3_MODEL_PARTICLE_UNKNOWN, 22, 5120, 43, 384, 512, 34, 384, 256, 51, 128, 21, 25, 230, 27, -200, -300, 39, 100,
     100, 200, 200, 13, 50, 0
 };
-ActorData D_80801474_chdinofamilymother = {296, 656, ASSET_899_MODEL_SCROTTY, 1, D_80801340_chdinofamilymother, func_808000A0_chdinofamilymother,
+ActorData D_80801474_chdinofamilymother = {MARKER_128_SCROTTY, PROP_290_SCROTTY, ASSET_899_MODEL_SCROTTY, 1, D_80801340_chdinofamilymother, func_808000A0_chdinofamilymother,
     func_80105834, actor_drawWithPreDrawEvent, 0x1388, 0, 2.0f, 0, 0, {{0, 1320}}, NULL, NULL,
     0, 0, func_80800000_chdinofamilymother, actor_new, {{-32768, 29702}}, func_80800218_chdinofamilymother,
     NULL};

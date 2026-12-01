@@ -10,9 +10,9 @@ void func_800C7290(Struct_8011A8A0* arg0);
 void func_800C7230(Struct_8011A8A0* arg0);
 void func_800C725C(Struct_8011A8A0* arg0);
 
-Struct_8011A8A0 D_8011A8A0[5] = {{593, NULL, func_800C72C0, func_800C72E4, NULL}, {534, NULL, func_800C72EC, func_800C7310,
-    NULL}, {596, NULL, func_800C7290, NULL, NULL}, {595, NULL, func_800C7230, NULL,
-    NULL}, {594, NULL, func_800C725C, NULL, NULL}};
+Struct_8011A8A0 D_8011A8A0[5] = {{PROP_251_START_BUTTON_SKIP_UNLOCK, NULL, func_800C72C0, func_800C72E4, NULL}, {PROP_216_START_BUTTON_SKIP, NULL, func_800C72EC, func_800C7310,
+    NULL}, {PROP_254_MUSIC_FX_MIX, NULL, func_800C7290, NULL, NULL}, {PROP_253_THEME_FX_MIX, NULL, func_800C7230, NULL,
+    NULL}, {PROP_252_SFX_FX_MIX, NULL, func_800C725C, NULL, NULL}};
 u8 D_8011A904 = 1;
 static u32 D_8011A904_rest[2] = {0x0, 0x0};
 
@@ -68,7 +68,7 @@ void func_800C7310(Struct_8011A8A0* arg0)
     _gcgoto_entrypoint_8(NULL, NULL);
 }
 
-s32 func_800C7338(s32 arg0)
+s32 func_800C7338(PropId arg0)
 {
     f32 sp1C[3];
 
@@ -79,7 +79,7 @@ s32 func_800C7338(s32 arg0)
     return 0;
 }
 
-void func_800C7364(s32 arg0, s32 arg1, s32* arg2)
+void func_800C7364(PropId arg0, s32 arg1, s32* arg2)
 {
     if ((func_800C7338(arg0) != 0) && (*arg2 == 0))
     {
@@ -101,11 +101,11 @@ void func_800C73A4(void)
         }
     }
     value = 0;
-    func_800C7364(0x7B, 1, &value);
-    func_800C7364(0x7C, 2, &value);
-    func_800C7364(0x7D, 3, &value);
-    func_800C7364(0x7E, 4, &value);
-    func_800C7364(0x7F, 5, &value);
+    func_800C7364(PROP_07B_FRAMERATE_60, 1, &value);
+    func_800C7364(PROP_07C_FRAMERATE_30, 2, &value);
+    func_800C7364(PROP_07D_FRAMERATE_20, 3, &value);
+    func_800C7364(PROP_07E_FRAMERATE_15, 4, &value);
+    func_800C7364(PROP_07F_FRAMERATE_12, 5, &value);
     if (value == 0) {
         value = 2;
     }

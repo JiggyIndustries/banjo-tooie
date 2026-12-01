@@ -44,19 +44,19 @@ DinoSwitchesConfig D_80800B20_chdinoswitches[12] = {
     {50, FLAG_0E3_MT_TREASURE_CHAMBER_SWITCH_DOOR_OPEN, -1, ASSET_7CD_MODEL_SWITCH_UNKNOWN, 8, ASSET_7C4_MODEL_GRILL_1, 0x821, 0xC5, FLAG_0E3_MT_TREASURE_CHAMBER_SWITCH_DOOR_OPEN},
 };
 ActorAnimation D_80800C10_chdinoswitches[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {1.25f, ASSET_8E_ANIM_SWITCH_PRESS, 2}, {1.25f, ASSET_8E_ANIM_SWITCH_PRESS, 4}};
-ActorData D_80800C30_chdinoswitches = {835, 304, 0xFFFF, 1, NULL, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800C30_chdinoswitches = {MARKER_343_SWITCH, PROP_130_TDL_SWITCH, 0xFFFF, 1, NULL, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
     actor_new, {{-32756, 11282}}, func_808002B0_chdinoswitches, NULL};
-ActorData D_80800C78_chdinoswitches = {835, 1075, ASSET_784_MODEL_BIG_T_REX_SWITCH, 1, NULL, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800C78_chdinoswitches = {MARKER_343_SWITCH, PROP_433_BIG_T_REX_SWITCH, ASSET_784_MODEL_BIG_T_REX_SWITCH, 1, NULL, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
     actor_new, {{-32756, 11282}}, func_808003E8_chdinoswitches, NULL};
 ActorData D_80800CC0_chdinoswitches = {
-    156, 1076, ASSET_749_MODEL_SWITCH_UNKNOWN, 1, D_80800C10_chdinoswitches, func_808007A0_chdinoswitches, func_80105834,
+    MARKER_09C_TDL_HIT_SWITCH, PROP_434_TDL_HIT_SWITCH, ASSET_749_MODEL_SWITCH_UNKNOWN, 1, D_80800C10_chdinoswitches, func_808007A0_chdinoswitches, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0,
     func_80800714_chdinoswitches, actor_new, {{-32760, 11264}}, func_80800848_chdinoswitches,
     NULL
 };
-ActorData D_80800D08_chdinoswitches = {172, 868, ASSET_7C4_MODEL_GRILL_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800D08_chdinoswitches = {MARKER_0AC_DOOR, PROP_364_TDL_SWITCH_GRILL, ASSET_7C4_MODEL_GRILL_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_808008F0_chdinoswitches,
     actor_new, {{-32760, 11282}}, func_80800A88_chdinoswitches, NULL};
 
@@ -131,7 +131,7 @@ s32 func_808002B0_chdinoswitches(Actor *actor, s32 msg, s32 arg)
                 event_sendToActorByMarker(linked, msg, 0);
             break;
         case EVENT_95_ACTOR_SPAWNED:
-            _subaddiefind_entrypoint_10(actor, 0x364, actor->unk74_7);
+            _subaddiefind_entrypoint_10(actor, PROP_364_TDL_SWITCH_GRILL, actor->unk74_7);
             func_80800270_chdinoswitches(actor);
             return _chswitch_entrypoint_10(actor, msg, arg);
         case EVENT_99_GET_ANIMATIONS:
@@ -196,7 +196,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case EVENT_95_ACTOR_SPAWNED:
-            _subaddiefind_entrypoint_10(actor, 0x364, actor->unk74_7);
+            _subaddiefind_entrypoint_10(actor, PROP_364_TDL_SWITCH_GRILL, actor->unk74_7);
             _chswitch_entrypoint_10(actor, msg, arg);
             if (flag_getValue(D_80800B20_chdinoswitches[actor->actorData[0]].unk2))
                 func_80103110(actor, 0);
@@ -213,9 +213,9 @@ void chdinoswitches_entrypoint_4(s32 arg0, Unk80132ED0 *arg1)
     Actor* button;
 
     if (map_getCurrent() == MAP_112_TDL_TERRYDACTYLAND) {
-        door = _subaddiefind_entrypoint_11(0x364, 0x35);
-        button = _subaddiefind_entrypoint_11(0x433, 0x35);
-        event_sendToActorsOfType(0x433, EVENT_08_DEACTIVATE, 0);
+        door = _subaddiefind_entrypoint_11(PROP_364_TDL_SWITCH_GRILL, 0x35);
+        button = _subaddiefind_entrypoint_11(PROP_433_BIG_T_REX_SWITCH, 0x35);
+        event_sendToActorsOfType(PROP_433_BIG_T_REX_SWITCH, EVENT_08_DEACTIVATE, 0);
         event_sendToActor(door, EVENT_08_DEACTIVATE, 0);
         func_80103110(button, 1);
     } else if (!flag_getValue(FLAG3_A3A_TDL_BIG_T_REX_SWITCH_GATE_CLOSES_CUTSCENE)) {
@@ -262,7 +262,7 @@ s32 func_80800848_chdinoswitches(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_95_ACTOR_SPAWNED:
-            _subaddiefind_entrypoint_10(arg0, 0x364, arg0->unk74_7);
+            _subaddiefind_entrypoint_10(arg0, PROP_364_TDL_SWITCH_GRILL, arg0->unk74_7);
             func_80800270_chdinoswitches(arg0);
             break;
 

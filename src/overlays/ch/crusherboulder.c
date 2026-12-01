@@ -309,7 +309,7 @@ void func_80800A1C_chcrusherboulder(Actor* arg0, s32 state)
             arg0->unk64_16 = FALSE;
             arg0->unk58 = 3.0f;
             func_808010EC_chcrusherboulder();
-            event_sendToActorsOfType(0x180, EVENT_0A_TRIGGER, 0);
+            event_sendToActorsOfType(PROP_180_GGM_JIGGY_BOULDER_PIECE_CONTROLLER, EVENT_0A_TRIGGER, 0);
             _subaddieaudioquick_entrypoint_2(arg0, D_808013D4_chcrusherboulder, D_80801374_chcrusherboulder);
             break;
     }
@@ -403,7 +403,7 @@ s16 D_808014BC_chcrusherboulder[24] = {
     272, 25, 1, 6, 10, 150, -300, -100, 250, 100, 100, 27, 50, 100, 34, 384, 640, 128, 384, 21, 0,
     384, -9214, 0
 };
-ActorData D_808014EC_chcrusherboulder = {610, 382, ASSET_687_MODEL_GGM_JIGGY_BOULDER, 1, NULL, func_808009C0_chcrusherboulder, func_808009C0_chcrusherboulder,
+ActorData D_808014EC_chcrusherboulder = {MARKER_262_CRUSHER_BOULDER, PROP_17E_CRUSHER_BOULDER, ASSET_687_MODEL_GGM_JIGGY_BOULDER, 1, NULL, func_808009C0_chcrusherboulder, func_808009C0_chcrusherboulder,
     func_80800000_chcrusherboulder, 0xFA0, 0, 0.0f, 0, 0, {{8200, 4}}, func_80800ED0_chcrusherboulder,
     NULL, 0, 0, func_80800D3C_chcrusherboulder, actor_new, {{-32760, 2}}, func_80801184_chcrusherboulder,
     NULL};

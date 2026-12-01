@@ -49,7 +49,7 @@ f32 D_80800968_chfriendlystonehead[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
 subaddiedialog_UnkStruct2 D_80800978_chfriendlystonehead = {FLAG_064_DIALOG_MT_MAYAN_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {FLAG_36E_DIALOG_HFP_COLOSSEUM_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct0 D_80800998_chfriendlystonehead = {0, 300, 0, 0, 0x80, 0, 0, 53, 0, 14, 0x40, 0, 4};
-ActorData D_808009B4_chfriendlystonehead = {348, 276, ASSET_676_MODEL_FRIENDLY_STONY, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
+ActorData D_808009B4_chfriendlystonehead = {MARKER_15C_FRIENDLY_STONY, PROP_114_FRIENDLY_STONY, ASSET_676_MODEL_FRIENDLY_STONY, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
     func_80105834, func_80800160_chfriendlystonehead, 0x3E8, 0, 1.2f, 0, 0, {{16384,
     0}}, NULL, NULL, 0, 0, func_80800000_chfriendlystonehead, actor_new, {{-32256,
     9302}}, func_808001A8_chfriendlystonehead, NULL};

@@ -11,8 +11,8 @@ typedef struct {
 void func_80800194_cheggnormal(Actor* arg0);
 ActorData D_808004D0_cheggnormal =
 {
-    /*0x0*/ 0x26C,
-    /*0x2*/ 0x15A,
+    /*0x0*/ MARKER_26C_NORMAL_EGG,
+    /*0x2*/ PROP_15A_NORMAL_EGG,
     /*0x4*/ ASSET_9D7_SPRITE_NORMAL_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
@@ -142,7 +142,7 @@ Actor* cheggnormal_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
     Actor* temp_v0;
     EggMem* temp_v0_2;
     _sueggmove_entrypoint_10(arg0, arg1);
-    temp_v0 = _suegg_entrypoint_11(0x15A, arg1, arg3);
+    temp_v0 = _suegg_entrypoint_11(PROP_15A_NORMAL_EGG, arg1, arg3);
     temp_v0_2 = (EggMem*)actor_getAdditionalMem(temp_v0, 0U);
     temp_v0_2->mode = 1;
     temp_v0->scale = 0.134f;
@@ -160,7 +160,7 @@ Actor* cheggnormal_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
     EggMem* temp_s1;
 
     _sueggmove_entrypoint_10(arg0, arg1);
-    temp_v0 = _suegg_entrypoint_11(0x15A, arg1, arg3);
+    temp_v0 = _suegg_entrypoint_11(PROP_15A_NORMAL_EGG, arg1, arg3);
     temp_s1 = (EggMem*)actor_getAdditionalMem(temp_v0, 0U);
     temp_v0->scale = 0.25f;
     _sueggmove_entrypoint_5(temp_v0, 0);

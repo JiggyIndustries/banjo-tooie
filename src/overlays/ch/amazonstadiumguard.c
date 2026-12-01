@@ -32,7 +32,7 @@ ActorAnimation D_808006B8_chamazonstadiumguard[9] = {
     {7.0f, ASSET_199_ANIM_OFFICER_UNOGOPAZ_IDLE, 0},
     {7.0f, ASSET_199_ANIM_OFFICER_UNOGOPAZ_IDLE, 0},
 };
-ActorData D_80800700_chamazonstadiumguard = {351, 278, ASSET_661_MODEL_OFFICER_UNOGOPAZ, 1, D_808006B8_chamazonstadiumguard, func_80800028_chamazonstadiumguard,
+ActorData D_80800700_chamazonstadiumguard = {MARKER_15F_OFFICER_UNOGOPAZ, PROP_116_OFFICER_UNOGOPAZ, ASSET_661_MODEL_OFFICER_UNOGOPAZ, 1, D_808006B8_chamazonstadiumguard, func_80800028_chamazonstadiumguard,
     func_80105834, actor_draw, 0x1F40, 0, 0.0f, 0, 0, {{0, 352}}, func_808002F4_chamazonstadiumguard,
     NULL, 0, 0, func_8080000C_chamazonstadiumguard, actor_new, {{-31232, 25858}},
     func_80800328_chamazonstadiumguard, NULL};

@@ -101,13 +101,13 @@ void func_808017C4_chhoopswoop(Actor *param_0);
 void func_80801838_chhoopswoop(Actor *param_0);
 void func_80801A94_chhoopswoop(Actor *param_0, GraphicsBuffers *param_1);
 
-ActorData D_80801EC0_chhoopswoop = {695, 853, 0, 1, NULL, func_8080016C_chhoopswoop, func_80105834, actor_draw, 0,
+ActorData D_80801EC0_chhoopswoop = {MARKER_2B7_HOOP_HURRY_CONTROLLER, PROP_355_HOOP_HURRY_CONTROLLER, 0, 1, NULL, func_8080016C_chhoopswoop, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_80800620_chhoopswoop, NULL, 0x9FC, 0, func_80800024_chhoopswoop,
     actor_new, {{-32768, 1538}}, func_80800320_chhoopswoop, NULL};
-ActorData D_80801F08_chhoopswoop = {695, 1098, 0xFFFF, 1, NULL, func_808011DC_chhoopswoop, func_80105834, func_808013C4_chhoopswoop,
+ActorData D_80801F08_chhoopswoop = {MARKER_2B7_HOOP_HURRY_CONTROLLER, PROP_44A_HOOP_HURRY_MP_CONTROLLER, 0xFFFF, 1, NULL, func_808011DC_chhoopswoop, func_80105834, func_808013C4_chhoopswoop,
     0, 0, 0.0f, 0, 0, {{64, 1024}}, func_80800620_chhoopswoop, NULL, 0x9FC, 0, func_80801130_chhoopswoop,
     actor_new, {{-32768, 1026}}, func_808013F8_chhoopswoop, NULL};
-ActorData D_80801F50_chhoopswoop = {696, 854, 0, 1, NULL, func_80801838_chhoopswoop, func_80105834, func_80801A94_chhoopswoop,
+ActorData D_80801F50_chhoopswoop = {MARKER_2B8_HOOP_HURRY_HOOP, PROP_356_HOOP_HURRY_HOOP, 0, 1, NULL, func_80801838_chhoopswoop, func_80105834, func_80801A94_chhoopswoop,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0x44, 0, func_808017C4_chhoopswoop,
     actor_new, {{-32768, 130}}, func_80801A10_chhoopswoop, NULL};
 s16 D_80801F98_chhoopswoop[12] = {19, 1262, 13, 281, 307, 22, 18000, 1, 800, 1600, 0, 0};
@@ -152,7 +152,7 @@ void func_80800094_chhoopswoop(Actor *param_0)
     s32 local_2;
 
     local_1 = actor_getAdditionalMem(param_0, 0);
-    local_1->count = _gccubesearch_entrypoint_9(0x154, local_0, 100);
+    local_1->count = _gccubesearch_entrypoint_9(PROP_154_POINT_A_UNKNOWN, local_0, 100);
     for (local_2 = 0; local_2 < local_1->count; local_2++) {
         ml_vec3s_copy(local_1->entries[local_2].pos, local_0[local_2]->position);
         local_1->entries[local_2].id = local_0[local_2]->FlagOrRotation;
@@ -244,7 +244,7 @@ void func_808004BC_chhoopswoop(Actor *param_0)
     if (game_isReplayMinigame())
         func_800A16BC(1);
     if (param_0->unk70_10 == 1) {
-        if (_susubgame_entrypoint_10(param_0, 1, 0x320, FLAG_1AD_DIALOG_WW_HOOP_HURRY_INSTRUCTIONS)) {
+        if (_susubgame_entrypoint_10(param_0, 1, PROP_320_POINT_B_UNKNOWN, FLAG_1AD_DIALOG_WW_HOOP_HURRY_INSTRUCTIONS)) {
             _chintrotext_entrypoint_2(1);
             _susubgame_entrypoint_6(param_0, &local_0->unk4C4, 0, 0x20, 0);
         } else {
@@ -383,7 +383,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
             } else if (param_2 > 0) {
                 _gcgoto_entrypoint_1(0xE5, 1);
             } else {
-                local_1 = _subaddiefind_entrypoint_2(0x21A, 0);
+                local_1 = _subaddiefind_entrypoint_2(PROP_21A_TURBO_TRAINERS, 0);
                 if (local_1) {
                     _subaddiefade_entrypoint_3(local_1);
                     actor_disableCollision(local_1);
@@ -480,7 +480,7 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
         }
         ml_vec3s_to_vec3f(pos, list->entries[idx].pos);
     }
-    actor = actor_spawnWithYaw_f32(0x356, pos, list->entries[idx].id);
+    actor = actor_spawnWithYaw_f32(PROP_356_HOOP_HURRY_HOOP, pos, list->entries[idx].id);
     data = actor_getAdditionalMem(actor, 0);
     _subaddiefade_entrypoint_2(actor);
     r = rand_f();
@@ -574,7 +574,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
                 local_3 = &local_2->entries[local_0];
                 timer_reachedZero_dupe(&local_3->timer);
             }
-            if (_subaddiefind_entrypoint_9(0x356) < 5) {
+            if (_subaddiefind_entrypoint_9(PROP_356_HOOP_HURRY_HOOP) < 5) {
                 local_1 = rand_fBounded(0.5f, 1.0f);
                 if (timer_reachedZeroRepeating(&param_0->unk58, local_1 / (f32) _gcstatusDll_entrypoint_11())) {
                     actor_queueSpawnCall(param_0, -1);

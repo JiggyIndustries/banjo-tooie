@@ -28,7 +28,7 @@ s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2);
 
 s32 D_80800B70_chcablespark[2][3] = {{192, 192, 255}, {128, 128, 160}};
 ActorData D_80800B88_chcablespark = {
-    676, 829, ASSET_6B9_MODEL_CABLE_SPARK, 1, NULL, func_8080000C_chcablespark, func_80105834, func_8080040C_chcablespark,
+    MARKER_2A4_CABLE_SPARK, PROP_33D_CABLE_SPARK, ASSET_6B9_MODEL_CABLE_SPARK, 1, NULL, func_8080000C_chcablespark, func_80105834, func_8080040C_chcablespark,
     0x708, 0, 0.0f, 0, 0, {{0, 0}}, func_808002BC_chcablespark, NULL, 0, 0,
     func_8080024C_chcablespark, actor_new, {{-0x8000, 25603}}, func_808002E8_chcablespark, NULL
 };

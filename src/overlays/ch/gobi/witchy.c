@@ -16,7 +16,7 @@ subaddiedialog_UnkStruct1 D_808003C0_chgobiwitchy[5] = {
     {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 ActorAnimation D_808003E8_chgobiwitchy[5] = {{0.0f, 0, 0}, {11.8f, ASSET_221_ANIM_WW_GOBI_IDLE, 0}, {11.8f, ASSET_221_ANIM_WW_GOBI_IDLE, 0}, {4.5f, ASSET_222_ANIM_GOBI_UNKNOWN, 0}, {0.53f, ASSET_223_ANIM_GOBI_WALK, 0}};
-ActorData D_80800410_chgobiwitchy = {392, 311, ASSET_788_MODEL_GOBI, 1, D_808003E8_chgobiwitchy, func_80102EC0, func_8080000C_chgobiwitchy,
+ActorData D_80800410_chgobiwitchy = {MARKER_188_GOBI, PROP_137_WW_GOBI, ASSET_788_MODEL_GOBI, 1, D_808003E8_chgobiwitchy, func_80102EC0, func_8080000C_chgobiwitchy,
     actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 296}}, func_808001C8_chgobiwitchy,
     NULL, 0, 0, func_808001E8_chgobiwitchy, actor_new, {{-32768, 1042}}, chgobiwitchy_eventHandler,
     NULL};

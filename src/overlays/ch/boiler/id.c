@@ -49,7 +49,7 @@ s32 func_808003AC_chboilerid(Actor* arg0, s32 msg, s32 arg2);
 BoilerIdConfig D_80800D00_chboilerid[3] = {{300, 100, 550, 250, 100, 40, 300, 150, 200, 40, 500, 250, 25, 64, 15}, {300, 100,
     550, 250, 80, 40, 150, 150, 200, 40, 500, 250, 25, 64, 50}, {300, 100, 550, 250,
     100, 40, 300, 150, 200, 40, 500, 250, 25, 64, 20}};
-ActorData D_80800D5C_chboilerid = {430, 801, 0, 1, NULL, func_80800128_chboilerid, func_80102EC0, actor_draw, 0,
+ActorData D_80800D5C_chboilerid = {MARKER_1AE_BOILER_ID, PROP_321_BOILER_ID, 0, 1, NULL, func_80800128_chboilerid, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808003EC_chboilerid, NULL, 0x68, 0, func_8080000C_chboilerid,
     actor_new, {{-32768, 1538}}, func_808003AC_chboilerid, NULL};
 s16 D_80800DA4_chboilerid[6] = {19, 1158, 10, 64, 20, 0};
@@ -329,7 +329,7 @@ s32 func_80800C48_chboilerid(Actor* arg0)
     Actor* other;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    other = _subaddiefind_entrypoint_0(arg0->position, 0x118, -1, 0);
+    other = _subaddiefind_entrypoint_0(arg0->position, PROP_118_OLD_KING_COAL, -1, 0);
     if (other != NULL) {
         _subaddielink_entrypoint_1(&mem->link, other->unk0);
         return TRUE;

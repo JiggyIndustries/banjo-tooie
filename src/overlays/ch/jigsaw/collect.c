@@ -15,7 +15,7 @@ void func_80800524_chjigsawcollect(Actor* arg0);
 void func_8080000C_chjigsawcollect(Actor* arg0);
 s32 func_808005A4_chjigsawcollect(Actor *arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800670_chjigsawcollect = {344, 1263, ASSET_610_MODEL_JIGGY, 1, NULL, chjigsawcollect_update, func_80105834, actor_draw,
+ActorData D_80800670_chjigsawcollect = {MARKER_158_GENERIC, PROP_4EF_JIGSAW_COLLECT, ASSET_610_MODEL_JIGGY, 1, NULL, chjigsawcollect_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800524_chjigsawcollect, NULL, 0x14, 0, func_8080000C_chjigsawcollect,
     actor_new, {{-32768, 2}}, func_808005A4_chjigsawcollect, NULL};
 s16 D_808006B8_chjigsawcollect[6] = {19, 1637, 22, 26000, 27, 0};
@@ -154,7 +154,7 @@ void chjigsawcollect_entrypoint_1(Actor** arg0, s32 arg1, s32 arg2)
 {
     Actor* actor;
 
-    actor = func_80108528(0x4EF, (*arg0)->position, 0, arg0);
+    actor = func_80108528(PROP_4EF_JIGSAW_COLLECT, (*arg0)->position, 0, arg0);
     actor->unk70_0 = arg2;
     ((JigsawCollectData*)actor_getAdditionalMem(actor, 0))->jiggyId = arg1;
 }

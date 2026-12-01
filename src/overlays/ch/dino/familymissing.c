@@ -22,7 +22,7 @@ s16 D_808006A0_chdinofamilymissing[6] = {19, 1100, 10, 179, 0, 0};
 Vec2f D_808006AC_chdinofamilymissing[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 1.0f}, {0.75f, 0.75f}};
 f32 D_808006CC_chdinofamilymissing[4] = {2e+02f, 1e+02f, 2e+02f, 1e+02f};
 ActorData D_808006DC_chdinofamilymissing = {
-    299, 659, ASSET_6CC_MODEL_SCRUT, 1, D_80800660_chdinofamilymissing, func_80800104_chdinofamilymissing,
+    MARKER_12B_TDL_SCRUT, PROP_293_TDL_SCRUT, ASSET_6CC_MODEL_SCRUT, 1, D_80800660_chdinofamilymissing, func_80800104_chdinofamilymissing,
     func_80800104_chdinofamilymissing, actor_drawWithPreDrawEvent, 0x1388, 0, 2.0f, 0, 0, {{132, 256}}, NULL,
     NULL, 0, 0, func_80800000_chdinofamilymissing, actor_new, {{-0x8000, 21510}},
     func_808004A4_chdinofamilymissing, NULL
@@ -105,7 +105,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
         if (func_80105A5C(arg0))
         {
             flag_setValueTrue(FLAG_08A_TDL_SCRUT_RETURNED);
-            event_sendToActorsOfType(0x290, EVENT_33_STYRACOSAURUS_KID_HELPED, 2);
+            event_sendToActorsOfType(PROP_290_SCROTTY, EVENT_33_STYRACOSAURUS_KID_HELPED, 2);
             func_80102424(arg0, 4);
         }
         break;

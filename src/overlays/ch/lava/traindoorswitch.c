@@ -5,7 +5,7 @@ extern ActorAnimation D_8011A248[];
 void func_8080003C_chlavatraindoorswitch(Actor* arg0);
 s32 chlavatraindoorswitch_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800080_chlavatraindoorswitch = {835, 645, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800080_chlavatraindoorswitch = {MARKER_343_SWITCH, PROP_285_HFP_LAVA_TRAIN_DOOR_SWITCH, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080003C_chlavatraindoorswitch,
     actor_new, {{-32767, 11266}}, chlavatraindoorswitch_eventHandler, NULL};
 

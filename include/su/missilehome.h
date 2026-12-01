@@ -22,7 +22,7 @@ typedef struct {
 } MissileHome;
 
 void _sumissilehome_entrypoint_0(Actor*, MissileHome*);
-void _sumissilehome_entrypoint_1(Actor*, MissileHome*, s32);
+void _sumissilehome_entrypoint_1(Actor*, MissileHome*, MarkerId);
 void _sumissilehome_entrypoint_2(Actor*, MissileHome*, f32);
 void _sumissilehome_entrypoint_3(Actor*, MissileHome*, s32);
 void _sumissilehome_entrypoint_4(Actor*, MissileHome*, s32);

@@ -52,7 +52,7 @@ s16 D_80800EE0_chstonedartgunhead[24] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 768, 768, 1664, 2048, 21, 0, 38, 25, 0, 7, 45, 350, 450, 32,
     -21846, -21761, 0, 0
 };
-ActorData D_80800F10_chstonedartgunhead = {347, 275, ASSET_663_MODEL_SPUT_SPUT, 1, D_80800E20_chstonedartgunhead, func_80800364_chstonedartgunhead,
+ActorData D_80800F10_chstonedartgunhead = {MARKER_15B_SPUT_SPUT, PROP_113_SPUT_SPUT, ASSET_663_MODEL_SPUT_SPUT, 1, D_80800E20_chstonedartgunhead, func_80800364_chstonedartgunhead,
     func_80105834, func_80800B6C_chstonedartgunhead, 0x9C4, 0, 0.0f, 0, 0, {{16384,
     2210}}, NULL, func_80108ED0, 0, 0, func_80800000_chstonedartgunhead, actor_new,
     {{-32768, 8209}}, func_80800AA4_chstonedartgunhead, NULL};
@@ -61,7 +61,7 @@ s16 D_80800F58_chstonedartgunhead[36] = {
     -50, 50, 100, 50, 10, -10, 0, -10, 10, 0, 10, 27, -20, 30, 0
 };
 s16 D_80800FA0_chstonedartgunhead[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
-ActorData D_80800FB0_chstonedartgunhead = {353, 291, ASSET_664_MODEL_MT_DART, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, actor_draw,
+ActorData D_80800FB0_chstonedartgunhead = {MARKER_161_DART, PROP_123_SPUT_SPUT_DART, ASSET_664_MODEL_MT_DART, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800BE8_chstonedartgunhead,
     actor_new, {{-32704, 0}}, func_80800D50_chstonedartgunhead, NULL};
 
@@ -70,9 +70,9 @@ void func_80800000_chstonedartgunhead(Actor* this)
     Prop* prop;
     f32 pos[3];
 
-    _gccubesearch_entrypoint_13(pos, 0x122, this->position);
+    _gccubesearch_entrypoint_13(pos, PROP_122_MT_POINT_UNKNOWN, this->position);
     GUNHEAD_DATA(this)->unk0 = ml_vec3f_horizontal_distance_zero_likely(this->position, pos);
-    prop = _gccubesearch_entrypoint_1(0x122, pos);
+    prop = _gccubesearch_entrypoint_1(PROP_122_MT_POINT_UNKNOWN, pos);
     GUNHEAD_DATA(this)->unk4 = _gspropctrl_entrypoint_12(prop) + 1.0f;
     GUNHEAD_DATA(this)->unk10 = _gspropctrl_entrypoint_13(prop);
     this->unk64_24 = TRUE;
@@ -84,7 +84,7 @@ void func_808000A8_chstonedartgunhead(Actor* this)
     f32 target[3];
     Actor* dart;
 
-    dart = spawn_child_actor(0x123, &this);
+    dart = spawn_child_actor(PROP_123_SPUT_SPUT_DART, &this);
     dart->rotation[1] = this->rotation[1];
     DART_DATA(dart)->unkC = GUNHEAD_DATA(this)->unk10 * 0.125f * 30.0f;
     dart->position[1] += 104.0f * this->scale;

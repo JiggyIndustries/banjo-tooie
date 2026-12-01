@@ -11,7 +11,7 @@ void func_808000B8_chwitchyentrygates(Actor* arg0);
 void func_80800000_chwitchyentrygates(Actor* arg0);
 s32 func_80800168_chwitchyentrygates(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001F0_chwitchyentrygates = {172, 1161, ASSET_96C_MODEL_IOH_WW_GATE_ENTRANCE_1, 1, NULL, func_808000B8_chwitchyentrygates, func_80105834, actor_draw,
+ActorData D_808001F0_chwitchyentrygates = {MARKER_0AC_DOOR, PROP_489_WW_ENTRY_GATES, ASSET_96C_MODEL_IOH_WW_GATE_ENTRANCE_1, 1, NULL, func_808000B8_chwitchyentrygates, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800000_chwitchyentrygates,
     actor_new, {{-32760, 9218}}, func_80800168_chwitchyentrygates, NULL};
 

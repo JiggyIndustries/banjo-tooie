@@ -8,7 +8,7 @@ void func_80800000_chfog(Actor* this);
 void func_80800020_chfog(Actor* this);
 s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_80800A90_chfog = {604, 376, ASSET_68C_MODEL_FOG, 1, NULL, func_8080032C_chfog, func_80105834, func_80800174_chfog,
+ActorData D_80800A90_chfog = {MARKER_25C_FOG, PROP_178_FOG, ASSET_68C_MODEL_FOG, 1, NULL, func_8080032C_chfog, func_80105834, func_80800174_chfog,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, func_80800000_chfog, NULL, 0, 0, func_80800020_chfog,
     actor_new, {{-32768, 1026}}, func_808009F0_chfog, NULL};
 
@@ -68,7 +68,7 @@ void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx)
 
     switch (map_getCurrent()) {
         case MAP_10D_GI_FLOOR_4_QUALITY_CONTROL:
-            other = _subaddiefind_entrypoint_2(0x416, 0);
+            other = _subaddiefind_entrypoint_2(PROP_416_GI_QUALITY_CONTROL_DOOR, 0);
             if (other != NULL) {
                 actor_draw(other, gfx);
             }
@@ -76,7 +76,7 @@ void func_80800174_chfog(Actor* this, GraphicsBuffers *gfx)
             break;
 
         case MAP_DB_GGM_CANARY_CAVE:
-            found = _subaddiefind_entrypoint_2(0x176, 0);
+            found = _subaddiefind_entrypoint_2(PROP_176_CANARY_MARY_CAGE, 0);
             if (found != NULL) {
                 event_setPointer(gfx);
                 event_sendToActorByMarker(found->unk0, EVENT_AB_DRAW, 0);

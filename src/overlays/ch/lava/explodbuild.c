@@ -12,7 +12,7 @@ s16 D_808002A4_chlavaexplodbuild[30] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 665, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
     45, 350, 450, 32, -32576, -16192, 282, 0, 0
 };
-ActorData D_808002E0_chlavaexplodbuild = {344, 1188, ASSET_8F0_MODEL_HFP_STONE_BUILDING, 1, NULL, chlavaexplodbuild_update, func_80105834, actor_draw,
+ActorData D_808002E0_chlavaexplodbuild = {MARKER_158_GENERIC, PROP_4A4_HFP_EXPLODE_BUILDING, ASSET_8F0_MODEL_HFP_STONE_BUILDING, 1, NULL, chlavaexplodbuild_update, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_049_HFP_STONE_BUILDING_BROKEN, 0, {{0, 3072}}, func_80800084_chlavaexplodbuild, func_80108ED0,
     0, 0, func_80800000_chlavaexplodbuild, actor_new, {{-32768, 9218}}, chlavaexplodbuild_eventHandler,
     NULL};

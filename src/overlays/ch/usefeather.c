@@ -14,10 +14,10 @@ extern s32 _chusefeather_entrypoint_0;
 void func_80800000_chusefeather(Actor* arg0);
 
 s16 D_80800340_chusefeather[18] = {272, 34, 61, 51, 2, 2, 42, 0, 0, 64, 64, 21, 0, 76, 22, 4096, 0, 0};
-ActorData D_80800364_chusefeather = {344, 618, ASSET_9BE_SPRITE_RED_FEATHER, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
+ActorData D_80800364_chusefeather = {MARKER_158_GENERIC, PROP_26A_USE_RED_FEATHER, ASSET_9BE_SPRITE_RED_FEATHER, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
-ActorData D_808003AC_chusefeather = {344, 619, ASSET_9BF_SPRITE_GOLD_FEATHER, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
+ActorData D_808003AC_chusefeather = {MARKER_158_GENERIC, PROP_26B_USE_GOLD_FEATHER, ASSET_9BF_SPRITE_GOLD_FEATHER, 1, NULL, func_80800000_chusefeather, func_80105834, _subaddiedraw25d_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 
@@ -44,7 +44,7 @@ void func_80800000_chusefeather(Actor* arg0)
             sp54[i] = arg0->position[i] + 2.0f * rand_f() * 25.0f - ((i == 1) ? 0 : 25);
         }
         particle = func_800BABB8(0, sp54, NULL, 1.0f, D_80800340_chusefeather);
-        func_800BA3FC(particle, (arg0->unk6C_9 == 0x26A) ? ASSET_9E4_SPRITE_RED_SPARKLE : ASSET_9E2_SPRITE_GOLD_SPARKLE);
+        func_800BA3FC(particle, (arg0->unk6C_9 == PROP_26A_USE_RED_FEATHER) ? ASSET_9E4_SPRITE_RED_SPARKLE : ASSET_9E2_SPRITE_GOLD_SPARKLE);
         func_800BA75C(particle, sp54);
         func_800BABA0(particle, 0.25f);
     }
@@ -62,7 +62,7 @@ void func_80800000_chusefeather(Actor* arg0)
     }
 }
 
-void chusefeather_entrypoint_0(s32 arg0, s32 arg1)
+void chusefeather_entrypoint_0(s32 arg0, PropId arg1)
 {
     Actor* feather;
     f32 pos[3];

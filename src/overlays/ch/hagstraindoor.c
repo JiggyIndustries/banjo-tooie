@@ -3,7 +3,7 @@
 void func_80800000_chhagstraindoor(Actor* arg0);
 s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800150_chhagstraindoor = {881, 908, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800150_chhagstraindoor = {MARKER_371_HAGS_TRAIN_DOOR, PROP_38C_HAGS_TRAIN_DOOR, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chhagstraindoor,
     actor_new, {{-32768, 11266}}, func_808000D4_chhagstraindoor, NULL};
 

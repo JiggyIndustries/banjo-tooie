@@ -370,7 +370,7 @@ void func_80107BB0(void) {
     Prop* props[4];
     s32 pad[2];
 
-    if (_gccubesearch_entrypoint_9(0x4F0, props, 4) > 0) {
+    if (_gccubesearch_entrypoint_9(PROP_4F0_FLYER_ROUTE_SCALE, props, 4) > 0) {
         D_80136F10 = _gspropmarker_entrypoint_3(props[0]);
     } else {
         D_80136F10 = 1.0f;

@@ -12,7 +12,7 @@ void func_8080000C_chtntblockage(Actor* arg0);
 void func_80800088_chtntblockage(Actor* arg0);
 s32 func_808000B8_chtntblockage(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800240_chtntblockage = {344, 325, ASSET_692_MODEL_GGM_TNT_BLOCKAGE, 1, NULL, func_8080000C_chtntblockage, func_80105834, actor_draw,
+ActorData D_80800240_chtntblockage = {MARKER_158_GENERIC, PROP_145_TNT_BLOCKAGE, ASSET_692_MODEL_GGM_TNT_BLOCKAGE, 1, NULL, func_8080000C_chtntblockage, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800088_chtntblockage,
     actor_new, {{-32760, 11266}}, func_808000B8_chtntblockage, NULL};
 s16 D_80800288_chtntblockage[10] = {19, 1087, 10, 230, 22, 28000, 1, 1250, 2500, 0};

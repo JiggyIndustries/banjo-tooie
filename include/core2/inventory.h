@@ -26,7 +26,7 @@ void inventory_setMaxCount(s32, s32, s32);
 s32 inventory_getValue(s32 a0);
 u32 inventory_getMaxCount(u32);
 s32 inventory_getDefaultMaxCount(s32);
-s32 inventory_getInventIdFromPropId(s32);
+s32 inventory_getInventIdFromPropId(PropId);
 s32 inventory_hasZeroItems(s32);
 s32 func_800D1C5C(u32);
 void func_800D1C78(u8*, u32);

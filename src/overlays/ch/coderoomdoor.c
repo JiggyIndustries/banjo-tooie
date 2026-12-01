@@ -2,7 +2,7 @@
 
 s32 func_8080000C_chcoderoomdoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000E0_chcoderoomdoor = {409, 272, ASSET_651_MODEL_MT_CODE_CHAMBER_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_808000E0_chcoderoomdoor = {MARKER_199_CODE_ROOM_DOOR, PROP_110_CODE_ROOM_DOOR, ASSET_651_MODEL_MT_CODE_CHAMBER_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_366_MT_CODE_CHAMBER_DOOR_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     10240}}, func_8080000C_chcoderoomdoor, NULL};
 s16 D_80800128_chcoderoomdoor[36] = {

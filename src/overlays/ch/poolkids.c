@@ -77,13 +77,13 @@ ActorAnimation D_808013B8_chpoolkids[7] = {
     {6.03f, ASSET_2BA_ANIM_TROTTY_IDLE, 0},
     {5.0f, ASSET_2B4_ANIM_TROTTY_SWIM, 0},
 };
-ActorData D_808013F0_chpoolkids = {780, 931, ASSET_7D4_MODEL_PIGGLES, 1, D_80801380_chpoolkids, func_80800058_chpoolkids, func_80105834,
+ActorData D_808013F0_chpoolkids = {MARKER_30C_PIGGLES, PROP_3A3_PIGGLES, ASSET_7D4_MODEL_PIGGLES, 1, D_80801380_chpoolkids, func_80800058_chpoolkids, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 1.0f, 0, 0, {{128, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
     actor_new, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
-ActorData D_80801438_chpoolkids = {781, 932, ASSET_7D5_MODEL_TROTTY, 1, D_808013B8_chpoolkids, func_80800290_chpoolkids, func_80105834,
+ActorData D_80801438_chpoolkids = {MARKER_30D_TROTTY, PROP_3A4_TROTTY, ASSET_7D5_MODEL_TROTTY, 1, D_808013B8_chpoolkids, func_80800290_chpoolkids, func_80105834,
     actor_draw, 0x7D0, 0, 1.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0, func_80800024_chpoolkids,
     actor_new, {{-31728, 25746}}, func_808003DC_chpoolkids, NULL};
-ActorData D_80801480_chpoolkids = {813, 973, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
+ActorData D_80801480_chpoolkids = {MARKER_32D_JRL_POOL_WATER_CONTROLLER, PROP_3CD_JRL_POOL_WATER_CONTROLLER, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x34, 0, NULL, actor_new, {{-32768,
     9730}}, func_80800D3C_chpoolkids, NULL};
 subaddiedialog_UnkStruct2 D_808014C8_chpoolkids = {FLAG_168_DIALOG_JRL_PIGGLES, 0, 250, 160, 0, 12, 6, 50, 2};
@@ -257,7 +257,7 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         actor_predrawMethod(arg0);
         break;
     case EVENT_49_MAP_LOADED:
-        if (arg0->unk6C_9 != 0x3A3)
+        if (arg0->unk6C_9 != PROP_3A3_PIGGLES)
         {
             return 0;
         }
@@ -276,7 +276,7 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         func_808006F8_chpoolkids(arg0);
         break;
     case EVENT_52_DIALOG_CAMERA_FRAMING:
-        _gcdialogcamera_entrypoint_3((arg0->unk6C_9 == 0x3A3) ? D_808014E8_chpoolkids : D_808014F8_chpoolkids, arg0->scale);
+        _gcdialogcamera_entrypoint_3((arg0->unk6C_9 == PROP_3A3_PIGGLES) ? D_808014E8_chpoolkids : D_808014F8_chpoolkids, arg0->scale);
         break;
     default:
         return 0;
@@ -289,10 +289,10 @@ void func_80800618_chpoolkids(Actor* arg0)
     func_80102424(arg0, 6);
     switch (arg0->unk6C_9)
     {
-    case 0x3A3:
+    case PROP_3A3_PIGGLES:
         ml_vec3f_copy(arg0->position, D_80801508_chpoolkids);
         break;
-    case 0x3A4:
+    case PROP_3A4_TROTTY:
         ml_vec3f_copy(arg0->position, D_80801514_chpoolkids);
         func_801020DC(arg0, 0);
         func_80101DAC(arg0, 0);

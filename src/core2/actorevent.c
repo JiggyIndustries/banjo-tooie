@@ -80,7 +80,7 @@ s32 event_sendToActorByMarker(Unk80132ED0* prop, ActorEventId msg, s32 arg)
     return event_sendToActor(actorList_getFromMarker(prop), msg, arg);
 }
 
-s32 event_sendToActorsOfType(s32 propId, ActorEventId eventId, s32 arg2)
+s32 event_sendToActorsOfType(PropId propId, ActorEventId eventId, s32 arg2)
 {
     Actor* actorToCheck;
     s32 LastIndex;

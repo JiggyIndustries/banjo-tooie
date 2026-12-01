@@ -48,7 +48,7 @@ f32 D_8080101C_chblackeye[2] = {0.64f, -1.0f};
 f32 D_80801024_chblackeye[2] = {0.73f, -1.0f};
 f32 D_8080102C_chblackeye[4] = {825.0f, 3e+01f, 2e+02f, 5e+02f};
 f32 D_8080103C_chblackeye[4] = {695.0f, 5e+02f, 3e+02f, 347.5f};
-ActorData D_8080104C_chblackeye = {738, 797, ASSET_6D4_MODEL_CAPTAIN_BLACKEYE, 1, D_80800DE0_chblackeye, func_80800838_chblackeye, func_80105834,
+ActorData D_8080104C_chblackeye = {MARKER_2E2_BLACKEYE, PROP_31D_BLACKEYE, ASSET_6D4_MODEL_CAPTAIN_BLACKEYE, 1, D_80800DE0_chblackeye, func_80800838_chblackeye, func_80105834,
     actor_drawWithPreDrawEvent, 0x9C4, 0, 0.0f, 0, 0, {{0, 7528}}, func_80800444_chblackeye, NULL,
     0, 0, func_808003C0_chblackeye, actor_new, {{-32768, 1026}}, func_80800BC4_chblackeye,
     NULL};

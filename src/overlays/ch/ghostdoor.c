@@ -7,10 +7,10 @@ s32 func_808000F4_chghostdoor(Actor* arg0, s32 msg, s32 arg2);
 void func_80800190_chghostdoor(Actor *arg0);
 s32 func_808001BC_chghostdoor(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800220_chghostdoor = {172, 836, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800220_chghostdoor = {MARKER_0AC_DOOR, PROP_344_WW_TRAIN_STATION_DOOR, 0xFFFF, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800018_chghostdoor, actor_new,
     {{-32760, 11266}}, func_808000F4_chghostdoor, NULL};
-ActorData D_80800268_chghostdoor = {835, 840, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800268_chghostdoor = {MARKER_343_SWITCH, PROP_348_WW_TRAIN_STATION_DOOR_SWITCH, ASSET_86D_MODEL_CHUFFY_SWITCH, 1, D_8011A248, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800190_chghostdoor,
     actor_new, {{-32760, 11282}}, func_808001BC_chghostdoor, NULL};
 
@@ -76,7 +76,7 @@ s32 func_808001BC_chghostdoor(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_07_ACTIVATE:
             _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x10);
-            event_sendToActorsOfType(0x344, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_344_WW_TRAIN_STATION_DOOR, EVENT_07_ACTIVATE, 0);
             break;
         default:
             return _chswitch_entrypoint_10(arg0, msg, arg2);

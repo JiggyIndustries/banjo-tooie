@@ -10,7 +10,7 @@ void func_80800090_chdiggerbossbattery(Actor* arg0);
 void func_8080000C_chdiggerbossbattery(Actor* arg0);
 s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_808002F0_chdiggerbossbattery = {344, 1269, 0xFFFF, 1, NULL, func_80800090_chdiggerbossbattery, func_80102EC0, actor_drawWithPreDrawEvent,
+ActorData D_808002F0_chdiggerbossbattery = {MARKER_158_GENERIC, PROP_4F5_HAG_1_BOSS_BATTERY, 0xFFFF, 1, NULL, func_80800090_chdiggerbossbattery, func_80102EC0, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chdiggerbossbattery,
     actor_new, {{-32768, 1024}}, func_80800170_chdiggerbossbattery, NULL};
 s16 D_80800338_chdiggerbossbattery[10] = {19, 1463, 1, 200, 1000, 10, 358, 22, 32000, 0};

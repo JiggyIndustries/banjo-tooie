@@ -38,8 +38,8 @@ typedef struct {
     /* 0x14 */ f32 points[1][3];
 } GlSpline;
 
-s32 _glsplinefind_entrypoint_0(s32, f32*);
-s32 _glsplinefind_entrypoint_1(s32);
+s32 _glsplinefind_entrypoint_0(PropId, f32*);
+s32 _glsplinefind_entrypoint_1(PropId);
 s32 glsplinefind_entrypoint_2(s32[3]);
 s32 _glsplinefind_entrypoint_2(s32[3]);
 s32 glsplinefind_entrypoint_3(f32[3]);

@@ -269,13 +269,13 @@ void func_80800210_chstoneballcontrol(Actor *param_0, s32 ball_kind)
     switch (ball_kind) {
         case 1:
         case 6:
-            ball = spawn_child_actor(0x155, &param_0);
+            ball = spawn_child_actor(PROP_155_STONE_BALL_KICKBALL_1, &param_0);
             break;
         case 3:
-            ball = spawn_child_actor(0x1B8, &param_0);
+            ball = spawn_child_actor(PROP_1B8_STONE_BALL_KICKBALL_3, &param_0);
             break;
         case 2:
-            ball = spawn_child_actor(0x29E, &param_0);
+            ball = spawn_child_actor(PROP_29E_STONE_BALL_KICKBALL_2, &param_0);
     }
 
     if (map_getCurrent() != MAP_BB_MT_MAYAN_KICKBALL_STADIUM) {
@@ -679,7 +679,7 @@ void func_80800F9C_chstoneballcontrol(Actor *param_0)
     for (local_0 = 0; local_0 < local_1->local_4; local_0++) {
         switch (local_1->unkA[local_0]) {
             case 1:
-                local_4 = spawn_child_actor(0x1B6, &param_0);
+                local_4 = spawn_child_actor(PROP_1B6_STONE_BALL_YELLOW_STONY, &param_0);
                 local_1->unk10[local_0] = local_4->unk0;
                 local_4->unk3C = param_0->unk0;
             case 2:
@@ -817,7 +817,7 @@ void func_8080145C_chstoneballcontrol(Actor *param_0)
 void func_80801638_chstoneballcontrol(Actor *param_0, Mass45StoneCounts *param_1)
 {
     Actor *local_0[20];
-    s16 local_1[4] = {0x155, 0x1B8, 0x29E, -1};
+    s16 local_1[4] = {PROP_155_STONE_BALL_KICKBALL_1, PROP_1B8_STONE_BALL_KICKBALL_3, PROP_29E_STONE_BALL_KICKBALL_2, -1};
     s32 local_2;
     s32 local_5;
 
@@ -825,20 +825,20 @@ void func_80801638_chstoneballcontrol(Actor *param_0, Mass45StoneCounts *param_1
     param_1->local_0[0] = param_1->local_0[1] = param_1->local_0[2] = 0;
     for (local_5 = 0; local_5 < local_2; local_5++) {
         switch (local_0[local_5]->unk6C_9) {
-            case 0x155:
+            case PROP_155_STONE_BALL_KICKBALL_1:
                 param_1->local_0[1]++;
                 break;
-            case 0x29E:
+            case PROP_29E_STONE_BALL_KICKBALL_2:
                 param_1->local_0[2]++;
                 break;
-            case 0x1B8:
+            case PROP_1B8_STONE_BALL_KICKBALL_3:
                 param_1->local_0[3]++;
         }
     }
     param_1->local_0[0] = param_1->local_0[1] + param_1->local_0[2] + param_1->local_0[3];
 }
 
-ActorData D_808050D4_chstoneballcontrol = {569, 439, ASSET_637_MODEL_SHADOW_1, 1, NULL, func_8080079C_chstoneballcontrol, func_80105834, func_8010A730,
+ActorData D_808050D4_chstoneballcontrol = {MARKER_239_STONE_BALL_CONTROL, PROP_1B7_STONE_BALL_CONTROL, ASSET_637_MODEL_SHADOW_1, 1, NULL, func_8080079C_chstoneballcontrol, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{8, 4}}, func_8080120C_chstoneballcontrol, NULL, 0x40, 0,
     func_80800F9C_chstoneballcontrol, actor_new, {{-32768, 514}}, func_80800360_chstoneballcontrol,
     NULL};
@@ -943,7 +943,7 @@ void func_80801944_chstoneballcontrol(Actor *param_0, s32 param_1)
             _sukickball_entrypoint_11(actorList_getFromMarker(param_0->unk3C), local_0->local_1);
         }
     }
-    if (param_0->unk70_10 == 3 && param_1 == 2 && param_0->unk0->unk24_22 == 0x253) {
+    if (param_0->unk70_10 == 3 && param_1 == 2 && param_0->unk0->unk24_22 == MARKER_253_STONE_BALL_KICKBALL_3) {
         local_0->unk14 = 20.0f;
         local_0->unk18 = 2.0f;
         _subaddiefade_entrypoint_3(param_0);
@@ -957,10 +957,10 @@ void func_80801944_chstoneballcontrol(Actor *param_0, s32 param_1)
         func_800B4470(param_0->position, 0, D_8080511C_chstoneballcontrol, 1, 0.75f, 0.0f, 125,
                       250, 0);
         switch (param_0->unk0->unk24_22) {
-            case 0x267:
+            case MARKER_267_STONE_BALL_KICKBALL_1:
                 func_80802588_chstoneballcontrol(param_0, 1);
                 break;
-            case 0x254:
+            case MARKER_254_STONE_BALL_KICKBALL_2:
                 func_80802588_chstoneballcontrol(param_0, 2);
                 break;
         }
@@ -1125,7 +1125,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
 
             STONEBALLCONTROL2_DATA(param_0)->unkC -= 6.0f;
 
-            if (param_0->unk0->unk24_22 == 0x253) {
+            if (param_0->unk0->unk24_22 == MARKER_253_STONE_BALL_KICKBALL_3) {
                 if (STONEBALLCONTROL2_DATA(param_0)->unkC < 600.0f) {
                     local_0->unk14 += local_0->unk18;
 
@@ -1172,7 +1172,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
                                               30.0f;
     }
 
-    if (param_0->unk0->unk24_22 == 0x253) {
+    if (param_0->unk0->unk24_22 == MARKER_253_STONE_BALL_KICKBALL_3) {
         if (param_0->unk70_10 != 4 && param_0->unk70_10 != 6 && param_0->unk7C_12) {
             if (rand_f() < 0.1f) {
                 func_80802614_chstoneballcontrol(local_0->unk8);
@@ -1215,7 +1215,7 @@ void func_808024F8_chstoneballcontrol(Actor *ball)
 
     controller = actorList_getFromMarker(ball->unk3C);
     if (ball->unk0->unk24_22 ==
-        0x253) {
+        MARKER_253_STONE_BALL_KICKBALL_3) {
         func_80802648_chstoneballcontrol(ball->position);
         func_80802F14_chstoneballcontrol(ball);
         _subaddieaudioquick_entrypoint_2(ball, ball->position, D_80804FD4_chstoneballcontrol);
@@ -1399,16 +1399,16 @@ void func_80802C30_chstoneballcontrol(Actor *ball)
             if (entry->unkA_0) {
                 other = entry->unk0;
                 if (other != ball->unk0) {
-                    if (0x267 == other->unk24_22 ||
-                        0x253 == other->unk24_22 ||
-                        0x254 == other->unk24_22) {
+                    if (MARKER_267_STONE_BALL_KICKBALL_1 == other->unk24_22 ||
+                        MARKER_253_STONE_BALL_KICKBALL_3 == other->unk24_22 ||
+                        MARKER_254_STONE_BALL_KICKBALL_2 == other->unk24_22) {
                         func_80802D9C_chstoneballcontrol(ball, actorList_getFromMarker(other));
                     }
                     if (other->unk24_22 == 0) {
                         func_80802E30_chstoneballcontrol(
                             ball, other->unk18_5);
                     }
-                    if (0x237 == other->unk24_22) {
+                    if (MARKER_237_STONE_BALL_YELLOW_STONY == other->unk24_22) {
                         func_80802EA0_chstoneballcontrol(ball, actorList_getFromMarker(other));
                     }
                 }
@@ -1482,13 +1482,13 @@ void func_80802FBC_chstoneballcontrol(Actor *ball, s32 side)
     controller = actorList_getFromMarker(ball->unk3C);
     func_80802F14_chstoneballcontrol(ball);
     switch (ball->unk0->unk24_22) {
-        case 0x267:
+        case MARKER_267_STONE_BALL_KICKBALL_1:
             _sukickball_entrypoint_9(controller, D_808052A0_chstoneballcontrol[side], 1);
             break;
-        case 0x253:
+        case MARKER_253_STONE_BALL_KICKBALL_3:
             _sukickball_entrypoint_9(controller, D_808052A0_chstoneballcontrol[side], 3);
             break;
-        case 0x254:
+        case MARKER_254_STONE_BALL_KICKBALL_2:
             _sukickball_entrypoint_9(controller, D_808052A0_chstoneballcontrol[side], 2);
     }
     ball->unk70_10 = 4;
@@ -1581,13 +1581,13 @@ void func_80803148_chstoneballcontrol(Actor *ball)
                 kicker->unk64_20 = 0;
             }
             switch (ball->unk0->unk24_22) {
-                case 0x267:
+                case MARKER_267_STONE_BALL_KICKBALL_1:
                     _sukickball_entrypoint_10(controller, data->local_1, 1);
                     break;
-                case 0x253:
+                case MARKER_253_STONE_BALL_KICKBALL_3:
                     _sukickball_entrypoint_10(controller, data->local_1, 3);
                     break;
-                case 0x254:
+                case MARKER_254_STONE_BALL_KICKBALL_2:
                     _sukickball_entrypoint_10(controller, data->local_1, 2);
                 default:
                     break;
@@ -1598,13 +1598,13 @@ void func_80803148_chstoneballcontrol(Actor *ball)
     }
 }
 
-ActorData D_808052CC_chstoneballcontrol = {615, 341, ASSET_670_MODEL_KICKBALL_1, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_808052CC_chstoneballcontrol = {MARKER_267_STONE_BALL_KICKBALL_1, PROP_155_STONE_BALL_KICKBALL_1, ASSET_670_MODEL_KICKBALL_1, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
     func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80805314_chstoneballcontrol = {595, 440, ASSET_677_MODEL_KICKBALL_3, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_80805314_chstoneballcontrol = {MARKER_253_STONE_BALL_KICKBALL_3, PROP_1B8_STONE_BALL_KICKBALL_3, ASSET_677_MODEL_KICKBALL_3, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 6}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
     func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_8080535C_chstoneballcontrol = {596, 670, ASSET_672_MODEL_KICKBALL_2, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+ActorData D_8080535C_chstoneballcontrol = {MARKER_254_STONE_BALL_KICKBALL_2, PROP_29E_STONE_BALL_KICKBALL_2, ASSET_672_MODEL_KICKBALL_2, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
     0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
     func_80801B44_chstoneballcontrol, actor_new, {{-32768, 2}}, NULL, NULL};
 ActorAnimation D_808053A4_chstoneballcontrol[13] = {
@@ -1626,7 +1626,7 @@ Vec3f D_8080540C_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
 u8 D_80805418_chstoneballcontrol[4] = {255, 255, 255, 200};
 Vec3f D_8080541C_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
 Mass45StoneVector_80804B60_chstoneballcontrol D_80805428_chstoneballcontrol = {{0.0f, 0.0f, 0.0f}};
-ActorData D_80805434_chstoneballcontrol = {567, 438, ASSET_66A_MODEL_YELLOW_STONY, 11, D_808053A4_chstoneballcontrol, func_80803724_chstoneballcontrol,
+ActorData D_80805434_chstoneballcontrol = {MARKER_237_STONE_BALL_YELLOW_STONY, PROP_1B6_STONE_BALL_YELLOW_STONY, ASSET_66A_MODEL_YELLOW_STONY, 11, D_808053A4_chstoneballcontrol, func_80803724_chstoneballcontrol,
     func_80105834, _sukickball_entrypoint_1, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808047E8_chstoneballcontrol,
     NULL, 0x18, 0, func_808046C4_chstoneballcontrol, actor_new, {{-32768, 3}},
     func_808036C0_chstoneballcontrol, NULL};
@@ -2154,11 +2154,11 @@ Actor *func_80804810_chstoneballcontrol(Actor *kicker)
     f32 angle;
     f32 speed;
 
-    ball = _subaddiefind_entrypoint_0(kicker->position, 0x155, -1, &dist);
+    ball = _subaddiefind_entrypoint_0(kicker->position, PROP_155_STONE_BALL_KICKBALL_1, -1, &dist);
     if (ball == NULL) {
-        ball = _subaddiefind_entrypoint_0(kicker->position, 0x29E, -1, &dist);
+        ball = _subaddiefind_entrypoint_0(kicker->position, PROP_29E_STONE_BALL_KICKBALL_2, -1, &dist);
         if (ball == NULL) {
-            ball = _subaddiefind_entrypoint_0(kicker->position, 0x1B8, -1, &dist);
+            ball = _subaddiefind_entrypoint_0(kicker->position, PROP_1B8_STONE_BALL_KICKBALL_3, -1, &dist);
             if (ball == NULL) {
                 return NULL;
             }
@@ -2168,16 +2168,16 @@ Actor *func_80804810_chstoneballcontrol(Actor *kicker)
                ball->unk70_10 == 6 || ball->unk70_10 == 4 || ball->unk70_10 == 3) {
         switch (ball->unk70_10) {
             case 2:
-                alt = _subaddiefind_entrypoint_0(kicker->position, 0x155, 2, &dist);
+                alt = _subaddiefind_entrypoint_0(kicker->position, PROP_155_STONE_BALL_KICKBALL_1, 2, &dist);
                 break;
             case 3:
-                alt = _subaddiefind_entrypoint_0(kicker->position, 0x155, 3, &dist);
+                alt = _subaddiefind_entrypoint_0(kicker->position, PROP_155_STONE_BALL_KICKBALL_1, 3, &dist);
                 break;
             case 6:
-                alt = _subaddiefind_entrypoint_0(kicker->position, 0x155, 6, &dist);
+                alt = _subaddiefind_entrypoint_0(kicker->position, PROP_155_STONE_BALL_KICKBALL_1, 6, &dist);
                 break;
             case 4:
-                alt = _subaddiefind_entrypoint_0(kicker->position, 0x155, 4, &dist);
+                alt = _subaddiefind_entrypoint_0(kicker->position, PROP_155_STONE_BALL_KICKBALL_1, 4, &dist);
         }
         if (alt && (alt->unk70_10 == 1 || alt->unk70_10 == 3)) {
             ball = alt;

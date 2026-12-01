@@ -29,7 +29,7 @@ ChuffyContEntry D_80800B20_chchuffycont[7] = {{215, FLAG_4ED_TRAIN_PARKED_IN_GGM
     170}, {298, FLAG_4F1_TRAIN_PARKED_IN_HFP_ICY, FLAG2_6BB_TRAIN_DESTINATION_HFP_ICY, FLAG_1CF_HFP_ICY_TRAIN_STATION_UNLOCKED, 71}};
 s16 D_80800B68_chchuffycont[8] = {19, 1257, 22, 20000, 1, 500, 5000, 0};
 f32 D_80800B78_chchuffycont[3] = {0.0f, 0.0f, -1.5e+03f};
-ActorData D_80800B84_chchuffycont = {518, 678, ASSET_903_MODEL_CHUFFY_TRAIN_CONTROL_PAD, 1, NULL, func_808002C4_chchuffycont, func_80105834, func_80800768_chchuffycont,
+ActorData D_80800B84_chchuffycont = {MARKER_206_CHUFFY_CONTROL_PAD, PROP_2A6_CHUFFY_CONTROL_PAD, ASSET_903_MODEL_CHUFFY_TRAIN_CONTROL_PAD, 1, NULL, func_808002C4_chchuffycont, func_80105834, func_80800768_chchuffycont,
     0, 0, 0.0f, 0, 0, {{10, 6148}}, NULL, NULL, 0, 0, func_80800440_chchuffycont,
     actor_new, {{-32768, 1026}}, func_808001F8_chchuffycont, NULL};
 

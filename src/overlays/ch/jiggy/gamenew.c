@@ -171,7 +171,7 @@ f32 D_80803D1C_chjiggygamenew[3] = {0.0f, 2.7e+02f, 0.0f};
 f32 D_80803D28_chjiggygamenew = 0.996982f;
 s32 D_80803D2C_chjiggygamenew[2] = {100, 100};
 ActorAnimation D_80803D34_chjiggygamenew[2] = {{0.0f, 0, 0}, {2.0f, ASSET_3D7_ANIM_JIGGY_BOARD_UNKNOWN, 68}};
-ActorData D_80803D44_chjiggygamenew = {344, 479, ASSET_863_MODEL_JIGGYWIGGY_CHALLENGE_BOARD, 1, D_80803D34_chjiggygamenew, chJiggyGameNew_boardUpdate, func_80102EC0,
+ActorData D_80803D44_chjiggygamenew = {MARKER_158_GENERIC, PROP_1DF_JIGGYWIGGY_CHALLENGE_BOARD, ASSET_863_MODEL_JIGGYWIGGY_CHALLENGE_BOARD, 1, D_80803D34_chjiggygamenew, chJiggyGameNew_boardUpdate, func_80102EC0,
     func_808024F0_chjiggygamenew, 0, 0, 0.0f, 0, 0, {{64, 5156}}, func_8080245C_chjiggygamenew,
     NULL, 0x278, 0, chJiggyGameNew_boardInit, actor_new, {{-32768, 8194}},
     chJiggyGameNew_boardHandleEvent, NULL};
@@ -196,14 +196,14 @@ ActorAnimation D_80803E08_chjiggygamenew[9] = {
     {2.6f, ASSET_3D4_ANIM_JIGGY_CURSOR_WIN, 74},
     {2.6f, ASSET_3D6_ANIM_JIGGY_CURSOR_LOSE, 74},
 };
-ActorData D_80803E50_chjiggygamenew = {344, 482, ASSET_862_MODEL_CURSOR, 1, D_80803E08_chjiggygamenew, func_80802F3C_chjiggygamenew, func_80102EC0,
+ActorData D_80803E50_chjiggygamenew = {MARKER_158_GENERIC, PROP_1E2_JIGGYWIGGY_CHALLENGE_CURSOR, ASSET_862_MODEL_CURSOR, 1, D_80803E08_chjiggygamenew, func_80802F3C_chjiggygamenew, func_80102EC0,
     func_8010A730, 0, 0, 0.0f, 0, 0, {{64, 1092}}, func_80803564_chjiggygamenew,
     NULL, 0x44, 0, func_80802E80_chjiggygamenew, actor_new, {{-32768, 2}}, NULL,
     NULL};
 s16 D_80803E98_chjiggygamenew[6] = {19, 1096, 22, 24000, 27, 0};
 f32 D_80803EA4_chjiggygamenew[3] = {-1e+01f, 15.0f, -35.0f};
 f32 D_80803EB0_chjiggygamenew[3] = {-1e+01f, 5.0f, -5e+01f};
-ActorData D_80803EBC_chjiggygamenew = {344, 478, ASSET_864_MODEL_JIGGYWIGGY_CHALLENGE_PIECE_HIGHLIGHT, 1, NULL, func_8080377C_chjiggygamenew, func_80102EC0, func_8010A730,
+ActorData D_80803EBC_chjiggygamenew = {MARKER_158_GENERIC, PROP_1DE_JIGGYWIGGY_CHALLENGE_PIECE_HIGHLIGHT, ASSET_864_MODEL_JIGGYWIGGY_CHALLENGE_PIECE_HIGHLIGHT, 1, NULL, func_8080377C_chjiggygamenew, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{64, 5124}}, NULL, NULL, 0x14, 0, NULL, actor_new, {{-32768,
     8194}}, NULL, NULL};
 s32 D_80803F04_chjiggygamenew[4] = {0x60, 0x60, 0x60, 0xFF};
@@ -1312,11 +1312,11 @@ void chjiggygamenew_entrypoint_1(void)
         D_80803DCC_chjiggygamenew[2];
     (D_80803DCC_chjiggygamenew[0]) =
         D_80803DCC_chjiggygamenew[2];
-    board = actor_spawnWithYaw_f32(0x1DF, D_80803DCC_chjiggygamenew, 0);
-    cursor = func_80108528(0x1E2, D_80803DD8_chjiggygamenew, 0, &board);
+    board = actor_spawnWithYaw_f32(PROP_1DF_JIGGYWIGGY_CHALLENGE_BOARD, D_80803DCC_chjiggygamenew, 0);
+    cursor = func_80108528(PROP_1E2_JIGGYWIGGY_CHALLENGE_CURSOR, D_80803DD8_chjiggygamenew, 0, &board);
     board->unk3C = cursor->unk0;
     cursor->unk3C = board->unk0;
-    highlight = func_80108528(0x1DE, board->position, 0, &board);
+    highlight = func_80108528(PROP_1DE_JIGGYWIGGY_CHALLENGE_PIECE_HIGHLIGHT, board->position, 0, &board);
     JIGGYGAMENEW_DATA(board)->unk1C = highlight->unk0;
     highlight->unk3C = board->unk0;
     board->unk0->unk12_1 = 1;

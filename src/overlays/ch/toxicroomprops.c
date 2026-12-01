@@ -25,14 +25,14 @@ s16 D_808009AC_chtoxicroomprops[26] = {
     43, 128, 128, 0
 };
 s16 D_808009E0_chtoxicroomprops[4] = {19, 1204, 0, 0};
-ActorData D_808009E8_chtoxicroomprops = {344, 1004, ASSET_886_MODEL_GI_EXTRACTOR_FAN, 1, NULL, func_80800000_chtoxicroomprops, func_80105834, actor_draw,
+ActorData D_808009E8_chtoxicroomprops = {MARKER_158_GENERIC, PROP_3EC_GI_EXTRACTOR_FAN, ASSET_886_MODEL_GI_EXTRACTOR_FAN, 1, NULL, func_80800000_chtoxicroomprops, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{4224, 11264}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     9218}}, func_8080030C_chtoxicroomprops, NULL};
-ActorData D_80800A30_chtoxicroomprops = {344, 1148, 0, 0, NULL, func_80800670_chtoxicroomprops, func_80105834, actor_draw,
+ActorData D_80800A30_chtoxicroomprops = {MARKER_158_GENERIC, PROP_47C_GI_EXTRACTOR_FAN_ECONOMY_DETOX, 0, 0, NULL, func_80800670_chtoxicroomprops, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800650_chtoxicroomprops,
     actor_new, {{-32768, 2}}, NULL, NULL};
 s16 D_80800A78_chtoxicroomprops[6] = {19, 1223, 24, 2, 0, 0};
-ActorData D_80800A84_chtoxicroomprops = {344, 1046, ASSET_830_MODEL_GI_QUALITY_CONTROL_DOOR, 1, NULL, func_80800758_chtoxicroomprops, func_80105834, func_8010A730,
+ActorData D_80800A84_chtoxicroomprops = {MARKER_158_GENERIC, PROP_416_GI_QUALITY_CONTROL_DOOR, ASSET_830_MODEL_GI_QUALITY_CONTROL_DOOR, 1, NULL, func_80800758_chtoxicroomprops, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800700_chtoxicroomprops,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 
@@ -50,7 +50,7 @@ void func_80800000_chtoxicroomprops(Actor* this)
             break;
 
         case 2:
-            other = _subaddiefind_entrypoint_2(0x178, 0);
+            other = _subaddiefind_entrypoint_2(PROP_178_FOG, 0);
             if (!this->unk74_30 && this->rotation[1] == 193.0f) {
                 this->unk74_30 = TRUE;
                 _chmrtannoy_entrypoint_0();

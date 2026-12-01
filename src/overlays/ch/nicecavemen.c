@@ -147,20 +147,20 @@ ActorAnimation D_808019EC_chnicecavemen[14] = {
     {2.6f, ASSET_2D3_ANIM_OOGLE_BOOGLE_2_DANCE, 1},
     {2.6f, ASSET_2D3_ANIM_OOGLE_BOOGLE_2_DANCE, 1},
 };
-ActorData D_80801A5C_chnicecavemen = {783, 934, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_8080190C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+ActorData D_80801A5C_chnicecavemen = {MARKER_30F_OOGLE_BOOGLE, PROP_3A6_OOGLE_BOOGLE_1, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_8080190C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
     NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
-ActorData D_80801AA4_chnicecavemen = {783, 1067, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_808019EC_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+ActorData D_80801AA4_chnicecavemen = {MARKER_30F_OOGLE_BOOGLE, PROP_42B_OOGLE_BOOGLE_2, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_808019EC_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
     NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
-ActorData D_80801AEC_chnicecavemen = {783, 1068, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_8080197C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+ActorData D_80801AEC_chnicecavemen = {MARKER_30F_OOGLE_BOOGLE, PROP_42C_OOGLE_BOOGLE_3, ASSET_7E5_MODEL_OOGLE_BOOGLE, 1, D_8080197C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
     NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
 ActorData D_80801B34_chnicecavemen = {
-    784, 936, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xFA0,
+    MARKER_310_OOGLE_BOOGLE_FIRE_PIT, PROP_3A8_OOGLE_BOOGLE_FIRE_PIT, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xFA0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80801604_chnicecavemen, actor_new,
     {{-0x8000, 25600}}, (s32 (*)(Actor *, s32, s32)) func_808016E8_chnicecavemen, NULL
 };
@@ -388,7 +388,7 @@ void func_80800624_chnicecavemen(Actor *actor, ModelBin *arg)
     palette = actor_getAdditionalMem(actor, 0);
     anim_id = func_801022E4(actor);
     actor_predrawMethod(actor);
-    is_variant_b = actor->unk6C_9 == 0x42C ? 1 : 0;
+    is_variant_b = actor->unk6C_9 == PROP_42C_OOGLE_BOOGLE_3 ? 1 : 0;
     switch (anim_id) {
         case 0x2D5:
         case 0x2D6:
@@ -707,18 +707,18 @@ s32 func_8080126C_chnicecavemen(Actor *actor)
     player = character_getActiveIndex();
     if (actor->actorData[6] == 0) {
         if (rand_percentChance(0.5f)) {
-            if (character_getInventByProp(player, 0x3CA) > 0)
-                actor->actorData[6] = 0x3CA;
+            if (character_getInventByProp(player, PROP_3CA_PICKUP_BURGER) > 0)
+                actor->actorData[6] = PROP_3CA_PICKUP_BURGER;
             else
-                actor->actorData[6] = 0x3CB;
+                actor->actorData[6] = PROP_3CB_PICKUP_FRIES;
         } else {
-            if (character_getInventByProp(player, 0x3CB) > 0)
-                actor->actorData[6] = 0x3CB;
+            if (character_getInventByProp(player, PROP_3CB_PICKUP_FRIES) > 0)
+                actor->actorData[6] = PROP_3CB_PICKUP_FRIES;
             else
-                actor->actorData[6] = 0x3CA;
+                actor->actorData[6] = PROP_3CA_PICKUP_BURGER;
         }
     } else if (!character_getInventByProp(player, actor->actorData[6])) {
-        actor->actorData[6] = actor->actorData[6] == 0x3CA ? 0x3CB : 0x3CA;
+        actor->actorData[6] = actor->actorData[6] == 0x3CA ? PROP_3CB_PICKUP_FRIES : PROP_3CA_PICKUP_BURGER;
     }
     return actor->actorData[6] == 0x3CA ? ASSET_17D5_DIALOG_OOGLE_BOOGLE_ASK_FOR_BURGER : ASSET_1803_DIALOG_OOGLE_BOOGLE_ASK_FRIES;
 }
@@ -803,7 +803,7 @@ int func_80801580_chnicecavemen(Actor *actor)
     if (!func_8010CB84(actor->position, 300)) {
         return 0;
     }
-    return character_getInventByProp(player, 0x3CA) > 0 || character_getInventByProp(player, 0x3CB) > 0;
+    return character_getInventByProp(player, PROP_3CA_PICKUP_BURGER) > 0 || character_getInventByProp(player, PROP_3CB_PICKUP_FRIES) > 0;
 }
 
 // Fire pit: a fire hit lights it; other messages go to the fire effect.

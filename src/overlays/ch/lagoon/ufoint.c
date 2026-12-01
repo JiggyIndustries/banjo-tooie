@@ -68,22 +68,22 @@ void func_80800F48_chlagoonufoint(Actor *actor);
 s32 func_8080135C_chlagoonufoint(Actor *actor, s32 msg, s32 arg);
 
 s16 D_80801940_chlagoonufoint[4] = {0x1, 0x1, 0x1, 0x1};
-ActorData D_80801948_chlagoonufoint = {344, 453, 0, 1, NULL, func_80800294_chlagoonufoint, func_80102EC0, func_8010A730,
+ActorData D_80801948_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C5_JRL_UFO_CONTROLLER, 0, 1, NULL, func_80800294_chlagoonufoint, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800240_chlagoonufoint, NULL, 0x18, 0, func_808001A0_chlagoonufoint,
     actor_new, {{-32768, 1026}}, func_808005D0_chlagoonufoint, NULL};
 s16 D_80801990_chlagoonufoint[8] = {19, 1193, 30, 10, 256, 2, 0, 0};
 ActorAnimation D_808019A0_chlagoonufoint[4] = {{0.0f, 0, 0}, {10.05f, ASSET_17C_ANIM_UFO_ALIEN_1_IDLE, 9}, {10.05f, ASSET_17C_ANIM_UFO_ALIEN_1_IDLE, 9}, {2.83f, ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED, 265}};
-ActorData D_808019C0_chlagoonufoint = {344, 451, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_808019A0_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+ActorData D_808019C0_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C3_JRL_UFO_ALIEN_1, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_808019A0_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
     func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
 ActorAnimation D_80801A08_chlagoonufoint[4] = {{0.0f, 0, 0}, {5.08f, ASSET_17A_ANIM_UFO_ALIEN_2_IDLE, 9}, {5.08f, ASSET_17A_ANIM_UFO_ALIEN_2_IDLE, 9}, {2.37f, ASSET_171_ANIM_UFO_ALIEN_UNKNOWN, 265}};
-ActorData D_80801A28_chlagoonufoint = {344, 454, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_80801A08_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+ActorData D_80801A28_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C6_JRL_UFO_ALIEN_2, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_80801A08_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
     func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
 ActorAnimation D_80801A70_chlagoonufoint[4] = {{0.0f, 0, 0}, {7.5f, ASSET_179_ANIM_UFO_ALIEN_3_IDLE, 9}, {7.5f, ASSET_179_ANIM_UFO_ALIEN_3_IDLE, 9}, {7.5f, ASSET_173_ANIM_UFO_ALIEN_UNKNOWN, 265}};
-ActorData D_80801A90_chlagoonufoint = {344, 455, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_80801A70_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+ActorData D_80801A90_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C7_JRL_UFO_ALIEN_3, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_80801A70_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 4416}}, NULL, NULL, 4, 0,
     func_808007B4_chlagoonufoint, actor_new, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
     NULL};
@@ -96,7 +96,7 @@ f32 D_80801B38_chlagoonufoint[3] = {0.08f, 0.45f, -1.0f};
 s32 D_80801B44_chlagoonufoint[3] = {0, 255, 0};
 f32 D_80801B50_chlagoonufoint[2] = {300.0f, 400.0f};
 f32 D_80801B58_chlagoonufoint[4] = {270.0f, 150.0f, 180.0f, 180.0f};
-ActorData D_80801B68_chlagoonufoint = {459, 452, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800FD4_chlagoonufoint, func_80102EC0, func_8010A730,
+ActorData D_80801B68_chlagoonufoint = {MARKER_1CB_JRL_UFO_CRYSTAL, PROP_1C4_JRL_UFO_CRYSTAL, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800FD4_chlagoonufoint, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 4, 0, func_80800F48_chlagoonufoint,
     actor_new, {{-32768, 1024}}, func_8080135C_chlagoonufoint, NULL};
 s32 D_80801BB0_chlagoonufoint[3] = {0x64, 0x64, 0x64};
@@ -287,7 +287,7 @@ void func_80800744_chlagoonufoint(Actor *actor)
 
 Unk80132ED0 *func_8080078C_chlagoonufoint(void)
 {
-    Actor *controller = _subaddiefind_entrypoint_2(0x1C5, 0);
+    Actor *controller = _subaddiefind_entrypoint_2(PROP_1C5_JRL_UFO_CONTROLLER, 0);
     return controller->unk0;
 }
 
@@ -298,7 +298,7 @@ void func_808007B4_chlagoonufoint(Actor *actor)
     if (_glcutDll_entrypoint_20() != 0) {
         func_80102424(actor, 3);
     }
-    if (actor->unk6C_9 == 0x1C7) {
+    if (actor->unk6C_9 == PROP_1C7_JRL_UFO_ALIEN_3) {
         func_80101EE4(actor, rand_f());
     }
 }
@@ -330,12 +330,12 @@ void func_808008C8_chlagoonufoint(Actor *actor)
             func_80800744_chlagoonufoint(actor);
         case 2:
             switch (actor->unk6C_9) {
-                case 0x1C6:
+                case PROP_1C6_JRL_UFO_ALIEN_2:
                     if (func_80101E4C(actor, D_80801B1C_chlagoonufoint)) {
                         func_80800878_chlagoonufoint(actor, 0x5C1);
                     }
                     break;
-                case 0x1C7:
+                case PROP_1C7_JRL_UFO_ALIEN_3:
                     if (func_80101E4C(actor, D_80801B2C_chlagoonufoint)) {
                         func_80800878_chlagoonufoint(actor, 0x5BF);
                     }
@@ -347,13 +347,13 @@ void func_808008C8_chlagoonufoint(Actor *actor)
             }
             if (flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE)) {
                 func_80102424(actor, 3);
-                if (actor->unk6C_9 == 0x1C7) {
+                if (actor->unk6C_9 == PROP_1C7_JRL_UFO_ALIEN_3) {
                     func_80101EE4(actor, rand_f());
                 }
             }
             return;
         case 3:
-            if (actor->unk6C_9 == 0x1C7) {
+            if (actor->unk6C_9 == PROP_1C7_JRL_UFO_ALIEN_3) {
                 phase = func_80101F24(actor);
                 actor->unk79_4 = 0;
                 actor->unk6C_0 = 0;
@@ -400,12 +400,12 @@ void func_80800CD4_chlagoonufoint(Actor *actor, GraphicsBuffers *gfx)
     s32 brightness;
     func_800DF3E0();
     switch (actor->unk6C_9) {
-        case 0x1C6:
+        case PROP_1C6_JRL_UFO_ALIEN_2:
             modelRender_setAppendageVisibility(3, 1U);
             modelRender_setAppendageVisibility(4, 1U);
             break;
 
-        case 0x1C7:
+        case PROP_1C7_JRL_UFO_ALIEN_3:
             modelRender_setAppendageVisibility(6, 1U);
             modelRender_setAppendageVisibility(7, 1U);
             modelRender_setAppendageVisibility(8, actor->unk79_4);

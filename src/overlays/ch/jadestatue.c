@@ -9,10 +9,10 @@ s32 func_80800140_chjadestatue(Actor* arg0, s32 arg1, s32 arg2);
 void func_808002A4_chjadestatue(Actor* arg0);
 void func_8080026C_chjadestatue(Actor* arg0);
 
-ActorData D_80800310_chjadestatue = {344, 691, ASSET_913_MODEL_MT_JADE_TOTEM, 1, NULL, func_80800098_chjadestatue, func_80105834, func_80800104_chjadestatue,
+ActorData D_80800310_chjadestatue = {MARKER_158_GENERIC, PROP_2B3_JADE_TOTEM, ASSET_913_MODEL_MT_JADE_TOTEM, 1, NULL, func_80800098_chjadestatue, func_80105834, func_80800104_chjadestatue,
     0, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chjadestatue,
     actor_new, {{-32768, 9232}}, func_80800140_chjadestatue, NULL};
-ActorData D_80800358_chjadestatue = {344, 1340, 0, 1, NULL, func_808002A4_chjadestatue, func_80105834, actor_draw,
+ActorData D_80800358_chjadestatue = {MARKER_158_GENERIC, PROP_53C_JADE_TOTEM_CONTROLLER, 0, 1, NULL, func_808002A4_chjadestatue, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080026C_chjadestatue, actor_new,
     {{-32768, 1538}}, NULL, NULL};
 
@@ -88,10 +88,10 @@ void func_808001C0_chjadestatue(Actor* arg0)
 	switch (temp_v0)
 	{
 	case 10:
-		event_sendToActorsOfType(0x2B4, EVENT_07_ACTIVATE, 0);
+		event_sendToActorsOfType(PROP_2B4_MT_TEMPLE_BOSS_DOOR, EVENT_07_ACTIVATE, 0);
 		return;
 	case 20:
-		event_sendToActorsOfType(0x2B4, EVENT_07_ACTIVATE, 1);
+		event_sendToActorsOfType(PROP_2B4_MT_TEMPLE_BOSS_DOOR, EVENT_07_ACTIVATE, 1);
 		return;
 	}
 }
@@ -112,7 +112,7 @@ void func_808002A4_chjadestatue(Actor* arg0)
 	func_800D24E8(0xEE, temp_v0, 0);
 	if (temp_v0 >= 0x14)
 	{
-		event_sendToActorsOfType(PROP_2B3_JADETOTEM, EVENT_2C_REMOVE, 0);
+		event_sendToActorsOfType(PROP_2B3_JADE_TOTEM, EVENT_2C_REMOVE, 0);
 		actor_mark_delete(arg0);
 	}
 }

@@ -178,7 +178,7 @@ s32 susubgame_entrypoint_9(void)
     return TRUE;
 }
 
-s32 susubgame_entrypoint_10(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 susubgame_entrypoint_10(Actor* arg0, s32 arg1, PropId arg2, s32 arg3)
 {
     MarkerRecord record;
     s32 sp34;

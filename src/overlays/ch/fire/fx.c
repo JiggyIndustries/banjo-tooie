@@ -68,11 +68,11 @@ void func_80800F7C_chfirefx(Actor *actor);
 void func_80800F00_chfirefx(Actor *actor);
 
 ActorData D_80801200_chfirefx = {
-    788, 940, 0xFFFF, 2, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xED8,
+    MARKER_314_FIRE_FX, PROP_3AC_FIRE_FX, 0xFFFF, 2, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xED8,
     0, 0.0f, 0, 0, {{2, 0}}, NULL, NULL, 0, 0, func_80800018_chfirefx, actor_new, {{-0x8000,
     25602}}, _chfirefx_entrypoint_5, NULL
 };
-ActorData D_80801248_chfirefx = {344, 649, 0, 1, NULL, func_80800F7C_chfirefx, func_80102EC0, func_8010A730, 0, 0,
+ActorData D_80801248_chfirefx = {MARKER_158_GENERIC, PROP_289_FIRE_FX_SOUND_LIMITER, 0, 1, NULL, func_80800F7C_chfirefx, func_80102EC0, func_8010A730, 0, 0,
     0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x88, 0, func_80800F00_chfirefx, actor_new,
     {{-32768, 11778}}, NULL, NULL};
 s16 D_80801290_chfirefx[12] = {0x13, 0x483, 0x206, 0x7,   0x16, 0x1F40,
@@ -122,7 +122,7 @@ void chfirefx_entrypoint_2(Actor *actor, f32 scale, f32 size, s32 capacity, s32 
     if (flags & 0x10) {
         data->slow_spawn = 1;
     }
-    limiter = _subaddiefind_entrypoint_2(0x289, 0);
+    limiter = _subaddiefind_entrypoint_2(PROP_289_FIRE_FX_SOUND_LIMITER, 0);
     _subaddielink_entrypoint_1(&data->link, limiter != NULL ? limiter->unk0 : NULL);
     actor->unk64_20 = map_getCurrent() == MAP_ED_JRL_JOLLYS;
 }

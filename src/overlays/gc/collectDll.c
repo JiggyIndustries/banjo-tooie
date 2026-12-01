@@ -2,7 +2,7 @@
 
 s16 D_80800BE0_gccollectDll[0x16] = { 0x31,0x1,0x26,0x1,0xB,0x4,0xA,0x1,0x16,0x2,0x3D,0x1,0x4C,0x01,0xA,0x2,0x14,0x0,0x36,0x1,0x6,0x2 };
 f32 D_80800C0C_gccollectDll[3] = { 0,0,0};
-PropId D_80800C18_gccollectDll[0x9] = { PROP_1F4_JINJO_REAL,PROP_21F_JIGGY_REAL,PROP_220_HONEYCOMB_REAL,PROP_21B_GLOWBO_REAL,PROP_136_CHEATOPAGE_REAL,0x0,0x0,PROP_4E5_DOUBLOON_REAL,PROP_3C6_TICKET_REAL };
+PropId D_80800C18_gccollectDll[0x9] = { PROP_1F4_JINJO_REAL,PROP_21F_JIGGY_REAL,PROP_220_EMPTY_HONEYCOMB_REAL,PROP_21B_GLOWBO_REAL,PROP_136_CHEATO_PAGE_REAL,0x0,0x0,PROP_4E5_DOUBLOON_REAL,PROP_3C6_BIG_TOP_TICKET_REAL };
 extern u8 D_8012762C;
 
 s32 func_80800000_gccollectDll(void)
@@ -335,19 +335,19 @@ void gccollectDll_entrypoint_8(Cube *arg0)
                 case PROP_1F6_JIGGY_SPAWN:
                     var_s0 = TYPE_1_JIGGY;
                     break;
-                case PROP_1F7_HONEYCOMB_SPAWN:
+                case PROP_1F7_EMPTY_HONEYCOMB_SPAWN:
                     var_s0 = TYPE_2_EMPTY_HONEYCOMB;
                     break;
                 case PROP_1F8_GLOWBO_SPAWN:
                     var_s0 = TYPE_3_GLOWBO;
                     break;
-                case PROP_201_CHEATOPAGE_SPAWN:
+                case PROP_201_CHEATO_PAGE_SPAWN:
                     var_s0 = TYPE_4_CHEATO;
                     break;
                 case PROP_29D_DOUBLOON_SPAWN:
                     var_s0 = TYPE_7_DOUBLOON;
                     break;
-                case PROP_4E6_TICKET_SPAWN:
+                case PROP_4E6_BIG_TOP_TICKET_SPAWN:
                     var_s0 = TYPE_8_BIG_TOP_TICKET;
                     break;
                 default:

@@ -8,13 +8,13 @@ s32 func_80800154_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2);
 void func_80800188_chlavaarchgrill3switches(Actor* arg0);
 s32 func_808001B8_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808001F0_chlavaarchgrill3switches = {835, 1170, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_808001F0_chlavaarchgrill3switches = {MARKER_343_SWITCH, PROP_492_HFP_ARCH_GRILL_SWITCH_1_BANJO, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808000C0_chlavaarchgrill3switches,
     actor_new, {{-32760, 10258}}, func_808000F0_chlavaarchgrill3switches, NULL};
-ActorData D_80800238_chlavaarchgrill3switches = {835, 1171, ASSET_7B9_MODEL_KAZOOIE_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_80800238_chlavaarchgrill3switches = {MARKER_343_SWITCH, PROP_493_HFP_ARCH_GRILL_SWITCH_2_KAZOOIE, ASSET_7B9_MODEL_KAZOOIE_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800124_chlavaarchgrill3switches,
     actor_new, {{-32760, 10258}}, func_80800154_chlavaarchgrill3switches, NULL};
-ActorData D_80800280_chlavaarchgrill3switches = {835, 1172, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_80800280_chlavaarchgrill3switches = {MARKER_343_SWITCH, PROP_494_HFP_ARCH_GRILL_SWITCH_3_BANJO, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800188_chlavaarchgrill3switches,
     actor_new, {{-32760, 10258}}, func_808001B8_chlavaarchgrill3switches, NULL};
 
@@ -27,11 +27,11 @@ s32 func_80800020_chlavaarchgrill3switches(Actor* arg0, s32 msg, s32 arg2, s32 o
 {
     switch (msg) {
         case EVENT_07_ACTIVATE:
-            event_sendToActorsOfType(0x288, onMsg, 0);
+            event_sendToActorsOfType(PROP_288_HFP_ARCH_GRILL, onMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
 
         case EVENT_08_DEACTIVATE:
-            event_sendToActorsOfType(0x288, offMsg, 0);
+            event_sendToActorsOfType(PROP_288_HFP_ARCH_GRILL, offMsg, 0);
             return _chswitch_entrypoint_10(arg0, msg, arg2);
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);

@@ -17,7 +17,7 @@ typedef struct {
 void chlightfader_update(Actor* arg0);
 void func_8080000C_chlightfader(Actor *arg0);
 
-ActorData D_808003A0_chlightfader = {820, 828, 0, 1, NULL, chlightfader_update, func_80105834, func_8010A730,
+ActorData D_808003A0_chlightfader = {MARKER_334_LIGHT_FADER, PROP_33C_LIGHT_FADER, 0, 1, NULL, chlightfader_update, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x3C, 0, func_8080000C_chlightfader,
     actor_new, {{-32768, 8706}}, NULL, NULL};
 
@@ -108,7 +108,7 @@ void chlightfader_entrypoint_2(s32 light, s32 duration, s32 flags)
 
     time = *(f32*)&duration;
     func_800C8800(light, position);
-    actor = actor_spawnWithYaw_f32(0x33C, position, 0);
+    actor = actor_spawnWithYaw_f32(PROP_33C_LIGHT_FADER, position, 0);
     data = actor_getAdditionalMem(actor, 0);
     data->unkC = func_800C89A8(light);
     for (i = 0; i < 2; i++) {

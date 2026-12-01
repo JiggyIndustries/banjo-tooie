@@ -10,7 +10,7 @@ s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2);
 
 BubbleWarpData D_80800C20_chbubbleelevator[2] = {{0, 2, 0, 0, 0x14, 0x136, 3e+03f, 0.5f, 1.0f}, {0x1F, 0x21, 0, 0, 5, 0x15A, -3e+03f, 1.5f, 1.0f}};
 s16 D_80800C50_chbubbleelevator[4] = {19, 1158, 2, 0};
-ActorData D_80800C58_chbubbleelevator = {854, 1042, 0xFFFF, 1, NULL, func_80800124_chbubbleelevator, func_80105834, func_80800A10_chbubbleelevator,
+ActorData D_80800C58_chbubbleelevator = {MARKER_356_BUBBLE_ELEVATOR, PROP_412_BUBBLE_ELEVATOR, 0xFFFF, 1, NULL, func_80800124_chbubbleelevator, func_80105834, func_80800A10_chbubbleelevator,
     0x3E8, 0, 0.0f, 0, 0, {{2, 1}}, NULL, func_80108ED0, 0, 0, func_80800000_chbubbleelevator,
     actor_new, {{-32768, 1024}}, func_8080090C_chbubbleelevator, NULL};
 
@@ -23,7 +23,7 @@ void func_80800000_chbubbleelevator(Actor* arg0)
     MapId temp_v0_2;
 
     ELEVATOR_DATA(arg0)->unkC = arg0->position[1];
-    temp_v0 = _gccubesearch_entrypoint_0(0x299, arg0);
+    temp_v0 = _gccubesearch_entrypoint_0(PROP_299_POINT_D_UNKNOWN, arg0);
     if (temp_v0 != 0)
     {
         _gspropctrl_entrypoint_11(temp_v0, ELEVATOR_DATA(arg0)->unk0);
@@ -306,7 +306,7 @@ s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2)
         //If we're in CCL and Canary Mary is not in CCL
         if ((map_getCurrent() == MAP_136_CCL_CLOUD_CUCKOOLAND) && (arg2 == D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk0 && (flag_getValue(FLAG_504_CCL_CANARY_MARY_ARRIVED) == 0)))
         {
-            return event_sendToActorsOfType(0x383, EVENT_0B_CAMERA_PATH_ENDED, arg2);
+            return event_sendToActorsOfType(PROP_383_CCL_CANARY_MARY, EVENT_0B_CAMERA_PATH_ENDED, arg2);
         }
         return 2;
     default:

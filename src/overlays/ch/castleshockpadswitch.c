@@ -12,7 +12,7 @@ extern ActorAnimation D_8011A270[];
 void func_8080000C_chcastleshockpadswitch(Actor* arg0);
 s32 func_80800094_chcastleshockpadswitch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800170_chcastleshockpadswitch = {835, 1136, ASSET_752_MODEL_SHOCK_PAD_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
+ActorData D_80800170_chcastleshockpadswitch = {MARKER_343_SWITCH, PROP_470_CASTLE_SHOCK_PAD_SWITCH, ASSET_752_MODEL_SHOCK_PAD_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080000C_chcastleshockpadswitch,
     actor_new, {{-32768, 11266}}, func_80800094_chcastleshockpadswitch, NULL};
 
@@ -25,7 +25,7 @@ void func_8080000C_chcastleshockpadswitch(Actor* arg0)
 {
     MarkerRecord record;
 
-    if (!_subaddiemarker_entrypoint_1(arg0, 0x4E8, 0x32, &record, 1)) {
+    if (!_subaddiemarker_entrypoint_1(arg0, PROP_4E8_SHOCK_SPRING_PAD_SPAWN, 0x32, &record, 1)) {
         actor_mark_delete(arg0);
     } else {
         ml_vec3f_copy(CASTLESHOCKPADSWITCH_DATA(arg0)->unk0, record.position);
@@ -48,7 +48,7 @@ s32 func_80800094_chcastleshockpadswitch(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
-            spawned = func_80108528(0x210, CASTLESHOCKPADSWITCH_DATA(arg0)->unk0, CASTLESHOCKPADSWITCH_DATA(arg0)->unkC, &arg0);
+            spawned = func_80108528(PROP_210_SHOCK_SPRING_PAD, CASTLESHOCKPADSWITCH_DATA(arg0)->unk0, CASTLESHOCKPADSWITCH_DATA(arg0)->unkC, &arg0);
             if (arg2) {
                 _subaddiefade_entrypoint_2(spawned);
                 _chappearfx_entrypoint_1(spawned, 0x22, 1, 1.0f);

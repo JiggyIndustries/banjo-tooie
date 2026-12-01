@@ -73,7 +73,7 @@ s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, s32 arg);
 Vec3f D_80801950_chnewfreezy = {0.577f, 0.577f, 0.577f};
 FreezyQuaternion D_8080195C_chnewfreezy = {{0.0f, 0.0f, 0.0f, 0.0f}};
 Vec3f D_8080196C_chnewfreezy = {{0.0f, 0.0f, 0.0f}};
-ActorData D_80801978_chnewfreezy = {758, 767, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_808002C0_chnewfreezy, func_80105834, func_808016B4_chnewfreezy,
+ActorData D_80801978_chnewfreezy = {MARKER_2F6_FREEZY, PROP_2FF_NEW_FREEZY, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_808002C0_chnewfreezy, func_80105834, func_808016B4_chnewfreezy,
     0, 0, 0.0f, 0, 0, {{18, 32}}, func_80800020_chnewfreezy, func_80108ED0, 0, 8,
     func_80800000_chnewfreezy, actor_new, {{-32768, 8192}}, func_808017FC_chnewfreezy,
     NULL};
@@ -532,7 +532,7 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
         return NULL;
     }
     configs = event_getPointer();
-    ice = spawn_child_actor(0x2FF, &frozen);
+    ice = spawn_child_actor(PROP_2FF_NEW_FREEZY, &frozen);
     NEWFREEZY_DATA(ice)->unk0[0] = x;
     NEWFREEZY_DATA(ice)->unk0[1] = y;
     NEWFREEZY_DATA(ice)->unk0[2] = z;

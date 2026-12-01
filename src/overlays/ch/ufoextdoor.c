@@ -7,7 +7,7 @@ s16 D_80800114_chufoextdoor[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32568,
     -16192, 14, 80, 100, 0
 };
-ActorData D_80800148_chufoextdoor = {892, 1178, ASSET_93C_MODEL_JRL_UFO_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800148_chufoextdoor = {MARKER_37C_UFO_EXT_DOOR, PROP_49A_UFO_EXT_DOOR, ASSET_93C_MODEL_JRL_UFO_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_3AB_JRL_UFO_DOOR_SMASHED, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     11264}}, func_80800000_chufoextdoor, NULL};
 

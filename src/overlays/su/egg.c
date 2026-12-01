@@ -56,7 +56,7 @@ s16 suegg_entrypoint_6(Unk80132ED0 *hitbox, f32 *out_delta, s32 *out_type);
 s16 suegg_entrypoint_7(Unk80132ED0 *hitbox);
 s32 func_80800390_suegg(Actor *actor);
 void suegg_entrypoint_10(Unk80132ED0 *hitbox, Unk80132ED0 *hitter, s32 other);
-Actor *suegg_entrypoint_11(s32 param_0, f32 *param_1, s32 owner);
+Actor *suegg_entrypoint_11(PropId param_0, f32 *param_1, s32 owner);
 int suegg_entrypoint_12(Actor *actor);
 int suegg_entrypoint_13(Actor *actor);
 int suegg_entrypoint_14(Actor *actor);
@@ -283,7 +283,7 @@ void suegg_entrypoint_10(Unk80132ED0 *hitbox, Unk80132ED0 *hitter, s32 other)
 }
 
 // Spawn an egg; the HOMING cheat (flag 0xA31 clear) sets up homing.
-Actor *suegg_entrypoint_11(s32 param_0, f32 *param_1, s32 owner)
+Actor *suegg_entrypoint_11(PropId param_0, f32 *param_1, s32 owner)
 {
     Actor *actor;
     EggMem *state;

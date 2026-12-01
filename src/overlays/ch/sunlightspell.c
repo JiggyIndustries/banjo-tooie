@@ -160,7 +160,7 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
 }
 
 f32 D_808008B0_chsunlightspell[3] = {-9e+03f, 8e+03f, -3.1e+03f};
-ActorData D_808008BC_chsunlightspell = {305, 663, ASSET_928_MODEL_JRL_SUNLIGHT_SPELL, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
+ActorData D_808008BC_chsunlightspell = {MARKER_131_SUNLIGHT_SPELL, PROP_297_SUNLIGHT_SPELL, ASSET_928_MODEL_JRL_SUNLIGHT_SPELL, 1, NULL, func_80800048_chsunlightspell, func_80105834, func_80800768_chsunlightspell,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, NULL, NULL, 0, 0, func_80800000_chsunlightspell,
     actor_new, {{-32768, 1026}}, func_808007CC_chsunlightspell, NULL};
 

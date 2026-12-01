@@ -105,7 +105,7 @@ void func_800A61D4(void)
     modelRender_setDepthMode(3);
 }
 
-ActorData D_8011A3A0 = {50, 533, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, playerShadow_draw, 0, 0, 0.0f,
+ActorData D_8011A3A0 = {MARKER_032_PLAYER_SHADOW, PROP_215_PLAYER_SHADOW, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, playerShadow_draw, 0, 0, 0.0f,
     0, 0, {{2048, 4}}, func_800A7088, NULL, 0, 0, playerShadow_setup, actor_new, {{-32768,
     2}}, NULL, NULL};
 

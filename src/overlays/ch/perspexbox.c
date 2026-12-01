@@ -9,7 +9,7 @@ s16 D_80800090_chperspexbox[74] = {
     27, -800, -600, 34, 230, 256, 230, 230, 30, 50, 50, 13, 75, 1818, 0
 };
 s16 D_80800124_chperspexbox[10] = {19, 1165, 10, 230, 22, 28000, 1, 1250, 2500, 0};
-ActorData D_80800138_chperspexbox = {344, 1216, ASSET_8F2_MODEL_GI_PERSPEX_BOX, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_43A_GI_WASTE_DISPOSAL_BOX_BROKEN,
+ActorData D_80800138_chperspexbox = {MARKER_158_GENERIC, PROP_4C0_PERSPEX_BOX, ASSET_8F2_MODEL_GI_PERSPEX_BOX, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_43A_GI_WASTE_DISPOSAL_BOX_BROKEN,
     0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32760, 9218}},
     func_80800000_chperspexbox, NULL};
 

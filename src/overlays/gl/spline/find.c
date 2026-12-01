@@ -1,6 +1,6 @@
 #include "gl/splinefind.h"
 
-s32 glsplinefind_entrypoint_0(s32 id, f32 pos[3])
+s32 glsplinefind_entrypoint_0(PropId id, f32 pos[3])
 {
     s32 ipos[3];
 
@@ -11,7 +11,7 @@ s32 glsplinefind_entrypoint_0(s32 id, f32 pos[3])
     return glsplinefind_entrypoint_2(ipos);
 }
 
-s32 glsplinefind_entrypoint_1(s32 id)
+s32 glsplinefind_entrypoint_1(PropId id)
 {
     s32 ipos[3];
 

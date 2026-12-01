@@ -9,7 +9,7 @@ void func_8080000C_chcaveofhorrorsdoors(Actor* arg0);
 s32 func_8080006C_chcaveofhorrorsdoors(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808001C0_chcaveofhorrorsdoors = {
-    410, 332, ASSET_78B_MODEL_WW_CAVE_OF_HORRORS_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{2,
+    MARKER_19A_CAVE_OF_HORRORS_DOORS, PROP_14C_CAVE_OF_HORRORS_DOORS, ASSET_78B_MODEL_WW_CAVE_OF_HORRORS_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{2,
     0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcaveofhorrorsdoors, actor_new, {{-32760,
     11280}}, func_8080006C_chcaveofhorrorsdoors, NULL
 };

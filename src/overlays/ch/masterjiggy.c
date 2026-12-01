@@ -57,7 +57,7 @@ ActorAnimation D_808015C0_chmasterjiggy[12] = {
 };
 s16 D_80801620_chmasterjiggy[11][2] = {{ASSET_14F6_DIALOG_JIGGYWIGGY_MEET, 76}, {ASSET_14F7_DIALOG_JIGGYWIGGY_CHALLENGE_REMINDER, 11}, {ASSET_1538_DIALOG_JIGGYWIGGY_TEMPLE_NOT_ENOUGH_JIGGIES, 11}, {ASSET_14F8_DIALOG_JIGGYWIGGY_MONOLITH, 0}, {ASSET_14FC_DIALOG_JIGGYWIGGY_ENOUGH_JIGGIES_FOR_NEXT_CHALLENGE, 0}, {ASSET_1511_DIALOG_JIGGYWIGGY_NOT_ENOUGH_JIGGIES, 0}, {ASSET_1510_DIALOG_JIGGYWIGGY_BEHOLD_POWER, 76},
     {ASSET_155B_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_UNLOCKED, 11}, {ASSET_155C_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_HINT, 11}, {ASSET_155D_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_COMPLETE, 11}, {ASSET_155E_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_LOSE, 11}};
-ActorData D_8080164C_chmasterjiggy = {344, 481, ASSET_935_MODEL_JIGGYWIGGY, 1, D_808015C0_chmasterjiggy, func_808004FC_chmasterjiggy, func_80102EC0, actor_draw,
+ActorData D_8080164C_chmasterjiggy = {MARKER_158_GENERIC, PROP_1E1_JIGGYWIGGY, ASSET_935_MODEL_JIGGYWIGGY, 1, D_808015C0_chmasterjiggy, func_808004FC_chmasterjiggy, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 264}}, func_808001A8_chmasterjiggy, NULL, 0, 0, func_8080000C_chmasterjiggy,
     actor_new, {{-32768, 9218}}, func_808007F0_chmasterjiggy, NULL};
 f32 D_80801694_chmasterjiggy[7] = {0.0f, 0.0f, 5.0f, 0.5f, 0.5f, 1.5f, 0.0f};
@@ -71,7 +71,7 @@ Vec2f D_808016B0_chmasterjiggy[7] = {
     {1.0f, 0.0f},
 };
 Vec2f D_808016E8_chmasterjiggy[2] = {{0.0f, 1.0f}, {1.0f, 0.0f}};
-ActorData D_808016F8_chmasterjiggy = {344, 1201, ASSET_81B_MODEL_BEAM, 1, NULL, func_80800A40_chmasterjiggy, func_80102EC0, func_80800C08_chmasterjiggy,
+ActorData D_808016F8_chmasterjiggy = {MARKER_158_GENERIC, PROP_4B1_MASTER_JIGGY_BEAM, ASSET_81B_MODEL_BEAM, 1, NULL, func_80800A40_chmasterjiggy, func_80102EC0, func_80800C08_chmasterjiggy,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800DDC_chmasterjiggy, NULL, 0, 0, func_8080095C_chmasterjiggy,
     actor_new, {{-32768, 1026}}, func_80801030_chmasterjiggy, NULL};
 s16 D_80801740_chmasterjiggy[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
@@ -93,7 +93,7 @@ void func_8080000C_chmasterjiggy(Actor* arg0)
 {
     Prop* prop;
 
-    prop = _gccubesearch_entrypoint_0(3, arg0);
+    prop = _gccubesearch_entrypoint_0(PROP_003_EXIT_3, arg0);
     if (prop != NULL)
     {
         _gspropctrl_entrypoint_11(prop, ((MasterJiggyData2*)arg0->actorData)->unk0);
@@ -102,7 +102,7 @@ void func_8080000C_chmasterjiggy(Actor* arg0)
     {
         ml_vec3f_assign_value(((MasterJiggyData2*)arg0->actorData)->unk0, 1650.0f, 200.0f, 0.0f);
     }
-    prop = _gccubesearch_entrypoint_0(4, arg0);
+    prop = _gccubesearch_entrypoint_0(PROP_004_EXIT_4, arg0);
     if (prop != NULL)
     {
         _gspropctrl_entrypoint_11(prop, ((MasterJiggyData2*)arg0->actorData)->unk10);
@@ -560,7 +560,7 @@ void __chMasterJiggyBeam_setState(Actor* arg0, s32 state)
             break;
         case 7:
             arg0->unk64_20 = FALSE;
-            event_sendToActorsOfType(0x1E1, EVENT_31_RETURNED, 0);
+            event_sendToActorsOfType(PROP_1E1_JIGGYWIGGY, EVENT_31_RETURNED, 0);
             actor_mark_delete(arg0);
             _subaddieaudioloop_entrypoint_2(arg0);
             func_800FC74C(0x1C);

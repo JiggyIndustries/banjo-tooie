@@ -5,7 +5,7 @@ f32 D_80800740_bashoessuck[8][6] = {{-24.0f, 8.0f, 0.0f, 24.0f, 8.0f, 0.0f}, {24
     {-24.0f, -8.0f, 0.0f, 24.0f, -8.0f, 0.0f}, {24.0f, -8.0f, 0.0f, -24.0f, -8.0f,
     0.0f}, {0.0f, -8.0f, -24.0f, 0.0f, -8.0f, 24.0f}, {0.0f, -8.0f, 24.0f, 0.0f,
     -8.0f, -24.0f}};
-s32 D_80800800_bashoessuck[4] = {363, 364, -1, 0};
+s32 D_80800800_bashoessuck[4] = {PROP_16B_CLAW_CLAMBER_PATH_POINT, PROP_16C_CLAW_CLAMBER_PATH_POINT_TO_EXIT, -1, 0};
 
 s32 bashoessuck_entrypoint_0(PlayerState* self, f32 normal[3])
 {
@@ -43,7 +43,7 @@ void bashoessuck_entrypoint_1(PlayerState* self, f32 arg1[3])
     Prop* prop;
 
     player_getCoords(self, arg1);
-    prop = _gccubesearch_entrypoint_1(0x16D, arg1);
+    prop = _gccubesearch_entrypoint_1(PROP_16D_CLAW_CLAMBER_EXIT, arg1);
     if (prop != NULL)
     {
         _gspropctrl_entrypoint_11(prop, arg1);
@@ -177,10 +177,10 @@ s32 bashoessuck_entrypoint_5(PlayerState* self, f32 arg1[3])
     }
     switch (prop2->PropID)
     {
-    case 0x16B:
+    case PROP_16B_CLAW_CLAMBER_PATH_POINT:
         _bashoes_entrypoint_11(self, 1);
         break;
-    case 0x16C:
+    case PROP_16C_CLAW_CLAMBER_PATH_POINT_TO_EXIT:
         _bashoes_entrypoint_11(self, 2);
         break;
     }

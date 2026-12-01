@@ -24,7 +24,7 @@ s16 D_80801114_chwumbawigwam[34] = {
     1000, 1000, 36, 192, 256, 43, 1280, 1536, 4, 102, 7, 3, 0, 0
 };
 s16 D_80801158_chwumbawigwam[10] = {19, 1054, 10, 256, 1, 3000, 6000, 22, 28000, 0};
-ActorData D_8080116C_chwumbawigwam = {344, 653, ASSET_6F2_MODEL_WUMBAS_WIGWAM, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
+ActorData D_8080116C_chwumbawigwam = {MARKER_158_GENERIC, PROP_28D_WUMBA_WIGWAM, ASSET_6F2_MODEL_WUMBAS_WIGWAM, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chwumbawigwam,
     actor_new, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, NULL};
 
@@ -190,7 +190,7 @@ void func_80800B9C_chwumbawigwam(Actor* this, s32 state)
             _sumumbofx_entrypoint_25(actor_getAdditionalMem(this, 1), 0x7D, color);
             _sumumbofx_entrypoint_24(actor_getAdditionalMem(this, 1), flag_getValue(FLAG_18A_TDL_WIGWAM_ENLARGED) ? 1.5f : 1.5f);
             _sumumbofx_entrypoint_15(actor_getAdditionalMem(this, 1), 3.0f);
-            event_sendToActorsOfType(0x2B0, EVENT_BB_MUMBO_MAGIC_DONE, 9);
+            event_sendToActorsOfType(PROP_2B0_MUMBO_PAD, EVENT_BB_MUMBO_MAGIC_DONE, 9);
             _capod_entrypoint_13(this->unk0, NULL, 0xE, 0x210);
             flag_setValueTrue(FLAG_57D_MUMBO_MAGIC_ENLARGE_WUMBAS_WIGWAM);
             break;

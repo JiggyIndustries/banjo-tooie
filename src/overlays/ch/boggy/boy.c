@@ -62,7 +62,7 @@ ActorAnimation D_80800C30_chboggyboy[17] = {
     {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
     {0.0f, 0, 0},
 };
-ActorData D_80800CB8_chboggyboy = {402, 320, ASSET_759_MODEL_MOGGY, 1, D_80800C30_chboggyboy, chboggyboy_update, func_8080086C_chboggyboy,
+ActorData D_80800CB8_chboggyboy = {MARKER_192_MOGGY, PROP_140_MOGGY, ASSET_759_MODEL_MOGGY, 1, D_80800C30_chboggyboy, chboggyboy_update, func_8080086C_chboggyboy,
     actor_draw, 0x9C4, 0, 1.0f, FLAG_08C_WW_MOGGY_RETURNED, 0, {{16388, 288}}, func_808007F4_chboggyboy,
     func_80108ED0, 0x24, 0, func_8080000C_chboggyboy, actor_new, {{-32752, 20500}},
     chboggyboy_eventHandler, NULL};
@@ -279,7 +279,7 @@ void func_808006C4_chboggyboy(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1) {
         case ASSET_108A_DIALOG_MOGGY_WW_HIT:
             flag_setValueTrue(FLAG_08C_WW_MOGGY_RETURNED);
-            event_sendToActorsOfType(0x13F, EVENT_23_UNKNOWN, 0);
+            event_sendToActorsOfType(PROP_13F_MRS_BOGGY, EVENT_23_UNKNOWN, 0);
             func_80102424(arg0, 5);
             _subaddieDll_entrypoint_4(arg0, 1);
             func_808009F4_chboggyboy(arg0);
@@ -321,7 +321,7 @@ void func_8080082C_chboggyboy(Actor* arg0)
     f32 pos[3];
 
     mem = actor_getAdditionalMem(arg0, 0);
-    mem->unk6 = _glsplinefind_entrypoint_0(0x3A1, pos);
+    mem->unk6 = _glsplinefind_entrypoint_0(PROP_3A1_LEAVE_PATH_START, pos);
     ml_vec3f_to_vec3s(mem->unk0, pos);
 }
 

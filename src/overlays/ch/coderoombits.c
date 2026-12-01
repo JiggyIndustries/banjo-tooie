@@ -38,7 +38,7 @@ void func_80800058_chcoderoombits(Actor* this);
 void func_8080000C_chcoderoombits(Actor* this);
 s32 func_8080033C_chcoderoombits(Actor* this, s32 msg, s32 arg2);
 
-ActorData D_80801170_chcoderoombits = {814, 974, 0, 1, NULL, func_80800058_chcoderoombits, func_80105834, actor_draw,
+ActorData D_80801170_chcoderoombits = {MARKER_32E_CODE_ROOM_BITS, PROP_3CE_CODE_ROOM_BITS, 0, 1, NULL, func_80800058_chcoderoombits, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x154, 0, func_8080000C_chcoderoombits,
     actor_new, {{-32768, 1026}}, func_8080033C_chcoderoombits, NULL};
 u8 D_808011B8_chcoderoombits[5][6][2] = {{{0xFF, 0}, {0x4D, 0x17}, {0x54, 0x18}, {0x5A, 0x19}, {0x4A, 0x1A}, {0xFF, 0}},
@@ -364,7 +364,7 @@ void chcoderoombits_entrypoint_1(Prop *arg0, Unk80132ED0* marker)
     s32 pad;
     Actor* actor;
 
-    actor = _subaddiefind_entrypoint_2(0x3CE, NULL);
+    actor = _subaddiefind_entrypoint_2(PROP_3CE_CODE_ROOM_BITS, NULL);
     if (actor->unk70_10 != 4) {
         return;
     }

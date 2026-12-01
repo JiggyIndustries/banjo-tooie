@@ -161,7 +161,7 @@ ActorAnimation D_80802DB0_chinflatableboss[20] = {
     {7.5f, ASSET_205_ANIM_MR_PATCH_UNKNOWN, 2},
     {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
 };
-ActorData D_80802E50_chinflatableboss = {398, 316, ASSET_794_MODEL_MR_PATCH, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,
+ActorData D_80802E50_chinflatableboss = {MARKER_18E_MR_PATCH, PROP_13C_MR_PATCH, ASSET_794_MODEL_MR_PATCH, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,
     func_80105834, func_80801554_chinflatableboss, 0, 0, 0.0f, 0, 0, {{12288, 1066}},
     func_80800408_chinflatableboss, func_80108ED0, 0x4A0, 0, func_8080000C_chinflatableboss,
     actor_new, {{-32736, 1026}}, func_80800A98_chinflatableboss, NULL};
@@ -231,16 +231,16 @@ void func_8080000C_chinflatableboss(Actor *actor)
     for (i = 0; i != 12; i++) {
         func_80802AD8_chinflatableboss(actor, i, 1);
     }
-    _subaddieDll_entrypoint_10(0x154, boss->unk0);
-    _subaddieDll_entrypoint_10(0x320, boss->unk8);
+    _subaddieDll_entrypoint_10(PROP_154_POINT_A_UNKNOWN, boss->unk0);
+    _subaddieDll_entrypoint_10(PROP_320_POINT_B_UNKNOWN, boss->unk8);
     func_8080183C_chinflatableboss(actor);
     func_8010A85C(actor, 2);
     _suexpression_entrypoint_7(actor, 1, 0x3A);
     boss->unk6C =
-        _subaddiemarker_entrypoint_1(actor, 0x437, 0x32, boss->unk70, 0x14);
+        _subaddiemarker_entrypoint_1(actor, PROP_437_MR_PATCH_SPAWN_POINT, 0x32, boss->unk70, 0x14);
     boss->unk250 =
-        _subaddiemarker_entrypoint_1(actor, 0x437, 0x35, boss->unk254, 0x14);
-    marker_count = _subaddiemarker_entrypoint_0(actor, 0x3DA, markers, 0x14);
+        _subaddiemarker_entrypoint_1(actor, PROP_437_MR_PATCH_SPAWN_POINT, 0x35, boss->unk254, 0x14);
+    marker_count = _subaddiemarker_entrypoint_0(actor, PROP_3DA_BOSS_PLAYER_START, markers, 0x14);
     for (j = 0; j < marker_count; j++) {
         for (k = 0; k < marker_count; k++) {
             if (markers[k].type - 0x32 == j) {
@@ -467,7 +467,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                 case 0x14:
                     func_80800F84_chinflatableboss(actor, 0x11);
                     func_80802A00_chinflatableboss(actor, 0x31, 0x10);
-                    event_sendToActorsOfType(0x46E, EVENT_07_ACTIVATE, 0);
+                    event_sendToActorsOfType(PROP_46E_MR_PATCH_DOOR, EVENT_07_ACTIVATE, 0);
                     return 4;
                 case 0x31:
                     boss->unk49D = 0;
@@ -530,7 +530,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                 func_800F4A58(character_getActiveIndex(), boss->unk48[1], 300.0f);
                 func_80802A00_chinflatableboss(actor, 0x19, 0x20);
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_10CC_DIALOG_BANJO_WW_BIG_TOP_SEAT, 0x44, actor->position, 0x3A);
-                event_sendToActorsOfType(0x46E, EVENT_08_DEACTIVATE, 0);
+                event_sendToActorsOfType(PROP_46E_MR_PATCH_DOOR, EVENT_08_DEACTIVATE, 0);
                 return 1;
             }
             boss->unk499 = 1;
@@ -911,7 +911,7 @@ void func_80801D38_chinflatableboss(Actor *actor)
     s32 stage;
     boss = actor_getAdditionalMem(actor, 0);
     stage = func_80801C7C_chinflatableboss(actor);
-    ball = func_80108528(0x13D, &boss->unk1C[0], 0, &actor);
+    ball = func_80108528(PROP_13D_BALLOON_BOMB, &boss->unk1C[0], 0, &actor);
     func_80102FDC(ball, actor->scale);
     ball->unk3C = actor->unk0;
     ball->unk6C_0 = func_80801CB4_chinflatableboss(actor);
@@ -924,8 +924,8 @@ void func_80801DE0_chinflatableboss(Actor *actor)
 
     anchor = actor_getAdditionalMem(actor, 0);
     _chappearfx_entrypoint_1(
-        func_80108528(0x13E, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor), 0x22, 0, 1.0f);
-    func_80108528(0x36E, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor);
+        func_80108528(PROP_13E_BOXING_GLOVE, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor), 0x22, 0, 1.0f);
+    func_80108528(PROP_36E_BOXING_GLOVE_MOLEHILL, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor);
     if (!flag_getValue(FLAG2_6AC_UNKNOWN)) {
         flag_setValueTrue(FLAG2_6AC_UNKNOWN);
         func_80802A00_chinflatableboss(actor, 8, 0x30);
@@ -942,7 +942,7 @@ void func_80801EA0_chinflatableboss(Actor *actor)
 
     list = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < list->unk6C; i++) {
-        _chappearfx_entrypoint_2(actor_spawnWithYaw_f32(0x234, list->unk70[i].position,
+        _chappearfx_entrypoint_2(actor_spawnWithYaw_f32(PROP_234_FLIGHT_PAD, list->unk70[i].position,
                                                (s32) list->unk70[i].rotation),
                                  0x20, 2, 1.0f);
     }

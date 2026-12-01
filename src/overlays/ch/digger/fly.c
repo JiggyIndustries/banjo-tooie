@@ -27,11 +27,11 @@ ActorAnimation D_80800070_chdiggerfly[17] = {
     {0.54f, ASSET_190_ANIM_GRUNTYDACTYL_FLY, 1},
     {0.54f, ASSET_190_ANIM_GRUNTYDACTYL_FLY, 1},
 };
-ActorData D_808000F8_chdiggerfly = {420, 307, ASSET_65E_MODEL_GRUNTYDACTYL, 1, D_80800070_chdiggerfly, _sucoasterfly_entrypoint_3, func_80105834,
+ActorData D_808000F8_chdiggerfly = {MARKER_1A4_GRUNTYDACTYL_1, PROP_133_GRUNTYDACTYL_1, ASSET_65E_MODEL_GRUNTYDACTYL, 1, D_80800070_chdiggerfly, _sucoasterfly_entrypoint_3, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 2.0f, 0, 0, {{805, 809}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_80800018_chdiggerfly, actor_new, {{-32718,
     16413}}, _sucoasterfly_eventHandler, D_80124564};
-ActorData D_80800140_chdiggerfly = {421, 308, ASSET_65E_MODEL_GRUNTYDACTYL, 1, D_80800070_chdiggerfly, _sucoasterfly_entrypoint_3, func_80105834,
+ActorData D_80800140_chdiggerfly = {MARKER_1A5_GRUNTYDACTYL_2, PROP_134_GRUNTYDACTYL_2, ASSET_65E_MODEL_GRUNTYDACTYL, 1, D_80800070_chdiggerfly, _sucoasterfly_entrypoint_3, func_80105834,
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 2.0f, 0, 0, {{805, 809}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_80800018_chdiggerfly, actor_new, {{-32750,
     16405}}, _sucoasterfly_eventHandler, D_80124564};

@@ -21,15 +21,15 @@ subaddiedialog_UnkStruct1 D_80800408_chboggykidshome[3] = {{0x601, ASSET_12B9_DI
 ActorAnimation D_80800420_chboggykidshome[3] = {{0.0f, 0, 0}, {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 0}, {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 0}};
 ActorAnimation D_80800438_chboggykidshome[3] = {{0.0f, 0, 0}, {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 0}, {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 0}};
 ActorAnimation D_80800450_chboggykidshome[3] = {{0.0f, 0, 0}, {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 0}, {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 0}};
-ActorData D_80800468_chboggykidshome = {344, 1053, ASSET_759_MODEL_MOGGY, 1, D_80800420_chboggykidshome, func_80800068_chboggykidshome,
+ActorData D_80800468_chboggykidshome = {MARKER_158_GENERIC, PROP_41D_MOGGY_HOME, ASSET_759_MODEL_MOGGY, 1, D_80800420_chboggykidshome, func_80800068_chboggykidshome,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome,
     NULL, 0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
     NULL};
-ActorData D_808004B0_chboggykidshome = {344, 996, ASSET_75A_MODEL_SOGGY, 1, D_80800438_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
+ActorData D_808004B0_chboggykidshome = {MARKER_158_GENERIC, PROP_3E4_SOGGY_HOME, ASSET_75A_MODEL_SOGGY, 1, D_80800438_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
     actor_draw, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_808000DC_chboggykidshome, NULL,
     0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
     NULL};
-ActorData D_808004F8_chboggykidshome = {344, 846, ASSET_75B_MODEL_GROGGY, 1, D_80800450_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
+ActorData D_808004F8_chboggykidshome = {MARKER_158_GENERIC, PROP_34E_GROGGY_HOME, ASSET_75B_MODEL_GROGGY, 1, D_80800450_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
     actor_draw, 0, 0, 2.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome, NULL,
     0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
     NULL};
@@ -95,13 +95,13 @@ s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_52_DIALOG_CAMERA_FRAMING:
             switch (arg0->unk6C_9) {
-                case 0x41D:
+                case PROP_41D_MOGGY_HOME:
                     _gcdialogcamera_entrypoint_3(D_80800540_chboggykidshome, arg0->scale);
                     break;
-                case 0x3E4:
+                case PROP_3E4_SOGGY_HOME:
                     _gcdialogcamera_entrypoint_3(D_80800550_chboggykidshome, arg0->scale);
                     break;
-                case 0x34E:
+                case PROP_34E_GROGGY_HOME:
                     _gcdialogcamera_entrypoint_3(D_80800560_chboggykidshome, arg0->scale);
                     break;
             }
@@ -116,13 +116,13 @@ s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2)
 void func_80800214_chboggykidshome(Actor* arg0)
 {
     switch (arg0->unk6C_9) {
-        case 0x41D:
+        case PROP_41D_MOGGY_HOME:
             _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800570_chboggykidshome, D_808003C0_chboggykidshome, 5);
             break;
-        case 0x3E4:
+        case PROP_3E4_SOGGY_HOME:
             _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800580_chboggykidshome, D_808003E8_chboggykidshome, 4);
             break;
-        case 0x34E:
+        case PROP_34E_GROGGY_HOME:
             _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800590_chboggykidshome, D_80800408_chboggykidshome, 3);
             break;
     }
@@ -133,10 +133,10 @@ s32 func_808002C0_chboggykidshome(Actor* arg0)
     s32 id;
 
     id = arg0->unk6C_9;
-    if (id == 0x41D) {
+    if (id == PROP_41D_MOGGY_HOME) {
         return 0x3B;
     }
-    if (id == 0x3E4) {
+    if (id == PROP_3E4_SOGGY_HOME) {
         return 0x3C;
     }
     return 0x3D;

@@ -16,10 +16,10 @@ void func_80800200_chclimbbase(Actor* arg0);
 void func_80800128_chclimbbase(Actor* arg0);
 
 ClimbBaseScale D_808003B0_chclimbbase[4] = {{1, 1.01f}, {2, 1.02f}, {3, 1.03f}, {4, 0.0f}};
-ActorData D_808003D0_chclimbbase = {53, 505, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
+ActorData D_808003D0_chclimbbase = {MARKER_035_CLIMB_BASE, PROP_1F9_CLIMB_BASE_POLE, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, actor_new,
     {{-32768, 9730}}, NULL, NULL};
-ActorData D_80800418_chclimbbase = {53, 366, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
+ActorData D_80800418_chclimbbase = {MARKER_035_CLIMB_BASE, PROP_16E_CLIMB_BASE_LADDER, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, actor_new,
     {{-32768, 9730}}, NULL, NULL};
 
@@ -32,8 +32,8 @@ s32 func_80800000_chclimbbase(Actor* arg0, f32 arg1[3])
     s32 foundA;
     s32 foundB;
 
-    foundA = _gccubesearch_entrypoint_13(posA, 0x1FA, arg0->position);
-    foundB = _gccubesearch_entrypoint_13(posB, 0x1FB, arg0->position);
+    foundA = _gccubesearch_entrypoint_13(posA, PROP_1FA_CLIMB_TOP, arg0->position);
+    foundB = _gccubesearch_entrypoint_13(posB, PROP_1FB_CLIMB_TOP_TO_EXIT, arg0->position);
     if (!foundA && !foundB) {
         return FALSE;
     }
@@ -91,11 +91,11 @@ void func_80800200_chclimbbase(Actor* arg0)
     if (diff[0] * diff[0] + diff[2] * diff[2] < range * range) {
         if (arg0->position[1] < playerPos[1] && playerPos[1] <= CLIMBBASE_DATA(arg0)->target[1]) {
             switch (arg0->unk6C_9) {
-                case 0x1F9:
+                case PROP_1F9_CLIMB_BASE_POLE:
                     func_800F7F50(character_getActiveIndex(), arg0->position, CLIMBBASE_DATA(arg0)->target, arg0->unk74_7, arg0->unk6C_0, CLIMBBASE_DATA(arg0)->unkC);
                     break;
 
-                case 0x16E:
+                case PROP_16E_CLIMB_BASE_LADDER:
                     func_800F7F00(character_getActiveIndex(), arg0->position, CLIMBBASE_DATA(arg0)->target, arg0->unk74_7, arg0->unk6C_0, CLIMBBASE_DATA(arg0)->unkC, arg0->rotation[1]);
                     break;
             }

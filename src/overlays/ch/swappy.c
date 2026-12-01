@@ -12,7 +12,7 @@ s16 D_80800690_chswappy[30] = {
     179, 22, 4, 51, 2, 282, 0, 0
 };
 u16 D_808006CC_chswappy[4] = {ASSET_9E4_SPRITE_RED_SPARKLE, ASSET_9E0_SPRITE_BLUE_SPARKLE, ASSET_9E2_SPRITE_GOLD_SPARKLE, 0};
-ActorData D_808006D4_chswappy = {618, 344, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800108_chswappy, func_80105834, func_808003DC_chswappy,
+ActorData D_808006D4_chswappy = {MARKER_26A_SWAP_CLOUD, PROP_158_SWAP_CLOUD, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800108_chswappy, func_80105834, func_808003DC_chswappy,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800000_chswappy,
     actor_new, {{-32768, 17408}}, func_80800300_chswappy, NULL};
 

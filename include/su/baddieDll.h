@@ -23,7 +23,7 @@ void _subaddieDll_entrypoint_4(Actor*, u32);
 s32 _subaddieDll_entrypoint_5(Actor*, Unk80132ED0*);
 s32 _subaddieDll_entrypoint_6(Actor*, s32);
 void _subaddieDll_entrypoint_7(Actor*, s32);
-void _subaddieDll_entrypoint_10(s32, s16[4]);
+void _subaddieDll_entrypoint_10(PropId, s16[4]);
 s32 _subaddieDll_entrypoint_11(Actor*, s32, s32);
 void _subaddieDll_entrypoint_12(s16[4], s16[2]);
 

@@ -50,10 +50,10 @@ void func_80800224_chstonepillar(Actor* arg0);
 void func_808001FC_chstonepillar(Actor* arg0);
 s32 func_80800390_chstonepillar(Actor* arg0, s32 arg1, s32 arg2);
 
-ActorData D_808013F0_chstonepillar = {415, 302, ASSET_649_MODEL_MT_PRISON_COMPOUND_STONE_PILLAR, 1, NULL, func_80800018_chstonepillar, func_80105834, func_808003F4_chstonepillar,
+ActorData D_808013F0_chstonepillar = {MARKER_19F_MT_PRISON_COMPOUND_STONE_PILLAR, PROP_12E_MT_PRISON_COMPOUND_STONE_PILLAR, ASSET_649_MODEL_MT_PRISON_COMPOUND_STONE_PILLAR, 1, NULL, func_80800018_chstonepillar, func_80105834, func_808003F4_chstonepillar,
     0, 0, 0.0f, 0, 0, {{0, 3074}}, NULL, NULL, 0x3C, 0, func_80800520_chstonepillar,
     actor_new, {{-32768, 8194}}, func_8080031C_chstonepillar, NULL};
-ActorData D_80801438_chstonepillar = {416, 303, ASSET_64A_MODEL_MT_COLUMNS_VAULT_STONE_PILLAR, 1, NULL, func_80800224_chstonepillar, func_80105834, actor_draw,
+ActorData D_80801438_chstonepillar = {MARKER_1A0_MT_COLUMNS_VAULT_STONE_PILLAR, PROP_12F_MT_COLUMNS_VAULT_STONE_PILLAR, ASSET_64A_MODEL_MT_COLUMNS_VAULT_STONE_PILLAR, 1, NULL, func_80800224_chstonepillar, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0x3C, 0, func_808001FC_chstonepillar,
     actor_new, {{-32760, 8192}}, func_80800390_chstonepillar, NULL};
 s16 D_80801480_chstonepillar[6] = {4, 6, 8, 10, 0, 0};
@@ -260,7 +260,7 @@ void func_808005B4_chstonepillar(Actor* arg0, s32 arg1, f32* arg2)
     f32 sp28;
     sp28 = func_80103EF4(arg0);
     //Get Stone Pillar Above Ground
-    stonePillar = _subaddiefind_entrypoint_2(0x12E, &sp2C);
+    stonePillar = _subaddiefind_entrypoint_2(PROP_12E_MT_PRISON_COMPOUND_STONE_PILLAR, &sp2C);
     while (stonePillar != NULL)
     {
         stonePillar_2 = actor_getAdditionalMem(stonePillar, 0U);
@@ -270,7 +270,7 @@ void func_808005B4_chstonepillar(Actor* arg0, s32 arg1, f32* arg2)
             arg2[1] = arg2[1] + (sp28 - ((f32)arg1 * 200.0f));
             return;
         }
-        stonePillar = _subaddiefind_entrypoint_3(0x12E, &sp2C);
+        stonePillar = _subaddiefind_entrypoint_3(PROP_12E_MT_PRISON_COMPOUND_STONE_PILLAR, &sp2C);
     }
     stonePillar_2 = (StonePillarStruct*)actor_getAdditionalMem(arg0, 0U);
     ml_vec3f_copy(arg2, stonePillar_2->unk18);
@@ -522,7 +522,7 @@ void func_80800EE0_chstonepillar(Actor* arg0)
     temp_v0->unk24 = 0.0f;
     temp_v0->unk28 = temp_v0->unk2C;
     temp_v0->unk2E = (s8)((s32)arg0->rotation[1] - 1);
-    if ((arg0->unk0->unk24_22) == 0x19F)
+    if ((arg0->unk0->unk24_22) == MARKER_19F_MT_PRISON_COMPOUND_STONE_PILLAR)
     {
         arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] - ((f32)temp_v0->unk2C * 18.0f));
     }
@@ -550,7 +550,7 @@ void func_80800FE0_chstonepillar(Actor* arg0)
         if (flag_getValue(FLAG3_9D9_UNKNOWN) != 0)
         {
             func_80801174_chstonepillar(arg0);
-            if (arg0->unk0->unk24_22 != 0x19F)
+            if (arg0->unk0->unk24_22 != MARKER_19F_MT_PRISON_COMPOUND_STONE_PILLAR)
             {
                 flag_setValueFalse(FLAG3_9D7_UNKNOWN);
             }
@@ -611,7 +611,7 @@ s32 func_80801238_chstonepillar(Actor* arg0)
     StonePillarStruct* sp28;
 
     sp28 = actor_getAdditionalMem(arg0, 0U);
-    if ((timer_reachedZero(&arg0->unk58) != 0) && (arg0->unk0->unk24_22 != 0x19F) && (collectable_isCollected(8U, TYPE_1_JIGGY) == 0) && (sp28->unk2C != 4) && (func_8080112C_chstonepillar(arg0) != 0))
+    if ((timer_reachedZero(&arg0->unk58) != 0) && (arg0->unk0->unk24_22 != MARKER_19F_MT_PRISON_COMPOUND_STONE_PILLAR) && (collectable_isCollected(8U, TYPE_1_JIGGY) == 0) && (sp28->unk2C != 4) && (func_8080112C_chstonepillar(arg0) != 0))
     {
         func_800FC660(0xEU);
     }

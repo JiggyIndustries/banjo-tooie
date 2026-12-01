@@ -31,19 +31,19 @@ ActorAnimation D_80800270_chfairgroundworker[19] = {
     {10.6f, ASSET_F9_ANIM_FAIRGROUND_WORKER_IDLE, 1},
     {0.7f, ASSET_F8_ANIM_FAIRGROUND_WORKER_RUN, 1},
 };
-ActorData D_80800308_chfairgroundworker = {400, 807, ASSET_6B1_MODEL_JIPPO_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_80800308_chfairgroundworker = {MARKER_190_FAIRGROUND_WORKER, PROP_327_JIPPO_JIM, ASSET_6B1_MODEL_JIPPO_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
-ActorData D_80800350_chfairgroundworker = {400, 808, ASSET_6B3_MODEL_COWBOY_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_80800350_chfairgroundworker = {MARKER_190_FAIRGROUND_WORKER, PROP_328_COWBOY_JIM, ASSET_6B3_MODEL_COWBOY_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
-ActorData D_80800398_chfairgroundworker = {400, 809, ASSET_6B2_MODEL_FRANKEN_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_80800398_chfairgroundworker = {MARKER_190_FAIRGROUND_WORKER, PROP_329_FRANKEN_JIM, ASSET_6B2_MODEL_FRANKEN_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};
-ActorData D_808003E0_chfairgroundworker = {400, 810, ASSET_6B4_MODEL_ALIEN_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
+ActorData D_808003E0_chfairgroundworker = {MARKER_190_FAIRGROUND_WORKER, PROP_32A_ALIEN_JIM, ASSET_6B4_MODEL_ALIEN_JIM, 1, D_80800270_chfairgroundworker, func_80800098_chfairgroundworker,
     func_80105834, _sucoaster_entrypoint_20, 0xBB8, 0, 0.0f, 0, 0, {{17157, 809}},
     _sucoaster_entrypoint_1, _sucoasterhit_entrypoint_0, 0, 0, func_80800030_chfairgroundworker,
     actor_new, {{-31694, 20509}}, func_808000FC_chfairgroundworker, D_80124550};

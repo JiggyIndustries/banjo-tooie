@@ -3,7 +3,7 @@
 void func_8080000C_chlavafall(Actor* arg0);
 s32 chlavafall_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_808000B0_chlavafall = {777, 1282, ASSET_946_MODEL_HFP_LAVA_WATERFALL, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0x1B58,
+ActorData D_808000B0_chlavafall = {MARKER_309_LAVA_FALL, PROP_502_LAVA_FALL, ASSET_946_MODEL_HFP_LAVA_WATERFALL, 1, NULL, func_80102EC0, func_80102EC0, actor_draw, 0, 0x1B58,
     0.0f, 0, 0, {{2, 5120}}, NULL, func_80108ED0, 0, 0, func_8080000C_chlavafall,
     actor_new, {{-32768, 3072}}, chlavafall_eventHandler, NULL};
 

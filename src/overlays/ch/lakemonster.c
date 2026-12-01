@@ -137,7 +137,7 @@ LakeMonsterEventRange D_808021D0_chlakemonster = {{0.61f, 0.67f, 0.697f, 0.75f, 
 LakeMonsterEventPair D_808021E4_chlakemonster = {{0.023f, -1.0f}};
 LakeMonsterAnimationPoints D_808021EC_chlakemonster = {{0.55f, 0.75f, -1.0f}};
 f32 D_808021F8_chlakemonster[3] = {0.0f, -1900.0f, 0.0f};
-ActorData D_80802204_chlakemonster = {741, 768, ASSET_6D5_MODEL_CHOMPASAURUS, 1, D_80801FF0_chlakemonster, func_80800C88_chlakemonster, func_80105834,
+ActorData D_80802204_chlakemonster = {MARKER_2E5_CHOMPASAURUS, PROP_300_CHOMPASAURUS, ASSET_6D5_MODEL_CHOMPASAURUS, 1, D_80801FF0_chlakemonster, func_80800C88_chlakemonster, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{8, 1132}}, func_80800064_chlakemonster, NULL,
     0, 0, func_80800000_chlakemonster, actor_new, {{-32640, 2}}, func_808016B0_chlakemonster,
     NULL};
@@ -150,11 +150,11 @@ s16 D_8080229C_chlakemonster[22] = {
     0, 0
 };
 s16 D_808022C8_chlakemonster[12] = {518, 19, 1004, 10, 37, 22, 0, 1, 2500, 5000, 0, 0};
-ActorData D_808022E0_chlakemonster = {742, 769, ASSET_74B_MODEL_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, 1, NULL, func_80801A60_chlakemonster, func_80105834, actor_draw,
+ActorData D_808022E0_chlakemonster = {MARKER_2E6_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, PROP_301_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, ASSET_74B_MODEL_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, 1, NULL, func_80801A60_chlakemonster, func_80105834, actor_draw,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, func_808018AC_chlakemonster, NULL, 0, 0,
     func_80801834_chlakemonster, actor_new, {{-32760, 1026}}, func_80801E60_chlakemonster,
     NULL};
-ActorData D_80802328_chlakemonster = {743, 880, ASSET_94B_MODEL_TDL_LAKE_PLATFORM_SWITCH, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
+ActorData D_80802328_chlakemonster = {MARKER_2E7_TDL_LAKE_PLATFORM_SWITCH, PROP_370_TDL_LAKE_PLATFORM_SWITCH, ASSET_94B_MODEL_TDL_LAKE_PLATFORM_SWITCH, 1, D_8011A298, _chswitch_entrypoint_13, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, func_80801EE4_chlakemonster, _chswitch_entrypoint_0,
     0, 0, func_80801EA8_chlakemonster, actor_new, {{-32760, 3072}}, func_80801EEC_chlakemonster,
     NULL};
@@ -381,7 +381,7 @@ void func_80800A14_chlakemonster(Actor *actor, s32 param_1, s32 do_effect)
                                                  D_8080207C_chlakemonster);
                 func_80018820(0, 2.0f, 0.25f);
                 if (param_1) {
-                    event_sendToActorsOfType(0x501, EVENT_BC_CHOMPAS_LUNCH_EATEN, 0);
+                    event_sendToActorsOfType(PROP_501_CHOMPAS_LUNCH, EVENT_BC_CHOMPAS_LUNCH_EATEN, 0);
                 } else {
                     state->local_7 = 1;
                     func_8009086C(0);
@@ -940,7 +940,7 @@ void func_80801EE4_chlakemonster(Actor *arg0)
 s32 func_80801EEC_chlakemonster(Actor *actor, s32 event_id, s32 param_2)
 {
     if (event_id == EVENT_07_ACTIVATE) {
-        event_sendToActorsOfType(0x301, EVENT_07_ACTIVATE, 0);
+        event_sendToActorsOfType(PROP_301_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, EVENT_07_ACTIVATE, 0);
         actor_disableCollision(actor);
         goto func_80801EEC_chlakemonster_end;
     }

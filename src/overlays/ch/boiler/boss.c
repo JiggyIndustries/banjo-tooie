@@ -124,7 +124,7 @@ void func_808013C4_chboilerboss(Actor *actor);
 void func_808012C8_chboilerboss(Actor *actor);
 void func_808024DC_chboilerboss(Actor *actor);
 void func_808022BC_chboilerboss(Actor *actor);
-void func_80801584_chboilerboss(Actor *actor, s32 spawn_id);
+void func_80801584_chboilerboss(Actor *actor, PropId spawn_id);
 void func_80800E90_chboilerboss(Actor *actor, Unk80132ED0 *src);
 void func_80800B94_chboilerboss(Actor *actor, ModelBin *morph_id);
 void func_80802594_chboilerboss(Actor *actor);
@@ -178,17 +178,17 @@ ActorAnimation D_80802B7C_chboilerboss[18] = {
     {1.6f, ASSET_BE_ANIM_OLD_KING_COAL_HEAD_UNKNOWN, 2},
     {1.2f, ASSET_2C6_ANIM_OLD_KING_COAL_IDLE, 1},
 };
-ActorData D_80802C0C_chboilerboss = {7, 280, ASSET_650_MODEL_OLD_KING_COAL, 1, D_80802B7C_chboilerboss, func_80102EC0, func_80800324_chboilerboss,
+ActorData D_80802C0C_chboilerboss = {MARKER_007_OLD_KING_COAL, PROP_118_OLD_KING_COAL, ASSET_650_MODEL_OLD_KING_COAL, 1, D_80802B7C_chboilerboss, func_80102EC0, func_80800324_chboilerboss,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{1, 5480}}, func_80800304_chboilerboss, func_80108ED0,
     0x80, 0, func_80800030_chboilerboss, actor_new, {{-32768, 1058}}, func_808008B0_chboilerboss,
     NULL};
-ActorData D_80802C54_chboilerboss = {43, 547, ASSET_64D_MODEL_OLD_KING_COAL_LEFT_ARM, 14, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+ActorData D_80802C54_chboilerboss = {MARKER_02B_OLD_KING_COAL_LEFT_ARM, PROP_223_OLD_KING_COAL_LEFT_ARM, ASSET_64D_MODEL_OLD_KING_COAL_LEFT_ARM, 14, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80802C9C_chboilerboss = {44, 548, ASSET_64C_MODEL_OLD_KING_COAL_RIGHT_ARM, 15, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+ActorData D_80802C9C_chboilerboss = {MARKER_02C_OLD_KING_COAL_RIGHT_ARM, PROP_224_OLD_KING_COAL_RIGHT_ARM, ASSET_64C_MODEL_OLD_KING_COAL_RIGHT_ARM, 15, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80802CE4_chboilerboss = {45, 549, ASSET_64F_MODEL_OLD_KING_COAL_HEAD, 16, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+ActorData D_80802CE4_chboilerboss = {MARKER_02D_OLD_KING_COAL_HEAD, PROP_225_OLD_KING_COAL_HEAD, ASSET_64F_MODEL_OLD_KING_COAL_HEAD, 16, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
     actor_new, {{-32768, 2}}, NULL, NULL};
 s16 D_80802D2C_chboilerboss[6] = {19, 1271, 24, 2, 0, 0};
@@ -263,7 +263,7 @@ void func_80800030_chboilerboss(Actor *actor)
     func_80105BAC(actor);
     func_80109FE8(actor, 0);
     _suexpression_entrypoint_7(actor, 1, 0x42);
-    marker_count = _gccubesearch_entrypoint_9(0x3DA, markers, 2);
+    marker_count = _gccubesearch_entrypoint_9(PROP_3DA_BOSS_PLAYER_START, markers, 2);
     for (i = 0; i < marker_count; i++) {
         for (j = 0; j < marker_count; j++) {
             if (markers[j]->unk6_7 - 0x32 == i) {
@@ -387,7 +387,7 @@ void func_80800324_chboilerboss(Actor *actor)
                 func_800BBCB8(effect_pos_a, boss->unk18, actor->scale, 8,
                               D_80802AB0_chboilerboss);
                 _subaddieaudioquick_entrypoint_2(actor, effect_pos_a, D_80802B14_chboilerboss);
-                actor_queueSpawnCall(actor, 0x223);
+                actor_queueSpawnCall(actor, PROP_223_OLD_KING_COAL_LEFT_ARM);
             }
             if (func_80101DDC(actor)) {
                 func_80800F34_chboilerboss(actor, 5);
@@ -402,7 +402,7 @@ void func_80800324_chboilerboss(Actor *actor)
                 func_800BBCB8(effect_pos_b, boss->unk18, actor->scale, 8,
                               D_80802AB0_chboilerboss);
                 _subaddieaudioquick_entrypoint_2(actor, effect_pos_b, D_80802B14_chboilerboss);
-                actor_queueSpawnCall(actor, 0x224);
+                actor_queueSpawnCall(actor, PROP_224_OLD_KING_COAL_RIGHT_ARM);
             }
             if (func_80101DDC(actor)) {
                 func_80800F34_chboilerboss(actor, 5);
@@ -418,7 +418,7 @@ void func_80800324_chboilerboss(Actor *actor)
                 func_800BBCB8(boss->unk18, effect_pos_c, actor->scale, 0x10,
                               D_80802D38_chboilerboss);
                 _subaddieaudioquick_entrypoint_2(actor, boss->unk18, D_80802B14_chboilerboss);
-                actor_queueSpawnCall(actor, 0x225);
+                actor_queueSpawnCall(actor, PROP_225_OLD_KING_COAL_HEAD);
             }
             if (func_80101DDC(actor)) {
                 func_80800F34_chboilerboss(actor, 5);
@@ -481,7 +481,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
                         _gcfrontend_entrypoint_10();
                     } else {
                         func_808027E4_chboilerboss(actor, 0x14, 0x30, 0);
-                        event_sendToActorsOfType(0x46D, EVENT_07_ACTIVATE, 0);
+                        event_sendToActorsOfType(PROP_46D_OLD_KING_COAL_DOOR, EVENT_07_ACTIVATE, 0);
                     }
                     return 4;
 
@@ -775,7 +775,7 @@ void func_808014F4_chboilerboss(Actor *actor, f32 *out, f32 distance)
     out[1] -= 10.0f;
 }
 
-void func_80801584_chboilerboss(Actor *actor, s32 spawn_id)
+void func_80801584_chboilerboss(Actor *actor, PropId spawn_id)
 {
     Actor *spawned;
     s32 parts_left;
@@ -1015,15 +1015,15 @@ void func_80801F44_chboilerboss(Actor *actor)
     if (!actor->unk64_20) {
         parent = actorList_getFromMarker(actor->unk3C);
         switch (actor->unk6C_9) {
-            case 0x223:
+            case PROP_223_OLD_KING_COAL_LEFT_ARM:
                 parent->unk0->unk28_13 = 0;
                 parent->unk0->unk18_1 = (u8) (parent->unk0->unk18_1 | 1);
                 break;
-            case 0x224:
+            case PROP_224_OLD_KING_COAL_RIGHT_ARM:
                 parent->unk0->unk28_12 = 0;
                 parent->unk0->unk18_1 = (u8) (parent->unk0->unk18_1 | 2);
                 break;
-            case 0x225:
+            case PROP_225_OLD_KING_COAL_HEAD:
                 parent->unk0->unk28_11 = 0;
                 parent->unk0->unk18_1 = (u8) (parent->unk0->unk18_1 | 4);
         }
@@ -1038,12 +1038,12 @@ void func_80801F44_chboilerboss(Actor *actor)
 void func_80802098_chboilerboss(Actor *actor)
 {
     switch (actor->unk6C_9) {
-        case 0x223:
-        case 0x224:
+        case PROP_223_OLD_KING_COAL_LEFT_ARM:
+        case PROP_224_OLD_KING_COAL_RIGHT_ARM:
             _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80802EB0_chboilerboss,
                                              D_80802EC4_chboilerboss);
             break;
-        case 0x225:
+        case PROP_225_OLD_KING_COAL_HEAD:
             _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80802EB0_chboilerboss,
                                              D_80802ED0_chboilerboss);
     }
@@ -1089,7 +1089,7 @@ void func_8080221C_chboilerboss(Actor *actor, s32 stoke, f32 arg)
     pos = actor->position;
 
     if (!actor->unk3C) {
-        furnace = _subaddiefind_entrypoint_0(pos, 0x321, -1, 0);
+        furnace = _subaddiefind_entrypoint_0(pos, PROP_321_BOILER_ID, -1, 0);
         if (!furnace) {
             return;
         }

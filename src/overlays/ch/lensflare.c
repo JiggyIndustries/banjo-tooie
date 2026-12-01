@@ -78,7 +78,7 @@ LensFlareSprite D_80800880_chlensflare[7] = {
 LensFlareMap D_808008F0_chlensflare[7] = {{184, D_80800730_chlensflare}, {256, D_80800800_chlensflare}, {310, D_80800880_chlensflare},
     {353, D_80800880_chlensflare}, {167, D_80800880_chlensflare}, {423, D_808007A0_chlensflare},
     {-1, D_808006B0_chlensflare}};
-ActorData D_80800928_chlensflare = {279, 1022, 0xFFFF, 1, NULL, NULL, func_80105834, func_808000FC_chlensflare, 0, 0,
+ActorData D_80800928_chlensflare = {MARKER_117_LENS_FLARE, PROP_3FE_LENS_FLARE, 0xFFFF, 1, NULL, NULL, func_80105834, func_808000FC_chlensflare, 0, 0,
     0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_80800084_chlensflare, actor_new,
     {{-32768, 1026}}, func_80800634_chlensflare, NULL};
 

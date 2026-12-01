@@ -12,7 +12,7 @@ s32 func_808003B4_cheggclockwork(Actor*, s32, s32);
 
 ActorData D_808008C0_cheggclockwork =
 {
-	/*0x0*/ 0x270,
+	/*0x0*/ MARKER_270_CLOCKWORK_EGG,
 	/*0x2*/ PROP_15E_CLOCKWORK_EGG,
 	/*0x4*/ ASSET_9C4_SPRITE_CLOCKWORK_EGG,
 	/*0x6*/ 0x1,
@@ -229,7 +229,7 @@ Actor* cheggclockwork_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 ar
     EggMem* sp20;
 
     _sueggmove_entrypoint_10(arg0, arg1);
-    temp_v0 = _suegg_entrypoint_11(0x15E, arg1, arg3);
+    temp_v0 = _suegg_entrypoint_11(PROP_15E_CLOCKWORK_EGG, arg1, arg3);
     sp20 = (EggMem*)actor_getAdditionalMem(temp_v0, 0U);
     func_808007DC_cheggclockwork(temp_v0, arg0);
     sp20->unk39_3 = arg4;

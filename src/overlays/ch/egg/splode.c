@@ -23,7 +23,7 @@ typedef struct {
     s32 light;
 } EggSplodeLocal;
 
-void func_8080000C_cheggsplode(Actor *actor, s32 unk_0);
+void func_8080000C_cheggsplode(Actor *actor, MarkerId unk_0);
 s32 func_808007D4_cheggsplode(Actor *arg0, s32 arg1);
 void cheggsplode_update(Actor* arg0);
 void func_8080041C_cheggsplode(Actor* arg0);
@@ -48,7 +48,7 @@ s16 D_808008E0_cheggsplode[80] = {
     0, 0, 270, 10, 0, 40, 100, 0, 40, 100, 282, 0
 };
 s16 D_80800980_cheggsplode[10] = {19, 1043, 24, 13, 243, 268, 1, 1000, 5000, 0};
-ActorData D_80800994_cheggsplode = {362, 690, 0, 1, NULL, cheggsplode_update, func_80105834, func_8010A730, 0,
+ActorData D_80800994_cheggsplode = {MARKER_16A_EGGSPLODE, PROP_2B2_EGGSPLODE, 0, 1, NULL, cheggsplode_update, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x14, 0, func_8080041C_cheggsplode, actor_new,
     {{-32768, 1538}}, func_808002A8_cheggsplode, NULL};
 s32 D_808009DC_cheggsplode[3] = {0xFF, 0xC0, 0x40};
@@ -63,7 +63,7 @@ ActorData* cheggsplode_entrypoint_0(void)
 }
 
 // Grows the blast over ~0.45 s and damages actors and players in range.
-void func_8080000C_cheggsplode(Actor *actor, s32 unk_0)
+void func_8080000C_cheggsplode(Actor *actor, MarkerId unk_0)
 {
     f32 radius;
     f32 prev_time;
@@ -154,10 +154,10 @@ void cheggsplode_update(Actor* arg0)
     {
     case 2:
     case 3:
-        func_8080000C_cheggsplode(arg0, 0x26F);
+        func_8080000C_cheggsplode(arg0, MARKER_26F_GRENADE_EGG);
         break;
     case 4:
-        func_8080000C_cheggsplode(arg0, 0x270);
+        func_8080000C_cheggsplode(arg0, MARKER_270_CLOCKWORK_EGG);
         break;
     case 5:
         if (data->unk10 != 0)
@@ -211,7 +211,7 @@ void cheggsplode_entrypoint_1(Actor **arg0, s32 arg1, s32 arg2)
     Actor* temp_v0;
     EggSplodeData* temp_v0_2;
 
-    temp_v0 = spawn_child_actor(0x2B2, arg0);
+    temp_v0 = spawn_child_actor(PROP_2B2_EGGSPLODE, arg0);
     temp_v0_2 = (EggSplodeData*)actor_getAdditionalMem(temp_v0, 0);
     temp_v0_2->unk6 = 0;
     temp_v0_2->unk4 = arg2;
@@ -236,7 +236,7 @@ void cheggsplode_entrypoint_2(f32 arg0[3], f32 arg1, s32 arg2, s32 arg3, s32 arg
     Actor* sp1C;
     EggSplodeData* temp_v0_2;
 
-    sp1C = actor_spawnWithYaw_f32(0x2B2, arg0, arg1);
+    sp1C = actor_spawnWithYaw_f32(PROP_2B2_EGGSPLODE, arg0, arg1);
     temp_v0_2 = (EggSplodeData*)actor_getAdditionalMem(sp1C, 0);
     temp_v0_2->unk0 = arg2;
     temp_v0_2->unk4 = arg3;

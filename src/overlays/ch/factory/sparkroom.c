@@ -80,7 +80,7 @@ void func_80800000_chfactorysparkroom(Actor *actor)
     FactorySpark *spark;
 
     sparks = actor_getAdditionalMem(actor, 0);
-    actor->unk6C_0 = _gccubesearch_entrypoint_9(0x299, wires, 0x10);
+    actor->unk6C_0 = _gccubesearch_entrypoint_9(PROP_299_POINT_D_UNKNOWN, wires, 0x10);
     i = 0;
     wire = wires;
     spark = sparks;
@@ -223,12 +223,12 @@ void func_808006D0_chfactorysparkroom(Actor *actor, f32 blend)
 }
 
 SparkRoomColor D_808010FC_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-ActorData D_80801108_chfactorysparkroom = {344, 1043, ASSET_6B9_MODEL_CABLE_SPARK, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
+ActorData D_80801108_chfactorysparkroom = {MARKER_158_GENERIC, PROP_413_SPARK_ROOM_CABLE_SPARK, ASSET_6B9_MODEL_CABLE_SPARK, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800D30_chfactorysparkroom, func_80108ED0,
     0x210, 0, func_80800000_chfactorysparkroom, actor_new, {{-32768, 1024}},
     func_80800D90_chfactorysparkroom, NULL};
 Vec3f D_80801150_chfactorysparkroom = {{-2500.0f, 0.0f, 0.0f}};
-ActorData D_8080115C_chfactorysparkroom = {835, 1005, ASSET_883_MODEL_GI_EXTRACTOR_FAN_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
+ActorData D_8080115C_chfactorysparkroom = {MARKER_343_SWITCH, PROP_3ED_GI_EXTRACTOR_FAN_SWITCH, ASSET_883_MODEL_GI_EXTRACTOR_FAN_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
     actor_new, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, NULL};
 
@@ -420,7 +420,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
             return 1;
         case EVENT_3D_SPAWN_QUEUE_CALL:
             spawn_pos = *&D_80801150_chfactorysparkroom;
-            func_80108528(0x47C, spawn_pos.f, 0, &actor);
+            func_80108528(PROP_47C_GI_EXTRACTOR_FAN_ECONOMY_DETOX, spawn_pos.f, 0, &actor);
             return 1;
         default:
             return _chswitch_entrypoint_10(actor, event, param_2);

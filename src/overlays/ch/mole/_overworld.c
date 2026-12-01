@@ -12,7 +12,7 @@ MoveData D_80800190_chmole_overworld[5] = {
     {1, 0, ASSET_D4B_DIALOG_JAMJARS_EGG_SELECT_LEARN, 0, 24, 255, 85, 11, 0},
 };
 s32 D_808001E0_chmole_overworld[4] = {ITEM_41_FIRE_EGGS, ITEM_43_GRENADE_EGGS, ITEM_44_CLOCKWORK_KAZOOIE_EGGS, ITEM_42_ICE_EGGS};
-ActorData D_808001F0_chmole_overworld = {746, 785, 0, 1, NULL, func_80800160_chmole_overworld, NULL, func_8010A730, 0x1F4,
+ActorData D_808001F0_chmole_overworld = {MARKER_2EA_MOLE, PROP_311_IOH_JAMJARS, 0, 1, NULL, func_80800160_chmole_overworld, NULL, func_8010A730, 0x1F4,
     0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_808000F4_chmole_overworld, actor_new,
     {{-32768, 8706}}, func_80800000_chmole_overworld, NULL};
 

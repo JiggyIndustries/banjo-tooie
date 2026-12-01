@@ -38,7 +38,7 @@ ActorAnimation D_808008D8_chmricecube[10] = {
     {1.3f, ASSET_4A9_ANIM_ICE_CUBE_UNKNOWN, 1},
     {1.3f, ASSET_4A9_ANIM_ICE_CUBE_UNKNOWN, 1},
 };
-ActorData D_80800928_chmricecube = {174, 999, ASSET_915_MODEL_GEORGE_ICE_CUBE, 1, D_808008D8_chmricecube, func_808000AC_chmricecube, func_80105834,
+ActorData D_80800928_chmricecube = {MARKER_0AE_GEORGE_ICE_CUBE, PROP_3E7_GEORGE_ICE_CUBE, ASSET_915_MODEL_GEORGE_ICE_CUBE, 1, D_808008D8_chmricecube, func_808000AC_chmricecube, func_80105834,
     func_80800734_chmricecube, 0x7D0, 0, 0.0f, 0, 0, {{2, 2308}}, NULL, func_80108ED0,
     0, 0, func_8080000C_chmricecube, actor_new, {{-32768, 1026}}, func_8080050C_chmricecube,
     NULL};
@@ -142,7 +142,7 @@ void func_808000AC_chmricecube(Actor* arg0)
             sfx_playCommandList(arg0->position, D_80800990_chmricecube);
             func_80102424(arg0, 9);
             arg0->unk58 = 4.0f;
-            event_sendToActorsOfType(0x439, EVENT_0A_TRIGGER, 0x3E7);
+            event_sendToActorsOfType(PROP_439_HFP_HOT_POOL_MESH_CONTROLLER, EVENT_0A_TRIGGER, 0x3E7);
         }
         break;
     case 9:

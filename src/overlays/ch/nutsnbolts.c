@@ -79,19 +79,19 @@ FreezyConfig D_80800E10_chnutsnbolts[2] = {
     {1, 2.0f, 0, 18},
 };
 ActorData D_80800E28_chnutsnbolts = {
-    413, 1086, ASSET_7EA_MODEL_NUTS_N_BOLTS_1, 2, D_80800CD0_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    MARKER_19D_NUTS_N_BOLTS, PROP_43E_NUTS_N_BOLTS_1, ASSET_7EA_MODEL_NUTS_N_BOLTS_1, 2, D_80800CD0_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
     actor_draw, 0x9C4, 0, 1.0f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
     32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
 ActorData D_80800E70_chnutsnbolts = {
-    413, 1087, ASSET_7EB_MODEL_NUTS_N_BOLTS_2, 2, D_80800D30_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    MARKER_19D_NUTS_N_BOLTS, PROP_43F_NUTS_N_BOLTS_2, ASSET_7EB_MODEL_NUTS_N_BOLTS_2, 2, D_80800D30_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
     actor_draw, 0x9C4, 0, 0.8f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
     32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
 ActorData D_80800EB8_chnutsnbolts = {
-    413, 1088, ASSET_7EC_MODEL_NUTS_N_BOLTS_3, 2, D_80800D90_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
+    MARKER_19D_NUTS_N_BOLTS, PROP_440_NUTS_N_BOLTS_3, ASSET_7EC_MODEL_NUTS_N_BOLTS_3, 2, D_80800D90_chnutsnbolts, func_80800080_chnutsnbolts, func_80105834,
     actor_draw, 0x9C4, 0, 1.2f, 0, 0, {{901, 609}}, func_808008FC_chnutsnbolts, func_80108ED0,
     32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
@@ -272,7 +272,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
                 }
             } else {
                 spawn = TRUE;
-                for (propId = 0x43E; propId < 0x441; propId++) {
+                for (propId = PROP_43E_NUTS_N_BOLTS_1; propId < 0x441; propId++) {
                     for (other = _subaddiefind_entrypoint_2(propId, &iter); other != NULL; other = _subaddiefind_entrypoint_3(propId, &iter)) {
                         if (other != arg0 && (s32)other->unk70_10 < 8) {
                             spawn = FALSE;
@@ -308,7 +308,7 @@ s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2)
             _subaddierouteDll_entrypoint_1(arg0);
             break;
         case EVENT_38_GET_FREEZY_CONFIG:
-            if (arg0->unk6C_9 == 0x440) {
+            if (arg0->unk6C_9 == PROP_440_NUTS_N_BOLTS_3) {
                 event_setPointer(D_80800E10_chnutsnbolts);
                 return 2;
             }

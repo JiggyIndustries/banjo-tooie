@@ -54,7 +54,7 @@ s16 D_80801394_chquicksandbaddy[32] = {
 };
 u8 D_808013D4_chquicksandbaddy[4] = {0, 0, 0, 0xFF};
 ActorData D_808013D8_chquicksandbaddy = {
-    344, 495, ASSET_66E_MODEL_DRAGUNDA, 1, D_808012A0_chquicksandbaddy, func_80800140_chquicksandbaddy, func_80105834,
+    MARKER_158_GENERIC, PROP_1EF_QUICKSAND_BADDY, ASSET_66E_MODEL_DRAGUNDA, 1, D_808012A0_chquicksandbaddy, func_80800140_chquicksandbaddy, func_80105834,
     actor_draw, 0x1F40, 0, 0.0f, 0, 0, {{0, 33}}, NULL, NULL, 0, 0,
     func_80800000_chquicksandbaddy, actor_new, {{-0x8000, 25602}}, NULL, NULL
 };
@@ -66,7 +66,7 @@ void func_80800000_chquicksandbaddy(Actor* arg0)
     s32 i;
     QuicksandBaddyMem* mem;
 
-    count = _gccubesearch_entrypoint_9(0x510, props, 3);
+    count = _gccubesearch_entrypoint_9(PROP_510_QUICKSAND_BADDY_LANDING, props, 3);
     if (count != 0) {
         mem = (QuicksandBaddyMem*)actor_reallocAdditionalMem(arg0, 1, sizeof(QuicksandBaddyMem));
         for (i = 0; i < count; i++) {
@@ -339,7 +339,7 @@ s32 func_80800DBC_chquicksandbaddy(Actor* arg0)
     if (!character_isStable(character_getActiveIndex())) {
         return FALSE;
     }
-    count = _subaddiefind_entrypoint_4(0x1EF, actors, 20);
+    count = _subaddiefind_entrypoint_4(PROP_1EF_QUICKSAND_BADDY, actors, 20);
     character_getCoords(character_getActiveIndex(), playerPos);
     for (i = 0; i < count; i++) {
         if (arg0 != actors[i] && arg0->unk70_25 == actors[i]->unk70_25) {

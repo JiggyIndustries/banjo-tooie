@@ -107,14 +107,14 @@ ActorAnimation D_808025F4_chaliendad[16] = {
     {3.35f, ASSET_328_ANIM_ALIEN_KID_LEAVE, 132},
     {0.0f, 0, 0},
 };
-ActorData D_80802674_chaliendad = {344, 1114, ASSET_807_MODEL_ALIEN_DAD, 9, D_808025F4_chaliendad, func_808000AC_chaliendad, func_80105834,
+ActorData D_80802674_chaliendad = {MARKER_158_GENERIC, PROP_45A_ALIEN_DAD, ASSET_807_MODEL_ALIEN_DAD, 9, D_808025F4_chaliendad, func_808000AC_chaliendad, func_80105834,
     func_80800918_chaliendad, 0xBB8, 0, 0.0f, 0, 0, {{4, 96}}, func_808008C8_chaliendad,
     NULL, 0x3C, 0, func_80800024_chaliendad, actor_new, {{-31680, 1042}}, func_80800A54_chaliendad,
     NULL};
-ActorData D_808026BC_chaliendad = {344, 1127, ASSET_7FB_MODEL_FLARE, 1, NULL, func_80802340_chaliendad, func_80105834, actor_draw,
+ActorData D_808026BC_chaliendad = {MARKER_158_GENERIC, PROP_467_ALIEN_DAD_FLARE, ASSET_7FB_MODEL_FLARE, 1, NULL, func_80802340_chaliendad, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, func_80802330_chaliendad, actor_new,
     {{-32768, 1026}}, NULL, NULL};
-ActorData D_80802704_chaliendad = {344, 1115, ASSET_6FC_MODEL_UFO, 1, NULL, func_80802058_chaliendad, func_80801F98_chaliendad, func_80802188_chaliendad,
+ActorData D_80802704_chaliendad = {MARKER_158_GENERIC, PROP_45B_ALIEN_DAD_UFO, ASSET_6FC_MODEL_UFO, 1, NULL, func_80802058_chaliendad, func_80801F98_chaliendad, func_80802188_chaliendad,
     0, 0, 0.0f, 0, 0, {{0, 5120}}, NULL, func_80108ED0, 0xC, 0, func_80801EB4_chaliendad,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 s16 D_8080274C_chaliendad[12] = {19, 1023, 13, 217, 243, 1, 800, 5000, 22, 8000, 0, 0};
@@ -240,7 +240,7 @@ void func_808000AC_chaliendad(Actor *actor)
 
                 ALIENDAD_DATA(actor)->unkC = 800.0f;
 
-                ufo = _subaddiefind_entrypoint_2(0x45B, 0);
+                ufo = _subaddiefind_entrypoint_2(PROP_45B_ALIEN_DAD_UFO, 0);
 
                 func_80102424(ufo, 4);
                 ufo->unk64_16 = 1;
@@ -391,7 +391,7 @@ void func_808000AC_chaliendad(Actor *actor)
             }
 
             if (timer_done) {
-                ufo_data = _subaddiefind_entrypoint_2(0x45B, 0);
+                ufo_data = _subaddiefind_entrypoint_2(PROP_45B_ALIEN_DAD_UFO, 0);
 
                 event_sendToActorByMarker(actor->unk3C, EVENT_4F_FINISHED, 0);
 
@@ -501,14 +501,14 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
                 case 1:
                     ml_vec3f_copy(ufo_pos, actor->position);
                     ufo_pos[1] += 2000.0f;
-                    func_80108528(0x45B, ufo_pos, 0, &actor);
+                    func_80108528(PROP_45B_ALIEN_DAD_UFO, ufo_pos, 0, &actor);
                     return 1;
                 case 2:
-                    actor->unk3C = func_80108528(0x466, actor->position, 0, &actor)->unk0;
+                    actor->unk3C = func_80108528(PROP_466_ALIEN_BEAM, actor->position, 0, &actor)->unk0;
                     break;
                 case 3:
                     if (_subaddieskeleton_entrypoint_2(actor->unk0, 4, joint_pos)) {
-                        spawned = func_80108528(0x467, joint_pos, 0, &actor);
+                        spawned = func_80108528(PROP_467_ALIEN_DAD_FLARE, joint_pos, 0, &actor);
                         spawned->unk3C = actor->unk0;
                     }
             }
@@ -602,7 +602,7 @@ void func_80800F28_chaliendad(Actor *actor)
     s32 unk_8;
 
     state = actor_getAdditionalMem(actor, 0);
-    ufo = _subaddiefind_entrypoint_2(0x45B, 0);
+    ufo = _subaddiefind_entrypoint_2(PROP_45B_ALIEN_DAD_UFO, 0);
     actor->unk64_20 = 0;
     if (!flag_getValue(FLAG_375_HFP_UFO_LANDED)) {
         cutscene_active = _glcutDll_entrypoint_19(0x4A);
@@ -906,7 +906,7 @@ void func_80801BD4_chaliendad(Actor *actor)
     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12B3_DIALOG_ALIEN_DAD_UFO_LANDING, 0x44, actor->position,
                                   0x62);
     func_80801D40_chaliendad(actor, 0x22, 0x30, 0);
-    raw = _subaddiefind_entrypoint_2(0x45B, 0);
+    raw = _subaddiefind_entrypoint_2(PROP_45B_ALIEN_DAD_UFO, 0);
     raw->unk64_16 = 0;
 }
 
@@ -1021,7 +1021,7 @@ void func_80801F98_chaliendad(Actor *actor)
             func_80105834(actor);
             if (func_80105998(actor, 0.8f) != 0) {
                 func_80102424(actor, 3);
-                func_80801BD4_chaliendad(_subaddiefind_entrypoint_2(0x45A, 0));
+                func_80801BD4_chaliendad(_subaddiefind_entrypoint_2(PROP_45A_ALIEN_DAD, 0));
             }
             break;
         case 4:
@@ -1050,7 +1050,7 @@ void func_80802058_chaliendad(Actor *actor)
             ml_vec3f_interpolate(actor->position, ALIENDAD2_DATA(actor)->unk10,
                           ALIENDAD2_DATA(actor)->unk0, blend);
             if (timer_done) {
-                event_sendToActorsOfType(0x45A, EVENT_31_RETURNED, actor->unk6C_9);
+                event_sendToActorsOfType(PROP_45A_ALIEN_DAD, EVENT_31_RETURNED, actor->unk6C_9);
                 func_80102424(actor, 6);
             }
             break;
@@ -1059,7 +1059,7 @@ void func_80802058_chaliendad(Actor *actor)
             ALIENDAD2_DATA(actor)->unkC += time_getDelta() * 300.0f;
             actor->position[1] += ALIENDAD2_DATA(actor)->unkC * time_getDelta();
             if (takeoff_done) {
-                event_sendToActorsOfType(0x45A, EVENT_2C_REMOVE, 0);
+                event_sendToActorsOfType(PROP_45A_ALIEN_DAD, EVENT_2C_REMOVE, 0);
                 actor_mark_delete(actor);
             }
     }

@@ -8,7 +8,7 @@ void func_808002A0_chcheatopage(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chcheatopage(Actor* arg0);
 s32 func_80800124_chcheatopage(Actor* arg0, s32 msg, s32 arg2);
 
-ActorData D_80800330_chcheatopage = {391, 310, ASSET_7F3_MODEL_CHEATO_PAGE, 1, NULL, func_80800070_chcheatopage, func_80105834, func_808002A0_chcheatopage,
+ActorData D_80800330_chcheatopage = {MARKER_187_CHEATO_PAGE, PROP_136_CHEATO_PAGE_REAL, ASSET_7F3_MODEL_CHEATO_PAGE, 1, NULL, func_80800070_chcheatopage, func_80105834, func_808002A0_chcheatopage,
     0, 0, 0.8f, 0, 0, {{16384, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcheatopage,
     actor_new, {{-31728, 8208}}, func_80800124_chcheatopage, NULL};
 u8 D_80800378_chcheatopage[1] = {0x18};

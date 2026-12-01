@@ -23,7 +23,7 @@ ActorAnimation D_80800D20_chflysaucercrate[11] = {
     {1.5f, ASSET_94_ANIM_SAUCER_OF_PERIL_CRATE_OPEN, 132},
     {1.5f, ASSET_94_ANIM_SAUCER_OF_PERIL_CRATE_OPEN, 132},
 };
-ActorData D_80800D78_chflysaucercrate = {515, 675, ASSET_691_MODEL_SAUCER_OF_PERIL_CRATE, 1, D_80800D20_chflysaucercrate, func_80800348_chflysaucercrate,
+ActorData D_80800D78_chflysaucercrate = {MARKER_203_SAUCER_OF_PERIL_CRATE, PROP_2A3_SAUCER_OF_PERIL_CRATE, ASSET_691_MODEL_SAUCER_OF_PERIL_CRATE, 1, D_80800D20_chflysaucercrate, func_80800348_chflysaucercrate,
     func_80105834, actor_draw, 0x7D0, 0, 3.0f, 0, 0, {{8, 4}}, NULL, NULL, 0,
     0, func_80800A88_chflysaucercrate, actor_new, {{-32768, 2}}, func_808000E4_chflysaucercrate,
     NULL};
@@ -116,7 +116,7 @@ s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2)
             if (arg2 == 1) {
                 actor_mark_delete(arg0);
             }
-            spawn_child_actor(0x2A2, &arg0);
+            spawn_child_actor(PROP_2A2_SAUCER_OF_PERIL, &arg0);
             break;
 
         case EVENT_52_DIALOG_CAMERA_FRAMING:

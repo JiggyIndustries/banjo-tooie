@@ -28,7 +28,7 @@ ActorAnimation D_80800030_chbigfoot[19] = {
     {8.91f, ASSET_381_ANIM_BIGFOOT_IDLE, 1},
     {1.0f, ASSET_384_ANIM_BIGFOOT_RUN, 1},
 };
-ActorData D_808000C8_chbigfoot = {170, 997, ASSET_81C_MODEL_BIGFOOT, 1, D_80800030_chbigfoot, _sucoaster_update, func_80105834,
+ActorData D_808000C8_chbigfoot = {MARKER_0AA_BIGFOOT, PROP_3E5_BIGFOOT, ASSET_81C_MODEL_BIGFOOT, 1, D_80800030_chbigfoot, _sucoaster_update, func_80105834,
     _sucoaster_entrypoint_20, 0xBB8, 0, 1.5f, 0, 0, {{17157, 801}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chbigfoot, actor_new, {{-31694,
     20509}}, _sucoaster_eventHandler, D_80124550};

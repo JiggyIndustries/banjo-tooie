@@ -283,11 +283,11 @@ s32 collectable_getTotalInLevel(CollectableId itemType, s32 Level)
             {
                 if (sNoteData[var_s1 - 1].spawnFlag != 0)
                 {
-                    var_a0 = 0x1DA;
+                    var_a0 = MARKER_1DA_TREBLE_CLEF;
                 }
                 else
                 {
-                    var_a0 = 0x1D9;
+                    var_a0 = MARKER_1D9_NOTE;
                 }
                 foundInLevel += _chnests_entrypoint_13(var_a0);
             }
@@ -391,10 +391,10 @@ s32 collectable_getCollectedInLevel(CollectableId arg0, s32 arg1)
                     {
                         if (sNoteData[idx - 1].spawnFlag != 0)
                         {
-                            var_a0 = 0x1DA;
+                            var_a0 = MARKER_1DA_TREBLE_CLEF;
                         }
                         else {
-                            var_a0 = 0x1D9;
+                            var_a0 = MARKER_1D9_NOTE;
                         }
                         foundCollected += _chnests_entrypoint_13(var_a0);
                     }
@@ -433,11 +433,11 @@ s32 collectable_getCollectedTotal(CollectableId arg0)
             {
                 if (sNoteData[idx - 1].spawnFlag != 0)
                 {
-                    var_a0 = 0x1DA;
+                    var_a0 = MARKER_1DA_TREBLE_CLEF;
                 }
                 else
                 {
-                    var_a0 = 0x1D9;
+                    var_a0 = MARKER_1D9_NOTE;
                 }
                 foundCollected += _chnests_entrypoint_13(var_a0);
             }
@@ -860,14 +860,14 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
         }
         break;
     case TYPE_4_CHEATO:
-        sp2C = collectable_itemSpawnMovement(PROP_136_CHEATOPAGE_REAL, coords, spawnStyle, &sp28);
+        sp2C = collectable_itemSpawnMovement(PROP_136_CHEATO_PAGE_REAL, coords, spawnStyle, &sp28);
         if (sp28 == 0)
         {
             event_sendToActor(sp2C, EVENT_14_PLAY_APPEAR_JINGLE, 1);
         }
         break;
     case TYPE_2_EMPTY_HONEYCOMB:
-        sp2C = collectable_itemSpawnMovement(PROP_220_HONEYCOMB_REAL, coords, spawnStyle, &sp28);
+        sp2C = collectable_itemSpawnMovement(PROP_220_EMPTY_HONEYCOMB_REAL, coords, spawnStyle, &sp28);
         break;
     case TYPE_3_GLOWBO:
         sp2C = collectable_itemSpawnMovement(PROP_21B_GLOWBO_REAL, coords, spawnStyle, &sp28);
@@ -876,7 +876,7 @@ Unk80132ED0* collectable_itemSetup(s32 arg0, f32* coords, s32 spawnStyle, Unk801
         sp2C = collectable_itemSpawnMovement(PROP_4E5_DOUBLOON_REAL, coords, spawnStyle, &sp28);
         break;
     case TYPE_8_BIG_TOP_TICKET:
-        sp2C = collectable_itemSpawnMovement(PROP_3C6_TICKET_REAL, coords, spawnStyle, &sp28);
+        sp2C = collectable_itemSpawnMovement(PROP_3C6_BIG_TOP_TICKET_REAL, coords, spawnStyle, &sp28);
         break;
     default:
 #ifdef AVOID_UB

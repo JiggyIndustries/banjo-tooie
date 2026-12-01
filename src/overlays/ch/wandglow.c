@@ -13,7 +13,7 @@ void func_80800218_chwandglow(Actor* arg0);
 void func_80800000_chwandglow(Actor* arg0, GraphicsBuffers* arg1);
 void func_808000E8_chwandglow(Actor* arg0);
 
-ActorData D_80800410_chwandglow = {630, 356, ASSET_6B6_MODEL_WAND_GLOW, 1, NULL, func_80800218_chwandglow, func_80105834, func_80800000_chwandglow,
+ActorData D_80800410_chwandglow = {MARKER_276_WAND_GLOW, PROP_164_WAND_GLOW, ASSET_6B6_MODEL_WAND_GLOW, 1, NULL, func_80800218_chwandglow, func_80105834, func_80800000_chwandglow,
     0x7D0, 0, 0.0f, 0, 0, {{2, 4}}, func_808000E8_chwandglow, NULL, 0, 0, NULL, actor_new,
     {{-32768, 2}}, NULL, NULL};
 
@@ -100,7 +100,7 @@ Unk80132ED0* chwandglow_entrypoint_0(s32 arg0, void (*arg1)(Unk80132ED0*, s32))
     f32 position[3];
 
     func_800F5A2C(arg0, 6, position);
-    actor = actor_spawnWithYaw_f32(0x164, position, 0);
+    actor = actor_spawnWithYaw_f32(PROP_164_WAND_GLOW, position, 0);
     actor->unk6C_0 = arg0;
     WANDGLOW_DATA(actor)->callback = arg1;
     func_8080011C_chwandglow(actor, 2);

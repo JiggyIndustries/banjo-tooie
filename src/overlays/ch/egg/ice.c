@@ -11,8 +11,8 @@ typedef struct {
 void func_80800114_cheggice(Actor* arg0);
 ActorData D_808003E0_cheggice =
 {
-    /*0x0*/ 0x26E,
-    /*0x2*/ 0x15C,
+    /*0x0*/ MARKER_26E_ICE_EGG,
+    /*0x2*/ PROP_15C_ICE_EGG,
     /*0x4*/ ASSET_9C0_SPRITE_ICE_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
@@ -127,7 +127,7 @@ Actor* cheggice_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
     Actor* temp_v0;
 
     _sueggmove_entrypoint_10(arg0, arg1);
-    temp_v0 = _suegg_entrypoint_11(0x15C, arg1, arg3);
+    temp_v0 = _suegg_entrypoint_11(PROP_15C_ICE_EGG, arg1, arg3);
     temp_v0->scale = 0.134f;
     _suegg_entrypoint_1(temp_v0, 30.0f);
     _sueggmove_entrypoint_5(temp_v0, 1);
@@ -142,7 +142,7 @@ Actor* cheggice_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
     Actor* temp_v0;
 
     _sueggmove_entrypoint_10(arg0, arg1);
-    temp_v0 = _suegg_entrypoint_11(0x15C, arg1, arg3);
+    temp_v0 = _suegg_entrypoint_11(PROP_15C_ICE_EGG, arg1, arg3);
     temp_v0->scale = 0.25f;
     _sueggmove_entrypoint_5(temp_v0, 0);
     _sueggmove_entrypoint_6(temp_v0, 0.0f, -100000.0f);

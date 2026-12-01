@@ -189,7 +189,7 @@ s16 D_80804634_chflysaucer[10] = {0x206, 0x13, 0x4E0, 0x16, 0x2710, 0x1, 0xC8, 0
 s16 D_80804648_chflysaucer[10] = {0x206, 0x13, 0x672, 0x16,  0x7530,
                                       0x1D,  0x1,  0xC8,  0x7D0, 0x0};
 f32 D_8080465C_chflysaucer[3] = {0.8f, 0.75f, 0.85f};
-ActorData D_80804668_chflysaucer = {514, 674, ASSET_690_MODEL_SAUCER_OF_PERIL, 1, D_808045A4_chflysaucer, func_808024E0_chflysaucer, func_80105834,
+ActorData D_80804668_chflysaucer = {MARKER_202_SAUCER_OF_PERIL, PROP_2A2_SAUCER_OF_PERIL, ASSET_690_MODEL_SAUCER_OF_PERIL, 1, D_808045A4_chflysaucer, func_808024E0_chflysaucer, func_80105834,
     func_808035C4_chflysaucer, 0x9C4, 0, 2.4f, 0, 0, {{8, 36}}, func_80803150_chflysaucer,
     NULL, 0x30, 0, func_80802ED8_chflysaucer, actor_new, {{-31744, 2}}, (s32 (*)(Actor *, s32, s32)) func_8080185C_chflysaucer,
     NULL};
@@ -197,7 +197,7 @@ s32 D_808046B0_chflysaucer[5] = {0x2, 0x1, 0x0, 0x1, 0x2};
 s32 D_808046C4_chflysaucer[6] = {0x50, 0x28, 0x0, -0x28, -0x50, -0x1};
 s16 D_808046DC_chflysaucer[20] = {22, 4608, 21, 0, 204, 43, 115, 140, 34, 76, 89, 38, 51, 45, 400, 600, 14, 10, 20, 0};
 s16 D_80804704_chflysaucer[4] = {ASSET_9E4_SPRITE_RED_SPARKLE, ASSET_9E8_SPRITE_DARK_GREEN_SPARKLE, ASSET_9E0_SPRITE_BLUE_SPARKLE, 0x0};
-ActorData D_8080470C_chflysaucer = {516, 676, ASSET_825_MODEL_WW_SAUCER_OF_PERIL_TARGET_1, 1, NULL, func_80803C3C_chflysaucer, func_80105834, actor_draw,
+ActorData D_8080470C_chflysaucer = {MARKER_204_SAUCER_OF_PERIL_TARGET, PROP_2A4_SAUCER_OF_PERIL_TARGET, ASSET_825_MODEL_WW_SAUCER_OF_PERIL_TARGET_1, 1, NULL, func_80803C3C_chflysaucer, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803BE8_chflysaucer, func_80108ED0, 0, 0, func_80803B60_chflysaucer,
     actor_new, {{0, 0}}, func_80803D30_chflysaucer, NULL};
 
@@ -1812,7 +1812,7 @@ s32 func_80803844_chflysaucer(void)
         f32 dir[3];
         Actor *target;
 
-        target = actor_spawnWithYaw_f32(0x2A4, origin, (s32) (rot[1] + 180.0f));
+        target = actor_spawnWithYaw_f32(PROP_2A4_SAUCER_OF_PERIL_TARGET, origin, (s32) (rot[1] + 180.0f));
         dir[0] = rot[0];
         dir[1] = rot[1];
         dir[2] = (f32) offset - rot[2];

@@ -32,16 +32,16 @@ void func_80800A58_chpowerhutwitchy(Actor* this);
 
 PowerHutConfig D_80800B00_chpowerhutwitchy = {FLAG_0EB_MUMBO_MAGIC_POWER_SAUCER_OF_PERIL, 0x26, 0x10, 0x258, 25.0f, 7.0f, 8.0f};
 PowerHutConfig D_80800B14_chpowerhutwitchy = {FLAG_0EC_MUMBO_MAGIC_POWER_DODGEM_DOME, 0x31, 0x30, 0x1C2, 13.0f, 2.5f, 6.0f};
-ActorData D_80800B28_chpowerhutwitchy = {774, 924, 0xFFFF, 1, NULL, func_80800068_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
+ActorData D_80800B28_chpowerhutwitchy = {MARKER_306_WW_SAUCER_OF_PERIL_POWER_HUT, PROP_39C_WW_SAUCER_OF_PERIL_POWER_HUT, 0xFFFF, 1, NULL, func_80800068_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
     0xBB8, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800030_chpowerhutwitchy,
     actor_new, {{-32768, 3074}}, func_80800168_chpowerhutwitchy, NULL};
-ActorData D_80800B70_chpowerhutwitchy = {775, 925, 0xFFFF, 1, NULL, func_80800610_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
+ActorData D_80800B70_chpowerhutwitchy = {MARKER_307_WW_DODGEM_DOME_POWER_HUT, PROP_39D_WW_DODGEM_DOME_POWER_HUT, 0xFFFF, 1, NULL, func_80800610_chpowerhutwitchy, func_80105834, _chpowerhut_entrypoint_2,
     0xBB8, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_808005C8_chpowerhutwitchy,
     actor_new, {{-32768, 3074}}, func_8080073C_chpowerhutwitchy, NULL};
-ActorData D_80800BB8_chpowerhutwitchy = {172, 926, ASSET_79B_MODEL_WW_DODGEM_DOME_DOOR_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800BB8_chpowerhutwitchy = {MARKER_0AC_DOOR, PROP_39E_WW_DODGEM_DOME_DOOR_1, ASSET_79B_MODEL_WW_DODGEM_DOME_DOOR_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-ActorData D_80800C00_chpowerhutwitchy = {172, 927, ASSET_79C_MODEL_WW_DODGEM_DOME_DOOR_2, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_80800C00_chpowerhutwitchy = {MARKER_0AC_DOOR, PROP_39F_WW_DODGEM_DOME_DOOR_2, ASSET_79C_MODEL_WW_DODGEM_DOME_DOOR_2, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A58_chpowerhutwitchy,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 u8 D_80800C48_chpowerhutwitchy[8] = {0x64, 0x64, 0x64, 0, 0, 0, 0, 0};
@@ -207,8 +207,8 @@ s32 func_8080073C_chpowerhutwitchy(Actor* this, s32 msg, s32 arg2)
             if (arg2 == 0x31) {
                 _capod_entrypoint_14();
                 _capod_entrypoint_13(this->unk0, NULL, 0x35, 0x2010);
-                event_sendToActorsOfType(0x39E, EVENT_07_ACTIVATE, 0);
-                event_sendToActorsOfType(0x39F, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(PROP_39E_WW_DODGEM_DOME_DOOR_1, EVENT_07_ACTIVATE, 0);
+                event_sendToActorsOfType(PROP_39F_WW_DODGEM_DOME_DOOR_2, EVENT_07_ACTIVATE, 0);
                 return 4;
             }
             return 3;
@@ -275,7 +275,7 @@ void func_80800A58_chpowerhutwitchy(Actor* this)
 
     x = -90.0f;
     isFirst = FALSE;
-    if (this->unk6C_9 == 0x39E) {
+    if (this->unk6C_9 == PROP_39E_WW_DODGEM_DOME_DOOR_1) {
         x = 90.0f;
         isFirst = TRUE;
     }

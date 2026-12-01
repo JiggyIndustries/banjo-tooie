@@ -19,7 +19,7 @@ f32 D_80802520_sumole[4] = {1.2e+02f, 9e+01f, 1e+02f, 8e+01f};
 f32 D_80802530_sumole[4] = {80.0f, 90.0f, 100.0f, 0.0f};
 s32 D_80802540_sumole[3] = {66, 30, 37};
 s32 D_8080254C_sumole[4] = {13, 33, 7, 15};
-s32 D_8080255C_sumole[4] = {457, 458, 459, 460};
+s32 D_8080255C_sumole[4] = {PROP_1C9_NEST_FIRE_EGGS, PROP_1CA_NEST_ICE_EGGS, PROP_1CB_NEST_GRENADE_EGGS, PROP_1CC_NEST_CLOCKWORK_EGGS};
 s32 D_8080256C_sumole[27] = {3469, 4, 66, 3470, 4, 66, 3484, 5, 30, 3485, 5, 30, 3432, 6, 37, 3431, 6, 37, 3499,
     0, 3505, 1, 3501, 2, 3503, 3, 0};
 
@@ -32,7 +32,7 @@ void sumole_entrypoint_0(Actor* arg0, s32 arg1)
 {
     Prop* temp_v0;
 
-    temp_v0 = _gccubesearch_entrypoint_1(0x387U, arg0->position);
+    temp_v0 = _gccubesearch_entrypoint_1(PROP_387_MOLE_ITEM_SPAWN, arg0->position);
     if (temp_v0 == NULL)
     {
         ml_vec3f_copy(MOLE_DATA(arg0)->unk0, arg0->position);
@@ -260,7 +260,7 @@ s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         case 4:
         case 5:
         case 6:
-            temp_v0 = func_80108528(0xB7, MOLE_DATA(arg0)->unk0, (s32)arg0->rotation[1], &arg0);
+            temp_v0 = func_80108528(PROP_0B7_JAMJARS_DUMMY, MOLE_DATA(arg0)->unk0, (s32)arg0->rotation[1], &arg0);
             temp_v0->unk6C_0 = arg2.i - 4;
             func_8080037C_sumole(arg0, D_80802540_sumole[arg2.i - 4], 0x6000, NULL);
             break;
@@ -1024,7 +1024,7 @@ Unk80132ED0* func_80802178_sumole(Actor* arg0)
 {
     Actor* temp_v0;
 
-    temp_v0 = _subaddiefind_entrypoint_0(arg0->position, 0x18F, -1, 0);
+    temp_v0 = _subaddiefind_entrypoint_0(arg0->position, PROP_18F_JAMJARS, -1, 0);
     if (temp_v0 != NULL)
     {
         return temp_v0->unk0;
@@ -1040,7 +1040,7 @@ void sumole_entrypoint_21(Unk80132ED0* arg0, s32 arg1)
     if (&arg0) {}
 
     sp24 = actorList_getFromMarker(arg0);
-    temp_v0 = spawn_child_actor(0x247, &sp24);
+    temp_v0 = spawn_child_actor(PROP_247_MOLEHILL, &sp24);
     sp20 = temp_v0;
     sp24->unk3C = temp_v0->unk0;
     _chmolehill_entrypoint_4(temp_v0, sp24->unk0);

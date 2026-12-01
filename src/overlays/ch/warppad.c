@@ -65,7 +65,7 @@ D_808010B0 D_808010B0_chwarppad[49] = {
     {ROM_HIDDEN(0x5400B98, MAP_15D_CK_CAULDRON_KEEP), 31, 34, 0, 0, 0},
     {0xFFFFFFFE, 0, 0, 0, 0, 0},
 };
-ActorData D_808012FC_chwarppad = {452, 485, ASSET_641_MODEL_WARP_PAD, 1, NULL, func_80800748_chwarppad, func_80102EC0, func_8080000C_chwarppad,
+ActorData D_808012FC_chwarppad = {MARKER_1C4_WARP_PAD, PROP_1E5_WARP_PAD, ASSET_641_MODEL_WARP_PAD, 1, NULL, func_80800748_chwarppad, func_80102EC0, func_8080000C_chwarppad,
     0xFA, 0, 0.0f, 0, 0, {{16384, 2064}}, func_80800EF8_chwarppad, func_80108ED0,
     0, 0, func_80800C00_chwarppad, actor_new, {{-32768, 9298}}, func_80800A1C_chwarppad,
     NULL};

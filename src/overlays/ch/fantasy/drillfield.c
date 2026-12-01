@@ -24,7 +24,7 @@ void func_8080048C_chfantasydrillfield(Actor* arg0);
 s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 DrillFieldPile B_80800A10_chfantasydrillfield[8];
-s32 D_808008B0_chfantasydrillfield[8] = {1037, 1037, 553, 987, 503, 489, 1190, 0};
+s32 D_808008B0_chfantasydrillfield[8] = {PROP_40D_BEANSTALK_SEED, PROP_40D_BEANSTALK_SEED, PROP_229_HONEYCOMB, PROP_3DB_SPRINGY_STEP_SHOES, PROP_1F7_EMPTY_HONEYCOMB_SPAWN, PROP_1E9_EGG_NEST, PROP_4A6_FEATHER_NEST, 0};
 DrillFieldSpot D_808008D0_chfantasydrillfield[8] = {{{4845.53f, 2.54e+03f, -5329.37f}, 0.0f}, {{3727.57f, 2.54e+03f, -5898.67f}, 45.0f},
     {{3982.39f, 2.54e+03f, -6356.72f}, 335.0f}, {{4253.13f, 2.54e+03f, -5679.16f},
     345.0f}, {{4760.04f, 2.54e+03f, -5970.08f}, 0.0f}, {{5161.16f, 2.54e+03f, -5691.5f},
@@ -38,7 +38,7 @@ s16 D_80800988_chfantasydrillfield[30] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -8537, 29120, 13, 100, 49, -50, -25, 0
 };
-ActorData D_808009C4_chfantasydrillfield = {852, 1034, ASSET_82C_MODEL_CCL_DIRT_PILE, 1, NULL, chfantasydrillfield_update, func_80105834, actor_draw,
+ActorData D_808009C4_chfantasydrillfield = {MARKER_354_CCL_DRILL_FIELD, PROP_40A_CCL_DRILL_FIELD, ASSET_82C_MODEL_CCL_DIRT_PILE, 1, NULL, chfantasydrillfield_update, func_80105834, actor_draw,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080048C_chfantasydrillfield,
     actor_new, {{-32768, 9216}}, chfantasydrillfield_eventHandler, NULL};
 
@@ -48,7 +48,7 @@ void func_80800000_chfantasydrillfield(Actor* arg0)
     s32 i;
     s32 count;
 
-    i = _subaddiefind_entrypoint_4(0x40A, piles, 8) - 1;
+    i = _subaddiefind_entrypoint_4(PROP_40A_CCL_DRILL_FIELD, piles, 8) - 1;
     count = 0;
     for (; i >= 0; i--) {
         if (piles[i]->unk6C_21 < arg0->unk6C_21) {
@@ -76,7 +76,7 @@ void func_808000C4_chfantasydrillfield(Actor *param_0)
     s32 sp48;
     s32 tmp_key;
 
-    count = _gccubesearch_entrypoint_9(0x40A, piles, 8);
+    count = _gccubesearch_entrypoint_9(PROP_40A_CCL_DRILL_FIELD, piles, 8);
     for (s2 = 0; s2 < count; s2++) {
         B_80800A10_chfantasydrillfield[s2].id = piles[s2]->unk10_21;
         B_80800A10_chfantasydrillfield[s2].index = -1;
@@ -217,15 +217,15 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                     actorMarker_mark_delete(arg0->unk0);
                     break;
 
-                case PROP_1F7_HONEYCOMB_SPAWN:
+                case PROP_1F7_EMPTY_HONEYCOMB_SPAWN:
                     actorList_getFromMarker(func_800D10D4(EMPTY_HONEYCOMB_16_CCL_UNDERGROUND, TYPE_2_EMPTY_HONEYCOMB, to, 3, NULL));
                     break;
 
                 default:
                     other = func_80108528(D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index], to, 0, &arg0);
-                    if (other->unk6C_9 == 0x3DB) {
+                    if (other->unk6C_9 == PROP_3DB_SPRINGY_STEP_SHOES) {
                         other->rotation[1] = 20.0f;
-                    } else if (other->unk6C_9 == 0x40D) {
+                    } else if (other->unk6C_9 == PROP_40D_BEANSTALK_SEED) {
                         other->unk74_7 = DRILLFIELD_DATA(arg0)->index;
                     }
                     break;
@@ -255,7 +255,7 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
                         actorMarker_mark_delete(arg0->unk0);
                         break;
 
-                    case PROP_1F7_HONEYCOMB_SPAWN:
+                    case PROP_1F7_EMPTY_HONEYCOMB_SPAWN:
                         if (collectable_isCollected(EMPTY_HONEYCOMB_16_CCL_UNDERGROUND, TYPE_2_EMPTY_HONEYCOMB)) {
                             actorMarker_mark_delete(arg0->unk0);
                         } else {

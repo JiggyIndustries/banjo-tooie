@@ -15,7 +15,7 @@ void func_80800000_chfactorybtwmdoor(Actor* arg0);
 s16 D_80800320_chfactorybtwmdoor[6] = {19, 1320, 10, 192, 0, 0};
 s16 D_8080032C_chfactorybtwmdoor[6] = {19, 1184, 10, 153, 0, 0};
 s16 D_80800338_chfactorybtwmdoor[6] = {19, 1230, 22, 32000, 0, 0};
-ActorData D_80800344_chfactorybtwmdoor = {286, 1015, ASSET_70C_MODEL_GI_WASHING_MACHINE_DOOR, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, actor_draw,
+ActorData D_80800344_chfactorybtwmdoor = {MARKER_11E_GI_BTWM_DOOR, PROP_3F7_GI_BTWM_DOOR, ASSET_70C_MODEL_GI_WASHING_MACHINE_DOOR, 1, NULL, func_80800068_chfactorybtwmdoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 3073}}, NULL, NULL, 0, 0, func_80800000_chfactorybtwmdoor,
     actor_new, {{-32760, 1042}}, NULL, NULL};
 

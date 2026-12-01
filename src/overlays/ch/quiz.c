@@ -312,13 +312,13 @@ s16 D_80807274_chquiz[36] = {
     300, 600, 600, 34, 128, 128, 128, 128, 21, 0, 230, 43, 512, 768, 0
 };
 s16 D_808072BC_chquiz[8] = {19, 1669, 10, 281, 22, 32000, 0, 0};
-ActorData D_808072CC_chquiz = {344, 1324, ASSET_99A_MODEL_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, actor_draw,
+ActorData D_808072CC_chquiz = {MARKER_158_GENERIC, PROP_52C_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, ASSET_99A_MODEL_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{8320, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 17538}}, NULL, NULL};
 f32 D_80807314_chquiz[2] = {120.0f, 200.0f};
 s32 D_8080731C_chquiz[3] = {255, 255, 255};
 f32 D_80807328_chquiz[3] = {1320.0f, 113.0f, 88.0f};
-ActorData D_80807334_chquiz = {344, 1321, 0, 1, NULL, func_80802664_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0, 0,
+ActorData D_80807334_chquiz = {MARKER_158_GENERIC, PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, 0, 1, NULL, func_80802664_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0, 0,
     0.0f, 0, 0, {{0, 360}}, func_808029A4_chquiz, func_80108ED0, 4, 0, func_80802628_chquiz,
     actor_new, {{-32764, 1026}}, func_80802A2C_chquiz, NULL};
 ActorAnimation D_8080737C_chquiz[5] = {
@@ -339,12 +339,12 @@ ActorAnimation D_80807444_chquiz[5] = {
 };
 f32 D_8080746C_chquiz[2] = {100.0f, 250.0f};
 s32 D_80807474_chquiz[3] = {255, 200, 0};
-ActorData D_80807480_chquiz = {344, 1323, 0, 1, NULL, func_80803470_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0, 0,
+ActorData D_80807480_chquiz = {MARKER_158_GENERIC, PROP_52B_TOWER_OF_TRAGEDY_PODIUM, 0, 1, NULL, func_80803470_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0, 0,
     0.0f, 0, 0, {{8320, 64}}, func_80803910_chquiz, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32764, 1026}}, func_80803588_chquiz, NULL};
 f32 D_808074C8_chquiz[2] = {120.0f, 250.0f};
 s32 D_808074D0_chquiz[3] = {255, 200, 150};
-ActorData D_808074DC_chquiz = {344, 1326, ASSET_9A2_MODEL_APPLAUSE_SIGN, 1, NULL, func_80803954_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0,
+ActorData D_808074DC_chquiz = {MARKER_158_GENERIC, PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, ASSET_9A2_MODEL_APPLAUSE_SIGN, 1, NULL, func_80803954_chquiz, func_80105834, actor_drawWithPreDrawEvent, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     1026}}, func_808039D4_chquiz, NULL};
 ActorAnimation D_80807524_chquiz[7] = {
@@ -368,7 +368,7 @@ s16 D_80807624_chquiz[14] = {19, 1244, 12, 0, 768, 204, 307, 22, 32767, 21, 256,
 s16 D_80807640_chquiz[14] = {19, 1193, 12, 0, 768, 179, 281, 22, 32767, 21, 256, 1024, 256, 0};
 s16 D_8080765C_chquiz[14] = {19, 1542, 12, 0, 768, 179, 307, 22, 32767, 21, 128, 256, 128, 0};
 f32 D_80807678_chquiz[3] = {-1220.0f, 0.0f, 0.0f};
-ActorData D_80807684_chquiz = {344, 1320, ASSET_936_MODEL_TOWER_OF_TRAGEDY_GRUNTY, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
+ActorData D_80807684_chquiz = {MARKER_158_GENERIC, PROP_528_TOWER_OF_TRAGEDY_GRUNTY, ASSET_936_MODEL_TOWER_OF_TRAGEDY_GRUNTY, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
     0, 0, 0.0f, FLAG_441_CK_TOWER_OF_TRAGEDY_WON, 0, {{8192, 1320}}, func_80805878_chquiz, func_80108ED0, 0xD4,
     0, func_808053BC_chquiz, actor_new, {{-32768, 1026}}, func_808058F0_chquiz,
     NULL};
@@ -1197,7 +1197,7 @@ s32 func_80801C08_chquiz(QuizMem *scores, s32 threshold)
 Unk80132ED0 *func_80801C7C_chquiz(s32 index)
 {
     Actor *found;
-    found = _subaddiefind_entrypoint_11(0x52C, index);
+    found = _subaddiefind_entrypoint_11(PROP_52C_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, index);
     func_80102424(found, 2);
     found->unk64_16 = 1;
     return found->unk0;
@@ -1241,7 +1241,7 @@ void func_80801CC4_chquiz(Actor *actor)
             break;
         case 2:
             if (func_80101E14(actor, 0.1f)) {
-                event_sendToActorsOfType(0x528, EVENT_6C_QUIZ_PUNISHMENT_STARTED, 0);
+                event_sendToActorsOfType(PROP_528_TOWER_OF_TRAGEDY_GRUNTY, EVENT_6C_QUIZ_PUNISHMENT_STARTED, 0);
             } else if (func_80101E14(actor, 0.65f)) {
                 func_800BBCB8(QUIZ2_DATA(actor)->unk10, QUIZ2_DATA(actor)->unk10, 1.0f,
                               4, D_8080723C_chquiz);
@@ -1424,7 +1424,7 @@ void func_80802434_chquiz(Actor *actor, s32 state)
             break;
         case 15:
             actor_mark_delete(_subaddiefind_entrypoint_11(
-                0x52B, actor->unk74_7));
+                PROP_52B_TOWER_OF_TRAGEDY_PODIUM, actor->unk74_7));
             actor_mark_delete(actor);
             if ((actor->unk74_7 == 2) &&
                 (game_isReplayMinigame() == 0)) {
@@ -1461,8 +1461,8 @@ void func_80802664_chquiz(Actor *actor)
             break;
         case 5:
             if (func_80101E14(actor, func_808000E0_chquiz(actor->unk74_7))) {
-                event_sendToActorsOfType(0x529, EVENT_83_QUIZ_BUZZED, actor->unk74_7);
-                if (event_sendToActorsOfType(0x528, EVENT_83_QUIZ_BUZZED, actor->unk74_7)) {
+                event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_83_QUIZ_BUZZED, actor->unk74_7);
+                if (event_sendToActorsOfType(PROP_528_TOWER_OF_TRAGEDY_GRUNTY, EVENT_83_QUIZ_BUZZED, actor->unk74_7)) {
                     func_80802434_chquiz(actor, 8);
                 } else {
                     func_80802434_chquiz(actor, 7);
@@ -1541,11 +1541,11 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
         case EVENT_3D_SPAWN_QUEUE_CALL: {
             Actor *child;
             s32 removed;
-            child = _subaddiefind_entrypoint_11(0x52C, actor->unk74_7);
+            child = _subaddiefind_entrypoint_11(PROP_52C_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, actor->unk74_7);
 
             if (child == 0) {
                 child =
-                    func_80108528(0x52C, actor->position,
+                    func_80108528(PROP_52C_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, actor->position,
                                   (s32) actor->rotation[1], &actor);
 
                 ml_vec3f_assign_value(QUIZ2_DATA(child)->unk10, actor->position[0],
@@ -1573,7 +1573,7 @@ s32 func_80802A2C_chquiz(Actor *actor, s32 msg, s32 arg)
                 return 1;
             }
 
-            child = func_80108528(0x52B, actor->position,
+            child = func_80108528(PROP_52B_TOWER_OF_TRAGEDY_PODIUM, actor->position,
                                   (s32) actor->rotation[1], &actor);
 
             child->unk74_7 = actor->unk74_7;
@@ -1819,7 +1819,7 @@ void func_80803320_chquiz(s32 index, Unk80132ED0 *prop)
     {
         Actor *podium;
         // Matching: `index | index` is needed for the match.
-        podium = _subaddiefind_entrypoint_11(0x52B, index | index);
+        podium = _subaddiefind_entrypoint_11(PROP_52B_TOWER_OF_TRAGEDY_PODIUM, index | index);
         func_80102424(podium, 4);
         podium->unk3C = prop;
     }
@@ -1830,7 +1830,7 @@ void func_80803368_chquiz(s32 index, s32 flag)
     Actor *podium;
     f32 pos[3];
 
-    podium = _subaddiefind_entrypoint_11(0x52B, index);
+    podium = _subaddiefind_entrypoint_11(PROP_52B_TOWER_OF_TRAGEDY_PODIUM, index);
     if (flag) {
         podium->unk64_20 = 1;
     } else {
@@ -2315,7 +2315,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_8080034C_chquiz(actor, 1);
             _suquiz_entrypoint_19(unk_1);
             func_808016F8_chquiz(unk_0, 0, _suquiz_entrypoint_8(unk_1));
-            event_sendToActorsOfType(0x529, EVENT_82_QUIZ_BUZZERS_ON, 0);
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_82_QUIZ_BUZZERS_ON, 0);
             break;
         }
 
@@ -2367,9 +2367,9 @@ void func_80804170_chquiz(Actor *actor, s32 state)
 
         case 14:
             func_8080100C_chquiz(actor, unk_0, 0xA);
-            event_sendToActorsOfType(0x529, EVENT_85_QUIZ_ANSWER_WRONG, _suquiz_entrypoint_6());
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_85_QUIZ_ANSWER_WRONG, _suquiz_entrypoint_6());
             _suquiz_entrypoint_19(4);
-            event_sendToActorsOfType(0x529, EVENT_86_QUIZ_BUZZERS_ON_AGAIN, 0);
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_86_QUIZ_BUZZERS_ON_AGAIN, 0);
             func_8080034C_chquiz(actor, 3);
             func_808016F8_chquiz(
                 unk_0,
@@ -2459,9 +2459,9 @@ void func_80804170_chquiz(Actor *actor, s32 state)
         case 25:
             func_80102424(actor, 1);
 
-            event_sendToActorsOfType(0x529, EVENT_84_QUIZ_ANSWER_RIGHT, _suquiz_entrypoint_6());
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_84_QUIZ_ANSWER_RIGHT, _suquiz_entrypoint_6());
 
-            event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, _suquiz_entrypoint_6());
+            event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, _suquiz_entrypoint_6());
 
             func_80801058_chquiz(actor, unk_0, 1.0f, 0,
                                  func_80801544_chquiz(_suquiz_entrypoint_6()), 0);
@@ -2474,7 +2474,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             s32 candidates[3];
             s32 candidate_count;
 
-            event_sendToActorsOfType(0x529, EVENT_3B_QUIZ_CONTESTANT_IDLE, 0);
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_3B_QUIZ_CONTESTANT_IDLE, 0);
             func_8080100C_chquiz(actor, unk_0, 0x12);
             if (_suquiz_entrypoint_4() == 2) {
                 func_80804170_chquiz(actor, 0x1F);
@@ -2514,7 +2514,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 28:
-            event_sendToActorsOfType(0x529, EVENT_87_QUIZ_ROUND_RESULT, actor->unk6C_0);
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_87_QUIZ_ROUND_RESULT, actor->unk6C_0);
             _suquiz_entrypoint_20(actor->unk6C_0);
             break;
 
@@ -2535,7 +2535,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
         case 33:
             _suquiz_entrypoint_18(4);
             _suquiz_entrypoint_2();
-            event_sendToActorsOfType(0x4CD, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_4CD_QUIZ_EXIT_DOOR, EVENT_07_ACTIVATE, 0);
 
             func_80801408_chquiz(actor, actor_getAdditionalMem(actor, 0), 0x13, 0x10);
 
@@ -2543,7 +2543,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 34:
-            event_sendToActorsOfType(0x529, EVENT_8A_QUIZ_WON, 2);
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8A_QUIZ_WON, 2);
 
             func_80801058_chquiz(actor, unk_0, 1.5f, 0, 9, 1);
 
@@ -2684,7 +2684,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             break;
 
         case 55:
-            event_sendToActorsOfType(0x529, EVENT_87_QUIZ_ROUND_RESULT, actor->unk6C_0);
+            event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_87_QUIZ_ROUND_RESULT, actor->unk6C_0);
     }
 
     QUIZ_DATA(actor)->unk1C = state;
@@ -2881,7 +2881,7 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                             return 1;
                         }
 
-                        event_sendToActorsOfType(0x529, EVENT_89_QUIZ_RESTORE_BUZZED, 0);
+                        event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_89_QUIZ_RESTORE_BUZZED, 0);
 
                         func_808016F8_chquiz(quiz, 1, _suquiz_entrypoint_8(1));
 
@@ -2978,38 +2978,38 @@ s32 func_808058F0_chquiz(Actor *actor, s32 msg, s32 msg_arg)
                     return 1;
 
                 case 7:
-                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 1);
-                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 0);
+                    event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, 1);
+                    event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 0);
                     return 1;
 
                 case 8:
-                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 2);
-                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 2);
+                    event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, 2);
+                    event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 2);
                     return 1;
 
                 case 9:
-                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 1);
-                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 1);
+                    event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, 1);
+                    event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 1);
                     return 1;
 
                 case 10:
-                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 3);
-                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 3);
+                    event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, 3);
+                    event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 3);
                     return 1;
 
                 case 11:
-                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 4);
-                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 4);
+                    event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, 4);
+                    event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 4);
                     return 1;
 
                 case 12:
-                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 5);
-                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 5);
+                    event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, 5);
+                    event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 5);
                     return 1;
 
                 case 13:
-                    event_sendToActorsOfType(0x52E, EVENT_8C_QUIZ_APPLAUSE, 6);
-                    event_sendToActorsOfType(0x529, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 6);
+                    event_sendToActorsOfType(PROP_52E_TOWER_OF_TRAGEDY_APPLAUSE_SIGN, EVENT_8C_QUIZ_APPLAUSE, 6);
+                    event_sendToActorsOfType(PROP_529_TOWER_OF_TRAGEDY_CONTESTANT, EVENT_8B_QUIZ_CONTESTANT_HAPPY, 6);
                     return 1;
             }
 

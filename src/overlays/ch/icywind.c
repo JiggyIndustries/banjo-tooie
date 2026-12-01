@@ -5,7 +5,7 @@ void func_808001AC_chicywind(Actor*);
 void func_80800044_chicywind(Actor* arg0);
 void func_8080000C_chicywind(Actor* arg0);
 
-ActorData D_80800300_chicywind = {830, 943, 0, 1, NULL, func_80800044_chicywind, func_80105834, func_8010A730, 0x7D0,
+ActorData D_80800300_chicywind = {MARKER_33E_ICY_WIND, PROP_3AF_ICY_WIND, 0, 1, NULL, func_80800044_chicywind, func_80105834, func_8010A730, 0x7D0,
     0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chicywind, actor_new,
     {{-32768, 1538}}, NULL, NULL};
 s16 D_80800348_chicywind[8] = {19, 1187, 14, 358, 460, 51, 24, 0};

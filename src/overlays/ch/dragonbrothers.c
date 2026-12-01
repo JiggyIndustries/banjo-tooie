@@ -221,7 +221,7 @@ f32 D_8080565C_chdragonbrothers[3] = {0.0f, 0.0f, 2960.0f};
 f32 D_80805668_chdragonbrothers[4] = {0.05f, 0.2f, 0.27f, -1.0f};
 s16 D_80805678_chdragonbrothers[14] = {19, 1538, 518, 7, 22, 18000, 14, 243, 268, 64, 1, 5000, 7500, 0};
 f32 D_80805694_chdragonbrothers[5] = {0.03f, 0.31f, 0.57f, 0.83f, -1.0f};
-ActorData D_808056A8_chdragonbrothers = {46, 887, ASSET_7FC_MODEL_CHILLI_BILLI, 3, D_80805498_chdragonbrothers, func_80802574_chdragonbrothers,
+ActorData D_808056A8_chdragonbrothers = {MARKER_02E_DRAGON_BROTHER, PROP_377_DRAGON_BROTHER, ASSET_7FC_MODEL_CHILLI_BILLI, 3, D_80805498_chdragonbrothers, func_80802574_chdragonbrothers,
     func_80105834, func_808034DC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 1388}},
     func_808003D8_chdragonbrothers, func_80108EE8, 0x68, 0, func_80800070_chdragonbrothers,
     actor_new, {{-32736, 2}}, func_80801D40_chdragonbrothers, NULL};
@@ -238,7 +238,7 @@ ActorAnimation D_808056F0_chdragonbrothers[10] = {
     {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
 };
 Vec3f D_80805740_chdragonbrothers = {0.0f, 264.0f, -118.0f};
-ActorData D_8080574C_chdragonbrothers = {47, 888, ASSET_801_MODEL_HFP_EGG_POD, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
+ActorData D_8080574C_chdragonbrothers = {MARKER_02F_HFP_EGG_POD, PROP_378_HFP_EGG_POD, ASSET_801_MODEL_HFP_EGG_POD, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
     func_80105834, func_80803EFC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 3140}},
     func_808036E4_chdragonbrothers, func_80108ED0, 0, 0, func_80803574_chdragonbrothers,
     actor_new, {{0, 0}}, func_80803DC4_chdragonbrothers, NULL};
@@ -263,7 +263,7 @@ s16 D_80805870_chdragonbrothers[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 14, 50, 150, 21, 64, 166, 34, 409, 512, 307, 409, 43, 64, 268, 23, 128, 45,
     100, 300, 31, 16448, 16384, 0, 0
 };
-ActorData D_808058A8_chdragonbrothers = {48, 889, ASSET_815_MODEL_HFP_FIRE_ROCK, 1, NULL, func_808040A8_chdragonbrothers, func_80105834, func_80804318_chdragonbrothers,
+ActorData D_808058A8_chdragonbrothers = {MARKER_030_HFP_FIRE_ROCK, PROP_379_HFP_FIRE_ROCK, ASSET_815_MODEL_HFP_FIRE_ROCK, 1, NULL, func_808040A8_chdragonbrothers, func_80105834, func_80804318_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 4100}}, func_808040A0_chdragonbrothers, func_80108EE8,
     0, 0, func_80803F4C_chdragonbrothers, actor_new, {{0, 0}}, func_80804350_chdragonbrothers,
     NULL};
@@ -283,12 +283,12 @@ s16 D_808059A8_chdragonbrothers[24] = {
 };
 s16 D_808059D8_chdragonbrothers[10] = {19, 1043, 22, 26000, 13, 243, 268, 2, 0, 0};
 s16 D_808059EC_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
-ActorData D_80805A08_chdragonbrothers = {49, 890, ASSET_9D7_SPRITE_NORMAL_EGG, 1, NULL, func_80804AA4_chdragonbrothers, func_80105834, func_80804C90_chdragonbrothers,
+ActorData D_80805A08_chdragonbrothers = {MARKER_031_DRAGON_BROTHERS_EGG, PROP_37A_DRAGON_BROTHERS_EGG, ASSET_9D7_SPRITE_NORMAL_EGG, 1, NULL, func_80804AA4_chdragonbrothers, func_80105834, func_80804C90_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 1028}}, func_808048A4_chdragonbrothers, NULL, 0x14, 0,
     func_8080449C_chdragonbrothers, actor_new, {{-32768, 2}}, func_80804C6C_chdragonbrothers,
     NULL};
 f32 D_80805A50_chdragonbrothers[3] = {414.0f, -460.0f, 3400.0f};
-ActorData D_80805A5C_chdragonbrothers = {51, 891, ASSET_8D8_MODEL_HFP_ARCH_GRILL, 3, NULL, func_80804E1C_chdragonbrothers, func_80105834, actor_draw,
+ActorData D_80805A5C_chdragonbrothers = {MARKER_033_DRAGON_BROTHERS_ARCH_GRILL, PROP_37B_DRAGON_BROTHERS_ARCH_GRILL, ASSET_8D8_MODEL_HFP_ARCH_GRILL, 3, NULL, func_80804E1C_chdragonbrothers, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{10, 3076}}, func_80804DB0_chdragonbrothers, NULL, 0, 0, func_80804CD0_chdragonbrothers,
     actor_new, {{-32768, 2050}}, NULL, NULL};
 
@@ -1095,7 +1095,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         case EVENT_3D_SPAWN_QUEUE_CALL: {
             spawn_offset = D_80805608_chdragonbrothers;
             ml_vec3f_yaw_rotate_copy(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
-            spawned = func_80108528(0x379, spawn_offset.f, (s32) actor->rotation[1], &actor);
+            spawned = func_80108528(PROP_379_HFP_FIRE_ROCK, spawn_offset.f, (s32) actor->rotation[1], &actor);
             spawned->unk64_19 = actor->unk64_19;
             spawned->unk3C = actor->unk0;
             break;
@@ -1660,7 +1660,7 @@ void func_80803574_chdragonbrothers(Actor *actor)
         actor_mark_delete(actor);
         return;
     }
-    actor->unk3C = _subaddiefind_entrypoint_2(0x377, 0)->unk0;
+    actor->unk3C = _subaddiefind_entrypoint_2(PROP_377_DRAGON_BROTHER, 0)->unk0;
     func_800EFCD8(actor->position, (s32) actor->unk74_7 * 90, 2700.0f);
     actor->rotation[1] = (s32) actor->unk74_7 * 90;
 }
@@ -1691,7 +1691,7 @@ void func_808036EC_chdragonbrothers(Actor *actor, s32 state)
     }
 }
 
-void func_808037B0_chdragonbrothers(Actor *actor, s32 egg_id)
+void func_808037B0_chdragonbrothers(Actor *actor, MarkerId egg_id)
 {
     Actor *dragon;
     DragonbrothersMem *dragon_data;
@@ -1903,7 +1903,7 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
         case EVENT_3D_SPAWN_QUEUE_CALL:
             spawn_offset = D_80805740_chdragonbrothers;
             ml_vec3f_yaw_rotate_copy(spawn_offset.f, spawn_offset.f, actor->rotation[1]);
-            egg = spawn_child_actor(0x37A, &actor);
+            egg = spawn_child_actor(PROP_37A_DRAGON_BROTHERS_EGG, &actor);
             egg->rotation[0] = 153.5f;
             egg->unk50 = 63.5f;
             egg->unk79_4 = actor->unk79_4;
@@ -2073,7 +2073,7 @@ void func_8080449C_chdragonbrothers(Actor *actor)
     actor->unk58 = 0.5f;
     actor_enableCollision(actor);
     actor->unk0->unk28_10 = 1;
-    dragon = _subaddiefind_entrypoint_2(0x377, 0);
+    dragon = _subaddiefind_entrypoint_2(PROP_377_DRAGON_BROTHER, 0);
     dragon_state = actor_getAdditionalMem(dragon, 0);
     actor->unk3C = dragon->unk0;
     if (map_getCurrent() == MAP_12B_HFP_CHILLI_BILLI)
@@ -2273,7 +2273,7 @@ void func_80804CD0_chdragonbrothers(Actor *actor)
         actor->unk7A_8 = 1;
     if ((actor->unk7A_8 && !flag_getValue(FLAG_1D5_HFP_CHILLY_WILLY_DEFEATED)) ||
         (!actor->unk7A_8 && !flag_getValue(FLAG_1D6_HFP_CHILLI_BILLI_DEFEATED))) {
-        actor->unk3C = _subaddiefind_entrypoint_2(0x377, NULL)->unk0;
+        actor->unk3C = _subaddiefind_entrypoint_2(PROP_377_DRAGON_BROTHER, NULL)->unk0;
         func_80103110(actor, 1);
     }
 }

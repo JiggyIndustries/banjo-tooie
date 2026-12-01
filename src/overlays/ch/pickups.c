@@ -7,37 +7,37 @@ s32 func_80800084_chpickups(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800740_chpickups(Actor *arg0);
 void func_80800734_chpickups(Actor* arg0);
 
-ActorData D_80800790_chpickups = {477, 473, ASSET_911_MODEL_PRICELESS_RELIC_THINGY, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800790_chpickups = {MARKER_1DD_PICKUP_GOLD_RELIC, PROP_1D9_PICKUP_GOLD_RELIC, ASSET_911_MODEL_PRICELESS_RELIC_THINGY, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808007D8_chpickups = {440, 970, ASSET_7A6_MODEL_BURGER_2, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808007D8_chpickups = {MARKER_1B8_BURGER, PROP_3CA_PICKUP_BURGER, ASSET_7A6_MODEL_BURGER_2, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{4224, 8196}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{0, 0}}, func_80800084_chpickups, NULL};
-ActorData D_80800820_chpickups = {442, 971, ASSET_7A4_MODEL_FRIES_2, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800820_chpickups = {MARKER_1BA_FRIES, PROP_3CB_PICKUP_FRIES, ASSET_7A4_MODEL_FRIES_2, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{4224, 8196}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{0, 0}}, func_80800084_chpickups, NULL};
-ActorData D_80800868_chpickups = {344, 1153, ASSET_8CF_MODEL_BEANSTALK_SEED, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800868_chpickups = {MARKER_158_GENERIC, PROP_481_PICKUP_BEANSTALK_SEED, ASSET_8CF_MODEL_BEANSTALK_SEED, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808008B0_chpickups = {344, 1250, ASSET_7BF_MODEL_BIG_TOP_TICKET, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808008B0_chpickups = {MARKER_158_GENERIC, PROP_4E2_PICKUP_BIG_TOP_TICKET, ASSET_7BF_MODEL_BIG_TOP_TICKET, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808008F8_chpickups = {344, 1251, ASSET_7F3_MODEL_CHEATO_PAGE, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808008F8_chpickups = {MARKER_158_GENERIC, PROP_4E3_PICKUP_CHEATO_PAGE, ASSET_7F3_MODEL_CHEATO_PAGE, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_80800940_chpickups = {344, 1252, ASSET_7C0_MODEL_DOUBLOON, 5, NULL, func_80800740_chpickups, func_80105834, _chdoubloon_entrypoint_0,
+ActorData D_80800940_chpickups = {MARKER_158_GENERIC, PROP_4E4_PICKUP_DOUBLOON, ASSET_7C0_MODEL_DOUBLOON, 5, NULL, func_80800740_chpickups, func_80105834, _chdoubloon_entrypoint_0,
     0, 0, 1.0f, 0, 0, {{2, 4}}, NULL, func_80108ED0, 0, 0, func_80800734_chpickups,
     actor_new, {{0, 0}}, func_80800084_chpickups, NULL};
-ActorData D_80800988_chpickups = {103, 1239, ASSET_8FA_MODEL_BOGGY_FISH, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800988_chpickups = {MARKER_067_PICKUP_BOGGY_FISH, PROP_4D7_PICKUP_BOGGY_FISH, ASSET_8FA_MODEL_BOGGY_FISH, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_808009D0_chpickups = {344, 1301, ASSET_975_MODEL_BLUE_EGG, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_808009D0_chpickups = {MARKER_158_GENERIC, PROP_515_PICKUP_BLUE_EGG, ASSET_975_MODEL_BLUE_EGG, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_80800A18_chpickups = {344, 1302, ASSET_974_MODEL_PINK_EGG, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800A18_chpickups = {MARKER_158_GENERIC, PROP_516_PICKUP_PINK_EGG, ASSET_974_MODEL_PINK_EGG, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.6f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-ActorData D_80800A60_chpickups = {344, 1207, ASSET_612_MODEL_EMPTY_HONEYCOMB, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
+ActorData D_80800A60_chpickups = {MARKER_158_GENERIC, PROP_4B7_PICKUP_EMPTY_HONEYCOMB, ASSET_612_MODEL_EMPTY_HONEYCOMB, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
 s16 D_80800AA8_chpickups[8] = {19, 1055, 10, 256, 22, 25000, 0, 0};
@@ -124,7 +124,7 @@ void func_80800110_chpickups(Actor* arg0)
     {
     case 1:
     case 2:
-        if (arg0->unk6C_9 == 0x1D9)
+        if (arg0->unk6C_9 == PROP_1D9_PICKUP_GOLD_RELIC)
         {
             _fxsparkle_entrypoint_1(arg0->position, 5U);
             comusic_playTrack(0xE);
@@ -151,12 +151,12 @@ void func_808001A0_chpickups(Unk80132ED0* arg0, f32* arg1)
     default:
         func_800900D0(temp_s0->unk6C_9);
         break;
-    case 0x4E2:
-    case 0x4B7:
-    case 0x4E3:
-    case 0x4E4:
-    case 0x515:
-    case 0x516:
+    case PROP_4E2_PICKUP_BIG_TOP_TICKET:
+    case PROP_4B7_PICKUP_EMPTY_HONEYCOMB:
+    case PROP_4E3_PICKUP_CHEATO_PAGE:
+    case PROP_4E4_PICKUP_DOUBLOON:
+    case PROP_515_PICKUP_BLUE_EGG:
+    case PROP_516_PICKUP_PINK_EGG:
         break;
     }
     func_80101FDC(temp_s0, 4U);
@@ -200,15 +200,15 @@ void func_80800364_chpickups(Actor* arg0)
     {
         switch (arg0->unk6C_9)
         {
-        case 0x3CA:
-        case 0x3CB:
-        case 0x4B7:
-        case 0x4D7:
-        case 0x4E2:
-        case 0x4E3:
-        case 0x4E4:
+        case PROP_3CA_PICKUP_BURGER:
+        case PROP_3CB_PICKUP_FRIES:
+        case PROP_4B7_PICKUP_EMPTY_HONEYCOMB:
+        case PROP_4D7_PICKUP_BOGGY_FISH:
+        case PROP_4E2_PICKUP_BIG_TOP_TICKET:
+        case PROP_4E3_PICKUP_CHEATO_PAGE:
+        case PROP_4E4_PICKUP_DOUBLOON:
             break;
-        case 0x481:
+        case PROP_481_PICKUP_BEANSTALK_SEED:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800AA8_chpickups);
             break;
         default:
@@ -218,9 +218,9 @@ void func_80800364_chpickups(Actor* arg0)
         arg0->position[1] = var_f12;
         if (arg0->unk70_10 == 4)
         {
-            if ((arg0->unk0->unk24_22 != 0x37) && (arg0->unk0->unk24_22 == 0x67))
+            if ((arg0->unk0->unk24_22 != MARKER_037_UNKNOWN) && (arg0->unk0->unk24_22 == MARKER_067_PICKUP_BOGGY_FISH))
             {
-                event_sendToActorsOfType(0x4A5, EVENT_7D_BOGGY_FISH_LANDED, 0);
+                event_sendToActorsOfType(PROP_4A5_BOGGY, EVENT_7D_BOGGY_FISH_LANDED, 0);
                 actor_mark_delete(arg0);
             }
         }
@@ -285,7 +285,7 @@ void func_80800638_chpickups(Actor* arg0)
             func_80800364_chpickups(arg0);
             break;
         }
-        if (arg0->unk0->unk24_22 == 0x1DD)
+        if (arg0->unk0->unk24_22 == MARKER_1DD_PICKUP_GOLD_RELIC)
         {
             if (flag_getValue(FLAG_05A_MT_GOLD_RELIC_RETURNED) != 0)
             {

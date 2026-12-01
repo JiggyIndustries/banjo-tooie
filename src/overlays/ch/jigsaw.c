@@ -15,11 +15,11 @@ void func_80800070_chjigsaw(Actor* arg0);
 s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2);
 void func_808006CC_chjigsaw(Actor* arg0);
 
-ActorData D_80800770_chjigsaw = {82, 543, ASSET_610_MODEL_JIGGY, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
+ActorData D_80800770_chjigsaw = {MARKER_052_JIGGY, PROP_21F_JIGGY_REAL, ASSET_610_MODEL_JIGGY, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
     0xDAC, 0, 0.9f, 0, 0, {{32, 4}}, func_8080017C_chjigsaw, func_80108ED0, 0, 0,
     func_80800070_chjigsaw, actor_new, {{-30720, 28676}}, func_80800518_chjigsaw,
     NULL};
-ActorData D_808007B8_chjigsaw = {344, 1316, 0, 1, NULL, func_808006CC_chjigsaw, NULL, func_8010A730, 0, 0, 0.9f,
+ActorData D_808007B8_chjigsaw = {MARKER_158_GENERIC, PROP_524_JIGGY_COLLECT_ALL_DIALOG, 0, 1, NULL, func_808006CC_chjigsaw, NULL, func_8010A730, 0, 0, 0.9f,
     0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{0, 0}}, NULL, NULL};
 
 void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)

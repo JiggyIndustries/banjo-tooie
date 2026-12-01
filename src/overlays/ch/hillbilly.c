@@ -68,7 +68,7 @@ ActorAnimation D_80800BA8_chhillbilly[23] = {
     {1.1f, ASSET_21C_ANIM_HILLBILLY_HIDE_IDLE, 1},
 };
 ActorData D_80800C60_chhillbilly = {
-    417, 336, ASSET_78A_MODEL_HILLBILLY_UNKNOWN, 22, D_80800BA8_chhillbilly, func_80800064_chhillbilly, func_80105834,
+    MARKER_1A1_HILLBILLY, PROP_150_HILLBILLY, ASSET_78A_MODEL_HILLBILLY_UNKNOWN, 22, D_80800BA8_chhillbilly, func_80800064_chhillbilly, func_80105834,
     func_80800298_chhillbilly, 0xBB8, 0, 1.0f, 0, 0, {{17157, 865}}, _sucoaster_entrypoint_1,
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chhillbilly, actor_new, {{-31694, 21533}},
     func_80800540_chhillbilly, D_80800B40_chhillbilly

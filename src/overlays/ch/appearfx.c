@@ -9,7 +9,7 @@ void func_8080000C_chappearfx(Actor *arg0);
 s32 func_80800360_chappearfx(Actor* this, s32 msg, s32 arg2);
 
 AppearFxModel D_80800970_chappearfx[4] = {{ASSET_9E3_SPRITE_ORANGE_SPARKLE, 0.3f}, {ASSET_9E1_SPRITE_GREEN_SPARKLE, 0.3f}, {ASSET_9E4_SPRITE_RED_SPARKLE, 0.3f}, {ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, 0.3f}};
-ActorData D_80800990_chappearfx = {160, 985, 0xFFFF, 1, NULL, func_80800014_chappearfx, func_80105834, func_808003A0_chappearfx,
+ActorData D_80800990_chappearfx = {MARKER_0A0_APPEAR_FX, PROP_3D9_APPEAR_FX, 0xFFFF, 1, NULL, func_80800014_chappearfx, func_80105834, func_808003A0_chappearfx,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080031C_chappearfx, NULL, 0, 0, func_8080000C_chappearfx,
     actor_new, {{-32768, 1026}}, func_80800360_chappearfx, NULL};
 s16 D_808009D8_chappearfx[12] = {19, 1152, 24, 13, 230, 281, 2, 27, 0, 0, 0, 0};
@@ -173,7 +173,7 @@ void chappearfx_entrypoint_3(Unk80132ED0* marker, s32 flags, s32 type, s32 arg3)
 
     scale = *(f32*)&arg3;
     actor = actorList_getFromMarker(marker);
-    spawned = func_80108528(0x3D9, actor->position, 0, &actor);
+    spawned = func_80108528(PROP_3D9_APPEAR_FX, actor->position, 0, &actor);
     height = (func_80103EAC(actor) + 20.0f) * scale;
     top = ml_max_f(50.0f, actor->unk8A * actor->scale);
     bottom = ml_min_f(0.0f, actor->unk88 * actor->scale);

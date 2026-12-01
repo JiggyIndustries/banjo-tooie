@@ -17,7 +17,7 @@ typedef struct {
 } TransparentFishArea;
 
 typedef struct {
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ PropId unk0;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ s32 unk8;
 } TransparentFishConfig;
@@ -45,15 +45,15 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2);
 TransparentFishEntry B_808010E0_chtransparentfish[20];
 Unk80107388Entry D_80800F80_chtransparentfish[5] = {{1, 0}, {2, 0}, {2, 0}, {0, 0}, {3, 0}};
 ActorAnimation D_80800F94_chtransparentfish[4] = {{0.0f, 0, 0}, {2.5f, ASSET_158_ANIM_SEEMEE_SWIM, 1}, {2.5f, ASSET_158_ANIM_SEEMEE_SWIM, 1}, {2.5f, ASSET_158_ANIM_SEEMEE_SWIM, 1}};
-TransparentFishConfig D_80800FB4_chtransparentfish[13] = {{0, 0, 100}, {543, -30, 100}, {310, -50, 100}, {456, -50, 100}, {457, -50, 100},
-    {458, -50, 100}, {459, -50, 100}, {460, -70, 90}, {462, -70, 100}, {463, -70,
-    100}, {471, -50, 100}, {472, -70, 70}, {544, -50, 90}};
+TransparentFishConfig D_80800FB4_chtransparentfish[13] = {{0, 0, 100}, {PROP_21F_JIGGY_REAL, -30, 100}, {PROP_136_CHEATO_PAGE_REAL, -50, 100}, {PROP_1C8_NEST_NORMAL_EGGS, -50, 100}, {PROP_1C9_NEST_FIRE_EGGS, -50, 100},
+    {PROP_1CA_NEST_ICE_EGGS, -50, 100}, {PROP_1CB_NEST_GRENADE_EGGS, -50, 100}, {PROP_1CC_NEST_CLOCKWORK_EGGS, -70, 90}, {PROP_1CE_NEST_RED_FEATHERS, -70, 100}, {PROP_1CF_NEST_GOLD_FEATHERS, -70,
+    100}, {PROP_1D7_NOTE, -50, 100}, {PROP_1D8_TREBLE_CLEF, -70, 70}, {PROP_220_EMPTY_HONEYCOMB_REAL, -50, 90}};
 s16 D_80801050_chtransparentfish[36] = {
     29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 27, 150, 150, 7, 1, 14, 10, 10, 21, 0, 204, 43, 768, 768, 32, -1, -257, 34,
     12, 23, 12, 23, 47, 64, 64, 0, 0, 25, 0, 51, 0, 0
 };
 ActorData D_80801098_chtransparentfish = {
-    301, 661, ASSET_6D9_MODEL_SEEMEE, 1, D_80800F94_chtransparentfish, func_80800348_chtransparentfish,
+    MARKER_12D_TRANSPARENT_FISH, PROP_295_TRANSPARENT_FISH, ASSET_6D9_MODEL_SEEMEE, 1, D_80800F94_chtransparentfish, func_80800348_chtransparentfish,
     func_80105834, func_80800690_chtransparentfish, 0x1388, 0, 0.0f, 0, 0, {{34, 291}},
     func_80800B30_chtransparentfish, func_80108ED0, 8, 0, func_808002B8_chtransparentfish,
     actor_new, {{-32704, 20495}}, func_8080078C_chtransparentfish, D_80800F80_chtransparentfish
@@ -187,19 +187,19 @@ s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
             marker = arg0->unk0;
-            if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x21F) {
+            if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == PROP_21F_JIGGY_REAL) {
                 if (!collectable_isCollected(JIGGY_26_JRL_SEEMEE, TYPE_1_JIGGY)) {
                     item = actorList_getFromMarker(func_800D10D4(JIGGY_26_JRL_SEEMEE, TYPE_1_JIGGY, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }
-            } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x136) {
+            } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == PROP_136_CHEATO_PAGE_REAL) {
                 if (!collectable_isCollected(CHEATO_PAGE_B_JRL_SEEMEE, TYPE_4_CHEATO)) {
                     item = actorList_getFromMarker(func_800D10D4(CHEATO_PAGE_B_JRL_SEEMEE, TYPE_4_CHEATO, arg0->position, 3, arg0->unk0));
                 } else {
                     return FALSE;
                 }
-            } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == 0x220) {
+            } else if (TRANSPARENTFISH_CONFIG(arg0->unk6C_0, unk0) == PROP_220_EMPTY_HONEYCOMB_REAL) {
                 if (!collectable_isCollected(EMPTY_HONEYCOMB_A_JRL_SEEMEE, TYPE_2_EMPTY_HONEYCOMB)) {
                     item = actorList_getFromMarker(func_800D10D4(EMPTY_HONEYCOMB_A_JRL_SEEMEE, TYPE_2_EMPTY_HONEYCOMB, arg0->position, 3, arg0->unk0));
                 } else {
@@ -279,7 +279,7 @@ void func_80800B60_chtransparentfish(void)
         B_808010E0_chtransparentfish[count].unk4 = -1;
         B_808010E0_chtransparentfish[count].unk8 = -1;
     }
-    count = _gccubesearch_entrypoint_9(0x295, props, 20);
+    count = _gccubesearch_entrypoint_9(PROP_295_TRANSPARENT_FISH, props, 20);
     for (i = 0; i < count; i++) {
         B_808010E0_chtransparentfish[i].unk0 = props[i]->unk10_21;
         B_808010E0_chtransparentfish[i].unk4 = _gspropctrl_entrypoint_8(props[i]) - 50;

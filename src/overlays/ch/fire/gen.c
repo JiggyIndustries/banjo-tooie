@@ -72,22 +72,22 @@ void func_80801300_chfiregen(Actor *actor);
 s16 D_80801570_chfiregen[8] = {19, 1205, 13, 230, 281, 24, 0, 0};
 s16 D_80801580_chfiregen[10] = {0x206, 0x13, 0x4B4, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
 ActorAnimation D_80801594_chfiregen[4] = {{0.0f, 0, 0}, {10000000.0f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}, {0.4f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}, {0.6f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}};
-ActorData D_808015B4_chfiregen = {580, 426, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_808015B4_chfiregen = {MARKER_244_GGM_GENERATOR_CAVERN_TORCH, PROP_1AA_GGM_GENERATOR_CAVERN_TORCH_1, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_808015FC_chfiregen = {580, 428, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_808015FC_chfiregen = {MARKER_244_GGM_GENERATOR_CAVERN_TORCH, PROP_1AC_GGM_GENERATOR_CAVERN_TORCH_2, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_80801644_chfiregen = {580, 430, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_80801644_chfiregen = {MARKER_244_GGM_GENERATOR_CAVERN_TORCH, PROP_1AE_GGM_GENERATOR_CAVERN_TORCH_3, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_8080168C_chfiregen = {580, 432, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_8080168C_chfiregen = {MARKER_244_GGM_GENERATOR_CAVERN_TORCH, PROP_1B0_GGM_GENERATOR_CAVERN_TORCH_4, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_808016D4_chfiregen = {580, 434, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_808016D4_chfiregen = {MARKER_244_GGM_GENERATOR_CAVERN_TORCH, PROP_1B2_GGM_GENERATOR_CAVERN_TORCH_5, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
-ActorData D_8080171C_chfiregen = {580, 436, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+ActorData D_8080171C_chfiregen = {MARKER_244_GGM_GENERATOR_CAVERN_TORCH, PROP_1B4_GGM_GENERATOR_CAVERN_TORCH_6, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
     actor_new, {{0, 0}}, func_80800000_chfiregen, NULL};
 s32 D_80801764_chfiregen[2][3] = {{255, 255, 255}, {100, 40, 0}};
@@ -96,40 +96,40 @@ s16 D_80801784_chfiregen[28] = {
     25, 1, 6, 8962, 44, 0, 96, 0, 0, 216, 0, 34, 266, 491, 512, 921, 42, 0, 2, 1024, 1792, 21, 76,
     179, 22, 4, 0, 0
 };
-ActorData D_808017BC_chfiregen = {581, 427, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_808017BC_chfiregen = {MARKER_245_GGM_GENERATOR_CAVERN_TORCH_LIGHT, PROP_1AB_GGM_GENERATOR_CAVERN_TORCH_1_LIGHT, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80801804_chfiregen = {581, 429, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_80801804_chfiregen = {MARKER_245_GGM_GENERATOR_CAVERN_TORCH_LIGHT, PROP_1AD_GGM_GENERATOR_CAVERN_TORCH_2_LIGHT, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_8080184C_chfiregen = {581, 431, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_8080184C_chfiregen = {MARKER_245_GGM_GENERATOR_CAVERN_TORCH_LIGHT, PROP_1AF_GGM_GENERATOR_CAVERN_TORCH_3_LIGHT, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80801894_chfiregen = {581, 433, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_80801894_chfiregen = {MARKER_245_GGM_GENERATOR_CAVERN_TORCH_LIGHT, PROP_1B1_GGM_GENERATOR_CAVERN_TORCH_4_LIGHT, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_808018DC_chfiregen = {581, 435, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_808018DC_chfiregen = {MARKER_245_GGM_GENERATOR_CAVERN_TORCH_LIGHT, PROP_1B3_GGM_GENERATOR_CAVERN_TORCH_5_LIGHT, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80801924_chfiregen = {581, 437, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_80801924_chfiregen = {MARKER_245_GGM_GENERATOR_CAVERN_TORCH_LIGHT, PROP_1B5_GGM_GENERATOR_CAVERN_TORCH_6_LIGHT, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_8080196C_chfiregen = {519, 679, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_8080196C_chfiregen = {MARKER_207_GGM_GENERATOR_CAVERN_TORCH_GLOW, PROP_2A7_GGM_GENERATOR_CAVERN_TORCH_1_GLOW, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_808019B4_chfiregen = {519, 680, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_808019B4_chfiregen = {MARKER_207_GGM_GENERATOR_CAVERN_TORCH_GLOW, PROP_2A8_GGM_GENERATOR_CAVERN_TORCH_2_GLOW, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_808019FC_chfiregen = {519, 681, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_808019FC_chfiregen = {MARKER_207_GGM_GENERATOR_CAVERN_TORCH_GLOW, PROP_2A9_GGM_GENERATOR_CAVERN_TORCH_3_GLOW, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80801A44_chfiregen = {519, 682, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_80801A44_chfiregen = {MARKER_207_GGM_GENERATOR_CAVERN_TORCH_GLOW, PROP_2AA_GGM_GENERATOR_CAVERN_TORCH_4_GLOW, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80801A8C_chfiregen = {519, 683, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_80801A8C_chfiregen = {MARKER_207_GGM_GENERATOR_CAVERN_TORCH_GLOW, PROP_2AB_GGM_GENERATOR_CAVERN_TORCH_5_GLOW, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
-ActorData D_80801AD4_chfiregen = {519, 684, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+ActorData D_80801AD4_chfiregen = {MARKER_207_GGM_GENERATOR_CAVERN_TORCH_GLOW, PROP_2AC_GGM_GENERATOR_CAVERN_TORCH_6_GLOW, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -377,17 +377,17 @@ void func_808000EC_chfiregen(Actor *actor)
 s32 func_80800824_chfiregen(Actor *actor)
 {
     switch (actor->unk6C_9) {
-        case 0x1AA:
+        case PROP_1AA_GGM_GENERATOR_CAVERN_TORCH_1:
             return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_0_TORCH_1_LIT;
-        case 0x1AC:
+        case PROP_1AC_GGM_GENERATOR_CAVERN_TORCH_2:
             return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_1_TORCH_2_LIT;
-        case 0x1AE:
+        case PROP_1AE_GGM_GENERATOR_CAVERN_TORCH_3:
             return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_2_TORCH_3_LIT;
-        case 0x1B0:
+        case PROP_1B0_GGM_GENERATOR_CAVERN_TORCH_4:
             return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_3_TORCH_4_LIT;
-        case 0x1B2:
+        case PROP_1B2_GGM_GENERATOR_CAVERN_TORCH_5:
             return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_4_TORCH_5_LIT;
-        case 0x1B4:
+        case PROP_1B4_GGM_GENERATOR_CAVERN_TORCH_6:
             return GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_5_TORCH_6_LIT;
     }
     return 0;
@@ -397,15 +397,15 @@ s32 func_80800824_chfiregen(Actor *actor)
 s32 func_80800890_chfiregen(Actor *actor)
 {
     switch (actor->unk6C_9) {
-        case 0x1AA:
+        case PROP_1AA_GGM_GENERATOR_CAVERN_TORCH_1:
             return 0;
-        case 0x1AC:
+        case PROP_1AC_GGM_GENERATOR_CAVERN_TORCH_2:
             return 5;
-        case 0x1AE:
+        case PROP_1AE_GGM_GENERATOR_CAVERN_TORCH_3:
             return 8;
-        case 0x1B0:
+        case PROP_1B0_GGM_GENERATOR_CAVERN_TORCH_4:
             return 11;
-        case 0x1B2:
+        case PROP_1B2_GGM_GENERATOR_CAVERN_TORCH_5:
             return 15;
         default:
             return -1;
@@ -430,7 +430,7 @@ void func_808008F4_chfiregen(Actor *actor, s32 state)
 // Hit: lights the torch if the attacker is class 0x26D; burn time is (id - 50) s, 1.5x when relit quickly.
 void func_80800978_chfiregen(Actor *actor, Unk80132ED0 *attacker)
 {
-    if (attacker->unk24_22 == 0x26D) {
+    if (attacker->unk24_22 == MARKER_26D_FIRE_EGG) {
         if ((s32) FIREGEN_DATA(actor)->unk14 == 0) {
             actor->unk6C_0 = 0;
         }
@@ -567,22 +567,22 @@ void func_80800EB8_chfiregen(Actor *actor)
     FIREGEN3_DATA(actor)->unkC = rand_fBounded(0.0f, 0.15f);
     actor->unk50 = -1.0f;
     switch (actor->unk6C_9) {
-        case 0x1AB:
+        case PROP_1AB_GGM_GENERATOR_CAVERN_TORCH_1_LIGHT:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_0_TORCH_1_LIT;
             break;
-        case 0x1AD:
+        case PROP_1AD_GGM_GENERATOR_CAVERN_TORCH_2_LIGHT:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_1_TORCH_2_LIT;
             break;
-        case 0x1AF:
+        case PROP_1AF_GGM_GENERATOR_CAVERN_TORCH_3_LIGHT:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_2_TORCH_3_LIT;
             break;
-        case 0x1B1:
+        case PROP_1B1_GGM_GENERATOR_CAVERN_TORCH_4_LIGHT:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_3_TORCH_4_LIT;
             break;
-        case 0x1B3:
+        case PROP_1B3_GGM_GENERATOR_CAVERN_TORCH_5_LIGHT:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_4_TORCH_5_LIT;
             break;
-        case 0x1B5:
+        case PROP_1B5_GGM_GENERATOR_CAVERN_TORCH_6_LIGHT:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_5_TORCH_6_LIT;
             break;
     }
@@ -626,10 +626,10 @@ unkStruct800ECD60 *func_8080105C_chfiregen(Actor *actor)
     s32 group_id;
 
     switch (actor->unk6C_9) {
-        case 0x2AA:
+        case PROP_2AA_GGM_GENERATOR_CAVERN_TORCH_4_GLOW:
             group_id = 0x1AD;
             break;
-        case 0x2AB:
+        case PROP_2AB_GGM_GENERATOR_CAVERN_TORCH_5_GLOW:
             group_id = 0x1AE;
     }
     return _idworld_entrypoint_3(group_id);
@@ -641,10 +641,10 @@ unkStruct800ECD60 *func_808010B4_chfiregen(Actor *actor)
     s32 group_id;
 
     switch (actor->unk6C_9) {
-        case 0x2AA:
+        case PROP_2AA_GGM_GENERATOR_CAVERN_TORCH_4_GLOW:
             group_id = 0x1B0;
             break;
-        case 0x2AB:
+        case PROP_2AB_GGM_GENERATOR_CAVERN_TORCH_5_GLOW:
             group_id = 0x1B1;
     }
     return _idworld_entrypoint_3(group_id);
@@ -716,22 +716,22 @@ void func_80801300_chfiregen(Actor *actor)
     glow[3] = FIREGEN2_DATA(actor)->unk18;
     FIREGEN2_DATA(actor)->unkC = rand_fBounded(0.0f, 0.15f);
     switch (actor->unk6C_9) {
-        case 0x2A7:
+        case PROP_2A7_GGM_GENERATOR_CAVERN_TORCH_1_GLOW:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_0_TORCH_1_LIT;
             break;
-        case 0x2A8:
+        case PROP_2A8_GGM_GENERATOR_CAVERN_TORCH_2_GLOW:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_1_TORCH_2_LIT;
             break;
-        case 0x2A9:
+        case PROP_2A9_GGM_GENERATOR_CAVERN_TORCH_3_GLOW:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_2_TORCH_3_LIT;
             break;
-        case 0x2AA:
+        case PROP_2AA_GGM_GENERATOR_CAVERN_TORCH_4_GLOW:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_3_TORCH_4_LIT;
             break;
-        case 0x2AB:
+        case PROP_2AB_GGM_GENERATOR_CAVERN_TORCH_5_GLOW:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_4_TORCH_5_LIT;
             break;
-        case 0x2AC:
+        case PROP_2AC_GGM_GENERATOR_CAVERN_TORCH_6_GLOW:
             actor->unk6C_0 = GGM_GENERATOR_CAVERN_SPECIFIC_FLAG_5_TORCH_6_LIT;
             break;
     }

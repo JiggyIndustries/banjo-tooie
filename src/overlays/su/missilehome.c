@@ -18,7 +18,7 @@ void sumissilehome_entrypoint_0(Actor* arg0, MissileHome* arg1)
     _subaddielink_entrypoint_0(&arg1->unkC);
 }
 
-void sumissilehome_entrypoint_1(Actor* arg0, MissileHome* arg1, s32 arg2)
+void sumissilehome_entrypoint_1(Actor* arg0, MissileHome* arg1, MarkerId arg2)
 {
     arg1->unk8 = TRUE;
     arg1->unk2 = arg2;

@@ -13,10 +13,10 @@ s32 func_808000E0_chmermaidstatue(Actor* arg0, s32 msg, s32 arg2);
 void func_808002C8_chmermaidstatue(Actor* arg0);
 
 s16 D_80800330_chmermaidstatue[3][6] = {{0, 3, 0, 0, 1, 2}, {1, 0, 2, 0, 3, 3}, {2, 1, 3, 0, 2, 1}};
-ActorData D_80800354_chmermaidstatue = {804, 960, ASSET_6E9_MODEL_JRL_MERMAID_STATUE, 1, NULL, func_80800094_chmermaidstatue, func_80105834, func_8080009C_chmermaidstatue,
+ActorData D_80800354_chmermaidstatue = {MARKER_324_JRL_MERMAID_STATUE, PROP_3C0_JRL_MERMAID_STATUE, ASSET_6E9_MODEL_JRL_MERMAID_STATUE, 1, NULL, func_80800094_chmermaidstatue, func_80105834, func_8080009C_chmermaidstatue,
     0x5DC, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800018_chmermaidstatue,
     actor_new, {{-32768, 9296}}, func_808000E0_chmermaidstatue, NULL};
-ActorData D_8080039C_chmermaidstatue = {172, 961, ASSET_6FF_MODEL_JRL_MERMAID_PUZZLE_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
+ActorData D_8080039C_chmermaidstatue = {MARKER_0AC_DOOR, PROP_3C1_JRL_MERMAID_PUZZLE_DOOR, ASSET_6FF_MODEL_JRL_MERMAID_PUZZLE_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808002C8_chmermaidstatue,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
 
@@ -101,7 +101,7 @@ void func_808001B0_chmermaidstatue(Actor* arg0)
                 if (!flag_getValue(FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE)) {
                     func_800FC660(0x10);
                     _capod_entrypoint_13(arg0->unk0, NULL, 0x1E, 0x10);
-                    event_sendToActorsOfType(0x3C1, EVENT_07_ACTIVATE, 0);
+                    event_sendToActorsOfType(PROP_3C1_JRL_MERMAID_PUZZLE_DOOR, EVENT_07_ACTIVATE, 0);
                     flag_setValueTrue(FLAG_18D_JRL_MERMAID_PUZZLE_COMPLETE);
                 }
             } else {

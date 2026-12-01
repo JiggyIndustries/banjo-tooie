@@ -13,7 +13,7 @@ void func_80800000_chsmalltrexdoor(Actor* arg0);
 s32 func_80800244_chsmalltrexdoor(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808002E0_chsmalltrexdoor = {
-    172, 655, ASSET_888_MODEL_TDL_SMALL_T_REX_DOOR, 1, NULL, func_80800150_chsmalltrexdoor, func_80105834, actor_draw, 0x1388,
+    MARKER_0AC_DOOR, PROP_28F_SMALL_T_REX_DOOR, ASSET_888_MODEL_TDL_SMALL_T_REX_DOOR, 1, NULL, func_80800150_chsmalltrexdoor, func_80105834, actor_draw, 0x1388,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chsmalltrexdoor, actor_new,
     {{-0x8000, 25602}}, func_80800244_chsmalltrexdoor, NULL
 };

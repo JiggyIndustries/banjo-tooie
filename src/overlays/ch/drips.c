@@ -15,7 +15,7 @@ void func_80800260_chdrips(Actor* arg0);
 void func_808005CC_chdrips(Actor* arg0);
 void func_80800394_chdrips(Actor* arg0);
 
-ActorData D_80800610_chdrips = {744, 881, 0, 1, NULL, func_80800260_chdrips, func_80105834, func_8010A730, 0, 0,
+ActorData D_80800610_chdrips = {MARKER_2E8_DRIPS, PROP_371_DRIPS, 0, 1, NULL, func_80800260_chdrips, func_80105834, func_8010A730, 0, 0,
     0.0f, 0, 0, {{8, 5}}, func_808005CC_chdrips, NULL, 0, 0, func_80800394_chdrips,
     actor_new, {{-32768, 514}}, NULL, NULL};
 s16 D_80800658_chdrips[32] = {

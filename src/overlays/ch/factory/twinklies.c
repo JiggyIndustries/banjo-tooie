@@ -121,26 +121,26 @@ ActorAnimation D_808021E8_chfactorytwinklies[6] = {
     {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0},
     {0.54f, ASSET_360_ANIM_TWINKLY_IDLE, 0},
 };
-ActorData D_80802218_chfactorytwinklies = {344, 1090, 0, 1, NULL, func_808001A0_chfactorytwinklies, func_80105834, actor_draw,
+ActorData D_80802218_chfactorytwinklies = {MARKER_158_GENERIC, PROP_442_TWINKLIES_PACKING_CONTROLLER, 0, 1, NULL, func_808001A0_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080064C_chfactorytwinklies, NULL, 0xC4, 0,
     func_80800048_chfactorytwinklies, actor_new, {{-32768, 1538}}, func_8080040C_chfactorytwinklies,
     NULL};
-ActorData D_80802260_chfactorytwinklies = {344, 1101, 0, 1, NULL, func_80800E9C_chfactorytwinklies, func_80105834, actor_draw,
+ActorData D_80802260_chfactorytwinklies = {MARKER_158_GENERIC, PROP_44D_TWINKLIES_PACKING_MP_CONTROLLER, 0, 1, NULL, func_80800E9C_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080064C_chfactorytwinklies, NULL, 0xC4, 0,
     func_80800DE0_chfactorytwinklies, actor_new, {{-32768, 1538}}, func_8080105C_chfactorytwinklies,
     NULL};
-ActorData D_808022A8_chfactorytwinklies = {344, 1094, 0, 1, NULL, func_808014B0_chfactorytwinklies, func_80105834, actor_draw,
+ActorData D_808022A8_chfactorytwinklies = {MARKER_158_GENERIC, PROP_446_TWINKLIES_PACKING_BOX, 0, 1, NULL, func_808014B0_chfactorytwinklies, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080145C_chfactorytwinklies,
     actor_new, {{-32768, 1026}}, func_80801608_chfactorytwinklies, NULL};
-ActorData D_808022F0_chfactorytwinklies = {427, 1091, ASSET_7C5_MODEL_TWINKLY_BLUE, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+ActorData D_808022F0_chfactorytwinklies = {MARKER_1AB_TWINKLY, PROP_443_TWINKLY_BLUE, ASSET_7C5_MODEL_TWINKLY_BLUE, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
     func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
-ActorData D_80802338_chfactorytwinklies = {427, 1092, ASSET_7C6_MODEL_TWINKLY_GREEN, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+ActorData D_80802338_chfactorytwinklies = {MARKER_1AB_TWINKLY, PROP_444_TWINKLY_GREEN, ASSET_7C6_MODEL_TWINKLY_GREEN, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
     func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
-ActorData D_80802380_chfactorytwinklies = {427, 1093, ASSET_7C7_MODEL_TWINKLY_RED, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+ActorData D_80802380_chfactorytwinklies = {MARKER_1AB_TWINKLY, PROP_445_TWINKLY_RED, ASSET_7C7_MODEL_TWINKLY_RED, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
     func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
@@ -294,7 +294,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             }
             return 3;
         case EVENT_49_MAP_LOADED:
-            if (_susubgame_entrypoint_10(actor, 1, 800, FLAG_1C8_DIALOG_GI_TWINKLIES_PACKING_INSTRUCTIONS)) {
+            if (_susubgame_entrypoint_10(actor, 1, PROP_320_POINT_B_UNKNOWN, FLAG_1C8_DIALOG_GI_TWINKLIES_PACKING_INSTRUCTIONS)) {
                 _susubgame_entrypoint_6(actor, &state->unkAC, 0, 0x20, 0);
                 _chintrotext_entrypoint_2(1);
                 return 1;
@@ -385,7 +385,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
                 _gcgoto_entrypoint_1(0x10A, 1);
                 return;
             }
-            found = _subaddiefind_entrypoint_2(0x21A, 0);
+            found = _subaddiefind_entrypoint_2(PROP_21A_TURBO_TRAINERS, 0);
             if (found != 0) {
                 _subaddiefade_entrypoint_3(found);
                 actor_disableCollision(found);
@@ -550,9 +550,9 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
                 func_808011B0_chfactorytwinklies(actor);
                 break;
             }
-            alive_444 = _subaddiefind_entrypoint_9(0x444);
-            phase = _subaddiefind_entrypoint_9(0x443);
-            if (_subaddiefind_entrypoint_9(0x445) + phase + alive_444 < 4) {
+            alive_444 = _subaddiefind_entrypoint_9(PROP_444_TWINKLY_GREEN);
+            phase = _subaddiefind_entrypoint_9(PROP_443_TWINKLY_BLUE);
+            if (_subaddiefind_entrypoint_9(PROP_445_TWINKLY_RED) + phase + alive_444 < 4) {
                 delay = rand_fBounded(1.0f, 1.199997f);
                 if (timer_reachedZeroRepeating(&actor->unk58, delay / _gcstatusDll_entrypoint_11())) {
                     roll = rand_f();
@@ -743,9 +743,9 @@ s32 func_80801608_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             break;
         case EVENT_95_ACTOR_SPAWNED:
             if (map_getCurrent() == MAP_17D_MP_PACKING_GAME)
-                owner = _subaddiefind_entrypoint_2(0x44D, 0);
+                owner = _subaddiefind_entrypoint_2(PROP_44D_TWINKLIES_PACKING_MP_CONTROLLER, 0);
             else
-                owner = _subaddiefind_entrypoint_2(0x442, 0);
+                owner = _subaddiefind_entrypoint_2(PROP_442_TWINKLIES_PACKING_CONTROLLER, 0);
             actor->unk3C = owner->unk0;
             break;
         default:

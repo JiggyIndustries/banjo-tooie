@@ -48,7 +48,7 @@ s16 D_80801E60_chheggy[22] = {
     29, ASSET_8A2_MODEL_PARTICLE_UNKNOWN, 22, 5124, 43, 384, 512, 34, 512, 384, 256, 256, 21, 25, 230, 39, 100, 100, 200, 200, 0, 0
 };
 f32 D_80801E8C_chheggy[4] = {250.0f, 120.0f, 120.0f, 100.0f};
-ActorData D_80801E9C_chheggy = {344, 1300, ASSET_914_MODEL_HEGGY, 1, D_80801D60_chheggy, func_808009DC_chheggy, func_808009DC_chheggy,
+ActorData D_80801E9C_chheggy = {MARKER_158_GENERIC, PROP_514_HEGGY, ASSET_914_MODEL_HEGGY, 1, D_80801D60_chheggy, func_808009DC_chheggy, func_808009DC_chheggy,
     actor_draw, 0, 0, 2.0f, 0, 0, {{132, 256}}, NULL, func_80108ED0, 0x7C, 0,
     func_808008C4_chheggy, actor_new, {{-32768, 1042}}, func_80801570_chheggy,
     NULL};
@@ -60,7 +60,7 @@ s16 D_80801F1C_chheggy[30] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1024, 1280, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -8537, 29120, 13, 100, 49, -50, -25, 0
 };
-ActorData D_80801F58_chheggy = {274, 1322, ASSET_999_MODEL_IOH_HEGGY_SPLIT_UP_COVER, 1, NULL, func_808019CC_chheggy, func_80105834, actor_drawWithPreDrawEvent,
+ActorData D_80801F58_chheggy = {MARKER_112_HEGGY_SPLIT_UP_COVER, PROP_52A_HEGGY_SPLIT_UP_COVER, ASSET_999_MODEL_IOH_HEGGY_SPLIT_UP_COVER, 1, NULL, func_808019CC_chheggy, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, FLAG_581_IOH_HEGGY_SPLIT_UP_COVER_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32760, 3072}}, func_80801A00_chheggy, NULL};
 
@@ -251,7 +251,7 @@ void func_808008C4_chheggy(Actor* arg0)
     f32 sp3C[3];
 
     temp_s5 = actor_getAdditionalMem(arg0, 0);
-    numFound = _gccubesearch_entrypoint_9(0x299, banjoPathProps, 6);
+    numFound = _gccubesearch_entrypoint_9(PROP_299_POINT_D_UNKNOWN, banjoPathProps, 6);
     for (var_s0 = 0; var_s0 < numFound; var_s0++)
     {
         _gspropctrl_entrypoint_11(
@@ -259,7 +259,7 @@ void func_808008C4_chheggy(Actor* arg0)
             temp_s5->unk0[_gspropctrl_entrypoint_8(banjoPathProps[var_s0])-50].f
         );
     }
-    numFound = _gccubesearch_entrypoint_9(0x511, banjoPathProps, 5);
+    numFound = _gccubesearch_entrypoint_9(PROP_511_POINT_E_UNKNOWN, banjoPathProps, 5);
     for (var_s0 = 0; var_s0 < numFound; var_s0++)
     {
         temp_s1_2 = _gspropctrl_entrypoint_8(banjoPathProps[var_s0]) - 0x32;
@@ -475,11 +475,11 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
     case 6:
         if (flag_getValue(FLAG_3E3_SNS_BLUE_EGG_ACQUIRED) != 0)
         {
-            arg0->actorData[7] = 0x515;
+            arg0->actorData[7] = PROP_515_PICKUP_BLUE_EGG;
         }
         else
         {
-            arg0->actorData[7] = 0x516;
+            arg0->actorData[7] = PROP_516_PICKUP_PINK_EGG;
         }
         func_80800000_chheggy(arg0, sp34, arg0->actorData[7] == 0x515 ? 1 : 2);
         func_80800750_chheggy(arg0, arg0->unk0, flag_getValue(FLAG_3E3_SNS_BLUE_EGG_ACQUIRED) != 0 ? 3 : 1, 0x40);
@@ -689,7 +689,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         break;
     case EVENT_3D_SPAWN_QUEUE_CALL:
         temp_v1 = actor_getAdditionalMem(arg0, 0U);
-        temp_v0_2 = func_80108528(0x517, temp_v1->unk0[arg0->actorData[7] == 0x515 ? 3 : 4].f, 0, &arg0);
+        temp_v0_2 = func_80108528(PROP_517_SECRET_EGGS, temp_v1->unk0[arg0->actorData[7] == 0x515 ? 3 : 4].f, 0, &arg0);
         arg0->unk3C = temp_v0_2->unk0;
         temp_v0_2->unk64_16 = 0;
         if (arg0->actorData[7] == 0x515)

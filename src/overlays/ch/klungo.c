@@ -248,7 +248,7 @@ ActorAnimation D_80803A4C_chklungo[36] = {
     {7.67f, ASSET_25C_ANIM_KLUNGO_IDLE, 1},
     {0.7f, ASSET_264_ANIM_KLUNGO_WALK, 1},
 };
-ActorData D_80803B6C_chklungo = {179, 1054, 0xFFFF, 1, D_80803A4C_chklungo, func_808002D0_chklungo, func_8080101C_chklungo,
+ActorData D_80803B6C_chklungo = {MARKER_0B3_KLUNGO, PROP_41E_KLUNGO, 0xFFFF, 1, D_80803A4C_chklungo, func_808002D0_chklungo, func_8080101C_chklungo,
     func_808011B4_chklungo, 0, 0, 2.0f, 0, 0, {{4, 1377}}, func_8080162C_chklungo,
     func_80108ED0, 0xA0, 0, func_8080000C_chklungo, actor_new, {{-32736, 5124}},
     func_80801220_chklungo, NULL};
@@ -318,9 +318,9 @@ void func_8080000C_chklungo(Actor *actor)
     }
     if (actor->unk78_5) {
         actor->unk70_24 = 1;
-        state->unk2C = _glsplinefind_entrypoint_0(0x3A1, state->unk30);
-        _subaddiemarker_entrypoint_0(actor, 0x3A1, &state->unk4C, 1);
-        _subaddiemarker_entrypoint_0(actor, 0x154, (&state->unk64), 1);
+        state->unk2C = _glsplinefind_entrypoint_0(PROP_3A1_LEAVE_PATH_START, state->unk30);
+        _subaddiemarker_entrypoint_0(actor, PROP_3A1_LEAVE_PATH_START, &state->unk4C, 1);
+        _subaddiemarker_entrypoint_0(actor, PROP_154_POINT_A_UNKNOWN, (&state->unk64), 1);
         if (flag_getValue(D_808038A0_chklungo[state->unk8].unk2) !=
             0) {
             player = character_getActiveIndex();
@@ -659,7 +659,7 @@ void func_808002D0_chklungo(Actor *actor)
                                   actor->rotation[1] + angle, 150.0f);
                 }
 
-                event_sendToActorsOfType(0x41E, EVENT_0A_TRIGGER, 0);
+                event_sendToActorsOfType(PROP_41E_KLUNGO, EVENT_0A_TRIGGER, 0);
                 func_80801964_chklungo(actor, 0x17);
             }
             break;
@@ -669,7 +669,7 @@ void func_808002D0_chklungo(Actor *actor)
             func_80803208_chklungo(actor);
 
             if (state->unkC == 0.0f && state->unk1A == 0) {
-                event_sendToActorsOfType(0x41E, EVENT_2C_REMOVE, 0);
+                event_sendToActorsOfType(PROP_41E_KLUNGO, EVENT_2C_REMOVE, 0);
             }
 
             unk_0 = func_808031E4_chklungo(actor);
@@ -697,7 +697,7 @@ void func_808002D0_chklungo(Actor *actor)
             func_80801888_chklungo(actor);
             func_808026CC_chklungo(actor);
 
-            if (_subaddiefind_entrypoint_9(0x41E) == 1) {
+            if (_subaddiefind_entrypoint_9(PROP_41E_KLUNGO) == 1) {
                 func_80109FE8(actor, 1);
                 func_80801964_chklungo(actor, 0x1C);
             }
@@ -730,7 +730,7 @@ void func_808002D0_chklungo(Actor *actor)
                                                    func_808034CC_chklungo(actor) ? 0x14 : 0x13);
                     }
 
-                    event_sendToActorsOfType(0x421, EVENT_2C_REMOVE, 0);
+                    event_sendToActorsOfType(PROP_421_KLUNGO_FORCE_FIELD, EVENT_2C_REMOVE, 0);
                     state->unk44 = 0;
                 }
 
@@ -1012,10 +1012,10 @@ void func_80801680_chklungo(Actor *actor, s32 unk_1)
             if (state->unk1A == 0) {
                 func_80801964_chklungo(actor, 24);
                 comusic_playTrack(14);
-                event_sendToActorsOfType(0x41E, EVENT_2C_REMOVE, 1);
+                event_sendToActorsOfType(PROP_41E_KLUNGO, EVENT_2C_REMOVE, 1);
             } else {
                 comusic_playTrack(15);
-                event_sendToActorsOfType(0x41E, EVENT_2C_REMOVE, 0);
+                event_sendToActorsOfType(PROP_41E_KLUNGO, EVENT_2C_REMOVE, 0);
             }
     }
 }
@@ -1153,7 +1153,7 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
                 func_808025CC_chklungo(actor, 2);
             }
 
-            event_sendToActorsOfType(0x41F, EVENT_08_DEACTIVATE, 0);
+            event_sendToActorsOfType(PROP_41F_KLUNGO_FIGHT_DOOR_1, EVENT_08_DEACTIVATE, 0);
             break;
 
         case 7:
@@ -1349,15 +1349,15 @@ void func_80801964_chklungo(Actor *actor, s32 new_state)
             func_808025CC_chklungo(actor, 5);
             actor_disableCollision(actor);
 
-            event_sendToActorsOfType(0x423, EVENT_4F_FINISHED, 0);
+            event_sendToActorsOfType(PROP_423_KLUNGO_PHIAL_TRAIL, EVENT_4F_FINISHED, 0);
 
             flag_setValueTrue(data->unk8 + FLAG_318_KLUNGO_1_DEFEATED);
             break;
 
         case 30:
             func_808025CC_chklungo(actor, 6);
-            event_sendToActorsOfType(0x41F, EVENT_07_ACTIVATE, 0);
-            event_sendToActorsOfType(0x420, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_41F_KLUNGO_FIGHT_DOOR_1, EVENT_07_ACTIVATE, 0);
+            event_sendToActorsOfType(PROP_420_KLUNGO_FIGHT_DOOR_2, EVENT_07_ACTIVATE, 0);
             break;
 
         case 31:
@@ -1668,7 +1668,7 @@ void func_80802B84_chklungo(Actor *actor, s32 kind)
                 func_80103DFC(actor, hand_pos);
             }
 
-            projectile = func_80108528(0x422, hand_pos, (s32) actor->rotation[1], &actor);
+            projectile = func_80108528(PROP_422_KLUNGO_POTION, hand_pos, (s32) actor->rotation[1], &actor);
             projectile->rotation[0] = 180.0f;
 
             if (flag_getValue(FLAG2_683_ANTI_TAMPER_KLUNGO_1)) {
@@ -1688,7 +1688,7 @@ void func_80802B84_chklungo(Actor *actor, s32 kind)
             return;
         case 1:
             func_80103DFC(actor, spawn_pos);
-            func_80102FDC(func_80108528(0x421, spawn_pos, 0, &actor), actor->scale * 1.4f);
+            func_80102FDC(func_80108528(PROP_421_KLUNGO_FORCE_FIELD, spawn_pos, 0, &actor), actor->scale * 1.4f);
             data->unk44 = 1;
             return;
         case 2: {
@@ -1699,11 +1699,11 @@ void func_80802B84_chklungo(Actor *actor, s32 kind)
                 return;
             }
 
-            other = spawn_child_actor(0x41E, &actor);
+            other = spawn_child_actor(PROP_41E_KLUNGO, &actor);
 
             if (other->unk70_25 == 0) {
                 actor_mark_delete(other);
-                event_sendToActorsOfType(0x41E, EVENT_0A_TRIGGER, 0);
+                event_sendToActorsOfType(PROP_41E_KLUNGO, EVENT_0A_TRIGGER, 0);
                 return;
             }
 

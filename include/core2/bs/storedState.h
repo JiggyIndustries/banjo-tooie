@@ -68,7 +68,7 @@ void func_8009EAA0(s32);
 void bs_setDragonKazooieState(s32);
 void func_8009EAD0(s32);
 void func_8009EADC(s32);
-void func_8009EAE8(s32);
+void func_8009EAE8(PropId);
 void func_8009EAF4(s32);
 void func_8009EB00(f32);
 void func_8009EB0C(f32);

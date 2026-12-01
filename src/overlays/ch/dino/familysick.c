@@ -49,7 +49,7 @@ ActorAnimation D_80800E68_chdinofamilysick[6] = {
 };
 f32 D_80800E98_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800EA8_chdinofamilysick = {
-    297, 657, ASSET_89B_MODEL_SCRAT, 1, D_80800E68_chdinofamilysick, func_8080000C_chdinofamilysick, func_80105834,
+    MARKER_129_SCRAT_SICK, PROP_291_SCRAT_SICK, ASSET_89B_MODEL_SCRAT, 1, D_80800E68_chdinofamilysick, func_8080000C_chdinofamilysick, func_80105834,
     actor_drawWithPreDrawEvent, 0x1388, 0, 2.0f, 0, 0, {{132, 288}}, NULL, func_80108ED0, 0, 0, NULL,
     actor_new, {{-0x8000, 21508}}, func_808003B0_chdinofamilysick, NULL
 };
@@ -68,7 +68,7 @@ Mass64DinoColor D_80800F3C_chdinofamilysick = {0xFF, 0xFF, 0xFF};
 Vec2f D_80800F48_chdinofamilysick[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 1.0f}, {0.75f, 0.75f}};
 f32 D_80800F68_chdinofamilysick[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800F78_chdinofamilysick = {
-    344, 1325, ASSET_89B_MODEL_SCRAT, 1, D_80800EF0_chdinofamilysick, func_80800768_chdinofamilysick,
+    MARKER_158_GENERIC, PROP_52D_SCRAT_HEALED, ASSET_89B_MODEL_SCRAT, 1, D_80800EF0_chdinofamilysick, func_80800768_chdinofamilysick,
     func_80800768_chdinofamilysick, actor_drawWithPreDrawEvent, 0x7D0, 0, 2.0f, 0, 0, {{132, 288}}, NULL,
     func_80108ED0, 0, 0, func_808005F8_chdinofamilysick, actor_new, {{-0x8000, 21510}},
     func_80800AB0_chdinofamilysick, NULL
@@ -129,7 +129,7 @@ f32 func_808001FC_chdinofamilysick(s32 param_0, f32 *value)
 {
     Prop *prop_id;
     f32 result;
-    _gccubesearch_entrypoint_9(0x52D, &prop_id, 1);
+    _gccubesearch_entrypoint_9(PROP_52D_SCRAT_HEALED, &prop_id, 1);
     _gspropctrl_entrypoint_11(prop_id, value);
     result = _gspropctrl_entrypoint_12(prop_id);
     return result;
@@ -321,7 +321,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
         case 5:
             if (func_80105A5C(actor)) {
                 flag_setValueFalse(FLAG_189_TDL_SCRAT_ON_CHUFFY);
-                event_sendToActorsOfType(0x290, EVENT_33_STYRACOSAURUS_KID_HELPED, 0);
+                event_sendToActorsOfType(PROP_290_SCROTTY, EVENT_33_STYRACOSAURUS_KID_HELPED, 0);
                 func_80102424(actor, 6);
                 actor->unk74_0 = 0;
             } else {
