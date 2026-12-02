@@ -42,13 +42,13 @@ void chlagoonentrygate_update(Actor* arg0)
     {
         if (!arg0->unk64_20)
         {
-            func_800C3F48(0x66509D6D);
+            func_800C3F48(0x66509800 + SFX_56D_DOOR_OPEN);
             LAGOONENTRYGATE_DATA(arg0)->unk1C = 1.5f;
             arg0->unk64_20 = TRUE;
         }
         else if (timer_reachedZero_dupe(&LAGOONENTRYGATE_DATA(arg0)->unk1C))
         {
-            func_800C3F48(0x66509CA1);
+            func_800C3F48(0x66509800 + SFX_4A1_GRIMLET_SQUEAK);
             LAGOONENTRYGATE_DATA(arg0)->unk1C = 1.0f;
         }
     }

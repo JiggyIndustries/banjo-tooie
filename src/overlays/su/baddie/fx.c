@@ -1,7 +1,7 @@
 #include "su/baddiefx.h"
 
 s16 D_808004E0_subaddiefx[16] = {22, 4352, 34, 64, 76, 0, 0, 21, 0, 0, 43, 38, 38, 282, 0, 0};
-s16 D_80800500_subaddiefx[8] = {19, 1475, 13, 243, 268, 0, 0, 0};
+s16 D_80800500_subaddiefx[8] = {19, SFX_5C3_BADDY_DIZZY_LOOP, 13, 243, 268, 0, 0, 0};
 
 // Group: per-frame "dizzy ring" effect on a stunned actor, with a shared loop sound.
 // Per-frame stun effect: two counter-rotating rings of 4 particles around the bone (or above the

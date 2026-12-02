@@ -72,20 +72,20 @@ ActorData D_80800C78_chklungophial = {MARKER_333_KLUNGO_PHIAL_TRAIL, PROP_423_KL
     0, 0, 0.0f, 0, 0, {{2, 1028}}, NULL, NULL, 0x70C, 0, func_80800820_chklungophial,
     actor_new, {{-32768, 8194}}, func_80800980_chklungophial, NULL};
 s32 D_80800CC0_chklungophial[3] = {255, 255, 128};
-s16 D_80800CCC_chklungophial[8] = {19, 1537, 13, 243, 268, 2, 0, 0};
+s16 D_80800CCC_chklungophial[8] = {19, SFX_601_UNKNOWN, 13, 243, 268, 2, 0, 0};
 s16 D_80800CDC_chklungophial[30] = {
     29, ASSET_7B0_MODEL_KLUNGO_POTION_SHARD, 22, 1414, 43, 307, 409, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34,
     256, 307, 128, 153, 21, 0, 204, 14, 30, 50, 0
 };
-s16 D_80800D18_chklungophial[8] = {19, 1165, 24, 13, 345, 371, 0, 0};
+s16 D_80800D18_chklungophial[8] = {19, SFX_48D_GLASS_BREAKING_7, 24, 13, 345, 371, 0, 0};
 s16 D_80800D28_chklungophial[20] = {29, ASSET_9DD_SPRITE_SMOKE_1, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 43, 307, 358, 32, -1, 16608, 0};
-s16 D_80800D50_chklungophial[14] = {19, 1244, 13, 256, 281, 21, 38, 128, 102, 1, 800, 3500, 0, 0};
+s16 D_80800D50_chklungophial[14] = {19, SFX_4DC_SIZZLING_NOISE, 13, 256, 281, 21, 38, 128, 102, 1, 800, 3500, 0, 0};
 s16 D_80800D6C_chklungophial[18] = {272, 29, ASSET_821_MODEL_PARTICLE_UNKNOWN, 43, 512, 640, 34, 384, 512, 1152, 1280, 21, 0, 128, 51, 3, 0, 0};
 s16 D_80800D90_chklungophial[30] = {
     1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 27, 150, 175, 11, 20, 40, 0, 0, 32, -1, -16288, 34, 102, 128, 153, 179, 21, 0,
     153, 42, 0, 10, 256, 384, 15, 0, 0
 };
-s16 D_80800DCC_chklungophial[10] = {19, 1055, 24, 13, 166, 192, 0, 0, 0, 0};
+s16 D_80800DCC_chklungophial[10] = {19, SFX_41F_ORANGE_SPLAT, 24, 13, 166, 192, 0, 0, 0, 0};
 
 ActorData* chklungophial_entrypoint_0(void)
 {

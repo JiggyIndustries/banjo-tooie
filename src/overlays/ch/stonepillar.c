@@ -57,7 +57,7 @@ ActorData D_80801438_chstonepillar = {MARKER_1A0_MT_COLUMNS_VAULT_STONE_PILLAR, 
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0x3C, 0, func_808001FC_chstonepillar,
     actor_new, {{-32760, 8192}}, func_80800390_chstonepillar, NULL};
 s16 D_80801480_chstonepillar[6] = {4, 6, 8, 10, 0, 0};
-s16 D_8080148C_chstonepillar[6] = {19, 1001, 22, 18000, 2, 0};
+s16 D_8080148C_chstonepillar[6] = {19, SFX_3E9_UNKNOWN, 22, 18000, 2, 0};
 s16 D_80801498_chstonepillar[16] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 21, 38, 204, 24, 0, 0, 3584, 3584, 35, 256, 43, 256, 256, 0
 };
@@ -65,7 +65,7 @@ s16 D_808014B8_chstonepillar[28] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 35, 192, 32, 28260, 20672, 21, 38, 204, 24, 0, 0, 3584, 3584, 43, 76, 128, 11, 180,
     200, 0, 0, 45, 175, 250, 0, 0
 };
-s16 D_808014F0_chstonepillar[8] = {19, 1193, 22, 32000, 20, 0, 0, 0};
+s16 D_808014F0_chstonepillar[8] = {19, SFX_4A9_UNKNOWN, 22, 32000, 20, 0, 0, 0};
 
 //Aboveground
 ActorData* chstonepillar_entrypoint_0(void)
@@ -471,7 +471,7 @@ void func_80800CC8_chstonepillar(Actor* arg0, s32 arg1)
         {
             func_800F7F98(character_getActiveIndex(), 1);
         }
-        func_800C3F48(0x7FF57C16U);
+        func_800C3F48(0x7FF57800U + SFX_416_HITTING_AN_ENEMY_2);
         func_808011CC_chstonepillar(arg0, 2U, 1.0f, 1.0f);
     }
 }

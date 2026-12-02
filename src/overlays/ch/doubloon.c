@@ -6,7 +6,7 @@ void chdoubloon_entrypoint_0(Actor*, GraphicsBuffers *);
 void chdoubloon_entrypoint_1(Actor*);
 s32 func_808001D4_chdoubloon(Actor*, s32, s32);
 
-s16 D_80800290_chdoubloon[8] = {27, 19, 1588, 2, 20, 22, 28000, 0};
+s16 D_80800290_chdoubloon[8] = {27, 19, SFX_634_DOUBLOON_COLLECT, 2, 20, 22, 28000, 0};
 ActorData D_808002A0_chdoubloon =
 {
     /*0x0*/ MARKER_134_DOUBLOON,

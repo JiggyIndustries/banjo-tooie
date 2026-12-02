@@ -44,14 +44,14 @@ ActorData D_80800920_chnicecavemenguard = {MARKER_30E_NICE_CAVEMEN_GUARD, PROP_3
 subaddiedialog_UnkStruct2 D_80800968_chnicecavemenguard = {FLAG_323_DIALOG_TDL_OOGLE_BOOGLE_CAVE_GUARD, 0, 350, 150, 0, 12, 2, 60, 2};
 f32 D_80800978_chnicecavemenguard[3] = {-3e+02f, -1e+02f, -3.5e+02f};
 f32 D_80800984_chnicecavemenguard[3] = {3e+02f, 4.5e+02f, 1.5e+02f};
-s16 D_80800990_chnicecavemenguard[6] = {19, 1047, 13, 192, 217, 0};
+s16 D_80800990_chnicecavemenguard[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 192, 217, 0};
 f32 D_8080099C_chnicecavemenguard[4] = {0.64f, 0.73f, 0.82f, -1.0f};
 f32 D_808009AC_chnicecavemenguard[4] = {0.0f, 0.23f, 0.32f, 0.42f};
 f32 D_808009BC_chnicecavemenguard[4] = {0.9f, 1.1f, 1.05f, 1.0f};
-s16 D_808009CC_chnicecavemenguard[4] = {1470, 1468, 1469, 1469};
+s16 D_808009CC_chnicecavemenguard[4] = {SFX_5BE_CAVEMAN_TALK_3, SFX_5BC_CAVEMAN_TALK_1, SFX_5BD_CAVEMAN_TALK_2, SFX_5BD_CAVEMAN_TALK_2};
 s16 D_808009D4_chnicecavemenguard[4] = {32000, 22000, 22000, 22000};
 s16 D_808009DC_chnicecavemenguard[6] = {774, 1, 200, 3000, 7, 0};
-s16 D_808009E8_chnicecavemenguard[4] = {19, 1462, 24, 0};
+s16 D_808009E8_chnicecavemenguard[4] = {19, SFX_5B6_CAVEMAN_SCARED, 24, 0};
 extern s16 D_808009FC_chnicecavemenguard[10];
 
 ActorData* chnicecavemenguard_entrypoint_0(void)
@@ -279,7 +279,7 @@ void func_8080075C_chnicecavemenguard(Actor* arg0)
     _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_808009FC_chnicecavemenguard, (f32 *) &frames);
 }
 
-s16 D_808009FC_chnicecavemenguard[10] = {19, 1028, 13, 243, 268, 22, 14000, 0, 0, 0};
+s16 D_808009FC_chnicecavemenguard[10] = {19, SFX_404_BANJO_LANDING_04, 13, 243, 268, 22, 14000, 0, 0, 0};
 
 void func_808007A8_chnicecavemenguard(Actor* arg0)
 {

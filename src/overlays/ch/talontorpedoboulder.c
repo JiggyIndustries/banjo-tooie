@@ -25,7 +25,7 @@ s16 D_80800240_chtalontorpedoboulder[58] = {
 ActorData D_808002B4_chtalontorpedoboulder = {MARKER_10B_TALON_TORPEDO_BOULDER, PROP_472_TALON_TORPEDO_BOULDER, ASSET_92A_MODEL_TALON_TORPEDO_BOULDER, 1, NULL, func_80102EC0, func_80105834, func_80800194_chtalontorpedoboulder,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtalontorpedoboulder,
     actor_new, {{-32760, 3088}}, func_80800070_chtalontorpedoboulder, NULL};
-s16 D_808002FC_chtalontorpedoboulder[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};
+s16 D_808002FC_chtalontorpedoboulder[12] = {27, 19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};
 TalonTorpedoBoulderEntry D_80800314_chtalontorpedoboulder[1] = {{0, 2}};
 TalonEntry D_80800318_chtalontorpedoboulder[2] = {0x0, 0x0, 0x0, 0x0};
 

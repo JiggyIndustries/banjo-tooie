@@ -38,9 +38,9 @@ ActorData D_80800924_chlagoonbits = {MARKER_301_JRL_MONUMENT, PROP_36C_JRL_MONUM
 ActorData D_8080096C_chlagoonbits = {MARKER_2F9_JRL_SUNKEN_SHIP_JINJO_BOX, PROP_36D_JRL_SUNKEN_SHIP_JINJO_BOX, ASSET_765_MODEL_JRL_SUNKEN_SHIP_JINJO_BOX, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80800108_chlagoonbits, actor_new,
     {{-32768, 11264}}, func_80800658_chlagoonbits, NULL};
-s16 D_808009B4_chlagoonbits[12] = {27, 19, 1268, 10, 204, 22, 28000, 1, 1250, 2500, 0, 0};
-s16 D_808009CC_chlagoonbits[12] = {27, 19, 1224, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
-s16 D_808009E4_chlagoonbits[12] = {27, 19, 1224, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
+s16 D_808009B4_chlagoonbits[12] = {27, 19, SFX_4F4_SMASH, 10, 204, 22, 28000, 1, 1250, 2500, 0, 0};
+s16 D_808009CC_chlagoonbits[12] = {27, 19, SFX_4C8_BREAK, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
+s16 D_808009E4_chlagoonbits[12] = {27, 19, SFX_4C8_BREAK, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0};
 s16 D_808009FC_chlagoonbits[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32576,
     -16192, 14, 80, 100, 0
@@ -49,7 +49,7 @@ s16 D_80800A30_chlagoonbits[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, 30860,
     -32576, 14, 80, 100, 0
 };
-s16 D_80800A64_chlagoonbits[12] = {27, 19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};
+s16 D_80800A64_chlagoonbits[12] = {27, 19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 1250, 2500, 0, 0};
 f32 D_80800A7C_chlagoonbits[3] = {-8.89e+03f, 9175.0f, -9.99e+03f};
 f32 D_80800A88_chlagoonbits[6] = {-9.11e+03f, 9175.0f, -9.99e+03f, 0.0f, 0.0f, 0.0f};
 

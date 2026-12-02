@@ -26,11 +26,11 @@ ActorAnimation D_808013C8_chglowbo[11] = {
     {0.9f, ASSET_213_ANIM_GLOWBO_WALK, 0},
     {0.7f, ASSET_212_ANIM_GLOWBO_IDLE, 0},
 };
-s16 D_80801420_chglowbo[8] = {19, 1633, 22, 22000, 1, 1500, 2500, 0};
-s16 D_80801430_chglowbo[6] = {19, 1237, 22, 6000, 0, 0};
-s16 D_8080143C_chglowbo[6] = {19, 1026, 22, 12000, 0, 0};
-s16 D_80801448_chglowbo[6] = {19, 1026, 22, 26000, 0, 0};
-s16 D_80801454_chglowbo[6] = {19, 1245, 22, 25000, 0, 0};
+s16 D_80801420_chglowbo[8] = {19, SFX_661_UNKNOWN, 22, 22000, 1, 1500, 2500, 0};
+s16 D_80801430_chglowbo[6] = {19, SFX_4D5_UNKNOWN, 22, 6000, 0, 0};
+s16 D_8080143C_chglowbo[6] = {19, SFX_402_BANJO_LANDING_02, 22, 12000, 0, 0};
+s16 D_80801448_chglowbo[6] = {19, SFX_402_BANJO_LANDING_02, 22, 26000, 0, 0};
+s16 D_80801454_chglowbo[6] = {19, SFX_4DD_GLOWBO_COLLECT, 22, 25000, 0, 0};
 
 extern ActorData D_808015D0_chglowbo; 
 
@@ -463,7 +463,7 @@ void func_80800B10_chglowbo(Actor* arg0)
         func_80801258_chglowbo(arg0);
         GLOWBO_DATA(arg0)->unk14 = 50.0f;
         arg0->unk6C_0 = 0;
-        timed_playSfxAtPosition(0.25f, 0x4DEU, 1.0f, 0x4650U, arg0->position, 500.0f, 2500.0f);
+        timed_playSfxAtPosition(0.25f, SFX_4DE_GLOWBO_JUMP, 1.0f, 0x4650U, arg0->position, 500.0f, 2500.0f);
         func_80101FDC(arg0, 5U);
         return;
     case 5:
@@ -550,7 +550,7 @@ void func_80800E28_chglowbo(Actor* arg0)
     GLOWBO_DATA(arg0)->unk0[1] = sp3C[1] + 20.0f;
     GLOWBO_DATA(arg0)->unk1C = -80.0f;
     GLOWBO_DATA(arg0)->unk14 = 30.0f;
-    timed_playSfxAtPosition(0.25f, 0x4DE, 0.5f, 0x4650, arg0->position, 500.0f, 2500.0f);
+    timed_playSfxAtPosition(0.25f, SFX_4DE_GLOWBO_JUMP, 0.5f, 0x4650, arg0->position, 500.0f, 2500.0f);
 }
 
 void func_80800F64_chglowbo(Actor* arg0)

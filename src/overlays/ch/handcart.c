@@ -16,12 +16,12 @@ void func_80802B74_chhandcart(Actor* arg0);
 void func_808028F0_chhandcart(Actor* arg0);
 s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_808046C0_chhandcart[10] = {19, 1023, 13, 204, 230, 25, 16000, 18000, 0, 0};
-s16 D_808046D4_chhandcart[10] = {19, 1632, 13, 230, 281, 25, 16000, 18000, 0, 0};
-s16 D_808046E8_chhandcart[6] = {19, 1028, 22, 20000, 0, 0};
-s16 D_808046F4_chhandcart[8] = {19, 1217, 13, 243, 268, 22, 28000, 0};
-s16 D_80804704_chhandcart[8] = {19, 1078, 13, 243, 268, 24, 0, 0};
-s16 D_80804714_chhandcart[8] = {19, 1668, 13, 217, 243, 22, 15000, 0};
+s16 D_808046C0_chhandcart[10] = {19, SFX_3FF_CLAW_SWIPE, 13, 204, 230, 25, 16000, 18000, 0, 0};
+s16 D_808046D4_chhandcart[10] = {19, SFX_660_CANARY_MARY_MOVE, 13, 230, 281, 25, 16000, 18000, 0, 0};
+s16 D_808046E8_chhandcart[6] = {19, SFX_404_BANJO_LANDING_04, 22, 20000, 0, 0};
+s16 D_808046F4_chhandcart[8] = {19, SFX_4C1_UNKNOWN, 13, 243, 268, 22, 28000, 0};
+s16 D_80804704_chhandcart[8] = {19, SFX_436_BANJO_WAHOO, 13, 243, 268, 24, 0, 0};
+s16 D_80804714_chhandcart[8] = {19, SFX_684_UNKNOWN, 13, 217, 243, 22, 15000, 0};
 char *D_80804724_chhandcart[3] = {"Wait", "Race", "Report"};
 ActorAnimation D_80804730_chhandcart[27] = {
     {0.0f, 0, 0},
@@ -160,7 +160,7 @@ unk80804D84 D_80804C94_chhandcart[15] = {
 unk80804D84 *D_80804D84_chhandcart[4] = {D_80804BA4_chhandcart, NULL,
                                          D_80804C94_chhandcart, NULL};
 s32 D_80804D94_chhandcart[4] = {15, 0, 15, 0};
-s16 D_80804DA4_chhandcart[10] = {518, 19, 1215, 22, 18000, 1, 500, 2500, 0, 0};
+s16 D_80804DA4_chhandcart[10] = {518, 19, SFX_4BF_COGS_ROTATING, 22, 18000, 1, 500, 2500, 0, 0};
 
 s32 func_80800000_chhandcart(void)
 {

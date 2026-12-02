@@ -163,25 +163,25 @@ void baeggsetup_entrypoint_8(PlayerState* self, s32 arg1)
     switch (arg1)
     {
     case 1:
-        sfx = 0x443E;
+        sfx = 0x4000 + SFX_43E_KAZOOIE_HEGH;
         break;
     case 2:
-        sfx = 0x4590;
+        sfx = 0x4000 + SFX_590_FIRE_EGG_SHOOT;
         break;
     case 3:
-        sfx = 0x4597;
+        sfx = 0x4000 + SFX_597_ICE_EGG_SHOOT;
         break;
     case 4:
-        sfx = 0x4591;
+        sfx = 0x4000 + SFX_591_GRENADE_EGG_SHOOT;
         break;
     case 5:
-        sfx = 0x458F;
+        sfx = 0x4000 + SFX_58F_CLOCKWORK_EGG_SHOOT;
         break;
     case 6:
-        sfx = 0x458F;
+        sfx = 0x4000 + SFX_58F_CLOCKWORK_EGG_SHOOT;
         break;
     case 7:
-        sfx = 0x443E;
+        sfx = 0x4000 + SFX_43E_KAZOOIE_HEGH;
         break;
     }
     if (sfx != 0)
@@ -207,25 +207,25 @@ void baeggsetup_entrypoint_9(PlayerState* self)
     switch (func_80094510(self))
     {
     case 1:
-        sfx = 0x42B;
+        sfx = SFX_42B_POOP_NOISE;
         break;
     case 2:
-        sfx = 0x42B;
+        sfx = SFX_42B_POOP_NOISE;
         break;
     case 3:
-        sfx = 0x42B;
+        sfx = SFX_42B_POOP_NOISE;
         break;
     case 4:
-        sfx = 0x42B;
+        sfx = SFX_42B_POOP_NOISE;
         break;
     case 5:
-        sfx = 0x42B;
+        sfx = SFX_42B_POOP_NOISE;
         break;
     case 6:
-        sfx = 0x42B;
+        sfx = SFX_42B_POOP_NOISE;
         break;
     case 7:
-        sfx = 0x42B;
+        sfx = SFX_42B_POOP_NOISE;
         break;
     }
     if (sfx != 0)
@@ -246,6 +246,6 @@ void baeggsetup_entrypoint_10(PlayerState* self)
     player_getCoords(self, pos);
     func_800C4B64(1.0f);
     func_800C4B70(0x7FFF);
-    func_800C4B7C(0x4A5);
+    func_800C4B7C(SFX_4A5_KAZOOIE_CHOKING_UP);
     func_8010D930(0xA, -1, pos, D_80800860_baeggsetup);
 }

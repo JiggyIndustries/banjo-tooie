@@ -90,7 +90,7 @@ void func_8080012C_bssplitup(PlayerState *self, s32 arg1) {
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
             func_8009B94C(self, NULL);
             func_8009BA9C(self, NULL);
-            func_8009DF18(self, 0x4592, 1.0f, 28000);
+            func_8009DF18(self, 0x4000 + SFX_592_KAZOOIE_SPLIT_UP, 1.0f, 28000);
             break;
         case 2:
             player_getCoords(self, pos);
@@ -182,7 +182,7 @@ void bssplitup_entrypoint_12(PlayerState *self) {
     func_8009B94C(self, NULL);
     baphysics_set_horizontal_velocity(self, ml_normalizeAngle_f(yaw_get(self) + 180.0f), 800.0f);
     func_800A0CF4(self, 1);
-    func_8009DF18(self, 0x3EA, 1.0f, 28000);
+    func_8009DF18(self, SFX_3EA_BANJO_GUH_HUH, 1.0f, 28000);
 }
 
 void bssplitup_entrypoint_13(PlayerState *self) {
@@ -209,7 +209,7 @@ void bssplitup_entrypoint_16(PlayerState *self) {
     func_8009B94C(self, NULL);
     baphysics_set_horizontal_velocity(self, yaw_get(self), 800.0f);
     func_800A0CF4(self, 1);
-    func_8009DF18(self, 0x3EA, 1.0f, 28000);
+    func_8009DF18(self, SFX_3EA_BANJO_GUH_HUH, 1.0f, 28000);
 }
 
 void bssplitup_entrypoint_17(PlayerState *self) {

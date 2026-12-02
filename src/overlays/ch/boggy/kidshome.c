@@ -39,11 +39,11 @@ f32 D_80800560_chboggykidshome[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};
 subaddiedialog_UnkStruct2 D_80800570_chboggykidshome = {FLAG_0B8_DIALOG_WW_MOGGY, 0, 300, 59, 0, 12, 6, 60, 2};
 subaddiedialog_UnkStruct2 D_80800580_chboggykidshome = {FLAG_0B9_DIALOG_WW_SOGGY, 0, 300, 60, 0, 12, 6, 60, 2};
 subaddiedialog_UnkStruct2 D_80800590_chboggykidshome = {FLAG_0BA_DIALOG_WW_GROGGY, 0, 300, 61, 0, 12, 6, 60, 2};
-s16 D_808005A0_chboggykidshome[6] = {1344, 1067, 1368, 1369, 1367, 0};
+s16 D_808005A0_chboggykidshome[6] = {SFX_540_BLUBBER_TALK_2, SFX_42B_POOP_NOISE, SFX_558_BLUBBER_TALKING_3, SFX_559_BLUBBER_TALKING_4, SFX_557_BLUBBER_TALKING_1, 0};
 f32 D_808005AC_chboggykidshome[4] = {0.6f, 0.72f, 0.86f, -1.0f};
 s16 D_808005BC_chboggykidshome[8] = {33, 13, 217, 243, 25, 20000, 24000, 0};
-s16 D_808005CC_chboggykidshome[14] = {19, 1158, 13, 192, 217, 25, 28000, 32000, 21, 12, 204, 51, 0, 0};
-s16 D_808005E8_chboggykidshome[12] = {19, 1482, 13, 217, 243, 24, 0, 0, 0, 0, 0, 0};
+s16 D_808005CC_chboggykidshome[14] = {19, SFX_486_BOILING_AND_BUBBLING, 13, 192, 217, 25, 28000, 32000, 21, 12, 204, 51, 0, 0};
+s16 D_808005E8_chboggykidshome[12] = {19, SFX_5CA_UNKNOWN, 13, 217, 243, 24, 0, 0, 0, 0, 0, 0};
 
 ActorData* chboggykidshome_entrypoint_0(void)
 {

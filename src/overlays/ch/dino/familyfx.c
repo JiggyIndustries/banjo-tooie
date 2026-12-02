@@ -24,9 +24,9 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             f32 foot_pos[3];
             s32 in_cave;
             if (func_80101E14(actor, 0.04f)) {
-                sfx_playFadeShorthand(0x7FEDAD02, actor->position, 0x07D0012C);
+                sfx_playFadeShorthand(0x7FEDA800 + SFX_502_BIG_AL_SERVE_3, actor->position, 0x07D0012C);
             } else if (func_80101E14(actor, 0.17f)) {
-                sfx_playFadeShorthand(0x930DAD02, actor->position, 0x07D0012C);
+                sfx_playFadeShorthand(0x930DA800 + SFX_502_BIG_AL_SERVE_3, actor->position, 0x07D0012C);
             }
 
             if (func_80101E14(actor, 0.37f)) {
@@ -35,7 +35,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
                 func_80800A28_chdinofamilyfx(bone_pos, actor->rotation[1], 2,
                                              D_80800BD0_chdinofamilyfx);
 
-                sfx_playFadeShorthand(0xA62FA503, actor->position, 0x07D0012C);
+                sfx_playFadeShorthand(0xA62FA000 + SFX_503_BIG_AL_SERVE_4, actor->position, 0x07D0012C);
             }
 
             if (func_80101E14(actor, 0.4f)) {
@@ -85,7 +85,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
                                                  D_80800C20_chdinofamilyfx);
                 }
 
-                sfx_playFadeShorthand(0x7FF38C4A, actor->position, 0x07D0012C);
+                sfx_playFadeShorthand(0x7FF38800 + SFX_44A_WALKING_NOISE_1, actor->position, 0x07D0012C);
             }
             break;
         }
@@ -93,12 +93,12 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             f32 times[4] = {0.34f, 0.7f, 0.82f, -1.0f};
 
             if (func_80101E14(actor, 0.34f) || func_80101E14(actor, 0.64f)) {
-                sfx_playFadeShorthand(0x99738D51, actor->position, 0x07D0012C);
+                sfx_playFadeShorthand(0x99738800 + SFX_551_UNKNOWN, actor->position, 0x07D0012C);
                 break;
             }
 
             if (func_80101E14(actor, 0.76f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xDAD33,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xDA800 + SFX_533_UNKNOWN,
                               actor->position, 0x07D0012C);
             }
             break;
@@ -128,7 +128,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
                                                  D_80800C20_chdinofamilyfx);
                 }
 
-                sfx_playFadeShorthand(0x7FF38C4B, pos_bone_1e, 0x07D0012C);
+                sfx_playFadeShorthand(0x7FF38800 + SFX_44B_WALKING_NOISE_2, pos_bone_1e, 0x07D0012C);
                 break;
             }
 
@@ -147,7 +147,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
                                                  D_80800C20_chdinofamilyfx);
                 }
 
-                sfx_playFadeShorthand(0x7FF38C4B, pos_bone_14, 0x07D0012C);
+                sfx_playFadeShorthand(0x7FF38800 + SFX_44B_WALKING_NOISE_2, pos_bone_14, 0x07D0012C);
                 break;
             }
 
@@ -192,10 +192,10 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             s32 in_cave;
 
             if (func_80101E14(actor, 0.19f) || func_80101E14(actor, 0.46f)) {
-                sound_variant = 0x44B;
+                sound_variant = SFX_44B_WALKING_NOISE_2;
                 burst_kind = 1;
             } else if (func_80101E14(actor, 0.8f)) {
-                sound_variant = 0x44A;
+                sound_variant = SFX_44A_WALKING_NOISE_1;
                 burst_kind = 2;
             } else {
                 sound_variant = 0;
@@ -252,7 +252,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             }
 
             if (func_80101E14(actor, 0.65f)) {
-                sfx_playFadeShorthand(0x7FEDAE1F, actor->position, 0x07D0012C);
+                sfx_playFadeShorthand(0x7FEDA800 + SFX_61F_UNKNOWN, actor->position, 0x07D0012C);
             }
         }
     }

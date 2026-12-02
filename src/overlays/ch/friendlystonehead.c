@@ -43,8 +43,8 @@ ActorAnimation D_80800918_chfriendlystonehead[7] = {
     {1.3f, ASSET_7C_ANIM_FRIENDLY_STONY_HIDE, 2},
     {4.0f, ASSET_7B_ANIM_FRIENDLY_STONY_IDLE, 1},
 };
-s16 D_80800950_chfriendlystonehead[6] = {19, 1602, 13, 192, 217, 0};
-s16 D_8080095C_chfriendlystonehead[6] = {19, 1602, 13, 166, 192, 0};
+s16 D_80800950_chfriendlystonehead[6] = {19, SFX_642_FRIENDLY_STONY_TALK, 13, 192, 217, 0};
+s16 D_8080095C_chfriendlystonehead[6] = {19, SFX_642_FRIENDLY_STONY_TALK, 13, 166, 192, 0};
 f32 D_80800968_chfriendlystonehead[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
 subaddiedialog_UnkStruct2 D_80800978_chfriendlystonehead = {FLAG_064_DIALOG_MT_MAYAN_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {FLAG_36E_DIALOG_HFP_COLOSSEUM_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};

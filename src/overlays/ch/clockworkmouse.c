@@ -13,9 +13,9 @@ void func_80802170_chclockworkmouse(Actor *actor);
 void func_80801FC8_chclockworkmouse(Actor* actor);
 s32 func_808032F8_chclockworkmouse(Actor* actor, s32 arg1, s32 arg2);
 
-s16 D_80803950_chclockworkmouse[10] = {19, 1632, 13, 230, 281, 25, 16000, 18000, 0, 0};
-s16 D_80803964_chclockworkmouse[10] = {19, 1023, 13, 204, 230, 25, 16000, 18000, 0, 0};
-s16 D_80803978_chclockworkmouse[6] = {19, 1028, 22, 20000, 0, 0};
+s16 D_80803950_chclockworkmouse[10] = {19, SFX_660_CANARY_MARY_MOVE, 13, 230, 281, 25, 16000, 18000, 0, 0};
+s16 D_80803964_chclockworkmouse[10] = {19, SFX_3FF_CLAW_SWIPE, 13, 204, 230, 25, 16000, 18000, 0, 0};
+s16 D_80803978_chclockworkmouse[6] = {19, SFX_404_BANJO_LANDING_04, 22, 20000, 0, 0};
 ActorAnimation D_80803984_chclockworkmouse[24] = {
     {0.0f, 0, 0},
     {6.0f, ASSET_80_ANIM_CANARY_MARY_IDLE, 1},
@@ -110,7 +110,7 @@ Unk80803E08 D_80803D68_chclockworkmouse[10] = {
 };
 Unk80803E08 *D_80803E08_chclockworkmouse[4] = {D_80803CF8_chclockworkmouse, NULL, D_80803D68_chclockworkmouse, NULL};
 s32 D_80803E18_chclockworkmouse[4] = {7, 0, 10, 0};
-s16 D_80803E28_chclockworkmouse[10] = {518, 19, 1662, 22, 18000, 1, 500, 2500, 0, 0};
+s16 D_80803E28_chclockworkmouse[10] = {518, 19, SFX_67E_CLOCKWORK_MOUSE_LOOP, 22, 18000, 1, 500, 2500, 0, 0};
 
 s32 func_80800000_chclockworkmouse(void) {
     return flag_getMultipleValue(FLAG3_A37_CANARY_MARY_RACE_STATE, 3);

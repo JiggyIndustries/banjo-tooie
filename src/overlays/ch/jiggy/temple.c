@@ -25,8 +25,8 @@ ActorData D_8080092C_chjiggytemple = {MARKER_0AC_DOOR, PROP_1E7_IOH_JIGGYWIGGY_T
 ActorData D_80800974_chjiggytemple = {MARKER_158_GENERIC, PROP_4B2_JIGGY_TEMPLE_BEAM, ASSET_81B_MODEL_BEAM, 1, NULL, func_808004D8_chjiggytemple, func_80102EC0, func_80800688_chjiggytemple,
     0, 0x4E20, 0.0f, 0, 0, {{2, 1024}}, func_80800784_chjiggytemple, NULL, 0, 0,
     NULL, actor_new, {{-32768, 1026}}, func_808007F4_chjiggytemple, NULL};
-s16 D_808009BC_chjiggytemple[10] = {19, 1651, 32, 2, 22, 13000, 10, 217, 0, 0};
-s16 D_808009D0_chjiggytemple[8] = {19, 1193, 22, 24000, 10, 256, 0, 0};
+s16 D_808009BC_chjiggytemple[10] = {19, SFX_673_UNKNOWN, 32, 2, 22, 13000, 10, 217, 0, 0};
+s16 D_808009D0_chjiggytemple[8] = {19, SFX_4A9_UNKNOWN, 22, 24000, 10, 256, 0, 0};
 s16 D_808009E0_chjiggytemple[34] = {
     29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 27, -200, -300, 45, 700, 1200, 11, 130, 190, 50, 0, 22, 514, 36, 51, 89, 21, 0, 76,
     30, 100, 100, 42, 0, 25, 128, 192, 4, 76, 7, 2, 0

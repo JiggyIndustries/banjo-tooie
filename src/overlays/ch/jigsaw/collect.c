@@ -18,8 +18,8 @@ s32 func_808005A4_chjigsawcollect(Actor *arg0, s32 arg1, s32 arg2);
 ActorData D_80800670_chjigsawcollect = {MARKER_158_GENERIC, PROP_4EF_JIGSAW_COLLECT, ASSET_610_MODEL_JIGGY, 1, NULL, chjigsawcollect_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800524_chjigsawcollect, NULL, 0x14, 0, func_8080000C_chjigsawcollect,
     actor_new, {{-32768, 2}}, func_808005A4_chjigsawcollect, NULL};
-s16 D_808006B8_chjigsawcollect[6] = {19, 1637, 22, 26000, 27, 0};
-s16 D_808006C4_chjigsawcollect[6] = {19, 1636, 29, 27, 0, 0};
+s16 D_808006B8_chjigsawcollect[6] = {19, SFX_665_JIGGY_COLLECT, 22, 26000, 27, 0};
+s16 D_808006C4_chjigsawcollect[6] = {19, SFX_664_SPIN, 29, 27, 0, 0};
 s16 D_808006D0_chjigsawcollect[24] = {
     29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -400, -300, 43, 204, 307, 34, 102, 102, 7, 7, 39, 0, 270, 0, 270, 0, 0, 0, 0, 0, 0
 };

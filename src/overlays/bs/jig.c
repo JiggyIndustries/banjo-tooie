@@ -44,7 +44,7 @@ void bsjig_entrypoint_1(PlayerState* self)
     func_800A4DFC(self, 9);
     func_800C52F4(func_800A4C68(self), 2);
     func_800A0CF4(self, 1);
-    func_8009DE38(self, 0x422, 1.0f);
+    func_8009DE38(self, SFX_422_BANJO_AHOO, 1.0f);
     baflag_clear(self, BA_FLAG_7_TOUCHING_JIGGY);
     baflag_clear(self, BA_FLAG_F);
     func_8008E944(self);
@@ -76,10 +76,10 @@ void bsjig_entrypoint_3(PlayerState* self)
     }
     if (anctrl_isAt(sp20, 0.835f) != 0) {
         self->unk15C.word += 1;
-        func_8009DE38(self, 0x434, 1.3f);
+        func_8009DE38(self, SFX_434_GULPING, 1.3f);
     }
     if (anctrl_isAt(sp20, 0.94f) != 0) {
-        func_8009DE38(self, 0x3EA, 1.0f);
+        func_8009DE38(self, SFX_3EA_BANJO_GUH_HUH, 1.0f);
     }
     if (anctrl_isStopped(sp20) != 0) {
         if (self->unk160.word != 0) {
@@ -157,7 +157,7 @@ void bsjig_entrypoint_9(PlayerState* self)
     func_800A4DFC(self, 9);
     func_800C52F4(func_800A4C68(self), 2);
     func_800A0CF4(self, 1);
-    func_8009DE38(self, 0x422, 1.0f);
+    func_8009DE38(self, SFX_422_BANJO_AHOO, 1.0f);
     func_8008E944(self);
 }
 
@@ -168,7 +168,7 @@ void bsjig_entrypoint_10(PlayerState* self)
     nextState = BS_STATE_0_INVALID;
     if ((baanim_isAt(self, 0.59f) != 0) || (baanim_isAt(self, 0.84f) != 0))
     {
-        func_8009DF18(self, 0x3EA, 1.0f, 0x7530);
+        func_8009DF18(self, SFX_3EA_BANJO_GUH_HUH, 1.0f, 0x7530);
     }
     if (baanim_isStopped(self) != 0) {
         nextState = BS_STATE_1_IDLE;

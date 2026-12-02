@@ -20,9 +20,9 @@ s16 D_808002F8_chfactoryentrydoors[76] = {
     1296, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
     -22617, -22592, 10, -100, 25, -100, 100, 75, 100, 1306, 272, 29, ASSET_973_MODEL_NO_ENTRY_SIGN, 27, -800, -700, 46, 215,
     300, 800, 245, 330, 1000, 22, 2, 33, 230, 0, 0, 39, 300, 300, 300, 300, 37, 256, 256, 21, 0,
-    230, 43, 2560, 2560, 4, 166, 7, 6, 3, 1047, 15000, 8, 230, 256, 282, 0
+    230, 43, 2560, 2560, 4, 166, 7, 6, 3, SFX_417_HITTING_AN_ENEMY_3, 15000, 8, 230, 256, 282, 0
 };
-s16 D_80800390_chfactoryentrydoors[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
+s16 D_80800390_chfactoryentrydoors[8] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 2, 0};
 ActorData D_808003A0_chfactoryentrydoors = {MARKER_158_GENERIC, PROP_4DB_NO_ENTRY_SIGN, ASSET_973_MODEL_NO_ENTRY_SIGN, 1, NULL, func_808001A0_chfactoryentrydoors, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_397_GI_OPEN, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080014C_chfactoryentrydoors,
     actor_new, {{-32768, 11266}}, func_808001F0_chfactoryentrydoors, NULL};

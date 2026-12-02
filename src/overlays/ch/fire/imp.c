@@ -32,7 +32,7 @@ ActorData D_808001F8_chfireimp = {MARKER_2AD_FIRE_IMP, PROP_462_FIRE_IMP, ASSET_
     _sucoasterfly_entrypoint_6, 0x9C4, 0, 1.0f, 0, 0, {{807, 4905}}, _sucoasterfly_entrypoint_2,
     _sucoasterfly_entrypoint_0, 0, 0, func_8080000C_chfireimp, actor_new, {{-32718,
     16477}}, _sucoasterfly_eventHandler, D_80124564};
-s16 D_80800240_chfireimp[16] = {19, 1596, 13, 243, 268, 1, 400, 1800, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800240_chfireimp[16] = {19, SFX_63C_HOTHEAD_IDLE, 13, 243, 268, 1, 400, 1800, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chfireimp_entrypoint_0(void)
 {

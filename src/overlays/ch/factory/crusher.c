@@ -38,7 +38,7 @@ ActorData D_80800A98_chfactorycrusher = {MARKER_343_SWITCH, PROP_3BB_WALL_CRUSHE
     0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800984_chfactorycrusher,
     actor_new, {{-32760, 11282}}, func_808009BC_chfactorycrusher, NULL};
 s16 D_80800AE0_chfactorycrusher[16] = {
-    19, 1230, 13, 192, 217, 24, 1, 2000, 8000, 0, 0, 0, 0, 0, 0, 0
+    19, SFX_4CE_SLAM, 13, 192, 217, 24, 1, 2000, 8000, 0, 0, 0, 0, 0, 0, 0
 };
 
 ActorData* chfactorycrusher_entrypoint_0(void)

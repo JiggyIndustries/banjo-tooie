@@ -30,9 +30,9 @@ FreezyConfig D_80800ABC_chbadbeehive[4] = {
     {43, 2.6f, 0, 44},
     {44, 2.4f, 0, 45},
 };
-s16 D_80800AEC_chbadbeehive[8] = {19, 1028, 13, 243, 268, 22, 28000, 0};
-s16 D_80800AFC_chbadbeehive[8] = {19, 1035, 10, 256, 22, 28000, 0, 0};
-s16 D_80800B0C_chbadbeehive[8] = {19, 1031, 10, 256, 22, 28000, 0, 0};
+s16 D_80800AEC_chbadbeehive[8] = {19, SFX_404_BANJO_LANDING_04, 13, 243, 268, 22, 28000, 0};
+s16 D_80800AFC_chbadbeehive[8] = {19, SFX_40B_WOOD_BREAKING_1, 10, 256, 22, 28000, 0, 0};
+s16 D_80800B0C_chbadbeehive[8] = {19, SFX_407_EGGSHELL_BREAKING, 10, 256, 22, 28000, 0, 0};
 ActorData D_80800B1C_chbadbeehive = {
     MARKER_22F_BAD_BEEHIVE, PROP_19A_BAD_BEEHIVE, ASSET_615_MODEL_BEEHIVE, 1, D_80800A84_chbadbeehive, chbadbeehive_update, func_80105834,
     actor_drawWithPreDrawEvent, 0x7D0, 0, 2.0f, 0, 0, {{516, -31959}}, func_808008F0_chbadbeehive, func_80108ED0,
@@ -120,7 +120,7 @@ void func_80800158_chbadbeehive(Actor* arg0)
     }
     if (play) {
         sfxSource_triggerCallbackByIndex(arg0->unk5F);
-        sfxsource_setSfxId(arg0->unk5F, 0x447);
+        sfxsource_setSfxId(arg0->unk5F, SFX_447_BEEHIVE_CLONK);
         sfxsource_setVolume(arg0->unk5F, 12000);
         sfxsource_setPitch(arg0->unk5F, func_80101F24(arg0) + 0.5f);
         sfxsource_set_position(arg0->unk5F, arg0->position);

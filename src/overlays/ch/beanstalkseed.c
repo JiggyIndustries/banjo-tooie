@@ -33,9 +33,9 @@ void func_8080003C_chbeanstalkseed(Actor* arg0)
     f32 frames2[3] = {0.37f, 0.87f, -1.0f};
 
     if (func_80101E4C(arg0, frames1)) {
-        sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0xDABF0, arg0->position, 0x3E800FA);
+        sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0xDA800 + SFX_3F0_BOING, arg0->position, 0x3E800FA);
     } else if (func_80101E4C(arg0, frames2)) {
-        sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0xDACD5, arg0->position, 0x3E800FA);
+        sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0xDA800 + SFX_4D5_UNKNOWN, arg0->position, 0x3E800FA);
     }
 }
 
@@ -146,7 +146,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
                         ((u16) (u32) (ml_map_f(param_0->unk58, 0.0f, 6.0f, 0.5f, 1.0f) *
                                       1023.0f)
                          << 21) +
-                        0x1B5C1D);
+                        0x1B5800 + SFX_41D_PULLING_NOISE);
                 }
             }
             break;
@@ -188,7 +188,7 @@ void func_80800804_chbeanstalkseed(Actor* arg0, s32 arg1)
             arg0->scale = 0.01f;
             _capod_entrypoint_13(arg0->unk0, NULL, arg0->unk74_7 * 2 - 0x58, 0x6810);
             arg0->unk54 = 1.0f;
-            func_800C3F48(0x3FFB5C1D);
+            func_800C3F48(0x3FFB5800 + SFX_41D_PULLING_NOISE);
             break;
 
         case 5:

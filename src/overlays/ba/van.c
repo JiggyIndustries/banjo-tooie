@@ -11,7 +11,7 @@
 #include "core2/anim/boneoverride.h"
 #include "core2/mlscalar.h"
 
-s16 D_808002F0_bavan[8] = {518, 19, 1286, 10, 256, 0, 0, 0};  // 02 06 00 13 05 06 00 0A  01 00 00 00 00 00 00 00
+s16 D_808002F0_bavan[8] = {518, 19, SFX_506_VAN_LOOP, 10, 256, 0, 0, 0};  // 02 06 00 13 05 06 00 0A  01 00 00 00 00 00 00 00
 
 s32 bavan_entrypoint_0(void) {
     return sizeof(BaVan);
@@ -19,7 +19,7 @@ s32 bavan_entrypoint_0(void) {
 
 void bavan_entrypoint_1(PlayerState *self) {
     f32 sp1C[3];
-    func_8009DE38(self, 0x505, 1.0f);
+    func_8009DE38(self, SFX_505_VAN_HORN, 1.0f);
     player_getCoords(self, sp1C);
     event_sendToPropActorsNear(sp1C, EVENT_19_VAN_HORN, self->unk184);
 }

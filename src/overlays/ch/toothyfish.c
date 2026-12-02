@@ -50,12 +50,12 @@ void func_8080106C_chtoothyfish(Actor* arg0);
 void func_80800EDC_chtoothyfish(Actor *arg0);
 void func_80800E04_chtoothyfish(Actor* arg0);
 
-s16 D_80801760_chtoothyfish[12] = {19, 1348, 13, 204, 307, 22, 32767, 1, 4000, 7500, 0, 0};
-s16 D_80801778_chtoothyfish[10] = {19, 1486, 10, 102, 22, 32767, 1, 4000, 7500, 0};
-s16 D_8080178C_chtoothyfish[8] = {19, 1005, 13, 64, 76, 22, 18000, 0};
-s16 D_8080179C_chtoothyfish[8] = {19, 1005, 13, 76, 89, 22, 18000, 0};
-s16 D_808017AC_chtoothyfish[12] = {19, 1350, 13, 204, 230, 22, 32000, 1, 4000, 7500, 0, 0};
-s16 D_808017C4_chtoothyfish[12] = {19, 1351, 13, 204, 230, 22, 32000, 1, 4000, 7500, 0, 0};
+s16 D_80801760_chtoothyfish[12] = {19, SFX_544_BIG_FISH_HIT, 13, 204, 307, 22, 32767, 1, 4000, 7500, 0, 0};
+s16 D_80801778_chtoothyfish[10] = {19, SFX_5CE_UNKNOWN, 10, 102, 22, 32767, 1, 4000, 7500, 0};
+s16 D_8080178C_chtoothyfish[8] = {19, SFX_3ED_BUBBLE_POP, 13, 64, 76, 22, 18000, 0};
+s16 D_8080179C_chtoothyfish[8] = {19, SFX_3ED_BUBBLE_POP, 13, 76, 89, 22, 18000, 0};
+s16 D_808017AC_chtoothyfish[12] = {19, SFX_546_BIG_FISH_TOOTH_HIT, 13, 204, 230, 22, 32000, 1, 4000, 7500, 0, 0};
+s16 D_808017C4_chtoothyfish[12] = {19, SFX_547_BIG_FISH_TOOTH_KNOCK_OUT, 13, 204, 230, 22, 32000, 1, 4000, 7500, 0, 0};
 ActorAnimation D_808017DC_chtoothyfish[7] = {
     {0.0f, 0, 0},
     {2.0f, ASSET_119_ANIM_BIG_FISH_SWIM, 1},

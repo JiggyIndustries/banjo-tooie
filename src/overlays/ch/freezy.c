@@ -13,7 +13,7 @@ s32 func_80800190_chfreezy(Actor* this, s32 msg, s32 arg2);
 ActorData D_80800700_chfreezy = {MARKER_2F6_FREEZY, PROP_363_FREEZY, ASSET_75D_MODEL_FREEZY_ICE, 1, NULL, func_80800080_chfreezy, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16, 0}}, NULL, func_80108ED0, 0, 8, func_8080000C_chfreezy,
     actor_new, {{-32736, 0}}, func_80800190_chfreezy, NULL};
-s16 D_80800748_chfreezy[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 0, 0, 0};
+s16 D_80800748_chfreezy[12] = {19, SFX_4DC_SIZZLING_NOISE, 13, 256, 332, 21, 0, 128, 102, 0, 0, 0};
 
 ActorData* chfreezy_entrypoint_0(void)
 {

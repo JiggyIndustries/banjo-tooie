@@ -60,9 +60,9 @@ FreezyConfig D_80801044_chfactorydrums[5] = {
     {24, 1.5f, 2, 3},
     {42, 1.2f, 2, 108},
 };
-s16 D_80801080_chfactorydrums[6] = {19, 1244, 22, 14000, 0, 0};
+s16 D_80801080_chfactorydrums[6] = {19, SFX_4DC_SIZZLING_NOISE, 22, 14000, 0, 0};
 Vec3f D_8080108C_chfactorydrums = {0.0f, 0.5f, -1.0f};
-s16 D_80801098_chfactorydrums[12] = {19, 1237, 22, 16000, 13, 204, 230, 1, 200, 6000, 0, 0};
+s16 D_80801098_chfactorydrums[12] = {19, SFX_4D5_UNKNOWN, 22, 16000, 13, 204, 230, 1, 200, 6000, 0, 0};
 Vec2f D_808010B0_chfactorydrums[6] = {{0.0f, 0.2f}, {0.15f, 1.0f}, {0.35f, 0.8f},
                                       {0.5f, 0.2f}, {0.65f, 1.0f}, {0.85f, 0.8f}};
 Vec3f D_808010E0_chfactorydrums = {1.1f, -0.0014f, 0.35f};
@@ -78,7 +78,7 @@ s16 D_8080117C_chfactorydrums[30] = {
     20, 22, 5126, 43, 512, 768, 45, 600, 800, 27, -3000, -2500, 35, 256, 49, -20, -5, 11, 25, 25,
     50, 0, 21, 0, 179, 4, 140, 7, 4, 0
 };
-s16 D_808011B8_chfactorydrums[10] = {19, 1224, 22, 24000, 1, 200, 6000, 10, 332, 0};
+s16 D_808011B8_chfactorydrums[10] = {19, SFX_4C8_BREAK, 22, 24000, 1, 200, 6000, 10, 332, 0};
 s16 D_808011CC_chfactorydrums[30] = {
     29, ASSET_9D0_SPRITE_GI_TOXIC_CLOUD, 22, 4096, 43, 384, 512, 34, 128, 256, 1280, 2560, 21, 0, 76, 25, 0, 7, 44, -40, 50,
     -40, 40, 150, 40, 32, 240, 848, 0, 0
@@ -249,7 +249,7 @@ void chfactorydrums_update(Actor *drum)
             dir = D_8080108C_chfactorydrums;
 
             if (func_80101E4C(drum, dir.f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xFA45A,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xFA000 + SFX_45A_METALLIC_THUD,
                               drum->position, 0x4B000FA);
             }
 
@@ -441,7 +441,7 @@ s32 chfactorydrums_eventHandler(Actor *drum, s32 msg, s32 msg_arg)
                 func_80800CD0_chfactorydrums(drum, 4);
             }
             if (drum->unk70_10 != 4) {
-                sfx_playFadeShorthand(0x7FEFA417, drum->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x7FEFA000 + SFX_417_HITTING_AN_ENEMY_3, drum->position, 0x04B000FA);
             }
             return 1;
         case EVENT_40_ACTOR_KILLED:

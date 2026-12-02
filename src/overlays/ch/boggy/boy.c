@@ -41,8 +41,8 @@ void func_8080000C_chboggyboy(Actor* arg0);
 s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_80800C00_chboggyboy[3] = {{0x601, ASSET_1088_DIALOG_MOGGY_WW_MEET, 1, 0}, {0x601, ASSET_1089_DIALOG_MOGGY_WW_REPEAT, 2, 0}, {0xFFFEDFFF, ASSET_1222_DIALOG_BOGGY_KIDS_WW_REFUSE_TRANSFORMATION, 3, 0}};
-s16 D_80800C18_chboggyboy[6] = {19, 1316, 10, 204, 0, 0};
-s16 D_80800C24_chboggyboy[6] = {19, 1317, 13, 243, 268, 0};
+s16 D_80800C18_chboggyboy[6] = {19, SFX_524_BOGGY_KID_CRYING, 10, 204, 0, 0};
+s16 D_80800C24_chboggyboy[6] = {19, SFX_525_BOGGY_KID_HAPPY, 13, 243, 268, 0};
 ActorAnimation D_80800C30_chboggyboy[17] = {
     {0.0f, 0, 0},
     {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 1},
@@ -68,7 +68,7 @@ ActorData D_80800CB8_chboggyboy = {MARKER_192_MOGGY, PROP_140_MOGGY, ASSET_759_M
     chboggyboy_eventHandler, NULL};
 subaddiedialog_UnkStruct2 D_80800D00_chboggyboy = {FLAG_0B8_DIALOG_WW_MOGGY, 0, 0x190, 59, 0, 0xE, 0, 0, 4};
 f32 D_80800D10_chboggyboy[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
-s16 D_80800D20_chboggyboy[8] = {19, 1188, 10, 320, 0, 0, 0, 0};
+s16 D_80800D20_chboggyboy[8] = {19, SFX_4A4_UNKNOWN, 10, 320, 0, 0, 0, 0};
 
 ActorData* chboggyboy_entrypoint_0(void)
 {
@@ -255,7 +255,7 @@ s32 chboggyboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_2D_ITEM_RECEIVED:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800D20_chboggyboy);
-            timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
+            timed_playSfxAtPosition(1.0f, SFX_525_BOGGY_KID_HAPPY, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
         case EVENT_30_ACTOR_DIALOG_GET_VALUE:

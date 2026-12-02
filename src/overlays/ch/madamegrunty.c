@@ -8,7 +8,7 @@ typedef struct {
 } MadameGruntyPrize;
 
 typedef struct {
-    /* 0x00 */ s32 sfx;
+    /* 0x00 */ SfxId sfx;
     /* 0x04 */ f32 time;
     /* 0x08 */ f32 pitch;
 } MadameGruntySound;
@@ -23,7 +23,7 @@ void func_80800784_chmadamegrunty(Actor* this, s32 textId, s32 arg2);
 void func_8080082C_chmadamegrunty(Actor* this, s32 state);
 s32 func_80800898_chmadamegrunty(f32 time, f32 prev, f32 mark);
 s32 func_808008D4_chmadamegrunty(Actor* this);
-void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch);
+void func_808009AC_chmadamegrunty(Actor* this, SfxId sfx, f32 pitch);
 
 extern void _chdoor_update(Actor *);
 extern s32 _chdoor_eventHandler(Actor *, s32, s32);
@@ -41,9 +41,9 @@ ActorData D_80800B50_chmadamegrunty = {MARKER_1AC_MADAME_GRUNTY_CONTROLLER, PROP
 ActorData D_80800B98_chmadamegrunty = {MARKER_0AC_DOOR, PROP_3D4_WW_MADAME_GRUNTY_DOOR, ASSET_701_MODEL_WW_MADAME_GRUNTY_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A30_chmadamegrunty, actor_new,
     {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{1045, 0.1f, 0.9f}, {1047, 0.15f, 0.9f}, {1063, 0.2f, 1.0f}, {1037, 0.35f, 1.0f},
-    {1060, 0.45f, 1.0f}, {1045, 0.6f, 1.0f}, {1047, 0.65f, 1.0f}, {1059, 0.7f, 1.0f},
-    {1170, 0.85f, 1.0f}};
+MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{SFX_415_HITTING_AN_ENEMY_1, 0.1f, 0.9f}, {SFX_417_HITTING_AN_ENEMY_3, 0.15f, 0.9f}, {SFX_427_BANJO_AYE_1, 0.2f, 1.0f}, {SFX_40D_BEAK_BUSTER_GROUND, 0.35f, 1.0f},
+    {SFX_424_BANJO_WOAH, 0.45f, 1.0f}, {SFX_415_HITTING_AN_ENEMY_1, 0.6f, 1.0f}, {SFX_417_HITTING_AN_ENEMY_3, 0.65f, 1.0f}, {SFX_423_BANJO_AGHOAA, 0.7f, 1.0f},
+    {SFX_492_GRUNTY_LAUGH_4, 0.85f, 1.0f}};
 s16 D_80800C4C_chmadamegrunty[10] = {2, 24, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chmadamegrunty_entrypoint_0(void)
@@ -307,7 +307,7 @@ s32 func_808008D4_chmadamegrunty(Actor* this)
     return !done;
 }
 
-void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch)
+void func_808009AC_chmadamegrunty(Actor* this, SfxId sfx, f32 pitch)
 {
     u8 id;
 

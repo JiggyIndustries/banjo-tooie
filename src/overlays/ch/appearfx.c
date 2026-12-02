@@ -12,7 +12,7 @@ AppearFxModel D_80800970_chappearfx[4] = {{ASSET_9E3_SPRITE_ORANGE_SPARKLE, 0.3f
 ActorData D_80800990_chappearfx = {MARKER_0A0_APPEAR_FX, PROP_3D9_APPEAR_FX, 0xFFFF, 1, NULL, func_80800014_chappearfx, func_80105834, func_808003A0_chappearfx,
     0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080031C_chappearfx, NULL, 0, 0, func_8080000C_chappearfx,
     actor_new, {{-32768, 1026}}, func_80800360_chappearfx, NULL};
-s16 D_808009D8_chappearfx[12] = {19, 1152, 24, 13, 230, 281, 2, 27, 0, 0, 0, 0};
+s16 D_808009D8_chappearfx[12] = {19, SFX_480_PAD_APPEARS, 24, 13, 230, 281, 2, 27, 0, 0, 0, 0};
 
 ActorData* chappearfx_entrypoint_0(void)
 {

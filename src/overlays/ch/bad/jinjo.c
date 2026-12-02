@@ -66,12 +66,12 @@ ActorData D_80801288_chbadjinjo = {
     0, func_80800358_chbadjinjo, actor_new, {{-32718, 20493}}, chbadjinjo_eventHandler,
     D_808011E0_chbadjinjo
 };
-s16 D_808012D0_chbadjinjo[6] = {19, 1200, 22, 22000, 0, 0};
-s16 D_808012DC_chbadjinjo[6] = {19, 1199, 22, 22000, 0, 0};
-s16 D_808012E8_chbadjinjo[8] = {19, 1556, 10, 486, 22, 22000, 0, 0};
-s16 D_808012F8_chbadjinjo[8] = {19, 1202, 10, 384, 22, 22000, 0, 0};
-s16 D_80801308_chbadjinjo[14] = {19, 1039, 22, 22000, 0, 0, 19, 1082, 10, 384, 22, 32767, 0, 0};
-s16 D_80801324_chbadjinjo[6] = {19, 1050, 22, 22000, 0, 0};
+s16 D_808012D0_chbadjinjo[6] = {19, SFX_4B0_XMAS_LIGHTS_FLICKERING, 22, 22000, 0, 0};
+s16 D_808012DC_chbadjinjo[6] = {19, SFX_4AF_UNKNOWN, 22, 22000, 0, 0};
+s16 D_808012E8_chbadjinjo[8] = {19, SFX_614_UNKNOWN, 10, 486, 22, 22000, 0, 0};
+s16 D_808012F8_chbadjinjo[8] = {19, SFX_4B2_UNKNOWN, 10, 384, 22, 22000, 0, 0};
+s16 D_80801308_chbadjinjo[14] = {19, SFX_40F_JINJO_WHISTLE, 22, 22000, 0, 0, 19, SFX_43A_BANJO_HUIII, 10, 384, 22, 32767, 0, 0};
+s16 D_80801324_chbadjinjo[6] = {19, SFX_41A_JINJO_HI, 22, 22000, 0, 0};
 
 ActorData* chbadjinjo_entrypoint_0(void)
 {

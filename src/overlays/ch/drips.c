@@ -31,7 +31,7 @@ ActorData* chdrips_entrypoint_0(void)
 
 void chdrips_entrypoint_1(Emitter *arg0, f32* arg1)
 {
-    sfx_playFadeShorthand((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBBD53, arg1, 0x5DC012C);
+    sfx_playFadeShorthand((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBB800 + SFX_553_WATER_RIPPLE, arg1, 0x5DC012C);
     _fxripple_entrypoint_0(0, arg1);
 }
 
@@ -43,7 +43,7 @@ void chdrips_entrypoint_2(Emitter *arg0, f32* arg1)
     func_800BA6B0(fx, -50, 0, -50, 50, 0, 50);
     func_800BA4D0(fx, (s16)arg1[1]);
     func_800BABB8(fx, arg1, NULL, 1.0f, D_80800658_chdrips);
-    sfx_playFadeShorthand((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBBD52, arg1, 0x5DC012C);
+    sfx_playFadeShorthand((((u16)(u32)(rand_fBounded(1.0f, 1.4f) * 1023.0f)) << 21) + 0xBB800 + SFX_552_FREEZING_WATER_TALKING, arg1, 0x5DC012C);
 }
 
 void func_80800260_chdrips(Actor* arg0)

@@ -40,7 +40,7 @@ void func_8080000C_chamazongoldhordeofficial(Actor* arg0);
 s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2);
 
 f32 D_808011C0_chamazongoldhordeofficial[4] = {2.3e+02f, 1.5e+02f, 1e+02f, 1e+02f};
-s16 D_808011D0_chamazongoldhordeofficial[8] = {19, 1212, 13, 217, 294, 22, 15000, 0};
+s16 D_808011D0_chamazongoldhordeofficial[8] = {19, SFX_4BC_STEP, 13, 217, 294, 22, 15000, 0};
 ActorAnimation D_808011E0_chamazongoldhordeofficial[12] = {
     {0.0f, 0, 0},
     {0.6f, ASSET_1B4_ANIM_CHIEF_BLOATAZIN_WALK, 1},
@@ -59,8 +59,8 @@ ActorData D_80801240_chamazongoldhordeofficial = {MARKER_15E_CHIEF_BLOATAZIN, PR
     func_80105834, actor_draw, 0, 0, 2.0f, 0, 0, {{0, 352}}, func_80800630_chamazongoldhordeofficial,
     NULL, 0x84, 0, func_8080000C_chamazongoldhordeofficial, actor_new, {{-32768,
     130}}, func_808006F8_chamazongoldhordeofficial, NULL};
-s16 D_80801288_chamazongoldhordeofficial[6] = {19, 1208, 22, 32760, 0, 0};
-s16 D_80801294_chamazongoldhordeofficial[6] = {19, 1209, 22, 32760, 0, 0};
+s16 D_80801288_chamazongoldhordeofficial[6] = {19, SFX_4B8_CHIEF_BLOATAZIN_UNKNOWN_1, 22, 32760, 0, 0};
+s16 D_80801294_chamazongoldhordeofficial[6] = {19, SFX_4B9_CHIEF_BLOATAZIN_UNKNOWN_2, 22, 32760, 0, 0};
 f32 D_808012A0_chamazongoldhordeofficial[7] = {0.3f, 0.368f, 0.444f, 0.52f, 0.6f, 0.67f, -1.0f};
 f32 D_808012BC_chamazongoldhordeofficial[5] = {0.365f, 0.45f, 0.535f, 0.62f, -1.0f};
 s16 D_808012D0_chamazongoldhordeofficial[6] = {4, 5, 4, 5, 4, 5};
@@ -71,7 +71,7 @@ subaddiedialog_UnkStruct0 D_80801324_chamazongoldhordeofficial = {0, 500, 0, ASS
 subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {FLAG_05A_MT_GOLD_RELIC_RETURNED, 500, 0, ASSET_F2E_DIALOG_CHIEF_BLOATAZIN_THANKS_AGAIN, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 49, 0, 12, 0, 0, 0};
 f32 D_8080135C_chamazongoldhordeofficial[3] = {0.42f, 0.92f, -1.0f};
 f32 D_80801368_chamazongoldhordeofficial[6] = {0.2f, 0.34f, 0.48f, 0.64f, 0.8f, -1.0f};
-s16 D_80801380_chamazongoldhordeofficial[8] = {19, 1554, 13, 268, 294, 0, 0, 0};
+s16 D_80801380_chamazongoldhordeofficial[8] = {19, SFX_612_UNKNOWN, 13, 268, 294, 0, 0, 0};
 
 ActorData* chamazongoldhordeofficial_entrypoint_0(void)
 {

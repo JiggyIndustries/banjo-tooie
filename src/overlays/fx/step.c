@@ -1,28 +1,28 @@
 #include "fx/step.h"
 
-FxStepPairEntry D_80800830_fxstep[26] = {{1, 1028, 1028, 1.0f, 1.2f, 0.05f, 9000}, {2, 1027, 1027, 1.0f, 1.2f, 0.05f, 3000},
-    {3, 1029, 1029, 1.0f, 1.2f, 0.05f, 11000}, {4, 1034, 1034, 1.0f, 1.2f, 0.05f,
-    13000}, {5, 1049, 1049, 1.0f, 1.2f, 0.05f, 9000}, {6, 1026, 1026, 1.0f, 1.2f,
-    0.05f, 7000}, {7, 1051, 1051, 1.0f, 1.0f, 0.05f, 10000}, {8, 1025, 1025, 0.7f,
-    0.8f, 0.05f, 17000}, {11, 1034, 1034, 0.5f, 0.55f, 0.01f, 16000}, {9, 1113, 1113,
-    1.0f, 1.1f, 0.05f, 21000}, {10, 1114, 1114, 1.0f, 1.1f, 0.05f, 21000}, {12, 1154,
-    1154, 0.85f, 0.89f, 0.05f, 21000}, {13, 1008, 1008, 0.96f, 1.04f, 0.02f, 10000},
-    {14, 1034, 1034, 1.2f, 1.35f, 0.05f, 13000}, {15, 1135, 1135, 0.95f, 1.1f, 0.05f,
-    16000}, {16, 1051, 1051, 1.0f, 1.0f, 0.05f, 9000}, {17, 1198, 1198, 1.0f, 1.0f,
-    0.05f, 9000}, {18, 1212, 1212, 1.0f, 1.0f, 0.05f, 9000}, {19, 1390, 1390, 1.0f,
-    1.1f, 0.05f, 11000}, {21, 1034, 1034, 1.0f, 1.2f, 0.05f, 13000}, {22, 1390, 1390,
-    1.0f, 1.1f, 0.05f, 13000}, {23, 1474, 1474, 1.4f, 1.5f, 0.05f, 25000}, {26, 1237,
-    1237, 1.0f, 1.5f, 0.05f, 25000}, {20, 1551, 1551, 1.0f, 1.2f, 0.05f, 11000},
-    {24, 1026, 1026, 1.0f, 1.2f, 0.05f, 7000}, {0, 0, 0, 0.0f, 0.0f, 0.0f, 0}};
-FxStepEntry D_80800AA0_fxstep[23] = {{1, 1098, 1.0f, 0.05f, 12000}, {2, 1102, 1.0f, 0.05f, 3000}, {3, 1029, 1.0f, 0.05f,
-    14000}, {4, 1034, 1.0f, 0.05f, 13000}, {5, 1104, 1.0f, 0.05f, 11000}, {6, 1100,
-    1.0f, 0.05f, 10000}, {7, 1051, 1.0f, 0.05f, 17000}, {8, 1025, 0.7f, 0.05f, 17000},
-    {11, 1034, 0.5f, 0.03f, 17000}, {9, 1113, 1.0f, 0.05f, 22000}, {10, 1114, 1.0f,
-    0.05f, 22000}, {12, 1154, 0.9f, 0.05f, 22000}, {16, 1051, 1.0f, 0.05f, 22000},
-    {17, 1198, 1.0f, 0.05f, 22000}, {18, 1212, 1.0f, 0.05f, 22000}, {19, 1390, 1.0f,
-    0.05f, 32767}, {21, 1034, 1.0f, 0.05f, 13000}, {22, 1390, 0.85f, 0.05f, 28000},
-    {23, 1474, 1.4f, 0.05f, 32000}, {26, 1237, 1.0f, 0.05f, 32000}, {20, 1551, 1.0f,
-    0.05f, 14000}, {24, 1100, 1.0f, 0.05f, 10000}, {0, 0, 0.0f, 0.0f, 0}};
+FxStepPairEntry D_80800830_fxstep[26] = {{1, SFX_404_BANJO_LANDING_04, SFX_404_BANJO_LANDING_04, 1.0f, 1.2f, 0.05f, 9000}, {2, SFX_403_BANJO_LANDING_03, SFX_403_BANJO_LANDING_03, 1.0f, 1.2f, 0.05f, 3000},
+    {3, SFX_405_BANJO_LANDING_06, SFX_405_BANJO_LANDING_06, 1.0f, 1.2f, 0.05f, 11000}, {4, SFX_40A_BANJO_LANDING_07, SFX_40A_BANJO_LANDING_07, 1.0f, 1.2f, 0.05f,
+    13000}, {5, SFX_419_BANJO_LANDING_09, SFX_419_BANJO_LANDING_09, 1.0f, 1.2f, 0.05f, 9000}, {6, SFX_402_BANJO_LANDING_02, SFX_402_BANJO_LANDING_02, 1.0f, 1.2f,
+    0.05f, 7000}, {7, SFX_41B_RUSTLING_NOISE, SFX_41B_RUSTLING_NOISE, 1.0f, 1.0f, 0.05f, 10000}, {8, SFX_401_BANJO_LANDING_01, SFX_401_BANJO_LANDING_01, 0.7f,
+    0.8f, 0.05f, 17000}, {11, SFX_40A_BANJO_LANDING_07, SFX_40A_BANJO_LANDING_07, 0.5f, 0.55f, 0.01f, 16000}, {9, SFX_459_DEAF_THUD, SFX_459_DEAF_THUD,
+    1.0f, 1.1f, 0.05f, 21000}, {10, SFX_45A_METALLIC_THUD, SFX_45A_METALLIC_THUD, 1.0f, 1.1f, 0.05f, 21000}, {12, SFX_482_BANJO_LANDING_10,
+    SFX_482_BANJO_LANDING_10, 0.85f, 0.89f, 0.05f, 21000}, {13, SFX_3F0_BOING, SFX_3F0_BOING, 0.96f, 1.04f, 0.02f, 10000},
+    {14, SFX_40A_BANJO_LANDING_07, SFX_40A_BANJO_LANDING_07, 1.2f, 1.35f, 0.05f, 13000}, {15, SFX_46F_IDLE_PADDLING, SFX_46F_IDLE_PADDLING, 0.95f, 1.1f, 0.05f,
+    16000}, {16, SFX_41B_RUSTLING_NOISE, SFX_41B_RUSTLING_NOISE, 1.0f, 1.0f, 0.05f, 9000}, {17, SFX_4AE_STEP, SFX_4AE_STEP, 1.0f, 1.0f,
+    0.05f, 9000}, {18, SFX_4BC_STEP, SFX_4BC_STEP, 1.0f, 1.0f, 0.05f, 9000}, {19, SFX_56E_BIG_STEP, SFX_56E_BIG_STEP, 1.0f,
+    1.1f, 0.05f, 11000}, {21, SFX_40A_BANJO_LANDING_07, SFX_40A_BANJO_LANDING_07, 1.0f, 1.2f, 0.05f, 13000}, {22, SFX_56E_BIG_STEP, SFX_56E_BIG_STEP,
+    1.0f, 1.1f, 0.05f, 13000}, {23, SFX_5C2_UNKNOWN, SFX_5C2_UNKNOWN, 1.4f, 1.5f, 0.05f, 25000}, {26, SFX_4D5_UNKNOWN,
+    SFX_4D5_UNKNOWN, 1.0f, 1.5f, 0.05f, 25000}, {20, SFX_60F_BANJO_LANDING_05, SFX_60F_BANJO_LANDING_05, 1.0f, 1.2f, 0.05f, 11000},
+    {24, SFX_402_BANJO_LANDING_02, SFX_402_BANJO_LANDING_02, 1.0f, 1.2f, 0.05f, 7000}, {0, 0, 0, 0.0f, 0.0f, 0.0f, 0}};
+FxStepEntry D_80800AA0_fxstep[23] = {{1, SFX_44A_WALKING_NOISE_1, 1.0f, 0.05f, 12000}, {2, SFX_44E_WALKING_NOISE_5, 1.0f, 0.05f, 3000}, {3, SFX_405_BANJO_LANDING_06, 1.0f, 0.05f,
+    14000}, {4, SFX_40A_BANJO_LANDING_07, 1.0f, 0.05f, 13000}, {5, SFX_450_WALKING_NOISE_7, 1.0f, 0.05f, 11000}, {6, SFX_44C_WALKING_NOISE_3,
+    1.0f, 0.05f, 10000}, {7, SFX_41B_RUSTLING_NOISE, 1.0f, 0.05f, 17000}, {8, SFX_401_BANJO_LANDING_01, 0.7f, 0.05f, 17000},
+    {11, SFX_40A_BANJO_LANDING_07, 0.5f, 0.03f, 17000}, {9, SFX_459_DEAF_THUD, 1.0f, 0.05f, 22000}, {10, SFX_45A_METALLIC_THUD, 1.0f,
+    0.05f, 22000}, {12, SFX_482_BANJO_LANDING_10, 0.9f, 0.05f, 22000}, {16, SFX_41B_RUSTLING_NOISE, 1.0f, 0.05f, 22000},
+    {17, SFX_4AE_STEP, 1.0f, 0.05f, 22000}, {18, SFX_4BC_STEP, 1.0f, 0.05f, 22000}, {19, SFX_56E_BIG_STEP, 1.0f,
+    0.05f, 32767}, {21, SFX_40A_BANJO_LANDING_07, 1.0f, 0.05f, 13000}, {22, SFX_56E_BIG_STEP, 0.85f, 0.05f, 28000},
+    {23, SFX_5C2_UNKNOWN, 1.4f, 0.05f, 32000}, {26, SFX_4D5_UNKNOWN, 1.0f, 0.05f, 32000}, {20, SFX_60F_BANJO_LANDING_05, 1.0f,
+    0.05f, 14000}, {24, SFX_44C_WALKING_NOISE_3, 1.0f, 0.05f, 10000}, {0, 0, 0.0f, 0.0f, 0}};
 
 s32 func_80800000_fxstep(FxStep* this)
 {
@@ -40,7 +40,7 @@ s32 func_80800000_fxstep(FxStep* this)
     return func_800C84B0(this->unk0);
 }
 
-void func_80800078_fxstep(FxStep* this, s32 sfx, f32 pitch, f32 range, s32 volume)
+void func_80800078_fxstep(FxStep* this, SfxId sfx, f32 pitch, f32 range, s32 volume)
 {
     f32 halfRange;
     f32 randPitch;
@@ -57,7 +57,7 @@ void func_80800078_fxstep(FxStep* this, s32 sfx, f32 pitch, f32 range, s32 volum
     this->unk26 ^= 1;
 }
 
-void func_8080012C_fxstep(FxStep* this, s32 sfx1, s32 sfx2, f32 pitch1, f32 pitch2, f32 range, s32 volume)
+void func_8080012C_fxstep(FxStep* this, SfxId sfx1, SfxId sfx2, f32 pitch1, f32 pitch2, f32 range, s32 volume)
 {
     f32 pitch;
     f32 halfRange;

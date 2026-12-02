@@ -34,9 +34,9 @@ ActorAnimation D_80800714_chfootwear[2] = {{0.0f, 0, 0}, {1.5f, ASSET_D6_ANIM_TU
 ActorAnimation D_80800724_chfootwear[2] = {{0.0f, 0, 0}, {0.7f, ASSET_67_ANIM_WADING_BOOTS_WALK, 0}};
 ActorAnimation D_80800734_chfootwear[2] = {{0.0f, 0, 0}, {0.8f, ASSET_214_ANIM_SPRINGY_STEP_SHOES_IDLE, 0}};
 ActorAnimation D_80800744_chfootwear[2] = {{0.0f, 0, 0}, {1.8f, ASSET_299_ANIM_CLAW_CLAMBER_BOOTS_IDLE, 0}};
-s16 D_80800754_chfootwear[10] = {19, 1028, 10, 409, 22, 7000, 1, 600, 1500, 0};
+s16 D_80800754_chfootwear[10] = {19, SFX_404_BANJO_LANDING_04, 10, 409, 22, 7000, 1, 600, 1500, 0};
 f32 D_80800768_chfootwear[3] = {0.38f, 0.88f, -1.0f};
-s16 D_80800774_chfootwear[10] = {19, 1008, 10, 358, 22, 23000, 1, 600, 1500, 0};
+s16 D_80800774_chfootwear[10] = {19, SFX_3F0_BOING, 10, 358, 22, 23000, 1, 600, 1500, 0};
 ActorData D_80800788_chfootwear = {
     MARKER_158_GENERIC, PROP_21A_TURBO_TRAINERS, ASSET_617_MODEL_TURBO_TRAINERS, 1, D_80800714_chfootwear, func_808000B8_chfootwear, func_80105834,
     actor_draw, 500, 0, 0.0f, 0, 0, {{16384, 0}}, NULL, func_80108ED0, 0, 0,

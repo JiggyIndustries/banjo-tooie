@@ -74,18 +74,18 @@ ActorData D_80801060_chpawnbroker = {MARKER_2B6_PAWNOS_REGISTER, PROP_354_PAWNOS
     actor_new, {{-32768, 8194}}, NULL, NULL};
 subaddiedialog_UnkStruct2 D_808010A8_chpawnbroker = {0, 0, 480, 83, 0, 12, 38, 50, 1};
 f32 D_808010B8_chpawnbroker[3] = {461.0f, 95.0f, -100.0f};
-s16 D_808010C4_chpawnbroker[4] = {19, 1330, 0, 0};
-s16 D_808010CC_chpawnbroker[6] = {19, 1331, 13, 320, 345, 0};
-s16 D_808010D8_chpawnbroker[6] = {19, 1380, 13, 243, 268, 0};
-s16 D_808010E4_chpawnbroker[6] = {19, 1381, 13, 243, 268, 0};
+s16 D_808010C4_chpawnbroker[4] = {19, SFX_532_PAWNO_SELL, 0, 0};
+s16 D_808010CC_chpawnbroker[6] = {19, SFX_533_UNKNOWN, 13, 320, 345, 0};
+s16 D_808010D8_chpawnbroker[6] = {19, SFX_564_UNKNOWN, 13, 243, 268, 0};
+s16 D_808010E4_chpawnbroker[6] = {19, SFX_565_PAWNO_IDLE, 13, 243, 268, 0};
 f32 D_808010F0_chpawnbroker[4] = {0.18f, 0.28f, 0.36f, -1.0f};
 s16 D_80801100_chpawnbroker[26] = {
     29, ASSET_758_MODEL_JRL_PAWNOS_GLASS_CABINET_SHARD, 20, 43, 204, 307, 45, 500, 600, 27, -1000, -800, 34, 307, 358, 153, 204, 30, 30, 40, 14,
     50, 60, 5, 0, 0
 };
-s16 D_80801134_chpawnbroker[8] = {19, 1165, 24, 1, 1250, 2500, 0, 0};
-s16 D_80801144_chpawnbroker[4] = {19, 1312, 0, 0};
-s16 D_8080114C_chpawnbroker[4] = {19, 1313, 0, 0};
+s16 D_80801134_chpawnbroker[8] = {19, SFX_48D_GLASS_BREAKING_7, 24, 1, 1250, 2500, 0, 0};
+s16 D_80801144_chpawnbroker[4] = {19, SFX_520_UNKNOWN, 0, 0};
+s16 D_8080114C_chpawnbroker[4] = {19, SFX_521_PAWNOS_REGISTER_SELL, 0, 0};
 f32 D_80801154_chpawnbroker[3] = {0.23f, 0.32f, -1.0f};
 
 //Pawno

@@ -19,11 +19,11 @@ void bssplat_entrypoint_0(PlayerState* self)
     player_affectCurrentHealth(self, -sp24);
     if (func_80096694(self) == 3)
     {
-        func_8009DB04(self, 0x417, 0.8f, 0x7FFF);
+        func_8009DB04(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x7FFF);
     }
     else
     {
-        func_8009DB04(self, 0x417, 0.8f, 0x7FFF);
+        func_8009DB04(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x7FFF);
     }
     _badust_entrypoint_8(self);
     _bashake_entrypoint_0(self, 3, 2);
@@ -34,7 +34,7 @@ void func_8080009C_bssplat(PlayerState* self)
     baanim_playForDuration_once(self, ASSET_46_ANIM_BSSPLAT_ENTER, 1.1f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     bssplat_entrypoint_0(self);
-    func_8009DF18(self, 0x427, 1.0f, 0x6D60);
+    func_8009DF18(self, SFX_427_BANJO_AYE_1, 1.0f, 0x6D60);
     self->unk15C.word = 0;
     func_8008E944(self);
 }

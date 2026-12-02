@@ -45,7 +45,7 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 TaxiCallbacks D_80801120_chboggyfatboy = {func_80800BA0_chboggyfatboy, func_80800B38_chboggyfatboy};
 subaddiedialog_UnkStruct1 D_80801128_chboggyfatboy[4] = {{0x201, -1, 1, 0}, {0x601, -2, 2, 0}, {0x400, ASSET_1110_DIALOG_GROGGY_WW_MEET_AS_KAZOOIE, 1, 0}, {0xFFFEDFFF, ASSET_1222_DIALOG_BOGGY_KIDS_WW_REFUSE_TRANSFORMATION, 3, 0}};
-s16 D_80801148_chboggyfatboy[6] = {19, 1316, 10, 204, 0, 0};
+s16 D_80801148_chboggyfatboy[6] = {19, SFX_524_BOGGY_KID_CRYING, 10, 204, 0, 0};
 ActorAnimation D_80801154_chboggyfatboy[17] = {
     {0.0f, 0, 0},
     {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
@@ -71,16 +71,16 @@ ActorData D_808011DC_chboggyfatboy = {MARKER_194_GROGGY, PROP_142_GROGGY, ASSET_
     NULL};
 subaddiedialog_UnkStruct2 D_80801224_chboggyfatboy = {0, 0, 0x190, 61, 0, 0xE, 0x46, 0x3C, 4};
 f32 D_80801234_chboggyfatboy[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};
-s16 D_80801244_chboggyfatboy[6] = {19, 1188, 10, 320, 0, 0};
-s16 D_80801250_chboggyfatboy[6] = {19, 1047, 13, 230, 281, 0};
-s16 D_8080125C_chboggyfatboy[4] = {19, 1038, 0, 0};
+s16 D_80801244_chboggyfatboy[6] = {19, SFX_4A4_UNKNOWN, 10, 320, 0, 0};
+s16 D_80801250_chboggyfatboy[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 230, 281, 0};
+s16 D_8080125C_chboggyfatboy[4] = {19, SFX_40E_METALLIC_HIT_2, 0, 0};
 s16 D_80801264_chboggyfatboy[22] = {29, ASSET_9E3_SPRITE_ORANGE_SPARKLE, 21, 25, 153, 34, 56, 66, 35, 46, 43, 102, 128, 45, 300, 400, 11, 20, 30, 10, 0, 0};
 f32 D_80801290_chboggyfatboy[4] = {0.12f, 0.27f, 0.4f, -1.0f};
-s16 D_808012A0_chboggyfatboy[6] = {1344, 1067, 1368, 1369, 1367, 0};
+s16 D_808012A0_chboggyfatboy[6] = {SFX_540_BLUBBER_TALK_2, SFX_42B_POOP_NOISE, SFX_558_BLUBBER_TALKING_3, SFX_559_BLUBBER_TALKING_4, SFX_557_BLUBBER_TALKING_1, 0};
 f32 D_808012AC_chboggyfatboy[4] = {0.6f, 0.72f, 0.86f, -1.0f};
 s16 D_808012BC_chboggyfatboy[8] = {33, 13, 217, 243, 25, 20000, 24000, 0};
-s16 D_808012CC_chboggyfatboy[14] = {19, 1158, 13, 192, 217, 21, 12, 204, 51, 25, 28000, 32000, 0, 0};
-s16 D_808012E8_chboggyfatboy[12] = {19, 1482, 13, 217, 243, 24, 0, 0, 0, 0, 0, 0};
+s16 D_808012CC_chboggyfatboy[14] = {19, SFX_486_BOILING_AND_BUBBLING, 13, 192, 217, 21, 12, 204, 51, 25, 28000, 32000, 0, 0};
+s16 D_808012E8_chboggyfatboy[12] = {19, SFX_5CA_UNKNOWN, 13, 217, 243, 24, 0, 0, 0, 0, 0, 0};
 
 TaxiCallbacks* chboggyfatboy_entrypoint_0(void)
 {
@@ -277,7 +277,7 @@ s32 chboggyfatboy_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_2D_ITEM_RECEIVED:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801244_chboggyfatboy);
-            timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
+            timed_playSfxAtPosition(1.0f, SFX_525_BOGGY_KID_HAPPY, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
         case EVENT_30_ACTOR_DIALOG_GET_VALUE:

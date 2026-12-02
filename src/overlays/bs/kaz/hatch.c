@@ -84,15 +84,15 @@ void func_80800220_bskazhatch(PlayerState *self) {
     switch (self->unk15C.bytes[0]) {
         case 1:
             if (baanim_isAt(self, 0.01) != 0) {
-                func_8009DEC0(self, 0x459A, 0.95, 1.05, 26000, 26000);
+                func_8009DEC0(self, 0x4000 + SFX_59A_KAZOOIE_HATCH_1, 0.95, 1.05, 26000, 26000);
             }
 
             if (baanim_isAt(self, 0.2) != 0) {
-                func_8009DEC0(self, 0x459B, 0.95, 1.05, 26000, 26000);
+                func_8009DEC0(self, 0x4000 + SFX_59B_KAZOOIE_HATCH_2, 0.95, 1.05, 26000, 26000);
             }
 
             if (baanim_isAt(self, 0.4) != 0) {
-                func_8009DEC0(self, 0x459C, 0.95, 1.05, 26000, 26000);
+                func_8009DEC0(self, 0x4000 + SFX_59C_KAZOOIE_HATCH_3, 0.95, 1.05, 26000, 26000);
             }
 
             if (baanim_isAt(self, 0.46) != 0) {
@@ -106,7 +106,7 @@ void func_80800220_bskazhatch(PlayerState *self) {
 
         case 2:
             if (baanim_isAt(self,  0.6) != 0) {
-                func_8009DEC0(self, 0x4599, 0.95, 1.05, 26000, 26000);
+                func_8009DEC0(self, 0x4000 + SFX_599_KAZOOIE_HATCH_EGG, 0.95, 1.05, 26000, 26000);
             }
             if (baanim_isStopped(self) != 0) {
                 baphysics_set_type(self, BA_PHYSICS_2_NORMAL);
@@ -119,7 +119,7 @@ void func_80800220_bskazhatch(PlayerState *self) {
 
         case 3:
             if (baanim_isAt(self, 0.6) != 0) {
-                func_8009DEC0(self, 0x459D, 0.95, 1.05, 26000, 26000);
+                func_8009DEC0(self, 0x4000 + SFX_59D_KAZOOIE_HATCH_FAIL, 0.95, 1.05, 26000, 26000);
             }
             if (baanim_isStopped(self) != 0) {
                 next_state = func_808001E4_bskazhatch(self);

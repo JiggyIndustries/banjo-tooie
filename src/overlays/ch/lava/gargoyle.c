@@ -56,7 +56,7 @@ s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, s32 arg);
 
 ActorAnimation D_80800CF0_chlavagargoyle[5] = {{0.0f, 0, 0}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 68}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 10}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 68}, {1.0f, ASSET_434_ANIM_HFP_GARGOYLE_ATTACK, 68}};
 Unk80107388Entry D_80800D18_chlavagargoyle[5] = {{2, 0}, {3, 0}, {3, 3}, {4, 0}, {1, 0}};
-s16 D_80800D2C_chlavagargoyle[8] = {19, 1009, 22, 25000, 10, 256, 0, 0};
+s16 D_80800D2C_chlavagargoyle[8] = {19, SFX_3F1_RUBBING, 22, 25000, 10, 256, 0, 0};
 s16 D_80800D3C_chlavagargoyle[32] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 256, 640, 22, 4096, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100,
     32, -30841, -30816, 10, -100, 25, -100, 100, 75, 100, 0
@@ -67,7 +67,7 @@ ActorData D_80800D7C_chlavagargoyle = {
     func_80800000_chlavagargoyle, actor_new, {{-32734, 17425}}, func_80800394_chlavagargoyle,
     D_80800D18_chlavagargoyle
 };
-s16 D_80800DC4_chlavagargoyle[6] = {19, 1155, 10, 256, 0, 0};
+s16 D_80800DC4_chlavagargoyle[6] = {19, SFX_483_FIRE_CRACKING, 10, 256, 0, 0};
 s16 D_80800DD0_chlavagargoyle[28] = {
     29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
     0, 0, 6400, 6400, 23, 128, 0
@@ -129,7 +129,7 @@ void func_80800054_chlavagargoyle(Actor *actor)
                 }
                 if (func_80101E14(actor, 0.18f) && func_8080064C_chlavagargoyle(actor)) {
                     actor_queueSpawnCall(actor, 0);
-                    sfx_playFadeShorthand(0xA63B5DD1, actor->position, 0xFA000FA);
+                    sfx_playFadeShorthand(0xA63B5800 + SFX_5D1_UNKNOWN, actor->position, 0xFA000FA);
                 }
             case 3:
                 break;
@@ -198,8 +198,8 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
             _chskeletonexplode_entrypoint_4(actorList_getFromMarker(event_getPointer()), 2);
             func_800BBCB8(actor->position, LAVAGARGOYLE2_DATA(actor)->unk0, 1.0f, 2,
                           D_80800D3C_chlavagargoyle);
-            sfx_playFadeShorthand(0x7FFB5C13, actor->position, 0x04B000FA);
-            sfx_playFadeShorthand(0x7FFB5C17, actor->position, 0x04B000FA);
+            sfx_playFadeShorthand(0x7FFB5800 + SFX_413_EXPLOSION_1, actor->position, 0x04B000FA);
+            sfx_playFadeShorthand(0x7FFB5800 + SFX_417_HITTING_AN_ENEMY_3, actor->position, 0x04B000FA);
             return 1;
         default:
             return 0;
@@ -348,8 +348,8 @@ void func_80800B8C_chlavagargoyle(Actor *actor, f32 *pos, f32 *target)
     func_800BA22C(emitter, 6);
     func_800BBCB8(pos, pos, actor->scale, 2,
                   D_80800E98_chlavagargoyle);
-    sfx_playFadeShorthand(0x7FFB5C13, actor->position, 0x04B000FA);
-    sfx_playFadeShorthand(0x7FFB5C17, actor->position, 0x04B000FA);
+    sfx_playFadeShorthand(0x7FFB5800 + SFX_413_EXPLOSION_1, actor->position, 0x04B000FA);
+    sfx_playFadeShorthand(0x7FFB5800 + SFX_417_HITTING_AN_ENEMY_3, actor->position, 0x04B000FA);
     _subaddieaudioloop_entrypoint_2(actor);
     _chlightfader_entrypoint_1(actor->unk14, 1.5f, 5);
     actorMarker_mark_delete(actor->unk0);

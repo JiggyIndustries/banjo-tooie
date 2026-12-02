@@ -61,15 +61,15 @@ void bsbanpackwhack_entrypoint_2(PlayerState *self)
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
 
     if (anctrl_isAt(anctrl, 0.23f)) {
-        func_8009DE38(self, 0x587, 1.0f);
+        func_8009DE38(self, SFX_587_BANJO_PACK_WHACK, 1.0f);
     }
 
     if (anctrl_isAt(anctrl, 0.25f)) {
-        func_8009DF94(self, 0x3FF, 1.0f, 22000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 1.0f, 22000);
     }
 
     if (anctrl_isAt(anctrl, 0.5f)) {
-        func_8009DF94(self, 0x3FF, 0.8f, 22000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 0.8f, 22000);
     }
 
     if (_babackpack_get_state(self) == 2) 

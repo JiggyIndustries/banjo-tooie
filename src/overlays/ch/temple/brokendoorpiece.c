@@ -3,7 +3,7 @@
 void func_80800000_chtemplebrokendoorpiece(Actor *arg0);
 s32 chtemplebrokendoorpiece_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800100_chtemplebrokendoorpiece[10] = {19, 1043, 10, 230, 22, 28000, 1, 1250, 2500, 0};
+s16 D_80800100_chtemplebrokendoorpiece[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 1250, 2500, 0};
 s16 D_80800114_chtemplebrokendoorpiece[36] = {
     1296, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,
     20, 40, 20, 32, -32076, -19296, 10, -200, 25, -200, 200, 75, 200, 1306, 0

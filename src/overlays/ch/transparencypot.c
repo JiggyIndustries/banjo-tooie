@@ -12,7 +12,7 @@ ActorData D_808001B0_chtransparencypot = {
     0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, func_8080000C_chtransparencypot,
     actor_new, {{-0x8000, 25600}}, func_80800104_chtransparencypot, NULL
 };
-s16 D_808001F8_chtransparencypot[12] = {19, 1631, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_808001F8_chtransparencypot[12] = {19, SFX_65F_TRANSPARENCY_POT_TOUCH, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chtransparencypot_entrypoint_0(void)
 {

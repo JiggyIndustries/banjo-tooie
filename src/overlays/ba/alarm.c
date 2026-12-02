@@ -41,7 +41,7 @@ void baalarm_entrypoint_3(PlayerState *self, f32 arg1, f32 arg2) {
         if (arg1 != arg2) {
             func_80800294_baalarm(self->alarm->id, 2);
             sfxsource_set_position(self->alarm->id, sp64);
-            sfxsource_setSfxId(self->alarm->id, 0x414);
+            sfxsource_setSfxId(self->alarm->id, SFX_414_ALARMCLOCK);
             sfxsource_setVolume(self->alarm->id, 0x7FFF);
             func_800C3BDC(self->alarm->id);
         }
@@ -51,7 +51,7 @@ void baalarm_entrypoint_3(PlayerState *self, f32 arg1, f32 arg2) {
         while(0.0f < f20){
             if(f20 <= arg1 && arg2 < f20){
             sfxsource_set_position(self->alarm->id, sp64);
-                sfxsource_setSfxId(self->alarm->id, (s0) ? 0x41C: 0x438);
+                sfxsource_setSfxId(self->alarm->id, (s0) ? SFX_41C_CLOCK_TIC_1: SFX_438_CLOCK_TIC_2);
                 sfxsource_setVolume(self->alarm->id, 0x7FFF);
                 func_80800294_baalarm(self->alarm->id, 3);
                 func_800C3BDC(self->alarm->id);

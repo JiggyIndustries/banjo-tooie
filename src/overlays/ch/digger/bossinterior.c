@@ -9,7 +9,7 @@ s32 chdiggerbossinterior_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800230_chdiggerbossinterior = {MARKER_158_GENERIC, PROP_4F7_HAG_1_BOSS_INTERIOR, 0, 1, NULL, chdiggerbossinterior_update, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chdiggerbossinterior,
     actor_new, {{-32768, 1026}}, chdiggerbossinterior_eventHandler, NULL};
-s16 D_80800278_chdiggerbossinterior[12] = {19, 1520, 14, 230, 256, 102, 24, 20, 2, 0, 0, 0};
+s16 D_80800278_chdiggerbossinterior[12] = {19, SFX_5F0_UNKNOWN, 14, 230, 256, 102, 24, 20, 2, 0, 0, 0};
 
 ActorData* chdiggerbossinterior_entrypoint_0(void)
 {

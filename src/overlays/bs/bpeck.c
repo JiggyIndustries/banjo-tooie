@@ -65,7 +65,7 @@ void func_80800168_bsbpeck(PlayerState* self)
             break;
     }
     baflag_set(self, BA_FLAG_5_HAS_PECKED);
-    func_8009DE38(self, 0x442C, sp24);
+    func_8009DE38(self, 0x4000 + SFX_42C_KAZOOIE_RAH, sp24);
     baphysics_set_vertical_velocity(self, 120.0f);
     self->unk160.word += 1;
 }

@@ -29,8 +29,8 @@ void func_80800ED0_chcrusherboulder(Actor* arg0);
 void func_80800D3C_chcrusherboulder(Actor* arg0);
 s32 func_80801184_chcrusherboulder(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80801360_chcrusherboulder[10] = {19, 1228, 10, 256, 22, 32000, 1, 0, 5000, 0};
-s16 D_80801374_chcrusherboulder[10] = {19, 1233, 10, 230, 22, 32000, 1, 10000, 15000, 0};
+s16 D_80801360_chcrusherboulder[10] = {19, SFX_4CC_MOVE_STOP, 10, 256, 22, 32000, 1, 0, 5000, 0};
+s16 D_80801374_chcrusherboulder[10] = {19, SFX_4D1_GGM_JIGGY_BOULDER_OUT_OF_CHUTE, 10, 230, 22, 32000, 1, 10000, 15000, 0};
 extern s16 D_808013EC_chcrusherboulder[8];
 
 void func_80800000_chcrusherboulder(Actor* arg0, GraphicsBuffers* gfx)
@@ -74,7 +74,7 @@ void func_80800100_chcrusherboulder(MumboFx *fx, f32* pos)
     pos[1] -= 300.0f;
 }
 
-s16 D_808013A0_chcrusherboulder[10] = {19, 1197, 10, 230, 22, 24000, 1, 500, 5000, 0};
+s16 D_808013A0_chcrusherboulder[10] = {19, SFX_4AD_MOVE_LOOP, 10, 230, 22, 24000, 1, 500, 5000, 0};
 s32 D_808013B4_chcrusherboulder[3] = {0, 0, 0};
 f32 D_808013C0_chcrusherboulder[2] = {5e+02f, 1e+03f};
 s32 D_808013C8_chcrusherboulder[3] = {0, 255, 0};
@@ -387,7 +387,7 @@ void func_80800F38_chcrusherboulder(Actor* arg0)
     _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808013EC_chcrusherboulder);
 }
 
-s16 D_808013EC_chcrusherboulder[8] = {19, 1234, 22, 32000, 1, 500, 5000, 0};
+s16 D_808013EC_chcrusherboulder[8] = {19, SFX_4D2_UNKNOWN, 22, 32000, 1, 500, 5000, 0};
 s16 D_808013FC_chcrusherboulder[32] = {
     784, 29, ASSET_688_MODEL_UNKNOWN, 10, 0, -100, -50, 0, 100, 50, 27, -1000, -2000, 39, -360, -360, 360, 360, 34,
     640, 1536, 1280, 896, 21, 0, 384, 22, 4, 7, 1, 0, 0

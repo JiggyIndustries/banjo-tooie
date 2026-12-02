@@ -27,7 +27,7 @@ ActorData D_808009C0_chbouncycastle = {MARKER_0AC_DOOR, PROP_3C7_WW_CRAZY_CASTLE
 ActorData D_80800A08_chbouncycastle = {MARKER_0AC_DOOR, PROP_3C8_WW_CRAZY_CASTLE_LOBBY_KAZOOIE_BARRIER, ASSET_7A0_MODEL_WW_CRAZY_CASTLE_LOBBY_BARRIER, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, actor_new,
     {{-32768, 3074}}, func_80800830_chbouncycastle, NULL};
-s16 D_80800A50_chbouncycastle[6] = {19, 1274, 24, 2, 17, 0};
+s16 D_80800A50_chbouncycastle[6] = {19, SFX_4FA_INFLATE, 24, 2, 17, 0};
 f32 D_80800A5C_chbouncycastle[5] = {0.2159091f, 0.4f, 0.65f, 0.88f, 0.0f};
 
 ActorData* chbouncycastle_entrypoint_0(void)

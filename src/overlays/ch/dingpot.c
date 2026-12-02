@@ -63,7 +63,7 @@ void func_80800040_chdingpot(Actor* arg0)
 
         case 4:
             if (func_80101E14(arg0, 0.596f)) {
-                func_800C3F48(0x6CBF441E);
+                func_800C3F48(0x6CBF4000 + SFX_41E_KABOING);
             }
             if (func_80101E14(arg0, 0.63f)) {
                 ml_vec3f_copy(sp24, arg0->position);
@@ -110,7 +110,7 @@ s32 func_8080021C_chdingpot(Actor* arg0, s32 msg, s32 arg2)
 
 void func_808002B4_chdingpot(Actor* arg0, f32* arg1)
 {
-    s16 sfx[2] = {1365, 1366};
+    s16 sfx[2] = {SFX_555_CAULDRON_SQUEAK_1, SFX_556_CAULDRON_SQUEAK_2};
 
     if (func_80101E4C(arg0, arg1)) {
         if (arg0->unk5F == 0) {
@@ -124,7 +124,7 @@ void func_808002B4_chdingpot(Actor* arg0, f32* arg1)
 
 s16 D_808005B8_chdingpot[8] = {774, 13, 256, 281, 22, 11000, 3, 0};
 subaddiedialog_UnkStruct2 D_808005C8_chdingpot = {FLAG_1AC_DIALOG_CK_DINGPOT, 0, 350, 164, 0, 12, 6, 60, 2};
-s16 D_808005D8_chdingpot[12] = {19, 1055, 13, 192, 217, 0, 0, 0, 0, 0, 0, 0};
+s16 D_808005D8_chdingpot[12] = {19, SFX_41F_ORANGE_SPLAT, 13, 192, 217, 0, 0, 0, 0, 0, 0, 0};
 
 s32 func_80800350_chdingpot(Actor* arg0)
 {

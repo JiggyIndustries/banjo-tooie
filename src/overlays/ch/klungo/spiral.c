@@ -16,7 +16,7 @@ ActorData D_80800620_chklungospiral = {MARKER_158_GENERIC, PROP_4EC_KLUNGO_SPIRA
     actor_drawWithPreDrawEvent, 0, 0, 2.0f, FLAG_03C_KLUNGO_INTRO_CUTSCENE, 0, {{16388, 288}}, NULL, NULL, 0, 0, func_8080000C_chklungospiral,
     actor_new, {{-32768, 5142}}, chklungospiral_eventHandler, NULL};
 f32 D_80800668_chklungospiral[3] = {0.0f, 0.5f, -1.0f};
-s16 D_80800674_chklungospiral[10] = {19, 1047, 13, 243, 268, 1, 800, 7500, 0, 0};
+s16 D_80800674_chklungospiral[10] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 243, 268, 1, 800, 7500, 0, 0};
 f32 D_80800688_chklungospiral[6] = {0.06f, 0.15f, 0.24f, 0.53f, 0.61f, -1.0f};
 
 ActorData* chklungospiral_entrypoint_0(void)

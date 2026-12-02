@@ -49,7 +49,7 @@ void bsbshock_entrypoint_0(PlayerState* self) {
     func_800C3418(self->unk164.bytes[0], 0);
     func_800C2E40(self->unk164.bytes[0]);
     sfxSource_setunk43_7ByIndex(self->unk164.bytes[0], 3);
-    sfxsource_setSfxId(self->unk164.bytes[0], 0x41D);
+    sfxsource_setSfxId(self->unk164.bytes[0], SFX_41D_PULLING_NOISE);
     func_800C3730(self->unk164.bytes[0], 1.4f, 0.4f, -1.2f);
     func_80093300(self, -87.0f);
     player_addVertical(self, -87.0f);
@@ -193,13 +193,13 @@ void bsbshock_entrypoint_4(PlayerState* self)
     baphysics_set_horizontal_velocity(self, sp2C, baphysics_get_target_horizontal_velocity(self));
     baphysics_set_vertical_velocity(self, 1250.0f);
     baphysics_set_gravity(self, -1200.0f);
-    func_8009DBF0(self, 0x408, 1.0f);
+    func_8009DBF0(self, SFX_408_SHOCK_SPRING_BOING, 1.0f);
     func_800A0CE8(self, 1);
     func_800A0CF4(self, 1);
     ability_setUsedWithJingle(ABILITY_USED_45_SHOCK_SPRING_JUMP);
     func_80093300(self, -87.0f);
     player_addVertical(self, -87.0f);
-    func_8009DF58(self, 0x43A, 1.0f);
+    func_8009DF58(self, SFX_43A_BANJO_HUIII, 1.0f);
     self->unk160.word = 0;
 }
 

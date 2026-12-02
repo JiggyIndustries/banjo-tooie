@@ -54,7 +54,7 @@ void bskazshock_entrypoint_1(PlayerState *self) {
     func_800C3418(self->unk164.bytes[0], 0);
     func_800C2E40(self->unk164.bytes[0]);
     sfxSource_setunk43_7ByIndex(self->unk164.bytes[0], 3);
-    sfxsource_setSfxId(self->unk164.bytes[0], 0x41D);
+    sfxsource_setSfxId(self->unk164.bytes[0], SFX_41D_PULLING_NOISE);
     func_800C3730(self->unk164.bytes[0], 1.4, 0.4, -1.2);
     self->unk15C.word = 1;
     self->unk160.word = 0;
@@ -157,7 +157,7 @@ void bskazshock_entrypoint_5(PlayerState *self) {
     baphysics_set_horizontal_velocity(self, sp2C[0], baphysics_get_target_horizontal_velocity(self));
     baphysics_set_vertical_velocity(self, 1820);
     baphysics_set_gravity(self, -1200);
-    func_8009DBF0(self, 0x408, 1);
+    func_8009DBF0(self, SFX_408_SHOCK_SPRING_BOING, 1);
     ability_setUsedWithJingle(ABILITY_USED_45_SHOCK_SPRING_JUMP);
     self->unk160.word = 0;
 }
@@ -172,7 +172,7 @@ void bskazshock_entrypoint_6(PlayerState *self) {
     _bskazmove_entrypoint_0(self);
     func_8009BB24(self, sp28);
     if (anctrl_isAt(animCtrl, 0.61) != 0) {
-        func_8009DF58(self, 0x4598, 1);
+        func_8009DF58(self, 0x4000 + SFX_598_KAZOOIE_SPRING_JUMP, 1);
     }
     if ((bakey_released(self, BUTTON_A) != 0) && (sp28[1] > 0.0f)) {
         baphysics_reset_gravity(self);

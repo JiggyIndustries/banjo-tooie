@@ -69,8 +69,8 @@ void func_8080110C_chfiregen(Actor *actor);
 void func_808012F8_chfiregen(Actor *arg0);
 void func_80801300_chfiregen(Actor *actor);
 
-s16 D_80801570_chfiregen[8] = {19, 1205, 13, 230, 281, 24, 0, 0};
-s16 D_80801580_chfiregen[10] = {0x206, 0x13, 0x4B4, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
+s16 D_80801570_chfiregen[8] = {19, SFX_4B5_MOTOR_RUCKUS, 13, 230, 281, 24, 0, 0};
+s16 D_80801580_chfiregen[10] = {0x206, 0x13, SFX_4B4_GENERATOR_RUNNING, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
 ActorAnimation D_80801594_chfiregen[4] = {{0.0f, 0, 0}, {10000000.0f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}, {0.4f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}, {0.6f, ASSET_1D8_ANIM_GENERATOR_CAVERN_TORCH_BURN, 0}};
 ActorData D_808015B4_chfiregen = {MARKER_244_GGM_GENERATOR_CAVERN_TORCH, PROP_1AA_GGM_GENERATOR_CAVERN_TORCH_1, ASSET_66C_MODEL_GGM_GENERATOR_CAVERN_TORCH, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,

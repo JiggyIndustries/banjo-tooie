@@ -15,7 +15,7 @@ s32 func_8080010C_chelectricfence(Actor* arg0, s32 arg1, s32 arg2);
 ActorData D_808004C0_chelectricfence = {MARKER_331_ELECTRIC_BARRIER, PROP_3D3_ELECTRIC_FENCE, ASSET_79D_MODEL_WW_ELECTRIC_FENCE, 1, NULL, func_80800060_chelectricfence, func_80105834, actor_draw,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chelectricfence,
     actor_new, {{-32768, 8192}}, func_8080010C_chelectricfence, NULL};
-s16 D_80800508_chelectricfence[10] = {19, 1463, 14, 243, 268, 25, 22, 18000, 0, 0};
+s16 D_80800508_chelectricfence[10] = {19, SFX_5B7_FORCE_FIELD_LOOP, 14, 243, 268, 25, 22, 18000, 0, 0};
 s16 D_8080051C_chelectricfence[30] = {
     29, ASSET_9CD_SPRITE_ELECTRICITY, 27, -1000, -800, 45, 300, 400, 14, 20, 20, 22, 4352, 24, 0, 1, 2560, 3840, 34, 64, 89,
     25, 51, 21, 0, 204, 43, 281, 332, 0
@@ -24,7 +24,7 @@ s16 D_80800558_chelectricfence[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 45, 10, 30, 14, 20, 20, 32, -16192, -16192, 22, 8, 34, 204, 256, 307, 358, 21, 0, 153,
     43, 281, 332, 0, 0
 };
-s16 D_8080058C_chelectricfence[6] = {19, 1200, 10, 332, 24, 0};
+s16 D_8080058C_chelectricfence[6] = {19, SFX_4B0_XMAS_LIGHTS_FLICKERING, 10, 332, 24, 0};
 s32 D_80800598_chelectricfence[3] = {0xE0, 0xE0, 0xFF};
 s16 D_808005A4_chelectricfence[30] = {
     52, 29, ASSET_9CD_SPRITE_ELECTRICITY, 22, 4608, 24, 0, 4, 7680, 8960, 34, 64, 89, 25, 51, 21, 25, 230, 1, 0, 0, 0, 0, 0,

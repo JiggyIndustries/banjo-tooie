@@ -94,7 +94,7 @@ void func_80800180_bashoes(PlayerState* self, BaFlagId flag)
         _baalarm_entrypoint_3(self, prev, now);
         if (now == 0.0f && prev != now && baflag_isFalse(self, BA_FLAG_14_LOSE_BOGGY_RACE))
         {
-            func_8009DE38(self, (player_getTransformation(self) == TRANSFORM_B_KAZOOIE) ? 0x459D : 0x3EB, 1.0f);
+            func_8009DE38(self, (player_getTransformation(self) == TRANSFORM_B_KAZOOIE) ? 0x4000 + SFX_59D_KAZOOIE_HATCH_FAIL : SFX_3EB_BANJO_TIMEOUT, 1.0f);
         }
     }
     if (baflag_isTrue(self, flag))

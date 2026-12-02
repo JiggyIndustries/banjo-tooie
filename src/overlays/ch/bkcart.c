@@ -86,13 +86,13 @@ void func_80800130_chbkcart(Actor* arg0)
             func_801026CC(arg0, D_80800864_chbkcart, BKCART_DATA(arg0)->speed);
             func_8010C3A8(arg0, 0x305425, func_800F3780(func_80101F24(arg0), D_80800828_chbkcart, 6));
             if (func_80101E4C(arg0, D_80800858_chbkcart)) {
-                sfx_playFadeShorthand(0xBFCFA447, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0xBFCFA000 + SFX_447_BEEHIVE_CLONK, arg0->position, 0x4B000FA);
             }
             break;
 
         case 3:
             if (func_80101E14(arg0, 0.58f)) {
-                sfx_playFadeShorthand(0xBFD77447, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0xBFD77000 + SFX_447_BEEHIVE_CLONK, arg0->position, 0x4B000FA);
             } else if (func_80101DDC(arg0)) {
                 func_80102424(arg0, 2);
             }
@@ -100,7 +100,7 @@ void func_80800130_chbkcart(Actor* arg0)
 
         case 4:
             if (func_80101E14(arg0, 0.58f)) {
-                sfx_playFadeShorthand(0xBFD77447, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0xBFD77000 + SFX_447_BEEHIVE_CLONK, arg0->position, 0x4B000FA);
             } else if (func_80101DDC(arg0)) {
                 _subaddiefade_entrypoint_3(arg0);
             }
@@ -120,14 +120,14 @@ s32 func_808004DC_chbkcart(Actor* arg0, s32 msg, s32 arg2)
                 arg0 = _chbounce_entrypoint_5(0x13, arg0);
                 actor_queueSpawnCall(arg0, 0);
                 actor_disableCollision(arg0);
-                sfx_playFadeShorthand(0x7FFB5C16, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_416_HITTING_AN_ENEMY_2, arg0->position, 0x4B000FA);
             }
             return TRUE;
 
         case EVENT_3F_ACTOR_HIT:
             if (!arg0->unk78_2) {
                 func_80102424(arg0, 3);
-                sfx_playFadeShorthand(0x7FFB5C16, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_416_HITTING_AN_ENEMY_2, arg0->position, 0x4B000FA);
             }
             return TRUE;
 

@@ -4,8 +4,8 @@ void chlavaentrancebridge_update(Actor* arg0);
 void func_80800000_chlavaentrancebridge(Actor* arg0);
 s32 chlavaentrancebridge_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800220_chlavaentrancebridge[4] = {19, 1197, 2, 0};
-s16 D_80800228_chlavaentrancebridge[4] = {19, 1228, 2, 0};
+s16 D_80800220_chlavaentrancebridge[4] = {19, SFX_4AD_MOVE_LOOP, 2, 0};
+s16 D_80800228_chlavaentrancebridge[4] = {19, SFX_4CC_MOVE_STOP, 2, 0};
 ActorData D_80800230_chlavaentrancebridge = {MARKER_158_GENERIC, PROP_38E_HFP_ENTRANCE_BRIDGE, 0, 1, NULL, chlavaentrancebridge_update, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800000_chlavaentrancebridge,
     actor_new, {{-32768, 9218}}, chlavaentrancebridge_eventHandler, NULL};

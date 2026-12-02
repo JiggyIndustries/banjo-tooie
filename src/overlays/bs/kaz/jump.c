@@ -60,9 +60,9 @@ void bskazjump_entrypoint_0(PlayerState *self) {
     }
     baphysics_set_gravity(self, -1000);
     if (self->unk164.word != 0) {
-        func_8009DE38(self, 0x4432, 1);
+        func_8009DE38(self, 0x4000 + SFX_432_KAZOOIE_RUUH, 1);
     } else {
-        func_8009DE38(self, 0x4432, 1);
+        func_8009DE38(self, 0x4000 + SFX_432_KAZOOIE_RUUH, 1);
     }
     baflag_clear(self, BA_FLAG_12_HAS_FLAPPED);
     baflag_clear(self, BA_FLAG_5_HAS_PECKED);
@@ -327,7 +327,7 @@ void bskazjump_entrypoint_13(PlayerState *self) {
     if (bafalldamage_get_state(self) == 1) {
         _batimer_set(self, 0, 0.5);
         _batimer_set(self, 1, 0.41);
-        func_8009DF18(self, 0x4668, 1, 22000);
+        func_8009DF18(self, 0x4000 + SFX_668_KAZOOIE_TUMBLE_2, 1, 22000);
     } else {
         _batimer_set(self, 0, 0);
         _batimer_set(self, 1, 0.01);
@@ -340,7 +340,7 @@ void bskazjump_entrypoint_14(PlayerState *self) {
 
     next_state = BS_STATE_0_INVALID;
     if (_batimer_decrement(self, 1) != 0) {
-        func_8009DF18(self, 0x4667, 1, 32000);
+        func_8009DF18(self, 0x4000 + SFX_667_KAZOOIE_TUMBLE_1, 1, 32000);
     }
     _batimer_decrement(self, 0);
     _bskazmove_entrypoint_0(self);

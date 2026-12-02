@@ -31,7 +31,7 @@ ActorData D_808006A0_chconga = {MARKER_1B5_CONGA, PROP_333_CONGA, ASSET_693_MODE
     NULL};
 f32 D_808006E8_chconga[4] = {343.0f, 343.0f, 343.0f, 171.5f};
 subaddiedialog_UnkStruct0 D_808006F8_chconga = {FLAG_0A1_DIALOG_WW_CONGA, 400, 0, 0, 1, ASSET_120E_DIALOG_NPC_REFUSE_ENTRY, 0, 82, 0, 12, 6, 60, 2};
-s16 D_80800714_chconga[8] = {19, 1047, 13, 358, 384, 22, 12000, 0};
+s16 D_80800714_chconga[8] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 358, 384, 22, 12000, 0};
 f32 D_80800724_chconga[7] = {0.42f, 0.48f, 0.54f, 0.68f, 0.75f, 0.81f, -1.0f};
 
 ActorData* chconga_entrypoint_0(void)

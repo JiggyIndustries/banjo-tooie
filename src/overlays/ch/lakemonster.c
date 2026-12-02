@@ -117,13 +117,13 @@ ActorAnimation D_80801FF0_chlakemonster[8] = {
     {51.0f, ASSET_169_ANIM_CHOMPASAURUS_IDLE, 68},
     {17.0f, ASSET_169_ANIM_CHOMPASAURUS_IDLE, 2},
 };
-s16 D_80802030_chlakemonster[10] = {19, 1359, 13, 243, 256, 24, 1, 2500, 5000, 0};
-s16 D_80802044_chlakemonster[10] = {19, 1358, 13, 243, 256, 24, 1, 2500, 5000, 0};
-s16 D_80802058_chlakemonster[18] = {19, 1361, 13, 204, 230, 24, 1, 2500, 5000, 0, 19, 1263, 24, 1, 2500, 5000, 0, 0};
-s16 D_8080207C_chlakemonster[8] = {19, 1364, 24, 1, 2500, 5000, 0, 0};
-s16 D_8080208C_chlakemonster[12] = {19, 1360, 13, 217, 243, 22, 16000, 1, 2500, 5000, 0, 0};
-s16 D_808020A4_chlakemonster[12] = {19, 1360, 13, 271, 296, 22, 16000, 1, 2500, 5000, 0, 0};
-s16 D_808020BC_chlakemonster[12] = {19, 1005, 13, 102, 128, 22, 12000, 1, 2500, 5000, 0, 0};
+s16 D_80802030_chlakemonster[10] = {19, SFX_54F_CHOMPASAURUS_UNKNOWN, 13, 243, 256, 24, 1, 2500, 5000, 0};
+s16 D_80802044_chlakemonster[10] = {19, SFX_54E_UNKNOWN, 13, 243, 256, 24, 1, 2500, 5000, 0};
+s16 D_80802058_chlakemonster[18] = {19, SFX_551_UNKNOWN, 13, 204, 230, 24, 1, 2500, 5000, 0, 19, SFX_4EF_UNKNOWN, 24, 1, 2500, 5000, 0, 0};
+s16 D_8080207C_chlakemonster[8] = {19, SFX_554_CHOMPASAURUS_SWALLOW, 24, 1, 2500, 5000, 0, 0};
+s16 D_8080208C_chlakemonster[12] = {19, SFX_550_CHOMPASAURUS_BREATHE, 13, 217, 243, 22, 16000, 1, 2500, 5000, 0, 0};
+s16 D_808020A4_chlakemonster[12] = {19, SFX_550_CHOMPASAURUS_BREATHE, 13, 271, 296, 22, 16000, 1, 2500, 5000, 0, 0};
+s16 D_808020BC_chlakemonster[12] = {19, SFX_3ED_BUBBLE_POP, 13, 102, 128, 22, 12000, 1, 2500, 5000, 0, 0};
 f32 D_808020D4_chlakemonster[3] = {0.0f, -1.9e+03f, 0.0f};
 s16 D_808020E0_chlakemonster[20] = {29, ASSET_9F3_MODEL_WATER_DROP, 32, -1, -332, 27, -3500, -3500, 7, 1, 21, 0, 204, 43, 128, 256, 22, 4096, 0, 0};
 s16 D_80802108_chlakemonster[18] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, -32766, 34, 128, 128, 1408, 1920, 21, 51, 128, 43, 25, 64, 0, 0};
@@ -149,7 +149,7 @@ s16 D_8080229C_chlakemonster[22] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 42, 0, 25, 384, 384, 21, 51, 179, 22, 512, 32, -15164, -160, 34, 128, 192, 384, 640,
     0, 0
 };
-s16 D_808022C8_chlakemonster[12] = {518, 19, 1004, 10, 37, 22, 0, 1, 2500, 5000, 0, 0};
+s16 D_808022C8_chlakemonster[12] = {518, 19, SFX_3EC_CCW_DOOR_OPENING, 10, 37, 22, 0, 1, 2500, 5000, 0, 0};
 ActorData D_808022E0_chlakemonster = {MARKER_2E6_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, PROP_301_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, ASSET_74B_MODEL_TDL_INSIDE_MOUNTAIN_LAKE_PLATFORM, 1, NULL, func_80801A60_chlakemonster, func_80105834, actor_draw,
     0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, func_808018AC_chlakemonster, NULL, 0, 0,
     func_80801834_chlakemonster, actor_new, {{-32760, 1026}}, func_80801E60_chlakemonster,

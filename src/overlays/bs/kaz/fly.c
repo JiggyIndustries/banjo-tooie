@@ -174,7 +174,7 @@ void func_80800320_bskazfly(PlayerState *self) {
         if (anctrl_isAt(animCtrl, 0.39) != 0) {
             anctrl_setDuration(animCtrl, 2.4);
             baphysics_set_vertical_velocity(self, 1600);
-            func_8009DE38(self, 0x406, 0.7);
+            func_8009DE38(self, SFX_406_TAKING_FLIGHT_LIFTOFF, 0.7);
             self->unk160.word = 1;
         }
     } else {
@@ -282,7 +282,7 @@ void func_80800540_bskazfly(PlayerState *self) {
             break;
     }
     if (anctrl_isAt(animCtrl, 0.1358) != 0) {
-        func_8009DFD4(self, 1023, 0.6, 0.7, 10000, 12000);
+        func_8009DFD4(self, SFX_3FF_CLAW_SWIPE, 0.6, 0.7, 10000, 12000);
     }
     _bafly_entrypoint_8(self, 300, 80, 800, -300.0f, -50.0f, -700.0f, -1000.0f);
     self->kazfly->unk0 = ml_max_f(self->kazfly->unk0 - time_getDelta(), 0);
@@ -327,7 +327,7 @@ void func_80800974_bskazfly(PlayerState *self) {
     player_getCoords(self, sp1C);
     ml_vec3f_add(sp1C, self->kazfly->unk10);
     func_800A34AC(self, sp1C);
-    func_8009DF58(self, 0x40D, 1);
+    func_8009DF58(self, SFX_40D_BEAK_BUSTER_GROUND, 1);
 }
 
 void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
@@ -354,7 +354,7 @@ void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
             func_800A4DA4(self, 4);
             _ncbadive_entrypoint_4(func_800A4CA8(self), self->kazfly->unk10);
             _ncbafly_entrypoint_5(func_800A4CA8(self), 1);
-            func_8009DF94(self, 0x442E, 1, 28000);
+            func_8009DF94(self, 0x4000 + SFX_42E_KAZOOIE_AUW, 1, 28000);
             baflag_clear(self, BA_FLAG_1C);
             player_getCoords(self, self->kazfly->unk4);
             _chusefeather_entrypoint_1(self->unk184, 0);
@@ -364,7 +364,7 @@ void func_808009C8_bskazfly(PlayerState *self, s32 arg1) {
             func_800A4DA4(self, 4);
             _ncbadive_entrypoint_4(func_800A4CA8(self), self->kazfly->unk10);
             anctrl_setDuration(animCtrl, 0.05);
-            func_8009DF94(self, 0x4437, 1.3, 0x7FFF);
+            func_8009DF94(self, 0x4000 + SFX_437_KAZOOIE_RRRUH, 1.3, 0x7FFF);
             baflag_set(self, BA_FLAG_1C);
             _batimer_set(self, 1, 0.0001);
             break;
@@ -532,8 +532,8 @@ void func_8080111C_bskazfly(PlayerState *self) {
     baphysics_reset_gravity(self);
     baphysics_reset_terminal_velocity(self);
     func_80093360(self, 0);
-    func_8009DF94(self, 0x442F, 1, 0x7FFF);
-    func_8009DB04(self, 0x444, 1, 0x7FFF);
+    func_8009DF94(self, 0x4000 + SFX_42F_KAZOOIE_HUGHH, 1, 0x7FFF);
+    func_8009DB04(self, SFX_444_CARTOONY_FALL, 1, 0x7FFF);
     self->kazfly->unk0 = 0.35f;
     self->unk160.word = 0;
 }
@@ -580,7 +580,7 @@ void func_80801320_bskazfly(PlayerState *self) {
 
     temp_v0 = bs_getNextState(self);
     if ((temp_v0 == 0x15D) || (temp_v0 == 0x162)) {
-        func_8009DBF0(self, 0x4435, 1);
+        func_8009DBF0(self, 0x4000 + SFX_435_KAZOOIE_BRUIII, 1);
     }
 
     func_80800188_bskazfly(self);
@@ -610,7 +610,7 @@ void func_80801448_bskazfly(PlayerState *self) {
     baanim_playForDuration_onceSmooth(self, ASSET_11D_ANIM_BSKAZFLY_BEAK_BOMB_CRASH, 1.3);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     func_800A0CF4(self, 1);
-    func_8009DF18(self, 0x417, 0.8, 0x7FFF);
+    func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8, 0x7FFF);
     func_8009D820(self, 1.8);
     _bamotor_entrypoint_1(self, 1, 0.5, 0.5);
     if (sp2C == 0xE0) {
@@ -631,12 +631,12 @@ void func_80801550_bskazfly(PlayerState *self) {
 
     animCtrl2 = baanim_getAnimCtrlPtr(self);
     if (anctrl_isAt(animCtrl2, 0.3659) != 0) {
-        func_8009DF18(self, 0x417, 1, 0x36B0);
-        func_8009DF18(self, 0x4454, 1, 0x6D60);
+        func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 1, 0x36B0);
+        func_8009DF18(self, 0x4000 + SFX_454_KAZOOIE_RAWW, 1, 0x6D60);
     }
     if (anctrl_isAt(animCtrl2, 0.6862) != 0) {
-        func_8009DF18(self, 0x417, 0.8, 0x4650);
-        func_8009DF18(self, 0x4454, 1, 0x55F0);
+        func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8, 0x4650);
+        func_8009DF18(self, 0x4000 + SFX_454_KAZOOIE_RAWW, 1, 0x55F0);
     }
     if (anctrl_isAt(animCtrl2, 0.92) != 0) {
         baphysics_set_target_horizontal_velocity(self, 0);
@@ -771,7 +771,7 @@ void func_80801A38_bskazfly(PlayerState *self) {
 
     next_state = BS_STATE_0_INVALID;
     if (anctrl_isAt(baanim_getAnimCtrlPtr(self), 0.1358) != 0) {
-        func_8009DEC0(self, 0x3FF, 0.6, 0.7, 10000, 12000);
+        func_8009DEC0(self, SFX_3FF_CLAW_SWIPE, 0.6, 0.7, 10000, 12000);
     }
 
     if (func_8008E124(self) == 0) {

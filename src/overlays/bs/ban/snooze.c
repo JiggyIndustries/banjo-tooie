@@ -122,7 +122,7 @@ void func_808001FC_bsbansnooze(PlayerState* self) {
     baanim_playForDuration_onceSmooth(self, ASSET_276_ANIM_BSBANSNOOZE_ENTER, 1.5f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    func_8009DE38(self, 0x583, 1.0f);
+    func_8009DE38(self, SFX_583_BANJO_CLIMB_1, 1.0f);
     bainput_enable(self, BA_INPUT_1_ROTATE_CAMERA_RIGHT, 0);
 }
 
@@ -132,10 +132,10 @@ void func_80800278_bsbansnooze(PlayerState* self) {
     nextState = BS_STATE_0_INVALID;
     bainput_enable(self, BA_INPUT_1_ROTATE_CAMERA_RIGHT, 1);
     if (baanim_isAt(self, 0.18f) != 0) {
-        func_8009DF58(self, 0x58C, 1.0f);
+        func_8009DF58(self, SFX_58C_BANJO_SNOOZE_ENTER, 1.0f);
     }
     if (baanim_isAt(self, 0.22f) != 0) {
-        func_8009DB04(self, 0x3FF, 1.0f, 0x55F0);
+        func_8009DB04(self, SFX_3FF_CLAW_SWIPE, 1.0f, 0x55F0);
     }
     if (baanim_isAt(self, 0.1184f) != 0) {
         func_800A0CD0(self, 0);
@@ -165,7 +165,7 @@ void func_8080039C_bsbansnooze(PlayerState* self) {
     baanim_playForDuration_onceSmooth(self, ASSET_279_ANIM_BSBANSNOOZE_EXIT, 1.6f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    func_8009DF94(self, 0x58D, 1.0f, 0x7530);
+    func_8009DF94(self, SFX_58D_BANJO_SNOOZE_EXIT, 1.0f, 0x7530);
 }
 
 void func_80800414_bsbansnooze(PlayerState* self) {
@@ -173,7 +173,7 @@ void func_80800414_bsbansnooze(PlayerState* self) {
 
     nextState = BS_STATE_0_INVALID;
     if (baanim_isAt(self, 0.77f) != 0) {
-        func_8009DE38(self, 0x584, 1.1f);
+        func_8009DE38(self, SFX_584_BANJO_CLIMB_2, 1.1f);
     }
     if (baanim_isAt(self, 0.6556f) != 0) {
         _babackpack_set_state(self, 1);
@@ -343,11 +343,11 @@ void func_808008A4_bsbansnooze(PlayerState* self)
         }
         if (baanim_isAt(self, var_f0) != 0)
         {
-            func_8009DEC0(self, 0x441, 0.93f, 1.08f, 0x4E20, 0x55F0);
+            func_8009DEC0(self, SFX_441_BANJO_RAAOWW, 0.93f, 1.08f, 0x4E20, 0x55F0);
         }
         if (baanim_isAt(self, 0.5f) != 0)
         {
-            func_8009DFD4(self, 0x442, 0.93f, 1.08f, 0x4E20, 0x55F0);
+            func_8009DFD4(self, SFX_442_BANJO_PHEWWW, 0.93f, 1.08f, 0x4E20, 0x55F0);
         }
     }
     if (baanim_isAt(self, 0.99f) != 0)

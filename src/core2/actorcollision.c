@@ -161,7 +161,7 @@ void actorCollision_applyDamage(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 
             marker_callCollisionFunc(victim, attacker, health_idx);
         }
         if (health_idx && knockback) {
-            func_800C4B7C(actor->unk6C_9 == PROP_31E_EEL ? 0x41F : 0x415);
+            func_800C4B7C(actor->unk6C_9 == PROP_31E_EEL ? SFX_41F_ORANGE_SPLAT : SFX_415_HITTING_AN_ENEMY_1);
             func_8010D930(1, actor->unk70_0, actor->position, D_8012460C);
             if (func_80102FA0(info, 0x2000000) || func_80102FA0(info, 0x1000000)) {
                 _subaddiejoy_entrypoint_10(actor, 1.0f, 0.25f);

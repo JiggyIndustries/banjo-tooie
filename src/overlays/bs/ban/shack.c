@@ -187,7 +187,7 @@ void func_8080037C_bsbanshack(PlayerState* self) {
     nextState = BS_STATE_0_INVALID;
     bainput_enable(self, BA_INPUT_5_EXIT_FIRST_PERSON, 1);
     if (baanim_isAt(self, 0.31f) != 0) {
-        func_8009DBF0(self, 0x3FF, 0.9f);
+        func_8009DBF0(self, SFX_3FF_CLAW_SWIPE, 0.9f);
     }
     if (baanim_isAt(self, 0.1976f) != 0) {
         self->unk15C.bytes[1] = 1;
@@ -223,10 +223,10 @@ void func_808004AC_bsbanshack(PlayerState* self)
     nextState = BS_STATE_0_INVALID;
     sp28 = baanim_getAnimCtrlPtr(self);
     if (anctrl_isAt(sp28, 0.29f) != 0) {
-        func_8009DEC0(self, 0x583, 0.95f, 1.05f, 0x55F0, 0x55F0);
+        func_8009DEC0(self, SFX_583_BANJO_CLIMB_1, 0.95f, 1.05f, 0x55F0, 0x55F0);
     }
     if (anctrl_isAt(sp28, 0.74f) != 0) {
-        func_8009DEC0(self, 0x584, 0.95f, 1.05f, 0x55F0, 0x55F0);
+        func_8009DEC0(self, SFX_584_BANJO_CLIMB_2, 0.95f, 1.05f, 0x55F0, 0x55F0);
     }
     if (baanim_isAt(self, 0.1351f) != 0) {
         baphysics_set_vertical_velocity(self, 600.0f);
@@ -268,7 +268,7 @@ void func_808005DC_bsbanshack(PlayerState* self, s32 arg1)
         func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
         baphysics_set_vertical_velocity(self, 610.0f);
         baphysics_set_gravity(self, -1000.0f);
-        func_8009DF18(self, 0x589, 1.0f, 0x3A98);
+        func_8009DF18(self, SFX_589_BANJO_SHACK_JUMP, 1.0f, 0x3A98);
         break;
     case 2:
         baanim_setEndAndDuration(self, 0.81f, 3.2f);
@@ -371,7 +371,7 @@ void func_808009E4_bsbanshack(PlayerState* self)
     func_800A2CE8(self, 0.75f, 3);
     if (baanim_isAt(self, 0.51f) != 0)
     {
-        func_8009DF18(self, rand_f() < 0.5f ? 0x58A : 0x58B, 1.0f, 0x1388);
+        func_8009DF18(self, rand_f() < 0.5f ? SFX_58A_BANJO_PACK_MOVE_1 : SFX_58B_BANJO_PACK_MOVE_2, 1.0f, 0x1388);
     }
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && (func_8009BCD4(self, 3.0f) != 0))
     {

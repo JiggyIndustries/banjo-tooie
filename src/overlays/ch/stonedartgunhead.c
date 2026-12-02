@@ -42,11 +42,11 @@ ActorAnimation D_80800E20_chstonedartgunhead[11] = {
     {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 74},
     {0.0f, ASSET_1A2_ANIM_SPUT_SPUT_HIDE, 4},
 };
-s16 D_80800E78_chstonedartgunhead[4] = {19, 1196, 0, 0};
-s16 D_80800E80_chstonedartgunhead[6] = {19, 1210, 13, 179, 180, 0};
-s16 D_80800E8C_chstonedartgunhead[8] = {19, 1210, 22, 20000, 13, 153, 154, 0};
-s16 D_80800E9C_chstonedartgunhead[8] = {19, 1210, 22, 15000, 13, 128, 129, 0};
-s16 D_80800EAC_chstonedartgunhead[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
+s16 D_80800E78_chstonedartgunhead[4] = {19, SFX_4AC_SHOOT, 0, 0};
+s16 D_80800E80_chstonedartgunhead[6] = {19, SFX_4BA_UNKNOWN, 13, 179, 180, 0};
+s16 D_80800E8C_chstonedartgunhead[8] = {19, SFX_4BA_UNKNOWN, 22, 20000, 13, 153, 154, 0};
+s16 D_80800E9C_chstonedartgunhead[8] = {19, SFX_4BA_UNKNOWN, 22, 15000, 13, 128, 129, 0};
+s16 D_80800EAC_chstonedartgunhead[8] = {19, SFX_4AD_MOVE_LOOP, 22, 25000, 1, 250, 2700, 0};
 s16 D_80800EBC_chstonedartgunhead[18] = {2064, 29, ASSET_668_MODEL_UNKNOWN, 20, 45, 800, 1000, 27, -1000, -800, 34, 179, 204, 179, 179, 12, 100, 0};
 s16 D_80800EE0_chstonedartgunhead[24] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 768, 768, 1664, 2048, 21, 0, 38, 25, 0, 7, 45, 350, 450, 32,
@@ -60,7 +60,7 @@ s16 D_80800F58_chstonedartgunhead[36] = {
     22, 4, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
     -50, 50, 100, 50, 10, -10, 0, -10, 10, 0, 10, 27, -20, 30, 0
 };
-s16 D_80800FA0_chstonedartgunhead[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
+s16 D_80800FA0_chstonedartgunhead[8] = {19, SFX_407_EGGSHELL_BREAKING, 22, 13000, 13, 435, 460, 0};
 ActorData D_80800FB0_chstonedartgunhead = {MARKER_161_DART, PROP_123_SPUT_SPUT_DART, ASSET_664_MODEL_MT_DART, 1, NULL, func_80800C28_chstonedartgunhead, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800BE8_chstonedartgunhead,
     actor_new, {{-32704, 0}}, func_80800D50_chstonedartgunhead, NULL};
@@ -273,7 +273,7 @@ void func_80800908_chstonedartgunhead(Actor* this, Unk80132ED0* arg1)
         pos[1] += 115.0f;
         scale -= 0.19f;
     }
-    func_800C4104(0x413, 0.7f, 0x7D00, this->position, 1250.0f, 2500.0f);
+    func_800C4104(SFX_413_EXPLOSION_1, 0.7f, 0x7D00, this->position, 1250.0f, 2500.0f);
     actor_mark_delete(this);
 }
 

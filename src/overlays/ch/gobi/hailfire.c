@@ -25,7 +25,7 @@ ActorData D_80800788_chgobihailfire = {MARKER_188_GOBI, PROP_3E3_HFP_GOBI, ASSET
 ActorData D_808007D0_chgobihailfire = {MARKER_158_GENERIC, PROP_500_GOBI_HFP_UNKNOWN, ASSET_912_MODEL_GOBI_HFP_UNKNOWN, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2050}}, NULL, NULL};
-s16 D_80800818_chgobihailfire[12] = {19, 1226, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800818_chgobihailfire[12] = {19, SFX_4CA_GOBI_CRYING, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chgobihailfire_entrypoint_0(void)
 {

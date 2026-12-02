@@ -40,8 +40,8 @@ ActorData D_80800A18_chpickups = {MARKER_158_GENERIC, PROP_516_PICKUP_PINK_EGG, 
 ActorData D_80800A60_chpickups = {MARKER_158_GENERIC, PROP_4B7_PICKUP_EMPTY_HONEYCOMB, ASSET_612_MODEL_EMPTY_HONEYCOMB, 5, NULL, func_80800638_chpickups, func_80105834, actor_draw,
     0, 0, 0.8f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{0,
     0}}, func_80800084_chpickups, NULL};
-s16 D_80800AA8_chpickups[8] = {19, 1055, 10, 256, 22, 25000, 0, 0};
-s16 D_80800AB8_chpickups[12] = {19, 1048, 10, 194, 22, 25000, 1, 1000, 2000, 0, 0, 0};
+s16 D_80800AA8_chpickups[8] = {19, SFX_41F_ORANGE_SPLAT, 10, 256, 22, 25000, 0, 0};
+s16 D_80800AB8_chpickups[12] = {19, SFX_418_EGG_BOUNCE_1, 10, 194, 22, 25000, 1, 1000, 2000, 0, 0, 0};
 
 ActorData* chpickups_entrypoint_0(void)
 {

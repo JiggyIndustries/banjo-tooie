@@ -38,7 +38,7 @@ void func_80800000_bainvisible(PlayerState* self, BaInvisibleFade* fade, s32 sta
     case 3:
         if (fade == fade0)
         {
-            func_8009DBF0(self, 0x65E, 1.0f);
+            func_8009DBF0(self, SFX_65E_DISAPPEAR, 1.0f);
         }
         break;
     case 4:
@@ -204,7 +204,7 @@ void bainvisible_entrypoint_6(PlayerState* self)
             if (bastatetimer_isDone(self, BA_STATE_TIMER_ID_9_UNKNOWN))
             {
                 func_80800000_bainvisible(self, fade, 1);
-                func_8009DBF0(self, 0x65D, 1.0f);
+                func_8009DBF0(self, SFX_65D_INVISIBLE_APPEAR, 1.0f);
             }
             if (fade->unk1C)
             {

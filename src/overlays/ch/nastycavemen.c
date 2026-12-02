@@ -35,15 +35,15 @@ ActorAnimation D_808010B0_chnastycavemen[7] = {
 ActorData D_808010E8_chnastycavemen = {MARKER_1DE_UNGA_BUNGA_RELIC_GUARD, PROP_1DA_UNGA_BUNGA_RELIC_GUARD, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
     func_80800B10_chnastycavemen, 0, 0, 0.0f, 0, 0, {{4, 1056}}, NULL, NULL, 0x58,
     0, NULL, actor_new, {{-31744, 21522}}, func_808009BC_chnastycavemen, NULL};
-s16 D_80801130_chnastycavemen[4] = {19, 1462, 0, 0};
-s16 D_80801138_chnastycavemen[6] = {19, 1478, 13, 204, 217, 0};
-s16 D_80801144_chnastycavemen[6] = {19, 1479, 13, 204, 217, 0};
-s16 D_80801150_chnastycavemen[4] = {19, 1194, 0, 0};
-s16 D_80801158_chnastycavemen[6] = {19, 1486, 10, 230, 0, 0};
+s16 D_80801130_chnastycavemen[4] = {19, SFX_5B6_CAVEMAN_SCARED, 0, 0};
+s16 D_80801138_chnastycavemen[6] = {19, SFX_5C6_SLEEP_1, 13, 204, 217, 0};
+s16 D_80801144_chnastycavemen[6] = {19, SFX_5C7_SLEEP_2, 13, 204, 217, 0};
+s16 D_80801150_chnastycavemen[4] = {19, SFX_4AA_UNKNOWN, 0, 0};
+s16 D_80801158_chnastycavemen[6] = {19, SFX_5CE_UNKNOWN, 10, 230, 0, 0};
 f32 D_80801164_chnastycavemen[4] = {0.6f, 0.74f, 0.88f, -1.0f};
-s16 D_80801174_chnastycavemen[4] = {19, 1047, 0, 0};
+s16 D_80801174_chnastycavemen[4] = {19, SFX_417_HITTING_AN_ENEMY_3, 0, 0};
 f32 D_8080117C_chnastycavemen[4] = {0.2385f, 0.358f, 0.3946f, -1.0f};
-s16 D_8080118C_chnastycavemen[4] = {19, 1047, 0, 0};
+s16 D_8080118C_chnastycavemen[4] = {19, SFX_417_HITTING_AN_ENEMY_3, 0, 0};
 ActorAnimation D_80801194_chnastycavemen[5] = {{0.0f, 0, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}, {0.6333333f, ASSET_2F6_ANIM_UNGA_BUNGA_WALK, 0}, {3.7f, ASSET_2F5_ANIM_UNGA_BUNGA_ENTRANCE_GUARD_IDLE, 0}};
 ActorData D_808011BC_chnastycavemen = {MARKER_158_GENERIC, PROP_1DB_UNGA_BUNGA_ENTRANCE_GUARD, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
     func_80800E68_chnastycavemen, 0xBB8, 0, 1.0f, 0, 0, {{4, 32}}, func_8080103C_chnastycavemen,

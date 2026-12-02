@@ -22,8 +22,8 @@ void func_80800244_chhoney(Actor* arg0);
 s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80801020_chhoney[4] = {PROP_229_HONEYCOMB, PROP_196_RANDOM_STOP_HONEYCOMB, PROP_197_SKILL_STOP_HONEYCOMB, -1};
-s16 D_80801028_chhoney[8] = {19, 1623, 22, 10000, 290, 2, 29, 0};
-s16 D_80801038_chhoney[8] = {19, 1657, 22, 18000, 1, 1500, 2500, 0};
+s16 D_80801028_chhoney[8] = {19, SFX_657_HONEYCOMB_HEALTH_CYCLE, 22, 10000, 290, 2, 29, 0};
+s16 D_80801038_chhoney[8] = {19, SFX_679_UNKNOWN, 22, 18000, 1, 1500, 2500, 0};
 ActorData D_80801048_chhoney = {MARKER_055_HONEYCOMB, PROP_229_HONEYCOMB, ASSET_704_MODEL_HONEYCOMB_1, 1, NULL, func_80800A5C_chhoney, func_80105834, actor_drawWithPreDrawEvent, 0xBB8,
     0, 1.8f, 0, 0, {{16384, 0}}, func_80800634_chhoney, func_80108ED0, 0, 0, func_80800244_chhoney,
     actor_new, {{-32256, 28752}}, func_8080046C_chhoney, NULL};
@@ -417,7 +417,7 @@ void func_80800A5C_chhoney(Actor* arg0)
                 health = activePlayer_getCurrentHealth();
                 arg0->unk58 = 0.2f;
                 health++;
-                gcsfx_playWithPitch(0x66C, ml_map_f(health, 1.0f, 10.0f, 0.8f, 1.5f), 16000);
+                gcsfx_playWithPitch(SFX_66C_DOUBLE_HEALTH_UPGRADE, ml_map_f(health, 1.0f, 10.0f, 0.8f, 1.5f), 16000);
                 func_8008FC70(health);
                 if (health == arg0->unk6C_0) {
                     func_80090708(0);

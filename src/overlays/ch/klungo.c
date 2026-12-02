@@ -208,7 +208,7 @@ KlungoFight D_808038A0_chklungo[3] = {
      {{0x12, 0x10030}, {0x14, 0x10031}, {2, 0x30}, {3, 0x10438}, {5, 0x438},
       {7, 0x438}, {0xB, 0x438}, {0xD, 0x438}, {0xF, 0x30}, {3, 0x438}},
      0.8f, 0.8f, 15.0f, 20.0f, 1.0f, 2.0f, 500.0f, ASSET_162B_DIALOG_KLUNGO_FIGHT_3_INTRO, ASSET_162C_DIALOG_KLUNGO_FIGHT_3_RETRY, ASSET_162D_DIALOG_KLUNGO_FIGHT_3_DEFEATED, ASSET_1637_DIALOG_KLUNGO_FIGHT_3_LEAVE, 2500, {128, 192, 192, 192}}};
-s16 D_80803A2C_chklungo[8] = {19, 1556, 13, 179, 204, 24, 2, 0};
+s16 D_80803A2C_chklungo[8] = {19, SFX_614_UNKNOWN, 13, 179, 204, 24, 2, 0};
 f32 D_80803A3C_chklungo[4] = {180.0f, 250.0f, 275.0f, 100.0f};
 ActorAnimation D_80803A4C_chklungo[36] = {
     {0.0f, 0, 0},
@@ -252,31 +252,31 @@ ActorData D_80803B6C_chklungo = {MARKER_0B3_KLUNGO, PROP_41E_KLUNGO, 0xFFFF, 1, 
     func_808011B4_chklungo, 0, 0, 2.0f, 0, 0, {{4, 1377}}, func_8080162C_chklungo,
     func_80108ED0, 0xA0, 0, func_8080000C_chklungo, actor_new, {{-32736, 5124}},
     func_80801220_chklungo, NULL};
-s16 D_80803BB4_chklungo[6] = {19, 1383, 10, 179, 2, 0};
-s16 D_80803BC0_chklungo[8] = {19, 1557, 13, 243, 268, 24, 2, 0};
-s16 D_80803BD0_chklungo[8] = {19, 1272, 10, 179, 24, 2, 0, 0};
-s16 D_80803BE0_chklungo[6] = {19, 1186, 24, 2, 0, 0};
-s16 D_80803BEC_chklungo[8] = {19, 1180, 10, 179, 24, 2, 0, 0};
-s16 D_80803BFC_chklungo[8] = {19, 1076, 10, 179, 24, 2, 0, 0};
-s16 D_80803C0C_chklungo[8] = {19, 1466, 13, 243, 268, 24, 2, 0};
+s16 D_80803BB4_chklungo[6] = {19, SFX_567_GRUNTLING_NOISE_1, 10, 179, 2, 0};
+s16 D_80803BC0_chklungo[8] = {19, SFX_615_KLUNGO_GROWN_JUMP, 13, 243, 268, 24, 2, 0};
+s16 D_80803BD0_chklungo[8] = {19, SFX_4F8_UNKNOWN, 10, 179, 24, 2, 0, 0};
+s16 D_80803BE0_chklungo[6] = {19, SFX_4A2_SHWOOP, 24, 2, 0, 0};
+s16 D_80803BEC_chklungo[8] = {19, SFX_49C_CROC_BITE, 10, 179, 24, 2, 0, 0};
+s16 D_80803BFC_chklungo[8] = {19, SFX_434_GULPING, 10, 179, 24, 2, 0, 0};
+s16 D_80803C0C_chklungo[8] = {19, SFX_5BA_TWINKLY_DEATH, 13, 243, 268, 24, 2, 0};
 f32 D_80803C1C_chklungo[4] = {0.43f, 0.5f, 0.6f, -1.0f};
 f32 D_80803C2C_chklungo[4] = {0.81f, 0.88f, 0.95f, -1.0f};
-s16 D_80803C3C_chklungo[12] = {19, 1047, 22, 18000, 13, 243, 268, 1, 800, 7500, 0, 0};
+s16 D_80803C3C_chklungo[12] = {19, SFX_417_HITTING_AN_ENEMY_3, 22, 18000, 13, 243, 268, 1, 800, 7500, 0, 0};
 f32 D_80803C54_chklungo[6] = {0.06f, 0.15f, 0.24f, 0.53f, 0.61f, -1.0f};
-s16 D_80803C6C_chklungo[4] = {19, 1047, 2, 0};
-s16 D_80803C74_chklungo[8] = {19, 1556, 10, 179, 24, 2, 0, 0};
-s16 D_80803C84_chklungo[10] = {774, 19, 1271, 13, 140, 166, 24, 2, 17, 0};
-s16 D_80803C98_chklungo[8] = {19, 1272, 13, 192, 217, 24, 2, 0};
-s16 D_80803CA8_chklungo[8] = {19, 1261, 13, 192, 217, 2, 0, 0};
-s16 D_80803CB8_chklungo[4] = {19, 1047, 2, 0};
+s16 D_80803C6C_chklungo[4] = {19, SFX_417_HITTING_AN_ENEMY_3, 2, 0};
+s16 D_80803C74_chklungo[8] = {19, SFX_614_UNKNOWN, 10, 179, 24, 2, 0, 0};
+s16 D_80803C84_chklungo[10] = {774, 19, SFX_4F7_UNKNOWN, 13, 140, 166, 24, 2, 17, 0};
+s16 D_80803C98_chklungo[8] = {19, SFX_4F8_UNKNOWN, 13, 192, 217, 24, 2, 0};
+s16 D_80803CA8_chklungo[8] = {19, SFX_4ED_APPEAR, 13, 192, 217, 2, 0, 0};
+s16 D_80803CB8_chklungo[4] = {19, SFX_417_HITTING_AN_ENEMY_3, 2, 0};
 s16 D_80803CC0_chklungo[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
     45, 250, 350, 282, 0
 };
-s16 D_80803CF4_chklungo[8] = {19, 1043, 24, 13, 192, 217, 2, 0};
+s16 D_80803CF4_chklungo[8] = {19, SFX_413_EXPLOSION_1, 24, 13, 192, 217, 2, 0};
 u8 D_80803D04_chklungo[6][3] = {{1, 2, 3}, {1, 3, 2}, {2, 1, 3}, {2, 3, 1}, {3, 2, 1}, {3, 1, 2}};
-s16 D_80803D18_chklungo[8] = {19, 1535, 13, 217, 243, 24, 2, 0};
-s16 D_80803D28_chklungo[8] = {19, 1200, 13, 243, 268, 2, 0, 0};
+s16 D_80803D18_chklungo[8] = {19, SFX_5FF_DISAPPEAR, 13, 217, 243, 24, 2, 0};
+s16 D_80803D28_chklungo[8] = {19, SFX_4B0_XMAS_LIGHTS_FLICKERING, 13, 243, 268, 2, 0, 0};
 f32 D_80803D38_chklungo[6] = {0.0f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
 
 ActorData* chklungo_entrypoint_0(void)

@@ -74,8 +74,8 @@ Vec2f D_808016E8_chmasterjiggy[2] = {{0.0f, 1.0f}, {1.0f, 0.0f}};
 ActorData D_808016F8_chmasterjiggy = {MARKER_158_GENERIC, PROP_4B1_MASTER_JIGGY_BEAM, ASSET_81B_MODEL_BEAM, 1, NULL, func_80800A40_chmasterjiggy, func_80102EC0, func_80800C08_chmasterjiggy,
     0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800DDC_chmasterjiggy, NULL, 0, 0, func_8080095C_chmasterjiggy,
     actor_new, {{-32768, 1026}}, func_80801030_chmasterjiggy, NULL};
-s16 D_80801740_chmasterjiggy[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
-s16 D_80801750_chmasterjiggy[8] = {19, 1193, 22, 24000, 10, 256, 0, 0};
+s16 D_80801740_chmasterjiggy[8] = {19, SFX_673_UNKNOWN, 32, 2, 10, 217, 0, 0};
+s16 D_80801750_chmasterjiggy[8] = {19, SFX_4A9_UNKNOWN, 22, 24000, 10, 256, 0, 0};
 Vec2f D_80801760_chmasterjiggy[2] = {{0.0f, 0.0f}, {1.0f, 1.0f}};
 Vec2f D_80801770_chmasterjiggy[4] = {{0.0f, 0.0f}, {0.2f, 0.0f}, {0.8f, 1.0f}, {1.0f, 1.0f}};
 s32 D_80801790_chmasterjiggy[3] = {255, 255, 255};

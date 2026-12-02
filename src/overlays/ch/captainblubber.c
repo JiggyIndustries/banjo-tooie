@@ -365,22 +365,22 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
         case ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE:
             frames1 = D_808016E8_chcaptainblubber;
             if (func_80101E4C(arg0, frames1.unk0)) {
-                sfx_playFadeShorthand(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119564, arg0->position, 0x4B000FA);
-                sfx_playFadeShorthand(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119614, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119000 + SFX_564_UNKNOWN, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x119000 + SFX_614_UNKNOWN, arg0->position, 0x4B000FA);
             }
             if (func_80101E14(arg0, 0.22f)) {
-                sfx_playFadeShorthand(0x4CB194E3, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x4CB19000 + SFX_4E3_UNKNOWN, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.4f)) {
-                sfx_playFadeShorthand(0x4CB194E4, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x4CB19000 + SFX_4E4_UNKNOWN, arg0->position, 0x4B000FA);
             }
             break;
 
         case ASSET_1C0_ANIM_CAPTAIN_BLUBBER_UNKNOWN:
             if (func_80101E14(arg0, 0.14f)) {
-                sfx_playFadeShorthand(0x7FF19612, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FF19000 + SFX_612_UNKNOWN, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.55f)) {
                 particles = TRUE;
-                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x1B5C50, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x1B5800 + SFX_450_WALKING_NOISE_7, arg0->position, 0x4B000FA);
             }
             break;
 
@@ -389,18 +389,18 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             frames3 = D_80801704_chcaptainblubber;
             if (arg0->unk70_10 == 0xB) {
                 if (func_80101E14(arg0, 0.24f)) {
-                    func_800C3F48(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x9C612);
+                    func_800C3F48(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x9C000 + SFX_612_UNKNOWN);
                 }
             } else if (func_80101E4C(arg0, frames2.unk0)) {
                 if (arg0->unk70_10 == 9) {
-                    func_800C3F48(0x7FE7D612);
+                    func_800C3F48(0x7FE7D000 + SFX_612_UNKNOWN);
                 } else {
-                    sfx_playFadeShorthand(0x7FE7D612, arg0->position, 0x4B000FA);
+                    sfx_playFadeShorthand(0x7FE7D000 + SFX_612_UNKNOWN, arg0->position, 0x4B000FA);
                 }
             }
             if (func_80101E4C(arg0, frames3.unk0)) {
                 particles = TRUE;
-                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x177450, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x177000 + SFX_450_WALKING_NOISE_7, arg0->position, 0x4B000FA);
             }
             break;
 
@@ -408,7 +408,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             frames4 = D_80801710_chcaptainblubber;
             if (func_80101E4C(arg0, frames4.unk0)) {
                 particles = TRUE;
-                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x119451, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x119000 + SFX_451_WALKING_NOISE_8, arg0->position, 0x4B000FA);
             }
             break;
 
@@ -417,16 +417,16 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             frames6 = D_80801738_chcaptainblubber;
             if (func_80101E4C(arg0, frames5.unk0)) {
                 particles = TRUE;
-                sfx_playFadeShorthand((((rand_iBounded(0x36B0, 0x3E81) >> 5) & 0x3FF) << 11) + ((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x451, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand((((rand_iBounded(0x36B0, 0x3E81) >> 5) & 0x3FF) << 11) + ((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + SFX_451_WALKING_NOISE_8, arg0->position, 0x4B000FA);
             }
             break;
 
         case ASSET_16D_ANIM_CHRIS_P_BACON_HIT_SHARED:
             if (func_80101E14(arg0, 0.07f)) {
-                sfx_playFadeShorthand(0x7FF19612, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FF19000 + SFX_612_UNKNOWN, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.9f)) {
                 particles = TRUE;
-                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x9C451, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(((u16)(rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) + 0x9C000 + SFX_451_WALKING_NOISE_8, arg0->position, 0x4B000FA);
             }
             break;
     }

@@ -21,7 +21,7 @@ void func_80090E48(PlayerState* self)
 	func_800BABB8(func_8009FBB0(self, pos, 0.0f), NULL, NULL, 1.0f, D_80117DB0);
 	if (self->unk30->unkF && self->unk30->unk0 == 0.0f) {
 		self->unk30->unk0 = 0.12f;
-		func_8009DF94(self, 0x3ED, rand_fBounded(0.5f, 0.7f), 6000);
+		func_8009DF94(self, SFX_3ED_BUBBLE_POP, rand_fBounded(0.5f, 0.7f), 6000);
 	}
 }
 

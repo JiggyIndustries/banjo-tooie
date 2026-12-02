@@ -42,7 +42,7 @@ f32 D_80800760_chamazonstadiumguard[4] = {2.3e+02f, 1.6e+02f, 1e+02f, 1e+02f};
 subaddiedialog_UnkStruct0 D_80800770_chamazonstadiumguard = {FLAG_059_DIALOG_MT_OFFICER_UNOGOPAZ_AS_STONY, 300, ASSET_F0A_DIALOG_OFFICER_UNOGOPAZ_MEET_AS_STONY, 0, 0xFFFFFFFF, 0, 0, 48, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct0 D_8080078C_chamazonstadiumguard = {FLAG_058_DIALOG_MT_OFFICER_UNOGOPAZ, 300, ASSET_F09_DIALOG_OFFICER_UNOGOPAZ_FIRST_MEET, ASSET_F0B_DIALOG_OFFICER_UNOGOPAZ_REMINDER, 513, ASSET_120E_DIALOG_NPC_REFUSE_ENTRY, 0, 48, 0, 14, 0, 0, 4};
 subaddiedialog_UnkStruct0 D_808007A8_chamazonstadiumguard = {0, 300, 0, ASSET_F0C_DIALOG_OFFICER_UNOGOPAZ_REMINDER_AS_STONY, 128, 0, 0, 48, 0, 14, 0, 0, 7};
-s16 D_808007C4_chamazonstadiumguard[6] = {19, 1380, 13, 243, 268, 0};
+s16 D_808007C4_chamazonstadiumguard[6] = {19, SFX_564_UNKNOWN, 13, 243, 268, 0};
 f32 D_808007D0_chamazonstadiumguard[4] = {0.68f, 0.8f, 0.92f, -1.0f};
 
 ActorData* chamazonstadiumguard_entrypoint_0(void)

@@ -1106,6 +1106,6 @@ u32 func_80801F18_gcnewpause(PauseState *a0)
 	return 0x0;
 }
 
-s16 D_808021C0_gcnewpause[6] = {19, 1126, 29, 24, 0, 0};
+s16 D_808021C0_gcnewpause[6] = {19, SFX_466_PAUSE_MENU_ENTER, 29, 24, 0, 0};
 f32 D_808021CC_gcnewpause[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 f32 D_808021E4_gcnewpause[6] = {0.0f, 0.0f, 0.4f, 1.0f, 1.0f, 0.0f};

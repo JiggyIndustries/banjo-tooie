@@ -32,7 +32,7 @@ ActorData D_808004C0_chklungodoors = {MARKER_0AC_DOOR, PROP_41F_KLUNGO_FIGHT_DOO
 ActorData D_80800508_chklungodoors = {MARKER_0AC_DOOR, PROP_420_KLUNGO_FIGHT_DOOR_2, ASSET_7AE_MODEL_KLUNGO_FIGHT_DOOR, 1, NULL, func_80800234_chklungodoors, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800018_chklungodoors,
     actor_new, {{-32760, 11266}}, func_80800300_chklungodoors, NULL};
-s16 D_80800550_chklungodoors[16] = {19, 1463, 1, 200, 2000, 10, 358, 22, 32000, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800550_chklungodoors[16] = {19, SFX_5B7_FORCE_FIELD_LOOP, 1, 200, 2000, 10, 358, 22, 32000, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chklungodoors_entrypoint_0(void)
 {

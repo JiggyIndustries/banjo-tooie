@@ -280,7 +280,7 @@ void func_80800540_bsbansack(PlayerState* self)
     baanim_playForDuration_onceSmooth(self, ASSET_143_ANIM_BSBANSACK_ENTER, 2.0f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    func_8009DE38(self, 0x583, 1.0f);
+    func_8009DE38(self, SFX_583_BANJO_CLIMB_1, 1.0f);
     bainput_enable(self, BA_INPUT_2_ENTER_FIRST_PERSON, 0);
 }
 
@@ -294,11 +294,11 @@ void func_808005BC_bsbansack(PlayerState* self)
     bainput_enable(self, BA_INPUT_2_ENTER_FIRST_PERSON, 1);
     if (anctrl_isAt(sp24, 0.19f) != 0)
     {
-        func_8009DE38(self, 0x57C, 1.0f);
+        func_8009DE38(self, SFX_57C_BANJO_JUMP_1, 1.0f);
     }
     if (anctrl_isAt(sp24, 0.2f) != 0)
     {
-        func_8009DBF0(self, 0x3FF, 0.9f);
+        func_8009DBF0(self, SFX_3FF_CLAW_SWIPE, 0.9f);
     }
     if (anctrl_isAt(sp24, 0.48f) != 0)
     {
@@ -306,7 +306,7 @@ void func_808005BC_bsbansack(PlayerState* self)
     }
     if (anctrl_isAt(sp24, 0.52f) != 0)
     {
-        func_8009DE38(self, 0x584, 1.0f);
+        func_8009DE38(self, SFX_584_BANJO_CLIMB_2, 1.0f);
     }
     if (anctrl_isAt(sp24, 0.123f) != 0)
     {
@@ -368,11 +368,11 @@ void func_80800810_bsbansack(PlayerState* self)
     nextState = BS_STATE_0_INVALID;
     if (anctrl_isAt(temp_v0, 0.2f) != 0)
     {
-        func_8009DE38(self, 0x583, 1.1f);
+        func_8009DE38(self, SFX_583_BANJO_CLIMB_1, 1.1f);
     }
     if (anctrl_isAt(temp_v0, 0.2f) != 0)
     {
-        func_8009DBF0(self, 0x3FF, 0.9f);
+        func_8009DBF0(self, SFX_3FF_CLAW_SWIPE, 0.9f);
     }
     if (anctrl_isAt(temp_v0, 0.73f) != 0)
     {
@@ -380,7 +380,7 @@ void func_80800810_bsbansack(PlayerState* self)
     }
     if (anctrl_isAt(temp_v0, 0.77f) != 0)
     {
-        func_8009DE38(self, 0x584, 1.1f);
+        func_8009DE38(self, SFX_584_BANJO_CLIMB_2, 1.1f);
     }
     if (anctrl_getAnimTimer(temp_v0) < 0.515f)
     {
@@ -455,7 +455,7 @@ void func_80800AF4_bsbansack(PlayerState* self, s32 arg1)
     case 1:
         sp2C = baanim_getAnimCtrlPtr(self);
         func_80800A78_bsbansack(self);
-        func_8009DB04(self, 0x3F0, rand_fBounded(0.96f, 1.04f), 0x2710);
+        func_8009DB04(self, SFX_3F0_BOING, rand_fBounded(0.96f, 1.04f), 0x2710);
         func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
         baphysics_set_gravity(self, -1350.0f);
         if (bastick_distance(self) != 0.0f)
@@ -834,7 +834,7 @@ void func_80801680_bsbansack(PlayerState* self, s32 arg1)
         inWater = player_inWater(self);
         var_a2 = player_isStable(self) != 0 || inWater;
         func_80800A78_bsbansack(self);
-        func_8009DB04(self, 0x3F0, rand_fBounded(0.96f, 1.04f), 0x2710);
+        func_8009DB04(self, SFX_3F0_BOING, rand_fBounded(0.96f, 1.04f), 0x2710);
         func_800A2EEC(self, 4);
         func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
         if (bastick_distance(self) != 0.0f)
@@ -926,7 +926,7 @@ void func_80801A64_bsbansack(PlayerState* self)
     case 1:
         if (baanim_isAt(self, 0.05f) != 0)
         {
-            func_8009DEC0(self, 0x58A, 0.95f, 1.05f, 0x2328, 0x2AF8);
+            func_8009DEC0(self, SFX_58A_BANJO_PACK_MOVE_1, 0.95f, 1.05f, 0x2328, 0x2AF8);
         }
         if ((func_8008DF8C(self, 0x82) != 0) || (func_80800AA4_bsbansack(self) != 0))
         {

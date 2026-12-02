@@ -27,7 +27,7 @@ typedef struct {
 } TimedFunction;
 
 typedef struct {
-    s32 sfx_id;
+    SfxId sfx_id;
     f32 unk4;
     u32 unk8;
     f32 unkC[3];
@@ -47,13 +47,13 @@ TimedFunction* __timedFuncQueue_insert(f32, s32, void (*)(), s32, s32, s32, s32,
 void __timedFunc_execute(TimedFunction*);
 void func_800C9974(u32, u32);
 void func_800C9994(u32, u32, u32);
-void func_800C99B4(s32, s32, s32);
+void func_800C99B4(SfxId, s32, s32);
 void __timed_playSfxAtPosition(unkStruct800C99F0*);
 void func_800C9A38(unkStruct800C9A38*);
 void func_800C9AB0(s32);
 void func_800C9B30(Unk80132ED0*, s32, s32);
 void func_800C9B84(void);
-void timed_playSfx(f32, s32, f32, s32);
+void timed_playSfx(f32, SfxId, f32, s32);
 void func_800C9C04(f32, u32, u32);
 void timed_playSfxAtPosition(f32, u32, f32, u32, f32*, f32, f32);
 void func_800C9CD0(f32, Unk80132ED0*, u32, u32, f32*, s16);

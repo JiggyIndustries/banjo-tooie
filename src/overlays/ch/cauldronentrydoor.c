@@ -18,9 +18,9 @@ void func_80800398_chcauldronentrydoor(Actor* arg0);
 void func_808001FC_chcauldronentrydoor(Actor* arg0);
 s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80800520_chcauldronentrydoor[10] = {19, 1463, 14, 243, 268, 25, 22, 32700, 0, 0};
-s16 D_80800534_chcauldronentrydoor[6] = {19, 1223, 24, 2, 0, 0};
-s16 D_80800540_chcauldronentrydoor[8] = {19, 1287, 24, 2, 10, 140, 0, 0};
+s16 D_80800520_chcauldronentrydoor[10] = {19, SFX_5B7_FORCE_FIELD_LOOP, 14, 243, 268, 25, 22, 32700, 0, 0};
+s16 D_80800534_chcauldronentrydoor[6] = {19, SFX_4C7_HEAVYDOOR_SLAM, 24, 2, 0, 0};
+s16 D_80800540_chcauldronentrydoor[8] = {19, SFX_507_UNKNOWN, 24, 2, 10, 140, 0, 0};
 ActorData D_80800550_chcauldronentrydoor = {MARKER_331_ELECTRIC_BARRIER, PROP_395_CAULDRON_KEEP_LASER_GRID, ASSET_8ED_MODEL_CAULDRON_KEEP_LASER_GRID, 1, NULL, func_808000C8_chcauldronentrydoor, func_80105834, actor_draw,
     0, 0, 0.0f, FLAG_58E_CK_LASER_GRID_DEACTIVATED, 0, {{0, 7168}}, func_80800370_chcauldronentrydoor, func_80108ED0,
     0, 0x18, func_80800000_chcauldronentrydoor, actor_new, {{-32768, 1024}},

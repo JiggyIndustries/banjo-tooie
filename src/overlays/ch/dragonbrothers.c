@@ -160,20 +160,20 @@ void func_80804E1C_chdragonbrothers(Actor *actor);
 void func_80804DB0_chdragonbrothers(Actor *arg0);
 void func_80804CD0_chdragonbrothers(Actor *actor);
 
-s16 D_808053A0_chdragonbrothers[8] = {19, 1197, 22, 18000, 1, 2000, 5000, 0};
-s16 D_808053B0_chdragonbrothers[12] = {19, 1541, 13, 243, 268, 22, 32767, 1, 8000, 10000, 0, 0};
-s16 D_808053C8_chdragonbrothers[12] = {19, 1584, 13, 243, 268, 22, 24000, 1, 8000, 10000, 0, 0};
+s16 D_808053A0_chdragonbrothers[8] = {19, SFX_4AD_MOVE_LOOP, 22, 18000, 1, 2000, 5000, 0};
+s16 D_808053B0_chdragonbrothers[12] = {19, SFX_605_DRAGON_BROTHER_DIE, 13, 243, 268, 22, 32767, 1, 8000, 10000, 0, 0};
+s16 D_808053C8_chdragonbrothers[12] = {19, SFX_630_DRAGON_BROTHER_TALK, 13, 243, 268, 22, 24000, 1, 8000, 10000, 0, 0};
 s16 D_808053E0_chdragonbrothers[24] = {
-    19, 1536, 13, 243, 268, 22, 24000, 1, 5000, 10000, 0, 0, 19, 1182, 13, 243, 268, 22, 18000, 1,
+    19, SFX_600_DRAGON_BROTHER_ATTACK, 13, 243, 268, 22, 24000, 1, 5000, 10000, 0, 0, 19, SFX_49E_LIP_SMACK, 13, 243, 268, 22, 18000, 1,
     5000, 7500, 0, 0
 };
-s16 D_80805410_chdragonbrothers[10] = {19, 1046, 10, 192, 22, 24000, 1, 8000, 10000, 0};
-s16 D_80805424_chdragonbrothers[12] = {19, 1023, 13, 204, 230, 25, 18000, 24000, 1, 5000, 10000, 0};
-s16 D_8080543C_chdragonbrothers[6] = {19, 1670, 24, 2, 0, 0};
-s16 D_80805448_chdragonbrothers[12] = {19, 1043, 13, 243, 268, 22, 28000, 1, 10000, 15000, 0, 0};
-s16 D_80805460_chdragonbrothers[10] = {19, 1537, 13, 243, 268, 24, 1, 5000, 10000, 0};
-s16 D_80805474_chdragonbrothers[10] = {19, 1539, 13, 243, 268, 24, 1, 5000, 10000, 0};
-s16 D_80805488_chdragonbrothers[8] = {19, 1228, 22, 12000, 1, 2500, 5000, 0};
+s16 D_80805410_chdragonbrothers[10] = {19, SFX_416_HITTING_AN_ENEMY_2, 10, 192, 22, 24000, 1, 8000, 10000, 0};
+s16 D_80805424_chdragonbrothers[12] = {19, SFX_3FF_CLAW_SWIPE, 13, 204, 230, 25, 18000, 24000, 1, 5000, 10000, 0};
+s16 D_8080543C_chdragonbrothers[6] = {19, SFX_686_HFP_EGG_POD_HIT, 24, 2, 0, 0};
+s16 D_80805448_chdragonbrothers[12] = {19, SFX_413_EXPLOSION_1, 13, 243, 268, 22, 28000, 1, 10000, 15000, 0, 0};
+s16 D_80805460_chdragonbrothers[10] = {19, SFX_601_UNKNOWN, 13, 243, 268, 24, 1, 5000, 10000, 0};
+s16 D_80805474_chdragonbrothers[10] = {19, SFX_603_ICE_ROCK_THROW, 13, 243, 268, 24, 1, 5000, 10000, 0};
+s16 D_80805488_chdragonbrothers[8] = {19, SFX_4CC_MOVE_STOP, 22, 12000, 1, 2500, 5000, 0};
 ActorAnimation D_80805498_chdragonbrothers[24] = {
     {0.0f, 0, 0},
     {12.0f, ASSET_4B6_ANIM_DRAGON_BROTHER_IDLE, 1},
@@ -200,14 +200,14 @@ ActorAnimation D_80805498_chdragonbrothers[24] = {
     {3.0f, ASSET_35F_ANIM_DRAGON_BROTHER_LEAVE, 66},
     {0.53f, ASSET_338_ANIM_DRAGON_BROTHER_UNKNOWN, 577},
 };
-s16 D_80805558_chdragonbrothers[12] = {19, 1540, 13, 243, 268, 22, 32767, 1, 8000, 10000, 0, 0};
+s16 D_80805558_chdragonbrothers[12] = {19, SFX_604_DRAGON_BROTHER_HIT, 13, 243, 268, 22, 32767, 1, 8000, 10000, 0, 0};
 f32 D_80805570_chdragonbrothers[3] = {0.0f, 0.0f, 3.1e+03f};
 f32 D_8080557C_chdragonbrothers[3] = {0.0f, 2.5e+02f, 0.0f};
 s16 D_80805588_chdragonbrothers[28] = {
     29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 600, 24,
     0, 0, 6400, 6400, 23, 128, 0
 };
-s16 D_808055C0_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
+s16 D_808055C0_chdragonbrothers[14] = {19, SFX_483_FIRE_CRACKING, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
 s16 D_808055DC_chdragonbrothers[22] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 21, 0, 76, 34, 409, 512, 307, 409, 43, 64, 166, 27, 300, 600, 23, 128, 0, 0
 };
@@ -219,7 +219,7 @@ f32 D_80805640_chdragonbrothers[4] = {800.0f, 250.0f, 250.0f, 650.0f};
 f32 D_80805650_chdragonbrothers[3] = {0.0f, 0.0f, 2960.0f};
 f32 D_8080565C_chdragonbrothers[3] = {0.0f, 0.0f, 2960.0f};
 f32 D_80805668_chdragonbrothers[4] = {0.05f, 0.2f, 0.27f, -1.0f};
-s16 D_80805678_chdragonbrothers[14] = {19, 1538, 518, 7, 22, 18000, 14, 243, 268, 64, 1, 5000, 7500, 0};
+s16 D_80805678_chdragonbrothers[14] = {19, SFX_602_DRAGON_BROTHER_SWEEP_LOOP, 518, 7, 22, 18000, 14, 243, 268, 64, 1, 5000, 7500, 0};
 f32 D_80805694_chdragonbrothers[5] = {0.03f, 0.31f, 0.57f, 0.83f, -1.0f};
 ActorData D_808056A8_chdragonbrothers = {MARKER_02E_DRAGON_BROTHER, PROP_377_DRAGON_BROTHER, ASSET_7FC_MODEL_CHILLI_BILLI, 3, D_80805498_chdragonbrothers, func_80802574_chdragonbrothers,
     func_80105834, func_808034DC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 1388}},
@@ -242,7 +242,7 @@ ActorData D_8080574C_chdragonbrothers = {MARKER_02F_HFP_EGG_POD, PROP_378_HFP_EG
     func_80105834, func_80803EFC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 3140}},
     func_808036E4_chdragonbrothers, func_80108ED0, 0, 0, func_80803574_chdragonbrothers,
     actor_new, {{0, 0}}, func_80803DC4_chdragonbrothers, NULL};
-s16 D_80805794_chdragonbrothers[10] = {19, 1464, 24, 1, 1250, 2500, 13, 307, 332, 0};
+s16 D_80805794_chdragonbrothers[10] = {19, SFX_5B8_UNKNOWN, 24, 1, 1250, 2500, 13, 307, 332, 0};
 s16 D_808057A8_chdragonbrothers[28] = {
     29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 166, 166, 27, 300, 300, 24,
     0, 0, 6400, 6400, 23, 128, 0
@@ -268,7 +268,7 @@ ActorData D_808058A8_chdragonbrothers = {MARKER_030_HFP_FIRE_ROCK, PROP_379_HFP_
     0, 0, func_80803F4C_chdragonbrothers, actor_new, {{0, 0}}, func_80804350_chdragonbrothers,
     NULL};
 s16 D_808058F0_chdragonbrothers[8] = {0x0, ASSET_9D7_SPRITE_NORMAL_EGG, ASSET_9C1_SPRITE_FIRE_EGG, ASSET_9C0_SPRITE_ICE_EGG, ASSET_9C2_SPRITE_GRENADE_EGG, ASSET_9C3_SPRITE_GOLDEN_EGG, ASSET_9C4_SPRITE_CLOCKWORK_EGG, 0x0};
-s16 D_80805900_chdragonbrothers[12] = {19, 1031, 13, 294, 320, 22, 18000, 1, 10000, 15000, 0, 0};
+s16 D_80805900_chdragonbrothers[12] = {19, SFX_407_EGGSHELL_BREAKING, 13, 294, 320, 22, 18000, 1, 10000, 15000, 0, 0};
 s16 D_80805918_chdragonbrothers[36] = {
     1808, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 153, 22, 512, 30, 50, 50, 14, 110, 120, 38, 0, 0, -100, 0, 0, 100, 25, 1,
     1, 34, 153, 204, 409, 512, 42, 10, 10, 128, 140, 15, 0
@@ -281,8 +281,8 @@ s16 D_808059A8_chdragonbrothers[24] = {
     272, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 204, 22, 512, 30, 50, 50, 25, 0, 0, 34, 204, 204, 896, 896, 43, 89, 89,
     282, 0
 };
-s16 D_808059D8_chdragonbrothers[10] = {19, 1043, 22, 26000, 13, 243, 268, 2, 0, 0};
-s16 D_808059EC_chdragonbrothers[14] = {19, 1155, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
+s16 D_808059D8_chdragonbrothers[10] = {19, SFX_413_EXPLOSION_1, 22, 26000, 13, 243, 268, 2, 0, 0};
+s16 D_808059EC_chdragonbrothers[14] = {19, SFX_483_FIRE_CRACKING, 518, 7, 22, 18000, 14, 307, 368, 384, 1, 5000, 7500, 0};
 ActorData D_80805A08_chdragonbrothers = {MARKER_031_DRAGON_BROTHERS_EGG, PROP_37A_DRAGON_BROTHERS_EGG, ASSET_9D7_SPRITE_NORMAL_EGG, 1, NULL, func_80804AA4_chdragonbrothers, func_80105834, func_80804C90_chdragonbrothers,
     0, 0, 1.0f, 0, 0, {{0, 1028}}, func_808048A4_chdragonbrothers, NULL, 0x14, 0,
     func_8080449C_chdragonbrothers, actor_new, {{-32768, 2}}, func_80804C6C_chdragonbrothers,
@@ -493,15 +493,15 @@ void func_808006C8_chdragonbrothers(Actor *actor)
             switch (data->unk55) {
                 case 2:
                     data->unk55 = 1;
-                    gcsfx_playWithPitch(0x488, 1.0f, 12000);
+                    gcsfx_playWithPitch(SFX_488_CAMERA_ZOOM_MEDIUM, 1.0f, 12000);
                     break;
                 case 1:
                     data->unk55 = 0;
-                    gcsfx_playWithPitch(0x488, 1.0f, 12000);
+                    gcsfx_playWithPitch(SFX_488_CAMERA_ZOOM_MEDIUM, 1.0f, 12000);
                     break;
                 case 0:
                     data->unk55 = 2;
-                    gcsfx_playWithPitch(0x487, 1.0f, 12000);
+                    gcsfx_playWithPitch(SFX_487_CAMERA_ZOOM_CLOSEST, 1.0f, 12000);
             }
             func_808005A4_chdragonbrothers(data->unk30, data->unk55);
         }

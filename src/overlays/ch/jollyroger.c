@@ -81,7 +81,7 @@ ActorData D_808013E8_chjollyroger = {
     {{0, 0}}, NULL, func_80108ED0, 0, 0, func_8080103C_chjollyroger, actor_new, {{-32760,
     11264}}, func_808010A0_chjollyroger, NULL
 };
-s16 D_80801430_chjollyroger[6] = {19, 1105, 13, 243, 268, 0};
+s16 D_80801430_chjollyroger[6] = {19, SFX_451_WALKING_NOISE_8, 13, 243, 268, 0};
 f32 D_8080143C_chjollyroger[3] = {0.11f, 0.95f, -1.0f};
 subaddiedialog_UnkStruct2 D_80801448_chjollyroger = {FLAG_0C3_DIALOG_JRL_JOLLY_ROGER, 0, 0x1F4, 85, 0, 0xE, 6, 0x3C, 0};
 subaddiedialog_UnkStruct2 D_80801458_chjollyroger = {FLAG_0C4_DIALOG_JRL_MERRY_MAGGIE, 0, 0x244, 86, 0, 0xE, 6, 0x3C, 6};

@@ -42,9 +42,9 @@ ActorData D_80800EF8_chcablecar = {MARKER_343_SWITCH, PROP_33F_WW_CABLE_CAR_SWIT
     0, 0, 0.0f, 0, 0, {{0, 18444}}, NULL, NULL, 0, 0, func_80800E30_chcablecar, actor_new,
     {{-32768, 10242}}, _chswitch_entrypoint_10, NULL};
 f32 D_80800F40_chcablecar[3] = {0.35f, 0.85f, -1.0f};
-s16 D_80800F4C_chcablecar[6] = {19, 1307, 13, 217, 294, 0};
-s16 D_80800F58_chcablecar[8] = {19, 1185, 22, 18000, 13, 230, 256, 0};
-s16 D_80800F68_chcablecar[12] = {19, 1215, 10, 230, 1, 1000, 4500, 0, 0, 0, 0, 0};
+s16 D_80800F4C_chcablecar[6] = {19, SFX_51B_WHIPCRACK_CREAKING, 13, 217, 294, 0};
+s16 D_80800F58_chcablecar[8] = {19, SFX_4A1_GRIMLET_SQUEAK, 22, 18000, 13, 230, 256, 0};
+s16 D_80800F68_chcablecar[12] = {19, SFX_4BF_COGS_ROTATING, 10, 230, 1, 1000, 4500, 0, 0, 0, 0, 0};
 
 ActorData* chcablecar_entrypoint_0(void)
 {

@@ -161,21 +161,21 @@ void func_8080015C_chheggy(Actor* arg0)
         func_800BA22C(sp58, 2);
         func_800BABB8(sp54, sp6C, NULL, 1.0f, D_80801E60_chheggy);
         func_800BA22C(sp54, 3);
-        sfx_playFadeShorthand(0xA62FA404, arg0->position, 0x0FA00064);
+        sfx_playFadeShorthand(0xA62FA000 + SFX_404_BANJO_LANDING_04, arg0->position, 0x0FA00064);
     }
     if (gcdialog_hasCurrentTextId() == 0)
     {
         if (sp64 != 0)
         {
-            sfx_playFadeShorthand(((rand_f() < 0.5f) ? 0x674 : 0x675) + 0x7FEBB800, arg0->position, 0x0FA00064);
+            sfx_playFadeShorthand(((rand_f() < 0.5f) ? SFX_674_HEGGY_TALK_1 : SFX_675_HEGGY_TALK_2) + 0x7FEBB800, arg0->position, 0x0FA00064);
         }
         if (sp60 != 0)
         {
-            sfx_playFadeShorthand(0x7FEBBE76, arg0->position, 0x0FA00064);
+            sfx_playFadeShorthand(0x7FEBB800 + SFX_676_HEGGY_TALK_3, arg0->position, 0x0FA00064);
         }
         if (sp5C != 0)
         {
-            sfx_playFadeShorthand(0x7FEBBE77, arg0->position, 0x0FA00064);
+            sfx_playFadeShorthand(0x7FEBB800 + SFX_677_HEGGY_TALK_4, arg0->position, 0x0FA00064);
         }
     }
 }
@@ -763,7 +763,7 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         return 1;
     case EVENT_0F_SKELETON_EXPLODE_CREATED:
         sp34 = actorList_getFromMarker(event_getPointer());
-        sfx_playFadeShorthand(0x59919413, arg0->position, 0x04B000FA);
+        sfx_playFadeShorthand(0x59919000 + SFX_413_EXPLOSION_1, arg0->position, 0x04B000FA);
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80801EE4_chheggy);
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, D_80801F1C_chheggy);
         _chskeletonexplode_entrypoint_3(sp34, 1, 0);

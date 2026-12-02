@@ -43,12 +43,12 @@ ActorData D_80800A08_chhotwaterpoolbits = {MARKER_158_GENERIC, PROP_43A_HFP_HOT_
     actor_new, {{-32768, 1538}}, NULL, NULL};
 s32 D_80800A50_chhotwaterpoolbits[3] = {255, 120, 120};
 s32 D_80800A5C_chhotwaterpoolbits[3] = {255, 255, 255};
-s16 D_80800A68_chhotwaterpoolbits[16] = {19, 1386, 24, 10, 192, 12, 0, 2304, 192, 268, 21, 51, 2380, 128, 0, 0};
+s16 D_80800A68_chhotwaterpoolbits[16] = {19, SFX_56A_DRAIN_LOOP, 24, 10, 192, 12, 0, 2304, 192, 268, 21, 51, 2380, 128, 0, 0};
 s16 D_80800A88_chhotwaterpoolbits[28] = {
     3088, 29, ASSET_9DD_SPRITE_SMOKE_1, 45, 1000, 1200, 11, 0, 20, 0, 0, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 42,
     0, 10, 140, 166, 15, 0, 0
 };
-s16 D_80800AC0_chhotwaterpoolbits[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
+s16 D_80800AC0_chhotwaterpoolbits[12] = {19, SFX_4DC_SIZZLING_NOISE, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
 f32 D_80800AD8_chhotwaterpoolbits[3] = {0.0f, -1.3e+02f, 0.0f};
 
 ActorData* chhotwaterpoolbits_entrypoint_0(void)

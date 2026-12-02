@@ -54,10 +54,10 @@ ActorData D_80800FB4_chnewshovel = {
     20, 0, func_8080000C_chnewshovel, actor_new, {{-32736, 5149}}, func_80800330_chnewshovel,
     D_80800FA0_chnewshovel
 };
-s16 D_80800FFC_chnewshovel[6] = {19, 1031, 13, 243, 268, 0};
-s16 D_80801008_chnewshovel[8] = {19, 1053, 13, 332, 358, 22, 15000, 0};
+s16 D_80800FFC_chnewshovel[6] = {19, SFX_407_EGGSHELL_BREAKING, 13, 243, 268, 0};
+s16 D_80801008_chnewshovel[8] = {19, SFX_41D_PULLING_NOISE, 13, 332, 358, 22, 15000, 0};
 f32 D_80801018_chnewshovel[3] = {0.15f, 0.4f, -1.0f};
-s16 D_80801024_chnewshovel[8] = {19, 1023, 13, 179, 204, 22, 16000, 0};
+s16 D_80801024_chnewshovel[8] = {19, SFX_3FF_CLAW_SWIPE, 13, 179, 204, 22, 16000, 0};
 Vec2f D_80801034_chnewshovel[3] = {{0.0f, 0.15f}, {0.5f, 1.0f}, {1.0f, 0.15f}};
 Vec2f D_8080104C_chnewshovel[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {0.85f, 0.0f}};
 s16 D_80801064_chnewshovel[8] = {33, 13, 243, 268, 22, 18000, 0, 0};
@@ -439,7 +439,7 @@ s32 func_80800C58_chnewshovel(Actor* arg0)
 
 void func_80800CC4_chnewshovel(Actor* arg0)
 {
-    func_800C4B7C(rand_percentChance(0.5f) ? 0x517 : 0x518);
+    func_800C4B7C(rand_percentChance(0.5f) ? SFX_517_SHOVEL_LAND_1 : SFX_518_SHOVEL_LAND_2);
     _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801064_chnewshovel);
 }
 

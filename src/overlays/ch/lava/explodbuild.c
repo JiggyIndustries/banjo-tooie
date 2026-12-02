@@ -7,7 +7,7 @@ void func_80800084_chlavaexplodbuild(Actor* arg0);
 void func_80800000_chlavaexplodbuild(Actor* arg0);
 s32 chlavaexplodbuild_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800290_chlavaexplodbuild[10] = {19, 1043, 10, 153, 22, 32000, 1, 8000, 8000, 0};
+s16 D_80800290_chlavaexplodbuild[10] = {19, SFX_413_EXPLOSION_1, 10, 153, 22, 32000, 1, 8000, 8000, 0};
 s16 D_808002A4_chlavaexplodbuild[30] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 665, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
     45, 350, 450, 32, -32576, -16192, 282, 0, 0

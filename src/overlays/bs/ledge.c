@@ -1,6 +1,6 @@
 #include "bs/ledge.h"
 
-s16 D_80801340_bsledge[4] = {0x580, 0x581, 0x582, 0};
+s16 D_80801340_bsledge[4] = {SFX_580_BANJO_LEDGE_MOVE_1, SFX_581_BANJO_LEDGE_MOVE_2, SFX_582_BANJO_LEDGE_MOVE_3, 0};
 BsScript D_80801348_bsledge[4] = {
     func_80800504_bsledge,
     func_80800540_bsledge,
@@ -196,10 +196,10 @@ void func_808005E0_bsledge(PlayerState* self) {
         sp2C = BS_STATE_A6_GRIP_GRAB_IDLE;
     }
     if (baanim_isAt(self, 0.1233f) != 0) {
-        func_8009DF94(self, 0x442C, 1.15f, 22000);
+        func_8009DF94(self, 0x4000 + SFX_42C_KAZOOIE_RAH, 1.15f, 22000);
     }
     if (baanim_isAt(self, 0.3f) != 0) {
-        func_8009DF94(self, 0x442C, 1.1f, 22000);
+        func_8009DF94(self, 0x4000 + SFX_42C_KAZOOIE_RAH, 1.1f, 22000);
     }
     if (baanim_getTimer(self) > 0.6329f) {
         func_80800040_bsledge(self, sp20);
@@ -247,10 +247,10 @@ void func_808007F4_bsledge(PlayerState *self) {
 
     next_state = BS_STATE_0_INVALID;
     if (baanim_isAt(self, 0.2f) != 0) {
-        func_8009DEC0(self, 0x583, 0.95f, 1.05f, 20000, 20000);
+        func_8009DEC0(self, SFX_583_BANJO_CLIMB_1, 0.95f, 1.05f, 20000, 20000);
     }
     if (baanim_isAt(self, 0.7f) != 0) {
-        func_8009DEC0(self, 0x584, 0.95f, 1.05f, 12000, 12000);
+        func_8009DEC0(self, SFX_584_BANJO_CLIMB_2, 0.95f, 1.05f, 12000, 12000);
     }
     func_808004D8_bsledge(self);
     if (baanim_isStopped(self) != 0) {
@@ -273,10 +273,10 @@ void func_808008F4_bsledge(PlayerState *self) {
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
     func_80800488_bsledge(self, 0);
     if (bs_getPreviousState(self) == BS_STATE_2F_FALL) {
-        func_8009DEC0(self, 0x58E, 0.95f, 1.05f, 26000, 26000);
+        func_8009DEC0(self, SFX_58E_BANJO_LEDGE_GRAB, 0.95f, 1.05f, 26000, 26000);
         return;
     }
-    func_8009DEC0(self, 0x584, 0.95f, 1.05f, 12000, 12000);
+    func_8009DEC0(self, SFX_584_BANJO_CLIMB_2, 0.95f, 1.05f, 12000, 12000);
 }
 
 void func_808009C8_bsledge(PlayerState *self) {
@@ -337,13 +337,13 @@ void func_80800B70_bsledge(PlayerState* self) {
         baanim_playForDuration_loopSmooth(self, sp20, 1.0f);
     }
     if (baanim_isAt(self, 0.15f) != 0) {
-        func_8009DF94(self, 0x46E, 0.77f, 10000);
+        func_8009DF94(self, SFX_46E_JINXIE_SNIFFLING_1, 0.77f, 10000);
     }
     if (baanim_isAt(self, 0.22f) != 0) {
         func_80800334_bsledge(self);
     }
     if (baanim_isAt(self, 0.65f) != 0) {
-        func_8009DF94(self, 0x46E, 0.87f, 10000);
+        func_8009DF94(self, SFX_46E_JINXIE_SNIFFLING_1, 0.87f, 10000);
     }
     if (baanim_isAt(self, 0.72f) != 0) {
         func_80800334_bsledge(self);
@@ -471,23 +471,23 @@ void func_80800F70_bsledge(PlayerState* self) {
                 func_8009D874(self);
             }
             if ((anctrl_isAt(anim_ctrl, 0.1983f) != 0) || (anctrl_isAt(anim_ctrl, 0.2302f) != 0)) {
-                func_8009DF94(self, 0x418, 1.8f, 16000);
+                func_8009DF94(self, SFX_418_EGG_BOUNCE_1, 1.8f, 16000);
                 _bamotor_entrypoint_1(self, 0.5f, 0.25f, 0.4f);
             }
             if (anctrl_isAt(anim_ctrl, 0.2502f) != 0) {
-                func_8009DF94(self, 0x445, 1.0f, 28000);
+                func_8009DF94(self, SFX_445_BANJO_ERGHH, 1.0f, 28000);
             }
             if (anctrl_isAt(anim_ctrl, 0.376f) != 0) {
-                func_8009DF58(self, 0x43EF, 1.6f);
+                func_8009DF58(self, 0x4000 + SFX_3EF_BANJO_IDLE, 1.6f);
             }
             if (anctrl_isAt(anim_ctrl, 0.4095f) != 0) {
-                func_8009DF58(self, 0x43EF, 1.45f);
+                func_8009DF58(self, 0x4000 + SFX_3EF_BANJO_IDLE, 1.45f);
             }
             if (anctrl_isAt(anim_ctrl, 0.4495f) != 0) {
-                func_8009DF58(self, 0x43EF, 1.4f);
+                func_8009DF58(self, 0x4000 + SFX_3EF_BANJO_IDLE, 1.4f);
             }
             if (anctrl_isAt(anim_ctrl, 0.5395f) != 0) {
-                func_8009DF94(self, 0x449, 1.0f, 14000);
+                func_8009DF94(self, SFX_449_BANJO_HEADSCRATCH, 1.0f, 14000);
             }
             if (anctrl_isStopped(anim_ctrl) != 0) {
                 func_80800D78_bsledge(self, func_80800D24_bsledge(self));

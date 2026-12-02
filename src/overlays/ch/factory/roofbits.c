@@ -30,7 +30,7 @@ s16 D_80800920_chfactoryroofbits[36] = {
     1296, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20,
     -20, 20, 40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 1306, 0
 };
-s16 D_80800968_chfactoryroofbits[6] = {19, 1184, 22, 28000, 0, 0};
+s16 D_80800968_chfactoryroofbits[6] = {19, SFX_4A0_METAL_BREAK, 22, 28000, 0, 0};
 ActorData D_80800974_chfactoryroofbits = {MARKER_123_GI_ROOF_BREAKABLE, PROP_28B_GI_ROOF_BREAKABLE, ASSET_710_MODEL_GI_ROOF_BREAKABLE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_196_GI_OUTSIDE_ROOF_BREAKABLE_BROKEN, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactoryroofbits,
     actor_new, {{-32768, 11264}}, func_8080003C_chfactoryroofbits, NULL};
@@ -38,7 +38,7 @@ s16 D_808009BC_chfactoryroofbits[32] = {
     29, ASSET_70F_MODEL_GI_OUTSIDE_WINDOW_DEBRIS, 22, 4096, 43, 1024, 1536, 27, -400, -400, 34, 102, 128, 102, 128, 39, -400, -400,
     400, 400, 10, -75, 15, -75, 75, 50, 75, 21, 0, 204, 0, 0
 };
-s16 D_808009FC_chfactoryroofbits[6] = {19, 1165, 22, 28000, 0, 0};
+s16 D_808009FC_chfactoryroofbits[6] = {19, SFX_48D_GLASS_BREAKING_7, 22, 28000, 0, 0};
 ActorData D_80800A08_chfactoryroofbits = {MARKER_135_GI_OUTSIDE_BREAKABLE, PROP_3F2_GI_OUTSIDE_BREAKABLE, ASSET_70E_MODEL_GI_OUTSIDE_WINDOW, 1, NULL, func_80102EC0, func_80105834, func_808005DC_chfactoryroofbits,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808003C4_chfactoryroofbits,
     actor_new, {{-32768, 11264}}, func_80800414_chfactoryroofbits, NULL};

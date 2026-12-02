@@ -33,24 +33,24 @@ void func_8080000C_chsquits(Actor* arg0);
 s32 func_80800108_chsquits(Actor* arg0, s32 msg, s32 arg2);
 
 SquitsSound D_808005B0_chsquits[4] = {
-    {1067, 22000, 0.8f, 0.3f},
-    {1067, 22000, 0.6f, 0.8f},
-    {1367, 22000, 1.2f, 3.0f},
-    {1252, 22000, 1.3f, 4.2f},
+    {SFX_42B_POOP_NOISE, 22000, 0.8f, 0.3f},
+    {SFX_42B_POOP_NOISE, 22000, 0.6f, 0.8f},
+    {SFX_557_BLUBBER_TALKING_1, 22000, 1.2f, 3.0f},
+    {SFX_4E4_UNKNOWN, 22000, 1.3f, 4.2f},
 };
-SquitsSound D_808005E0_chsquits[2] = {{1067, 22000, 0.65f, 0.3f}, {1252, 22000, 1.3f, 1.0f}};
-SquitsSound D_808005F8_chsquits[3] = {{1369, 22000, 1.4f, 0.0f}, {1067, 22000, 0.7f, 0.6f}, {1067, 22000, 0.4f, 3.8f}};
+SquitsSound D_808005E0_chsquits[2] = {{SFX_42B_POOP_NOISE, 22000, 0.65f, 0.3f}, {SFX_4E4_UNKNOWN, 22000, 1.3f, 1.0f}};
+SquitsSound D_808005F8_chsquits[3] = {{SFX_559_BLUBBER_TALKING_4, 22000, 1.4f, 0.0f}, {SFX_42B_POOP_NOISE, 22000, 0.7f, 0.6f}, {SFX_42B_POOP_NOISE, 22000, 0.4f, 3.8f}};
 SquitsSound D_8080061C_chsquits[10] = {
-    {1067, 22000, 1.6f, 0.2f},
-    {1067, 22000, 1.4f, 0.4f},
-    {1067, 22000, 1.2f, 0.6f},
-    {1067, 22000, 1.6f, 0.8f},
-    {1067, 22000, 1.7f, 1.0f},
-    {1067, 22000, 1.8f, 1.2f},
-    {1067, 22000, 1.2f, 1.4f},
-    {1067, 32000, 0.35f, 1.6f},
-    {1033, 22000, 0.85f, 2.4f},
-    {1252, 22000, 1.3f, 3.2f},
+    {SFX_42B_POOP_NOISE, 22000, 1.6f, 0.2f},
+    {SFX_42B_POOP_NOISE, 22000, 1.4f, 0.4f},
+    {SFX_42B_POOP_NOISE, 22000, 1.2f, 0.6f},
+    {SFX_42B_POOP_NOISE, 22000, 1.6f, 0.8f},
+    {SFX_42B_POOP_NOISE, 22000, 1.7f, 1.0f},
+    {SFX_42B_POOP_NOISE, 22000, 1.8f, 1.2f},
+    {SFX_42B_POOP_NOISE, 22000, 1.2f, 1.4f},
+    {SFX_42B_POOP_NOISE, 32000, 0.35f, 1.6f},
+    {SFX_409_SMALL_WATER_SPLASH, 22000, 0.85f, 2.4f},
+    {SFX_4E4_UNKNOWN, 22000, 1.3f, 3.2f},
 };
 SquitsPhrase D_80800694_chsquits[4] = {{D_808005B0_chsquits, 4, 8.0f}, {D_808005E0_chsquits, 2, 6.0f}, {D_808005F8_chsquits,
     3, 6.0f}, {D_8080061C_chsquits, 10, 8.0f}};

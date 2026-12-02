@@ -13,7 +13,7 @@ s32 func_808001F8_chballoonbomb(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_808004B0_chballoonbomb = {MARKER_18F_BALLOON_BOMB, PROP_13D_BALLOON_BOMB, ASSET_93E_MODEL_BALLOON_BOMB, 1, NULL, func_80800118_chballoonbomb, func_80105834, actor_draw,
     0, 0x752F, 0.8f, 0, 0, {{0, 1030}}, NULL, func_80108ED0, 4, 0, func_8080000C_chballoonbomb,
     actor_new, {{0, 0}}, func_808001F8_chballoonbomb, NULL};
-s16 D_808004F8_chballoonbomb[10] = {19, 1043, 10, 230, 24, 1, 8000, 20000, 0, 0};
+s16 D_808004F8_chballoonbomb[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 24, 1, 8000, 20000, 0, 0};
 s16 D_8080050C_chballoonbomb[26] = {
     275, 29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 22, 4096, 21, 0, 179, 43, 307, 409, 34, 76, 89, 38, 51, 14, 10, 20, 45, 1200,
     1500, 27, -100, -200, 0

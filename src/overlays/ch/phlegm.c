@@ -37,9 +37,9 @@ ActorData D_80800BE8_chphlegm = {MARKER_30A_TERRY_SPIT_CONTROLLER, PROP_3A0_TERR
 Vec2f D_80800C30_chphlegm[4] = {{0.0f, 0.75f}, {0.3f, 0.5f}, {0.8f, 1.0f}, {1.0f, 0.75f}};
 s16 D_80800C50_chphlegm[6] = {68, 69, 70, 71, 72, -1};
 s16 D_80800C5C_chphlegm[22] = {20, 22, 6018, 34, 25, 51, 12, 25, 43, 153, 204, 45, 600, 800, 7, 0, 14, 10, 20, 2586, 0, 0};
-s16 D_80800C88_chphlegm[8] = {19, 1055, 2, 13, 243, 268, 0, 0};
+s16 D_80800C88_chphlegm[8] = {19, SFX_41F_ORANGE_SPLAT, 2, 13, 243, 268, 0, 0};
 s16 D_80800C98_chphlegm[22] = {22, 4608, 34, 25, 51, 12, 25, 43, 76, 102, 21, 25, 153, 14, 10, 30, 27, -400, -300, 538, 0, 0};
-s16 D_80800CC4_chphlegm[10] = {19, 1336, 2, 22, 30000, 13, 243, 268, 0, 0};
+s16 D_80800CC4_chphlegm[10] = {19, SFX_538_TERRY_ATTACK, 2, 22, 30000, 13, 243, 268, 0, 0};
 f32 D_80800CD8_chphlegm[3] = {0.0f, 8e+03f, -1.5e+03f};
 
 ActorData* chphlegm_entrypoint_0(void)

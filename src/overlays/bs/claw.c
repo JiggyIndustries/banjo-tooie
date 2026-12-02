@@ -75,13 +75,13 @@ void bsclaw_entrypoint_2(PlayerState* self)
 		baphysics_set_target_horizontal_velocity(self, 0.0f);
 	}
 	if (anctrl_isAt(sp24, 0.118799999f) != 0) {
-		func_8009DE38(self, 0x442C, 1.13f);
+		func_8009DE38(self, 0x4000 + SFX_42C_KAZOOIE_RAH, 1.13f);
 	}
 	if (anctrl_isAt(sp24, 0.288800001f) != 0) {
-		func_8009DE38(self, 0x442C, 1.1f);
+		func_8009DE38(self, 0x4000 + SFX_42C_KAZOOIE_RAH, 1.1f);
 	}
 	if (anctrl_isAt(sp24, 0.5f) != 0) {
-		func_8009DE38(self, 0x442C, 1.32f);
+		func_8009DE38(self, 0x4000 + SFX_42C_KAZOOIE_RAH, 1.32f);
 	}
 	if (anctrl_isStopped(sp24) != 0) {
 		nextState = BS_STATE_1_IDLE;

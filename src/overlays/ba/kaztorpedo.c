@@ -1,6 +1,6 @@
 #include "ba/kaztorpedo.h"
 
-s16 D_80800420_bakaztorpedo[16] = {518, 19, 1585, 27, 22, 22000, 10, 256, 17, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800420_bakaztorpedo[16] = {518, 19, SFX_631_KAZOOIE_TALON_TORPEDO_LOOP, 27, 22, 22000, 10, 256, 17, 0, 0, 0, 0, 0, 0, 0};
 
 s32 bakaztorpedo_entrypoint_0(void) 
 {

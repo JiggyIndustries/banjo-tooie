@@ -190,22 +190,22 @@ void bskazstill_entrypoint_2(PlayerState *self) {
     switch (var_v1) {
         case 2:
             if (anctrl_isAt(animCtrl, 0.3587) != 0) {
-                func_8009DF18(self, 0x418, 1.8, 16000);
+                func_8009DF18(self, SFX_418_EGG_BOUNCE_1, 1.8, 16000);
             }
             if (anctrl_isAt(animCtrl, 0.3859) != 0) {
-                func_8009DF18(self, 0x418, 1.8, 16000);
+                func_8009DF18(self, SFX_418_EGG_BOUNCE_1, 1.8, 16000);
             }
             if (anctrl_isAt(animCtrl, 0.5109) != 0) {
-                func_8009DF18(self, 0x418, 1.8, 16000);
+                func_8009DF18(self, SFX_418_EGG_BOUNCE_1, 1.8, 16000);
             }
             if (anctrl_isAt(animCtrl, 0.5598) != 0) {
-                func_8009DF18(self, 0x418, 1.8, 16000);
+                func_8009DF18(self, SFX_418_EGG_BOUNCE_1, 1.8, 16000);
             }
             if (anctrl_isAt(animCtrl, 0.8587) != 0) {
-                func_8009DF18(self, 0x418, 1.8, 16000);
+                func_8009DF18(self, SFX_418_EGG_BOUNCE_1, 1.8, 16000);
             }
             if (anctrl_isAt(animCtrl, 0.8913) != 0) {
-                func_8009DF18(self, 0x418, 1.8, 16000);
+                func_8009DF18(self, SFX_418_EGG_BOUNCE_1, 1.8, 16000);
             }
             if (sp24 != 0) {
                 func_80800030_bskazstill(self, 5U);

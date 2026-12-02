@@ -21,7 +21,7 @@ void func_8080049C_chweldarbossfusebox(Actor* this);
 void func_808003F8_chweldarbossfusebox(Actor* this);
 s32 func_808005C0_chweldarbossfusebox(Actor* this, s32 msg, s32 arg2);
 
-s16 D_80800660_chweldarbossfusebox[8] = {19, 1043, 10, 230, 22, 28000, 2, 0};
+s16 D_80800660_chweldarbossfusebox[8] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 2, 0};
 ActorData D_80800670_chweldarbossfusebox = {MARKER_158_GENERIC, PROP_345_GI_FUSE_BOX_1, ASSET_86C_MODEL_GI_FUSE_BOX_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 1028}}, NULL, NULL, 0, 0, func_80800024_chweldarbossfusebox, actor_new,
     {{-32760, 11282}}, func_80800098_chweldarbossfusebox, NULL};
@@ -190,7 +190,7 @@ void func_8080049C_chweldarbossfusebox(Actor* this)
 }
 
 s32 D_80800798_chweldarbossfusebox[2][3] = {{0xC0, 0xC0, 0xFF}, {0x80, 0x80, 0xA0}};
-s16 D_808007B0_chweldarbossfusebox[6] = {19, 1326, 22, 28000, 2, 0};
+s16 D_808007B0_chweldarbossfusebox[6] = {19, SFX_52E_SPARK_LOOP, 22, 28000, 2, 0};
 s16 D_808007BC_chweldarbossfusebox[26] = {
     29, ASSET_9CD_SPRITE_ELECTRICITY, 27, -150, -100, 14, 80, 100, 35, 102, 43, 128, 153, 21, 0, 128, 22, 4608, 0, 0, 0, 0,
     0, 0, 0, 0

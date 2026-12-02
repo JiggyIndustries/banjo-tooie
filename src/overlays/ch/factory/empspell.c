@@ -87,7 +87,7 @@ void func_80800C7C_chfactoryempspell(Actor *actor, GraphicsBuffers *gfx);
 void func_80801FE0_chfactoryempspell(Actor *actor);
 s32 chfactoryempspell_eventHandler(Actor *actor, s32 msg, s32 arg);
 
-s16 D_80802170_chfactoryempspell[8] = {19, 1319, 22, 14000, 1, 200, 6000, 0};
+s16 D_80802170_chfactoryempspell[8] = {19, SFX_527_UNKNOWN, 22, 14000, 1, 200, 6000, 0};
 Vec3f D_80802180_chfactoryempspell = {-5.2e+03f, -6.5e+02f, 7e+02f};
 Vec3f D_8080218C_chfactoryempspell = {5.2e+03f, 2.2e+03f, 4.8e+03f};
 Vec3f D_80802198_chfactoryempspell = {-5.95e+03f, -2e+01f, 4e+03f};
@@ -502,7 +502,7 @@ s16 D_80802328_chfactoryempspell[38] = {
     29, ASSET_9CD_SPRITE_ELECTRICITY, 27, -1000, -800, 45, 350, 750, 22, 4096, 39, 0, 200, 0, 400, 34, 25, 30, 0, 0, 21, 0,
     153, 14, 0, 50, 43, 128, 179, 47, 128, 128, 0, 51, 76, 0, 102, 0
 };
-s16 D_80802374_chfactoryempspell[8] = {19, 1326, 10, 204, 22, 32767, 0, 0};
+s16 D_80802374_chfactoryempspell[8] = {19, SFX_52E_SPARK_LOOP, 10, 204, 22, 32767, 0, 0};
 f32 D_80802384_chfactoryempspell[3] = {0.0f, 0.0f, 4500.0f};
 f32 D_80802390_chfactoryempspell[3] = {0.0f, 0.0f, 4600.0f};
 f32 D_8080239C_chfactoryempspell[3] = {0.0f, 0.0f, 3500.0f};
@@ -514,7 +514,7 @@ f32 D_808023D8_chfactoryempspell[3] = {-2.5e+03f, 1.35e+03f, 4.7e+03f};
 f32 D_808023E4_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 4.7e+03f};
 s32 D_808023F0_chfactoryempspell[3] = {0xC8, 0xC8, 0xFF};
 s32 D_808023FC_chfactoryempspell[3] = {0x3C, 0x3C, 0x3C};
-s16 D_80802408_chfactoryempspell[6] = {19, 1216, 2, 22, 23000, 0};
+s16 D_80802408_chfactoryempspell[6] = {19, SFX_4C0_MECHANICAL_CLOSING, 2, 22, 23000, 0};
 ActorData D_80802414_chfactoryempspell = {MARKER_158_GENERIC, PROP_3EE_GI_EMP_SPELL, ASSET_88A_MODEL_GI_WALL_CRUSHER_BELT, 1, NULL, chfactoryempspell_update, func_80105834, func_80800C7C_chfactoryempspell,
     0x1F40, 0, 0.0f, 0, 0, {{2050, 1024}}, func_80801FE0_chfactoryempspell, NULL,
     0, 0x70, NULL, actor_new, {{-32768, 1026}}, chfactoryempspell_eventHandler,

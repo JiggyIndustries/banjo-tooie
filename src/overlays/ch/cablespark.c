@@ -32,7 +32,7 @@ ActorData D_80800B88_chcablespark = {
     0x708, 0, 0.0f, 0, 0, {{0, 0}}, func_808002BC_chcablespark, NULL, 0, 0,
     func_8080024C_chcablespark, actor_new, {{-0x8000, 25603}}, func_808002E8_chcablespark, NULL
 };
-s16 D_80800BD0_chcablespark[6] = {19, 1292, 13, 268, 281, 0};
+s16 D_80800BD0_chcablespark[6] = {19, SFX_50C_UNKNOWN, 13, 268, 281, 0};
 
 ActorData* chcablespark_entrypoint_0(void)
 {

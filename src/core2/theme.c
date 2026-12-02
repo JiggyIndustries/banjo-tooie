@@ -66,8 +66,8 @@ s32 D_80135A40;
 f32 D_80135A44;
 u32 D_80123E50[4] = {0x0, 0x0, 0x0, 0x0};
 s32 D_80123E60 = 0x0;
-AudioRecord D_80123E64[4] = {0x486, 0x32C8, 0.6f, 0x66A, 0x2710, 1.0f,
-                             0x669, 0x2710, 1.0f, 0x616, 0x61A8, 0.5f};
+AudioRecord D_80123E64[4] = {SFX_486_BOILING_AND_BUBBLING, 0x32C8, 0.6f, SFX_66A_KICKBALL_STADIUM_LOOP_2, 0x2710, 1.0f,
+                             SFX_669_KICKBALL_STADIUM_LOOP_1, 0x2710, 1.0f, SFX_616_UNKNOWN, 0x61A8, 0.5f};
 // The names below are entries of this table that the code refers to by address.
 FDC58Entry D_80123E84[72] = {
     {{-0x1, -0x1}, {-0x1, -0x1}},

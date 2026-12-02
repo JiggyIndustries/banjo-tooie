@@ -218,7 +218,7 @@ ActorAnimation D_808045F0_chweldarboss[52] = {
     {4.0f, ASSET_36F_ANIM_WELDAR_IDLE, 9},
 };
 ActorAnimation D_80804790_chweldarboss[5] = {{0.0f, 0, 0}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}, {0.16f, ASSET_37A_ANIM_WELDAR_LIGHT_IDLE, 1}};
-s16 D_808047B8_chweldarboss[6] = {19, 1053, 13, 192, 217, 0};
+s16 D_808047B8_chweldarboss[6] = {19, SFX_41D_PULLING_NOISE, 13, 192, 217, 0};
 ActorData D_808047C4_chweldarboss = {MARKER_2F8_WELDAR, PROP_465_WELDAR, ASSET_817_MODEL_WELDAR, 1, D_808045F0_chweldarboss, func_8080030C_chweldarboss, func_80105834,
     func_80801944_chweldarboss, 0, 0, 0.0f, 0, 0, {{0, 1384}}, func_808002BC_chweldarboss,
     func_80108ED0, 0xB8, 0, func_80800018_chweldarboss, actor_new, {{-32255,
@@ -227,9 +227,9 @@ ActorData D_8080480C_chweldarboss = {MARKER_158_GENERIC, PROP_468_WELDAR_TORCH_L
     func_8080412C_chweldarboss, 0, 0, 0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0x10,
     0, func_80803E50_chweldarboss, actor_new, {{-32768, 1026}}, func_808040F4_chweldarboss,
     NULL};
-s16 D_80804854_chweldarboss[8] = {19, 1564, 24, 13, 243, 268, 2, 0};
-s16 D_80804864_chweldarboss[8] = {19, 1554, 24, 10, 192, 2, 0, 0};
-s16 D_80804874_chweldarboss[6] = {19, 1043, 24, 2, 0, 0};
+s16 D_80804854_chweldarboss[8] = {19, SFX_61C_WELDAR_SPIT, 24, 13, 243, 268, 2, 0};
+s16 D_80804864_chweldarboss[8] = {19, SFX_612_UNKNOWN, 24, 10, 192, 2, 0, 0};
+s16 D_80804874_chweldarboss[6] = {19, SFX_413_EXPLOSION_1, 24, 2, 0, 0};
 s16 D_80804880_chweldarboss[26] = {
     29, ASSET_78F_SPRITE_PARTICLE_UNKNOWN, 21, 25, 102, 22, 4608, 50, 2, 30, 30, 30, 24, 0, 0, 3840, 3840, 34, 256, 256, 1024,
     1024, 43, 256, 256, 0
@@ -239,21 +239,21 @@ s16 D_808048B4_chweldarboss[28] = {
     -16192, -16256, 11, 60, 120, 180, -180, 0
 };
 Vec3f D_808048EC_chweldarboss = {-1.8e+03f, 1.2e+03f, -2.2e+03f};
-s16 D_808048F8_chweldarboss[8] = {19, 1278, 24, 2, 10, 140, 0, 0};
-s16 D_80804908_chweldarboss[8] = {19, 1542, 10, 307, 22, 16000, 2, 0};
-s16 D_80804918_chweldarboss[8] = {19, 1188, 13, 174, 184, 2, 0, 0};
+s16 D_808048F8_chweldarboss[8] = {19, SFX_4FE_UNKNOWN, 24, 2, 10, 140, 0, 0};
+s16 D_80804908_chweldarboss[8] = {19, SFX_606_UNKNOWN, 10, 307, 22, 16000, 2, 0};
+s16 D_80804918_chweldarboss[8] = {19, SFX_4A4_UNKNOWN, 13, 174, 184, 2, 0, 0};
 s16 D_80804928_chweldarboss[36] = {
     29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 22, 512, 5, 0, 4, 153, 7, 4, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 45, 250,
     400, 10, -100, 10, -100, 100, 10, 100, 27, -1600, -1200, 0, 0
 };
-s16 D_80804970_chweldarboss[8] = {19, 1545, 13, 243, 268, 2, 0, 0};
-s16 D_80804980_chweldarboss[8] = {19, 1546, 13, 243, 268, 2, 0, 0};
-s16 D_80804990_chweldarboss[10] = {19, 1544, 13, 243, 268, 2, 22, 28000, 0, 0};
-s16 D_808049A4_chweldarboss[8] = {19, 1543, 13, 243, 268, 2, 24, 0};
+s16 D_80804970_chweldarboss[8] = {19, SFX_609_UNKNOWN, 13, 243, 268, 2, 0, 0};
+s16 D_80804980_chweldarboss[8] = {19, SFX_60A_WELDAR_ENTER, 13, 243, 268, 2, 0, 0};
+s16 D_80804990_chweldarboss[10] = {19, SFX_608_UNKNOWN, 13, 243, 268, 2, 22, 28000, 0, 0};
+s16 D_808049A4_chweldarboss[8] = {19, SFX_607_UNKNOWN, 13, 243, 268, 2, 24, 0};
 s16 D_808049B4_chweldarboss[20] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, -0x8000, 45, 600, 800, 275, 34, 243, 268, 64, 89, 21, 38, 153, 43, 76, 102, 0};
-s16 D_808049DC_chweldarboss[8] = {19, 1547, 13, 243, 268, 2, 24, 0};
-s16 D_808049EC_chweldarboss[8] = {19, 1184, 13, 153, 166, 2, 0, 0};
-s16 D_808049FC_chweldarboss[10] = {19, 1184, 13, 153, 166, 22, 28000, 2, 0, 0};
+s16 D_808049DC_chweldarboss[8] = {19, SFX_60B_WELDAR_SUCK_LOOP, 13, 243, 268, 2, 24, 0};
+s16 D_808049EC_chweldarboss[8] = {19, SFX_4A0_METAL_BREAK, 13, 153, 166, 2, 0, 0};
+s16 D_808049FC_chweldarboss[10] = {19, SFX_4A0_METAL_BREAK, 13, 153, 166, 22, 28000, 2, 0, 0};
 s16 D_80804A10_chweldarboss[30] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 384, 512, 34, 384, 512, 896, 1024, 21, 0, 153, 39, -100, -100, 100, 100, 25, 0, 7,
     45, 250, 350, 32, -16192, -16192, 282, 0, 0
@@ -261,9 +261,9 @@ s16 D_80804A10_chweldarboss[30] = {
 Vec2f D_80804A4C_chweldarboss[3] = {{0.2f, 0.0f}, {0.4f, 1.0f}, {0.65f, 0.0f}};
 Vec2f D_80804A64_chweldarboss[3] = {{0.0f, 0.0f}, {0.4f, 1.0f}, {0.75f, 0.0f}};
 Vec2f D_80804A7C_chweldarboss[3] = {{0.0f, 1.0f}, {0.4f, 0.0f}, {0.75f, 1.0f}};
-s16 D_80804A94_chweldarboss[8] = {19, 1180, 24, 13, 102, 128, 2, 0};
-s16 D_80804AA4_chweldarboss[8] = {19, 1564, 24, 13, 243, 268, 2, 0};
-s16 D_80804AB4_chweldarboss[4] = {19, 1193, 2, 0};
+s16 D_80804A94_chweldarboss[8] = {19, SFX_49C_CROC_BITE, 24, 13, 102, 128, 2, 0};
+s16 D_80804AA4_chweldarboss[8] = {19, SFX_61C_WELDAR_SPIT, 24, 13, 243, 268, 2, 0};
+s16 D_80804AB4_chweldarboss[4] = {19, SFX_4A9_UNKNOWN, 2, 0};
 s32 D_80804ABC_chweldarboss[3] = {0x80, 0xC0, 0xFF};
 s32 D_80804AC8_chweldarboss[3] = {0xFF, 0xFF, 0xFF};
 

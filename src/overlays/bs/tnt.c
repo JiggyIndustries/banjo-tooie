@@ -40,7 +40,7 @@ void func_808020EC_bstnt(PlayerState* self);
 void func_80802114_bstnt(PlayerState* self);
 void func_8080217C_bstnt(PlayerState* self);
 
-s16 D_80802230_bstnt[6] = {774, 19, 1287, 17, 0, 0};
+s16 D_80802230_bstnt[6] = {774, 19, SFX_507_UNKNOWN, 17, 0, 0};
 s16 D_8080223C_bstnt[36] = {
     29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 27, -2000, -1200, 44, -200, 450, -200, 200, 800, 200, 22, 4096, 39, 0, 200, 0, 240,
     34, 38, 38, 28, 28, 21, 0, 204, 43, 332, 435, 4, 179, 7, 2, 0, 0
@@ -81,7 +81,7 @@ BsScript D_80802408_bstnt[4] = {
 };
 s16 D_80802418_bstnt[42] = {
     29, ASSET_962_MODEL_DETONATOR_DEATH_PIECE_2, 22, 2, 21, 0, 179, 30, 30, 30, 46, -88, 0, 700, -88, 359, 700, 27, -1500, -1500, 3,
-    1035, 14000, 8, 230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0, 0
+    SFX_40B_WOOD_BREAKING_1, 14000, 8, 230, 281, 4, 153, 7, 4, 43, 614, 614, 38, 900, 200, 0, 900, 200, 0, 0, 0
 };
 s16 D_8080246C_bstnt[38] = {
     29, ASSET_963_MODEL_TRANSFORMATION_DEATH_PIECE, 22, 2, 21, 0, 179, 30, 30, 30, 46, -85, 0, 650, -85, 359, 650, 27, -1500, -1500, 8,
@@ -152,7 +152,7 @@ BsScript D_808025CC_bstnt[5] = {
 };
 
 void func_80800000_bstnt(PlayerState* self) {
-	func_8009DF94(self, 0x504, 1.0f, 0x7FFF);
+	func_8009DF94(self, SFX_504_DETONATOR_ATTACK, 1.0f, 0x7FFF);
 }
 
 void func_80800028_bstnt(PlayerState* self)
@@ -285,7 +285,7 @@ void func_808005F4_bstnt(PlayerState* self) {
 
 	player_getCoords(self, sp24);
 	_bashake_entrypoint_0(self, 3, 2);
-	func_8009DB04(self, 0x413, 1.0f, 0x7FFF);
+	func_8009DB04(self, SFX_413_EXPLOSION_1, 1.0f, 0x7FFF);
 	func_808004F8_bstnt(self, sp24);
 	func_8080030C_bstnt(self, sp24);
 	func_808002AC_bstnt(self, sp24);
@@ -565,7 +565,7 @@ void func_80801080_bstnt(PlayerState* self) {
 	func_808004F8_bstnt(self, sp2C);
 	func_8080030C_bstnt(self, sp2C);
 	func_808002AC_bstnt(self, sp2C);
-	func_8009DB04(self, 0x693, 1.0f, 0x7FFF);
+	func_8009DB04(self, SFX_693_DETONATOR_DIE, 1.0f, 0x7FFF);
 	func_8009D9D4(self);
 	func_800BBCB8(sp2C, NULL, 1.0f, 1, D_80802418_bstnt);
 	func_800BBCB8(sp2C, NULL, 1.0f, 1, D_8080246C_bstnt);
@@ -817,7 +817,7 @@ void func_80801980_bstnt(PlayerState* self, u32 arg1) {
 	self->unk15C.word = arg1;
 	switch (arg1) {
 	case 1:
-		func_8009DB04(self, 0x3F0, rand_fBounded(0.96f, 1.04f), 0x2710);
+		func_8009DB04(self, SFX_3F0_BOING, rand_fBounded(0.96f, 1.04f), 0x2710);
 		func_800A2EEC(self, 4);
 		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
 		if (bastick_distance(self) != 0.0f) {

@@ -61,8 +61,8 @@ s32 func_80800D90_chfactorysparkroom(Actor *actor, s32 event, s32 param_2);
 void func_80800E94_chfactorysparkroom(Actor *actor);
 s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2);
 
-s16 D_80801060_chfactorysparkroom[8] = {19, 1326, 22, 20000, 13, 230, 281, 0};
-s16 D_80801070_chfactorysparkroom[6] = {19, 1326, 22, 28000, 0, 0};
+s16 D_80801060_chfactorysparkroom[8] = {19, SFX_52E_SPARK_LOOP, 22, 20000, 13, 230, 281, 0};
+s16 D_80801070_chfactorysparkroom[6] = {19, SFX_52E_SPARK_LOOP, 22, 28000, 0, 0};
 SparkRoomColor D_8080107C_chfactorysparkroom = {0x0, 0x0, 0x0};
 SparkRoomColor D_80801088_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
 extern f32 D_808010A0_chfactorysparkroom[2];

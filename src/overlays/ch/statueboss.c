@@ -132,7 +132,7 @@ f32 D_80802630_chstatueboss[5] = {3e+01f, -5e+01f, 7e+01f, -9e+01f, 1.1e+02f};
 s16 D_80802644_chstatueboss[4] = {4, 4, 4, 4};
 f32 D_8080264C_chstatueboss[4] = {0.0f, 2.4e+03f, 2.8e+03f, 3.2e+03f};
 s16 D_8080265C_chstatueboss[6] = {0x35, 0x41, 0x40, 0x50, 0x51, 0x4F};
-s16 D_80802668_chstatueboss[4] = {19, 1196, 2, 0};
+s16 D_80802668_chstatueboss[4] = {19, SFX_4AC_SHOOT, 2, 0};
 ActorAnimation D_80802670_chstatueboss[27] = {
     {0.0f, 0, 0},
     {2.5f, ASSET_309_ANIM_TARGITZAN_INTRO, 68},
@@ -166,24 +166,24 @@ ActorData D_80802748_chstatueboss = {MARKER_1BC_TARGITZAN, PROP_447_TARGITZAN, A
     func_80800B74_chstatueboss, 0, 0x752F, 0.0f, 0, 0, {{0, 1376}}, NULL, func_80108ED0,
     0x1D4, 0, func_8080000C_chstatueboss, actor_new, {{-32640, 1026}}, func_80800934_chstatueboss,
     NULL};
-s16 D_80802790_chstatueboss[14] = {19, 1228, 13, 243, 268, 2, 0, 0, 19, 1273, 10, 192, 2, 0};
+s16 D_80802790_chstatueboss[14] = {19, SFX_4CC_MOVE_STOP, 13, 243, 268, 2, 0, 0, 19, SFX_4F9_UNKNOWN, 10, 192, 2, 0};
 f32 D_808027AC_chstatueboss[5] = {0.1f, 0.22f, 0.35f, 0.5f, -1.0f};
 s16 D_808027C0_chstatueboss[4] = {0xA, 0xE, 0x12, 0x16};
-s16 D_808027C8_chstatueboss[6] = {19, 1273, 10, 217, 2, 0};
+s16 D_808027C8_chstatueboss[6] = {19, SFX_4F9_UNKNOWN, 10, 217, 2, 0};
 s16 D_808027D4_chstatueboss[6] = {0x2A, 0x2E, 0x36, 0x42, 0x52, 0x0};
 s16 D_808027E0_chstatueboss[4] = {0x8, 0xC, 0x10, 0x14};
 Unk800CD6B4 D_808027E8_chstatueboss = {NULL, NULL, NULL, func_80801724_chstatueboss};
-s16 D_808027F8_chstatueboss[6] = {19, 1197, 22, 25000, 2, 0};
+s16 D_808027F8_chstatueboss[6] = {19, SFX_4AD_MOVE_LOOP, 22, 25000, 2, 0};
 StatueAudioTimes D_80802804_chstatueboss = {{0.4f, 0.61f, 0.76f, 0.87f, 0.99f, -1.0f}};
 StatueAudioValues D_8080281C_chstatueboss = {{0.7f, 0.6f, 0.55f, 0.5f, 0.5f}};
 StatueAudioValues D_80802830_chstatueboss = {{32000.0f, 30000.0f, 28000.0f, 26000.0f, 25000.0f}};
-s16 D_80802844_chstatueboss[6] = {19, 1210, 2, 29, 30, 0};
-s16 D_80802850_chstatueboss[6] = {19, 1273, 10, 192, 2, 0};
+s16 D_80802844_chstatueboss[6] = {19, SFX_4BA_UNKNOWN, 2, 29, 30, 0};
+s16 D_80802850_chstatueboss[6] = {19, SFX_4F9_UNKNOWN, 10, 192, 2, 0};
 s16 D_8080285C_chstatueboss[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 640, 896, 1152, 1408, 21, 0, 153, 25, 0, 7, 45, 100, 150, 31,
     -8537, 28928, 11, 150, 200, 100, 10, 0
 };
-s16 D_80802894_chstatueboss[6] = {19, 1043, 24, 2, 0, 0};
+s16 D_80802894_chstatueboss[6] = {19, SFX_413_EXPLOSION_1, 24, 2, 0, 0};
 
 void func_80801AC4_chstatueboss(Actor *param_0, s32 param_1);
 

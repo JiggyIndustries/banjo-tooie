@@ -43,7 +43,7 @@ void func_80801970_bstrexsmall(PlayerState* self);
 void func_80801990_bstrexsmall(PlayerState* self);
 void func_80801A3C_bstrexsmall(PlayerState* self);
 
-s16 D_80801AF0_bstrexsmall[12] = {774, 22, 28000, 14, 460, 499, 128, 19, 1388, 17, 0, 0};
+s16 D_80801AF0_bstrexsmall[12] = {774, 22, 28000, 14, 460, 499, 128, 19, SFX_56C_T_REX_ROAR, 17, 0, 0};
 BsScript D_80801B08_bstrexsmall[4] = {
     func_80800364_bstrexsmall,
     func_80800384_bstrexsmall,
@@ -377,7 +377,7 @@ void func_80800818_bstrexsmall(PlayerState* self) {
         break;
     case 1:
         if (player_isStable(self) != 0) {
-            func_8009DF18(self, 0x428, 1.0f, 0x4650);
+            func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.0f, 0x4650);
             _bamotor_entrypoint_1(self, 1.0f, 1.0f, 0.4f);
             func_80800680_bstrexsmall(self);
             func_8009E058(self);
@@ -536,10 +536,10 @@ void func_80800CA4_bstrexsmall(PlayerState* self, s32 arg1)
         baphysics_set_vertical_velocity(self, 1100.0f);
         baphysics_set_gravity(self, -1800.0f);
         if (rand_f() > 0.5f) {
-            func_8009DBB0(self, 0x4D8, 1.3f, 1.35f, 0x55F0);
+            func_8009DBB0(self, SFX_4D8_T_REX_JUMP_1, 1.3f, 1.35f, 0x55F0);
             return;
         }
-        func_8009DBB0(self, 0x4D9, 1.3f, 1.35f, 0x55F0);
+        func_8009DBB0(self, SFX_4D9_T_REX_JUMP_2, 1.3f, 1.35f, 0x55F0);
         return;
     case 2:
         baanim_setEndAndDuration(self, 1.0f, 0.8f);
@@ -860,19 +860,19 @@ void func_80801844_bstrexsmall(PlayerState* self)
     bstrexsmall_entrypoint_3(self);
     if (baanim_isAt(self, 0.095f) != 0)
     {
-        func_8009DF18(self, 0x570, 1.2f, 0x4650);
+        func_8009DF18(self, SFX_570_EYRIE_LIP_SMACK, 1.2f, 0x4650);
     }
     if (baanim_isAt(self, 0.545f) != 0)
     {
-        func_8009DEC0(self, 0x56F, 1.2f, 1.4f, 0x4E20, 0x55F0);
+        func_8009DEC0(self, SFX_56F_T_REX_IDLE, 1.2f, 1.4f, 0x4E20, 0x55F0);
     }
     if (baanim_isAt(self, 0.82f) != 0)
     {
-        func_8009DF18(self, 0x570, 1.2f, 0x4E20);
+        func_8009DF18(self, SFX_570_EYRIE_LIP_SMACK, 1.2f, 0x4E20);
     }
     if (baanim_isAt(self, 0.92f) != 0)
     {
-        func_8009DF18(self, 0x570, 1.3f, 0x32C8);
+        func_8009DF18(self, SFX_570_EYRIE_LIP_SMACK, 1.3f, 0x32C8);
     }
     func_808002B8_bstrexsmall(self);
     bs_setState(self, func_8080020C_bstrexsmall(self, BS_STATE_0_INVALID));

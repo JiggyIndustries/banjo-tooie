@@ -60,7 +60,7 @@ void __bsbanbflip_set_substate(PlayerState *self, BanjoStateId next_state) {
             baphysics_set_gravity(self, -1200.0f);
             baphysics_set_terminal_velocity(self, -533.3f);
             anctrl_setDuration(anctrl, 1.9f);
-            func_8009DE38(self, 0x5A6, 1.0f);
+            func_8009DE38(self, SFX_5A6_BANJO_FLIP, 1.0f);
             break;
 
         case 3:
@@ -97,7 +97,7 @@ void bsbanbflip_update(PlayerState *self) {
         && anctrl_getPlaybackType(anctrl) != 2
         && anctrl_getIndex(anctrl) == ASSET_4B_ANIM_BSBFLIP_ENTER
     ) {
-        func_8009DF94(self, 0x3FF, 0.558f, 22000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 0.558f, 22000);
     }
 
     switch (self->unk15C.word) {

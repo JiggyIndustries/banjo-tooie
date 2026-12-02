@@ -65,7 +65,7 @@ BsScript D_80801E40_bswasher[4] = {
     func_80800C70_bswasher,
     func_80800EC8_bswasher
 };
-s16 D_80801E50_bswasher[8] = {774, 22, 12000, 19, 1512, 17, 0, 0};
+s16 D_80801E50_bswasher[8] = {774, 22, 12000, 19, SFX_5E8_WASHING_MACHINE_WALK_LOOP, 17, 0, 0};
 BsScript D_80801E60_bswasher[4] = {
     func_8080100C_bswasher,
     func_80801034_bswasher,
@@ -96,7 +96,7 @@ BsScript D_80801EA0_bswasher[4] = {
     func_808014C8_bswasher,
     func_80800EC8_bswasher
 };
-s16 D_80801EB0_bswasher[10] = {774, 22, 28000, 10, 204, 19, 1510, 17, 0, 0};
+s16 D_80801EB0_bswasher[10] = {774, 22, 28000, 10, 204, 19, SFX_5E6_WASHING_MACHINE_WASH_LOOP, 17, 0, 0};
 BsScript D_80801EC4_bswasher[4] = {
     func_80801744_bswasher,
     func_80801770_bswasher,
@@ -243,14 +243,14 @@ void func_8080042C_bswasher(PlayerState* self, s32 arg1) {
         break;
     case 2:
         baanim_setEnd(self, 0.5741f);
-        func_8009DF94(self, 0x417, 0.8f, 0x4650);
-        func_8009DF18(self, 0x428, 1.8f, 0x4650);
+        func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+        func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.8f, 0x4650);
         baphysics_set_vertical_velocity(self, 400.0f);
         break;
     case 3:
         baanim_setEnd(self, 1.0f);
-        func_8009DF94(self, 0x417, 0.8f, 0x4650);
-        func_8009DF18(self, 0x428, 1.8f, 0x4650);
+        func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+        func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.8f, 0x4650);
         break;
     }
     self->unk15C.word = arg1;
@@ -333,8 +333,8 @@ void func_808007DC_bswasher(PlayerState* self) {
     if (_badrone_entrypoint_3(self) == 2) {
         _batimer_decrement(self, 2);
         if ((bakey_pressed(self, BUTTON_Z) != 0) && (_batimer_isZero(self, 2) != 0)) {
-            func_8009DBB0(self, 0x573, 1.05f, 1.15f, 0x4E20);
-            func_8009DBB0(self, 0x406, 0.85f, 0.95f, 0x4E20);
+            func_8009DBB0(self, SFX_573_BANJO_COUGH_3, 1.05f, 1.15f, 0x4E20);
+            func_8009DBB0(self, SFX_406_TAKING_FLIGHT_LIFTOFF, 0.85f, 0.95f, 0x4E20);
             _bawasher_entrypoint_7(self);
             _batimer_set(self, 2, 0.5f);
         }
@@ -711,7 +711,7 @@ void func_808014C8_bswasher(PlayerState* self) {
     nextState = BS_STATE_0_INVALID;
     func_8009D3A8(self, 0);
     if ((baanim_isAt(self, 0.1487f) != 0) || (baanim_isAt(self, 0.2737f) != 0)) {
-        func_8009DEC0(self, 0x4A1, 0.9f, 1.1f, 0xBB8, 0xFA0);
+        func_8009DEC0(self, SFX_4A1_GRIMLET_SQUEAK, 0.9f, 1.1f, 0xBB8, 0xFA0);
     }
     if (func_8008E148(self) != 0) {
         nextState = _badrone_entrypoint_25(self);
@@ -765,8 +765,8 @@ void func_808015EC_bswasher(PlayerState* self, u32 arg1)
         _chfactoryworkerdirty_entrypoint_1(self->unk160.object, 2);
         break;
     case 4:
-        func_8009DBB0(self, 0x573, 1.05f, 1.15f, 0x4E20);
-        func_8009DBB0(self, 0x406, 0.85f, 0.95f, 0x4E20);
+        func_8009DBB0(self, SFX_573_BANJO_COUGH_3, 1.05f, 1.15f, 0x4E20);
+        func_8009DBB0(self, SFX_406_TAKING_FLIGHT_LIFTOFF, 0.85f, 0.95f, 0x4E20);
         _chfactoryworkerdirty_entrypoint_1(self->unk160.object, 3);
         break;
     case 5:
@@ -797,19 +797,19 @@ void func_808017A0_bswasher(PlayerState *param_0)
 
     local_0 = 0;
     if (baanim_isAt(param_0, 0.0001f)) {
-        func_8009DB04(param_0, 0x5E7, 1.1f, 20000);
+        func_8009DB04(param_0, SFX_5E7_UNKNOWN, 1.1f, 20000);
     }
     if (baanim_isAt(param_0, 0.1052f)) {
-        func_8009DB04(param_0, 0x519, 1.1f, 20000);
+        func_8009DB04(param_0, SFX_519_UNKNOWN, 1.1f, 20000);
     }
     if (baanim_isAt(param_0, 0.275f)) {
-        func_8009DB04(param_0, 0x5E7, 0.9f, 20000);
+        func_8009DB04(param_0, SFX_5E7_UNKNOWN, 0.9f, 20000);
     }
     if (baanim_isAt(param_0, 0.8572f)) {
-        func_8009DB04(param_0, 0x5E7, 1.1f, 20000);
+        func_8009DB04(param_0, SFX_5E7_UNKNOWN, 1.1f, 20000);
     }
     if (baanim_isAt(param_0, 0.93f)) {
-        func_8009DB04(param_0, 0x5E7, 0.85f, 20000);
+        func_8009DB04(param_0, SFX_5E7_UNKNOWN, 0.85f, 20000);
     }
     switch (param_0->unk15C.word) {
         case 1:
@@ -887,8 +887,8 @@ void func_80801BA4_bswasher(PlayerState* self) {
     sp2C = baphysics_get_target_horizontal_velocity(self);
     baphysics_set_target_horizontal_velocity(self, (0.028f / time_getDelta()) * sp2C);
     if (baanim_isAt(self, 0.1309f) != 0) {
-        func_8009DBB0(self, 0x573, 1.05f, 1.15f, 0x4E20);
-        func_8009DBB0(self, 0x406, 0.85f, 0.95f, 0x4E20);
+        func_8009DBB0(self, SFX_573_BANJO_COUGH_3, 1.05f, 1.15f, 0x4E20);
+        func_8009DBB0(self, SFX_406_TAKING_FLIGHT_LIFTOFF, 0.85f, 0.95f, 0x4E20);
         _bawasher_entrypoint_7(self);
         func_8009D2D8(self, 1);
     }

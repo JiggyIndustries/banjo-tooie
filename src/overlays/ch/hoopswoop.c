@@ -110,11 +110,11 @@ ActorData D_80801F08_chhoopswoop = {MARKER_2B7_HOOP_HURRY_CONTROLLER, PROP_44A_H
 ActorData D_80801F50_chhoopswoop = {MARKER_2B8_HOOP_HURRY_HOOP, PROP_356_HOOP_HURRY_HOOP, 0, 1, NULL, func_80801838_chhoopswoop, func_80105834, func_80801A94_chhoopswoop,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0x44, 0, func_808017C4_chhoopswoop,
     actor_new, {{-32768, 130}}, func_80801A10_chhoopswoop, NULL};
-s16 D_80801F98_chhoopswoop[12] = {19, 1262, 13, 281, 307, 22, 18000, 1, 800, 1600, 0, 0};
+s16 D_80801F98_chhoopswoop[12] = {19, SFX_4EE_DISAPPEAR, 13, 281, 307, 22, 18000, 1, 800, 1600, 0, 0};
 s16 D_80801FB0_chhoopswoop[22] = {
     22, 4096, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
 };
-s16 D_80801FDC_chhoopswoop[18] = {19, 1261, 13, 281, 307, 22, 18000, 1, 800, 1600, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80801FDC_chhoopswoop[18] = {19, SFX_4ED_APPEAR, 13, 281, 307, 22, 18000, 1, 800, 1600, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chhoopswoop_entrypoint_0(void)
 {

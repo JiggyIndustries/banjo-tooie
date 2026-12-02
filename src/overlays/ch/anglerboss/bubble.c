@@ -17,7 +17,7 @@ s16 D_80800618_changlerbossbubble[40] = {
     29, ASSET_9CB_SPRITE_REFRACTIVE_BUBBLE, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 45, 100,
     200, 43, 384, 640, 31, 20720, -256, 47, 64, 64, 0, 0, 25, 0, 51, 0
 };
-s16 D_80800668_changlerbossbubble[12] = {19, 1201, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0};
+s16 D_80800668_changlerbossbubble[12] = {19, SFX_4B1_TWINKLY_POP, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0};
 
 ActorData* changlerbossbubble_entrypoint_0(void)
 {

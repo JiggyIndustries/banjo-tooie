@@ -168,7 +168,7 @@ void bafly_entrypoint_11(PlayerState* self) {
         sfxsource_setPitch(temp_s0, self->unk8C->unk4);
         sfxsource_setVolume(temp_s0, 0x1770);
         if (func_800C3D78(temp_s0) == 0) {
-            sfxsource_setSfxId(temp_s0, 0x4A3);
+            sfxsource_setSfxId(temp_s0, SFX_4A3_WIND_LOOP);
             sfxSource_setunk43_7ByIndex(temp_s0, 3);
             func_800C3BDC(temp_s0);
         }

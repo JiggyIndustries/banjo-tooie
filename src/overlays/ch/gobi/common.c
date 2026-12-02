@@ -4,14 +4,14 @@ void func_80800070_chgobicommon(Actor* arg0);
 void func_808000EC_chgobicommon(Actor* arg0);
 void func_808001AC_chgobicommon(Actor* arg0);
 
-s16 D_80800200_chgobicommon[8] = {19, 1026, 22, 14000, 10, 230, 0, 0};
-s16 D_80800210_chgobicommon[6] = {19, 1026, 22, 14000, 0, 0};
-s16 D_8080021C_chgobicommon[8] = {19, 1180, 22, 14000, 13, 217, 243, 0};
-s16 D_8080022C_chgobicommon[6] = {19, 1467, 13, 243, 268, 0};
-s16 D_80800238_chgobicommon[6] = {19, 1226, 13, 294, 320, 0};
+s16 D_80800200_chgobicommon[8] = {19, SFX_402_BANJO_LANDING_02, 22, 14000, 10, 230, 0, 0};
+s16 D_80800210_chgobicommon[6] = {19, SFX_402_BANJO_LANDING_02, 22, 14000, 0, 0};
+s16 D_8080021C_chgobicommon[8] = {19, SFX_49C_CROC_BITE, 22, 14000, 13, 217, 243, 0};
+s16 D_8080022C_chgobicommon[6] = {19, SFX_5BB_UNKNOWN, 13, 243, 268, 0};
+s16 D_80800238_chgobicommon[6] = {19, SFX_4CA_GOBI_CRYING, 13, 294, 320, 0};
 f32 D_80800244_chgobicommon[4] = {0.43f, 0.48f, 0.56f, -1.0f};
 f32 D_80800254_chgobicommon[4] = {0.65f, 0.775f, 0.9f, -1.0f};
-s16 D_80800264_chgobicommon[6] = {19, 1226, 13, 294, 320, 0};
+s16 D_80800264_chgobicommon[6] = {19, SFX_4CA_GOBI_CRYING, 13, 294, 320, 0};
 f32 D_80800270_chgobicommon[4] = {0.17f, 0.32f, 0.48f, -1.0f};
 
 void chgobicommon_entrypoint_0(Actor* arg0)

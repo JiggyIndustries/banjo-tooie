@@ -409,10 +409,10 @@ void func_800EDFBC(unkStruct800ECD60* arg0, f32 arg1, f32 arg2, f32 arg3, s32 ar
 }
 
 void func_800EE010(unkStruct800ECD60 *arg0) {
-    func_800EE040(arg0, 0x3EC, 0.7f, 0.9f);
+    func_800EE040(arg0, SFX_3EC_CCW_DOOR_OPENING, 0.7f, 0.9f);
 }
 
-void func_800EE040(unkStruct800ECD60* arg0, s32 arg1, f32 arg2, f32 arg3) {
+void func_800EE040(unkStruct800ECD60* arg0, SfxId arg1, f32 arg2, f32 arg3) {
     u8 var_a2;
     var_a2 = arg0->unk0;
     if (var_a2 == 0) {

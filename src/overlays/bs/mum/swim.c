@@ -184,7 +184,7 @@ void func_8080056C_bsmumswim(PlayerState *self) {
         func_80800000_bsmumswim(self);
     }
     if ((anctrl_isAt(anim_ctrl, 0.01f) != 0) || (anctrl_isAt(anim_ctrl, 0.2f) != 0) || (anctrl_isAt(anim_ctrl, 0.4f) != 0) || (anctrl_isAt(anim_ctrl, 0.6f) != 0) || (anctrl_isAt(anim_ctrl, 0.8f) != 0)) {
-        func_8009DEC0(self, 0x678, 0.85f, 1.15f, 18000, 18000);
+        func_8009DEC0(self, SFX_678_MUMBO_SWIM_IDLE, 0.85f, 1.15f, 18000, 18000);
     }
     if (bastick_getZone(self) == BS_STICK_ZONE_ID_1) {
         next_state = BS_STATE_F1;
@@ -249,10 +249,10 @@ void func_80800870_bsmumswim(PlayerState *self) {
         func_8009FD24(self, 0);
     }
     if (anctrl_isAt(anim_ctrl, 0.2f) != 0) {
-        func_8009DE74(self, 0x40C, 0.9f, 1.1f);
+        func_8009DE74(self, SFX_40C_WATER_PADDLING_1, 0.9f, 1.1f);
     }
     if (anctrl_isAt(anim_ctrl, 0.7f) != 0) {
-        func_8009DE74(self, 0x40C, 0.9f, 1.1f);
+        func_8009DE74(self, SFX_40C_WATER_PADDLING_1, 0.9f, 1.1f);
     }
     func_808000B0_bsmumswim(self);
     if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {

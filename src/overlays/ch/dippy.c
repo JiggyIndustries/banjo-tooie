@@ -30,9 +30,9 @@ void func_80800D9C_chdippy(Actor* arg0);
 void func_80800D84_chdippy(Actor* arg0);
 s32 func_80801110_chdippy(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80801480_chdippy[8] = {19, 1226, 2, 24, 13, 115, 140, 0};
-s16 D_80801490_chdippy[8] = {19, 1226, 2, 24, 13, 153, 179, 0};
-s16 D_808014A0_chdippy[8] = {19, 1361, 2, 24, 13, 204, 230, 0};
+s16 D_80801480_chdippy[8] = {19, SFX_4CA_GOBI_CRYING, 2, 24, 13, 115, 140, 0};
+s16 D_80801490_chdippy[8] = {19, SFX_4CA_GOBI_CRYING, 2, 24, 13, 153, 179, 0};
+s16 D_808014A0_chdippy[8] = {19, SFX_551_UNKNOWN, 2, 24, 13, 204, 230, 0};
 s16 D_808014B0_chdippy[20] = {
     29, ASSET_9DB_SPRITE_RIPPLE, 22, 1, 43, 179, 179, 21, 0, 179, 34, 204, 204, 460, 486, 31, -1, -512,
     0, 0
@@ -65,18 +65,18 @@ ActorData D_80801580_chdippy = {MARKER_340_DIPPY, PROP_42D_DIPPY, ASSET_7E9_MODE
 ActorData D_808015C8_chdippy = {MARKER_158_GENERIC, PROP_441_TDL_DIPPYS_POOL_FILL, ASSET_8DF_MODEL_TDL_DIPPYS_POOL_FILL, 2, NULL, func_80800D9C_chdippy, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{2, 7232}}, NULL, NULL, 0, 0, func_80800D84_chdippy, actor_new,
     {{-32768, 9218}}, func_80801110_chdippy, NULL};
-s16 D_80801610_chdippy[8] = {19, 1300, 2, 24, 13, 51, 76, 0};
+s16 D_80801610_chdippy[8] = {19, SFX_514_MUMBO_ERGHHH, 2, 24, 13, 51, 76, 0};
 s16 D_80801620_chdippy[22] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 43, 460, 563, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7,
     31, -8537, 28928, 0
 };
-s16 D_8080164C_chdippy[8] = {19, 1072, 2, 13, 128, 153, 0, 0};
-s16 D_8080165C_chdippy[8] = {19, 1272, 2, 24, 10, 128, 0, 0};
-s16 D_8080166C_chdippy[14] = {19, 1040, 2, 24, 21, 0, 256, 51, 12, 0, 307, 51, 179, 0};
+s16 D_8080164C_chdippy[8] = {19, SFX_430_UNKNOWN, 2, 13, 128, 153, 0, 0};
+s16 D_8080165C_chdippy[8] = {19, SFX_4F8_UNKNOWN, 2, 24, 10, 128, 0, 0};
+s16 D_8080166C_chdippy[14] = {19, SFX_410_BIGBUTT_SLIDE, 2, 24, 21, 0, 256, 51, 12, 0, 307, 51, 179, 0};
 f32 D_80801688_chdippy[4] = {0.07f, 0.12f, 0.14f, -1.0f};
 f32 D_80801698_chdippy[3] = {0.79f, 0.83f, -1.0f};
-s16 D_808016A4_chdippy[8] = {19, 1034, 2, 24, 13, 89, 115, 0};
-s16 D_808016B4_chdippy[8] = {19, 1076, 2, 24, 13, 115, 166, 0};
+s16 D_808016A4_chdippy[8] = {19, SFX_40A_BANJO_LANDING_07, 2, 24, 13, 89, 115, 0};
+s16 D_808016B4_chdippy[8] = {19, SFX_434_GULPING, 2, 24, 13, 115, 166, 0};
 f32 D_808016C4_chdippy[6] = {0.24f, 0.36f, 0.62f, 0.7f, 0.8f, -1.0f};
 f32 D_808016DC_chdippy[3] = {0.47f, 0.92f, -1.0f};
 u8 D_808016E8_chdippy[4][2] = {{1, 0}, {0, 3}, {2, 3}, {0, 0}};
@@ -84,8 +84,8 @@ s16 D_808016F0_chdippy[34] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4624, 24, 0, 7, 7680, 7680, 45, 200, 300, 11, 180, 180, 30, -10, 34,
     460, 563, 204, 256, -16382, 21, 25, 153, 43, 307, 358, 27, 200, 300, 0, 0
 };
-s16 D_80801734_chdippy[12] = {19, 1363, 13, 256, 358, 22, 18000, 1, 0, 10000, 0, 0};
-s16 D_8080174C_chdippy[18] = {19, 1004, 24, 10, 76, 10, 256, 21, 51, 1356, 128, 20, 0, 0, 0, 0, 0, 0};
+s16 D_80801734_chdippy[12] = {19, SFX_553_WATER_RIPPLE, 13, 256, 358, 22, 18000, 1, 0, 10000, 0, 0};
+s16 D_8080174C_chdippy[18] = {19, SFX_3EC_CCW_DOOR_OPENING, 24, 10, 76, 10, 256, 21, 51, 1356, 128, 20, 0, 0, 0, 0, 0, 0};
 
 ActorData* chdippy_entrypoint_0(void)
 {

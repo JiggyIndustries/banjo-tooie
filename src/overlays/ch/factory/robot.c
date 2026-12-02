@@ -137,12 +137,12 @@ s16 D_80802A38_chfactoryrobot[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 45, 150, 250, 14, 20, 20, 32, -16192, -16192, 22, 8, 34, 153, 179, 217, 230,
     21, 0, 153, 43, 307, 409, 0, 0
 };
-s16 D_80802A6C_chfactoryrobot[8] = {19, 1043, 10, 332, 1, 550, 2500, 0};
-s16 D_80802A7C_chfactoryrobot[8] = {19, 1165, 10, 204, 1, 550, 2500, 0};
-s16 D_80802A8C_chfactoryrobot[8] = {19, 1476, 13, 243, 268, 22, 14000, 0};
-s16 D_80802A9C_chfactoryrobot[8] = {19, 1249, 10, 256, 22, 8000, 0, 0};
-s16 D_80802AAC_chfactoryrobot[6] = {19, 1326, 13, 307, 358, 0};
-s16 D_80802AB8_chfactoryrobot[10] = {19, 1043, 13, 281, 307, 1, 1250, 2500, 0, 0};
+s16 D_80802A6C_chfactoryrobot[8] = {19, SFX_413_EXPLOSION_1, 10, 332, 1, 550, 2500, 0};
+s16 D_80802A7C_chfactoryrobot[8] = {19, SFX_48D_GLASS_BREAKING_7, 10, 204, 1, 550, 2500, 0};
+s16 D_80802A8C_chfactoryrobot[8] = {19, SFX_5C4_UNKNOWN, 13, 243, 268, 22, 14000, 0};
+s16 D_80802A9C_chfactoryrobot[8] = {19, SFX_4E1_TINTOP_LOOP, 10, 256, 22, 8000, 0, 0};
+s16 D_80802AAC_chfactoryrobot[6] = {19, SFX_52E_SPARK_LOOP, 13, 307, 358, 0};
+s16 D_80802AB8_chfactoryrobot[10] = {19, SFX_413_EXPLOSION_1, 13, 281, 307, 1, 1250, 2500, 0, 0};
 
 //Camera
 ActorData* chfactoryrobot_entrypoint_0(void)
@@ -824,7 +824,7 @@ FreezyConfig D_80802AD4_chfactoryrobot[2] = {
     {18, 2.5f, 0, -1},
     {1, 2.2f, 0, -1},
 };
-s16 D_80802AEC_chfactoryrobot[4] = {19, 1130, 2, 0};
+s16 D_80802AEC_chfactoryrobot[4] = {19, SFX_46A_PAUSE_MENU_LEAVE_SUBMENU, 2, 0};
 Vec2f D_80802AF4_chfactoryrobot[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
 
 void func_80801954_chfactoryrobot(Actor* arg0)

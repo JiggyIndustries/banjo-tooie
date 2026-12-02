@@ -33,8 +33,8 @@ s16 D_80800810_chstatuebossbits[30] = {
     22, 4, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
     -50, 50, 100, 50, 14, 5, 10, 0, 0
 };
-s16 D_8080084C_chstatuebossbits[8] = {19, 1031, 22, 13000, 13, 435, 460, 0};
-s16 D_8080085C_chstatuebossbits[4] = {19, 1268, 24, 0};
+s16 D_8080084C_chstatuebossbits[8] = {19, SFX_407_EGGSHELL_BREAKING, 22, 13000, 13, 435, 460, 0};
+s16 D_8080085C_chstatuebossbits[4] = {19, SFX_4F4_SMASH, 24, 0};
 s16 D_80800864_chstatuebossbits[22] = {29, ASSET_652_MODEL_UNKNOWN, 20, 45, 400, 600, 27, -800, -600, 34, 38, 51, 20, 25, 14, 20, 30, 5, 0, 0, 0, 0};
 
 ActorData* chstatuebossbits_entrypoint_0(void)

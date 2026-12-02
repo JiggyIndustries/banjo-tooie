@@ -255,7 +255,7 @@ void cheggclockwork_entrypoint_2(Vec3f arg0, f32 arg3, s32 arg4, s32 arg5)
 
 void cheggclockwork_entrypoint_3(f32 *arg0, f32 arg1, u32 arg2, s32 arg3)
 {
-    timed_playSfxAtPosition(0.4f, 0x5F3U, 1.0f, 0x4E20U, arg0, 250.0f, 5400.0f);
+    timed_playSfxAtPosition(0.4f, SFX_5F3_EXPLODE, 1.0f, 0x4E20U, arg0, 250.0f, 5400.0f);
     func_800BBCB8(arg0, NULL, 1.0f, 1, D_80800908_cheggclockwork);
     func_800BBCB8(arg0, NULL, 1.0f, 6, D_80800950_cheggclockwork);
     func_800BBCB8(arg0, NULL, 1.0f, 2, D_80800998_cheggclockwork);

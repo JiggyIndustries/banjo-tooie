@@ -516,7 +516,7 @@ f32 D_80808110_chgameselect[8][11] = {
     0.26f, 0.312f, 0.363f, 0.42f, 0.484f, 0.535f, 0.59f, 0.65f, 0.66f, -1.0f, -1.0f,
     0.28f, 0.37f, 0.46f, 0.52f, 0.62f, 0.66f, 0.85f, -1.0f, -1.0f, -1.0f, -1.0f,
     0.19f, 0.21f, 0.23f, 0.255f, 0.28f, 0.3f, 0.41f, 0.45f, 0.61f, 0.65f, -1.0f};
-u16 D_80808270_chgameselect[8] = {0x411, 0x411, 0x411, 0x564, 0x627, 0x564, 0x564, 0x564};
+u16 D_80808270_chgameselect[8] = {SFX_411_BANJO_LANDING_08, SFX_411_BANJO_LANDING_08, SFX_411_BANJO_LANDING_08, SFX_564_UNKNOWN, SFX_627_LOGGO_LID_CLAP, SFX_564_UNKNOWN, SFX_564_UNKNOWN, SFX_564_UNKNOWN};
 u8 D_80808280_chgameselect[8] = {0x9, 0x9, 0x9, 0x12, 0x14, 0x12, 0x12, 0x12};
 f32 D_80808288_chgameselect[4] = {0.08f, 0.47f, 0.64f, -1.0f};
 ActorData D_80808298_chgameselect = {MARKER_158_GENERIC, PROP_4A9_GAME_SELECT_FILE_TEXT_BOX, 0xFFFF, 1, NULL, func_80802248_chgameselect, func_80102EC0, func_808025CC_chgameselect,
@@ -1240,12 +1240,12 @@ void func_8080179C_chgameselect(Actor *actor)
     switch (actor->unk79_4) {
         case 4:
             if (func_80101E4C(actor, D_80808288_chgameselect)) {
-                func_800C3F48(((u16) (u32) (rand_fBounded(0.7f, 0.8f) * 1023.0f) << 21) + 0xFA4D5);
+                func_800C3F48(((u16) (u32) (rand_fBounded(0.7f, 0.8f) * 1023.0f) << 21) + 0xFA000 + SFX_4D5_UNKNOWN);
             }
             break;
         case 6:
             if (func_80101E14(actor, 0.77f)) {
-                func_800C3F48(((u16) (u32) (rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0xDACD5);
+                func_800C3F48(((u16) (u32) (rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0xDA800 + SFX_4D5_UNKNOWN);
             }
             break;
     }

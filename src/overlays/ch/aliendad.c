@@ -117,22 +117,22 @@ ActorData D_808026BC_chaliendad = {MARKER_158_GENERIC, PROP_467_ALIEN_DAD_FLARE,
 ActorData D_80802704_chaliendad = {MARKER_158_GENERIC, PROP_45B_ALIEN_DAD_UFO, ASSET_6FC_MODEL_UFO, 1, NULL, func_80802058_chaliendad, func_80801F98_chaliendad, func_80802188_chaliendad,
     0, 0, 0.0f, 0, 0, {{0, 5120}}, NULL, func_80108ED0, 0xC, 0, func_80801EB4_chaliendad,
     actor_new, {{-32768, 1026}}, NULL, NULL};
-s16 D_8080274C_chaliendad[12] = {19, 1023, 13, 217, 243, 1, 800, 5000, 22, 8000, 0, 0};
-s16 D_80802764_chaliendad[8] = {19, 1205, 10, 217, 2, 22, 25000, 0};
-s16 D_80802774_chaliendad[8] = {19, 1230, 10, 368, 2, 24, 0, 0};
-s16 D_80802784_chaliendad[8] = {19, 1094, 10, 409, 2, 24, 0, 0};
-s16 D_80802794_chaliendad[8] = {19, 1484, 10, 307, 2, 24, 0, 0};
-s16 D_808027A4_chaliendad[8] = {19, 1485, 10, 307, 2, 24, 0, 0};
-s16 D_808027B4_chaliendad[6] = {19, 1520, 2, 22, 30000, 0};
-s16 D_808027C0_chaliendad[6] = {19, 1055, 2, 24, 0, 0};
-s16 D_808027CC_chaliendad[4] = {19, 1045, 2, 0};
+s16 D_8080274C_chaliendad[12] = {19, SFX_3FF_CLAW_SWIPE, 13, 217, 243, 1, 800, 5000, 22, 8000, 0, 0};
+s16 D_80802764_chaliendad[8] = {19, SFX_4B5_MOTOR_RUCKUS, 10, 217, 2, 22, 25000, 0};
+s16 D_80802774_chaliendad[8] = {19, SFX_4CE_SLAM, 10, 368, 2, 24, 0, 0};
+s16 D_80802784_chaliendad[8] = {19, SFX_446_BANJO_UWAAAAOOH, 10, 409, 2, 24, 0, 0};
+s16 D_80802794_chaliendad[8] = {19, SFX_5CC_ALIEN_TALK_2, 10, 307, 2, 24, 0, 0};
+s16 D_808027A4_chaliendad[8] = {19, SFX_5CD_ALIEN_TALK_3, 10, 307, 2, 24, 0, 0};
+s16 D_808027B4_chaliendad[6] = {19, SFX_5F0_UNKNOWN, 2, 22, 30000, 0};
+s16 D_808027C0_chaliendad[6] = {19, SFX_41F_ORANGE_SPLAT, 2, 24, 0, 0};
+s16 D_808027CC_chaliendad[4] = {19, SFX_415_HITTING_AN_ENEMY_1, 2, 0};
 s16 D_808027D4_chaliendad[20] = {29, ASSET_821_MODEL_PARTICLE_UNKNOWN, 22, 512, 43, 2560, 2560, 34, 204, 204, 896, 896, 21, 0, 192, 30, 4, 4, 0, 0};
-s16 D_808027FC_chaliendad[6] = {19, 1521, 13, 243, 268, 0};
-s16 D_80802808_chaliendad[6] = {19, 1521, 13, 243, 268, 0};
-s16 D_80802814_chaliendad[4] = {19, 1519, 2, 0};
-s16 D_8080281C_chaliendad[4] = {19, 1308, 2, 0};
+s16 D_808027FC_chaliendad[6] = {19, SFX_5F1_ALIEN_LEAVE, 13, 243, 268, 0};
+s16 D_80802808_chaliendad[6] = {19, SFX_5F1_ALIEN_LEAVE, 13, 243, 268, 0};
+s16 D_80802814_chaliendad[4] = {19, SFX_5EF_ALIEN_LEAVE_LOOP, 2, 0};
+s16 D_8080281C_chaliendad[4] = {19, SFX_51C_UNKNOWN, 2, 0};
 subaddiedialog_UnkStruct2 D_80802824_chaliendad = {0, 0, 450, 98, 0, 12, 6, 60, 10};
-s16 D_80802834_chaliendad[14] = {19, 1247, 22, 12000, 2, 1, 2000, 8000, 0, 0, 0, 0, 0, 0};
+s16 D_80802834_chaliendad[14] = {19, SFX_4DF_UNKNOWN, 22, 12000, 2, 1, 2000, 8000, 0, 0, 0, 0, 0, 0};
 
 ActorData* chaliendad_entrypoint_0(void) {
     return &D_80802674_chaliendad;

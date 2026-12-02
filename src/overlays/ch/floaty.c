@@ -98,7 +98,7 @@ void func_80800118_chfloaty(Actor* this)
         case 2:
             if (func_80101E14(this, 0.47f)) {
                 actor_queueSpawnCall(this, 0);
-                sfx_playFadeShorthand(0x7FFB5D61, this->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_561_EGG_HATCH, this->position, 0x4B000FA);
             }
             if (func_80101DDC(this)) {
                 actorMarker_mark_delete(this->unk0);

@@ -20,7 +20,7 @@ ActorData D_80800560_chdiggerbossshell = {MARKER_1BD_HAG_1_SHELL, PROP_4F3_HAG_1
 ActorData D_808005A8_chdiggerbossshell = {MARKER_2AC_HAG_1_SHELL_PIECE, PROP_4F4_HAG_1_SHELL_PIECE, 0xFFFF, 1, NULL, func_8080045C_chdiggerbossshell, func_80102EC0, actor_draw,
     0, 0, 3.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080044C_chdiggerbossshell,
     actor_new, {{0, 0}}, func_808004C8_chdiggerbossshell, NULL};
-s16 D_808005F0_chdiggerbossshell[8] = {19, 1043, 13, 243, 268, 24, 0, 0};
+s16 D_808005F0_chdiggerbossshell[8] = {19, SFX_413_EXPLOSION_1, 13, 243, 268, 24, 0, 0};
 s32 D_80800600_chdiggerbossshell[3] = {0xFF, 0xC0, 0x60};
 s16 D_8080060C_chdiggerbossshell[26] = {
     22, 4, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 153, 45, 60, 80,

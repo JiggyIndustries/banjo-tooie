@@ -18,11 +18,11 @@ s32 func_80800130_chgruntyfireball(Actor* actor, s32 arg1, s32 arg2);
 ActorData D_80800480_chgruntyfireball = {MARKER_1BB_GRUNTY_FIREBALL, PROP_4F2_GRUNTY_FIREBALL, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, func_80800030_chgruntyfireball, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireball,
     actor_new, {{-32768, 2}}, func_80800130_chgruntyfireball, NULL};
-s16 D_808004C8_chgruntyfireball[12] = {19, 1326, 24, 1, 1000, 8000, 14, 192, 217, 358, 0, 0};
+s16 D_808004C8_chgruntyfireball[12] = {19, SFX_52E_SPARK_LOOP, 24, 1, 1000, 8000, 14, 192, 217, 358, 0, 0};
 s32 D_808004E0_chgruntyfireball[2][3] = {{192, 255, 124}, {255, 255, 255}};
-s16 D_808004F8_chgruntyfireball[10] = {19, 1167, 24, 13, 243, 268, 1, 1000, 8000, 0};
+s16 D_808004F8_chgruntyfireball[10] = {19, SFX_48F_GRUNTY_SPELL_ATTACK_1, 24, 13, 243, 268, 1, 1000, 8000, 0};
 f32 D_8080050C_chgruntyfireball[2] = {350.0f, 550.0f};
-s16 D_80800514_chgruntyfireball[8] = {19, 1169, 24, 1, 1000, 6000, 0, 0};
+s16 D_80800514_chgruntyfireball[8] = {19, SFX_491_GRUNTY_SPELL_LANDING, 24, 1, 1000, 6000, 0, 0};
 s16 D_80800524_chgruntyfireball[24] = {
     29, ASSET_9E1_SPRITE_GREEN_SPARKLE, 21, 12, 153, 34, 256, 256, 102, 102, 39, 100, 100, 200, 200, 43, 89, 140, 45, 200,
     300, 282, 0, 0

@@ -11,7 +11,7 @@ s16 D_80800160_chmumboskullfakearchpanellava[54] = {
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, ASSET_6A0_MODEL_UNKNOWN, 20, 45, 400, 600, 27,
     -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 6426, 0, 0
 };
-s16 D_808001CC_chmumboskullfakearchpanellava[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
+s16 D_808001CC_chmumboskullfakearchpanellava[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_808001E0_chmumboskullfakearchpanellava = {
     MARKER_0AC_DOOR, PROP_280_MUMBOS_SKULL_FAKE_ARCH_PANEL, ASSET_8E2_MODEL_MUMBOS_SKULL_FAKE_ARCH_PANEL, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{4096,
     2048}}, NULL, func_80108ED0, 0, 0, func_80800054_chmumboskullfakearchpanellava, actor_new,

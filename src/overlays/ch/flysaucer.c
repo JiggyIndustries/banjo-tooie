@@ -136,11 +136,11 @@ void func_80803BE8_chflysaucer(Actor *arg0);
 void func_80803B60_chflysaucer(Actor *actor);
 s32 func_80803D30_chflysaucer(Actor *actor, s32 msg, s32 data);
 
-s16 D_80804260_chflysaucer[10] = {19, 1511, 10, 179, 22, 17000, 1, 1250, 2500, 0};
+s16 D_80804260_chflysaucer[10] = {19, SFX_5E7_UNKNOWN, 10, 179, 22, 17000, 1, 1250, 2500, 0};
 f32 D_80804274_chflysaucer[8] = {-1.0f, 0.89f, 0.91f, 0.97f, 0.93f, 0.95f, -1.0f, -1.0f};
 FlySound D_80804294_chflysaucer[8] = {
-        0x446, 0x7FBC, 1.0f, 0x439, 0x7FBC, 1.0f, 0x436, 0x7FBC, 1.0f, 0x43A, 0x7FBC, 1.0f,
-        0x43B, 0x7FBC, 1.0f, 0x43C, 0x7FBC, 1.0f, 0x43D, 0x7FBC, 1.0f, 0x420, 0x7FBC, 1.0f};
+        SFX_446_BANJO_UWAAAAOOH, 0x7FBC, 1.0f, SFX_439_BANJO_YAH_OH, 0x7FBC, 1.0f, SFX_436_BANJO_WAHOO, 0x7FBC, 1.0f, SFX_43A_BANJO_HUIII, 0x7FBC, 1.0f,
+        SFX_43B_BANJO_HOO_1, 0x7FBC, 1.0f, SFX_43C_BANJO_HOO_2, 0x7FBC, 1.0f, SFX_43D_BANJO_HUI, 0x7FBC, 1.0f, SFX_420_BANJO_OHHWAAOOO, 0x7FBC, 1.0f};
 FlyEvent D_808042D4_chflysaucer[10] = {
     {0x0, 2, 1, 0.0f}, {0x3333, 1, 0, 2.0f}, {0x51EB, 1, 0, 2.0f}, {0x6147, 1, 0, 2.0f},
     {0x7332, 1, 0, 2.0f}, {0x851E, 1, 0, 2.0f}, {0x9E34, 1, 0, 2.0f}, {0xAB84, 1, 0, 2.0f},
@@ -185,8 +185,8 @@ f32 D_808045F8_chflysaucer[4] = {125.0f, 175.0f, 175.0f, 50.0f};
 f32 D_80804608_chflysaucer[4] = {200.0f, 250.0f, 250.0f, 0.0f};
 f32 D_80804618_chflysaucer[3] = {-7351.0f, 1650.0f, -2596.0f};
 s16 D_80804624_chflysaucer[8] = {-0x1, 0x66, 0x1B, 0x6C, 0x1D, 0x68, -0x1, -0x1};
-s16 D_80804634_chflysaucer[10] = {0x206, 0x13, 0x4E0, 0x16, 0x2710, 0x1, 0xC8, 0x7D0, 0x0, 0x0};
-s16 D_80804648_chflysaucer[10] = {0x206, 0x13, 0x672, 0x16,  0x7530,
+s16 D_80804634_chflysaucer[10] = {0x206, 0x13, SFX_4E0_UNKNOWN, 0x16, 0x2710, 0x1, 0xC8, 0x7D0, 0x0, 0x0};
+s16 D_80804648_chflysaucer[10] = {0x206, 0x13, SFX_672_UNKNOWN, 0x16,  0x7530,
                                       0x1D,  0x1,  0xC8,  0x7D0, 0x0};
 f32 D_8080465C_chflysaucer[3] = {0.8f, 0.75f, 0.85f};
 ActorData D_80804668_chflysaucer = {MARKER_202_SAUCER_OF_PERIL, PROP_2A2_SAUCER_OF_PERIL, ASSET_690_MODEL_SAUCER_OF_PERIL, 1, D_808045A4_chflysaucer, func_808024E0_chflysaucer, func_80105834,

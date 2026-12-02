@@ -144,7 +144,7 @@ void func_8080049C_bsvanswim(PlayerState* self) {
         func_80800000_bsvanswim(self);
     }
     if (anctrl_isAt(anctrl, 0.01f)) {
-        func_8009DEC0(self, 0x46F, 0.85f, 1.15f, 16000, 16000);
+        func_8009DEC0(self, SFX_46F_IDLE_PADDLING, 0.85f, 1.15f, 16000, 16000);
     }
     if (bastick_getZone(self) == BS_STICK_ZONE_ID_1) {
         nextState = 0x11C;
@@ -193,10 +193,10 @@ void func_808006D0_bsvanswim(PlayerState* self) {
         func_8009FD24(self, 0);
     }
     if (anctrl_isAt(anctrl, 0.2f)) {
-        func_8009DE74(self, 0x40C, 0.9f, 1.1f);
+        func_8009DE74(self, SFX_40C_WATER_PADDLING_1, 0.9f, 1.1f);
     }
     if (anctrl_isAt(anctrl, 0.7f)) {
-        func_8009DE74(self, 0x40C, 0.9f, 1.1f);
+        func_8009DE74(self, SFX_40C_WATER_PADDLING_1, 0.9f, 1.1f);
     }
     func_808000B0_bsvanswim(self);
     if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {

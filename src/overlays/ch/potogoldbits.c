@@ -23,8 +23,8 @@ void func_80800810_chpotogoldbits(Actor* arg0);
 ActorData D_80800920_chpotogoldbits = {MARKER_343_SWITCH, PROP_407_CCL_POT_O_GOLD_SWITCH, ASSET_82D_MODEL_CCL_POT_O_GOLD_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_80800000_chpotogoldbits,
     actor_new, {{-32768, 11266}}, func_80800030_chpotogoldbits, NULL};
-s16 D_80800968_chpotogoldbits[8] = {19, 1465, 22, 25000, 10, 256, 2, 0};
-s16 D_80800978_chpotogoldbits[8] = {19, 1511, 22, 32767, 10, 256, 2, 0};
+s16 D_80800968_chpotogoldbits[8] = {19, SFX_5B9_MACHINE_MOVE_LOOP, 22, 25000, 10, 256, 2, 0};
+s16 D_80800978_chpotogoldbits[8] = {19, SFX_5E7_UNKNOWN, 22, 32767, 10, 256, 2, 0};
 ActorData D_80800988_chpotogoldbits = {MARKER_0AC_DOOR, PROP_408_CCL_POT_O_GOLD_PLATFORM, ASSET_82F_MODEL_CCL_POT_O_GOLD_PLATFORM, 1, NULL, func_80800188_chpotogoldbits, func_80105834, actor_draw,
     0, 0, 1.0f, 0, 0, {{2, 18432}}, NULL, NULL, 0, 0, func_8080007C_chpotogoldbits,
     actor_new, {{-32768, 1026}}, func_80800618_chpotogoldbits, NULL};

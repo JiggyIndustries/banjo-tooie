@@ -72,14 +72,14 @@ ActorData D_808011E4_chvolcanobits = {MARKER_343_SWITCH, PROP_429_HFP_VOLCANO_SW
 ActorData D_8080122C_chvolcanobits = {MARKER_158_GENERIC, PROP_42A_HFP_VOLCANO_PLATFORM, 0, 1, NULL, func_80800B20_chvolcanobits, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xC, 0, func_80800AEC_chvolcanobits,
     actor_new, {{-32768, 3586}}, func_80800C5C_chvolcanobits, NULL};
-s16 D_80801274_chvolcanobits[10] = {19, 1155, 14, 64, 89, 25, 24, 20, 0, 0};
-s16 D_80801288_chvolcanobits[10] = {19, 1043, 13, 140, 166, 1, 800, 4000, 0, 0};
-s16 D_8080129C_chvolcanobits[8] = {19, 1043, 10, 281, 24, 2, 0, 0};
+s16 D_80801274_chvolcanobits[10] = {19, SFX_483_FIRE_CRACKING, 14, 64, 89, 25, 24, 20, 0, 0};
+s16 D_80801288_chvolcanobits[10] = {19, SFX_413_EXPLOSION_1, 13, 140, 166, 1, 800, 4000, 0, 0};
+s16 D_8080129C_chvolcanobits[8] = {19, SFX_413_EXPLOSION_1, 10, 281, 24, 2, 0, 0};
 s16 D_808012AC_chvolcanobits[32] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 50, 2, 21, 0, 204, 34, 460, 512, 76, 102, 43, 153, 204, 27, 300, 300, 24, 0,
     0, 6400, 6400, 23, 128, 32, -128, 128, 282, 0
 };
-s16 D_808012EC_chvolcanobits[10] = {19, 1193, 22, 22000, 2, 0, 0, 0, 0, 0};
+s16 D_808012EC_chvolcanobits[10] = {19, SFX_4A9_UNKNOWN, 22, 22000, 2, 0, 0, 0, 0, 0};
 
 ActorData* chvolcanobits_entrypoint_0(void)
 {

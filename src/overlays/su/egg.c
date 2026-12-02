@@ -68,8 +68,8 @@ void suegg_entrypoint_21(Actor *actor, s32 *param_1);
 void suegg_entrypoint_23(Actor *actor);
 
 CallbackTable D_80800E40_suegg = {NULL, NULL, NULL, _suegg_entrypoint_10, NULL};
-s16 D_80800E54_suegg[8] = {19, 1031, 13, 409, 435, 22, 13000, 0};
-s16 D_80800E64_suegg[14] = {19, 1048, 13, 243, 268, 22, 12000, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800E54_suegg[8] = {19, SFX_407_EGGSHELL_BREAKING, 13, 409, 435, 22, 13000, 0};
+s16 D_80800E64_suegg[14] = {19, SFX_418_EGG_BOUNCE_1, 13, 243, 268, 22, 12000, 0, 0, 0, 0, 0, 0, 0};
 
 CallbackTable *suegg_entrypoint_0(void)
 {

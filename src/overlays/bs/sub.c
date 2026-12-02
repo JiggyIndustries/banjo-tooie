@@ -371,7 +371,7 @@ void func_80800C60_bssub(PlayerState* self) {
     f32 position[3];
     s32 i;
 
-    func_8009DB04(self, 0x413, 1, 0x7FFF);
+    func_8009DB04(self, SFX_413_EXPLOSION_1, 1, 0x7FFF);
     func_8009D9D4(self);
     player_getCoords(self, position);
     func_800BBCB8(position, NULL, 1.0f, 1, D_808017A0_bssub);

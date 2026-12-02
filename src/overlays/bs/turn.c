@@ -29,7 +29,7 @@ void bsturn_entrypoint_0(PlayerState* self)
     baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
     func_8009BB24(self, sp28);
     self->unk16C = sqrtf((sp28[0] * sp28[0]) + (sp28[2] * sp28[2]));
-    func_8009DEC0(self, 0x411, 0.95f, 1.05f, 0x7530, 0x7D00);
+    func_8009DEC0(self, SFX_411_BANJO_LANDING_08, 0.95f, 1.05f, 0x7530, 0x7D00);
     self->unk15C.word = 0;
 }
 

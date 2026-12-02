@@ -6,6 +6,7 @@
 #include "assets.h"
 #include "markers.h"
 #include "props.h"
+#include "sfxids.h"
 
 struct UNKfunc_800DBEB0_ARG0;
 struct Unk80132ED0;

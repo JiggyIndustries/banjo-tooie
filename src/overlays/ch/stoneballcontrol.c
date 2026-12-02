@@ -181,9 +181,9 @@ void func_808047E8_chstoneballcontrol(Actor *kicker);
 f32 func_808000F4_chstoneballcontrol(Actor *param_0);
 void func_8080367C_chstoneballcontrol(Actor *arg0);
 
-s16 D_80804FC0_chstoneballcontrol[10] = {19, 1201, 10, 166, 22, 20000, 1, 500, 5000, 0};
-s16 D_80804FD4_chstoneballcontrol[10] = {19, 1043, 10, 256, 22, 32000, 1, 500, 5000, 0};
-s16 D_80804FE8_chstoneballcontrol[10] = {19, 1268, 10, 256, 22, 20000, 1, 500, 5000, 0};
+s16 D_80804FC0_chstoneballcontrol[10] = {19, SFX_4B1_TWINKLY_POP, 10, 166, 22, 20000, 1, 500, 5000, 0};
+s16 D_80804FD4_chstoneballcontrol[10] = {19, SFX_413_EXPLOSION_1, 10, 256, 22, 32000, 1, 500, 5000, 0};
+s16 D_80804FE8_chstoneballcontrol[10] = {19, SFX_4F4_SMASH, 10, 256, 22, 20000, 1, 500, 5000, 0};
 f32 D_80804FFC_chstoneballcontrol[5] = {1e+02f, 1.5e+02f, 2e+02f, 0.0f, 4e+02f};
 f32 D_80805010_chstoneballcontrol[5][2] = {1.0f, 0.0f,    0.75f,   1.0f,    0.75f,
                                            1.0f, 0.3333f, 0.6666f, 0.3333f, 0.6666f};
@@ -1427,7 +1427,7 @@ void func_80802D9C_chstoneballcontrol(Actor *ball, Actor *other)
     data = actor_getAdditionalMem(ball, 0);
     if (_sukickball_entrypoint_13(ball->position, other->position, 60.0f)) {
         if (data->unk1C <= 0.0f) {
-            sfx_playFadeShorthand(0x7FFF4482, ball->position, 0x138801F4);
+            sfx_playFadeShorthand(0x7FFF4000 + SFX_482_BANJO_LANDING_10, ball->position, 0x138801F4);
             data->unk1C = 0.75f;
         }
     }
@@ -1655,7 +1655,7 @@ void func_80803538_chstoneballcontrol(Actor *ball)
     ball->unk70_10 = 3;
     data->local_1 = 0x7F;
     data->local_0 = 0.0f;
-    sfx_playFadeShorthand(0x7FFF453C, ball->position, 0x3E800640);
+    sfx_playFadeShorthand(0x7FFF4000 + SFX_53C_KICKBALL_KICK, ball->position, 0x3E800640);
 }
 
 void func_8080367C_chstoneballcontrol(Actor *arg0)

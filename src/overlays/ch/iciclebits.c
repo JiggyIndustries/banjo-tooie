@@ -20,9 +20,9 @@ s16 D_80800468_chiciclebits[32] = {
     29, ASSET_75E_MODEL_ICE_SHARD, 22, 512, 43, 307, 358, 39, 200, 200, 400, 400, 45, 350, 450, 27, -1000, -800, 34, 384,
     512, 192, 256, 21, 0, 204, 11, 60, 80, 20, 0, 0
 };
-s16 D_808004A8_chiciclebits[8] = {19, 1464, 13, 243, 268, 24, 2, 0};
-s16 D_808004B8_chiciclebits[8] = {19, 1323, 24, 2, 13, 230, 281, 0};
-s16 D_808004C8_chiciclebits[12] = {19, 1031, 2, 13, 332, 358, 0, 0, 0, 0, 0, 0};
+s16 D_808004A8_chiciclebits[8] = {19, SFX_5B8_UNKNOWN, 13, 243, 268, 24, 2, 0};
+s16 D_808004B8_chiciclebits[8] = {19, SFX_52B_FREEZE, 24, 2, 13, 230, 281, 0};
+s16 D_808004C8_chiciclebits[12] = {19, SFX_407_EGGSHELL_BREAKING, 2, 13, 332, 358, 0, 0, 0, 0, 0, 0};
 
 ActorData* chiciclebits_entrypoint_0(void)
 {

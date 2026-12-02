@@ -79,7 +79,7 @@ void bsdie_entrypoint_1(PlayerState* self)
             anctrl_setPlaybackType(sp24, 1);
             baphysics_set_vertical_velocity(self, 400.0f);
             func_8009E058(self);
-            func_8009DF18(self, 0x428, 1.0f, 0x4650);
+            func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.0f, 0x4650);
             _bamotor_entrypoint_1(self, 1, 1, 0.4f);
             func_80800000_bsdie(self);
             self->unk15C.word = 1;
@@ -88,7 +88,7 @@ void bsdie_entrypoint_1(PlayerState* self)
     case 1:
         if (player_isStable(self) != 0) {
             func_8009E084(self);
-            func_8009DF18(self, 0x427, 1.0f, 0x4650);
+            func_8009DF18(self, SFX_427_BANJO_AYE_1, 1.0f, 0x4650);
             _bamotor_entrypoint_1(self, 1.0f, 0.5f, 0.4f);
             self->unk15C.word = 2;
         }
@@ -164,7 +164,7 @@ void bsdie_entrypoint_5(PlayerState* self) {
             break;
         case 1:
             if (player_isStable(self) != 0) {
-                func_8009DF18(self, 0x428, 1.0f, 0x4650);
+                func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.0f, 0x4650);
                 _bamotor_entrypoint_1(self, 1.0f, 1.0f, 0.4f);
                 func_80800000_bsdie(self);
                 func_8009E058(self);
@@ -239,7 +239,7 @@ void bsdie_entrypoint_9(PlayerState* self) {
         break;
     case 1:
         if (player_isStable(self) != 0) {
-            func_8009DF18(self, 0x428, 1.0f, 0x4650);
+            func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.0f, 0x4650);
             _bamotor_entrypoint_1(self, 1.0f, 1.0f, 0.4f);
             func_80800000_bsdie(self);
             func_8009E058(self);

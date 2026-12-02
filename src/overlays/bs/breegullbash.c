@@ -85,16 +85,16 @@ void bsbreegullbash_entrypoint_2(PlayerState* self) {
         func_808001B4_bsbreegullbash(self);
     }
     if (baanim_isAt(self, 0.21f) != 0) {
-        func_8009DFD4(self, 0x4595, 1.0f, 1.1f, 0x55F0, 0x55F0);
+        func_8009DFD4(self, 0x4000 + SFX_595_KAZOOIE_OW_3, 1.0f, 1.1f, 0x55F0, 0x55F0);
     }
     if (baanim_isAt(self, 0.36f) != 0) {
-        func_8009DB04(self, 0x416, 1.0f, 0x55F0);
+        func_8009DB04(self, SFX_416_HITTING_AN_ENEMY_2, 1.0f, 0x55F0);
     }
     if (baanim_isAt(self, 0.37f) != 0) {
-        func_8009DFD4(self, 0x4596, 1.0f, 1.1f, 0x7FFF, 0x7FFF);
+        func_8009DFD4(self, 0x4000 + SFX_596_KAZOOIE_OW_4, 1.0f, 1.1f, 0x7FFF, 0x7FFF);
     }
     if (baanim_isAt(self, 0.6714f) != 0) {
-        func_8009DF18(self, 0x3EA, 1.0f, 0x55F0);
+        func_8009DF18(self, SFX_3EA_BANJO_GUH_HUH, 1.0f, 0x55F0);
     }
     if (baanim_isAt(self, 0.335f) != 0) {
         _bashake_entrypoint_0(self, 3, 2);

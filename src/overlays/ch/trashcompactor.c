@@ -33,8 +33,8 @@ ActorData D_808009A8_chtrashcompactor = {MARKER_0AC_DOOR, PROP_3B7_GI_TRASH_COMP
     0, 0.0f, 0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_8080081C_chtrashcompactor,
     actor_new, {{-32760, 9234}}, _chdoor_eventHandler, NULL};
 f32 D_808009F0_chtrashcompactor[3] = {0.0f, 1e+03f, 0.0f};
-s16 D_808009FC_chtrashcompactor[8] = {19, 1230, 13, 192, 217, 24, 2, 0};
-s16 D_80800A0C_chtrashcompactor[18] = {19, 1244, 12, 0, 217, 332, 281, 21, 0, 217, 51, 2, 0, 0, 0, 0, 0, 0};
+s16 D_808009FC_chtrashcompactor[8] = {19, SFX_4CE_SLAM, 13, 192, 217, 24, 2, 0};
+s16 D_80800A0C_chtrashcompactor[18] = {19, SFX_4DC_SIZZLING_NOISE, 12, 0, 217, 332, 281, 21, 0, 217, 51, 2, 0, 0, 0, 0, 0, 0};
 
 ActorData* chtrashcompactor_entrypoint_0(void)
 {

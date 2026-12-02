@@ -8,7 +8,7 @@ void func_80800080_chlinkpipefan(Actor* this);
 void func_80800000_chlinkpipefan(Actor* this);
 s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2);
 
-s16 D_80800910_chlinkpipefan[6] = {19, 1193, 22, 24000, 27, 0};
+s16 D_80800910_chlinkpipefan[6] = {19, SFX_4A9_UNKNOWN, 22, 24000, 27, 0};
 s16 D_8080091C_chlinkpipefan[34] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1024, 1536, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
     40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 0
@@ -17,10 +17,10 @@ s16 D_80800960_chlinkpipefan[26] = {
     29, ASSET_9D9_SPRITE_BUBBLE, 27, 200, 400, 14, 50, 150, 21, 0, 253, 43, 1024, 1536, 32, -8482, -34, 34, 12, 25,
     25, 38, 45, 200, 400, 0
 };
-s16 D_80800994_chlinkpipefan[6] = {19, 1224, 22, 28000, 27, 0};
-s16 D_808009A0_chlinkpipefan[6] = {19, 1323, 22, 20000, 27, 0};
-s16 D_808009AC_chlinkpipefan[6] = {19, 1184, 22, 28000, 27, 0};
-s16 D_808009B8_chlinkpipefan[8] = {19, 1350, 10, 128, 22, 28000, 27, 0};
+s16 D_80800994_chlinkpipefan[6] = {19, SFX_4C8_BREAK, 22, 28000, 27, 0};
+s16 D_808009A0_chlinkpipefan[6] = {19, SFX_52B_FREEZE, 22, 20000, 27, 0};
+s16 D_808009AC_chlinkpipefan[6] = {19, SFX_4A0_METAL_BREAK, 22, 28000, 27, 0};
+s16 D_808009B8_chlinkpipefan[8] = {19, SFX_546_BIG_FISH_TOOTH_HIT, 10, 128, 22, 28000, 27, 0};
 ActorData D_808009C8_chlinkpipefan = {MARKER_133_LINK_PIPE_FAN, PROP_29C_LINK_PIPE_FAN, ASSET_6F1_MODEL_WATER_SUPPLY_PIPE_FAN, 2, NULL, func_80800080_chlinkpipefan, func_80105834, actor_drawWithPreDrawEvent,
     0x1770, 0, 0.0f, 0, 0, {{130, 4096}}, NULL, func_80108ED0, 0, 0, func_80800000_chlinkpipefan,
     actor_new, {{-32768, 1024}}, func_80800638_chlinkpipefan, NULL};
@@ -75,7 +75,7 @@ void func_80800080_chlinkpipefan(Actor* this)
     LINKPIPEFAN_DATA(this)->prevYaw = this->rotation[2];
     this->rotation[2] = ml_normalizeAngle_f(this->rotation[2] + time_getDelta() * this->unk54);
     if (ml_remainder_f(LINKPIPEFAN_DATA(this)->prevYaw, 90.0f) > ml_remainder_f(this->rotation[2], 90.0f) && this->unk54 > 225.0f) {
-        func_800C4208(0x3FF, ml_map_f(this->unk54, 225.0f, 450.0f, 0.3f, 0.6f) + rand_fBounded(-0.05f, 0.05f), 0x4A38, this->position, 200.0f, 1500.0f);
+        func_800C4208(SFX_3FF_CLAW_SWIPE, ml_map_f(this->unk54, 225.0f, 450.0f, 0.3f, 0.6f) + rand_fBounded(-0.05f, 0.05f), 0x4A38, this->position, 200.0f, 1500.0f);
     }
     if (this->unk54 != 0.0f) {
         _subaddieaudioloop_entrypoint_4(this, this->position, 1, D_80800910_chlinkpipefan);

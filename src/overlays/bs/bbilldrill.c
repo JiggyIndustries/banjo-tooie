@@ -13,12 +13,12 @@ s16 D_80800AC8_bsbbilldrill[36] = {
     435, 44, -250, 400, -250, 250, 800, 250, 27, -2000, -1200, 0, 0
 };
 s16 D_80800B10_bsbbilldrill[16] = {
-    774, 19, 1079, 21, 0, 115, 51, 22, 22000, 12, 0, 76, 243, 268, 17, 0
+    774, 19, SFX_437_KAZOOIE_RRRUH, 21, 0, 115, 51, 22, 22000, 12, 0, 76, 243, 268, 17, 0
 };
 s16 D_80800B30_bsbbilldrill[16] = {
-    774, 19, 1079, 21, 0, 115, 51, 22, 22000, 12, 0, 76, 217, 243, 17, 0
+    774, 19, SFX_437_KAZOOIE_RRRUH, 21, 0, 115, 51, 22, 22000, 12, 0, 76, 217, 243, 17, 0
 };
-s16 D_80800B50_bsbbilldrill[12] = {774, 19, 1225, 21, 0, 204, 51, 22, 22000, 17, 0, 0};
+s16 D_80800B50_bsbbilldrill[12] = {774, 19, SFX_4C9_BANJO_BILL_DRILL_LOOP, 21, 0, 204, 51, 22, 22000, 17, 0, 0};
 BsScript D_80800B68_bsbbilldrill[6] = {
     _bsbbilldrill_entrypoint_0,
     _bsbbilldrill_entrypoint_1,
@@ -120,7 +120,7 @@ void func_808002DC_bsbbilldrill(PlayerState* self, s32 arg1) {
             _batimer_set(self, 0, 0.15f);
             return;
         case 3:
-            func_8009DF18(self, 0x442F, 1.2f, 0x7530);
+            func_8009DF18(self, 0x4000 + SFX_42F_KAZOOIE_HUGHH, 1.2f, 0x7530);
             baphysics_set_terminal_velocity(self, -5000.0f);
             baphysics_set_gravity(self, -20000.0f);
             baphysics_set_vertical_velocity(self, 2300.0f);
@@ -138,7 +138,7 @@ void func_808002DC_bsbbilldrill(PlayerState* self, s32 arg1) {
             _bamotor_entrypoint_3(self, 1.0f, 0.7f, 0.01f, 0.1f, 0.70f, 0.4f);
             _bashake_entrypoint_1(self, 3, 2);
             self->unk160.bytes[0] = func_8009D454(self, 0, D_80800B50_bsbbilldrill);
-            func_8009DE38(self, 0x40D, 1.0f);
+            func_8009DE38(self, SFX_40D_BEAK_BUSTER_GROUND, 1.0f);
             return;
         case 5:
             func_8009E53C(self, 1, 0.0f);

@@ -20,7 +20,7 @@ void func_800A0E64(PlayerState* self)
 
 	if (func_80096544(self) != 0)
 	{
-		func_8009DBF0(self, 0x409, rand_fBounded(D_80125490[0], 0.75f));
+		func_8009DBF0(self, SFX_409_SMALL_WATER_SPLASH, rand_fBounded(D_80125490[0], 0.75f));
 		player_getCoords(self, sp3C);
 		sp34 = player_getWaterHeight(self);
 		sp3C[1] = sp34;

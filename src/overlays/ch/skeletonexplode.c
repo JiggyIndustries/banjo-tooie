@@ -30,13 +30,13 @@ void func_80800034_chskeletonexplode(Actor* this);
 void func_80800000_chskeletonexplode(Actor* this);
 s32 func_8080100C_chskeletonexplode(Actor* this, s32 msg, s32 arg2);
 
-s16 D_80801090_chskeletonexplode[12] = {19, 1045, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
-s16 D_808010A8_chskeletonexplode[12] = {19, 1046, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
-s16 D_808010C0_chskeletonexplode[12] = {19, 1047, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
-s16 D_808010D8_chskeletonexplode[12] = {19, 1114, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
-s16 D_808010F0_chskeletonexplode[12] = {19, 1035, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
-s16 D_80801108_chskeletonexplode[12] = {19, 1055, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
-s16 D_80801120_chskeletonexplode[12] = {19, 1184, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_80801090_chskeletonexplode[12] = {19, SFX_415_HITTING_AN_ENEMY_1, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010A8_chskeletonexplode[12] = {19, SFX_416_HITTING_AN_ENEMY_2, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010C0_chskeletonexplode[12] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010D8_chskeletonexplode[12] = {19, SFX_45A_METALLIC_THUD, 13, 230, 256, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_808010F0_chskeletonexplode[12] = {19, SFX_40B_WOOD_BREAKING_1, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_80801108_chskeletonexplode[12] = {19, SFX_41F_ORANGE_SPLAT, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
+s16 D_80801120_chskeletonexplode[12] = {19, SFX_4A0_METAL_BREAK, 13, 243, 268, 22, 8000, 1, 1500, 2500, 0, 0};
 ActorData D_80801138_chskeletonexplode = {MARKER_2C4_SKELETON_EXPLODE, PROP_304_SKELETON_EXPLODE, 0xFFFF, 1, NULL, func_808001BC_chskeletonexplode, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{128, 1060}}, func_80800034_chskeletonexplode, NULL, 0, 0xF8,
     func_80800000_chskeletonexplode, actor_new, {{-32640, 2}}, func_8080100C_chskeletonexplode,

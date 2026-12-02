@@ -23,7 +23,7 @@ f32 B_80800710_chstarspinnerstar[3];
 ActorData D_808006B0_chstarspinnerstar = {MARKER_1BF_STAR_SPINNER_STAR, PROP_336_STAR_SPINNER_STAR, ASSET_779_MODEL_WW_STAR_SPINNER_STAR, 1, NULL, func_8080000C_chstarspinnerstar, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0, 0, func_80800320_chstarspinnerstar,
     actor_new, {{-32768, 1042}}, func_808003F8_chstarspinnerstar, NULL};
-s16 D_808006F8_chstarspinnerstar[12] = {19, 1248, 10, 204, 22, 7000, 0, 0, 0, 0, 0, 0};
+s16 D_808006F8_chstarspinnerstar[12] = {19, SFX_4E0_UNKNOWN, 10, 204, 22, 7000, 0, 0, 0, 0, 0, 0};
 
 ActorData* chstarspinnerstar_entrypoint_0(void)
 {

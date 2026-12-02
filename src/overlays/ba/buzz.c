@@ -52,7 +52,7 @@ void babuzz_entrypoint_2(PlayerState *self) {
     self->buzz->unk0 = sfxsource_createSfxsourceAndReturnIndex();
     self->buzz->unk4 = self->buzz->unkC = 1.0f;
     self->buzz->unk8 = self->buzz->unk10 = 8000;
-    sfxsource_setSfxId(self->buzz->unk0, 0x49B);
+    sfxsource_setSfxId(self->buzz->unk0, SFX_49B_HONEYCOMB_TALKING);
     sfxSource_setunk43_7ByIndex(self->buzz->unk0, 2);
     sfxsource_setPitch(self->buzz->unk0, self->buzz->unk4);
     sfxsource_setVolume(self->buzz->unk0, self->buzz->unk8);

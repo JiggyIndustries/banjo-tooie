@@ -16,7 +16,7 @@
 s16 D_80800390_babee[22] = {
     29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 21, 25, 76, 22, 4096, 34, 204, 204, 7, 7, 39, 0, 500, 0, 900, 43, 38, 38, 0, 0
 };
-s16 D_808003BC_babee[10] = {19, 1563, 22, 20000, 13, 256, 281, 17, 0, 0};
+s16 D_808003BC_babee[10] = {19, SFX_61B_BEE_SHOOT, 22, 20000, 13, 256, 281, 17, 0, 0};
 
 s32 babee_entrypoint_0(void) {
     return sizeof(BaBee);

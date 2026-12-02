@@ -16,7 +16,7 @@ void func_808021F4_chhumba(Actor* arg0);
 s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2);
 void func_80802234_chhumba(Actor* arg0);
 
-s16 D_80802590_chhumba[10] = {19, 1033, 10, 256, 22, 18000, 1, 500, 5000, 0};
+s16 D_80802590_chhumba[10] = {19, SFX_409_SMALL_WATER_SPLASH, 10, 256, 22, 18000, 1, 500, 5000, 0};
 ActorAnimation D_808025A4_chhumba[21] = {
     {0.0f, 0, 0},
     {9.0f, ASSET_111_ANIM_WUMBA_IDLE, 0},

@@ -157,11 +157,11 @@ void func_808002E0_bsswim(PlayerState* self)
 	{
 		if (sp30 == 0x54)
 		{
-			func_8009DF18(self, 0x461, 1.0f, 0x7530);
+			func_8009DF18(self, SFX_461_BANJO_CATCHING_BREATH, 1.0f, 0x7530);
 		}
 		else if (sp30 != BS_STATE_4C_LANDING_IN_WATER)
 		{
-			func_8009DF18(self, 0x461, 1.0f, (s32)ml_map_f(hudtimer_getAirFraction(), 1.0f, 0.0f, 8000.0f, 30000.0f));
+			func_8009DF18(self, SFX_461_BANJO_CATCHING_BREATH, 1.0f, (s32)ml_map_f(hudtimer_getAirFraction(), 1.0f, 0.0f, 8000.0f, 30000.0f));
 		}
 		bainput_setDiveCooldown(self, 4, 0.7f);
 	}
@@ -203,7 +203,7 @@ void func_808004C4_bsswim(PlayerState* self)
 	}
 	if (anctrl_isAt(sp28, 0.01f) != 0)
 	{
-		func_8009DEC0(self, 0x46F, 0.85f, 1.15f, 0x3E80, 0x3E80);
+		func_8009DEC0(self, SFX_46F_IDLE_PADDLING, 0.85f, 1.15f, 0x3E80, 0x3E80);
 	}
 	if (anctrl_isAt(sp28, 0.4348f) != 0)
 	{
@@ -292,10 +292,10 @@ void func_808007F8_bsswim(PlayerState* self) {
 		func_8009FD24(self, 0);
 	}
 	if (anctrl_isAt(sp30, 0.2f) != 0) {
-		func_8009DE74(self, 0x40C, 0.9f, 1.1f);
+		func_8009DE74(self, SFX_40C_WATER_PADDLING_1, 0.9f, 1.1f);
 	}
 	if (anctrl_isAt(sp30, 0.7f) != 0) {
-		func_8009DE74(self, 0x40C, 0.9f, 1.1f);
+		func_8009DE74(self, SFX_40C_WATER_PADDLING_1, 0.9f, 1.1f);
 	}
 	func_80800178_bsswim(self);
 	if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {

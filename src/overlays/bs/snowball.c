@@ -31,7 +31,7 @@ void func_80800E4C_bssnowball(PlayerState* self);
 
 s16 D_80800F30_bssnowball[42] = {
     29, ASSET_963_MODEL_TRANSFORMATION_DEATH_PIECE, 22, 2, 21, 0, 253, 30, 30, 30, 46, -92, 0, 800, -92, 359, 800, 27, -1500, -1500, 3,
-    1047, 14000, 8, 230, 281, 4, 179, 7, 15, 43, 1280, 1280, 38, 900, 200, 0, 900, 200, 0, 0, 0
+    SFX_417_HITTING_AN_ENEMY_3, 14000, 8, 230, 281, 4, 179, 7, 15, 43, 1280, 1280, 38, 900, 200, 0, 900, 200, 0, 0, 0
 };
 s16 D_80800F84_bssnowball[82] = {
     29, ASSET_960_MODEL_SNOWBALL_DEATH_PIECE, 22, 2, 11, 30, 50, 80, 30, 21, 0, 179, 27, -1500, -1500, 4, 153, 7, 6, 43, 896, 972,
@@ -208,7 +208,7 @@ void func_808003D8_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
     _basudie_entrypoint_9(self, 90.0f);
     player_getCoords(self, sp2C);
-    func_8009DB04(self, 0x694, 1.0f, 0x7FFF);
+    func_8009DB04(self, SFX_694_SNOWBALL_DIE, 1.0f, 0x7FFF);
     func_8009D9D4(self);
     func_800BBCB8(sp2C, NULL, 1.0f, 1, D_80801028_bssnowball);
     func_800BBCB8(sp2C, NULL, 1.0f, 1, D_80800F30_bssnowball);
@@ -373,7 +373,7 @@ void func_808009B0_bssnowball(PlayerState* self) {
         else {
             var_f2 = temp_f0_2 + 0.1f;
         }
-        func_8009DBB0(self, 0x5F2, var_f2 - 0.03f, var_f2 + 0.03f, 0x6D60);
+        func_8009DBB0(self, SFX_5F2_SNOWBALL_MOVE, var_f2 - 0.03f, var_f2 + 0.03f, 0x6D60);
         self->unk164.bytes[0] ^= 1;
     }
     self->unk174 = temp_f0;

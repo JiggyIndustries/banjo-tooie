@@ -82,19 +82,19 @@ void func_80800A50_chfireicestorm(Actor *actor);
 s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info);
 void func_80800360_chfireicestorm(Actor *arg0);
 
-s16 D_80800E80_chfireicestorm[10] = {19, 1537, 13, 243, 268, 24, 1, 1000, 5000, 0};
-s16 D_80800E94_chfireicestorm[10] = {19, 1539, 13, 243, 268, 24, 1, 1000, 5000, 0};
+s16 D_80800E80_chfireicestorm[10] = {19, SFX_601_UNKNOWN, 13, 243, 268, 24, 1, 1000, 5000, 0};
+s16 D_80800E94_chfireicestorm[10] = {19, SFX_603_ICE_ROCK_THROW, 13, 243, 268, 24, 1, 1000, 5000, 0};
 ActorData D_80800EA8_chfireicestorm = {MARKER_158_GENERIC, PROP_4FC_HFP_FIRE_ICE_STORM_CONTROLLER, 0, 1, NULL, func_808001CC_chfireicestorm, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800360_chfireicestorm, NULL, 0, 0, func_80800018_chfireicestorm,
     actor_new, {{-32768, 9730}}, func_80800384_chfireicestorm, NULL};
 ActorData D_80800EF0_chfireicestorm = {MARKER_158_GENERIC, PROP_4FD_HFP_FIRE_ICE_STORM_ROCK, 0xFFFF, 1, NULL, func_80800A50_chfireicestorm, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108EE8, 0, 0, func_80800A40_chfireicestorm,
     actor_new, {{0, 0}}, func_80800BA4_chfireicestorm, NULL};
-s16 D_80800F38_chfireicestorm[10] = {19, 1155, 22, 16000, 14, 307, 368, 384, 0, 0};
+s16 D_80800F38_chfireicestorm[10] = {19, SFX_483_FIRE_CRACKING, 22, 16000, 14, 307, 368, 384, 0, 0};
 f32 D_80800F4C_chfireicestorm[2] = {0.07f, 0.2f};
-s16 D_80800F54_chfireicestorm[10] = {19, 1537, 10, 217, 24, 1, 1000, 5000, 0, 0};
-s16 D_80800F68_chfireicestorm[10] = {19, 1464, 24, 1, 1250, 2500, 13, 307, 332, 0};
-s16 D_80800F7C_chfireicestorm[12] = {19, 1543, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0, 0};
+s16 D_80800F54_chfireicestorm[10] = {19, SFX_601_UNKNOWN, 10, 217, 24, 1, 1000, 5000, 0, 0};
+s16 D_80800F68_chfireicestorm[10] = {19, SFX_5B8_UNKNOWN, 24, 1, 1250, 2500, 13, 307, 332, 0};
+s16 D_80800F7C_chfireicestorm[12] = {19, SFX_607_UNKNOWN, 13, 243, 268, 22, 28000, 1, 1250, 2500, 0, 0};
 s16 D_80800F94_chfireicestorm[28] = {
     29, ASSET_9CE_SPRITE_FIRE, 22, 4608, 50, 2, 21, 0, 153, 34, 409, 512, 307, 409, 43, 140, 140, 27, 300, 300, 24,
     0, 0, 6400, 6400, 23, 128, 0
@@ -346,8 +346,8 @@ Actor *func_808007EC_chfireicestorm(Actor *actor)
 
 void func_80800940_chfireicestorm(Actor *actor)
 {
-    func_800C3FF0(0x605, 0.8f, 0x7FFF);
-    func_800C3FF0(0x604, 1.0f, 0x7FFF);
+    func_800C3FF0(SFX_605_DRAGON_BROTHER_DIE, 0.8f, 0x7FFF);
+    func_800C3FF0(SFX_604_DRAGON_BROTHER_HIT, 1.0f, 0x7FFF);
 }
 
 int func_80800980_chfireicestorm(Actor *actor, s32 dialog_id, s32 arg)

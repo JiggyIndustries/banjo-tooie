@@ -22,7 +22,7 @@ s16 D_80800248_chbonfirecavern[44] = {
     100, 40, 460, 0
 };
 s16 D_808002A0_chbonfirecavern[16] = {
-    19, 1244, 13, 179, 204, 21, 0, 128, 102, 1, 800, 4000, 0, 0, 0, 0
+    19, SFX_4DC_SIZZLING_NOISE, 13, 179, 204, 21, 0, 128, 102, 1, 800, 4000, 0, 0, 0, 0
 };
 
 ActorData* chbonfirecavern_entrypoint_0(void)

@@ -1,125 +1,125 @@
 #include "gc/zoomboxdata.h"
 
 // Voice point: sfx id (or music track when pitch == -1), volume/range, pitch.
-ZoomboxDataSound D_808003C0_gczoomboxdata[3] = {{1111, 15000, 1.2f}, {1111, 15000, 1.2f}, {1111, 15000, 1.2f}};
+ZoomboxDataSound D_808003C0_gczoomboxdata[3] = {{SFX_457_BANJO_TALKING, 15000, 1.2f}, {SFX_457_BANJO_TALKING, 15000, 1.2f}, {SFX_457_BANJO_TALKING, 15000, 1.2f}};
 ZoomboxDataSound D_808003D8_gczoomboxdata[7] = {
-    {1448, 15000, 1.6f},
-    {1449, 15000, 1.6f},
-    {1450, 15000, 1.6f},
-    {1451, 15000, 1.6f},
-    {1144, 15000, 1.1f},
-    {1145, 15000, 1.1f},
-    {1146, 15000, 1.1f},
+    {SFX_5A8_SKIVVY_TALK_1, 15000, 1.6f},
+    {SFX_5A9_SKIVVY_TALK_2, 15000, 1.6f},
+    {SFX_5AA_SKIVVY_TALK_3, 15000, 1.6f},
+    {SFX_5AB_SKIVVY_TALK_4, 15000, 1.6f},
+    {SFX_478_GRUNTY_TALKING_1, 15000, 1.1f},
+    {SFX_479_GRUNTY_TALKING_2, 15000, 1.1f},
+    {SFX_47A_GRUNTY_TALKING_3, 15000, 1.1f},
 };
-ZoomboxDataSound D_80800410_gczoomboxdata[3] = {{1144, 25000, 1.1f}, {1145, 25000, 1.1f}, {1146, 25000, 1.1f}};
-ZoomboxDataSound D_80800428_gczoomboxdata[3] = {{1616, 20000, 1.0f}, {1617, 20000, 1.0f}, {1618, 20000, 1.0f}};
-ZoomboxDataSound D_80800440_gczoomboxdata[3] = {{1613, 20000, 1.0f}, {1614, 20000, 1.0f}, {1615, 20000, 1.0f}};
-ZoomboxDataSound D_80800458_gczoomboxdata[1] = {{1506, 20000, 1.4f}};
-ZoomboxDataSound D_80800460_gczoomboxdata[1] = {{1266, 15000, 1.2f}};
-ZoomboxDataSound D_80800468_gczoomboxdata[3] = {{1266, 15000, 0.9f}, {1266, 15000, 0.9f}, {1266, 15000, 0.9f}};
-ZoomboxDataSound D_80800480_gczoomboxdata[4] = {{1136, 27000, 1.3f}, {1137, 27000, 1.3f}, {1138, 27000, 1.3f}, {1139, 27000, 1.3f}};
-ZoomboxDataSound D_808004A0_gczoomboxdata[4] = {{1136, 27000, 2.0f}, {1137, 27000, 2.0f}, {1138, 27000, 2.0f}, {1139, 27000, 2.0f}};
-ZoomboxDataSound D_808004C0_gczoomboxdata[3] = {{1122, 15000, 1.1f}, {1123, 15000, 1.1f}, {1124, 15000, 1.1f}};
-ZoomboxDataSound D_808004D8_gczoomboxdata[3] = {{1122, 22000, 1.1f}, {1123, 22000, 1.1f}, {1124, 22000, 1.1f}};
-ZoomboxDataSound D_808004F0_gczoomboxdata[3] = {{1122, 15000, 1.4f}, {1123, 15000, 1.4f}, {1124, 15000, 1.4f}};
-ZoomboxDataSound D_80800508_gczoomboxdata[3] = {{1122, 15000, 1.6f}, {1123, 15000, 1.6f}, {1124, 15000, 1.6f}};
-ZoomboxDataSound D_80800520_gczoomboxdata[2] = {{1471, 15000, 1.2f}, {1472, 15000, 1.2f}};
+ZoomboxDataSound D_80800410_gczoomboxdata[3] = {{SFX_478_GRUNTY_TALKING_1, 25000, 1.1f}, {SFX_479_GRUNTY_TALKING_2, 25000, 1.1f}, {SFX_47A_GRUNTY_TALKING_3, 25000, 1.1f}};
+ZoomboxDataSound D_80800428_gczoomboxdata[3] = {{SFX_650_MINGELLA_TALK_1, 20000, 1.0f}, {SFX_651_MINGELLA_TALK_2, 20000, 1.0f}, {SFX_652_MINGELLA_TALK_3, 20000, 1.0f}};
+ZoomboxDataSound D_80800440_gczoomboxdata[3] = {{SFX_64D_BLOBBELDA_TALK_1, 20000, 1.0f}, {SFX_64E_BLOBBELDA_TALK_2, 20000, 1.0f}, {SFX_64F_BLOBBELDA_TALK_3, 20000, 1.0f}};
+ZoomboxDataSound D_80800458_gczoomboxdata[1] = {{SFX_5E2_LORD_WOO_FAK_FAK_TALK, 20000, 1.4f}};
+ZoomboxDataSound D_80800460_gczoomboxdata[1] = {{SFX_4F2_JINJO_TALKING, 15000, 1.2f}};
+ZoomboxDataSound D_80800468_gczoomboxdata[3] = {{SFX_4F2_JINJO_TALKING, 15000, 0.9f}, {SFX_4F2_JINJO_TALKING, 15000, 0.9f}, {SFX_4F2_JINJO_TALKING, 15000, 0.9f}};
+ZoomboxDataSound D_80800480_gczoomboxdata[4] = {{SFX_470_KAZOOIE_TALKING_1, 27000, 1.3f}, {SFX_471_KAZOOIE_TALKING_2, 27000, 1.3f}, {SFX_472_KAZOOIE_TALKING_3, 27000, 1.3f}, {SFX_473_KAZOOIE_TALKING_4, 27000, 1.3f}};
+ZoomboxDataSound D_808004A0_gczoomboxdata[4] = {{SFX_470_KAZOOIE_TALKING_1, 27000, 2.0f}, {SFX_471_KAZOOIE_TALKING_2, 27000, 2.0f}, {SFX_472_KAZOOIE_TALKING_3, 27000, 2.0f}, {SFX_473_KAZOOIE_TALKING_4, 27000, 2.0f}};
+ZoomboxDataSound D_808004C0_gczoomboxdata[3] = {{SFX_462_BOTTLES_TALKING_1, 15000, 1.1f}, {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f}, {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f}};
+ZoomboxDataSound D_808004D8_gczoomboxdata[3] = {{SFX_462_BOTTLES_TALKING_1, 22000, 1.1f}, {SFX_463_BOTTLES_TALKING_2, 22000, 1.1f}, {SFX_464_BOTTLES_TALKING_3, 22000, 1.1f}};
+ZoomboxDataSound D_808004F0_gczoomboxdata[3] = {{SFX_462_BOTTLES_TALKING_1, 15000, 1.4f}, {SFX_463_BOTTLES_TALKING_2, 15000, 1.4f}, {SFX_464_BOTTLES_TALKING_3, 15000, 1.4f}};
+ZoomboxDataSound D_80800508_gczoomboxdata[3] = {{SFX_462_BOTTLES_TALKING_1, 15000, 1.6f}, {SFX_463_BOTTLES_TALKING_2, 15000, 1.6f}, {SFX_464_BOTTLES_TALKING_3, 15000, 1.6f}};
+ZoomboxDataSound D_80800520_gczoomboxdata[2] = {{SFX_5BF_UFO_ALIEN_TALK, 15000, 1.2f}, {SFX_5C0_UNKNOWN, 15000, 1.2f}};
 ZoomboxDataSound D_80800530_gczoomboxdata[5] = {
-    {1015, 23000, 1.1f},
-    {1016, 23000, 1.1f},
-    {1017, 23000, 1.1f},
-    {1018, 23000, 1.1f},
-    {1019, 23000, 1.1f},
+    {SFX_3F7_MUMBO_TALKING_1, 23000, 1.1f},
+    {SFX_3F8_MUMBO_TALKING_2, 23000, 1.1f},
+    {SFX_3F9_MUMBO_TALKING_3, 23000, 1.1f},
+    {SFX_3FA_MUMBO_TALKING_4, 23000, 1.1f},
+    {SFX_3FB_MUMBO_TALKING_5, 23000, 1.1f},
 };
 ZoomboxDataSound D_80800558_gczoomboxdata[5] = {
-    {1524, 23000, 1.1f},
-    {1525, 23000, 1.1f},
-    {1526, 23000, 1.1f},
-    {1527, 23000, 1.1f},
-    {1528, 23000, 1.1f},
+    {SFX_5F4_MINGY_JONGO_TALK_1, 23000, 1.1f},
+    {SFX_5F5_MINGY_JONGO_TALK_2, 23000, 1.1f},
+    {SFX_5F6_MINGY_JONGO_TALK_3, 23000, 1.1f},
+    {SFX_5F7_MINGY_JONGO_TALK_4, 23000, 1.1f},
+    {SFX_5F8_MINGY_JONGO_TALK_5, 23000, 1.1f},
 };
-ZoomboxDataSound D_80800580_gczoomboxdata[3] = {{1179, 10000, 1.0f}, {1120, 23000, 0.7f}, {1147, 15000, 1.2f}};
-ZoomboxDataSound D_80800598_gczoomboxdata[1] = {{1148, 15000, 1.0f}};
-ZoomboxDataSound D_808005A0_gczoomboxdata[1] = {{1311, 15000, 1.0f}};
-ZoomboxDataSound D_808005A8_gczoomboxdata[2] = {{1240, 22000, 1.0f}, {1241, 22000, 1.0f}};
-ZoomboxDataSound D_808005B8_gczoomboxdata[2] = {{1242, 24000, 0.9f}, {1243, 24000, 0.9f}};
-ZoomboxDataSound D_808005C8_gczoomboxdata[2] = {{1235, 20000, 1.0f}, {1236, 20000, 1.0f}};
-ZoomboxDataSound D_808005D8_gczoomboxdata[2] = {{1219, 15000, 1.0f}, {1220, 15000, 1.0f}};
-ZoomboxDataSound D_808005E8_gczoomboxdata[1] = {{1226, 20000, 1.0f}};
-ZoomboxDataSound D_808005F0_gczoomboxdata[3] = {{1242, 22000, 0.9f}, {1243, 22000, 0.85f}, {1243, 22000, 0.9f}};
-ZoomboxDataSound D_80800608_gczoomboxdata[2] = {{1238, 22000, 1.0f}, {1239, 22000, 1.0f}};
-ZoomboxDataSound D_80800618_gczoomboxdata[3] = {{1289, 28000, 1.1f}, {1290, 28000, 1.1f}, {1291, 28000, 1.1f}};
-ZoomboxDataSound D_80800630_gczoomboxdata[1] = {{1598, 15000, 1.2f}};
-ZoomboxDataSound D_80800638_gczoomboxdata[1] = {{1598, 15000, 1.5f}};
-ZoomboxDataSound D_80800640_gczoomboxdata[2] = {{1314, 15000, 1.3f}, {1315, 15000, 1.3f}};
-ZoomboxDataSound D_80800650_gczoomboxdata[2] = {{1314, 15000, 1.7f}, {1315, 15000, 1.7f}};
-ZoomboxDataSound D_80800660_gczoomboxdata[2] = {{1314, 15000, 1.0f}, {1315, 15000, 1.0f}};
-ZoomboxDataSound D_80800670_gczoomboxdata[1] = {{1318, 20000, 1.6f}};
-ZoomboxDataSound D_80800678_gczoomboxdata[3] = {{1352, 15000, 1.0f}, {1353, 15000, 1.0f}, {1354, 15000, 1.0f}};
-ZoomboxDataSound D_80800690_gczoomboxdata[4] = {{1367, 28000, 1.1f}, {1344, 28000, 1.1f}, {1368, 28000, 1.1f}, {1369, 28000, 1.1f}};
-ZoomboxDataSound D_808006B0_gczoomboxdata[1] = {{1005, 15000, 0.8f}};
-ZoomboxDataSound D_808006B8_gczoomboxdata[1] = {{1005, 15000, 1.5f}};
-ZoomboxDataSound D_808006C0_gczoomboxdata[2] = {{1624, 19000, 1.0f}, {1624, 19000, 0.8f}};
-ZoomboxDataSound D_808006D0_gczoomboxdata[2] = {{1600, 15000, 1.0f}, {1606, 15000, 1.0f}};
-ZoomboxDataSound D_808006E0_gczoomboxdata[3] = {{1383, 30000, 0.7f}, {1384, 30000, 0.7f}, {1385, 30000, 0.7f}};
-ZoomboxDataSound D_808006F8_gczoomboxdata[2] = {{1240, 30000, 0.4f}, {1241, 30000, 0.4f}};
-ZoomboxDataSound D_80800708_gczoomboxdata[3] = {{1383, 30000, 0.5f}, {1384, 30000, 0.5f}, {1385, 30000, 0.5f}};
+ZoomboxDataSound D_80800580_gczoomboxdata[3] = {{SFX_49B_HONEYCOMB_TALKING, 10000, 1.0f}, {SFX_460_CATERPILLAR_SQUEAK, 23000, 0.7f}, {SFX_47B_LOGGO_TALKING, 15000, 1.2f}};
+ZoomboxDataSound D_80800598_gczoomboxdata[1] = {{SFX_47C_ZUBBA_TALKING, 15000, 1.0f}};
+ZoomboxDataSound D_808005A0_gczoomboxdata[1] = {{SFX_51F_SSSLUMBER_IDLE_LOOP, 15000, 1.0f}};
+ZoomboxDataSound D_808005A8_gczoomboxdata[2] = {{SFX_4D8_T_REX_JUMP_1, 22000, 1.0f}, {SFX_4D9_T_REX_JUMP_2, 22000, 1.0f}};
+ZoomboxDataSound D_808005B8_gczoomboxdata[2] = {{SFX_4DA_CHIEF_BLOATAZIN_TALK_1, 24000, 0.9f}, {SFX_4DB_CHIEF_BLOATAZIN_TALK_2, 24000, 0.9f}};
+ZoomboxDataSound D_808005C8_gczoomboxdata[2] = {{SFX_4D3_CANARY_MARY_TALK_1, 20000, 1.0f}, {SFX_4D4_CANARY_MARY_TALK_2, 20000, 1.0f}};
+ZoomboxDataSound D_808005D8_gczoomboxdata[2] = {{SFX_4C3_CHEATO_TALKING_1, 15000, 1.0f}, {SFX_4C4_CHEATO_TALKING_2, 15000, 1.0f}};
+ZoomboxDataSound D_808005E8_gczoomboxdata[1] = {{SFX_4CA_GOBI_CRYING, 20000, 1.0f}};
+ZoomboxDataSound D_808005F0_gczoomboxdata[3] = {{SFX_4DA_CHIEF_BLOATAZIN_TALK_1, 22000, 0.9f}, {SFX_4DB_CHIEF_BLOATAZIN_TALK_2, 22000, 0.85f}, {SFX_4DB_CHIEF_BLOATAZIN_TALK_2, 22000, 0.9f}};
+ZoomboxDataSound D_80800608_gczoomboxdata[2] = {{SFX_4D6_BOVINA_TALK_1, 22000, 1.0f}, {SFX_4D7_BOVINA_TALK_2, 22000, 1.0f}};
+ZoomboxDataSound D_80800618_gczoomboxdata[3] = {{SFX_509_KONGA_TALKING_1, 28000, 1.1f}, {SFX_50A_KONGA_TALKING_2, 28000, 1.1f}, {SFX_50B_KONGA_TALKING_3, 28000, 1.1f}};
+ZoomboxDataSound D_80800630_gczoomboxdata[1] = {{SFX_63E_BOGGY_TALKING, 15000, 1.2f}};
+ZoomboxDataSound D_80800638_gczoomboxdata[1] = {{SFX_63E_BOGGY_TALKING, 15000, 1.5f}};
+ZoomboxDataSound D_80800640_gczoomboxdata[2] = {{SFX_522_BOGGY_KID_TALK_1, 15000, 1.3f}, {SFX_523_EYRIE_SLEEPING_2, 15000, 1.3f}};
+ZoomboxDataSound D_80800650_gczoomboxdata[2] = {{SFX_522_BOGGY_KID_TALK_1, 15000, 1.7f}, {SFX_523_EYRIE_SLEEPING_2, 15000, 1.7f}};
+ZoomboxDataSound D_80800660_gczoomboxdata[2] = {{SFX_522_BOGGY_KID_TALK_1, 15000, 1.0f}, {SFX_523_EYRIE_SLEEPING_2, 15000, 1.0f}};
+ZoomboxDataSound D_80800670_gczoomboxdata[1] = {{SFX_526_TIPTUP_TALKING, 20000, 1.6f}};
+ZoomboxDataSound D_80800678_gczoomboxdata[3] = {{SFX_548_CAPTAIN_BLACKEYE_TALK_1, 15000, 1.0f}, {SFX_549_CAPTAIN_BLACKEYE_TALK_2, 15000, 1.0f}, {SFX_54A_CAPTAIN_BLACKEYE_TALK_3, 15000, 1.0f}};
+ZoomboxDataSound D_80800690_gczoomboxdata[4] = {{SFX_557_BLUBBER_TALKING_1, 28000, 1.1f}, {SFX_540_BLUBBER_TALK_2, 28000, 1.1f}, {SFX_558_BLUBBER_TALKING_3, 28000, 1.1f}, {SFX_559_BLUBBER_TALKING_4, 28000, 1.1f}};
+ZoomboxDataSound D_808006B0_gczoomboxdata[1] = {{SFX_3ED_BUBBLE_POP, 15000, 0.8f}};
+ZoomboxDataSound D_808006B8_gczoomboxdata[1] = {{SFX_3ED_BUBBLE_POP, 15000, 1.5f}};
+ZoomboxDataSound D_808006C0_gczoomboxdata[2] = {{SFX_658_ICE_CUBE_TALK, 19000, 1.0f}, {SFX_658_ICE_CUBE_TALK, 19000, 0.8f}};
+ZoomboxDataSound D_808006D0_gczoomboxdata[2] = {{SFX_640_JOLLY_ROGER_TALK_1, 15000, 1.0f}, {SFX_646_JOLLY_ROGER_TALK_2, 15000, 1.0f}};
+ZoomboxDataSound D_808006E0_gczoomboxdata[3] = {{SFX_567_GRUNTLING_NOISE_1, 30000, 0.7f}, {SFX_568_GRUNTLING_NOISE_2, 30000, 0.7f}, {SFX_569_GRUNTLING_NOISE_3, 30000, 0.7f}};
+ZoomboxDataSound D_808006F8_gczoomboxdata[2] = {{SFX_4D8_T_REX_JUMP_1, 30000, 0.4f}, {SFX_4D9_T_REX_JUMP_2, 30000, 0.4f}};
+ZoomboxDataSound D_80800708_gczoomboxdata[3] = {{SFX_567_GRUNTLING_NOISE_1, 30000, 0.5f}, {SFX_568_GRUNTLING_NOISE_2, 30000, 0.5f}, {SFX_569_GRUNTLING_NOISE_3, 30000, 0.5f}};
 ZoomboxDataSound D_80800720_gczoomboxdata[6] = {
-    {1383, 11000, 1.5f},
-    {1384, 15000, 1.5f},
-    {1385, 17000, 1.5f},
-    {1208, 15000, 0.9f},
-    {1208, 15000, 0.8f},
-    {1208, 15000, 0.7f},
+    {SFX_567_GRUNTLING_NOISE_1, 11000, 1.5f},
+    {SFX_568_GRUNTLING_NOISE_2, 15000, 1.5f},
+    {SFX_569_GRUNTLING_NOISE_3, 17000, 1.5f},
+    {SFX_4B8_CHIEF_BLOATAZIN_UNKNOWN_1, 15000, 0.9f},
+    {SFX_4B8_CHIEF_BLOATAZIN_UNKNOWN_1, 15000, 0.8f},
+    {SFX_4B8_CHIEF_BLOATAZIN_UNKNOWN_1, 15000, 0.7f},
 };
 ZoomboxDataSound D_80800750_gczoomboxdata[5] = {
-    {1147, 20000, 0.9f},
-    {1067, 20000, 0.9f},
-    {1369, 28000, 0.9f},
-    {1367, 28000, 0.9f},
-    {1368, 28000, 0.9f},
+    {SFX_47B_LOGGO_TALKING, 20000, 0.9f},
+    {SFX_42B_POOP_NOISE, 20000, 0.9f},
+    {SFX_559_BLUBBER_TALKING_4, 28000, 0.9f},
+    {SFX_557_BLUBBER_TALKING_1, 28000, 0.9f},
+    {SFX_558_BLUBBER_TALKING_3, 28000, 0.9f},
 };
-ZoomboxDataSound D_80800778_gczoomboxdata[1] = {{1601, 32000, 0.9f}};
-ZoomboxDataSound D_80800780_gczoomboxdata[3] = {{1483, 20000, 1.0f}, {1484, 20000, 1.0f}, {1485, 20000, 1.0f}};
-ZoomboxDataSound D_80800798_gczoomboxdata[1] = {{1488, 20000, 1.0f}};
-ZoomboxDataSound D_808007A0_gczoomboxdata[1] = {{1488, 20000, 1.2f}};
-ZoomboxDataSound D_808007A8_gczoomboxdata[1] = {{1588, 15000, 0.8f}};
-ZoomboxDataSound D_808007B0_gczoomboxdata[1] = {{1067, 15000, 0.8f}};
-ZoomboxDataSound D_808007B8_gczoomboxdata[1] = {{1238, 15000, 1.8f}};
-ZoomboxDataSound D_808007C0_gczoomboxdata[1] = {{1148, 15000, 1.4f}};
-ZoomboxDataSound D_808007C8_gczoomboxdata[1] = {{1602, 20000, 0.8f}};
-ZoomboxDataSound D_808007D0_gczoomboxdata[2] = {{1269, 18000, 1.4f}, {1270, 18000, 1.4f}};
-ZoomboxDataSound D_808007E0_gczoomboxdata[1] = {{1254, 15000, 1.0f}};
-ZoomboxDataSound D_808007E8_gczoomboxdata[2] = {{1335, 20000, 0.9f}, {1336, 20000, 0.9f}};
-ZoomboxDataSound D_808007F8_gczoomboxdata[3] = {{1483, 20000, 1.5f}, {1484, 20000, 1.5f}, {1485, 20000, 1.5f}};
-ZoomboxDataSound D_80800810_gczoomboxdata[1] = {{1330, 15000, 1.2f}};
-ZoomboxDataSound D_80800818_gczoomboxdata[1] = {{1375, 20000, 1.1f}};
-ZoomboxDataSound D_80800820_gczoomboxdata[1] = {{1375, 20000, 1.2f}};
-ZoomboxDataSound D_80800828_gczoomboxdata[1] = {{1375, 20000, 0.9f}};
-ZoomboxDataSound D_80800830_gczoomboxdata[1] = {{1564, 15000, 1.2f}};
-ZoomboxDataSound D_80800838_gczoomboxdata[2] = {{1584, 11000, 1.3f}, {1584, 11000, 1.3f}};
-ZoomboxDataSound D_80800848_gczoomboxdata[1] = {{1599, 20000, 1.0f}};
-ZoomboxDataSound D_80800850_gczoomboxdata[1] = {{1603, 20000, 0.9f}};
-ZoomboxDataSound D_80800858_gczoomboxdata[1] = {{1599, 22000, 0.6f}};
-ZoomboxDataSound D_80800860_gczoomboxdata[1] = {{1604, 32000, 1.0f}};
-ZoomboxDataSound D_80800868_gczoomboxdata[1] = {{1605, 17000, 1.0f}};
-ZoomboxDataSound D_80800870_gczoomboxdata[2] = {{1468, 15000, 0.6f}, {1469, 15000, 0.6f}};
-ZoomboxDataSound D_80800880_gczoomboxdata[2] = {{1607, 20000, 0.9f}, {1608, 20000, 0.9f}};
-ZoomboxDataSound D_80800890_gczoomboxdata[2] = {{1609, 18000, 1.0f}, {1610, 18000, 1.0f}};
-ZoomboxDataSound D_808008A0_gczoomboxdata[2] = {{1611, 22000, 1.0f}, {1612, 22000, 1.0f}};
-ZoomboxDataSound D_808008B0_gczoomboxdata[4] = {{1676, 20000, 1.0f}, {1677, 20000, 1.0f}, {1678, 20000, 1.0f}, {1679, 20000, 1.0f}};
-ZoomboxDataSound D_808008D0_gczoomboxdata[3] = {{1620, 26000, 1.0f}, {1621, 20000, 1.0f}, {1622, 26000, 1.0f}};
-ZoomboxDataSound D_808008E8_gczoomboxdata[2] = {{1269, 20000, 1.9f}, {1270, 20000, 1.9f}};
-ZoomboxDataSound D_808008F8_gczoomboxdata[2] = {{1329, 24000, 0.4f}, {1328, 24000, 0.4f}};
-ZoomboxDataSound D_80800908_gczoomboxdata[1] = {{1601, 20000, 1.2f}};
-ZoomboxDataSound D_80800910_gczoomboxdata[1] = {{1601, 20000, 1.6f}};
-ZoomboxDataSound D_80800918_gczoomboxdata[1] = {{1171, 16000, 1.3f}};
-ZoomboxDataSound D_80800920_gczoomboxdata[3] = {{1383, 11000, 1.9f}, {1384, 15000, 1.9f}, {1385, 17000, 1.9f}};
-ZoomboxDataSound D_80800938_gczoomboxdata[4] = {{1652, 20000, 1.0f}, {1653, 20000, 1.0f}, {1654, 20000, 1.0f}, {1655, 20000, 1.0f}};
-ZoomboxDataSound D_80800958_gczoomboxdata[1] = {{1266, 15000, 0.6f}};
-ZoomboxDataSound D_80800960_gczoomboxdata[1] = {{1245, 15000, 1.0f}};
-ZoomboxDataSound D_80800968_gczoomboxdata[2] = {{1264, 15000, 1.8f}, {1265, 15000, 1.8f}};
-ZoomboxDataSound D_80800978_gczoomboxdata[1] = {{1183, 15000, 1.2f}};
+ZoomboxDataSound D_80800778_gczoomboxdata[1] = {{SFX_641_ZOOMBOX_TALK, 32000, 0.9f}};
+ZoomboxDataSound D_80800780_gczoomboxdata[3] = {{SFX_5CB_ALIEN_TALK_1, 20000, 1.0f}, {SFX_5CC_ALIEN_TALK_2, 20000, 1.0f}, {SFX_5CD_ALIEN_TALK_3, 20000, 1.0f}};
+ZoomboxDataSound D_80800798_gczoomboxdata[1] = {{SFX_5D0_CAVEMAN_TALK_4, 20000, 1.0f}};
+ZoomboxDataSound D_808007A0_gczoomboxdata[1] = {{SFX_5D0_CAVEMAN_TALK_4, 20000, 1.2f}};
+ZoomboxDataSound D_808007A8_gczoomboxdata[1] = {{SFX_634_DOUBLOON_COLLECT, 15000, 0.8f}};
+ZoomboxDataSound D_808007B0_gczoomboxdata[1] = {{SFX_42B_POOP_NOISE, 15000, 0.8f}};
+ZoomboxDataSound D_808007B8_gczoomboxdata[1] = {{SFX_4D6_BOVINA_TALK_1, 15000, 1.8f}};
+ZoomboxDataSound D_808007C0_gczoomboxdata[1] = {{SFX_47C_ZUBBA_TALKING, 15000, 1.4f}};
+ZoomboxDataSound D_808007C8_gczoomboxdata[1] = {{SFX_642_FRIENDLY_STONY_TALK, 20000, 0.8f}};
+ZoomboxDataSound D_808007D0_gczoomboxdata[2] = {{SFX_4F5_OLD_KING_COAL_OW_1, 18000, 1.4f}, {SFX_4F6_OLD_KING_COAL_OW_2, 18000, 1.4f}};
+ZoomboxDataSound D_808007E0_gczoomboxdata[1] = {{SFX_4E6_DILBERTA_TALK, 15000, 1.0f}};
+ZoomboxDataSound D_808007E8_gczoomboxdata[2] = {{SFX_537_TERRY_BABY_OW, 20000, 0.9f}, {SFX_538_TERRY_ATTACK, 20000, 0.9f}};
+ZoomboxDataSound D_808007F8_gczoomboxdata[3] = {{SFX_5CB_ALIEN_TALK_1, 20000, 1.5f}, {SFX_5CC_ALIEN_TALK_2, 20000, 1.5f}, {SFX_5CD_ALIEN_TALK_3, 20000, 1.5f}};
+ZoomboxDataSound D_80800810_gczoomboxdata[1] = {{SFX_532_PAWNO_SELL, 15000, 1.2f}};
+ZoomboxDataSound D_80800818_gczoomboxdata[1] = {{SFX_55F_CHRIS_P_BACON_TALK, 20000, 1.1f}};
+ZoomboxDataSound D_80800820_gczoomboxdata[1] = {{SFX_55F_CHRIS_P_BACON_TALK, 20000, 1.2f}};
+ZoomboxDataSound D_80800828_gczoomboxdata[1] = {{SFX_55F_CHRIS_P_BACON_TALK, 20000, 0.9f}};
+ZoomboxDataSound D_80800830_gczoomboxdata[1] = {{SFX_61C_WELDAR_SPIT, 15000, 1.2f}};
+ZoomboxDataSound D_80800838_gczoomboxdata[2] = {{SFX_630_DRAGON_BROTHER_TALK, 11000, 1.3f}, {SFX_630_DRAGON_BROTHER_TALK, 11000, 1.3f}};
+ZoomboxDataSound D_80800848_gczoomboxdata[1] = {{SFX_63F_ZOOMBOX_TALK, 20000, 1.0f}};
+ZoomboxDataSound D_80800850_gczoomboxdata[1] = {{SFX_643_BIG_AL_TALK, 20000, 0.9f}};
+ZoomboxDataSound D_80800858_gczoomboxdata[1] = {{SFX_63F_ZOOMBOX_TALK, 22000, 0.6f}};
+ZoomboxDataSound D_80800860_gczoomboxdata[1] = {{SFX_644_MR_TANNOY_TALK, 32000, 1.0f}};
+ZoomboxDataSound D_80800868_gczoomboxdata[1] = {{SFX_645_MR_PATCH_TALK, 17000, 1.0f}};
+ZoomboxDataSound D_80800870_gczoomboxdata[2] = {{SFX_5BC_CAVEMAN_TALK_1, 15000, 0.6f}, {SFX_5BD_CAVEMAN_TALK_2, 15000, 0.6f}};
+ZoomboxDataSound D_80800880_gczoomboxdata[2] = {{SFX_647_MERRY_MAGGIE_TALK_1, 20000, 0.9f}, {SFX_648_MERRY_MAGGIE_TALK_2, 20000, 0.9f}};
+ZoomboxDataSound D_80800890_gczoomboxdata[2] = {{SFX_649_BULLION_BILL_TALK_1, 18000, 1.0f}, {SFX_64A_BULLION_BILL_TALK_2, 18000, 1.0f}};
+ZoomboxDataSound D_808008A0_gczoomboxdata[2] = {{SFX_64B_SABREMAN_TALK_1, 22000, 1.0f}, {SFX_64C_SABREMAN_TALK_2, 22000, 1.0f}};
+ZoomboxDataSound D_808008B0_gczoomboxdata[4] = {{SFX_68C_JAMJARS_TALK_1, 20000, 1.0f}, {SFX_68D_JAMJARS_TALK_2, 20000, 1.0f}, {SFX_68E_JAMJARS_TALK_3, 20000, 1.0f}, {SFX_68F_JAMJARS_TALK_4, 20000, 1.0f}};
+ZoomboxDataSound D_808008D0_gczoomboxdata[3] = {{SFX_654_WUMBA_TALK_1, 26000, 1.0f}, {SFX_655_WUMBA_TALK_2, 20000, 1.0f}, {SFX_656_WUMBA_TALK_3, 26000, 1.0f}};
+ZoomboxDataSound D_808008E8_gczoomboxdata[2] = {{SFX_4F5_OLD_KING_COAL_OW_1, 20000, 1.9f}, {SFX_4F6_OLD_KING_COAL_OW_2, 20000, 1.9f}};
+ZoomboxDataSound D_808008F8_gczoomboxdata[2] = {{SFX_531_ZOMBIE_JINGALING_OW, 24000, 0.4f}, {SFX_530_CHOMPASAURUS_TALK, 24000, 0.4f}};
+ZoomboxDataSound D_80800908_gczoomboxdata[1] = {{SFX_641_ZOOMBOX_TALK, 20000, 1.2f}};
+ZoomboxDataSound D_80800910_gczoomboxdata[1] = {{SFX_641_ZOOMBOX_TALK, 20000, 1.6f}};
+ZoomboxDataSound D_80800918_gczoomboxdata[1] = {{SFX_493_BRENTILDA_TALKING, 16000, 1.3f}};
+ZoomboxDataSound D_80800920_gczoomboxdata[3] = {{SFX_567_GRUNTLING_NOISE_1, 11000, 1.9f}, {SFX_568_GRUNTLING_NOISE_2, 15000, 1.9f}, {SFX_569_GRUNTLING_NOISE_3, 17000, 1.9f}};
+ZoomboxDataSound D_80800938_gczoomboxdata[4] = {{SFX_674_HEGGY_TALK_1, 20000, 1.0f}, {SFX_675_HEGGY_TALK_2, 20000, 1.0f}, {SFX_676_HEGGY_TALK_3, 20000, 1.0f}, {SFX_677_HEGGY_TALK_4, 20000, 1.0f}};
+ZoomboxDataSound D_80800958_gczoomboxdata[1] = {{SFX_4F2_JINJO_TALKING, 15000, 0.6f}};
+ZoomboxDataSound D_80800960_gczoomboxdata[1] = {{SFX_4DD_GLOWBO_COLLECT, 15000, 1.0f}};
+ZoomboxDataSound D_80800968_gczoomboxdata[2] = {{SFX_4F0_MEEP_1, 15000, 1.8f}, {SFX_4F1_MEEP_2, 15000, 1.8f}};
+ZoomboxDataSound D_80800978_gczoomboxdata[1] = {{SFX_49F_YUMYUM_TALKING, 15000, 1.2f}};
 ZoomboxDataSound D_80800980_gczoomboxdata[1] = {{3, 15000, -1.0f}};
 ZoomboxDataSound D_80800988_gczoomboxdata[1] = {{3, 15000, -1.0f}};
 ZoomboxDataSound D_80800990_gczoomboxdata[1] = {{113, 15000, -1.0f}};
@@ -128,38 +128,38 @@ ZoomboxDataSound D_808009A0_gczoomboxdata[1] = {{112, 15000, -1.0f}};
 ZoomboxDataSound D_808009A8_gczoomboxdata[1] = {{109, 15000, -1.0f}};
 ZoomboxDataSound D_808009B0_gczoomboxdata[1] = {{121, 15000, -1.0f}};
 ZoomboxDataSound D_808009B8_gczoomboxdata[1] = {{155, 15000, -1.0f}};
-ZoomboxDataSound D_808009C0_gczoomboxdata[1] = {{1322, 18000, 1.0f}};
+ZoomboxDataSound D_808009C0_gczoomboxdata[1] = {{SFX_52A_SUB_PING, 18000, 1.0f}};
 ZoomboxDataSound D_808009C8_gczoomboxdata[13] = {
-    {1511, 18000, 1.0f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
+    {SFX_5E7_UNKNOWN, 18000, 1.0f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
 };
 ZoomboxDataSound D_80800A30_gczoomboxdata[15] = {
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
-    {1122, 15000, 1.1f},
-    {1123, 15000, 1.1f},
-    {1124, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
+    {SFX_462_BOTTLES_TALKING_1, 15000, 1.1f},
+    {SFX_463_BOTTLES_TALKING_2, 15000, 1.1f},
+    {SFX_464_BOTTLES_TALKING_3, 15000, 1.1f},
 };
 ZoomboxDataEntry D_80800AA8_gczoomboxdata[210] = {{ASSET_C06_SPRITE_HUD_GLOWBO, 0, 0, D_80800960_gczoomboxdata, 1}, {ASSET_BE6_SPRITE_HUD_JIGGY, 0, 0, D_80800968_gczoomboxdata,
     2}, {ASSET_B4D_SPRITE_HUD_HEALTH, 0, 0, D_80800978_gczoomboxdata, 1}, {ASSET_C03_SPRITE_SUBMARINE_TRANSFORMATION, 0, 0, D_808009C0_gczoomboxdata,

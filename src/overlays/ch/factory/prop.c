@@ -64,10 +64,10 @@ ActorData D_80800C68_chfactoryprop = {MARKER_318_GI_FAN_2, PROP_3B3_GI_FAN_2, AS
 ActorData D_80800CB0_chfactoryprop = {MARKER_0AC_DOOR, PROP_4FE_GI_PROP_DOOR, ASSET_887_MODEL_GI_DOOR, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800B44_chfactoryprop, actor_new,
     {{-32760, 11282}}, _chdoor_eventHandler, NULL};
-s16 D_80800CF8_chfactoryprop[8] = {19, 1187, 10, 204, 2, 20, 0, 0};
-s16 D_80800D08_chfactoryprop[6] = {518, 19, 1589, 2, 3, 0};
-s16 D_80800D14_chfactoryprop[8] = {774, 19, 1023, 29, 30, 2, 17, 0};
-s16 D_80800D24_chfactoryprop[14] = {518, 19, 1215, 10, 179, 2, 3, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800CF8_chfactoryprop[8] = {19, SFX_4A3_WIND_LOOP, 10, 204, 2, 20, 0, 0};
+s16 D_80800D08_chfactoryprop[6] = {518, 19, SFX_635_GI_FAN_1_LOOP, 2, 3, 0};
+s16 D_80800D14_chfactoryprop[8] = {774, 19, SFX_3FF_CLAW_SWIPE, 29, 30, 2, 17, 0};
+s16 D_80800D24_chfactoryprop[14] = {518, 19, SFX_4BF_COGS_ROTATING, 10, 179, 2, 3, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chfactoryprop_entrypoint_0(void)
 {

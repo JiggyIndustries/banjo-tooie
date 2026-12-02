@@ -57,7 +57,7 @@ void func_80800064_bskazspring(PlayerState *self, s32 arg1) {
             baphysics_set_horizontal_velocity(self, sp2C[0], baphysics_get_target_horizontal_velocity(self));
             func_80800000_bskazspring(self);
             baphysics_set_vertical_velocity(self, 1293);
-            func_8009DF18(self, 0x45A5, 1, 22000);
+            func_8009DF18(self, 0x4000 + SFX_5A5_KAZOOIE_JUMP, 1, 22000);
             break;
         case 3:
             baanim_playForDuration_loopSmooth(self, ASSET_288_ANIM_BSKAZFLY_BEAK_BOMB_END, 00.18);
@@ -85,7 +85,7 @@ void func_808002A0_bskazspring(PlayerState *self) {
     switch (self->unk15C.bytes[0]) {
         case 1:
             if (baanim_isAt(self, 0.22) != 0) {
-                func_8009DF94(self, 0x3FF, 0.558, 22000);
+                func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 0.558, 22000);
             }
             if (baanim_isAt(self, 0.3) != 0) {
                 func_80800064_bskazspring(self, 2);

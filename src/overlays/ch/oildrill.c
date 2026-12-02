@@ -49,7 +49,7 @@ Vec3f D_80801300_choildrill = {{-6.46e+03f, 0.0f, 1777.0f}};
 OilDrillEntry D_8080130C_choildrill[8] = {{0.0f, 0.0f, 0, 0.0f}, {2.0f, 0.0f, 1, 0.0f}, {6.0f, 0.0f, 5, 1.1f}, {6.5f, 0.3f,
     5, 1.1f}, {7.0f, 0.1f, 5, 1.1f}, {9.0f, 0.4f, 1, 0.0f}, {18.0f, 1.0f, 1, 0.0f},
     {-1.0f, 0.0f, 0, 0.0f}};
-s16 D_8080138C_choildrill[6] = {19, 1204, 1, 1000, 10000, 0};
+s16 D_8080138C_choildrill[6] = {19, SFX_4B4_GENERATOR_RUNNING, 1, 1000, 10000, 0};
 s16 D_80801398_choildrill[28] = {
     29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 19, 5120, 7680, 27, 300, 525, 13, 30, 31, 23130, 23040, 22, 4608, 37, 1280,
     1792, 21, 79, 153, 43, 642, 768, 0, 0
@@ -141,7 +141,7 @@ void func_80800104_choildrill(Actor *drill)
             break;
         case 5:
             if (timer_reachedZero_dupe(&OILDRILL_DATA(drill)->unkC)) {
-                func_800C3F48(0x8CBB5BE9);
+                func_800C3F48(0x8CBB5800 + SFX_3E9_UNKNOWN);
                 OILDRILL_DATA(drill)->unkC = OILDRILL_DATA(drill)->unk14 = rand_fBounded(0.4f, 0.5f);
             }
             timer_reachedZero_dupe(&drill->unk58);
@@ -152,11 +152,11 @@ void func_80800104_choildrill(Actor *drill)
             if (timer_reachedZero_dupe(&drill->unk58)) {
                 drill->unk79_4--;
                 if (drill->unk79_4 == 0) {
-                    func_800C3F48(0x7FFFFC09);
+                    func_800C3F48(0x7FFFF800 + SFX_409_SMALL_WATER_SPLASH);
                     func_808009F8_choildrill(drill, 7);
                     ml_vec3f_copy(drill->position, OILDRILL_DATA(drill)->unk0);
                 } else {
-                    func_800C3F48(0x7FFFFC0A);
+                    func_800C3F48(0x7FFFF800 + SFX_40A_BANJO_LANDING_07);
                     drill->unk58 = 0.75f;
                 }
                 func_808008AC_choildrill(drill->position);
@@ -276,7 +276,7 @@ void func_808009F8_choildrill(Actor* arg0, s32 arg1)
         case 4:
             arg0->unk58 = 0.0f;
             _capod_entrypoint_13(arg0->unk0, NULL, 0x54, 0x810);
-            func_800C3F48(0x7FFFFD1C);
+            func_800C3F48(0x7FFFF800 + SFX_51C_UNKNOWN);
             arg0->unk74_7 = 1;
             break;
         case 5:
@@ -349,10 +349,10 @@ s32 func_80800BCC_choildrill(Actor* arg0, s32 arg1, s32 arg2)
 void func_80800CF0_choildrill(Actor* arg0, u8 arg1, f32 arg2)
 {
     if (arg1 & 4) {
-        sfx_playFadeShorthand(((u16)(arg2 * 1023.0f) << 21) + 0x9C608, arg0->position, 0x12C000FA);
+        sfx_playFadeShorthand(((u16)(arg2 * 1023.0f) << 21) + 0x9C000 + SFX_608_UNKNOWN, arg0->position, 0x12C000FA);
     }
     if (arg1 & 8) {
-        sfx_playFadeShorthand(((u16)(arg2 * 1023.0f) << 21) + 0x9C609, arg0->position, 0x12C000FA);
+        sfx_playFadeShorthand(((u16)(arg2 * 1023.0f) << 21) + 0x9C000 + SFX_609_UNKNOWN, arg0->position, 0x12C000FA);
     }
     if ((arg1 & 2) && OILDRILL_DATA(arg0)->speed > 135.0f && globalTimer_getTimeMasked(1)) {
         func_800BBCB8(OILDRILL_DATA(arg0)->unk0, OILDRILL_DATA(arg0)->unk0, 1.0f, 1, D_80801450_choildrill);

@@ -16,15 +16,15 @@ void func_80800000_chboggy(Actor* arg0);
 s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800634_chboggy(Actor* arg0);
 
-s16 D_808006A0_chboggy[8] = {19, 1182, 10, 204, 22, 15000, 0, 0};
-s16 D_808006B0_chboggy[4] = {19, 1188, 24, 0};
-s16 D_808006B8_chboggy[8] = {19, 1026, 13, 204, 230, 22, 15000, 0};
-s16 D_808006C8_chboggy[8] = {19, 1026, 13, 204, 230, 22, 9000, 0};
-s16 D_808006D8_chboggy[8] = {19, 1183, 13, 204, 230, 22, 15000, 0};
-s16 D_808006E8_chboggy[8] = {19, 1072, 10, 230, 22, 10000, 0, 0};
-s16 D_808006F8_chboggy[6] = {19, 1555, 22, 15000, 0, 0};
-s16 D_80800704_chboggy[6] = {19, 1467, 22, 15000, 0, 0};
-s16 D_80800710_chboggy[8] = {19, 1635, 10, 204, 22, 9000, 0, 0};
+s16 D_808006A0_chboggy[8] = {19, SFX_49E_LIP_SMACK, 10, 204, 22, 15000, 0, 0};
+s16 D_808006B0_chboggy[4] = {19, SFX_4A4_UNKNOWN, 24, 0};
+s16 D_808006B8_chboggy[8] = {19, SFX_402_BANJO_LANDING_02, 13, 204, 230, 22, 15000, 0};
+s16 D_808006C8_chboggy[8] = {19, SFX_402_BANJO_LANDING_02, 13, 204, 230, 22, 9000, 0};
+s16 D_808006D8_chboggy[8] = {19, SFX_49F_YUMYUM_TALKING, 13, 204, 230, 22, 15000, 0};
+s16 D_808006E8_chboggy[8] = {19, SFX_430_UNKNOWN, 10, 230, 22, 10000, 0, 0};
+s16 D_808006F8_chboggy[6] = {19, SFX_613_BOGGY_IDLE_1, 22, 15000, 0, 0};
+s16 D_80800704_chboggy[6] = {19, SFX_5BB_UNKNOWN, 22, 15000, 0, 0};
+s16 D_80800710_chboggy[8] = {19, SFX_663_BOGGY_IDLE_2, 10, 204, 22, 9000, 0, 0};
 f32 D_80800720_chboggy[4] = {0.1983f, 0.2583f, 0.3183f, -1.0f};
 f32 D_80800730_chboggy[4] = {0.1883f, 0.2283f, 0.2683f, -1.0f};
 f32 D_80800740_chboggy[3] = {0.24f, 0.35f, -1.0f};
@@ -51,8 +51,8 @@ subaddiedialog_UnkStruct1 D_808007C8_chboggy[7] = {
 };
 subaddiedialog_UnkStruct2 D_80800800_chboggy = {FLAG_437_DIALOG_HFP_BOGGY, 0, 400, 71, 0, 12, 3, 100, 0};
 subaddiedialog_UnkStruct2 D_80800810_chboggy = {FLAG_439_DIALOG_HFP_BOGGY_FED, 0, 400, 71, 0, 12, 3, 100, 0};
-s16 D_80800820_chboggy[8] = {19, 1072, 10, 307, 22, 32700, 0, 0};
-s16 D_80800830_chboggy[8] = {774, 19, 1638, 23, 8000, 9000, 15, 0};
+s16 D_80800820_chboggy[8] = {19, SFX_430_UNKNOWN, 10, 307, 22, 32700, 0, 0};
+s16 D_80800830_chboggy[8] = {774, 19, SFX_666_BOGGY_UNKNOWN, 23, 8000, 9000, 15, 0};
 ActorData D_80800840_chboggy = {MARKER_379_BOGGY, PROP_4A5_BOGGY, ASSET_8F1_MODEL_BOGGY, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
     0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, actor_new,
     {{-32768, 13318}}, func_808000EC_chboggy, NULL};

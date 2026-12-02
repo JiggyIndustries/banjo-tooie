@@ -18,7 +18,7 @@ ActorData D_808006A8_chtntdetonator = {MARKER_158_GENERIC, PROP_149_TNT_DETONATO
     func_80800148_chtntdetonator, 0x320, 0, 0.0f, 0, 0, {{0, 6}}, NULL, NULL, 0,
     0, func_8080000C_chtntdetonator, actor_new, {{-32744, 9218}}, func_80800400_chtntdetonator,
     NULL};
-s16 D_808006F0_chtntdetonator[10] = {19, 1043, 10, 230, 24, 1, 1250, 2500, 0, 0};
+s16 D_808006F0_chtntdetonator[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 24, 1, 1250, 2500, 0, 0};
 s16 D_80800704_chtntdetonator[40] = {
     29, ASSET_6A3_MODEL_UNKNOWN, 44, -1000, 400, -1000, 1000, 650, 1000, 10, -20, 0, -20, 20, 75, 20, 27, -800, -1000,
     4, 153, 7, 2, 43, 384, 512, 21, 38, 204, 39, 200, 200, 400, 400, 34, 153, 179, 102, 128, 0
@@ -28,7 +28,7 @@ s16 D_80800754_chtntdetonator[30] = {
     -250, 250, 600, 250, 27, -2000, -1200, 0
 };
 s16 D_80800790_chtntdetonator[4] = {10, 12, 6, 14};
-s16 D_80800798_chtntdetonator[12] = {19, 1250, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800798_chtntdetonator[12] = {19, SFX_4E2_UNKNOWN, 22, 28000, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chtntdetonator_entrypoint_0(void)
 {

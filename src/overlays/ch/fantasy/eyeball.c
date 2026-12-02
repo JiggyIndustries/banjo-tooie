@@ -124,7 +124,7 @@ s16 D_80801F70_chfantasyeyeball[32] = {
     27, -600, -500, 22, 4096, 14, 30, 30, 36, 64, 76, 21, 0, 192, 43, 76, 76, 39, 0, -400, 0, 400,
     47, 76, 38, 0, 0, 38, 0, 40, 282, 0
 };
-s16 D_80801FB0_chfantasyeyeball[8] = {19, 1628, 22, 25000, 10, 256, 0, 0};
+s16 D_80801FB0_chfantasyeyeball[8] = {19, SFX_65C_EYEBALLUS_JIGGIUM_PLANT_SEED_LOOP, 22, 25000, 10, 256, 0, 0};
 s16 D_80801FC0_chfantasyeyeball[36] = {
     784, 22, 5510, 14, 30, 30, 45, 400, 600, 27, -800, -600, 36, 64, 76, 21, 0, 192, 43, 128, 256,
     39, 0, -400, 0, 400, 47, 76, 38, 0, 0, 38, 0, 40, 0, 0
@@ -197,9 +197,9 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             }
 
             if (func_80101E14(actor, 0.4f)) {
-                sfx_playFadeShorthand(0x8CBB5C1E, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand(0x8CBB5800 + SFX_41E_KABOING, actor->position, 0x1B5801F4);
             } else if (func_80101E14(actor, 0.0f)) {
-                sfx_playFadeShorthand(0x7FFB5C1D, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_41D_PULLING_NOISE, actor->position, 0x1B5801F4);
             }
             break;
 
@@ -235,7 +235,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             if (func_80101E14(actor, 0.55f)) {
                 sfx_pitch = (u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f);
 
-                sfx_playFadeShorthand((sfx_pitch << 21) + 0x1B5E3D, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand((sfx_pitch << 21) + 0x1B5800 + SFX_63D_UNKNOWN, actor->position, 0x1B5801F4);
 
                 actor_queueSpawnCall(actor, 1);
             } else if (func_80101DDC(actor)) {
@@ -302,7 +302,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
 
                 }
 
-                sfx_playFadeShorthand(0xBFDB5C13, actor->position, 0x1B5801F4);
+                sfx_playFadeShorthand(0xBFDB5800 + SFX_413_EXPLOSION_1, actor->position, 0x1B5801F4);
 
                 actor_queueSpawnCall(actor, 2);
             }
@@ -403,7 +403,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
                 flag_setValueTrue(FLAG2_6D5_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_HIT);
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141B_DIALOG_EYEBALLUS_JIGGIUM_PLANT_HIT, 0xF, actor->position, 0x22);
             }
-            sfx_playFadeShorthand(0xB31B5DB8, actor->position, 0x1B5801F4);
+            sfx_playFadeShorthand(0xB31B5800 + SFX_5B8_UNKNOWN, actor->position, 0x1B5801F4);
             if (actor->unk64_20) {
                 func_80800FEC_chfantasyeyeball(actor);
                 func_80801290_chfantasyeyeball(actor, 2.708f, 0);
@@ -411,10 +411,10 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
             break;
         case 8:
         case 11:
-            func_800C3F48(0x4CBB5CEE);
+            func_800C3F48(0x4CBB5800 + SFX_4EE_DISAPPEAR);
             break;
         case 6:
-            func_800C3F48(0x4CBB5CED);
+            func_800C3F48(0x4CBB5800 + SFX_4ED_APPEAR);
             _subaddieDll_entrypoint_4(actor, 1);
             func_80801290_chfantasyeyeball(actor, 1.5f, 1);
             break;
@@ -467,7 +467,7 @@ s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param)
         case EVENT_40_ACTOR_KILLED:
             if (FANTASYEYEBALL_DATA(actor)->unk18 <= 0.0f &&
                 !actor->unk78_2) {
-                sfx_playFadeShorthand(0x3FEFA49D, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x3FEFA000 + SFX_49D_SHAKING_MOUTH, actor->position, 0x04B000FA);
             }
             FANTASYEYEBALL_DATA(actor)->unk18 = 2.0f;
             return 1;
@@ -816,7 +816,7 @@ void func_80801BC4_chfantasyeyeball(Actor *actor, f32 *hit_pos)
         func_800BA22C(particle, 3);
     }
     _chskeletonexplode_entrypoint_7(actor, hit_pos != NULL ? hit_pos : pos);
-    sfx_playFadeShorthand(0x7FFF441F, pos, 0x4B000FA);
+    sfx_playFadeShorthand(0x7FFF4000 + SFX_41F_ORANGE_SPLAT, pos, 0x4B000FA);
 }
 
 ActorData* chfantasyeyeball_entrypoint_1(void)

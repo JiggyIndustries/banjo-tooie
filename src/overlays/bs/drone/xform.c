@@ -185,7 +185,7 @@ void func_80800758_bsdronexform(PlayerState* self, s32 next_state)
         func_80800704_bsdronexform(self, 0.05f);
         baphysics_set_type(self, BA_PHYSICS_7_FREEZE);
         _batimer_set(self, 0, 2.8f);
-        func_8009DF18(self, 0x5D2, 1.0f, 20000);
+        func_8009DF18(self, SFX_5D2_MUMBO_TRANSFORMATION_01, 1.0f, 20000);
         break;
     case 2:
         _batimer_set(self, 0, 0.5f);
@@ -207,7 +207,7 @@ void func_80800758_bsdronexform(PlayerState* self, s32 next_state)
     case 6:
         player_getCoords(self, position);
         func_800E1610(2, 80.0f, 0.85f, position);
-        func_8009DE38(self, 0x490, 1.0f);
+        func_8009DE38(self, SFX_490_GRUNTY_SPELL_ATTACK_2, 1.0f);
         func_800D5034(player_getTransformation(self), func_800A33F8(self));
         player_setTransformation(self, func_800A33F8(self));
         func_80092778(self);

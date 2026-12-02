@@ -17,7 +17,7 @@ s32 chdiggerbossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800430_chdiggerbossdoor = {MARKER_0AC_DOOR, PROP_4F1_HAG_1_BOSS_DOOR, 0, 1, NULL, chdiggerbossdoor_update, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_808002A8_chdiggerbossdoor, NULL, 0, 0, func_8080000C_chdiggerbossdoor,
     actor_new, {{-32768, 1026}}, chdiggerbossdoor_eventHandler, NULL};
-s16 D_80800478_chdiggerbossdoor[12] = {19, 1197, 22, 28000, 1, 1000, 8000, 0, 0, 0, 0, 0};
+s16 D_80800478_chdiggerbossdoor[12] = {19, SFX_4AD_MOVE_LOOP, 22, 28000, 1, 1000, 8000, 0, 0, 0, 0, 0};
 
 ActorData* chdiggerbossdoor_entrypoint_0(void)
 {

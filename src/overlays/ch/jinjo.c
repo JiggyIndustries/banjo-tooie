@@ -35,13 +35,13 @@ JinjoLookup D_80801300_chjinjo[9] = {
     {0x145, 4}, {0x146, 8}, {0x147, 2}, {0x148, 6}, {0x14A, 3},
     {0x14B, 1}, {0x14C, 7}, {0x14D, 5}, {0x14E, 0},
 };
-s16 D_80801324_chjinjo[6] = {19, 1006, 22, 26000, 0, 0};
-s16 D_80801330_chjinjo[6] = {19, 1050, 22, 22000, 0, 0};
-s16 D_8080133C_chjinjo[6] = {19, 1039, 22, 22000, 0, 0};
-s16 D_80801348_chjinjo[8] = {19, 1082, 10, 384, 22, 32767, 0, 0};
-s16 D_80801358_chjinjo[8] = {19, 1028, 10, 460, 22, 18000, 0, 0};
+s16 D_80801324_chjinjo[6] = {19, SFX_3EE_JINJO_COLLECT, 22, 26000, 0, 0};
+s16 D_80801330_chjinjo[6] = {19, SFX_41A_JINJO_HI, 22, 22000, 0, 0};
+s16 D_8080133C_chjinjo[6] = {19, SFX_40F_JINJO_WHISTLE, 22, 22000, 0, 0};
+s16 D_80801348_chjinjo[8] = {19, SFX_43A_BANJO_HUIII, 10, 384, 22, 32767, 0, 0};
+s16 D_80801358_chjinjo[8] = {19, SFX_404_BANJO_LANDING_04, 10, 460, 22, 18000, 0, 0};
 s16 D_80801368_chjinjo[10] = {114, 21, 17, 116, 18, 112, 19, 20, 115, 0};
-s16 D_8080137C_chjinjo[10] = {774, 27, 19, 1040, 1, 500, 2000, 22, 10000, 0};
+s16 D_8080137C_chjinjo[10] = {774, 27, 19, SFX_410_BIGBUTT_SLIDE, 1, 500, 2000, 22, 10000, 0};
 u16 D_80801390_chjinjo[10] = {ASSET_1525_DIALOG_JINJO_JV_FAMILY_COMPLETE_WHITE, ASSET_1526_DIALOG_JINJO_JV_FAMILY_COMPLETE_ORANGE, ASSET_1527_DIALOG_JINJO_JV_FAMILY_COMPLETE_YELLOW, ASSET_1528_DIALOG_JINJO_JV_FAMILY_COMPLETE_BROWN, ASSET_1529_DIALOG_JINJO_JV_FAMILY_COMPLETE_GREEN, ASSET_152A_DIALOG_JINJO_JV_FAMILY_COMPLETE_RED, ASSET_152B_DIALOG_JINJO_JV_FAMILY_COMPLETE_BLUE, ASSET_152C_DIALOG_JINJO_JV_FAMILY_COMPLETE_PURPLE, ASSET_152D_DIALOG_JINJO_JV_FAMILY_COMPLETE_BLACK, 0};
 ActorData D_808013A4_chjinjo = {MARKER_05A_JINJO, PROP_1F4_JINJO_REAL, ASSET_643_MODEL_JINJO, 2, D_808012B0_chjinjo, func_808002E0_chjinjo, func_80105834, actor_draw,
     0x9C4, 0, 0.8f, 0, 0, {{128, 292}}, func_80800120_chjinjo, func_80108ED0, 0,
@@ -268,22 +268,22 @@ void func_808002E0_chjinjo(Actor* arg0)
                 arg0->actorData[5] = 1;
                 coMusicPlayer_playMusic(0x1CU, 0x7FFFU);
                 func_800FCA90(0x1CU);
-                func_800C4244(0x4A2, 0.8f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(SFX_4A2_SHWOOP, 0.8f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
             else if ((func_80101E14(arg0, 0.434f) != 0) || (func_80101E14(arg0, 0.811f) != 0))
             {
-                func_800C4244(0x4A2, 0.9f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(SFX_4A2_SHWOOP, 0.9f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
         }
         else
         {
             if (func_80101E14(arg0, 0.214f) != 0)
             {
-                func_800C4244(0x4A2, 1.1f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(SFX_4A2_SHWOOP, 1.1f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
             else if (func_80101E14(arg0, 0.55f) != 0)
             {
-                func_800C4244(0x43A, 1.5f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
+                func_800C4244(SFX_43A_BANJO_HUIII, 1.5f, 0x7FFFU, arg0->position, 300.0f, 2000.0f);
             }
             else if (func_80101E14(arg0, 0.75f) != 0)
             {
@@ -296,7 +296,7 @@ void func_808002E0_chjinjo(Actor* arg0)
             else if (func_80101E14(arg0, 0.85f) != 0)
             {
                 _subaddieaudioloop_entrypoint_2(arg0);
-                func_800C3EB8(0x411);
+                func_800C3EB8(SFX_411_BANJO_LANDING_08);
                 func_800FC74C(0x1CU);
                 arg0->actorData[5] = 0;
             }

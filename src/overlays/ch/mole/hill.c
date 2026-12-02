@@ -12,9 +12,9 @@ extern s32 _chmolehill_entrypoint_0;
 void func_80800160_chmolehill(Actor* arg0);
 s32 func_808009A0_chmolehill(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_80800AC0_chmolehill[6] = {19, 1366, 22, 22000, 0, 0};
-s16 D_80800ACC_chmolehill[8] = {19, 1185, 13, 243, 256, 22, 12000, 0};
-s16 D_80800ADC_chmolehill[8] = {19, 1184, 13, 243, 268, 22, 12000, 0};
+s16 D_80800AC0_chmolehill[6] = {19, SFX_556_CAULDRON_SQUEAK_2, 22, 22000, 0, 0};
+s16 D_80800ACC_chmolehill[8] = {19, SFX_4A1_GRIMLET_SQUEAK, 13, 243, 256, 22, 12000, 0};
+s16 D_80800ADC_chmolehill[8] = {19, SFX_4A0_METAL_BREAK, 13, 243, 268, 22, 12000, 0};
 ActorAnimation D_80800AEC_chmolehill[14] = {
     {0.0f, 0, 0},
     {0.0f, ASSET_229_ANIM_JAMJARS_MOLEHILL_ENTER, 68},

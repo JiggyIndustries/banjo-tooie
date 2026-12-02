@@ -97,7 +97,7 @@ void func_80800110_chegggolden(Actor* arg0)
             arg0->scale = ml_map_f(sp2C->timer, 0.0f, 0.134f, 0.1f, 0.25f);
             if (_sueggmove_entrypoint_3(arg0) != 0)
             {
-                sfx_playFadeShorthand(0x7FEBBC18, arg0->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x7FEBB800 + SFX_418_EGG_BOUNCE_1, arg0->position, 0x04B000FA);
             }
             if (_suegg_entrypoint_13(arg0) != 0)
             {

@@ -13,7 +13,7 @@ ActorData D_808001C0_chcaveofhorrorsdoors = {
     0}}, NULL, func_80108ED0, 0, 0, func_8080000C_chcaveofhorrorsdoors, actor_new, {{-32760,
     11280}}, func_8080006C_chcaveofhorrorsdoors, NULL
 };
-s16 D_80800208_chcaveofhorrorsdoors[12] = {19, 1224, 10, 230, 24, 1, 800, 5000, 0, 0, 0, 0};
+s16 D_80800208_chcaveofhorrorsdoors[12] = {19, SFX_4C8_BREAK, 10, 230, 24, 1, 800, 5000, 0, 0, 0, 0};
 
 ActorData* chcaveofhorrorsdoors_entrypoint_0(void)
 {

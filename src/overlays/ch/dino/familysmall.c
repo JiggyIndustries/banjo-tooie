@@ -53,8 +53,8 @@ ActorAnimation D_80800E90_chdinofamilysmall[11] = {
     {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
     {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
 };
-s16 D_80800EE8_chdinofamilysmall[10] = {19, 1053, 10, 128, 22, 28000, 1, 3000, 6000, 0};
-s16 D_80800EFC_chdinofamilysmall[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
+s16 D_80800EE8_chdinofamilysmall[10] = {19, SFX_41D_PULLING_NOISE, 10, 128, 22, 28000, 1, 3000, 6000, 0};
+s16 D_80800EFC_chdinofamilysmall[10] = {19, SFX_41E_KABOING, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 f32 D_80800F10_chdinofamilysmall[4] = {200.0f, 100.0f, 200.0f, 100.0f};
 ActorData D_80800F20_chdinofamilysmall = {
     MARKER_12A_SCRIT, PROP_292_SCRIT, ASSET_89A_MODEL_SCRIT, 2, D_80800E90_chdinofamilysmall, func_80800090_chdinofamilysmall,
@@ -191,7 +191,7 @@ void func_80800090_chdinofamilysmall(Actor *actor)
                 actor->position[1] += DINOFAMILYSMALL_DATA(actor)->unk1C;
             } else if (spell_time < 1.05f) {
                 if (!actor->unk74_30) {
-                    func_800C4244(0x416, 0.9f, 0x55F0, actor->position, 100.0f, 2500.0f);
+                    func_800C4244(SFX_416_HITTING_AN_ENEMY_2, 0.9f, 0x55F0, actor->position, 100.0f, 2500.0f);
                     actor->unk74_30 = 1;
                     func_800E1610(3, 100.0f, 0.6f, actor->position);
                     actor->position[1] = DINOFAMILYSMALL_DATA(actor)->unk1C;

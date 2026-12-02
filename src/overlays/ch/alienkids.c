@@ -179,12 +179,12 @@ subaddiedialog_UnkStruct2 D_808021FC_chalienkids = {FLAG_371_DIALOG_HFP_ALIEN_KI
 Vec3f D_8080220C_chalienkids = {-6.3e+03f, -1.8e+02f, -4.8e+03f};
 Vec3f D_80802218_chalienkids = {-3.35e+03f, -3.4e+02f, -1.5e+02f};
 f32 D_80802224_chalienkids[4] = {115.0f, 115.0f, 115.0f, 57.5f};
-s16 D_80802234_chalienkids[4] = {19, 1262, 2, 0};
+s16 D_80802234_chalienkids[4] = {19, SFX_4EE_DISAPPEAR, 2, 0};
 s16 D_8080223C_chalienkids[18] = {22, 4356, 34, 64, 89, 10, 15, 21, 0, 153, 43, 38, 51, 45, 50, 100, 282, 0};
-s16 D_80802260_chalienkids[6] = {19, 1521, 13, 243, 268, 0};
+s16 D_80802260_chalienkids[6] = {19, SFX_5F1_ALIEN_LEAVE, 13, 243, 268, 0};
 subaddiedialog_UnkStruct2 D_8080226C_chalienkids = {0, 0, 350, 183, 0, 12, 6, 60, 17};
-s16 D_8080227C_chalienkids[4] = {19, 1261, 2, 0};
-s16 D_80802284_chalienkids[14] = {19, 1165, 24, 13, 307, 332, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_8080227C_chalienkids[4] = {19, SFX_4ED_APPEAR, 2, 0};
+s16 D_80802284_chalienkids[14] = {19, SFX_48D_GLASS_BREAKING_7, 24, 13, 307, 332, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chalienkids_entrypoint_0(void) {
     return &D_808020DC_chalienkids;

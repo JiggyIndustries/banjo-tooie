@@ -10,7 +10,7 @@ typedef struct {
 void func_808000B8_chcolldoors(Actor* arg0);
 void func_80800000_chcolldoors(Actor* arg0);
 
-s16 D_80800270_chcolldoors[8] = {19, 1197, 22, 25000, 1, 250, 2700, 0};
+s16 D_80800270_chcolldoors[8] = {19, SFX_4AD_MOVE_LOOP, 22, 25000, 1, 250, 2700, 0};
 ActorData D_80800280_chcolldoors = {MARKER_0AC_DOOR, PROP_1A4_COLL_DOORS, ASSET_95A_MODEL_HFP_COLOSSEUM_KICKBALL_DOOR, 1, NULL, func_808000B8_chcolldoors, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{8, 3076}}, NULL, NULL, 0, 0, func_80800000_chcolldoors,
     actor_new, {{-32760, 2}}, NULL, NULL};

@@ -44,7 +44,7 @@ void func_80800470_gczoombox(ZoomBox *zoombox);
 void func_808004D0_gczoombox(ZoomBox *zoombox);
 int func_808005F0_gczoombox(u8 ch, u8 mode);
 void func_808006E0_gczoombox(ZoomBox *this, s32 count);
-u8 func_808008F4_gczoombox(ZoomBox *zoombox, s32 sound_id, s32 unk_0);
+u8 func_808008F4_gczoombox(ZoomBox *zoombox, SfxId sound_id, s32 unk_0);
 void func_80800964_gczoombox(ZoomBox *zoombox);
 void func_808009E4_gczoombox(ZoomBox *zoombox, s32 unk_0);
 void func_80800FE0_gczoombox(ZoomBox *zoombox);
@@ -338,7 +338,7 @@ void func_808006E0_gczoombox(ZoomBox *this, s32 count)
     this->mouth_index = 0;
 }
 
-u8 func_808008F4_gczoombox(ZoomBox *zoombox, s32 sound_id, s32 unk_0)
+u8 func_808008F4_gczoombox(ZoomBox *zoombox, SfxId sound_id, s32 unk_0)
 {
     u8 sfx_id;
     s16 dialog_id;

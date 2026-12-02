@@ -21,13 +21,13 @@ void bsdronefired_entrypoint_1(PlayerState* self) {
         return;
     case TRANSFORM_1_BK:
     case TRANSFORM_A_BANJO:
-        var_a1 = 0x420;
+        var_a1 = SFX_420_BANJO_OHHWAAOOO;
         break;
     case TRANSFORM_B_KAZOOIE:
-        var_a1 = 0x598;
+        var_a1 = SFX_598_KAZOOIE_SPRING_JUMP;
         break;
     case TRANSFORM_D_MUMBO:
-        var_a1 = 0x5A3;
+        var_a1 = SFX_5A3_MUMBO_TUMBLE;
         break;
     }
     func_8009DF18(self, var_a1, _badata_entrypoint_18(self) + 1.0f, 0x6D60);

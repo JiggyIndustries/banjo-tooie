@@ -7,7 +7,7 @@ s16 D_80800150_chlavaentrydoor[32] = {
     1552, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
 };
-s16 D_80800190_chlavaentrydoor[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
+s16 D_80800190_chlavaentrydoor[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_808001A4_chlavaentrydoor = {MARKER_0AC_DOOR, PROP_394_HFP_ENTRY_DOOR, ASSET_96F_MODEL_IOH_HFP_DOOR_ENTRANCE, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_398_HFP_OPEN,
     0, {{2, 3072}}, NULL, NULL, 0, 0, func_808000CC_chlavaentrydoor, actor_new,
     {{-32768, 10242}}, func_80800000_chlavaentrydoor, NULL};

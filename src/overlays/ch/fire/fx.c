@@ -75,7 +75,7 @@ ActorData D_80801200_chfirefx = {
 ActorData D_80801248_chfirefx = {MARKER_158_GENERIC, PROP_289_FIRE_FX_SOUND_LIMITER, 0, 1, NULL, func_80800F7C_chfirefx, func_80102EC0, func_8010A730, 0, 0,
     0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x88, 0, func_80800F00_chfirefx, actor_new,
     {{-32768, 11778}}, NULL, NULL};
-s16 D_80801290_chfirefx[12] = {0x13, 0x483, 0x206, 0x7,   0x16, 0x1F40,
+s16 D_80801290_chfirefx[12] = {0x13, SFX_483_FIRE_CRACKING, 0x206, 0x7,   0x16, 0x1F40,
                                0xE,  0x133, 0x170, 0x180, 0x3,  0x0};
 s32 D_808012A8_chfirefx[6] = {255, 192, 64, 0, 0, 0};
 

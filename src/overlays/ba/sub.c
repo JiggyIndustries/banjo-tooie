@@ -1,8 +1,8 @@
 #include "ba/sub.h"
 
-s16 D_80800C10_basub[10] = {19, 1043, 22, 32767, 1, 300, 5500, 17, 0, 0};
-s16 D_80800C24_basub[6] = {19, 1321, 22, 32767, 17, 0};
-s16 D_80800C30_basub[16] = {518, 19, 1320, 27, 22, 22000, 10, 256, 17, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800C10_basub[10] = {19, SFX_413_EXPLOSION_1, 22, 32767, 1, 300, 5500, 17, 0, 0};
+s16 D_80800C24_basub[6] = {19, SFX_529_SUB_SHOOT, 22, 32767, 17, 0};
+s16 D_80800C30_basub[16] = {518, 19, SFX_528_UNKNOWN, 27, 22, 22000, 10, 256, 17, 0, 0, 0, 0, 0, 0, 0};
 
 s32 basub_entrypoint_0(void) 
 {
@@ -156,7 +156,7 @@ void basub_entrypoint_5(PlayerState *self)
 {
     if (self->sub->unk1C == 0.0f) {
         self->sub->unk1C = 3.0f;
-        func_8009DB04(self, 0x52A, 1.0f, 0x7FFF);
+        func_8009DB04(self, SFX_52A_SUB_PING, 1.0f, 0x7FFF);
         _chbaddiesetup_entrypoint_1(_basub_entrypoint_4, self->unk184);
     }
 }

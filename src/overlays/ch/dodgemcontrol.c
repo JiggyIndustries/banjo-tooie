@@ -125,14 +125,14 @@ void func_8080440C_chdodgemcontrol(Actor *param_0);
 s32 func_8080207C_chdodgemcontrol(Actor *car, s32 msg, s32 msg_data);
 
 s32 D_80804D00_chdodgemcontrol[4] = {0x2, 0x3, 0x4, 0x4};
-s16 D_80804D10_chdodgemcontrol[8] = {19, 1302, 22, 500, 1, 3500, 5000, 0};
-s16 D_80804D20_chdodgemcontrol[10] = {19, 1356, 13, 243, 268, 24, 1, 3500, 5000, 0};
-s16 D_80804D34_chdodgemcontrol[10] = {19, 1355, 13, 243, 268, 24, 1, 3500, 5000, 0};
-s16 D_80804D48_chdodgemcontrol[10] = {19, 1633, 10, 184, 22, 18000, 1, 3500, 5000, 0};
-s16 D_80804D5C_chdodgemcontrol[12] = {19, 1305, 13, 243, 268, 22, 18000, 1, 3500, 5000, 0, 0};
-s16 D_80804D74_chdodgemcontrol[12] = {19, 1579, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
-s16 D_80804D8C_chdodgemcontrol[12] = {19, 1206, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
-s16 D_80804DA4_chdodgemcontrol[8] = {19, 1301, 30, 1, 3500, 5000, 0, 0};
+s16 D_80804D10_chdodgemcontrol[8] = {19, SFX_516_UNKNOWN, 22, 500, 1, 3500, 5000, 0};
+s16 D_80804D20_chdodgemcontrol[10] = {19, SFX_54C_DODGEM_POINT_LOSE, 13, 243, 268, 24, 1, 3500, 5000, 0};
+s16 D_80804D34_chdodgemcontrol[10] = {19, SFX_54B_DODGEM_POINT_GAIN, 13, 243, 268, 24, 1, 3500, 5000, 0};
+s16 D_80804D48_chdodgemcontrol[10] = {19, SFX_661_UNKNOWN, 10, 184, 22, 18000, 1, 3500, 5000, 0};
+s16 D_80804D5C_chdodgemcontrol[12] = {19, SFX_519_UNKNOWN, 13, 243, 268, 22, 18000, 1, 3500, 5000, 0, 0};
+s16 D_80804D74_chdodgemcontrol[12] = {19, SFX_62B_UNKNOWN, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
+s16 D_80804D8C_chdodgemcontrol[12] = {19, SFX_4B6_UNKNOWN, 13, 204, 230, 22, 18000, 1, 3500, 5000, 0, 0};
+s16 D_80804DA4_chdodgemcontrol[8] = {19, SFX_515_DODGEM_CAR_UNKNOWN, 30, 1, 3500, 5000, 0, 0};
 ActorData D_80804DB4_chdodgemcontrol = {MARKER_2CB_DODGEM_CONTROLLER, PROP_306_DODGEM_CONTROLLER, 0, 1, NULL, func_8080010C_chdodgemcontrol, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_808015E8_chdodgemcontrol, NULL, 0xC8, 0, func_808013D0_chdodgemcontrol,
     actor_new, {{-32768, 1538}}, func_80800938_chdodgemcontrol, NULL};
@@ -672,7 +672,7 @@ ActorAnimation D_80804E58_chdodgemcontrol[4] = {{0.0f, 0, 0}, {0.54f, ASSET_360_
 s16 D_80804E78_chdodgemcontrol[22] = {
     22, 4608, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
 };
-s16 D_80804EA4_chdodgemcontrol[8] = {19, 1276, 24, 13, 243, 268, 0, 0};
+s16 D_80804EA4_chdodgemcontrol[8] = {19, SFX_4FC_UNKNOWN, 24, 13, 243, 268, 0, 0};
 DodgemColor D_80804EB4_chdodgemcontrol = {{0, 0, 0}};
 DodgemColor D_80804EC0_chdodgemcontrol = {{0, 0, 0}};
 s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};

@@ -145,14 +145,14 @@ ActorData D_80802380_chfactorytwinklies = {MARKER_1AB_TWINKLY, PROP_445_TWINKLY_
     func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, actor_new, {{-32768,
     4097}}, func_80801D94_chfactorytwinklies, NULL};
 s32 D_808023C8_chfactorytwinklies[3][3] = {{0, 0, 0xFF}, {0, 0xFF, 0}, {0xFF, 0, 0}};
-s16 D_808023EC_chfactorytwinklies[10] = {19, 1565, 13, 358, 384, 1, 500, 2000, 0, 0};
-s16 D_80802400_chfactorytwinklies[10] = {19, 1082, 13, 243, 268, 1, 500, 2000, 0, 0};
-s16 D_80802414_chfactorytwinklies[10] = {19, 1008, 13, 307, 332, 1, 500, 2000, 0, 0};
-s16 D_80802428_chfactorytwinklies[10] = {19, 1566, 13, 243, 268, 1, 500, 2000, 0, 0};
+s16 D_808023EC_chfactorytwinklies[10] = {19, SFX_61D_TWINKLY_APPEAR, 13, 358, 384, 1, 500, 2000, 0, 0};
+s16 D_80802400_chfactorytwinklies[10] = {19, SFX_43A_BANJO_HUIII, 13, 243, 268, 1, 500, 2000, 0, 0};
+s16 D_80802414_chfactorytwinklies[10] = {19, SFX_3F0_BOING, 13, 307, 332, 1, 500, 2000, 0, 0};
+s16 D_80802428_chfactorytwinklies[10] = {19, SFX_61E_UNKNOWN, 13, 243, 268, 1, 500, 2000, 0, 0};
 s16 D_8080243C_chfactorytwinklies[22] = {
     22, 4608, 21, 0, 204, 43, 192, 256, 34, 76, 89, 38, 51, 45, 400, 600, 13, 20, 27, -800, -600, 0
 };
-s16 D_80802468_chfactorytwinklies[8] = {19, 1276, 2, 24, 13, 243, 268, 0};
+s16 D_80802468_chfactorytwinklies[8] = {19, SFX_4FC_UNKNOWN, 2, 24, 13, 243, 268, 0};
 s16 D_80802478_chfactorytwinklies[4] = {ASSET_9E0_SPRITE_BLUE_SPARKLE, ASSET_9E8_SPRITE_DARK_GREEN_SPARKLE, ASSET_9E4_SPRITE_RED_SPARKLE, 0x0};
 
 ActorData* chfactorytwinklies_entrypoint_0(void)

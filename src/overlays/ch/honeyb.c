@@ -51,7 +51,7 @@ ActorData D_80801068_chhoneyb = {MARKER_158_GENERIC, PROP_4B8_HONEY_B_HONEYCOMB,
     {{-32768, 9346}}, func_80800C78_chhoneyb, NULL};
 f32 D_808010B0_chhoneyb[4] = {450.0f, 250.0f, 200.0f, 200.0f};
 f32 D_808010C0_chhoneyb[4] = {4.5e+02f, 2.5e+02f, 2e+02f, 2e+02f};
-s16 D_808010D0_chhoneyb[16] = {19, 1179, 22, 5000, 14, 230, 281, 384, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_808010D0_chhoneyb[16] = {19, SFX_49B_HONEYCOMB_TALKING, 22, 5000, 14, 230, 281, 384, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chhoneyb_entrypoint_0(void) 
 {
@@ -199,7 +199,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
                 if (HONEYB_DATA(arg0)->unk1C > 1.0f)
                 {
                     HONEYB_DATA(arg0)->unk1C = 1.0f;
-                    gcsfx_playWithPitch(0x66C, ml_map_f((s32)HONEYB_DATA(arg0)->unk18, 1/*.0f*/, 10.0f, 0.8f, 1.5f), 0x7D00);
+                    gcsfx_playWithPitch(SFX_66C_DOUBLE_HEALTH_UPGRADE, ml_map_f((s32)HONEYB_DATA(arg0)->unk18, 1/*.0f*/, 10.0f, 0.8f, 1.5f), 0x7D00);
                 }
             }
             if (timer_reachedZero(&arg0->unk58) != 0)

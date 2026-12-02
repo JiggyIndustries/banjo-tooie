@@ -539,7 +539,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 {
                     temp_a1 = ml_map_f((f32)(activePlayer_getCurrentHealth() + 1), 1.0f, 10.0f, 0.8f, 1.5f);
                     MOLE_DATA(arg0)->unk18 = 0.2f;
-                    gcsfx_playWithPitch(0x66C, temp_a1, 0x3E80);
+                    gcsfx_playWithPitch(SFX_66C_DOUBLE_HEALTH_UPGRADE, temp_a1, 0x3E80);
                     activePlayer_incrementCurrentHealth();
                     return;
                 }

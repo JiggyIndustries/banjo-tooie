@@ -45,12 +45,12 @@ s16 D_80800F54_chtoxicroombits[38] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1280, 1792, 34, 512, 640, 5120, 7680, 21, 12, 153, 25, 0, 7, 44, 0, 0, -200, 0,
     100, -100, 31, 255, 2560, 20482, 10, -20, -50, -20, 20, 50, 20, 22, 4, 0, 0
 };
-s16 D_80800FA0_chtoxicroombits[8] = {19, 1184, 22, 28000, 1, 200, 6000, 0};
+s16 D_80800FA0_chtoxicroombits[8] = {19, SFX_4A0_METAL_BREAK, 22, 28000, 1, 200, 6000, 0};
 ActorData D_80800FB0_chtoxicroombits = {MARKER_10E_GI_QUALITY_CONTROL_TARGET, PROP_3EA_GI_QUALITY_CONTROL_TARGET, ASSET_884_MODEL_GI_QUALITY_CONTROL_TOXIC_TARGET, 1, NULL, NULL, func_80105834, func_808001D4_chtoxicroombits, 0,
     0, 0.0f, 0, 0, {{8320, 68}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2048}}, func_80800000_chtoxicroombits, NULL};
 ToxicRoomBitsEntry D_80800FF8_chtoxicroombits[6] = {{4, 0x4B}, {3, 0x44}, {2, 0x3D}, {2, 0x36}, {1, 0x2F}, {1, 0x28}};
-s16 D_80801004_chtoxicroombits[6] = {19, 1319, 1, 1000, 4000, 0};
+s16 D_80801004_chtoxicroombits[6] = {19, SFX_527_UNKNOWN, 1, 1000, 4000, 0};
 extern Vec3f D_8080101C_chtoxicroombits;
 
 s32 func_80800000_chtoxicroombits(Actor* this, s32 msg, s32 arg2)

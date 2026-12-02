@@ -117,8 +117,8 @@ typedef union {
 } JiggyGameDialogEvent;
 extern OSContPad *joy_getInputsPrimary(void);
 extern f32 controller_clampAndNormaliseJoyAxis(s32, s32, s32);
-extern void func_800C3F14(s32, f32);
-extern void sfxsource_playHighPriority(s32);
+extern void func_800C3F14(SfxId, f32);
+extern void sfxsource_playHighPriority(SfxId);
 extern void depthbuffer_clearRegion(Gfx **, s32, s32, s32, s32);
 extern void func_800EDE54(void *, void *, void *, f32);
 void func_80803668_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx);
@@ -200,7 +200,7 @@ ActorData D_80803E50_chjiggygamenew = {MARKER_158_GENERIC, PROP_1E2_JIGGYWIGGY_C
     func_8010A730, 0, 0, 0.0f, 0, 0, {{64, 1092}}, func_80803564_chjiggygamenew,
     NULL, 0x44, 0, func_80802E80_chjiggygamenew, actor_new, {{-32768, 2}}, NULL,
     NULL};
-s16 D_80803E98_chjiggygamenew[6] = {19, 1096, 22, 24000, 27, 0};
+s16 D_80803E98_chjiggygamenew[6] = {19, SFX_448_LOCKUP_CLOSING, 22, 24000, 27, 0};
 f32 D_80803EA4_chjiggygamenew[3] = {-1e+01f, 15.0f, -35.0f};
 f32 D_80803EB0_chjiggygamenew[3] = {-1e+01f, 5.0f, -5e+01f};
 ActorData D_80803EBC_chjiggygamenew = {MARKER_158_GENERIC, PROP_1DE_JIGGYWIGGY_CHALLENGE_PIECE_HIGHLIGHT, ASSET_864_MODEL_JIGGYWIGGY_CHALLENGE_PIECE_HIGHLIGHT, 1, NULL, func_8080377C_chjiggygamenew, func_80102EC0, func_8010A730,
@@ -1436,12 +1436,12 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
         if ((s32) actor->unk70_10 >= 2 && (s32) actor->unk70_10 < 5 &&
             _sujiggy_entrypoint_21()) {
             if ((pad->button & 2) && !(cursor->previousButtons & 2)) {
-                func_800C3F14(0x487, 0.9f);
+                func_800C3F14(SFX_487_CAMERA_ZOOM_CLOSEST, 0.9f);
                 func_80102424(actor, 3);
                 func_80800368_chjiggygamenew(actor->unk3C);
             }
             if ((pad->button & 1) && !(cursor->previousButtons & 1)) {
-                func_800C3F14(0x487, 1.0f);
+                func_800C3F14(SFX_487_CAMERA_ZOOM_CLOSEST, 1.0f);
                 func_80102424(actor, 4);
                 func_80800424_chjiggygamenew(actor->unk3C);
             }
@@ -1459,7 +1459,7 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
                         if (result == 1) {
                             func_800FC660(0x2F);
                         } else {
-                            sfxsource_playHighPriority(0x47F);
+                            sfxsource_playHighPriority(SFX_47F_TINKER_ATTENTION);
                         }
                         func_80102424(actor, 2);
                         func_80800030_chjiggygamenew(actor->unk3C, cursor->hovered - 1);

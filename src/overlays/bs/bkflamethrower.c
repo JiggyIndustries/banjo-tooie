@@ -95,7 +95,7 @@ void bsbkflamethrower_entrypoint_3(PlayerState* self)
     switch (self->unk15C.word) {
         case 1:
             if (baanim_isAt(self, 0.22f) != 0) {
-                func_8009DF18(self, 0x459F, 1.0f, 0x6590);
+                func_8009DF18(self, 0x4000 + SFX_59F_KAZOOIE_ATTACK_1, 1.0f, 0x6590);
             }
             if (baanim_isAt(self, 0.4f) != 0) {
                 func_80800094_bsbkflamethrower(self, 2);

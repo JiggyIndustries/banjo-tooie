@@ -47,7 +47,7 @@ s16 D_808008E0_cheggsplode[80] = {
     0, 0, 90, 10, 100, 40, 0, 100, 40, 0, 282, 33, 0, 0, 180, 10, 0, 40, -100, 0, 40, -100, 282, 33,
     0, 0, 270, 10, 0, 40, 100, 0, 40, 100, 282, 0
 };
-s16 D_80800980_cheggsplode[10] = {19, 1043, 24, 13, 243, 268, 1, 1000, 5000, 0};
+s16 D_80800980_cheggsplode[10] = {19, SFX_413_EXPLOSION_1, 24, 13, 243, 268, 1, 1000, 5000, 0};
 ActorData D_80800994_cheggsplode = {MARKER_16A_EGGSPLODE, PROP_2B2_EGGSPLODE, 0, 1, NULL, cheggsplode_update, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x14, 0, func_8080041C_cheggsplode, actor_new,
     {{-32768, 1538}}, func_808002A8_cheggsplode, NULL};

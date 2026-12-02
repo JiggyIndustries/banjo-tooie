@@ -128,7 +128,7 @@ void func_8080025C_bsbanswim(PlayerState* self) {
         break;
     }
     if (anctrl_isAt(sp20, 0.6f) != 0) {
-        func_8009DE38(self, 0x3FD, 1.0f);
+        func_8009DE38(self, SFX_3FD_BLOOP, 1.0f);
     }
     if (player_inWater(self) == 0) {
         nextState = BS_STATE_1_IDLE;
@@ -206,10 +206,10 @@ void func_808004F4_bsbanswim(PlayerState* self) {
         _baswim_entrypoint_10(self, 250.0f);
     }
     if (anctrl_isAt(sp20, 0.17f) != 0) {
-        func_8009DF18(self, 0x3FD, 1.9f, 0x2710);
+        func_8009DF18(self, SFX_3FD_BLOOP, 1.9f, 0x2710);
     }
     if (anctrl_isAt(sp20, 0.67f) != 0) {
-        func_8009DF18(self, 0x3FD, 1.7f, 0x2710);
+        func_8009DF18(self, SFX_3FD_BLOOP, 1.7f, 0x2710);
     }
     switch (_baswim_entrypoint_3(self)) {
     case 1:
@@ -269,10 +269,10 @@ void func_808006CC_bsbanswim(PlayerState* self) {
         _baswim_entrypoint_10(self, 300.0f);
     }
     if (anctrl_isAt(sp20, 0.17f) != 0) {
-        func_8009DF18(self, 0x3FD, 1.9f, 0x2710);
+        func_8009DF18(self, SFX_3FD_BLOOP, 1.9f, 0x2710);
     }
     if (anctrl_isAt(sp20, 0.67f) != 0) {
-        func_8009DF18(self, 0x3FD, 1.7f, 0x2710);
+        func_8009DF18(self, SFX_3FD_BLOOP, 1.7f, 0x2710);
     }
     temp_v0 = _baswim_entrypoint_3(self);
     switch (temp_v0) {                              /* irregular */
@@ -335,11 +335,11 @@ void func_808008A4_bsbanswim(PlayerState* self)
     }
     if (anctrl_isAt(sp20, 0.17f) != 0)
     {
-        func_8009DF18(self, 0x3FD, 1.9f, 0x2710);
+        func_8009DF18(self, SFX_3FD_BLOOP, 1.9f, 0x2710);
     }
     if (anctrl_isAt(sp20, 0.67f) != 0)
     {
-        func_8009DF18(self, 0x3FD, 1.7f, 0x2710);
+        func_8009DF18(self, SFX_3FD_BLOOP, 1.7f, 0x2710);
     }
     switch (_baswim_entrypoint_3(self))
     {

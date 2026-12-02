@@ -53,15 +53,15 @@ ActorData D_80800F58_chfriesstand = {MARKER_0AC_DOOR, PROP_331_JOES_FRIES_TOP, A
 ActorData D_80800FA0_chfriesstand = {MARKER_343_SWITCH, PROP_332_JOES_FRIES_SWITCH, ASSET_93D_MODEL_WW_FRIES_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800CF0_chfriesstand,
     actor_new, {{-32768, 11282}}, func_80800D1C_chfriesstand, NULL};
-s16 D_80800FE8_chfriesstand[4] = {19, 1023, 0, 0};
+s16 D_80800FE8_chfriesstand[4] = {19, SFX_3FF_CLAW_SWIPE, 0, 0};
 f32 D_80800FF0_chfriesstand[4] = {235.0f, 1.5e+02f, 1e+02f, 1e+02f};
-s16 D_80801000_chfriesstand[6] = {19, 1049, 13, 422, 448, 0};
+s16 D_80801000_chfriesstand[6] = {19, SFX_419_BANJO_LANDING_09, 13, 422, 448, 0};
 f32 D_8080100C_chfriesstand[4] = {0.23f, 0.31f, 0.35f, -1.0f};
-s16 D_8080101C_chfriesstand[8] = {19, 1097, 13, 358, 384, 22, 10000, 0};
-s16 D_8080102C_chfriesstand[6] = {19, 1280, 13, 320, 345, 0};
-s16 D_80801038_chfriesstand[6] = {19, 1282, 13, 294, 320, 0};
-s16 D_80801044_chfriesstand[6] = {19, 1283, 13, 294, 320, 0};
-s16 D_80801050_chfriesstand[6] = {19, 1281, 13, 294, 320, 0};
+s16 D_8080101C_chfriesstand[8] = {19, SFX_449_BANJO_HEADSCRATCH, 13, 358, 384, 22, 10000, 0};
+s16 D_8080102C_chfriesstand[6] = {19, SFX_500_BIG_AL_SERVE_1, 13, 320, 345, 0};
+s16 D_80801038_chfriesstand[6] = {19, SFX_502_BIG_AL_SERVE_3, 13, 294, 320, 0};
+s16 D_80801044_chfriesstand[6] = {19, SFX_503_BIG_AL_SERVE_4, 13, 294, 320, 0};
+s16 D_80801050_chfriesstand[6] = {19, SFX_501_BIG_AL_SERVE_2, 13, 294, 320, 0};
 f32 D_8080105C_chfriesstand[4] = {0.81f, 0.84f, 0.865f, -1.0f};
 s16 D_8080106C_chfriesstand[14] = {29, ASSET_95C_SPRITE_PARTICLE_UNKNOWN, 34, 2, 5, 7, 12, 21, 0, 153, 43, 128, 204, 0};
 subaddiedialog_UnkStruct2 D_80801088_chfriesstand = {FLAG_09E_DIALOG_WW_SALTY_JOE, 0, 300, 81, 0, 6, 7, 50, 3};

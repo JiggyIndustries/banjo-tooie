@@ -374,13 +374,13 @@ void func_80800AA8_bsstatue(PlayerState* self)
     next_state = BS_STATE_0_INVALID;
     bsstatue_entrypoint_0(self);
     if (baanim_isAt(self, 0.05f)) {
-        func_8009DBB0(self, 0x4A1, 0.88f, 0.92f, 7000);
+        func_8009DBB0(self, SFX_4A1_GRIMLET_SQUEAK, 0.88f, 0.92f, 7000);
     }
     if (baanim_isAt(self, 0.4f)) {
-        func_8009DBB0(self, 0x632, 0.6f, 0.65f, 12000);
+        func_8009DBB0(self, SFX_632_UNKNOWN, 0.6f, 0.65f, 12000);
     }
     if (baanim_isAt(self, 0.85f)) {
-        func_8009DBB0(self, 0x4A1, 0.94f, 0.98f, 6000);
+        func_8009DBB0(self, SFX_4A1_GRIMLET_SQUEAK, 0.94f, 0.98f, 6000);
     }
     if (baanim_isAt(self, 0.5f)) {
         baflag_clear(self, 0x2B);
@@ -629,7 +629,7 @@ void func_808012E8_bsstatue(PlayerState* self)
     if (baanim_isAt(self, 0.4917f) || baanim_isAt(self, 0.9917f)) {
         if ((self->unk160.word == 0) && (rand_f() < 0.55f)) {
             self->unk160.word = 1;
-            func_8009DB04(self, 0x4A1, rand_fBounded(0.88f, 0.96f), 5000);
+            func_8009DB04(self, SFX_4A1_GRIMLET_SQUEAK, rand_fBounded(0.88f, 0.96f), 5000);
         } else {
             self->unk160.word = 0;
         }
@@ -662,12 +662,12 @@ BsScript bsstatue_entrypoint_9(s32 idx)
 void func_8080147C_bsstatue(PlayerState* self)
 {
     if (baanim_isAt(self, 0.16f)) {
-        func_8009DB04(self, 0x632, 0.8f, 12000);
+        func_8009DB04(self, SFX_632_UNKNOWN, 0.8f, 12000);
     }
     if (baanim_isAt(self, 0.39f)) {
-        func_8009DB04(self, 0x632, 0.7f, 16000);
+        func_8009DB04(self, SFX_632_UNKNOWN, 0.7f, 16000);
     }
     if (baanim_isAt(self, 0.74f)) {
-        func_8009DB04(self, 0x632, 0.6f, 20000);
+        func_8009DB04(self, SFX_632_UNKNOWN, 0.6f, 20000);
     }
 }

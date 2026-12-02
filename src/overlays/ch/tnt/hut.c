@@ -36,7 +36,7 @@ void func_80800014_chtnthut(Actor* arg0)
         arg0->unk58 += time_getDelta();
         if (arg0->unk58 > 0.5f)
         {
-            func_800C4104(0x43F, 0.9f, 0x6D60, arg0->position, 1250.0f, 2500.0f);
+            func_800C4104(SFX_43F_HEAVY_STUFF_FALLING, 0.9f, 0x6D60, arg0->position, 1250.0f, 2500.0f);
             actor_mark_delete(arg0);
         }
     }

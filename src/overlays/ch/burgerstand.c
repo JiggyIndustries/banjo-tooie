@@ -45,14 +45,14 @@ ActorData D_80800CB8_chburgerstand = {MARKER_0AC_DOOR, PROP_32F_ALS_BURGERS_TOP,
 ActorData D_80800D00_chburgerstand = {MARKER_343_SWITCH, PROP_330_ALS_BURGERS_SWITCH, ASSET_760_MODEL_ALS_BURGERS_SWITCH, 1, D_8011A270, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800A8C_chburgerstand,
     actor_new, {{-32768, 11282}}, func_80800AB8_chburgerstand, NULL};
-s16 D_80800D48_chburgerstand[4] = {19, 1023, 0, 0};
+s16 D_80800D48_chburgerstand[4] = {19, SFX_3FF_CLAW_SWIPE, 0, 0};
 f32 D_80800D50_chburgerstand[4] = {235.0f, 1.7e+02f, 1e+02f, 1.1e+02f};
-s16 D_80800D60_chburgerstand[6] = {19, 1072, 13, 153, 179, 0};
-s16 D_80800D6C_chburgerstand[8] = {19, 1097, 13, 179, 204, 22, 12000, 0};
-s16 D_80800D7C_chburgerstand[6] = {19, 1280, 13, 243, 268, 0};
-s16 D_80800D88_chburgerstand[6] = {19, 1282, 13, 192, 217, 0};
-s16 D_80800D94_chburgerstand[6] = {19, 1283, 13, 217, 243, 0};
-s16 D_80800DA0_chburgerstand[6] = {19, 1281, 13, 243, 268, 0};
+s16 D_80800D60_chburgerstand[6] = {19, SFX_430_UNKNOWN, 13, 153, 179, 0};
+s16 D_80800D6C_chburgerstand[8] = {19, SFX_449_BANJO_HEADSCRATCH, 13, 179, 204, 22, 12000, 0};
+s16 D_80800D7C_chburgerstand[6] = {19, SFX_500_BIG_AL_SERVE_1, 13, 243, 268, 0};
+s16 D_80800D88_chburgerstand[6] = {19, SFX_502_BIG_AL_SERVE_3, 13, 192, 217, 0};
+s16 D_80800D94_chburgerstand[6] = {19, SFX_503_BIG_AL_SERVE_4, 13, 217, 243, 0};
+s16 D_80800DA0_chburgerstand[6] = {19, SFX_501_BIG_AL_SERVE_2, 13, 243, 268, 0};
 f32 D_80800DAC_chburgerstand[3] = {0.62f, 0.65f, -1.0f};
 f32 D_80800DB8_chburgerstand[5] = {0.52f, 0.55f, 0.72f, 0.75f, -1.0f};
 f32 D_80800DCC_chburgerstand[4] = {0.2f, 0.242f, 0.3f, -1.0f};

@@ -150,11 +150,11 @@ f32 D_80802AA0_chboilerboss[4] = {380.0f, 600.0f, 200.0f, 180.0f};
 s16 D_80802AB0_chboilerboss[14] = {29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 34, 46, 64, 38, 43, 45, 400, 600, 12, 75, 0};
 s16 D_80802ACC_chboilerboss[30] = {29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204,
                                    25, 0, 7, 44, 0, 100, 0, 0, 200, 0, 0, 0};
-s16 D_80802B08_chboilerboss[6] = {19, 1272, 24, 2, 0, 0};
-s16 D_80802B14_chboilerboss[6] = {19, 1205, 24, 2, 0, 0};
-s16 D_80802B20_chboilerboss[10] = {19, 1047, 22, 14000, 13, 192, 217, 2, 0, 0};
-s16 D_80802B34_chboilerboss[6] = {19, 1269, 24, 2, 0, 0};
-s16 D_80802B40_chboilerboss[6] = {19, 1270, 24, 2, 0, 0};
+s16 D_80802B08_chboilerboss[6] = {19, SFX_4F8_UNKNOWN, 24, 2, 0, 0};
+s16 D_80802B14_chboilerboss[6] = {19, SFX_4B5_MOTOR_RUCKUS, 24, 2, 0, 0};
+s16 D_80802B20_chboilerboss[10] = {19, SFX_417_HITTING_AN_ENEMY_3, 22, 14000, 13, 192, 217, 2, 0, 0};
+s16 D_80802B34_chboilerboss[6] = {19, SFX_4F5_OLD_KING_COAL_OW_1, 24, 2, 0, 0};
+s16 D_80802B40_chboilerboss[6] = {19, SFX_4F6_OLD_KING_COAL_OW_2, 24, 2, 0, 0};
 f32 D_80802B4C_chboilerboss[3] = {300.0f, 400.0f, 500.0f};
 f32 D_80802B58_chboilerboss = 6e+02f;
 BoilerPair D_80802B5C_chboilerboss[4] = {14.0f, 16.0f, 12.0f, 14.0f, 1e+01f, 12.0f, 8.0f, 1e+01f};
@@ -191,9 +191,9 @@ ActorData D_80802C9C_chboilerboss = {MARKER_02C_OLD_KING_COAL_RIGHT_ARM, PROP_22
 ActorData D_80802CE4_chboilerboss = {MARKER_02D_OLD_KING_COAL_HEAD, PROP_225_OLD_KING_COAL_HEAD, ASSET_64F_MODEL_OLD_KING_COAL_HEAD, 16, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
     actor_new, {{-32768, 2}}, NULL, NULL};
-s16 D_80802D2C_chboilerboss[6] = {19, 1271, 24, 2, 0, 0};
+s16 D_80802D2C_chboilerboss[6] = {19, SFX_4F7_UNKNOWN, 24, 2, 0, 0};
 s16 D_80802D38_chboilerboss[20] = {29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 34, 46, 64, 38, 43, 45, 400, 600, 10, -150, 20, -150, 150, 20, 150, 0, 0};
-s16 D_80802D60_chboilerboss[4] = {19, 1193, 2, 0};
+s16 D_80802D60_chboilerboss[4] = {19, SFX_4A9_UNKNOWN, 2, 0};
 s16 D_80802D68_chboilerboss[16] = {44, 0, 50, 0, 0, 100, 0, 10, -150, 0, -150, 150, 0, 150, 282, 0};
 s16 D_80802D88_chboilerboss[14] = {4112, 29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 34, 46, 64, 25, 38, 45, 400, 600, 0, 0};
 s16 D_80802DA4_chboilerboss[6] = {11, 45, 55, 10, 0, 0};
@@ -211,17 +211,17 @@ s16 D_80802E6C_chboilerboss[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 204, 25, 0, 7,
     45, 100, 200, 14, 10, 20, 0
 };
-s16 D_80802EA4_chboilerboss[6] = {19, 1273, 24, 2, 0, 0};
-s16 D_80802EB0_chboilerboss[10] = {19, 1046, 22, 15000, 13, 243, 268, 2, 0, 0};
+s16 D_80802EA4_chboilerboss[6] = {19, SFX_4F9_UNKNOWN, 24, 2, 0, 0};
+s16 D_80802EB0_chboilerboss[10] = {19, SFX_416_HITTING_AN_ENEMY_2, 22, 15000, 13, 243, 268, 2, 0, 0};
 f32 D_80802EC4_chboilerboss[3] = {0.35f, 0.7f, -1.0f};
 f32 D_80802ED0_chboilerboss[5] = {0.3f, 0.5f, 0.67f, 0.75f, -1.0f};
-s16 D_80802EE4_chboilerboss[10] = {19, 1244, 22, 15000, 21, 0, 768, 51, 20, 0};
+s16 D_80802EE4_chboilerboss[10] = {19, SFX_4DC_SIZZLING_NOISE, 22, 15000, 21, 0, 768, 51, 20, 0};
 s16 D_80802EF8_chboilerboss[52] = {
     2064, 29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 45, 160,
     200, 32, -16192, -16256, 10, -200, 75, -200, 200, 150, 200, 2074, 4112, 29, ASSET_792_MODEL_OLD_KING_COAL_UNKNOWN, 20, 45, 900,
     1100, 34, 76, 102, 51, 64, 30, 20, 20, 13, 75, 4122, 0
 };
-s16 D_80802F60_chboilerboss[8] = {19, 1043, 24, 2, 0, 0, 0, 0};
+s16 D_80802F60_chboilerboss[8] = {19, SFX_413_EXPLOSION_1, 24, 2, 0, 0, 0, 0};
 
 ActorData* chboilerboss_entrypoint_0(void)
 {

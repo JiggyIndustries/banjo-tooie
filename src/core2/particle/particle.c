@@ -224,7 +224,7 @@ void func_800BA4B0(Emitter* arg0, s32 arg1) {
     arg0->unk80[3] = arg1;
 }
 
-void func_800BA4B8(Emitter* arg0, s32 arg1, s32 arg2) {
+void func_800BA4B8(Emitter* arg0, SfxId arg1, s32 arg2) {
     arg0->unkAA = arg1;
     arg0->unkBC = arg2;
 }

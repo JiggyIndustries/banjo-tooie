@@ -21,9 +21,9 @@ void func_808011C8_chsilo(Actor* arg0, GraphicsBuffers* arg1);
 void func_808009E8_chsilo(Actor* arg0);
 s32 func_80801080_chsilo(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_808012C0_chsilo[8] = {19, 1308, 10, 204, 22, 28000, 0, 0};
-s16 D_808012D0_chsilo[8] = {19, 1465, 14, 243, 268, 25, 0, 0};
-s16 D_808012E0_chsilo[6] = {19, 1223, 22, 20000, 0, 0};
+s16 D_808012C0_chsilo[8] = {19, SFX_51C_UNKNOWN, 10, 204, 22, 28000, 0, 0};
+s16 D_808012D0_chsilo[8] = {19, SFX_5B9_MACHINE_MOVE_LOOP, 14, 243, 268, 25, 0, 0};
+s16 D_808012E0_chsilo[6] = {19, SFX_4C7_HEAVYDOOR_SLAM, 22, 20000, 0, 0};
 SiloEntry D_808012EC_chsilo[7] = {
     {ROM_HIDDEN(0x61A0CC0, MAP_142_JV_JINJO_VILLAGE), 4, 174},
     {ROM_HIDDEN(0x5400B74, MAP_14F_IOH_WOODED_HOLLOW), 6, 151},

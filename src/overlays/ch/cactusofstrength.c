@@ -43,13 +43,13 @@ s16 D_80800DD8_chcactusofstrength[24] = {
     29, ASSET_9E6_SPRITE_BROWN_SPARKLE, 43, 89, 115, 34, 76, 102, 25, 38, 21, 0, 128, 39, -100, -100, 100, 100, 45, 225, 300,
     282, 0, 0
 };
-s16 D_80800E08_chcactusofstrength[8] = {19, 1197, 1, 200, 2500, 3, 0, 0};
-s16 D_80800E18_chcactusofstrength[6] = {19, 1306, 22, 28000, 0, 0};
+s16 D_80800E08_chcactusofstrength[8] = {19, SFX_4AD_MOVE_LOOP, 1, 200, 2500, 3, 0, 0};
+s16 D_80800E18_chcactusofstrength[6] = {19, SFX_51A_CACTUS_OF_STRENGTH_WOBBLE, 22, 28000, 0, 0};
 s16 D_80800E24_chcactusofstrength[32] = {
     1041, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 150, 250, 32,
     -29067, 5824, 10, -100, 25, -100, 100, 75, 100, 0, 0
 };
-s16 D_80800E64_chcactusofstrength[6] = {19, 1043, 10, 230, 0, 0};
+s16 D_80800E64_chcactusofstrength[6] = {19, SFX_413_EXPLOSION_1, 10, 230, 0, 0};
 
 ActorData* chcactusofstrength_entrypoint_0(void)
 {
@@ -282,7 +282,7 @@ void func_80800718_chcactusofstrength(Actor* arg0)
 void func_80800780_chcactusofstrength(Actor* arg0)
 {
     func_800B4470(arg0->position, NULL, NULL, 1, 0.5f, 0.0f, 0x7D, 0xFA, 0);
-    func_800C4104(0x417, 1.0f, 0x7D00, arg0->position, 1250.0f, 2500.0f);
+    func_800C4104(SFX_417_HITTING_AN_ENEMY_3, 1.0f, 0x7D00, arg0->position, 1250.0f, 2500.0f);
     func_80101FDC(arg0, 1);
     arg0->unk50s = 0;
     _subaddieDll_entrypoint_4(arg0, 1);

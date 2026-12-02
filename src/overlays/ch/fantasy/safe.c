@@ -43,15 +43,15 @@ subaddiedialog_UnkStruct1 D_808009AC_chfantasysafe[5] = {
     {0x400, ASSET_1458_DIALOG_SUPERSTASH_MEET_AS_KAZOOIE, 1, 0},
     {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
-s16 D_808009D4_chfantasysafe[4] = {19, 1223, 0, 0};
+s16 D_808009D4_chfantasysafe[4] = {19, SFX_4C7_HEAVYDOOR_SLAM, 0, 0};
 subaddiedialog_UnkStruct2 D_808009DC_chfantasysafe = {FLAG_388_DIALOG_CCL_SUPERSTASH, 0, 1000, 105, 0, 15, 0, 0, 1};
-s16 D_808009EC_chfantasysafe[4] = {19, 1313, 0, 0};
-s16 D_808009F4_chfantasysafe[4] = {19, 1287, 0, 0};
-s16 D_808009FC_chfantasysafe[6] = {19, 1185, 10, 153, 0, 0};
+s16 D_808009EC_chfantasysafe[4] = {19, SFX_521_PAWNOS_REGISTER_SELL, 0, 0};
+s16 D_808009F4_chfantasysafe[4] = {19, SFX_507_UNKNOWN, 0, 0};
+s16 D_808009FC_chfantasysafe[6] = {19, SFX_4A1_GRIMLET_SQUEAK, 10, 153, 0, 0};
 SafeKeyframe D_80800A08_chfantasysafe[12] = {{0.0f, 0.0f, 0}, {2.0f, 1.0f, 1}, {2.5f, 0.0f, 0}, {3.0f, 0.25f, 2}, {3.5f, 0.0f,
     0}, {4.0f, 0.5f, 4}, {4.5f, 0.0f, 0}, {5.0f, 0.75f, 8}, {5.5f, 0.0f, 0}, {6.25f,
     1.0f, 0}, {7.0f, 0.0f, 0xF}, {1e+02f, 0.0f, 0xF}};
-s16 D_80800A98_chfantasysafe[4] = {19, 1287, 0, 0};
+s16 D_80800A98_chfantasysafe[4] = {19, SFX_507_UNKNOWN, 0, 0};
 ActorData D_80800AA0_chfantasysafe = {MARKER_0AC_DOOR, PROP_417_SUPERSTASH, ASSET_8DA_MODEL_SUPERSTASH, 1, D_80800960_chfantasysafe, chfantasysafe_update, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0, 0, 0, func_80800000_chfantasysafe,
     actor_new, {{-32768, 9218}}, chfantasysafe_eventHandler, NULL};
@@ -148,10 +148,10 @@ void chfantasysafe_update(Actor* arg0)
             if (D_80800A08_chfantasysafe[SAFE_DATA(arg0)->unk10 + 1].unk0 < arg0->unk58) {
                 SAFE_DATA(arg0)->unk10++;
                 if (D_80800A08_chfantasysafe[SAFE_DATA(arg0)->unk10].unk4 == 0.0f) {
-                    func_800C3F48(0x66538CA0);
-                    func_800C3F48(0x4CB38CA1);
+                    func_800C3F48(0x66538800 + SFX_4A0_METAL_BREAK);
+                    func_800C3F48(0x4CB38800 + SFX_4A1_GRIMLET_SQUEAK);
                 } else {
-                    func_800C3F48(0x66538CA1);
+                    func_800C3F48(0x66538800 + SFX_4A1_GRIMLET_SQUEAK);
                 }
                 arg0->unk79_4 = D_80800A08_chfantasysafe[SAFE_DATA(arg0)->unk10].unk8;
             }

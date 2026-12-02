@@ -63,8 +63,8 @@ ActorData D_80800A9C_ch2dbaddy = {
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_ch2dbaddy, actor_new, {{-31694, 21533}},
     func_808002A8_ch2dbaddy, D_80800970_ch2dbaddy
 };
-s16 D_80800AE4_ch2dbaddy[8] = {19, 1312, 13, 243, 268, 24, 0, 0};
-s16 D_80800AF4_ch2dbaddy[6] = {19, 1516, 13, 243, 268, 0};
+s16 D_80800AE4_ch2dbaddy[8] = {19, SFX_520_UNKNOWN, 13, 243, 268, 24, 0, 0};
+s16 D_80800AF4_ch2dbaddy[6] = {19, SFX_5EC_UNKNOWN, 13, 243, 268, 0};
 s16 D_80800B00_ch2dbaddy[8] = {ASSET_818_MODEL_2D_BADDY_1, ASSET_819_MODEL_2D_BADDY_2, ASSET_81A_MODEL_2D_BADDY_3, 0, 0, 0, 0, 0};
 
 ActorData* ch2dbaddy_entrypoint_0(void)

@@ -138,7 +138,7 @@ void sukickball_entrypoint_2(Actor *actor, f32 unk_1, f32 unk_2)
         anctrl_start(func_80104248(actor));
     }
     if (data->unk4 <= 0.0f && (func_80101E14(actor, 0.5f) || func_80101E14(actor, 0.0f))) {
-        sfx_playFadeShorthand(0xE627D4AE, actor->position, 0x3E800640);
+        sfx_playFadeShorthand(0xE627D000 + SFX_4AE_STEP, actor->position, 0x3E800640);
         data->unk4 = 1.0f;
     }
 }
@@ -333,13 +333,13 @@ void sukickball_entrypoint_9(Actor *actor, s32 team, s32 event)
         switch (goal_sound) {
             case 1:
                 if (data->sound_timer[0] <= 0.0f) {
-                    sfx_playFadeShorthand(0x7FFF453A, actor->position, 0x3E800640);
+                    sfx_playFadeShorthand(0x7FFF4000 + SFX_53A_CROWD_BOO, actor->position, 0x3E800640);
                     data->sound_timer[0] = 1.0f;
                 }
                 break;
             case 2:
                 if (data->sound_timer[1] <= 0.0f) {
-                    sfx_playFadeShorthand(0x7FFF453B, actor->position, 0x3E800640);
+                    sfx_playFadeShorthand(0x7FFF4000 + SFX_53B_CROWD_CHEER, actor->position, 0x3E800640);
                     data->sound_timer[1] = 1.0f;
                 }
         }

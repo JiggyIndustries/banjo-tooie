@@ -33,8 +33,8 @@ ActorData D_80800810_chhellterskelter = {MARKER_343_SWITCH, PROP_33B_HELLTER_SKE
 ActorData D_80800858_chhellterskelter = {MARKER_2A1_HELLTER_SKELTER_HOTHEAD, PROP_33A_HELLTER_SKELTER_HOTHEAD, ASSET_6B8_MODEL_HOTHEAD, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
     actor_draw, 0, 0, 0.0f, 0, 0, {{2, 4384}}, NULL, func_80108ED0, 0, 0, func_808002E8_chhellterskelter,
     actor_new, {{-32768, 1024}}, NULL, NULL};
-s16 D_808008A0_chhellterskelter[6] = {19, 1596, 13, 243, 268, 0};
-s16 D_808008AC_chhellterskelter[10] = {19, 1040, 13, 192, 217, 24, 1, 300, 1200, 0};
+s16 D_808008A0_chhellterskelter[6] = {19, SFX_63C_HOTHEAD_IDLE, 13, 243, 268, 0};
+s16 D_808008AC_chhellterskelter[10] = {19, SFX_410_BIGBUTT_SLIDE, 13, 192, 217, 24, 1, 300, 1200, 0};
 s16 D_808008C0_chhellterskelter[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 27, 150, 250, 32, -16192, -16257, 22, 8, 34, 153, 179, 217, 230, 21, 0, 128, 30, 5,
     10, 43, 192, 307, 0, 0
@@ -42,12 +42,12 @@ s16 D_808008C0_chhellterskelter[26] = {
 s16 D_808008F4_chhellterskelter[24] = {
     29, ASSET_9D3_SPRITE_PARTICLE_UNKNOWN, 20, 22, 0, 7, 1, 22, 4096, 45, 400, 600, 34, 25, 51, 12, 25, 11, 10, 40, 10, -10, 0, 0
 };
-s16 D_80800924_chhellterskelter[10] = {19, 1551, 13, 243, 268, 1, 500, 2000, 0, 0};
+s16 D_80800924_chhellterskelter[10] = {19, SFX_60F_BANJO_LANDING_05, 13, 243, 268, 1, 500, 2000, 0, 0};
 s16 D_80800938_chhellterskelter[30] = {
     2064, 29, ASSET_9DD_SPRITE_SMOKE_1, 45, 600, 800, 11, 20, 50, 10, 0, 31, -16192, -16384, 34, 153, 256, 512, 640, 21,
     0, 153, 42, 0, 10, 204, 256, 15, 0, 0
 };
-s16 D_80800974_chhellterskelter[14] = {19, 1244, 13, 204, 230, 21, 128, 102, 51, 1, 500, 2000, 0, 0};
+s16 D_80800974_chhellterskelter[14] = {19, SFX_4DC_SIZZLING_NOISE, 13, 204, 230, 21, 128, 102, 51, 1, 500, 2000, 0, 0};
 
 ActorData* chhellterskelter_entrypoint_0(void)
 {

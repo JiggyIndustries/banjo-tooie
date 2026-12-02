@@ -115,12 +115,12 @@ void bsbbuster_update(PlayerState *self) {
 
         case 3:
             if ((self->unk15C.bytes[0] == 0) && (baphysics_get_vertical_velocity(self) < 0.0f)) {
-                    func_8009DF94(self, 0x442F, 1.2f, 0x7530);
+                    func_8009DF94(self, 0x4000 + SFX_42F_KAZOOIE_HUGHH, 1.2f, 0x7530);
                     self->unk15C.bytes[0]++;
             }
 
             if ((self->unk160.bytes[2] == 0 ) && func_8008DF8C(self, 0x8C)) {
-                func_8009DE38(self, 0x40D, 1.0f);
+                func_8009DE38(self, SFX_40D_BEAK_BUSTER_GROUND, 1.0f);
                 self->unk160.bytes[2]++;
             }
 

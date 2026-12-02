@@ -311,7 +311,7 @@ void baduo_entrypoint_18(PlayerState* self, f32* arg1)
     yaw_applyIdeal(temp_v0_2);
     func_80800C78_baduo(temp_v0_2, 0xD);
     func_80800CA8_baduo(self, temp_v0_2);
-    func_8009DB04(self, 0x5A2, 0.9f, 0x6D60);
+    func_8009DB04(self, SFX_5A2_MUMBO_APPEAR, 0.9f, 0x6D60);
 }
 
 void baduo_entrypoint_19(PlayerState* self)
@@ -327,7 +327,7 @@ void baduo_entrypoint_19(PlayerState* self)
     func_80800CA8_baduo(character_getPlayerState(sp24), self);
     func_800F759C(sp24);
     func_80800C78_baduo(self, 1);
-    func_8009DB04(self, 0x5A4, 0.9f, 0x6D60);
+    func_8009DB04(self, SFX_5A4_MUMBO_DISAPPEAR, 0.9f, 0x6D60);
 }
 
 void baduo_entrypoint_20(PlayerState *self, f32 *arg1, f32 arg2)

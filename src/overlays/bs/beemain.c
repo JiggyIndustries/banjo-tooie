@@ -62,7 +62,7 @@ BsScript D_808012E0_bsbeemain[4] = {
 };
 
 void func_80800000_bsbeemain(PlayerState* self) {
-    func_8009DF18(self, 0x41F, 1.4f, 0x1F40);
+    func_8009DF18(self, SFX_41F_ORANGE_SPLAT, 1.4f, 0x1F40);
 }
 
 void func_8080002C_bsbeemain(PlayerState* self) {
@@ -468,8 +468,8 @@ void func_80800E0C_bsbeemain(PlayerState* self) {
         case 0:
             if (player_isStable(self)) {
                 baanim_setEnd(self, 0.7453f);
-                func_8009DF18(self, 0x417, 0.8f, 0x4650);
-                func_8009DF18(self, 0x428, 1.8f, 0x4650);
+                func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+                func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.8f, 0x4650);
                 baphysics_set_vertical_velocity(self, 400.0f);
                 self->unk15C.word = 1;
             }
@@ -477,8 +477,8 @@ void func_80800E0C_bsbeemain(PlayerState* self) {
         case 1:
             if (player_isStable(self)) {
                 baanim_setEnd(self, 1.0f);
-                func_8009DF18(self, 0x417, 0.8f, 0x4650);
-                func_8009DF18(self, 0x428, 1.8f, 0x4650);
+                func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+                func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.8f, 0x4650);
                 self->unk15C.word = 2;
             }
             break;

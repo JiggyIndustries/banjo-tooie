@@ -52,12 +52,12 @@ BoilerIdConfig D_80800D00_chboilerid[3] = {{300, 100, 550, 250, 100, 40, 300, 15
 ActorData D_80800D5C_chboilerid = {MARKER_1AE_BOILER_ID, PROP_321_BOILER_ID, 0, 1, NULL, func_80800128_chboilerid, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808003EC_chboilerid, NULL, 0x68, 0, func_8080000C_chboilerid,
     actor_new, {{-32768, 1538}}, func_808003AC_chboilerid, NULL};
-s16 D_80800DA4_chboilerid[6] = {19, 1158, 10, 64, 20, 0};
+s16 D_80800DA4_chboilerid[6] = {19, SFX_486_BOILING_AND_BUBBLING, 10, 64, 20, 0};
 s16 D_80800DB0_chboilerid[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 32, -19276, -19264, 43, 256, 307, 34, 51, 76, 384, 512, 21, 0, 128, 25, 0, 7, 44, 0,
     100, 0, 0, 200, 0, 0, 0
 };
-s16 D_80800DE8_chboilerid[10] = {19, 1244, 13, 179, 204, 21, 25, 128, 25, 0};
+s16 D_80800DE8_chboilerid[10] = {19, SFX_4DC_SIZZLING_NOISE, 13, 179, 204, 21, 25, 128, 25, 0};
 u8 D_80800DFC_chboilerid[4] = {0xFF, 0xAA, 0, 0};
 
 ActorData* chboilerid_entrypoint_0(void)

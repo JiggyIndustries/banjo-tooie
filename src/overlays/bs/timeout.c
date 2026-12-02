@@ -33,7 +33,7 @@ void bstimeout_entrypoint_1(PlayerState* self) {
         func_8009514C(self);
     }
     if (anctrl_isAt(sp24, 0.18f) != 0) {
-        func_8009DF18(self, 0x3EB, 1.0f, 0x4650);
+        func_8009DF18(self, SFX_3EB_BANJO_TIMEOUT, 1.0f, 0x4650);
     }
     if (anctrl_isAt(sp24, 0.8421f) != 0) {
         func_8009518C(self, 0, 0.3f);

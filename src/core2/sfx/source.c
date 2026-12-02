@@ -698,7 +698,7 @@ void func_800C2718(void) {
 
 
 // Plays a one-shot sound (id, pitch, volume, fx mix, underwater mode).
-void func_800C2840(s32 arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_800C2840(SfxId arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
     u8 temp_s0;
 
@@ -944,7 +944,7 @@ s32 sfxsource_freeSfxsourceByIndex(u8 id) {
 }
 
 // func_800C301C
-void sfxsource_setSfxId(u8 id, s32 arg1) {
+void sfxsource_setSfxId(u8 id, SfxId arg1) {
     if (id != 0) {
         sfxsource_at(id)->sfx_uid = arg1;
     }
@@ -1384,7 +1384,7 @@ int func_800C3D78(u8 arg0) {
 }
 
 // func_800C3E00
-s32 sfxsource_isPlaying(s32 arg0) {
+s32 sfxsource_isPlaying(SfxId arg0) {
     s32 i;
     SfxSource* var_s1;
 
@@ -1399,22 +1399,22 @@ s32 sfxsource_isPlaying(s32 arg0) {
 }
 
 // func_800C3E88
-void sfxsource_playHighPriority(s32 arg0) {
+void sfxsource_playHighPriority(SfxId arg0) {
     func_800C2840(arg0, 1.0f, 0x55F0, 0, 2);
 }
 
 // Plays a sound at pitch 1.0 and volume 22000, underwater mode 0.
-void func_800C3EB8(s32 arg0) {
+void func_800C3EB8(SfxId arg0) {
     func_800C2840(arg0, 1.0f, 0x55F0, 0, 0);
 }
 
 // func_800C3EE4
-void sfxsource_play(s32 arg0, s32 arg1) {
+void sfxsource_play(SfxId arg0, s32 arg1) {
     func_800C2840(arg0, 1.0f, arg1, 0, 2);
 }
 
 // Plays a sound at a pitch, volume 22000.
-void func_800C3F14(s32 arg0, f32 arg1) {
+void func_800C3F14(SfxId arg0, f32 arg1) {
     func_800C2840(arg0, arg1, 0x55F0, 0, 2);
 }
 
@@ -1426,17 +1426,17 @@ void func_800C3F48(u32 arg0) {
 }
 
 // func_800C3FC0
-void gcsfx_playWithPitch(s32 arg0, f32 arg1, s32 arg2) {
+void gcsfx_playWithPitch(SfxId arg0, f32 arg1, s32 arg2) {
     func_800C2840(arg0, arg1, arg2, 0, 2);
 }
 
 // Plays a sound at a pitch and volume, underwater mode 0.
-void func_800C3FF0(s32 arg0, f32 arg1, s32 arg2) {
+void func_800C3FF0(SfxId arg0, f32 arg1, s32 arg2) {
     func_800C2840(arg0, arg1, arg2, 0, 0);
 }
 
 // func_800C401C
-void sfx_play(s32 arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5, s32 arg6) {
+void sfx_play(SfxId arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5, s32 arg6) {
     u8 temp_s0;
     f32 sp20[3];
 
@@ -1459,7 +1459,7 @@ void sfx_play(s32 arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5, s32 a
 }
 
 // Plays a positional sound, underwater mode 2.
-void func_800C4104(s32 arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5) {
+void func_800C4104(SfxId arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5) {
     sfx_play(arg0, arg1, arg2, arg3, arg4, arg5, 2);
 }
 
@@ -1477,12 +1477,12 @@ void sfx_playFadeShorthand(u32 arg0, f32* arg1, u32 arg2) {
 
 
 // Plays a positional sound, underwater mode 1.
-void func_800C4208(s32 arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5) {
+void func_800C4208(SfxId arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5) {
     sfx_play(arg0, arg1, arg2, arg3, arg4, arg5, 1);
 }
 
 // Plays a positional sound, underwater mode 0.
-void func_800C4244(s32 arg0, f32 arg1, u32 arg2, f32* arg3, f32 arg4, f32 arg5) {
+void func_800C4244(SfxId arg0, f32 arg1, u32 arg2, f32* arg3, f32 arg4, f32 arg5) {
     sfx_play(arg0, arg1, arg2, arg3, arg4, arg5, 0);
 }
 
@@ -1494,7 +1494,7 @@ void func_800C427C(void)
 }
 
 // Creates a source for a sound id with an end behavior.
-u8 func_800C429C(s32 arg0, s32 arg1) {
+u8 func_800C429C(SfxId arg0, s32 arg1) {
     u8 sp1F;
 
     sp1F = sfxsource_createSfxsourceAndReturnIndex();
@@ -1504,7 +1504,7 @@ u8 func_800C429C(s32 arg0, s32 arg1) {
 }
 
 // func_800C42E0
-s32 sfx_isHeldUntilStopped(s32 arg0) {
+s32 sfx_isHeldUntilStopped(SfxId arg0) {
     return func_800DC548(0, arg0 - 0x3E9);
 }
 
@@ -1796,7 +1796,7 @@ void func_800C4B70(s32 arg0) {
 }
 
 // Sets the sound id a command list's opcode 33 reads.
-void func_800C4B7C(s32 arg0) {
+void func_800C4B7C(SfxId arg0) {
     D_8012A990.unk6 = (s16) arg0;
 }
 

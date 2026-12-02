@@ -7,9 +7,9 @@ void func_80800348_chflysaucercrate(Actor *actor);
 void func_80800A88_chflysaucercrate(Actor* arg0);
 s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800CF0_chflysaucercrate[8] = {19, 1096, 24, 1, 5000, 10000, 0, 0};
-s16 D_80800D00_chflysaucercrate[6] = {19, 1096, 25, 6000, 8000, 0};
-s16 D_80800D0C_chflysaucercrate[10] = {19, 1095, 13, 230, 281, 24, 1, 5000, 10000, 0};
+s16 D_80800CF0_chflysaucercrate[8] = {19, SFX_448_LOCKUP_CLOSING, 24, 1, 5000, 10000, 0, 0};
+s16 D_80800D00_chflysaucercrate[6] = {19, SFX_448_LOCKUP_CLOSING, 25, 6000, 8000, 0};
+s16 D_80800D0C_chflysaucercrate[10] = {19, SFX_447_BEEHIVE_CLONK, 13, 230, 281, 24, 1, 5000, 10000, 0};
 ActorAnimation D_80800D20_chflysaucercrate[11] = {
     {0.0f, 0, 0},
     {1.5f, ASSET_96_ANIM_SAUCER_OF_PERIL_CRATE_IDLE, 9},
@@ -28,7 +28,7 @@ ActorData D_80800D78_chflysaucercrate = {MARKER_203_SAUCER_OF_PERIL_CRATE, PROP_
     0, func_80800A88_chflysaucercrate, actor_new, {{-32768, 2}}, func_808000E4_chflysaucercrate,
     NULL};
 f32 D_80800DC0_chflysaucercrate[4] = {1.6e+02f, 1.8e+02f, 1.8e+02f, 0.0f};
-s16 D_80800DD0_chflysaucercrate[10] = {518, 19, 1248, 22, 12800, 1, 200, 2000, 0, 0};
+s16 D_80800DD0_chflysaucercrate[10] = {518, 19, SFX_4E0_UNKNOWN, 22, 12800, 1, 200, 2000, 0, 0};
 f32 D_80800DE4_chflysaucercrate[8] = {0.0f, 0.1f, 0.25f, 0.38f, 0.46f, 0.63f, 0.75f, -1.0f};
 f32 D_80800E04_chflysaucercrate[19] = {
     0.25f, 0.3f, 0.35f, 0.4f, 0.44f, 0.475f, 0.51f, 0.56f, 0.58f, 0.62f, 0.66f, 0.71f, 0.76f, 0.82f,

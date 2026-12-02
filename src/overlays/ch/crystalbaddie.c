@@ -44,8 +44,8 @@ ActorData D_80800664_chcrystalbaddie = {
     func_80800384_chcrystalbaddie, func_80108ED0, 16, 0, func_8080000C_chcrystalbaddie,
     actor_new, {{-32720, 20509}}, func_808002E0_chcrystalbaddie, D_80800610_chcrystalbaddie
 };
-s16 D_808006AC_chcrystalbaddie[8] = {19, 1513, 13, 396, 422, 22, 14000, 0};
-s16 D_808006BC_chcrystalbaddie[8] = {19, 1165, 13, 243, 268, 22, 28000, 0};
+s16 D_808006AC_chcrystalbaddie[8] = {19, SFX_5E9_BADDY_ALERT, 13, 396, 422, 22, 14000, 0};
+s16 D_808006BC_chcrystalbaddie[8] = {19, SFX_48D_GLASS_BREAKING_7, 13, 243, 268, 22, 28000, 0};
 s16 D_808006CC_chcrystalbaddie[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 45, 100, 200, 11, 30, 40, -20, 80, 34, 307, 358, 512, 614, 21, 25, 204, 43, 256, 384,
     0, 0, 0, 0, 0

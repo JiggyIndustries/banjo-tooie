@@ -39,9 +39,9 @@ ActorAnimation D_808012A0_chquicksandbaddy[8] = {
     {0.0f, 0x0, 0x0},    {0.0f, 0x0, 0x0}, {0.0f, 0x0, 0x0},    {0.0f, 0x0, 0x0},
     {4.5f, ASSET_1E4_ANIM_DRAGUNDA_ATTACK, 0x4A}, {0.0f, 0x0, 0x0}, {4.5f, ASSET_1E4_ANIM_DRAGUNDA_ATTACK, 0x4A}, {4.5f, ASSET_1E4_ANIM_DRAGUNDA_ATTACK, 0xA},
 };
-s16 D_808012E0_chquicksandbaddy[8] = {19, 1180, 10, 256, 22, 30000, 0, 0};
-s16 D_808012F0_chquicksandbaddy[8] = {19, 1489, 10, 358, 22, 32000, 0, 0};
-s16 D_80801300_chquicksandbaddy[8] = {19, 1182, 10, 153, 22, 25000, 0, 0};
+s16 D_808012E0_chquicksandbaddy[8] = {19, SFX_49C_CROC_BITE, 10, 256, 22, 30000, 0, 0};
+s16 D_808012F0_chquicksandbaddy[8] = {19, SFX_5D1_UNKNOWN, 10, 358, 22, 32000, 0, 0};
+s16 D_80801300_chquicksandbaddy[8] = {19, SFX_49E_LIP_SMACK, 10, 153, 22, 25000, 0, 0};
 f32 D_80801310_chquicksandbaddy[4] = {0.17f, 0.29f, 0.44f, -1.0f};
 QuicksandSoundEvent D_80801320_chquicksandbaddy[10] = {0.0f,  1.0f,  0.4f, 0.95f, 0.8f,  0.9f, 1.2f,
                                                        0.85f, 1.6f,  0.8f, 2.0f,  0.75f, 2.4f, 0.7f,
@@ -226,13 +226,13 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             func_800F4F34(character_getActiveIndex(), actor->position, actor->scale * 50.0f, actor->scale * 150.0f);
             _subaddieaudioquick_entrypoint_4(actor, actor->position, D_80801300_chquicksandbaddy, D_80801310_chquicksandbaddy);
             if (func_80101E14(actor, 0.6f)) {
-                sfx_playFadeShorthand(0x7FFB5DB2, actor->position, 0x0BB80190);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_5B2_DRAGUNDA_ATTACK, actor->position, 0x0BB80190);
             } else if (func_80101E14(actor, 0.69f)) {
-                sfx_playFadeShorthand(0x797B5DB2, actor->position, 0x0BB80190);
+                sfx_playFadeShorthand(0x797B5800 + SFX_5B2_DRAGUNDA_ATTACK, actor->position, 0x0BB80190);
             } else if (func_80101E14(actor, 0.78f)) {
-                sfx_playFadeShorthand(0x731B5DB2, actor->position, 0x0BB80190);
+                sfx_playFadeShorthand(0x731B5800 + SFX_5B2_DRAGUNDA_ATTACK, actor->position, 0x0BB80190);
             } else if (func_80101E14(actor, 0.87f)) {
-                sfx_playFadeShorthand(0x6CBB5DB2, actor->position, 0x0BB80190);
+                sfx_playFadeShorthand(0x6CBB5800 + SFX_5B2_DRAGUNDA_ATTACK, actor->position, 0x0BB80190);
             }
             if (func_80101DDC(actor)) {
                 QUICKSANDBADDY_DATA(actor)->unk10 = rand_fBounded(20.0f, 30.0f);
@@ -253,7 +253,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                         func_800FC660(0xB);
                     } else {
                         f32 value = D_80801320_chquicksandbaddy[i].unk_4;
-                        sfx_playFadeShorthand(((u16) (u32) (value * 1023.0f) << 21) + 0x1B5DB2, actor->position, 0x0BB80190);
+                        sfx_playFadeShorthand(((u16) (u32) (value * 1023.0f) << 21) + 0x1B5800 + SFX_5B2_DRAGUNDA_ATTACK, actor->position, 0x0BB80190);
                     }
                     break;
                 }

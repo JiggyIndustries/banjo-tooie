@@ -14,7 +14,7 @@ void func_808000EC_chstatictorch(Actor* arg0);
 void func_808000E4_chstatictorch(Actor *arg0);
 s32 func_80800180_chstatictorch(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800230_chstatictorch[12] = {19, 1155, 22, 10000, 14, 307, 368, 384, 1, 500, 1500, 0};
+s16 D_80800230_chstatictorch[12] = {19, SFX_483_FIRE_CRACKING, 22, 10000, 14, 307, 368, 384, 1, 500, 1500, 0};
 ActorData D_80800248_chstatictorch = {MARKER_20E_STATIC_TORCH, PROP_2AE_STATIC_TORCH, ASSET_674_MODEL_ENEMY_TORCH, 1, NULL, func_80800090_chstatictorch, func_80105834, func_80800000_chstatictorch,
     0, 0, 0.0f, 0, 0, {{0, 35}}, func_808000EC_chstatictorch, NULL, 0, 0, func_808000E4_chstatictorch,
     actor_new, {{0, 0}}, func_80800180_chstatictorch, NULL};

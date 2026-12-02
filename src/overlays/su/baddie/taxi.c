@@ -54,9 +54,9 @@ typedef struct {
 s32 func_80800CF0_subaddietaxi(s32 index);
 void func_80800C00_subaddietaxi(Actor *actor);
 
-s16 D_80800D50_subaddietaxi[6] = {19, 1047, 22, 18000, 0, 0};
-s16 D_80800D5C_subaddietaxi[6] = {19, 1261, 1, 1000, 5000, 0};
-s16 D_80800D68_subaddietaxi[6] = {19, 1262, 1, 1000, 5000, 0};
+s16 D_80800D50_subaddietaxi[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 22, 18000, 0, 0};
+s16 D_80800D5C_subaddietaxi[6] = {19, SFX_4ED_APPEAR, 1, 1000, 5000, 0};
+s16 D_80800D68_subaddietaxi[6] = {19, SFX_4EE_DISAPPEAR, 1, 1000, 5000, 0};
 s16 D_80800D74_subaddietaxi[32] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 204, 256, 34, 128, 153, 204, 256, 21, 0, 38, 25, 0, 7, 45, 150, 200, 30, 30, 30,
     32, -32640, -32576, 11, 20, 50, 5, 0, 0, 0

@@ -1,7 +1,7 @@
 #include "su/baddieaudioloop.h"
 
 s16 D_808003C0_subaddieaudioloop[6] = {518, 1, 200, 3000, 7, 0};
-s16 D_808003CC_subaddieaudioloop[18] = {774, 7, 19, 1376, 1, 1000, 4000, 22, 25000, 17, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_808003CC_subaddieaudioloop[18] = {774, 7, 19, SFX_560_ALARM, 1, 1000, 4000, 22, 25000, 17, 0, 0, 0, 0, 0, 0, 0, 0};
 
 void subaddieaudioloop_entrypoint_0(Actor* arg0, f32 arg1)
 {

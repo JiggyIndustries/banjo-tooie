@@ -25,9 +25,9 @@ void bstwirl_init(PlayerState *self){
     func_800A0CF4(self, 1);
     baflag_set(self, 0x29);
     if (rand_f() < 0.5f) {
-        func_8009DE38(self, 0x57C, 1.0f);
+        func_8009DE38(self, SFX_57C_BANJO_JUMP_1, 1.0f);
     } else {
-        func_8009DE38(self, 0x57E, 1.0f);
+        func_8009DE38(self, SFX_57E_BANJO_JUMP_3, 1.0f);
     }
 }
 
@@ -36,7 +36,7 @@ void bstwirl_update(PlayerState *self) {
     AnimCtrl *aCtrl = baanim_getAnimCtrlPtr(self);
     baphysics_set_target_yaw(self, yaw_getIdeal(self));
     if (anctrl_isAt(aCtrl, 0.18f)) {
-        func_8009DF18(self, 0x5A7, 1.0f, 26000);
+        func_8009DF18(self, SFX_5A7_PLAYER_ATTACK, 1.0f, 26000);
     }
     if (anctrl_isAt(aCtrl, 0.3f)) {
         _badust_entrypoint_12(self, 2);

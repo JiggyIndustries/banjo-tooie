@@ -59,7 +59,7 @@ void func_80800000_chpiranha(Actor *actor);
 void func_80800280_chpiranha(Actor *actor);
 s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2);
 
-s16 D_80801B10_chpiranha[40] = {29, ASSET_63A_MODEL_BEE, 22, 2, 4, 128, 7, 3, 8, 204, 256, 3, 1047, 10000, 42, 0, 2, 512, 640, 21, 0, 166, 27, -1800, -1800, 35, 64, 39, -600, -600, 600, 600, 44, -300, 750, -300, 300, 900, 300, 0};
+s16 D_80801B10_chpiranha[40] = {29, ASSET_63A_MODEL_BEE, 22, 2, 4, 128, 7, 3, 8, 204, 256, 3, SFX_417_HITTING_AN_ENEMY_3, 10000, 42, 0, 2, 512, 640, 21, 0, 166, 27, -1800, -1800, 35, 64, 39, -600, -600, 600, 600, 44, -300, 750, -300, 300, 900, 300, 0};
 ActorData D_80801B60_chpiranha = {MARKER_2C1_PIRANHA_1, PROP_2FC_PIRANHA_1, ASSET_73F_MODEL_FISH_1, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
     0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
     actor_new, {{-32768, 2}}, func_8080182C_chpiranha, NULL};

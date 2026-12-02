@@ -168,7 +168,7 @@ void func_80800228_chfantasycannon(Actor *actor)
             return;
         case 3:
             if (func_80101E14(actor, 0.47f)) {
-                func_800C3F48(0x7FFB5E0D);
+                func_800C3F48(0x7FFB5800 + SFX_60D_CCL_CANNON_SHOOT);
                 func_80800544_chfantasycannon(actor, 4);
             }
             if (func_80101E14(actor, 0.16f)) {
@@ -176,7 +176,7 @@ void func_80800228_chfantasycannon(Actor *actor)
                 actor->unk64_20 = 0;
             }
             if (func_80101E14(actor, 0.01f)) {
-                func_800C3F48(0x665B5E0C);
+                func_800C3F48(0x665B5800 + SFX_60C_CCL_CANNON_LOAD);
             }
             if (func_80101F24(actor) <= 0.3f) {
                 t = ml_map_f(func_80101F24(actor), 0.0f, 0.16f, 0.0f, 1.0f);
@@ -375,7 +375,7 @@ void func_80800BDC_chfantasycannon(Actor *actor)
     s32 standing_on;
     standing_on = _marker_getCharacterOnTop(actor->unk0);
     if (!standing_on && timer_reachedZero_dupe(&actor->unk58) && !actor->unk64_20) {
-        func_800C3F48(0x731C5699);
+        func_800C3F48(0x731C5000 + SFX_699_LAND);
         actor->unk58 = 0.5f;
     }
     actor->unk64_20 = !standing_on;

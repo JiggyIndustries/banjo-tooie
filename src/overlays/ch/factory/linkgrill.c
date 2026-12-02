@@ -15,7 +15,7 @@ s16 D_80800200_chfactorylinkgrill[34] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 44, -20, 20, -20, 20,
     40, 20, 32, 24672, 24704, 10, -20, -50, -20, 20, 50, 20, 0
 };
-s16 D_80800244_chfactorylinkgrill[6] = {19, 1184, 22, 28000, 0, 0};
+s16 D_80800244_chfactorylinkgrill[6] = {19, SFX_4A0_METAL_BREAK, 22, 28000, 0, 0};
 ActorData D_80800250_chfactorylinkgrill = {
     MARKER_11C_GI_LINK_GRILL, PROP_3E8_GI_LINK_GRILL, ASSET_881_MODEL_GRILL_2, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0, {{16384,
     3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactorylinkgrill, actor_new, {{-32760,

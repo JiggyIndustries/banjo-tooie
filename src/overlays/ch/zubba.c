@@ -33,7 +33,7 @@ ActorData D_80800178_chzubba = {MARKER_2AA_ZUBBA, PROP_213_ZUBBA, ASSET_85F_MODE
     0x9C4, 0, 1.0f, 0, 0, {{807, 809}}, _sucoasterfly_entrypoint_2, _sucoasterfly_entrypoint_0,
     0, 0, func_8080000C_chzubba, actor_new, {{-32718, 16413}}, _sucoasterfly_eventHandler,
     D_80124564};
-s16 D_808001C0_chzubba[16] = {19, 1179, 22, 6000, 14, 230, 281, 384, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_808001C0_chzubba[16] = {19, SFX_49B_HONEYCOMB_TALKING, 22, 6000, 14, 230, 281, 384, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chzubba_entrypoint_0(void)
 {

@@ -135,9 +135,9 @@ void func_808000C0_chprisonbits(Actor* arg0)
 }
 
 subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {FLAG_05B_DIALOG_MT_DILBERTA, 350, ASSET_F16_DIALOG_DILBERTA_MT_FIRST_MEET, ASSET_F17_DIALOG_DILBERTA_MT_REMINDER, 641, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 50, 0, 12, 0, 0, 6};
-s16 D_8080111C_chprisonbits[8] = {19, 1026, 22, 14000, 10, 281, 0, 0};
-s16 D_8080112C_chprisonbits[6] = {19, 1100, 22, 15000, 0, 0};
-s16 D_80801138_chprisonbits[6] = {19, 1082, 13, 460, 509, 0};
+s16 D_8080111C_chprisonbits[8] = {19, SFX_402_BANJO_LANDING_02, 22, 14000, 10, 281, 0, 0};
+s16 D_8080112C_chprisonbits[6] = {19, SFX_44C_WALKING_NOISE_3, 22, 15000, 0, 0};
+s16 D_80801138_chprisonbits[6] = {19, SFX_43A_BANJO_HUIII, 13, 460, 509, 0};
 f32 D_80801144_chprisonbits[3] = {0.27f, 0.5f, -1.0f};
 
 void func_808001E0_chprisonbits(Actor* arg0)

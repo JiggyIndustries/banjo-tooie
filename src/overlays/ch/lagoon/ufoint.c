@@ -71,7 +71,7 @@ s16 D_80801940_chlagoonufoint[4] = {0x1, 0x1, 0x1, 0x1};
 ActorData D_80801948_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C5_JRL_UFO_CONTROLLER, 0, 1, NULL, func_80800294_chlagoonufoint, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800240_chlagoonufoint, NULL, 0x18, 0, func_808001A0_chlagoonufoint,
     actor_new, {{-32768, 1026}}, func_808005D0_chlagoonufoint, NULL};
-s16 D_80801990_chlagoonufoint[8] = {19, 1193, 30, 10, 256, 2, 0, 0};
+s16 D_80801990_chlagoonufoint[8] = {19, SFX_4A9_UNKNOWN, 30, 10, 256, 2, 0, 0};
 ActorAnimation D_808019A0_chlagoonufoint[4] = {{0.0f, 0, 0}, {10.05f, ASSET_17C_ANIM_UFO_ALIEN_1_IDLE, 9}, {10.05f, ASSET_17C_ANIM_UFO_ALIEN_1_IDLE, 9}, {2.83f, ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED, 265}};
 ActorData D_808019C0_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C3_JRL_UFO_ALIEN_1, ASSET_6CD_MODEL_JRL_UFO_ALIEN, 1, D_808019A0_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
     func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
@@ -89,7 +89,7 @@ ActorData D_80801A90_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C7_JRL_UFO_ALIE
     NULL};
 subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {FLAG3_9ED_DIALOG_JRL_UFO_FIRST_MEET, 300, ASSET_FF1_DIALOG_UFO_FIRST_MEET, ASSET_FF2_DIALOG_UFO_REMINDER, 1, ASSET_106A_DIALOG_ALIEN_DAD_JRL_REFUSE, 0, 98, 0, 8, 6, 40, 2};
 subaddiedialog_UnkStruct0 D_80801AF4_chlagoonufoint = {0, 300, 0, ASSET_1069_DIALOG_ALIEN_DAD_JRL_EXIT_SHIP, 0xFFFFFFFF, 0, 0, 98, 0, 8, 6, 40, 2};
-s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, 0x50C, 0xA, 0x14C, 0x0};
+s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, SFX_50C_UNKNOWN, 0xA, 0x14C, 0x0};
 f32 D_80801B1C_chlagoonufoint[4] = {0.09f, 0.43f, 0.56f, -1.0f};
 f32 D_80801B2C_chlagoonufoint[3] = {0.4f, 0.6f, -1.0f};
 f32 D_80801B38_chlagoonufoint[3] = {0.08f, 0.45f, -1.0f};
@@ -186,7 +186,7 @@ void func_80800294_chlagoonufoint(Actor *actor)
             (s32) ml_map_f(LAGOONUFOINT_DATA(actor)->unk10, 0.0f, 1.0f, 12000.0f, 20000.0f));
         _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80801990_chlagoonufoint);
         if (LAGOONUFOINT_DATA(actor)->unk18 <= 0) {
-            gcsfx_playWithPitch(0x67A,
+            gcsfx_playWithPitch(SFX_67A_SHIPHORN,
                           ml_map_f(LAGOONUFOINT_DATA(actor)->unk10, 0.0f, 1.0f, 0.4f, 1.0f),
                           0x4650);
             LAGOONUFOINT_DATA(actor)->unk18 =
@@ -311,7 +311,7 @@ void func_80800820_chlagoonufoint(Actor *actor, f32 *pos)
     sfxsource_runCommandList(actor->unk5F, pos, NULL);
 }
 
-void func_80800878_chlagoonufoint(Actor *actor, s32 sfx_id)
+void func_80800878_chlagoonufoint(Actor *actor, SfxId sfx_id)
 {
     func_800C4104(sfx_id, 1.0f, 0x55F0, actor->position, 500.0f, 1000.0f);
 }
@@ -332,17 +332,17 @@ void func_808008C8_chlagoonufoint(Actor *actor)
             switch (actor->unk6C_9) {
                 case PROP_1C6_JRL_UFO_ALIEN_2:
                     if (func_80101E4C(actor, D_80801B1C_chlagoonufoint)) {
-                        func_80800878_chlagoonufoint(actor, 0x5C1);
+                        func_80800878_chlagoonufoint(actor, SFX_5C1_METAL_CLANK_1);
                     }
                     break;
                 case PROP_1C7_JRL_UFO_ALIEN_3:
                     if (func_80101E4C(actor, D_80801B2C_chlagoonufoint)) {
-                        func_80800878_chlagoonufoint(actor, 0x5BF);
+                        func_80800878_chlagoonufoint(actor, SFX_5BF_UFO_ALIEN_TALK);
                     }
                     break;
                 default:
                     if (func_80101E4C(actor, D_80801B38_chlagoonufoint)) {
-                        func_80800878_chlagoonufoint(actor, 0x5C0);
+                        func_80800878_chlagoonufoint(actor, SFX_5C0_UNKNOWN);
                     }
             }
             if (flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE)) {

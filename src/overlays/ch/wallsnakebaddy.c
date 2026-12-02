@@ -17,9 +17,9 @@ ActorAnimation D_808006A0_chwallsnakebaddy[8] = {
     {0.0f, 0, 0},
 };
 Unk80107388Entry D_808006E0_chwallsnakebaddy[5] = {{1, 0}, {0, 0}, {0, 0}, {6, 4}, {7, 0}};
-s16 D_808006F4_chwallsnakebaddy[6] = {19, 1207, 22, 32000, 0, 0};
-s16 D_80800700_chwallsnakebaddy[8] = {19, 1206, 22, 32000, 13, 243, 268, 0};
-s16 D_80800710_chwallsnakebaddy[8] = {19, 1207, 22, 32760, 10, 204, 0, 0};
+s16 D_808006F4_chwallsnakebaddy[6] = {19, SFX_4B7_UNKNOWN, 22, 32000, 0, 0};
+s16 D_80800700_chwallsnakebaddy[8] = {19, SFX_4B6_UNKNOWN, 22, 32000, 13, 243, 268, 0};
+s16 D_80800710_chwallsnakebaddy[8] = {19, SFX_4B7_UNKNOWN, 22, 32760, 10, 204, 0, 0};
 s16 D_80800720_chwallsnakebaddy[24] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 409, 460, 34, 384, 512, 512, 640, 21, 0, 38, 25, 0, 7, 44, -50, 10, -50, 50, 50,
     50, 0
@@ -29,8 +29,8 @@ u8 D_8080075C_chwallsnakebaddy[8] = {8, 2, 2, 2, 1, 0, 0, 0};
 s16 D_80800764_chwallsnakebaddy[20] = {43, 512, 640, 45, 350, 450, 39, 200, 200, 400, 400, 27, -1000, -800, 35, 204, 12, 20, 0, 0};
 s16 D_8080078C_chwallsnakebaddy[6] = {12, 100, 32, 18062, 190, 0};
 u8 D_80800798_chwallsnakebaddy[4] = {95, 150, 10, 230};
-s16 D_8080079C_chwallsnakebaddy[6] = {19, 1055, 22, 17000, 0, 0};
-s16 D_808007A8_chwallsnakebaddy[6] = {19, 1045, 22, 17000, 0, 0};
+s16 D_8080079C_chwallsnakebaddy[6] = {19, SFX_41F_ORANGE_SPLAT, 22, 17000, 0, 0};
+s16 D_808007A8_chwallsnakebaddy[6] = {19, SFX_415_HITTING_AN_ENEMY_1, 22, 17000, 0, 0};
 ActorData D_808007B4_chwallsnakebaddy = {
     MARKER_159_WALL_SNAKE_BADDY, PROP_111_WALL_SNAKE_BADDY, ASSET_666_MODEL_SNAPDRAGON, 1, D_808006A0_chwallsnakebaddy, func_80800000_chwallsnakebaddy, func_80105834,
     func_8080027C_chwallsnakebaddy, 0x7D0, 0, 0.0f, 0, 0, {{0, 34}}, NULL, func_80108ED0, 0, 0,

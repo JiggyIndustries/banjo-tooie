@@ -21,14 +21,14 @@ ActorData D_808003E0_chchompaslunch = {MARKER_158_GENERIC, PROP_501_CHOMPAS_LUNC
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 296}}, NULL, NULL, 0, 0, func_8080000C_chchompaslunch,
     actor_new, {{-32768, 1026}}, func_80800118_chchompaslunch, NULL};
 ChompasLunchVariant D_80800428_chchompaslunch[3] = {{1, 1, 1, 3, {0, 0}}, {2, 2, 2, 1, {0, 0}}, {3, 2, 2, 2, {0, 0}}};
-s16 D_8080044C_chchompaslunch[6] = {19, 1047, 13, 192, 217, 0};
+s16 D_8080044C_chchompaslunch[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 192, 217, 0};
 f32 D_80800458_chchompaslunch[4] = {0.64f, 0.73f, 0.82f, -1.0f};
 f32 D_80800468_chchompaslunch[4] = {0.0f, 0.23f, 0.32f, 0.42f};
 f32 D_80800478_chchompaslunch[4] = {0.9f, 1.1f, 1.05f, 1.0f};
-s16 D_80800488_chchompaslunch[4] = {1470, 1468, 1469, 1469};
+s16 D_80800488_chchompaslunch[4] = {SFX_5BE_CAVEMAN_TALK_3, SFX_5BC_CAVEMAN_TALK_1, SFX_5BD_CAVEMAN_TALK_2, SFX_5BD_CAVEMAN_TALK_2};
 s16 D_80800490_chchompaslunch[4] = {32000, 22000, 22000, 22000};
 s16 D_80800498_chchompaslunch[6] = {774, 1, 200, 3000, 7, 0};
-s16 D_808004A4_chchompaslunch[14] = {19, 1462, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_808004A4_chchompaslunch[14] = {19, SFX_5B6_CAVEMAN_SCARED, 13, 243, 268, 24, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chchompaslunch_entrypoint_0(void)
 {

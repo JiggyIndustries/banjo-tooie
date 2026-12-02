@@ -139,7 +139,7 @@ void func_80800274_bsstand(PlayerState* self, AnimCtrl* arg1)
 {
     if (anctrl_isAt(arg1, 0.2057f) != 0)
     {
-        func_8009DF94(self, 0x418, 1.8f, 0x3E80);
+        func_8009DF94(self, SFX_418_EGG_BOUNCE_1, 1.8f, 0x3E80);
         _bamotor_entrypoint_1(self, 0.5f, 0.25f, 0.4f);
     }
     if (anctrl_isAt(arg1, 0.2057f) != 0)
@@ -148,17 +148,17 @@ void func_80800274_bsstand(PlayerState* self, AnimCtrl* arg1)
     }
     if (anctrl_isAt(arg1, 0.2555f) != 0)
     {
-        func_8009DF94(self, 0x418, 1.8f, 0x3E80);
+        func_8009DF94(self, SFX_418_EGG_BOUNCE_1, 1.8f, 0x3E80);
         _bamotor_entrypoint_1(self, 0.5f, 0.25f, 0.4f);
     }
     if (anctrl_isAt(arg1, 0.2896f) != 0)
     {
-        func_8009DF94(self, 0x418, 1.8f, 0x3E80);
+        func_8009DF94(self, SFX_418_EGG_BOUNCE_1, 1.8f, 0x3E80);
         _bamotor_entrypoint_1(self, 0.5f, 0.25f, 0.4f);
     }
     if (anctrl_isAt(arg1, 0.3f) != 0)
     {
-        func_8009DF94(self, 0x445, 1.0f, 0x6D60);
+        func_8009DF94(self, SFX_445_BANJO_ERGHH, 1.0f, 0x6D60);
     }
     if (anctrl_isAt(arg1, 0.3607f) != 0)
     {
@@ -166,15 +166,15 @@ void func_80800274_bsstand(PlayerState* self, AnimCtrl* arg1)
     }
     if (anctrl_isAt(arg1, 0.4183f) != 0)
     {
-        func_8009DF58(self, 0x43EF, 1.6f);
+        func_8009DF58(self, 0x4000 + SFX_3EF_BANJO_IDLE, 1.6f);
     }
     if (anctrl_isAt(arg1, 0.455f) != 0)
     {
-        func_8009DF58(self, 0x43EF, 1.45f);
+        func_8009DF58(self, 0x4000 + SFX_3EF_BANJO_IDLE, 1.45f);
     }
     if (anctrl_isAt(arg1, 0.49f) != 0)
     {
-        func_8009DF58(self, 0x43EF, 1.4f);
+        func_8009DF58(self, 0x4000 + SFX_3EF_BANJO_IDLE, 1.4f);
     }
     if (anctrl_isAt(arg1, 0.5397f) != 0)
     {
@@ -182,7 +182,7 @@ void func_80800274_bsstand(PlayerState* self, AnimCtrl* arg1)
     }
     if (anctrl_isAt(arg1, 0.6619f) != 0)
     {
-        func_8009DF94(self, 0x418, 1.8f, 0x3E80);
+        func_8009DF94(self, SFX_418_EGG_BOUNCE_1, 1.8f, 0x3E80);
         _bamotor_entrypoint_1(self, 0.5f, 0.25f, 0.4f);
     }
     if (anctrl_isAt(arg1, 0.6688f) != 0)
@@ -191,7 +191,7 @@ void func_80800274_bsstand(PlayerState* self, AnimCtrl* arg1)
     }
     if (anctrl_isAt(arg1, 0.6964f) != 0)
     {
-        func_8009DF94(self, 0x418, 1.8f, 0x3E80);
+        func_8009DF94(self, SFX_418_EGG_BOUNCE_1, 1.8f, 0x3E80);
         _bamotor_entrypoint_1(self, 0.5f, 0.25f, 0.4f);
     }
     if (anctrl_isAt(arg1, 0.7747f) != 0)
@@ -200,19 +200,19 @@ void func_80800274_bsstand(PlayerState* self, AnimCtrl* arg1)
     }
     if (anctrl_isAt(arg1, 0.7822f) != 0)
     {
-        func_8009DF94(self, 0x449, 1.0f, 0x36B0);
+        func_8009DF94(self, SFX_449_BANJO_HEADSCRATCH, 1.0f, 0x36B0);
     }
     if (anctrl_isAt(arg1, 0.8322f) != 0)
     {
-        func_8009DF94(self, 0x449, 1.0f, 0x36B0);
+        func_8009DF94(self, SFX_449_BANJO_HEADSCRATCH, 1.0f, 0x36B0);
     }
     if (anctrl_isAt(arg1, 0.8669f) != 0)
     {
-        func_8009DF94(self, 0x449, 1.0f, 0x36B0);
+        func_8009DF94(self, SFX_449_BANJO_HEADSCRATCH, 1.0f, 0x36B0);
     }
     if (anctrl_isAt(arg1, 0.9048f) != 0)
     {
-        func_8009DF94(self, 0x449, 1.0f, 0x36B0);
+        func_8009DF94(self, SFX_449_BANJO_HEADSCRATCH, 1.0f, 0x36B0);
     }
     if (anctrl_isAt(arg1, 0.9649f) != 0)
     {
@@ -293,39 +293,39 @@ void bsstand_entrypoint_1(PlayerState* arg0)
         {
             if (anctrl_isAt(sp28, 0.069f) != 0)
             {
-                func_8009DF94(arg0, 0x434, 1.4f, 0x4650);
+                func_8009DF94(arg0, SFX_434_GULPING, 1.4f, 0x4650);
             }
             if (anctrl_isAt(sp28, 0.1677f) != 0)
             {
-                func_8009DF94(arg0, 0x4454, 1.0f, 0x4650);
+                func_8009DF94(arg0, 0x4000 + SFX_454_KAZOOIE_RAWW, 1.0f, 0x4650);
             }
             if (anctrl_isAt(sp28, 0.2441f) != 0)
             {
-                func_8009DF94(arg0, 0x4454, 1.03f, 0x4650);
+                func_8009DF94(arg0, 0x4000 + SFX_454_KAZOOIE_RAWW, 1.03f, 0x4650);
             }
             if (anctrl_isAt(sp28, 0.3141f) != 0)
             {
-                func_8009DF94(arg0, 0x4454, 1.06f, 0x4650);
+                func_8009DF94(arg0, 0x4000 + SFX_454_KAZOOIE_RAWW, 1.06f, 0x4650);
             }
             if (anctrl_isAt(sp28, 0.3859f) != 0)
             {
-                func_8009DF94(arg0, 0x4454, 1.5f, 0x7D00);
+                func_8009DF94(arg0, 0x4000 + SFX_454_KAZOOIE_RAWW, 1.5f, 0x7D00);
             }
             if (anctrl_isAt(sp28, 0.414f) != 0)
             {
-                func_8009DF18(arg0, 0x41E, 1.0f, 0x4650);
+                func_8009DF18(arg0, SFX_41E_KABOING, 1.0f, 0x4650);
             }
             if (anctrl_isAt(sp28, 0.6187f) != 0)
             {
-                func_8009DF94(arg0, 0x445B, 1.7f, 0x4650);
+                func_8009DF94(arg0, 0x4000 + SFX_45B_COUGHING, 1.7f, 0x4650);
             }
             if (anctrl_isAt(sp28, 0.7108f) != 0)
             {
-                func_8009DF94(arg0, 0x445B, 1.6f, 0x4650);
+                func_8009DF94(arg0, 0x4000 + SFX_45B_COUGHING, 1.6f, 0x4650);
             }
             if (anctrl_isAt(sp28, 0.7927f) != 0)
             {
-                func_8009DF94(arg0, 0x445B, 1.5f, 0x4650);
+                func_8009DF94(arg0, 0x4000 + SFX_45B_COUGHING, 1.5f, 0x4650);
             }
         }
     }
@@ -412,11 +412,11 @@ void bsstand_entrypoint_5(PlayerState* self)
     {
         if (anctrl_isAt(temp_v0, 0.8264f) != 0)
         {
-            func_8009DF18(self, 0x449, 1.0f, 0x36B0);
+            func_8009DF18(self, SFX_449_BANJO_HEADSCRATCH, 1.0f, 0x36B0);
         }
         if (anctrl_isAt(temp_v0, 0.8864f) != 0)
         {
-            func_8009DF18(self, 0x449, 1.0f, 0x36B0);
+            func_8009DF18(self, SFX_449_BANJO_HEADSCRATCH, 1.0f, 0x36B0);
         }
     }
     if (anctrl_isStopped(temp_v0) != 0)

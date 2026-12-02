@@ -106,10 +106,10 @@ void func_808001B8_basnowball(PlayerState *this, s32 state)
             pitch = ml_map_f(SB->unk24, 1.0, 3.0f, 0.0f, -0.5f) + 1.2f;
             if (SB->unk20 < SB->unk24) {
                 _bawobble_entrypoint_5(this, 1.0, 1.2);
-                func_8009DB04(this, 0x65A, pitch, 14000);
+                func_8009DB04(this, SFX_65A_SNOWBALL_GROW, pitch, 14000);
             } else {
                 _bawobble_entrypoint_5(this, 1.0, 0.8f);
-                func_8009DB04(this, 0x65B, pitch, 14000);
+                func_8009DB04(this, SFX_65B_SNOWBALL_SHRINK, pitch, 14000);
             }
             _bawobble_entrypoint_6(this);
             func_808000C0_basnowball(this);

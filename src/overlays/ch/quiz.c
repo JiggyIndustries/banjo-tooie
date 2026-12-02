@@ -311,7 +311,7 @@ s16 D_80807274_chquiz[36] = {
     29, ASSET_679_MODEL_KICKBALL_PIECE, 27, -800, -700, 46, 0, 0, 700, 60, 359, 800, 11, 100, 200, 5, -5, 22, 1024, 39, 300,
     300, 600, 600, 34, 128, 128, 128, 128, 21, 0, 230, 43, 512, 768, 0
 };
-s16 D_808072BC_chquiz[8] = {19, 1669, 10, 281, 22, 32000, 0, 0};
+s16 D_808072BC_chquiz[8] = {19, SFX_685_TOWER_OF_TRAGEDY_PUNISHMENT_PROP_FALL_LOOP, 10, 281, 22, 32000, 0, 0};
 ActorData D_808072CC_chquiz = {MARKER_158_GENERIC, PROP_52C_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, ASSET_99A_MODEL_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, 1, D_8080721C_chquiz, func_80801CC4_chquiz, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{8320, 0}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 17538}}, NULL, NULL};
@@ -356,7 +356,7 @@ s32 D_80807564_chquiz[3] = {0xFF, 0xC8, 0x0};
 S16 D_80807570_chquiz = {{0.43f, 0.49f, 0.58f, -1.0f}};
 S24 D_80807580_chquiz = {{0.58f, 0.68f, 0.78f, 0.84f, 0.88f, -1.0f}};
 S24 D_80807598_chquiz = {{0.56f, 0.66f, 0.76f, 0.82f, 0.86f, -1.0f}};
-s16 D_808075B0_chquiz[8] = {19, 1380, 10, 256, 22, 32767, 0, 0};
+s16 D_808075B0_chquiz[8] = {19, SFX_564_UNKNOWN, 10, 256, 22, 32767, 0, 0};
 s16 D_808075C0_chquiz[22] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 25, 0, 14, 27, 200, 300, -25342, 34, 51, 51, 512, 1024, 21, 0, 76, 43, 384, 640, 0, 0
 };
@@ -364,9 +364,9 @@ s16 D_808075EC_chquiz[28] = {
     29, ASSET_9CE_SPRITE_FIRE, 24, 0, 0, 3072, 3840, 11, 10, 30, -20, -30, 33, 0, 0, 180, 34, 256, 256, 409, 460, 21,
     76, 192, 43, 25, 51, 0
 };
-s16 D_80807624_chquiz[14] = {19, 1244, 12, 0, 768, 204, 307, 22, 32767, 21, 256, 896, 384, 0};
-s16 D_80807640_chquiz[14] = {19, 1193, 12, 0, 768, 179, 281, 22, 32767, 21, 256, 1024, 256, 0};
-s16 D_8080765C_chquiz[14] = {19, 1542, 12, 0, 768, 179, 307, 22, 32767, 21, 128, 256, 128, 0};
+s16 D_80807624_chquiz[14] = {19, SFX_4DC_SIZZLING_NOISE, 12, 0, 768, 204, 307, 22, 32767, 21, 256, 896, 384, 0};
+s16 D_80807640_chquiz[14] = {19, SFX_4A9_UNKNOWN, 12, 0, 768, 179, 281, 22, 32767, 21, 256, 1024, 256, 0};
+s16 D_8080765C_chquiz[14] = {19, SFX_606_UNKNOWN, 12, 0, 768, 179, 307, 22, 32767, 21, 128, 256, 128, 0};
 f32 D_80807678_chquiz[3] = {-1220.0f, 0.0f, 0.0f};
 ActorData D_80807684_chquiz = {MARKER_158_GENERIC, PROP_528_TOWER_OF_TRAGEDY_GRUNTY, ASSET_936_MODEL_TOWER_OF_TRAGEDY_GRUNTY, 1, D_80807524_chquiz, func_80805404_chquiz, func_80105834, func_808064F4_chquiz,
     0, 0, 0.0f, FLAG_441_CK_TOWER_OF_TRAGEDY_WON, 0, {{8192, 1320}}, func_80805878_chquiz, func_80108ED0, 0xD4,
@@ -518,7 +518,7 @@ void func_808005C0_chquiz(Actor *actor, s32 answer, u32 event)
         case 4:
             if (func_8080414C_chquiz(actor)) {
                 if (func_80800C00_chquiz(actor) == answer) {
-                    gcsfx_playWithPitch(0x42B, 1.0f, 32000);
+                    gcsfx_playWithPitch(SFX_42B_POOP_NOISE, 1.0f, 32000);
                     return;
                 }
                 if (func_80800E44_chquiz(actor_getAdditionalMem(actor, 0)) == answer) {
@@ -989,11 +989,11 @@ s32 func_80801600_chquiz(QuizMem *actor)
 
         if (!expired) {
             if (ml_remainder_f(actor->unk88, 1.0f) < ml_remainder_f(actor->unk84, 1.0f)) {
-                gcsfx_playWithPitch(0x3E9, 1.2f, 32000);
+                gcsfx_playWithPitch(SFX_3E9_UNKNOWN, 1.2f, 32000);
             }
         } else {
 
-            gcsfx_playWithPitch(0x4D5, 1.0f, 10000);
+            gcsfx_playWithPitch(SFX_4D5_UNKNOWN, 1.0f, 10000);
         }
         func_800D2498(0x116, (s32) actor->unk84, 0);
         return expired;
@@ -1247,7 +1247,7 @@ void func_80801CC4_chquiz(Actor *actor)
                               4, D_8080723C_chquiz);
                 func_800BBCB8(QUIZ2_DATA(actor)->unk10, QUIZ2_DATA(actor)->unk10, 1.0f,
                               20, D_80807274_chquiz);
-                func_800C3F48(0x7FFB5E84);
+                func_800C3F48(0x7FFB5800 + SFX_684_UNKNOWN);
                 func_800187B4(0, 1.0f, 0.2f, 0.3f);
                 QUIZ2_DATA(actor)->unkC = func_800E15CC(0, 10.0f, 0.6f);
                 _subaddieaudioloop_entrypoint_2(actor);
@@ -1504,7 +1504,7 @@ void func_80802664_chquiz(Actor *actor)
                 _suquiz_entrypoint_28(3, actor->unk74_7, actor->position);
             } else if (func_80101E14(actorList_getFromMarker(actor->unk3C), 0.9f) &&
                        actor->unk74_7 == 1) {
-                func_800C3F48(0x7FFFFE70);
+                func_800C3F48(0x7FFFF800 + SFX_670_BLOBBELDA_OW_1);
             }
     }
     if (actor->unk74_7 == 3 || actor->unk74_7 == 4 || actor->unk74_7 == 5 ||
@@ -2027,12 +2027,12 @@ s32 func_808039D4_chquiz(Actor *actor, s32 msg, s32 arg)
                 light_setPosition(actor->actorData[7], pos);
                 func_800C8FE0(actor->actorData[7], 1);
                 if (actor->unk74_7 == 0x33)
-                    func_800C3F48(0x7FFFFD3B);
+                    func_800C3F48(0x7FFFF800 + SFX_53B_CROWD_CHEER);
                 actor->unk58 = 1.5f;
                 func_80103110(actor, 1);
                 func_80101FDC(actor, 2);
             } else
-                func_800C3F48(0x7FFFFD3A);
+                func_800C3F48(0x7FFFF800 + SFX_53A_CROWD_BOO);
             return 1;
         case EVENT_1F_ACTOR_PRE_DRAW:
             func_801015D0_raw(actor);
@@ -2113,11 +2113,11 @@ void func_80803BFC_chquiz(Actor *actor)
                     _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80807624_chquiz,
                                                      0.09f);
                     if (func_80101E14(actor, 0.09f) != 0) {
-                        func_800C3F48(0x7FFFFE87);
+                        func_800C3F48(0x7FFFF800 + SFX_687_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN_1);
                     } else if (func_80101E14(actor, 0.2f) != 0) {
-                        func_800C3F48(0x7FFFFE88);
+                        func_800C3F48(0x7FFFF800 + SFX_688_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN_2);
                     } else if (func_80101E14(actor, 0.33f) != 0) {
-                        func_800C3F48(0x7FFFFE89);
+                        func_800C3F48(0x7FFFF800 + SFX_689_TOWER_OF_TRAGEDY_GRUNTY_UNKNOWN_3);
                     }
                     if ((progress > 0.09f) && (rand_percentChance(ml_mapNormal_f(progress, 0.5f, 1.0f)) != 0)) {
                         count = 0;

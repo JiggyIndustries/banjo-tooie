@@ -123,13 +123,13 @@ void func_808002D0_bsmumstill(PlayerState *self) {
 void func_80800300_bsmumstill(PlayerState *self) {
     if (self->unk15C.word == 2) {
         if (baanim_isAt(self, 0.1257f) != 0) {
-            func_8009DF18(self, 0x3FF, 1.0f, 32000);
+            func_8009DF18(self, SFX_3FF_CLAW_SWIPE, 1.0f, 32000);
         }
         if (baanim_isAt(self, 0.3957f) != 0) {
-            func_8009DF18(self, 0x3FF, 1.1f, 28000);
+            func_8009DF18(self, SFX_3FF_CLAW_SWIPE, 1.1f, 28000);
         }
         if (baanim_isAt(self, 0.572f) != 0) {
-            func_8009DF18(self, 0x4BA, 1.2f, 25000);
+            func_8009DF18(self, SFX_4BA_UNKNOWN, 1.2f, 25000);
         }
     }
     if (baanim_isStopped(self) != 0) {

@@ -15,7 +15,7 @@ void func_80800000_chicekeydoor(Actor* arg0);
 void func_8080057C_chicekeydoor(Actor* arg0, GraphicsBuffers* arg1);
 s32 func_80800318_chicekeydoor(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800920_chicekeydoor[8] = {19, 1197, 10, 256, 22, 28000, 0, 0};
+s16 D_80800920_chicekeydoor[8] = {19, SFX_4AD_MOVE_LOOP, 10, 256, 22, 28000, 0, 0};
 ActorData D_80800930_chicekeydoor = {MARKER_158_GENERIC, PROP_512_ICE_KEY_DOOR, ASSET_965_MODEL_HFP_ICE_KEY_DOOR, 2, NULL, func_80800000_chicekeydoor, func_80105834, func_8080057C_chicekeydoor,
     0x7D0, 0, 0.0f, 0, 0, {{0, 2113}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 9218}}, func_80800318_chicekeydoor, NULL};
@@ -64,7 +64,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
 
         case 5:
             if (arg0->unk3C != NULL && func_80800640_chicekeydoor(arg0, actorList_getFromMarker(arg0->unk3C))) {
-                sfx_playFadeShorthand(0x7FFB5D6D, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_56D_DOOR_OPEN, arg0->position, 0x4B000FA);
                 arg0->unk58 = 1.0f;
                 func_80101FDC(arg0, 6);
             }
@@ -78,7 +78,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
                     ml_getdiff_vec3f(DOOR_DATA(key)->pad10, key->position, arg0->position);
                     arg0->unk58 = 4.0f;
                     key->rotation[0] = 90.0f;
-                    sfx_playFadeShorthand(0x7FFB5C56, arg0->position, 0x4B000FA);
+                    sfx_playFadeShorthand(0x7FFB5800 + SFX_456_SWITCH_PRESS, arg0->position, 0x4B000FA);
                     func_80101FDC(arg0, 7);
                 } else {
                     key->rotation[0] = func_800F12D4(arg0->unk58, 1.0f, 0.0f, 0.0f, 90.0f);
@@ -93,7 +93,7 @@ void func_80800000_chicekeydoor(Actor* arg0)
                 func_800F82D4(character_getActiveIndex(), 0);
                 flag_setValueTrue(FLAG_3E2_HFP_SNS_ICE_SAFE_OPEN);
                 _subaddieaudioloop_entrypoint_2(arg0);
-                sfx_playFadeShorthand(0x7FFB5CC7, arg0->position, 0x4B000FA);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_4C7_HEAVYDOOR_SLAM, arg0->position, 0x4B000FA);
                 _subaddieDll_entrypoint_4(arg0, 0);
                 func_80101FDC(arg0, 8);
             } else {
@@ -206,7 +206,7 @@ s32 func_80800640_chicekeydoor(Actor* arg0, Actor* key)
         key->scale = 1.0f;
     }
     if ((prevAngle < 160.0f && key->rotation[1] >= 160.0f) || (prevAngle < 340.0f && key->rotation[1] >= 340.0f)) {
-        sfx_playFadeShorthand((((u16)(u32)(ml_sin_deg(t * 180.0f) * 0.4f + 1227.6001f)) << 21) + 0x1B5E64, key->position, 0x4B000FA);
+        sfx_playFadeShorthand((((u16)(u32)(ml_sin_deg(t * 180.0f) * 0.4f + 1227.6001f)) << 21) + 0x1B5800 + SFX_664_SPIN, key->position, 0x4B000FA);
     }
     return done;
 }

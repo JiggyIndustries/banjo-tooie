@@ -75,16 +75,16 @@ BsScript D_808011B0_bsmum[4] = {
 };
 
 void func_80800000_bsmum(PlayerState *self) {
-    func_8009DE38(self, 0x511, rand_fBounded(0.8f, 1.1f));
+    func_8009DE38(self, SFX_511_MUMBO_JUMP, rand_fBounded(0.8f, 1.1f));
 }
 
 void func_80800040_bsmum(PlayerState *self) {
     if (rand_f() < 0.5f) {
-        func_8009DE38(self, 0x50F, 1.0f);
+        func_8009DE38(self, SFX_50F_MUMBO_OW_1, 1.0f);
         return;
     }
 
-    func_8009DE38(self, 0x510, 1.0f);
+    func_8009DE38(self, SFX_510_MUMBO_OW_2, 1.0f);
 }
 
 void bsmum_entrypoint_0(PlayerState *self) {
@@ -164,17 +164,17 @@ void func_808002B8_bsmum(PlayerState *self, s32 arg1) {
             anctrl_setDuration(anim_ctrl, 1.9f);
             anctrl_setPlaybackType(anim_ctrl, 1);
             anctrl_start(anim_ctrl);
-            func_8009DE38(self, 0x50E, 1.0f);
+            func_8009DE38(self, SFX_50E_MUMBO_DIE, 1.0f);
             return;
         case 2:
             baanim_setEnd(self, 0.812f);
-            func_8009DF94(self, 0x417, 0.8f, 18000);
+            func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 18000);
             func_80800040_bsmum(self);
             baphysics_set_vertical_velocity(self, 400.0f);
             return;
         case 3:
             baanim_setEnd(self, 1.0f);
-            func_8009DF94(self, 0x417, 0.8f, 18000);
+            func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 18000);
             func_80800040_bsmum(self);
             return;
     }
@@ -523,7 +523,7 @@ void func_80800FE0_bsmum(PlayerState *self) {
     baanim_playForDuration_loop(self, ASSET_BC_ANIM_BSMUM_TUMBLE, 0.35f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
     func_80093360(self, 60.0f);
-    func_8009DF18(self, 0x5A3, 1.0f, 0x7FFF);
+    func_8009DF18(self, SFX_5A3_MUMBO_TUMBLE, 1.0f, 0x7FFF);
 }
 
 void func_80801058_bsmum(PlayerState *self) {

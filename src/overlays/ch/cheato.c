@@ -250,7 +250,7 @@ void func_808006B8_chcheato(Actor* arg0)
 {
     f32 sp44[2] = {0.25f, 0.95f};
     //f32* var_s1;
-    s16 temp[2] = {1221, 1222};
+    s16 temp[2] = {SFX_4C5_CHEATO_IDLE_1, SFX_4C6_CHEATO_IDLE_2};
     s32 var_s0;
 
     for (var_s0 = 0; var_s0 < 2; var_s0++)

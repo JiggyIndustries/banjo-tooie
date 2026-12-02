@@ -80,7 +80,7 @@ void func_800C9994(u32 arg0, u32 arg1, u32 arg2)
 }
 
 // Plays a sound with the pitch passed in thousandths (timed call target).
-void func_800C99B4(s32 arg0, s32 arg1, s32 arg2) {
+void func_800C99B4(SfxId arg0, s32 arg1, s32 arg2) {
     func_800C3FF0(arg0, arg1 / 1000.0f, arg2);
 }
 
@@ -145,7 +145,7 @@ void func_800C9B84(void) {
 }
 
 // func_800C9BB4
-void timed_playSfx(f32 arg0, s32 arg1, f32 arg2, s32 arg3) {
+void timed_playSfx(f32 arg0, SfxId arg1, f32 arg2, s32 arg3) {
     timedFunc_set_3(arg0, func_800C99B4, arg1, arg2 * 1000.0f, arg3);
 }
 

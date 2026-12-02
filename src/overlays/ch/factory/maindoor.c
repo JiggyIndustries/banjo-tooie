@@ -16,8 +16,8 @@ s32 func_808003A8_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
 void func_8080041C_chfactorymaindoor(Actor* arg0);
 s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_808004C0_chfactorymaindoor[6] = {19, 1456, 24, 10, 307, 0};
-s16 D_808004CC_chfactorymaindoor[4] = {19, 1223, 24, 0};
+s16 D_808004C0_chfactorymaindoor[6] = {19, SFX_5B0_DOOR_MOVE_LOOP, 24, 10, 307, 0};
+s16 D_808004CC_chfactorymaindoor[4] = {19, SFX_4C7_HEAVYDOOR_SLAM, 24, 0};
 ActorData D_808004D4_chfactorymaindoor = {MARKER_11D_GI_MAIN_DOOR, PROP_3F8_GI_MAIN_DOOR, ASSET_87C_MODEL_GI_ENTRANCE_DOOR, 1, NULL, func_80800078_chfactorymaindoor, func_80105834, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactorymaindoor,
     actor_new, {{-32760, 9218}}, func_808001F0_chfactorymaindoor, NULL};

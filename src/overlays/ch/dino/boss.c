@@ -88,10 +88,10 @@ void func_80802684_chdinoboss(Actor *actor);
 s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data);
 
 f32 D_80802A20_chdinoboss[3] = {3e+02f, 1e+01f, -1.5e+02f};
-s16 D_80802A2C_chdinoboss[4] = {19, 1047, 2, 0};
-s16 D_80802A34_chdinoboss[10] = {19, 1336, 2, 22, 30000, 13, 243, 268, 0, 0};
-s16 D_80802A48_chdinoboss[8] = {19, 1023, 13, 115, 140, 2, 0, 0};
-s16 D_80802A58_chdinoboss[8] = {19, 1337, 2, 24, 13, 243, 268, 0};
+s16 D_80802A2C_chdinoboss[4] = {19, SFX_417_HITTING_AN_ENEMY_3, 2, 0};
+s16 D_80802A34_chdinoboss[10] = {19, SFX_538_TERRY_ATTACK, 2, 22, 30000, 13, 243, 268, 0, 0};
+s16 D_80802A48_chdinoboss[8] = {19, SFX_3FF_CLAW_SWIPE, 13, 115, 140, 2, 0, 0};
+s16 D_80802A58_chdinoboss[8] = {19, SFX_539_TERRY_OW, 2, 24, 13, 243, 268, 0};
 ActorAnimation D_80802A68_chdinoboss[27] = {
     {0.0f, 0, 0},    {9.8f, ASSET_163_ANIM_TERRY_IDLE, 1},   {9.8f, ASSET_163_ANIM_TERRY_IDLE, 1},   {9.8f, ASSET_163_ANIM_TERRY_IDLE, 1},   {9.8f, ASSET_163_ANIM_TERRY_IDLE, 1},  {2.0f, ASSET_162_ANIM_TERRY_FLY_ENTER, 2},
     {4.4f, ASSET_161_ANIM_TERRY_FLY, 769}, {4.8f, ASSET_161_ANIM_TERRY_FLY, 1},  {1.0f, ASSET_15F_ANIM_TERRY_ATTACK, 66},  {4.4f, ASSET_161_ANIM_TERRY_FLY, 1},   {0.45f, ASSET_160_ANIM_TERRY_FLY_FAST, 1}, {4.4f, ASSET_161_ANIM_TERRY_FLY, 1},
@@ -106,18 +106,18 @@ ActorData D_80802B88_chdinoboss = {MARKER_09F_TDL_TERRY_FLIGHT_PAD_SPAWNER, PROP
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_808025E8_chdinoboss, actor_new,
     {{-32768, 1538}}, func_808026D0_chdinoboss, NULL};
 subaddiedialog_UnkStruct0 D_80802BD0_chdinoboss = {0, 0x9C4, 0, ASSET_17B7_DIALOG_TERRY_EGGS_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, 87, 0, 14, 34, 40, 21};
-s16 D_80802BEC_chdinoboss[4] = {19, 1194, 2, 0};
-s16 D_80802BF4_chdinoboss[8] = {19, 1333, 2, 13, 243, 268, 0, 0};
-s16 D_80802C04_chdinoboss[8] = {19, 1332, 2, 24, 13, 243, 268, 0};
+s16 D_80802BEC_chdinoboss[4] = {19, SFX_4AA_UNKNOWN, 2, 0};
+s16 D_80802BF4_chdinoboss[8] = {19, SFX_535_TERRY_IDLE_2, 2, 13, 243, 268, 0, 0};
+s16 D_80802C04_chdinoboss[8] = {19, SFX_534_TERRY_IDLE_1, 2, 24, 13, 243, 268, 0};
 f32 D_80802C14_chdinoboss[5] = {0.045f, 0.088f, 0.138f, 0.185f, -1.0f};
 f32 D_80802C28_chdinoboss[3] = {0.3f, 0.37f, -1.0f};
 f32 D_80802C34_chdinoboss[3] = {0.75f, 0.92f, -1.0f};
 f32 D_80802C40_chdinoboss[3] = {0.3f, 0.65f, -1.0f};
 f32 D_80802C4C_chdinoboss[7] = {0.01f, 0.18f, 0.35f, 0.52f, 0.68f, 0.84f, -1.0f};
-s16 D_80802C68_chdinoboss[8] = {19, 1298, 2, 13, 192, 217, 0, 0};
-s16 D_80802C78_chdinoboss[8] = {19, 1361, 2, 13, 243, 268, 0, 0};
+s16 D_80802C68_chdinoboss[8] = {19, SFX_512_MUMBO_ATTACK_END_1, 2, 13, 192, 217, 0, 0};
+s16 D_80802C78_chdinoboss[8] = {19, SFX_551_UNKNOWN, 2, 13, 243, 268, 0, 0};
 f32 D_80802C88_chdinoboss[4] = {0.44f, 0.5f, 0.56f, -1.0f};
-s16 D_80802C98_chdinoboss[8] = {19, 1333, 2, 13, 153, 179, 0, 0};
+s16 D_80802C98_chdinoboss[8] = {19, SFX_535_TERRY_IDLE_2, 2, 13, 153, 179, 0, 0};
 f32 D_80802CA8_chdinoboss[3] = {-6700.0f, 1300.0f, -4400.0f};
 
 ActorData* chdinoboss_entrypoint_0(void)

@@ -30,8 +30,8 @@ ActorData D_80800818_chdinofoot = {MARKER_2F5_STOMPONADON, PROP_362_STOMPONADON,
     0, 0, func_8080000C_chdinofoot, actor_new, {{-32640, 1168}}, func_808002A8_chdinofoot,
     NULL};
 Vec2f D_80800860_chdinofoot[4] = {{0.0f, 0.0f}, {0.2f, 1.0f}, {0.9f, 1.0f}, {1.0f, 0.0f}};
-s16 D_80800880_chdinofoot[8] = {19, 1358, 24, 13, 192, 217, 2, 0};
-s16 D_80800890_chdinofoot[8] = {19, 1390, 24, 13, 153, 204, 2, 0};
+s16 D_80800880_chdinofoot[8] = {19, SFX_54E_UNKNOWN, 24, 13, 192, 217, 2, 0};
+s16 D_80800890_chdinofoot[8] = {19, SFX_56E_BIG_STEP, 24, 13, 153, 204, 2, 0};
 s16 D_808008A0_chdinofoot[40] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 640, 34, 768, 1024, 1536, 2048, 21, 25, 153, 25, 0, 7, 39, -100, -100, 100,
     100, 45, 200, 300, 31, -14186, 25600, 11, 200, 400, 100, 50, 0, 0, 0, 0, 0, 0, 0, 0

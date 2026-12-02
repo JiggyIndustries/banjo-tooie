@@ -19,8 +19,8 @@ s16 D_80800990_chworlddoors[36] = {
     29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 27, -800, -600, 45, 800, 1000, 14, 0, 40, 22, 4098, 34, 51, 76, 153, 230, 21, 0, 204,
     43, 192, 384, 4, 76, 7, 2, 0, 0, -15563, 0, -15600, 0, -15605, 0
 };
-s16 D_808009D8_chworlddoors[8] = {19, 1651, 32, 2, 10, 217, 0, 0};
-s16 D_808009E8_chworlddoors[8] = {19, 1193, 2, 30, 10, 256, 0, 0};
+s16 D_808009D8_chworlddoors[8] = {19, SFX_673_UNKNOWN, 32, 2, 10, 217, 0, 0};
+s16 D_808009E8_chworlddoors[8] = {19, SFX_4A9_UNKNOWN, 2, 30, 10, 256, 0, 0};
 s32 D_808009F8_chworlddoors[3] = {255, 255, 255};
 ActorData D_80800A04_chworlddoors = {MARKER_158_GENERIC, PROP_51B_WORLD_DOORS, ASSET_966_MODEL_IOH_WORLD_OPENING_UNKNOWN, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
     0, 0, 0.0f, 0, 0, {{2, 4096}}, func_80800750_chworlddoors, func_80108ED0, 0,
@@ -103,7 +103,7 @@ void func_80800214_chworlddoors(Actor* arg0, s32 state)
         case 3:
             arg0->unk58 = 0.8f;
             DOOR_DATA(arg0)->unk1C = 0;
-            func_800C3F48(0x7FFFFC90);
+            func_800C3F48(0x7FFFF800 + SFX_490_GRUNTY_SPELL_ATTACK_2);
             break;
 
         case 4:

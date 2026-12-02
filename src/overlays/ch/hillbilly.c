@@ -73,7 +73,7 @@ ActorData D_80800C60_chhillbilly = {
     _sucoasterhit_entrypoint_0, 0, 0, func_8080000C_chhillbilly, actor_new, {{-31694, 21533}},
     func_80800540_chhillbilly, D_80800B40_chhillbilly
 };
-s16 D_80800CA8_chhillbilly[6] = {19, 1231, 13, 243, 268, 0};
+s16 D_80800CA8_chhillbilly[6] = {19, SFX_4CF_HILLBILLY_EMERGE, 13, 243, 268, 0};
 s16 D_80800CB4_chhillbilly[30] = {
     29, ASSET_78A_MODEL_HILLBILLY_UNKNOWN, 39, 100, 200, 200, 400, 27, -800, -700, 21, 0, 102, 43, 768, 1024, 44, -150, 300,
     -150, 150, 400, 150, 7, 3, 4, 128, 22, 386, 0

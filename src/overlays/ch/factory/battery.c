@@ -337,8 +337,8 @@ void func_80800760_chfactorybattery(Actor *actor)
     }
 }
 
-s16 D_80801B60_chfactorybattery[12] = {19, 1237, 22, 10000, 13, 204, 230, 1, 200, 6000, 0, 0};
-s16 D_80801B78_chfactorybattery[8] = {19, 1326, 13, 307, 358, 22, 14000, 0};
+s16 D_80801B60_chfactorybattery[12] = {19, SFX_4D5_UNKNOWN, 22, 10000, 13, 204, 230, 1, 200, 6000, 0, 0};
+s16 D_80801B78_chfactorybattery[8] = {19, SFX_52E_SPARK_LOOP, 13, 307, 358, 22, 14000, 0};
 Vec2f D_80801B88_chfactorybattery[4] = {{0.0f, 0.0f}, {0.4f, 0.0f}, {0.8f, 1.0f}, {1.0f, 0.0f}};
 ActorData D_80801BA8_chfactorybattery = {
     MARKER_124_GI_BATTERY, PROP_28C_GI_BATTERY, ASSET_7E4_MODEL_GI_BATTERY, 6, D_80801AC4_chfactorybattery, func_80800AB8_chfactorybattery, func_80105834,

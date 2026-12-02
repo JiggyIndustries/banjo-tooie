@@ -813,24 +813,24 @@ void func_80801218_chsabreman(Actor *actor)
     }
 }
 
-s16 D_80801E30_chsabreman[8] = {19, 1028, 13, 243, 268, 22, 10000, 0};
-s16 D_80801E40_chsabreman[8] = {19, 1023, 13, 243, 268, 22, 18000, 0};
-s16 D_80801E50_chsabreman[8] = {19, 1387, 13, 217, 243, 22, 18000, 0};
+s16 D_80801E30_chsabreman[8] = {19, SFX_404_BANJO_LANDING_04, 13, 243, 268, 22, 10000, 0};
+s16 D_80801E40_chsabreman[8] = {19, SFX_3FF_CLAW_SWIPE, 13, 243, 268, 22, 18000, 0};
+s16 D_80801E50_chsabreman[8] = {19, SFX_56B_COLD_IDLE, 13, 217, 243, 22, 18000, 0};
 s16 D_80801E60_chsabreman[22] = {1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
-s16 D_80801E8C_chsabreman[8] = {19, 1482, 13, 243, 268, 24, 0, 0};
+s16 D_80801E8C_chsabreman[8] = {19, SFX_5CA_UNKNOWN, 13, 243, 268, 24, 0, 0};
 f32 D_80801E9C_chsabreman[10] = {0.26f, 0.29f, 0.32f, 0.35f, 0.5f, 0.53f, 0.56f, 0.59f, 0.62f, -1.0f};
-s16 D_80801EC4_chsabreman[8] = {19, 1477, 24, 13, 243, 268, 0, 0};
+s16 D_80801EC4_chsabreman[8] = {19, SFX_5C5_SABREMAN_HIT, 24, 13, 243, 268, 0, 0};
 s16 D_80801ED4_chsabreman[20] = {29, ASSET_9DD_SPRITE_SMOKE_1, 34, 76, 89, 102, 115, 21, 51, 179, 42, 12, 51, 256, 384, 14, 5, 15, 0, 0};
-s16 D_80801EFC_chsabreman[6] = {19, 1186, 22, 14000, 0, 0};
-s16 D_80801F08_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
-s16 D_80801F14_chsabreman[12] = {19, 1480, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
-s16 D_80801F2C_chsabreman[12] = {19, 1481, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
-s16 D_80801F44_chsabreman[12] = {19, 1097, 13, 217, 243, 22, 12000, 1, 60, 900, 0, 0};
+s16 D_80801EFC_chsabreman[6] = {19, SFX_4A2_SHWOOP, 22, 14000, 0, 0};
+s16 D_80801F08_chsabreman[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 22, 14000, 0, 0};
+s16 D_80801F14_chsabreman[12] = {19, SFX_5C8_SABREMAN_IDLE_1, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
+s16 D_80801F2C_chsabreman[12] = {19, SFX_5C9_SABREMAN_IDLE_2, 13, 243, 268, 22, 14000, 1, 60, 900, 0, 0};
+s16 D_80801F44_chsabreman[12] = {19, SFX_449_BANJO_HEADSCRATCH, 13, 217, 243, 22, 12000, 1, 60, 900, 0, 0};
 f32 D_80801F5C_chsabreman[4] = {0.3f, 0.36f, 0.42f, -1.0f};
-s16 D_80801F6C_chsabreman[6] = {19, 1047, 22, 14000, 0, 0};
+s16 D_80801F6C_chsabreman[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 22, 14000, 0, 0};
 s16 D_80801F78_chsabreman[8] = {774, 1, 60, 900, 7, 22, 14000, 0};
-s16 D_80801F88_chsabreman[8] = {19, 1478, 13, 243, 268, 17, 0, 0};
-s16 D_80801F98_chsabreman[12] = {19, 1479, 13, 243, 268, 17, 0, 0, 0, 0, 0, 0};
+s16 D_80801F88_chsabreman[8] = {19, SFX_5C6_SLEEP_1, 13, 243, 268, 17, 0, 0};
+s16 D_80801F98_chsabreman[12] = {19, SFX_5C7_SLEEP_2, 13, 243, 268, 17, 0, 0, 0, 0, 0, 0};
 
 void func_8080158C_chsabreman(Actor *actor)
 {

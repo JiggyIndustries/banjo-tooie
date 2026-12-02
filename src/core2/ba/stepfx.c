@@ -67,7 +67,7 @@ void func_800A2848(struct FxStep* step, s32 event, s32 player_index)
             if (is_splash_event || in_water)
                 _fxstep_entrypoint_13((step), 14);
             else
-                func_8009DB04(player, 0x448, 1.0f, 5000);
+                func_8009DB04(player, SFX_448_LOCKUP_CLOSING, 1.0f, 5000);
             break;
         case 14:
             _bashake_entrypoint_0(player, 0, 0);
@@ -121,7 +121,7 @@ void func_800A2A00(struct FxStep* step, s32 event, s32 player_index)
             snow_amount = _basnowball_entrypoint_5(player);
             _basnowball_entrypoint_10(player);
             sfx_volume = ml_map_f(snow_amount, 0.0f, 1.0f, 1.5f, 0.85f);
-            func_8009DB04(player, 0x56E, sfx_volume,
+            func_8009DB04(player, SFX_56E_BIG_STEP, sfx_volume,
                           (s32) ml_map_f(snow_amount, 0.0f, 1.0f, 8000.0f, 32767.0f));
             if (snow_amount == 1.0f) {
                 _bashake_entrypoint_0(player, 1, 2);
@@ -142,12 +142,12 @@ void func_800A2A00(struct FxStep* step, s32 event, s32 player_index)
             _bashake_entrypoint_0(player, 1, 2);
             return;
         case 16:
-            func_8009DBF0(player, 0x4C7, 1.3f);
+            func_8009DBF0(player, SFX_4C7_HEAVYDOOR_SLAM, 1.3f);
             _bashake_entrypoint_0(player, 1, 2);
             _bsvan_entrypoint_2(player);
             return;
         case 7:
-            func_8009DC98(player, 0x4C1, 0.9f, 0.92f);
+            func_8009DC98(player, SFX_4C1_UNKNOWN, 0.9f, 0.92f);
             _bashake_entrypoint_0(player, 1, 2);
             _bswasher_entrypoint_0(player);
             return;

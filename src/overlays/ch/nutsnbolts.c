@@ -29,7 +29,7 @@ void func_808008FC_chnutsnbolts(Actor* arg0);
 void func_80800024_chnutsnbolts(Actor* arg0);
 s32 func_808005D0_chnutsnbolts(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800CC0_chnutsnbolts[8] = {19, 1114, 13, 320, 345, 22, 14000, 0};
+s16 D_80800CC0_chnutsnbolts[8] = {19, SFX_45A_METALLIC_THUD, 13, 320, 345, 22, 14000, 0};
 ActorAnimation D_80800CD0_chnutsnbolts[12] = {
     {0.0f, 0, 0},
     {1.6f, ASSET_2E3_ANIM_NUTS_N_BOLTS_1_REST, 76},
@@ -96,11 +96,11 @@ ActorData D_80800EB8_chnutsnbolts = {
     32, 0, func_80800024_chnutsnbolts, actor_new, {{-32734, 21533}}, func_808005D0_chnutsnbolts,
     D_80800DF0_chnutsnbolts
 };
-s16 D_80800F00_chnutsnbolts[10] = {19, 1473, 13, 179, 204, 1, 1500, 5000, 0, 0};
+s16 D_80800F00_chnutsnbolts[10] = {19, SFX_5C1_METAL_CLANK_1, 13, 179, 204, 1, 1500, 5000, 0, 0};
 Vec2f D_80800F14_chnutsnbolts[3] = {{0.0f, 0.1f}, {0.5f, 1.0f}, {1.0f, 0.1f}};
-s16 D_80800F2C_chnutsnbolts[8] = {19, 1202, 13, 217, 243, 22, 14000, 0};
+s16 D_80800F2C_chnutsnbolts[8] = {19, SFX_4B2_UNKNOWN, 13, 217, 243, 22, 14000, 0};
 f32 D_80800F3C_chnutsnbolts[3] = {0.6f, 0.9f, -1.0f};
-s16 D_80800F48_chnutsnbolts[8] = {19, 1202, 13, 192, 217, 22, 14000, 0};
+s16 D_80800F48_chnutsnbolts[8] = {19, SFX_4B2_UNKNOWN, 13, 192, 217, 22, 14000, 0};
 f32 D_80800F58_chnutsnbolts[6] = {0.2f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
 
 ActorData* chnutsnbolts_entrypoint_0(void)

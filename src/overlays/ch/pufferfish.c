@@ -50,8 +50,8 @@ s16 D_80801238_chpufferfish[40] = {
     29, ASSET_9D9_SPRITE_BUBBLE, 22, 4100, 27, 150, 150, 21, 0, 204, 43, 512, 768, 44, 0, 0, 0, 0, 100, 0, 32, -1,
     -257, 34, 12, 23, 12, 23, 14, 100, 200, 47, 64, 64, 0, 0, 2560, 0, 51, 0
 };
-s16 D_80801288_chpufferfish[8] = {19, 1275, 10, 204, 22, 30000, 27, 0};
-s16 D_80801298_chpufferfish[8] = {19, 1457, 27, 1, 1000, 3000, 0, 0};
+s16 D_80801288_chpufferfish[8] = {19, SFX_4FB_BURST, 10, 204, 22, 30000, 27, 0};
+s16 D_80801298_chpufferfish[8] = {19, SFX_5B1_PUFFERFISH_INFLATE, 27, 1, 1000, 3000, 0, 0};
 ActorData D_808012A8_chpufferfish = {
     MARKER_130_PUFFERFISH, PROP_29A_PUFFERFISH, ASSET_6E6_MODEL_PUFFERFISH, 1, D_80801174_chpufferfish, func_80800040_chpufferfish, func_80105834,
     actor_draw, 0x1770, 0, 0.0f, 0, 0, {{32, 353}}, NULL, func_80108ED0, 0, 0,

@@ -86,7 +86,7 @@ subaddiedialog_UnkStruct1 D_80800F58_chmineprospector[7] = {
     {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 subaddiedialog_UnkStruct1 D_80800F90_chmineprospector[4] = {{1, ASSET_F8F_DIALOG_BULLION_BILL_THANKS_AGAIN, 2, 0}, {512, ASSET_F8F_DIALOG_BULLION_BILL_THANKS_AGAIN, 2, 0}, {0x400, ASSET_F8F_DIALOG_BULLION_BILL_THANKS_AGAIN, 2, 0}, {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0}};
-s16 D_80800FB0_chmineprospector[6] = {19, 1252, 13, 192, 204, 0};
+s16 D_80800FB0_chmineprospector[6] = {19, SFX_4E4_UNKNOWN, 13, 192, 204, 0};
 f32 D_80800FBC_chmineprospector[4] = {220.0f, 180.0f, 180.0f, 160.0f};
 ActorAnimation D_80800FCC_chmineprospector[9] = {
     {0.0f, 0, 0},
@@ -111,17 +111,17 @@ ActorData D_808010BC_chmineprospector = {MARKER_1A7_GGM_DILBERTA, PROP_152_GGM_D
     actor_draw, 0, 0, 1.0f, 0, 0, {{16388, 288}}, func_80800E00_chmineprospector,
     NULL, 0, 0, func_80800BF4_chmineprospector, actor_new, {{-32256, 1426}},
     func_80800CD4_chmineprospector, NULL};
-s16 D_80801104_chmineprospector[4] = {19, 1105, 24, 0};
+s16 D_80801104_chmineprospector[4] = {19, SFX_451_WALKING_NOISE_8, 24, 0};
 subaddiedialog_UnkStruct2 D_8080110C_chmineprospector = {FLAG_082_DIALOG_GGM_BULLION_BILL, 0, 300, 63, 0, 12, 6, 50, 2};
-s16 D_8080111C_chmineprospector[6] = {19, 1251, 13, 192, 204, 0};
-s16 D_80801128_chmineprospector[6] = {19, 1049, 22, 9000, 0, 0};
-s16 D_80801134_chmineprospector[8] = {19, 1253, 22, 28000, 13, 192, 217, 0};
+s16 D_8080111C_chmineprospector[6] = {19, SFX_4E3_UNKNOWN, 13, 192, 204, 0};
+s16 D_80801128_chmineprospector[6] = {19, SFX_419_BANJO_LANDING_09, 22, 9000, 0, 0};
+s16 D_80801134_chmineprospector[8] = {19, SFX_4E5_UNKNOWN, 22, 28000, 13, 192, 217, 0};
 f32 D_80801144_chmineprospector[9] = {0.14f, 0.32f, 0.5f, 0.596f, 0.678f, 0.762f, 0.855f, 0.965f, -1.0f};
-s16 D_80801168_chmineprospector[8] = {19, 1049, 22, 6000, 13, 371, 396, 0};
-s16 D_80801178_chmineprospector[6] = {19, 1049, 13, 281, 307, 0};
-s16 D_80801184_chmineprospector[8] = {19, 1049, 22, 14000, 10, 281, 0, 0};
-s16 D_80801194_chmineprospector[6] = {19, 1105, 22, 15000, 0, 0};
-s16 D_808011A0_chmineprospector[6] = {19, 1082, 13, 460, 509, 0};
+s16 D_80801168_chmineprospector[8] = {19, SFX_419_BANJO_LANDING_09, 22, 6000, 13, 371, 396, 0};
+s16 D_80801178_chmineprospector[6] = {19, SFX_419_BANJO_LANDING_09, 13, 281, 307, 0};
+s16 D_80801184_chmineprospector[8] = {19, SFX_419_BANJO_LANDING_09, 22, 14000, 10, 281, 0, 0};
+s16 D_80801194_chmineprospector[6] = {19, SFX_451_WALKING_NOISE_8, 22, 15000, 0, 0};
+s16 D_808011A0_chmineprospector[6] = {19, SFX_43A_BANJO_HUIII, 13, 460, 509, 0};
 f32 D_808011AC_chmineprospector[5] = {0.27f, 0.5f, -1.0f, 0.0f, 0.0f};
 
 ActorData* chmineprospector_entrypoint_0(void)

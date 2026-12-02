@@ -40,8 +40,8 @@ ActorData D_80800BE8_chdumbwaiterlift = {MARKER_0A6_DUMBWAITER_LIFT, PROP_3E0_DU
     0x1F4, 0, 0.0f, 0, 0, {{8192, 2052}}, func_80800268_chdumbwaiterlift, NULL, 0,
     0, func_8080000C_chdumbwaiterlift, actor_new, {{-32760, 1042}}, func_808002C0_chdumbwaiterlift,
     NULL};
-s16 D_80800C30_chdumbwaiterlift[8] = {19, 1465, 2, 14, 243, 268, 25, 0};
-s16 D_80800C40_chdumbwaiterlift[8] = {19, 1223, 24, 2, 0, 0, 0, 0};
+s16 D_80800C30_chdumbwaiterlift[8] = {19, SFX_5B9_MACHINE_MOVE_LOOP, 2, 14, 243, 268, 25, 0};
+s16 D_80800C40_chdumbwaiterlift[8] = {19, SFX_4C7_HEAVYDOOR_SLAM, 24, 2, 0, 0, 0, 0};
 
 ActorData* chdumbwaiterlift_entrypoint_0(void)
 {

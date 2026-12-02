@@ -7,7 +7,7 @@ s16 D_80800150_chterryteeth[32] = {
     1552, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
     -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 0
 };
-s16 D_80800190_chterryteeth[10] = {19, 1043, 10, 230, 22, 28000, 1, 6500, 6500, 0};
+s16 D_80800190_chterryteeth[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 6500, 6500, 0};
 ActorData D_808001A4_chterryteeth = {MARKER_0AC_DOOR, PROP_396_TERRY_TEETH, ASSET_970_MODEL_IOH_TDL_TEETH_ENTRANCE, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_396_TDL_OPEN,
     0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800000_chterryteeth, actor_new,
     {{-32768, 9218}}, func_8080006C_chterryteeth, NULL};

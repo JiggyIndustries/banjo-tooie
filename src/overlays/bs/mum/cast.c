@@ -30,7 +30,7 @@ void func_80800000_bsmumcast(PlayerState *self, s32 arg1) {
         case 3:
             flag_setValue(FLAG3_9DF_MUMBO_SPELL_DONE, FALSE);
             baanim_playForDuration_onceSmooth(self, ASSET_FB_ANIM_BSMUMCAST_EXIT, 3.0f);
-            func_8009DB04(self, 0x3FE, 1.0f, 0x7FFF);
+            func_8009DB04(self, SFX_3FE_MUMBO_UMENAKA, 1.0f, 0x7FFF);
             func_800FCAE0(0x60, 0, 0x708);
             func_800FCA90(0x60);
             func_8009EAA0(0);

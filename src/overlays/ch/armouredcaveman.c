@@ -30,8 +30,8 @@ ActorData D_80800B20_charmouredcaveman = {MARKER_313_ARMORED_CAVEMAN, PROP_3AB_A
     NULL};
 f32 D_80800B68_charmouredcaveman[4] = {2e+02f, 2e+02f, 2e+02f, 1.2e+02f};
 s16 D_80800B78_charmouredcaveman[22] = {29, ASSET_9E3_SPRITE_ORANGE_SPARKLE, 21, 0, 153, 34, 56, 66, 35, 46, 43, 102, 128, 45, 300, 400, 11, 20, 30, 5, 0, 0};
-s16 D_80800BA4_charmouredcaveman[6] = {19, 1045, 13, 243, 268, 0};
-s16 D_80800BB0_charmouredcaveman[6] = {19, 1053, 13, 268, 294, 0};
+s16 D_80800BA4_charmouredcaveman[6] = {19, SFX_415_HITTING_AN_ENEMY_1, 13, 243, 268, 0};
+s16 D_80800BB0_charmouredcaveman[6] = {19, SFX_41D_PULLING_NOISE, 13, 268, 294, 0};
 f32 D_80800BBC_charmouredcaveman[4] = {0.44f, 0.54f, 0.62f, -1.0f};
 extern s16 D_80800BFC_charmouredcaveman[6];
 
@@ -230,7 +230,7 @@ void func_8080072C_charmouredcaveman(Actor* arg0)
 {
     f32 frames[4] = {0.15f, 0.25f, 0.35f, 0.45f};
     f32 pitch[4] = {0.9f, 1.1f, 1.05f, 1.0f};
-    s16 sfx[4] = {1468, 1469, 1469, 1468};
+    s16 sfx[4] = {SFX_5BC_CAVEMAN_TALK_1, SFX_5BD_CAVEMAN_TALK_2, SFX_5BD_CAVEMAN_TALK_2, SFX_5BC_CAVEMAN_TALK_1};
     s16 volume[4] = {28000, 22000, 22000, 22000};
     s32 i;
 
@@ -249,9 +249,9 @@ void func_8080072C_charmouredcaveman(Actor* arg0)
 }
 
 s16 D_80800BFC_charmouredcaveman[6] = {774, 1, 200, 3000, 7, 0};
-s16 D_80800C08_charmouredcaveman[6] = {19, 1468, 13, 153, 179, 0};
-s16 D_80800C14_charmouredcaveman[6] = {19, 1047, 13, 243, 268, 0};
-s16 D_80800C20_charmouredcaveman[8] = {19, 1462, 13, 243, 268, 24, 0, 0};
+s16 D_80800C08_charmouredcaveman[6] = {19, SFX_5BC_CAVEMAN_TALK_1, 13, 153, 179, 0};
+s16 D_80800C14_charmouredcaveman[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 243, 268, 0};
+s16 D_80800C20_charmouredcaveman[8] = {19, SFX_5B6_CAVEMAN_SCARED, 13, 243, 268, 24, 0, 0};
 
 void func_808008B0_charmouredcaveman(Actor* arg0)
 {

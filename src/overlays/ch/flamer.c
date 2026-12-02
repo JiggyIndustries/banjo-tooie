@@ -35,7 +35,7 @@ s32 func_80800594_chflamer(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800B20_chflamer = {MARKER_30B_FLAMER, PROP_3A2_FLAMER, 0xFFFF, 1, NULL, func_80800050_chflamer, func_80105834, func_80800434_chflamer,
     0, 0, 0.0f, 0, 0, {{2, 0}}, NULL, NULL, 0x1BC, 0, func_8080000C_chflamer, actor_new,
     {{-32768, 2}}, func_80800594_chflamer, NULL};
-s16 D_80800B68_chflamer[10] = {19, 1155, 22, 14000, 14, 307, 368, 384, 0, 0};
+s16 D_80800B68_chflamer[10] = {19, SFX_483_FIRE_CRACKING, 22, 14000, 14, 307, 368, 384, 0, 0};
 s32 D_80800B7C_chflamer[3] = {224, 224, 128};
 
 ActorData* chflamer_entrypoint_0(void)

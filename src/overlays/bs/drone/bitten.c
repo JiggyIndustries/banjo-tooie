@@ -163,7 +163,7 @@ void bsdronebitten_entrypoint_9(PlayerState* self) {
     case 0:
         if (_bamovegoto_entrypoint_4(self) != 0) {
             func_8009D9D4(self);
-            func_8009DB04(self, 0x417, 0.8f, 0x4650);
+            func_8009DB04(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
             _bashake_entrypoint_0(self, 3, 1);
             _badust_entrypoint_8(self);
             if (player_getCurrentHealth(self) == 0)

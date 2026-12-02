@@ -240,7 +240,7 @@ s32 chfantasydrillfield_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_0F_SKELETON_EXPLODE_CREATED:
-            sfx_playFadeShorthand(0x59919413, arg0->position, 0x4B000FA);
+            sfx_playFadeShorthand(0x59919000 + SFX_413_EXPLOSION_1, arg0->position, 0x4B000FA);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80800950_chfantasydrillfield);
             func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, D_80800988_chfantasydrillfield);
             return TRUE;

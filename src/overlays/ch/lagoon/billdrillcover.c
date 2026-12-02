@@ -13,7 +13,7 @@ s16 D_80800378_chlagoonbilldrillcover[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 153, 25, 0, 7, 45, 50, 75, 32, -32,
     -32648, 11, 50, 80, -5, 5, 0
 };
-s16 D_808003B0_chlagoonbilldrillcover[16] = {19, 1268, 13, 153, 179, 22, 28000, 1, 1250, 2500, 0, 0, 0, 0, 0, 0};
+s16 D_808003B0_chlagoonbilldrillcover[16] = {19, SFX_4F4_SMASH, 13, 153, 179, 22, 28000, 1, 1250, 2500, 0, 0, 0, 0, 0, 0};
 
 ActorData* chlagoonbilldrillcover_entrypoint_0(void)
 {

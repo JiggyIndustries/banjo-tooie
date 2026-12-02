@@ -16,7 +16,7 @@ void func_80800000_bsmumsplat(PlayerState *self) {
     baanim_playForDuration_onceStartingAt(self, ASSET_CB_ANIM_BSMUMSPLAT, 3.08f, 0.085f);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
     _bssplat_entrypoint_0(self);
-    func_8009DF18(self, 0x50F, 1.0f, 0x7FFF);
+    func_8009DF18(self, SFX_50F_MUMBO_OW_1, 1.0f, 0x7FFF);
     func_8009BA9C(self, NULL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     self->unk15C.word = 0;
@@ -36,7 +36,7 @@ void func_808000A0_bsmumsplat(PlayerState *self) {
         next_state = BS_STATE_E9;
     }
     if (anctrl_isAt(anim_ctrl, 0.48f) != 0) {
-        func_8009DB04(self, 0x4B1, 0.9f, 28000);
+        func_8009DB04(self, SFX_4B1_TWINKLY_POP, 0.9f, 28000);
     }
     if (anctrl_isAt(anim_ctrl, 0.7414f) != 0) {
         next_state = BS_STATE_EF;

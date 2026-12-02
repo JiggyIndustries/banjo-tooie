@@ -11,7 +11,7 @@ ActorData D_808002B0_chshockjump = {MARKER_0D4_SHOCK_SPRING_PAD, PROP_210_SHOCK_
 ActorData D_808002F8_chshockjump = {MARKER_045_FLIGHT_PAD, PROP_234_FLIGHT_PAD, ASSET_636_MODEL_FLIGHT_PAD, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
     0, 0, 0.0f, 0, 0, {{16512, 6144}}, NULL, func_80108ED0, 0, 0, func_80800228_chshockjump,
     actor_new, {{-32760, 11282}}, func_808000AC_chshockjump, NULL};
-s16 D_80800340_chshockjump[16] = {19, 1165, 13, 217, 243, 24, 1, 5000, 12000, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800340_chshockjump[16] = {19, SFX_48D_GLASS_BREAKING_7, 13, 217, 243, 24, 1, 5000, 12000, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chshockjump_entrypoint_0(void) //Shock Spring Pad
 {

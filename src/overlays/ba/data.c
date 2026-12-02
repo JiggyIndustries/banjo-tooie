@@ -3,10 +3,10 @@
 extern void _bswalk_entrypoint_22(PlayerState *, f32);
 extern void _bsfirstp_entrypoint_25(PlayerState *, f32);
 
-BaData_1 D_80801060_badata[4] = {{1400, 22000, 1.0f}, {1401, 22000, 1.0f}, {1402, 22000, 1.0f}, {1403, 22000, 1.0f}};
-BaData_1 D_80801080_badata[4] = {{17811, 22000, 1.0f}, {17812, 22000, 1.0f}, {17813, 22000, 1.0f}, {17814, 22000, 1.0f}};
-BaData_1 D_808010A0_badata[2] = {{1295, 22000, 1.0f}, {1296, 22000, 1.0f}};
-BaData_1 D_808010B0_badata[3] = {{1383, 22000, 1.2f}, {1383, 22000, 1.25f}, {1383, 22000, 1.3f}};
+BaData_1 D_80801060_badata[4] = {{SFX_578_BANJO_OW_1, 22000, 1.0f}, {SFX_579_BANJO_OW_2, 22000, 1.0f}, {SFX_57A_BANJO_OW_3, 22000, 1.0f}, {SFX_57B_BANJO_OW_4, 22000, 1.0f}};
+BaData_1 D_80801080_badata[4] = {{0x4000 + SFX_593_KAZOOIE_OW_1, 22000, 1.0f}, {0x4000 + SFX_594_KAZOOIE_OW_2, 22000, 1.0f}, {0x4000 + SFX_595_KAZOOIE_OW_3, 22000, 1.0f}, {0x4000 + SFX_596_KAZOOIE_OW_4, 22000, 1.0f}};
+BaData_1 D_808010A0_badata[2] = {{SFX_50F_MUMBO_OW_1, 22000, 1.0f}, {SFX_510_MUMBO_OW_2, 22000, 1.0f}};
+BaData_1 D_808010B0_badata[3] = {{SFX_567_GRUNTLING_NOISE_1, 22000, 1.2f}, {SFX_567_GRUNTLING_NOISE_1, 22000, 1.25f}, {SFX_567_GRUNTLING_NOISE_1, 22000, 1.3f}};
 BaData_5 D_808010C8_badata[36] = {{D_80801060_badata, 4, 0.81f}, {D_80801080_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.81f}, {D_80801080_badata, 4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata,
@@ -20,9 +20,9 @@ BaData_5 D_808010C8_badata[36] = {{D_80801060_badata, 4, 0.81f}, {D_80801080_bad
     4, 0.0f}, {D_80801060_badata, 4, 0.8f}, {D_80801060_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.0f}, {D_80801060_badata, 4, 0.0f}, {D_80801080_badata, 4, 0.0f}, {D_80801060_badata,
     4, 0.0f}};
-BaData_1 D_80801278_badata[1] = {{1085, 22000, 1.0f}};
-BaData_1 D_80801280_badata[1] = {{17470, 28000, 1.0f}};
-BaData_1 D_80801288_badata[2] = {{1297, 22000, 1.0f}, {1240, 22000, 1.35f}};
+BaData_1 D_80801278_badata[1] = {{SFX_43D_BANJO_HUI, 22000, 1.0f}};
+BaData_1 D_80801280_badata[1] = {{0x4000 + SFX_43E_KAZOOIE_HEGH, 28000, 1.0f}};
+BaData_1 D_80801288_badata[2] = {{SFX_511_MUMBO_JUMP, 22000, 1.0f}, {SFX_4D8_T_REX_JUMP_1, 22000, 1.35f}};
 BaData_5 D_80801298_badata[36] = {{D_80801278_badata, 1, 0.81f}, {D_80801280_badata, 1, 0.0f}, {D_80801278_badata,
     1, 0.81f}, {D_80801280_badata, 1, 0.0f}, {D_80801278_badata, 1, 0.0f}, {D_80801278_badata,
     1, 0.0f}, {D_80801278_badata, 1, 0.0f}, {D_80801278_badata, 1, 0.0f}, {D_80801278_badata,

@@ -89,7 +89,7 @@ void func_808001C4_bsbeefly(PlayerState* self)
             if (anctrl_isAt(anim_ctrl, 0.266f)) 
             {
                 baphysics_set_vertical_velocity(self, 1600.0f);
-                func_8009DE38(self, 0x406, 0.7f);
+                func_8009DE38(self, SFX_406_TAKING_FLIGHT_LIFTOFF, 0.7f);
                 self->unk15C.word = 1;
             }
             break;

@@ -14,7 +14,7 @@ ActorData D_80800400_chklungoforcefield = {MARKER_0B4_KLUNGO_FORCE_FIELD, PROP_4
     NULL};
 f32 D_80800448_chklungoforcefield[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
 s32 D_80800460_chklungoforcefield[3] = {0x20, 0xE0, 0xFF};
-s16 D_8080046C_chklungoforcefield[10] = {19, 1463, 14, 243, 268, 25, 22, 8000, 0, 0};
+s16 D_8080046C_chklungoforcefield[10] = {19, SFX_5B7_FORCE_FIELD_LOOP, 14, 243, 268, 25, 22, 8000, 0, 0};
 
 ActorData* chklungoforcefield_entrypoint_0(void)
 {

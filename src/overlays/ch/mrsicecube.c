@@ -47,13 +47,13 @@ ActorData D_808009E4_chmrsicecube = {MARKER_0A8_BREAKABLE_UNKNOWN, PROP_3E2_HFP_
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
 s32 D_80800A3C_chmrsicecube[2] = {-1, -1};
 subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {FLAG_1C5_DIALOG_HFP_MILDRED_ICE_CUBE, 0, 600, 167, 0, 12, 0, 0, 3};
-s16 D_80800A54_chmrsicecube[8] = {19, 1176, 24, 10, 422, 32, 0, 0};
-s16 D_80800A64_chmrsicecube[8] = {19, 1165, 24, 13, 307, 332, 0, 0};
+s16 D_80800A54_chmrsicecube[8] = {19, SFX_498_GRUNTY_FALLING_OFF_1, 24, 10, 422, 32, 0, 0};
+s16 D_80800A64_chmrsicecube[8] = {19, SFX_48D_GLASS_BREAKING_7, 24, 13, 307, 332, 0, 0};
 s16 D_80800A74_chmrsicecube[34] = {
     29, ASSET_75E_MODEL_ICE_SHARD, 22, 5510, 43, 640, 768, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34, 640,
     1024, 256, 384, 21, 0, 204, 14, 80, 120, 7, 2, 4, 102, 0
 };
-s16 D_80800AB8_chmrsicecube[12] = {19, 1151, 13, 243, 268, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800AB8_chmrsicecube[12] = {19, SFX_47F_TINKER_ATTENTION, 13, 243, 268, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chmrsicecube_entrypoint_0(void)
 {

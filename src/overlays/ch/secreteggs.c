@@ -54,11 +54,11 @@ void func_80800118_chsecreteggs(Actor* arg0)
         f32 sp30[3] = {0.78f, 0.84f, -1.0f};
         if (func_80101E4C(arg0, sp3C) != 0)
         {
-            sfx_playFadeShorthand(0xF2EFA53F, arg0->position, 0x04B000FA);
+            sfx_playFadeShorthand(0xF2EFA000 + SFX_53F_SECRET_EGG_IDLE, arg0->position, 0x04B000FA);
         }
         else if (func_80101E4C(arg0, sp30) != 0)
         {
-            sfx_playFadeShorthand(0xBFCFA53D, arg0->position, 0x04B000FA);
+            sfx_playFadeShorthand(0xBFCFA000 + SFX_53D_SECRET_EGG_BOUNCE, arg0->position, 0x04B000FA);
         }
         if (arg0->unk7A_5)
         {
@@ -74,7 +74,7 @@ void func_80800118_chsecreteggs(Actor* arg0)
     case 2:
         if (func_80101E14(arg0, 0.32f) != 0)
         {
-            sfx_playFadeShorthand(0x7FFF4561, arg0->position, 0x04B000FA);
+            sfx_playFadeShorthand(0x7FFF4000 + SFX_561_EGG_HATCH, arg0->position, 0x04B000FA);
         }
         if (func_80101E14(arg0, 0.4f) != 0)
         {

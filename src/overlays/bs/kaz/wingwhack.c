@@ -114,7 +114,7 @@ void func_80800148_bskazwingwhack(PlayerState *self) {
     baphysics_set_vertical_velocity(self, 0.0f);
     baphysics_set_gravity(self, -200.0f);
     baphysics_set_terminal_velocity(self, -60.0f);
-    func_8009DEC0(self, 0x459E, 0.95f, 1.05f, 26000, 26000);
+    func_8009DEC0(self, 0x4000 + SFX_59E_KAZOOIE_WING_WHACK, 0.95f, 1.05f, 26000, 26000);
     func_8009E4AC(self);
     self->unk170 = func_8009E138(self, 1);
 }
@@ -135,13 +135,13 @@ void func_80800278_bskazwingwhack(PlayerState *self) {
     }
     func_8009E55C(self, 1, var_f0);
     if (baanim_isAt(self, 0.05f) != 0) {
-        func_8009DF94(self, 0x3FF, 1.1f, 12000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 1.1f, 12000);
     }
     if (baanim_isAt(self, 0.24f) != 0) {
-        func_8009DF94(self, 0x3FF, 1.0f, 12000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 1.0f, 12000);
     }
     if (baanim_isAt(self, 0.48f) != 0) {
-        func_8009DF94(self, 0x3FF, 0.9f, 12000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 0.9f, 12000);
     }
     if ((temp_f0 > 0.16f) && (temp_f0 < 0.82f)) {
         func_800F3BD0(self, 7, sp38);
@@ -204,22 +204,22 @@ void func_80800580_bskazwingwhack(PlayerState *self) {
     baflag_clear(self, BA_FLAG_36);
     func_8009B9F0(self, func_800F3780(animTimer, D_80800920_bskazwingwhack, 0x2C));
     if (anctrl_isAt(animCtrl, 0.104f) != 0) {
-        func_8009DF18(self, 0x459F, 1.0f, 26000);
+        func_8009DF18(self, 0x4000 + SFX_59F_KAZOOIE_ATTACK_1, 1.0f, 26000);
     }
     if (anctrl_isAt(animCtrl, 0.154f) != 0) {
-        func_8009DF94(self, 0x3FF, 1.0f, 15000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 1.0f, 15000);
     }
     if (anctrl_isAt(animCtrl, 0.317f) != 0) {
-        func_8009DF18(self, 0x45A0, 1.05f, 26000);
+        func_8009DF18(self, 0x4000 + SFX_5A0_KAZOOIE_ATTACK_2, 1.05f, 26000);
     }
     if (anctrl_isAt(animCtrl, 0.367f) != 0) {
-        func_8009DF94(self, 0x3FF, 1.1f, 15000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 1.1f, 15000);
     }
     if (anctrl_isAt(animCtrl, 0.58f) != 0) {
-        func_8009DF18(self, 0x45A1, 0.95f, 26000);
+        func_8009DF18(self, 0x4000 + SFX_5A1_KAZOOIE_ATTACK_3, 0.95f, 26000);
     }
     if (anctrl_isAt(animCtrl, 0.63f) != 0) {
-        func_8009DF94(self, 0x3FF, 0.9f, 15000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, 0.9f, 15000);
     }
     if ((animTimer > 0.104f) && (animTimer < 0.222f)) {
         func_800F3BD0(self, 7, sp28);

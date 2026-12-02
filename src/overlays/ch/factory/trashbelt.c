@@ -9,7 +9,7 @@ void chfactorytrashbelt_update(Actor* arg0);
 void func_808001EC_chfactorytrashbelt(Actor* arg0, GraphicsBuffers* arg1);
 s32 chfactorytrashbelt_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
-s16 D_808005C0_chfactorytrashbelt[10] = {19, 1319, 10, 128, 22, 18000, 1, 200, 6000, 0};
+s16 D_808005C0_chfactorytrashbelt[10] = {19, SFX_527_UNKNOWN, 10, 128, 22, 18000, 1, 200, 6000, 0};
 
 // func_80800000_chfactorytrashbelt
 void chfactorytrashbelt_update(Actor* arg0)

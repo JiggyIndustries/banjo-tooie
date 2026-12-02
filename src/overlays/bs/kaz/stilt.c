@@ -58,10 +58,10 @@ s32 func_80800000_bskazstilt(PlayerState *self) {
 void func_80800020_bskazstilt(PlayerState *self, s32 arg1) {
     if (arg1 != 0)
     {
-        func_8009DE38(self, 0x4433, 0.88);
+        func_8009DE38(self, 0x4000 + SFX_433_KAZOOIE_RA, 0.88);
         return;
     }
-    func_8009DE38(self, 0x4433, 0.96);
+    func_8009DE38(self, 0x4000 + SFX_433_KAZOOIE_RA, 0.96);
 }
 
 void func_80800064_bskazstilt(PlayerState *self) {
@@ -84,7 +84,7 @@ void func_808000C8_bskazstilt(PlayerState *self) {
     _baalarm_entrypoint_3(self, sp20, bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
     if (bastatetimer_isAt(self, BA_STATE_TIMER_ID_2_LONGLEG, 0.01f) != 0)
     {
-        func_8009DE38(self, 0x3EB, 1);
+        func_8009DE38(self, SFX_3EB_BANJO_TIMEOUT, 1);
     }
 }
 
@@ -136,7 +136,7 @@ void bskazstilt_entrypoint_0(PlayerState *self) {
     bastatetimer_set(self, BA_STATE_TIMER_ID_2_LONGLEG, func_800A3394(self));
     func_800C77DC(2);
     self->unk160.bytes[0] = sfxsource_createSfxsourceAndReturnIndex();
-    sfxsource_setSfxId(self->unk160.bytes[0], 0x41D);
+    sfxsource_setSfxId(self->unk160.bytes[0], SFX_41D_PULLING_NOISE);
     sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 0.8, 1.9, 1.2);
     func_800C3BDC(self->unk160.bytes[0]);
@@ -289,7 +289,7 @@ void bskazstilt_entrypoint_12(PlayerState *self) {
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     self->unk160.bytes[0] = sfxsource_createSfxsourceAndReturnIndex();
-    sfxsource_setSfxId(self->unk160.bytes[0], 0x41D);
+    sfxsource_setSfxId(self->unk160.bytes[0], SFX_41D_PULLING_NOISE);
     sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 1.4, 0.4, -1.2);
 }
@@ -350,7 +350,7 @@ void bskazstilt_entrypoint_16(PlayerState *self) {
     baphysics_set_horizontal_velocity(self, sp2C[0], baphysics_get_target_horizontal_velocity(self));
     baphysics_set_vertical_velocity(self, 400.0f);
     baphysics_set_gravity(self, -800.0f);
-    func_8009DE38(self, 0x4432, 0.9f);
+    func_8009DE38(self, 0x4000 + SFX_432_KAZOOIE_RUUH, 0.9f);
     self->unk15C.word = 0;
 }
 

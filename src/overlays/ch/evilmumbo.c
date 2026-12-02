@@ -111,26 +111,26 @@ ActorAnimation D_80804090_chevilmumbo[22] = {
     {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
     {2.5f, ASSET_36E_ANIM_MINGY_JONGO_IDLE, 1},
 };
-s16 D_80804140_chevilmumbo[6] = {19, 1535, 22, 28000, 0, 0};
-s16 D_8080414C_chevilmumbo[8] = {19, 1533, 13, 243, 268, 22, 18000, 0};
-s16 D_8080415C_chevilmumbo[8] = {19, 1534, 13, 243, 268, 22, 18000, 0};
-s16 D_8080416C_chevilmumbo[6] = {19, 1089, 22, 6000, 0, 0};
-s16 D_80804178_chevilmumbo[6] = {19, 1090, 22, 6000, 0, 0};
-s16 D_80804184_chevilmumbo[6] = {19, 1357, 22, 18000, 0, 0};
-s16 D_80804190_chevilmumbo[4] = {19, 1531, 24, 0};
-s16 D_80804198_chevilmumbo[6] = {19, 1532, 10, 256, 24, 0};
-s16 D_808041A4_chevilmumbo[14] = {19, 1681, 12, 0, 768, 204, 256, 22, 18000, 1, 3500, 5000, 0, 0};
-s16 D_808041C0_chevilmumbo[8] = {19, 1530, 13, 243, 268, 22, 28000, 0};
-s16 D_808041D0_chevilmumbo[6] = {19, 1028, 22, 18000, 0, 0};
-s16 D_808041DC_chevilmumbo[6] = {19, 1297, 22, 18000, 0, 0};
-s16 D_808041E8_chevilmumbo[8] = {19, 1579, 13, 243, 268, 22, 18000, 0};
-s16 D_808041F8_chevilmumbo[8] = {19, 1455, 13, 243, 268, 22, 18000, 0};
-s16 D_80804208_chevilmumbo[12] = {19, 1326, 22, 8000, 1, 1000, 8000, 14, 192, 217, 384, 0};
-s16 D_80804220_chevilmumbo[10] = {19, 1043, 22, 12000, 2, 13, 294, 320, 0, 0};
-s16 D_80804234_chevilmumbo[8] = {19, 1197, 22, 18000, 1, 2000, 5000, 0};
-s16 D_80804244_chevilmumbo[8] = {19, 1476, 22, 18000, 1, 500, 5000, 0};
-s16 D_80804254_chevilmumbo[12] = {19, 1634, 13, 243, 268, 25, 18000, 24000, 1, 2500, 5000, 0};
-s16 D_8080426C_chevilmumbo[8] = {19, 1023, 22, 20000, 1, 250, 2500, 0};
+s16 D_80804140_chevilmumbo[6] = {19, SFX_5FF_DISAPPEAR, 22, 28000, 0, 0};
+s16 D_8080414C_chevilmumbo[8] = {19, SFX_5FD_MINGY_JONGO_ATTACK_2, 13, 243, 268, 22, 18000, 0};
+s16 D_8080415C_chevilmumbo[8] = {19, SFX_5FE_MINGY_JONGO_IDLE, 13, 243, 268, 22, 18000, 0};
+s16 D_8080416C_chevilmumbo[6] = {19, SFX_441_BANJO_RAAOWW, 22, 6000, 0, 0};
+s16 D_80804178_chevilmumbo[6] = {19, SFX_442_BANJO_PHEWWW, 22, 6000, 0, 0};
+s16 D_80804184_chevilmumbo[6] = {19, SFX_54D_MUMBO_WAKE, 22, 18000, 0, 0};
+s16 D_80804190_chevilmumbo[4] = {19, SFX_5FB_MINGY_JONGO_OW_1, 24, 0};
+s16 D_80804198_chevilmumbo[6] = {19, SFX_5FC_MINGY_JONGO_OW_2, 10, 256, 24, 0};
+s16 D_808041A4_chevilmumbo[14] = {19, SFX_691_MINGY_JONGO_DIE_LOOP, 12, 0, 768, 204, 256, 22, 18000, 1, 3500, 5000, 0, 0};
+s16 D_808041C0_chevilmumbo[8] = {19, SFX_5FA_MINGY_JONGO_DIE, 13, 243, 268, 22, 28000, 0};
+s16 D_808041D0_chevilmumbo[6] = {19, SFX_404_BANJO_LANDING_04, 22, 18000, 0, 0};
+s16 D_808041DC_chevilmumbo[6] = {19, SFX_511_MUMBO_JUMP, 22, 18000, 0, 0};
+s16 D_808041E8_chevilmumbo[8] = {19, SFX_62B_UNKNOWN, 13, 243, 268, 22, 18000, 0};
+s16 D_808041F8_chevilmumbo[8] = {19, SFX_5AF_UNKNOWN, 13, 243, 268, 22, 18000, 0};
+s16 D_80804208_chevilmumbo[12] = {19, SFX_52E_SPARK_LOOP, 22, 8000, 1, 1000, 8000, 14, 192, 217, 384, 0};
+s16 D_80804220_chevilmumbo[10] = {19, SFX_413_EXPLOSION_1, 22, 12000, 2, 13, 294, 320, 0, 0};
+s16 D_80804234_chevilmumbo[8] = {19, SFX_4AD_MOVE_LOOP, 22, 18000, 1, 2000, 5000, 0};
+s16 D_80804244_chevilmumbo[8] = {19, SFX_5C4_UNKNOWN, 22, 18000, 1, 500, 5000, 0};
+s16 D_80804254_chevilmumbo[12] = {19, SFX_662_MINGY_JONGO_UNKNOWN, 13, 243, 268, 25, 18000, 24000, 1, 2500, 5000, 0};
+s16 D_8080426C_chevilmumbo[8] = {19, SFX_3FF_CLAW_SWIPE, 22, 20000, 1, 250, 2500, 0};
 f32 D_8080427C_chevilmumbo[3] = {0.0f, -3e+01f, -275.0f};
 f32 D_80804288_chevilmumbo[3] = {0.0f, 67.0f, -4.4e+02f};
 f32 D_80804294_chevilmumbo[3] = {0.0f, -68.0f, -75.0f};
@@ -141,7 +141,7 @@ s16 D_808042A0_chevilmumbo[24] = {
 s16 D_808042D0_chevilmumbo[18] = {
     272, 29, ASSET_81D_MODEL_CCL_PARTICLE_UNKNOWN, 43, 1024, 1152, 34, 128, 179, 2560, 3840, 21, 25, 128, 51, 3, 0, 0
 };
-s16 D_808042F4_chevilmumbo[8] = {19, 1055, 24, 13, 166, 192, 0, 0};
+s16 D_808042F4_chevilmumbo[8] = {19, SFX_41F_ORANGE_SPLAT, 24, 13, 166, 192, 0, 0};
 s16 D_80804304_chevilmumbo[36] = {
     29, ASSET_9E9_SPRITE_DARK_PURPLE_SPARKLE, 22, 512, 21, 0, 153, 43, 230, 384, 34, 25, 76, 12, 25, 11, 40, 60,
     25, 75, 27, -400, -500, 39, -250, -250, 250, 250, 46, -45, 0, 350, -45, 359, 350, 0
@@ -984,12 +984,12 @@ void func_8080129C_chevilmumbo(Actor *actor)
 
                 sfx_playFadeShorthand(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
                                   ((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
-                                  0x48F,
+                                  SFX_48F_GRUNTY_SPELL_ATTACK_1,
                               actor->position, 0x138809C4);
             } else if (func_80101E14(actor, 0.3f)) {
                 sfx_playFadeShorthand(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
                                   ((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
-                                  0x5F9,
+                                  SFX_5F9_MINGY_JONGO_ATTACK_1,
                               actor->position, 0x138809C4);
             } else if (func_80101DDC(actor)) {
                 if (!actor->unk64_19) {
@@ -1530,13 +1530,13 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                     _chexploder_entrypoint_14(exploder, 4);
                     _chexploder_entrypoint_12(exploder, 0x3C);
 
-                    sfx_playFadeShorthand(0x7FF19413, actor->position, 0x138801F4);
+                    sfx_playFadeShorthand(0x7FF19000 + SFX_413_EXPLOSION_1, actor->position, 0x138801F4);
 
                     state->unk94 = 8;
                     break;
 
                 case 8:
-                    sfx_playFadeShorthand(0x7FFF4413, actor->position, 0x138801F4);
+                    sfx_playFadeShorthand(0x7FFF4000 + SFX_413_EXPLOSION_1, actor->position, 0x138801F4);
 
                     _chexploder_entrypoint_9(exploder, 0xA, 4);
                     _chexploder_entrypoint_9(exploder, 0xB, 4);
@@ -1550,7 +1550,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
                     _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);
 
-                    timed_playSfxAtPosition(0.4f, 0x5F3, 1.0f, 0x7FFF, actor->position, 2.5e+02f, 5400.0f);
+                    timed_playSfxAtPosition(0.4f, SFX_5F3_EXPLODE, 1.0f, 0x7FFF, actor->position, 2.5e+02f, 5400.0f);
 
                     actor->unk64_16 = 0;
             }
@@ -1826,7 +1826,7 @@ void func_80803700_chevilmumbo(Actor* arg0)
         }
         if (arg0->unk64_19)
         {
-            sfx_playFadeShorthand(0x665194CCU, D_80804538_chevilmumbo, 0x138809C4U);
+            sfx_playFadeShorthand(0x66519000U + SFX_4CC_MOVE_STOP, D_80804538_chevilmumbo, 0x138809C4U);
             arg0->unk64_19 = 0;
         }
         func_8080362C_chevilmumbo(arg0, 3);
@@ -1846,7 +1846,7 @@ void func_80803700_chevilmumbo(Actor* arg0)
             return;
         }
         if (arg0->unk64_19) {
-            sfx_playFadeShorthand(0x7FEBBCCCU, D_80804538_chevilmumbo, 0x138809C4U);
+            sfx_playFadeShorthand(0x7FEBB800U + SFX_4CC_MOVE_STOP, D_80804538_chevilmumbo, 0x138809C4U);
             arg0->unk64_19 = 0;
         }
         func_8080362C_chevilmumbo(arg0, 1);

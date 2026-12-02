@@ -170,10 +170,10 @@ f32 func_80800070_bsbtrot(PlayerState* self, f32 arg1, f32 arg2, f32 arg3, f32 a
 
 void func_808000DC_bsbtrot(PlayerState* self, s32 arg1) {
     if (arg1 != 0) {
-        func_8009DE38(self, 0x4433, 0.96f);
+        func_8009DE38(self, 0x4000 + SFX_433_KAZOOIE_RA, 0.96f);
         return;
     }
-    func_8009DE38(self, 0x4433, 1.04f);
+    func_8009DE38(self, 0x4000 + SFX_433_KAZOOIE_RA, 1.04f);
 }
 
 void func_80800120_bsbtrot(PlayerState* self) {
@@ -630,7 +630,7 @@ void bsbtrot_entrypoint_12(PlayerState* self) {
     baphysics_set_horizontal_velocity(self, sp24, baphysics_get_target_horizontal_velocity(self));
     baphysics_set_vertical_velocity(self, 693.5f);
     baphysics_set_gravity(self, -1200.0f);
-    func_8009DE38(self, 0x4432, 1.0f);
+    func_8009DE38(self, 0x4000 + SFX_432_KAZOOIE_RUUH, 1.0f);
     self->unk15C.word = 0;
 }
 
@@ -1178,7 +1178,7 @@ void func_80802380_bsbtrot(PlayerState* self, s32 arg1)
         _bashoes_entrypoint_17(self);
         baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
         baphysics_set_vertical_velocity(self, 2383.0f);
-        func_8009DEC0(self, 0x4598, 0.95f, 1.05f, 0x7FFF, 0x7FFF);
+        func_8009DEC0(self, 0x4000 + SFX_598_KAZOOIE_SPRING_JUMP, 0.95f, 1.05f, 0x7FFF, 0x7FFF);
         break;
     }
     self->unk15C.word = arg1;
@@ -1254,7 +1254,7 @@ void func_808025D8_bsbtrot(PlayerState* self, s32 arg1) {
         baphysics_set_horizontal_velocity(self, sp28, baphysics_get_target_horizontal_velocity(self));
         baphysics_set_vertical_velocity(self, 693.0f);
         baphysics_set_gravity(self, -1200.0f);
-        func_8009DE38(self, 0x4432, 1.0f);
+        func_8009DE38(self, 0x4000 + SFX_432_KAZOOIE_RUUH, 1.0f);
         break;
     case 2:
         baanim_setEndAndDuration(self, 0.6f, 4.0f);

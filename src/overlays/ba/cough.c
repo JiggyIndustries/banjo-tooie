@@ -52,27 +52,27 @@ void bacough_entrypoint_5(PlayerState *self) {
             case TRANSFORM_1_BK:
             case TRANSFORM_A_BANJO:
                 if(sp20 < 0.3333f) {
-                    sp24 = 0x571;
+                    sp24 = SFX_571_BANJO_COUGH_1;
                 } else if (0.6666f < sp20) {
-                    sp24 = 0x572;
+                    sp24 = SFX_572_BANJO_COUGH_2;
                 } else {
-                    sp24 = 0x573;
+                    sp24 = SFX_573_BANJO_COUGH_3;
                 }
                 break;
 
             case TRANSFORM_B_KAZOOIE:
                 if (sp20 < 0.5f) {
-                    sp24 = 0x45B;
+                    sp24 = SFX_45B_COUGHING;
                 } else {
-                    sp24 = 0x59F;
+                    sp24 = SFX_59F_KAZOOIE_ATTACK_1;
                 }
                 break;
 
             case TRANSFORM_D_MUMBO:
                 if (sp20  < 0.5f) {
-                    sp24 = 0x50F;
+                    sp24 = SFX_50F_MUMBO_OW_1;
                 } else {
-                    sp24 = 0x510;
+                    sp24 = SFX_510_MUMBO_OW_2;
                 }
                 break;
             default:

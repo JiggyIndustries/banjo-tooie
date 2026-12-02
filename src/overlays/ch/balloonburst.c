@@ -94,7 +94,7 @@ ActorData D_80801C88_chballoonburst = {MARKER_2B1_BALLOON_BURST_CONTROLLER, PROP
 ActorData D_80801CD0_chballoonburst = {MARKER_2B2_BALLOON_BURST_BALLOON, PROP_350_BALLOON_BURST_BALLOON, 0xFFFF, 1, NULL, func_808015D4_chballoonburst, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080154C_chballoonburst,
     actor_new, {{-32736, 128}}, func_808017A4_chballoonburst, NULL};
-s16 D_80801D18_chballoonburst[8] = {19, 1275, 24, 1, 2000, 5000, 0, 0};
+s16 D_80801D18_chballoonburst[8] = {19, SFX_4FB_BURST, 24, 1, 2000, 5000, 0, 0};
 s16 D_80801D28_chballoonburst[26] = {
     275, 29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 22, 4096, 21, 0, 179, 43, 307, 409, 34, 76, 89, 38, 51, 14, 10, 20, 45, 1200,
     1500, 27, -100, -200, 0
@@ -108,8 +108,8 @@ s16 D_80801DBC_chballoonburst[26] = {
     275, 29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 27, 200, 800, 11, 120, 140, 100, 0, 35, 153, 43, 307, 358, 21, 0, 140, 22, 4608,
     30, -80, -80, 0, 0
 };
-s16 D_80801DF0_chballoonburst[6] = {19, 1005, 1, 1000, 2500, 0};
-s16 D_80801DFC_chballoonburst[18] = {19, 1277, 13, 243, 268, 21, 0, 307, 51, 1, 1000, 2500, 0, 0, 0, 0, 0, 0};
+s16 D_80801DF0_chballoonburst[6] = {19, SFX_3ED_BUBBLE_POP, 1, 1000, 2500, 0};
+s16 D_80801DFC_chballoonburst[18] = {19, SFX_4FD_DEFLATE_LOOP, 13, 243, 268, 21, 0, 307, 51, 1, 1000, 2500, 0, 0, 0, 0, 0, 0};
 
 ActorData* chballoonburst_entrypoint_0(void)
 {

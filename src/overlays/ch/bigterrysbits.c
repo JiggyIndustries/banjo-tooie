@@ -20,7 +20,7 @@ ActorData D_808003C8_chbigterrysbits = {MARKER_2FF_TDL_TERRYS_NEST_CRACKED_STONE
 ActorData D_80800410_chbigterrysbits = {MARKER_0AC_DOOR, PROP_469_TDL_TERRYS_NEST_FLOOR_GRILL, ASSET_7C4_MODEL_GRILL_1, 1, NULL, _chdoor_update, func_80105834, actor_draw, 0,
     0x752F, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080029C_chbigterrysbits,
     actor_new, {{-32768, 11266}}, _chdoor_eventHandler, NULL};
-s16 D_80800458_chbigterrysbits[12] = {19, 1268, 10, 204, 22, 28000, 1, 1250, 8000, 0, 0, 0};
+s16 D_80800458_chbigterrysbits[12] = {19, SFX_4F4_SMASH, 10, 204, 22, 28000, 1, 1250, 8000, 0, 0, 0};
 
 ActorData* chbigterrysbits_entrypoint_0(void)
 {

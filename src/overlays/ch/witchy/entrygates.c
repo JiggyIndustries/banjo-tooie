@@ -50,13 +50,13 @@ void func_808000B8_chwitchyentrygates(Actor* arg0)
     {
         if (!arg0->unk64_20)
         {
-            func_800C3F48(0x66509D6D);
+            func_800C3F48(0x66509800 + SFX_56D_DOOR_OPEN);
             ENTRYGATES_DATA(arg0)->timer = 1.5f;
             arg0->unk64_20 = TRUE;
         }
         else if (timer_reachedZero_dupe(&ENTRYGATES_DATA(arg0)->timer))
         {
-            func_800C3F48(0x66509CA1);
+            func_800C3F48(0x66509800 + SFX_4A1_GRIMLET_SQUEAK);
             ENTRYGATES_DATA(arg0)->timer = 1.0f;
         }
     }

@@ -66,32 +66,32 @@ ActorData D_80801490_chtiptup = {MARKER_2BA_TIPTUP_BABY, PROP_359_TIPTUP_BABY, A
 ActorData D_808014D8_chtiptup = {MARKER_2BB_TIPTUP_EGG, PROP_35A_TIPTUP_EGG, ASSET_6C6_MODEL_TIPTUP_EGG, 1, D_80801420_chtiptup, func_80800FE8_chtiptup, func_80800FE8_chtiptup,
     actor_draw, 0x5DC, 0, 0.0f, 0, 0, {{4, 104}}, NULL, func_80108ED0, 0, 0, func_808010CC_chtiptup,
     actor_new, {{-32256, 9232}}, func_80801180_chtiptup, NULL};
-s16 D_80801520_chtiptup[6] = {19, 1047, 22, 16000, 0, 0};
+s16 D_80801520_chtiptup[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 22, 16000, 0, 0};
 s16 D_8080152C_chtiptup[16] = {11, 20, 20, 0, 0, 45, 200, 250, 30, -5, -5, 27, 200, 300, 0, 0};
-s16 D_8080154C_chtiptup[6] = {19, 1040, 22, 28000, 0, 0};
-s16 D_80801558_chtiptup[8] = {19, 1554, 13, 358, 384, 22, 28000, 0};
+s16 D_8080154C_chtiptup[6] = {19, SFX_410_BIGBUTT_SLIDE, 22, 28000, 0, 0};
+s16 D_80801558_chtiptup[8] = {19, SFX_612_UNKNOWN, 13, 358, 384, 22, 28000, 0};
 s16 D_80801568_chtiptup[4] = {32, -7968, -8000, 0};
 subaddiedialog_UnkStruct2 D_80801570_chtiptup = {FLAG_0BC_DIALOG_JRL_TIPTUP, 0, 0x15E, 84, 0, 0xC, 6, 0x32, 2};
 s16 D_80801580_chtiptup[24] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, 24646, 7880, 22, 8, 34, 102, 128, 153, 204, 21, 51, 153, 43, 153, 204, 13, 20, 45,
     50, 100, 0
 };
-s16 D_808015B0_chtiptup[8] = {19, 1574, 13, 192, 217, 22, 18000, 0};
-s16 D_808015C0_chtiptup[6] = {19, 1239, 13, 358, 384, 0};
-s16 D_808015CC_chtiptup[8] = {19, 1097, 22, 10000, 13, 243, 268, 0};
+s16 D_808015B0_chtiptup[8] = {19, SFX_626_UNKNOWN, 13, 192, 217, 22, 18000, 0};
+s16 D_808015C0_chtiptup[6] = {19, SFX_4D7_BOVINA_TALK_2, 13, 358, 384, 0};
+s16 D_808015CC_chtiptup[8] = {19, SFX_449_BANJO_HEADSCRATCH, 22, 10000, 13, 243, 268, 0};
 f32 D_808015DC_chtiptup[4] = {0.06f, 0.1f, 0.14f, -1.0f};
-s16 D_808015EC_chtiptup[10] = {774, 19, 1583, 13, 243, 268, 24, 17, 0, 0};
+s16 D_808015EC_chtiptup[10] = {774, 19, SFX_62F_TIPTUP_UNKNOWN, 13, 243, 268, 24, 17, 0, 0};
 f32 D_80801600_chtiptup[8] = {0.06f, 0.13f, 0.21f, 0.3f, 0.4f, 0.48f, 0.56f, -1.0f};
-s16 D_80801620_chtiptup[6] = {19, 1330, 13, 371, 396, 0};
-s16 D_8080162C_chtiptup[6] = {19, 1082, 10, 381, 2, 0};
-s16 D_80801638_chtiptup[6] = {19, 1567, 10, 230, 0, 0};
+s16 D_80801620_chtiptup[6] = {19, SFX_532_PAWNO_SELL, 13, 371, 396, 0};
+s16 D_8080162C_chtiptup[6] = {19, SFX_43A_BANJO_HUIII, 10, 381, 2, 0};
+s16 D_80801638_chtiptup[6] = {19, SFX_61F_UNKNOWN, 10, 230, 0, 0};
 Vec2f D_80801644_chtiptup[3] = {{0.0f, 0.0f}, {0.2f, 1.0f}, {0.45f, 0.0f}};
-s16 D_8080165C_chtiptup[6] = {19, 1053, 10, 307, 2, 0};
-s16 D_80801668_chtiptup[6] = {19, 1377, 24, 2, 0, 0};
-s16 D_80801674_chtiptup[4] = {19, 1098, 2, 0};
+s16 D_8080165C_chtiptup[6] = {19, SFX_41D_PULLING_NOISE, 10, 307, 2, 0};
+s16 D_80801668_chtiptup[6] = {19, SFX_561_EGG_HATCH, 24, 2, 0, 0};
+s16 D_80801674_chtiptup[4] = {19, SFX_44A_WALKING_NOISE_1, 2, 0};
 f32 D_8080167C_chtiptup[5] = {0.48f, 0.5f, 0.85f, 0.88f, -1.0f};
-s16 D_80801690_chtiptup[8] = {19, 1051, 13, 179, 204, 22, 16000, 0};
-s16 D_808016A0_chtiptup[6] = {19, 1595, 13, 243, 268, 0};
+s16 D_80801690_chtiptup[8] = {19, SFX_41B_RUSTLING_NOISE, 13, 179, 204, 22, 16000, 0};
+s16 D_808016A0_chtiptup[6] = {19, SFX_63B_TIPTUP_BABY_WALK, 13, 243, 268, 0};
 s16 D_808016AC_chtiptup[10] = {12, 0, 45, 100, 150, 0, 0, 0, 0, 0};
 
 ActorData* chtiptup_entrypoint_0(void)

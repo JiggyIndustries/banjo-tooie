@@ -51,15 +51,15 @@ ActorData D_808011F0_chkingjinjo = {MARKER_158_GENERIC, PROP_147_JINGALING_COUCH
     func_80800D80_chkingjinjo, actor_new, {{-32768, 9218}}, func_80800F60_chkingjinjo,
     NULL};
 subaddiedialog_UnkStruct0 D_80801238_chkingjinjo = {0, 350, 0, ASSET_14FE_DIALOG_KING_JINGALING_REMINDER, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 174, 0, 14, 6, 60, 4};
-s16 D_80801254_chkingjinjo[8] = {774, 19, 1687, 13, 243, 268, 17, 0};
-s16 D_80801264_chkingjinjo[8] = {19, 1329, 13, 140, 166, 24, 0, 0};
-s16 D_80801274_chkingjinjo[8] = {19, 1559, 13, 140, 166, 24, 0, 0};
+s16 D_80801254_chkingjinjo[8] = {774, 19, SFX_697_ZOMBIE_JINGALING_WALK, 13, 243, 268, 17, 0};
+s16 D_80801264_chkingjinjo[8] = {19, SFX_531_ZOMBIE_JINGALING_OW, 13, 140, 166, 24, 0, 0};
+s16 D_80801274_chkingjinjo[8] = {19, SFX_617_UNKNOWN, 13, 140, 166, 24, 0, 0};
 subaddiedialog_UnkStruct0 D_80801284_chkingjinjo = {FLAG_1A5_DIALOG_JV_KING_JINGALING, 350, ASSET_1556_DIALOG_KING_JINGALING_REVIVED_FIRST_MEET_1, ASSET_1557_DIALOG_KING_JINGALING_REVIVED_REPEAT_1, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 174, 0, 14, 6, 60, 10};
 f32 D_808012A0_chkingjinjo[4] = {4e+02f, 3e+02f, 1.3e+02f, 1.8e+02f};
 f32 D_808012B0_chkingjinjo[4] = {4.5e+02f, 1.5e+02f, 2.5e+02f, 2.5e+02f};
-s16 D_808012C0_chkingjinjo[8] = {19, 1482, 13, 243, 268, 22, 26000, 0};
-s16 D_808012D0_chkingjinjo[6] = {19, 1378, 13, 320, 345, 0};
-s16 D_808012DC_chkingjinjo[6] = {19, 1378, 13, 281, 307, 0};
+s16 D_808012C0_chkingjinjo[8] = {19, SFX_5CA_UNKNOWN, 13, 243, 268, 22, 26000, 0};
+s16 D_808012D0_chkingjinjo[6] = {19, SFX_562_UNKNOWN, 13, 320, 345, 0};
+s16 D_808012DC_chkingjinjo[6] = {19, SFX_562_UNKNOWN, 13, 281, 307, 0};
 f32 D_808012E8_chkingjinjo[4] = {0.71f, 0.78f, 0.86f, -1.0f};
 f32 D_808012F8_chkingjinjo[3] = {0.55f, 0.58f, -1.0f};
 f32 D_80801304_chkingjinjo[3] = {0.76f, 0.84f, -1.0f};

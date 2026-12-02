@@ -100,12 +100,12 @@ ActorData D_80801FC8_chwaspnestgame = {MARKER_1C2_ZUBBA_SHOOTOUT_ZUBBA, PROP_1E4
     actor_drawWithPreDrawEvent, 0, 0, 1.0f, 0, 0, {{0, 260}}, func_808019D4_chwaspnestgame, func_80108ED0,
     0, 0, func_80801954_chwaspnestgame, actor_new, {{-32736, 0}}, func_80801B9C_chwaspnestgame,
     NULL};
-s16 D_80802010_chwaspnestgame[10] = {518, 19, 1179, 1, 1000, 6000, 22, 10000, 7, 0};
-s16 D_80802024_chwaspnestgame[10] = {19, 1550, 1, 1000, 6000, 13, 409, 435, 0, 0};
-s16 D_80802038_chwaspnestgame[6] = {19, 1055, 1, 1000, 6000, 0};
+s16 D_80802010_chwaspnestgame[10] = {518, 19, SFX_49B_HONEYCOMB_TALKING, 1, 1000, 6000, 22, 10000, 7, 0};
+s16 D_80802024_chwaspnestgame[10] = {19, SFX_60E_BIRD_AUUGHH, 1, 1000, 6000, 13, 409, 435, 0, 0};
+s16 D_80802038_chwaspnestgame[6] = {19, SFX_41F_ORANGE_SPLAT, 1, 1000, 6000, 0};
 s16 D_80802044_chwaspnestgame[18] = {272, 29, ASSET_821_MODEL_PARTICLE_UNKNOWN, 43, 512, 640, 34, 384, 512, 1152, 1280, 21, 0, 128, 51, 3, 0, 0};
-s16 D_80802068_chwaspnestgame[10] = {19, 1551, 1, 1000, 6000, 13, 217, 243, 0, 0};
-s16 D_8080207C_chwaspnestgame[10] = {19, 1552, 1, 1000, 6000, 13, 243, 281, 0, 0};
+s16 D_80802068_chwaspnestgame[10] = {19, SFX_60F_BANJO_LANDING_05, 1, 1000, 6000, 13, 217, 243, 0, 0};
+s16 D_8080207C_chwaspnestgame[10] = {19, SFX_610_ZUBBA_OW, 1, 1000, 6000, 13, 243, 281, 0, 0};
 
 void func_80801CE4_chwaspnestgame(Actor *actor);
 

@@ -33,10 +33,10 @@ void func_80800B9C_chmayafarmer(Actor* arg0);
 s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_808011E0_chmayafarmer[6] = {{0.0f, 0, 0}, {0.75f, ASSET_197_ANIM_BOVINA_IDLE, 1}, {0.75f, ASSET_197_ANIM_BOVINA_IDLE, 1}, {6.9f, ASSET_19D_ANIM_BOVINA_UNKNOWN, 2}, {0.9f, ASSET_198_ANIM_BOVINA_WIN, 1}, {0.9f, ASSET_198_ANIM_BOVINA_WIN, 1}};
-s16 D_80801210_chmayafarmer[8] = {19, 1023, 13, 204, 358, 22, 22000, 0};
-s16 D_80801220_chmayafarmer[8] = {19, 1026, 10, 409, 22, 16000, 0, 0};
-s16 D_80801230_chmayafarmer[6] = {19, 1203, 22, 22000, 0, 0};
-s16 D_8080123C_chmayafarmer[8] = {19, 1055, 10, 358, 22, 22000, 0, 0};
+s16 D_80801210_chmayafarmer[8] = {19, SFX_3FF_CLAW_SWIPE, 13, 204, 358, 22, 22000, 0};
+s16 D_80801220_chmayafarmer[8] = {19, SFX_402_BANJO_LANDING_02, 10, 409, 22, 16000, 0, 0};
+s16 D_80801230_chmayafarmer[6] = {19, SFX_4B3_UNKNOWN, 22, 22000, 0, 0};
+s16 D_8080123C_chmayafarmer[8] = {19, SFX_41F_ORANGE_SPLAT, 10, 358, 22, 22000, 0, 0};
 f32 D_8080124C_chmayafarmer[4] = {625.0f, 375.0f, 2.5e+02f, 3.5e+02f};
 f32 D_8080125C_chmayafarmer[4] = {7.5e+02f, 375.0f, 2.5e+02f, 2.5e+02f};
 f32 D_8080126C_chmayafarmer[3] = {3369.0f, 3e+03f, -5688.0f};
@@ -45,7 +45,7 @@ ActorData D_80801278_chmayafarmer = {MARKER_230_BOVINA, PROP_19B_BOVINA, ASSET_6
     0, func_8080085C_chmayafarmer, actor_new, {{-31232, 25730}}, func_80800228_chmayafarmer,
     NULL};
 ActorAnimation D_808012C0_chmayafarmer[5] = {{0.0f, 0, 0}, {0.75f, ASSET_19E_ANIM_GLOBBLE_FLY, 1}, {0.75f, ASSET_19E_ANIM_GLOBBLE_FLY, 1}, {0.4f, ASSET_19F_ANIM_GLOBBLE_HIT, 65}, {0.9f, ASSET_1A0_ANIM_GLOBBLE_DIE, 66}};
-s16 D_808012E8_chmayafarmer[10] = {19, 1179, 22, 5000, 14, 230, 281, 384, 0, 0};
+s16 D_808012E8_chmayafarmer[10] = {19, SFX_49B_HONEYCOMB_TALKING, 22, 5000, 14, 230, 281, 384, 0, 0};
 ActorData D_808012FC_chmayafarmer = {MARKER_2BD_GLOBBLE, PROP_2F8_GLOBBLE, ASSET_662_MODEL_GLOBBLE, 1, D_808012C0_chmayafarmer, func_808009A0_chmayafarmer, func_80105834,
     actor_draw, 0xBB8, 0, 0.0f, 0, 0, {{32, 13}}, NULL, func_80108ED0, 0, 0, func_80800B9C_chmayafarmer,
     actor_new, {{-32224, 16512}}, func_808008F8_chmayafarmer, NULL};

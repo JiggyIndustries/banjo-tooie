@@ -927,36 +927,36 @@ void func_80801974_chfantasyathlete(Actor *actor)
         case ASSET_3F9_ANIM_MR_FIT_IDLE:
             if (func_80101E14(actor, 0.06f) || func_80101E14(actor, 0.26f) ||
                 func_80101E14(actor, 0.46f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5E23,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5800 + SFX_623_TICKER_TALKING,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.17f) || func_80101E14(actor, 0.37f) ||
                 func_80101E14(actor, 0.57f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5E24,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x1B5800 + SFX_624_MR_FIT_IDLE,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.7f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
-                                  0x1B5E26,
+                                  0x1B5800 + SFX_626_UNKNOWN,
                               actor->position, 0x04B000FA);
             }
             break;
 
         case ASSET_3FA_ANIM_MR_FIT_RUN:
             if (func_80101E14(actor, 0.45f) || func_80101E14(actor, 0.95f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x1F4404,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0x1F4000 + SFX_404_BANJO_LANDING_04,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.4f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0xBBD8A,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0xBB800 + SFX_58A_BANJO_PACK_MOVE_1,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.9f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x1F58B,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x1F000 + SFX_58B_BANJO_PACK_MOVE_2,
                               actor->position, 0x04B000FA);
             }
             break;
@@ -964,19 +964,19 @@ void func_80801974_chfantasyathlete(Actor *actor)
         case ASSET_3FD_ANIM_MR_FIT_WIN:
             if (func_80101E14(actor, 0.05f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
-                                  0x1B5E26,
+                                  0x1B5800 + SFX_626_UNKNOWN,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.42f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) << 21) +
-                                  0x1B5E1F,
+                                  0x1B5800 + SFX_61F_UNKNOWN,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.66f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) << 21) +
-                                  0x1B5E1F,
+                                  0x1B5800 + SFX_61F_UNKNOWN,
                               actor->position, 0x04B000FA);
             }
             break;
@@ -984,30 +984,30 @@ void func_80801974_chfantasyathlete(Actor *actor)
         case ASSET_3FE_ANIM_MR_FIT_LOSE:
             if (func_80101E14(actor, 0.32f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
-                                  0x1B5E1E,
+                                  0x1B5800 + SFX_61E_UNKNOWN,
                               actor->position, 0x04B000FA);
                 return;
             }
 
             if (func_80101E14(actor, 0.1f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
-                                  0x1B5E25,
+                                  0x1B5800 + SFX_625_MR_FIT_LOSE,
                               actor->position, 0x04B000FA);
             }
             break;
 
         case ASSET_3FC_ANIM_MR_FIT_SACK_RACE_MOVE:
             if (func_80101E14(actor, 0.1f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x138E23,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.1f, 1.2f) * 1023.0f) << 21) + 0x138800 + SFX_623_TICKER_TALKING,
                               actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.17f)) {
-                sfx_playFadeShorthand(0x7FF38CD5, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x7FF38800 + SFX_4D5_UNKNOWN, actor->position, 0x04B000FA);
             }
 
             if (func_80101E14(actor, 0.7f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x9C58B,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.25f, 1.35f) * 1023.0f) << 21) + 0x9C000 + SFX_58B_BANJO_PACK_MOVE_2,
                               actor->position, 0x04B000FA);
             }
             break;
@@ -1015,14 +1015,14 @@ void func_80801974_chfantasyathlete(Actor *actor)
         case ASSET_3FF_ANIM_MR_FIT_SACK_RACE_WIN:
             if (func_80101E14(actor, 0.1f) || func_80101E14(actor, 0.42f) ||
                 func_80101E14(actor, 0.6f)) {
-                sfx_playFadeShorthand(0x665B5E1F, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x665B5800 + SFX_61F_UNKNOWN, actor->position, 0x04B000FA);
             }
             break;
 
         case ASSET_400_ANIM_MR_FIT_SACK_RACE_LOSE:
             if (func_80101E14(actor, 0.34f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.55f, 0.65f) * 1023.0f) << 21) +
-                                  0x1B5E1E,
+                                  0x1B5800 + SFX_61E_UNKNOWN,
                               actor->position, 0x04B000FA);
             }
     }

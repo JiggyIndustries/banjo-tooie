@@ -17,8 +17,8 @@ s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2);
 void func_808006F4_chfantasylakebits(Actor* arg0);
 s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg);
 
-s16 D_80800920_chfantasylakebits[4] = {2, 19, 1386, 0};
-s16 D_80800928_chfantasylakebits[6] = {2, 19, 1004, 22, 32000, 0};
+s16 D_80800920_chfantasylakebits[4] = {2, 19, SFX_56A_DRAIN_LOOP, 0};
+s16 D_80800928_chfantasylakebits[6] = {2, 19, SFX_3EC_CCW_DOOR_OPENING, 22, 32000, 0};
 f32 D_80800934_chfantasylakebits[3] = {-1.25e+04f, -4e+03f, 6e+03f};
 s16 D_80800940_chfantasylakebits[32] = {
     29, ASSET_9CB_SPRITE_REFRACTIVE_BUBBLE, 22, 4624, 27, 300, 600, 44, -150, 0, -150, 150, 0, 150, 14, 100, 100, 34, 25, 51, 38,
@@ -43,7 +43,7 @@ s16 D_80800A78_chfantasylakebits[30] = {
     29120, 10, -100, 25, -100, 100, 75, 100, 0
 };
 s16 D_80800AB4_chfantasylakebits[20] = {29, ASSET_92F_MODEL_TALON_TORPEDO_BOULDER_PIECE, 20, 45, 400, 600, 27, -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 0};
-s16 D_80800ADC_chfantasylakebits[10] = {19, 1043, 10, 230, 22, 28000, 2, 27, 0, 0};
+s16 D_80800ADC_chfantasylakebits[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 2, 27, 0, 0};
 ActorData D_80800AF0_chfantasylakebits = {MARKER_10B_TALON_TORPEDO_BOULDER, PROP_414_CCL_TALON_TORPEDO_BOULDER, ASSET_92A_MODEL_TALON_TORPEDO_BOULDER, 1, NULL, NULL, func_80105834, actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0,
     {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808006F4_chfantasylakebits, actor_new,
     {{-32768, 11264}}, func_8080073C_chfantasylakebits, NULL};

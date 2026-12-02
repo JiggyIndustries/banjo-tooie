@@ -980,7 +980,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
                                       D_8080326C_chtrashcangame);
                     }
                     sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
-                                      0x1FFCB7,
+                                      0x1FF800 + SFX_4B7_UNKNOWN,
                                   actor->position, 0x05DC0190);
                 }
             }
@@ -1001,7 +1001,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
             if (func_80101E14(actor, 0.1f)) {
                 if (func_8010C754(actor) < 1500) {
                     sfx_playFadeShorthand((((u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) & 0x7FF) << 21) +
-                                      0x157C9D,
+                                      0x157800 + SFX_49D_SHAKING_MOUTH,
                                   actor->position, 0x05DC0190);
                 }
             }
@@ -1034,7 +1034,7 @@ void func_8080223C_chtrashcangame(Actor *actor)
                                       D_8080326C_chtrashcangame);
                     }
                     sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) +
-                                      0x1FFC01,
+                                      0x1FF800 + SFX_401_BANJO_LANDING_01,
                                   actor->position, 0x05DC0190);
                 }
             }
@@ -1109,7 +1109,7 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
         host->unk50s -= 1;
         _chscorepoints_entrypoint_2(points, player, actor->position, 1);
         actorMarker_mark_delete(actor->unk0);
-        sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) + 0x1FFC1F,
+        sfx_playFadeShorthand((((u32) (rand_fBounded(0.45f, 0.65f) * 1023.0f) & 0x7FF) << 21) + 0x1FF800 + SFX_41F_ORANGE_SPLAT,
                       actor->position, 0x05DC0190);
         return 1;
     }

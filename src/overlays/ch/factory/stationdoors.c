@@ -12,8 +12,8 @@ void func_80800158_chfactorystationdoors(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800000_chfactorystationdoors(Actor* arg0);
 s32 chfactorystationdoors_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800250_chfactorystationdoors[6] = {19, 1456, 2, 10, 307, 0};
-s16 D_8080025C_chfactorystationdoors[6] = {19, 1223, 24, 2, 0, 0};
+s16 D_80800250_chfactorystationdoors[6] = {19, SFX_5B0_DOOR_MOVE_LOOP, 2, 10, 307, 0};
+s16 D_8080025C_chfactorystationdoors[6] = {19, SFX_4C7_HEAVYDOOR_SLAM, 24, 2, 0, 0};
 ActorData D_80800268_chfactorystationdoors = {MARKER_164_GI_STATION_DOORS, PROP_406_GI_STATION_DOORS, ASSET_87C_MODEL_GI_ENTRANCE_DOOR, 1, NULL, chfactorystationdoors_update, func_80105834, func_80800158_chfactorystationdoors,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800000_chfactorystationdoors,
     actor_new, {{-32768, 1026}}, chfactorystationdoors_eventHandler, NULL};

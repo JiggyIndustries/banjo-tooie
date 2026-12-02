@@ -83,10 +83,10 @@ s32 func_80800000_bsblongleg(PlayerState* self)
 void func_80800020_bsblongleg(PlayerState* self, s32 arg1)
 {
     if (arg1 != 0) {
-        func_8009DE38(self, 0x4433, 0.88f);
+        func_8009DE38(self, 0x4000 + SFX_433_KAZOOIE_RA, 0.88f);
         return;
     }
-    func_8009DE38(self, 0x4433, 0.96f);
+    func_8009DE38(self, 0x4000 + SFX_433_KAZOOIE_RA, 0.96f);
 }
 
 void func_80800064_bsblongleg(PlayerState* self)
@@ -105,7 +105,7 @@ void func_808000C8_bsblongleg(PlayerState* self)
 {
     _baalarm_entrypoint_3(self, bastatetimer_getPrevious(self, BA_STATE_TIMER_ID_2_LONGLEG), bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
     if (bastatetimer_isAt(self, BA_STATE_TIMER_ID_2_LONGLEG, 0.01) != 0) {
-        func_8009DE38(self, 0x3EB, 1.0f);
+        func_8009DE38(self, SFX_3EB_BANJO_TIMEOUT, 1.0f);
     }
 }
 
@@ -183,7 +183,7 @@ void bsblongleg_entrypoint_0(PlayerState* self)
 
     temp_v0 = sfxsource_createSfxsourceAndReturnIndex();
     self->unk160.bytes[0] = temp_v0;
-    sfxsource_setSfxId(temp_v0, 0x41D);
+    sfxsource_setSfxId(temp_v0, SFX_41D_PULLING_NOISE);
     sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 0.8f, 1.9f, 1.2f);
     baflag_clear(self, BA_FLAG_E_TOUCHING_WADING_BOOTS);
@@ -398,7 +398,7 @@ void bsblongleg_entrypoint_12(PlayerState* self)
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     temp_v0 = sfxsource_createSfxsourceAndReturnIndex();
     self->unk160.bytes[0] = temp_v0;
-    sfxsource_setSfxId(temp_v0, 0x41D);
+    sfxsource_setSfxId(temp_v0, SFX_41D_PULLING_NOISE);
     sfxSource_setunk43_7ByIndex(self->unk160.bytes[0], 3);
     func_800C3730(self->unk160.bytes[0], 1.4f, 0.4f, -1.2f);
 }
@@ -466,7 +466,7 @@ void bsblongleg_entrypoint_16(PlayerState* self)
     baphysics_set_horizontal_velocity(self, rotation[0], baphysics_get_target_horizontal_velocity(self));
     baphysics_set_vertical_velocity(self, 400.0f);
     baphysics_set_gravity(self, -800.0f);
-    func_8009DE38(self, 0x4432, 0.9f);
+    func_8009DE38(self, 0x4000 + SFX_432_KAZOOIE_RUUH, 0.9f);
     self->unk15C.word = 0;
 }
 

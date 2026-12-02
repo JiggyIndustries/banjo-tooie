@@ -393,13 +393,13 @@ ActorAnimation D_80809D10_chdiggerboss[21] = {
     {1.13f, ASSET_42E_ANIM_HAG_1_EXHAUST_PORT_OPEN, 2},
     {0.63f, ASSET_42F_ANIM_HAG_1_MINIONS, 2},
 };
-s16 D_80809DB8_chdiggerboss[10] = {19, 1366, 13, 243, 268, 1, 1200, 8000, 0, 0};
-s16 D_80809DCC_chdiggerboss[12] = {19, 1184, 13, 243, 268, 22, 12000, 1, 1200, 8000, 0, 0};
-s16 D_80809DE4_chdiggerboss[12] = {19, 1146, 13, 243, 268, 22, 28000, 1, 1200, 8000, 0, 0};
-s16 D_80809DFC_chdiggerboss[10] = {19, 1162, 22, 28000, 1, 1200, 8000, 32, 0, 0};
-s16 D_80809E10_chdiggerboss[10] = {19, 1159, 22, 28000, 1, 1200, 8000, 32, 0, 0};
-s16 D_80809E24_chdiggerboss[10] = {19, 1465, 12, 0, 153, 204, 281, 24, 32, 0};
-s16 D_80809E38_chdiggerboss[6] = {19, 1223, 24, 32, 0, 0};
+s16 D_80809DB8_chdiggerboss[10] = {19, SFX_556_CAULDRON_SQUEAK_2, 13, 243, 268, 1, 1200, 8000, 0, 0};
+s16 D_80809DCC_chdiggerboss[12] = {19, SFX_4A0_METAL_BREAK, 13, 243, 268, 22, 12000, 1, 1200, 8000, 0, 0};
+s16 D_80809DE4_chdiggerboss[12] = {19, SFX_47A_GRUNTY_TALKING_3, 13, 243, 268, 22, 28000, 1, 1200, 8000, 0, 0};
+s16 D_80809DFC_chdiggerboss[10] = {19, SFX_48A_GRUNTY_WEEEGH, 22, 28000, 1, 1200, 8000, 32, 0, 0};
+s16 D_80809E10_chdiggerboss[10] = {19, SFX_487_CAMERA_ZOOM_CLOSEST, 22, 28000, 1, 1200, 8000, 32, 0, 0};
+s16 D_80809E24_chdiggerboss[10] = {19, SFX_5B9_MACHINE_MOVE_LOOP, 12, 0, 153, 204, 281, 24, 32, 0};
+s16 D_80809E38_chdiggerboss[6] = {19, SFX_4C7_HEAVYDOOR_SLAM, 24, 32, 0, 0};
 ActorData D_80809E44_chdiggerboss = {MARKER_1A8_GRUNTY_BOSS, PROP_343_GRUNTY_BOSS, ASSET_901_MODEL_GRUNTY_BOSS, 1, D_80809D10_chdiggerboss, func_80800A4C_chdiggerboss, func_80102EC0,
     func_80800508_chdiggerboss, 0, 0, 0.0f, 0, 0, {{4104, 9512}}, func_808019A8_chdiggerboss,
     func_80108ED0, 0x10C, 0, func_808008F8_chdiggerboss, actor_new, {{-32736,
@@ -411,28 +411,28 @@ ActorData D_80809E8C_chdiggerboss = {MARKER_03C_HAG_1_BOSS, PROP_203_HAG_1_BOSS,
 s16 D_80809ED4_chdiggerboss[6] = {5, 6, 7, 8, 9, 10};
 s16 D_80809EE0_chdiggerboss[2] = {5, 0};
 u16 D_80809EE4_chdiggerboss[16] = {FLAG2_688_DIALOG_CK_GRUNTY_HAG_1_LASERS_1, FLAG2_689_DIALOG_CK_GRUNTY_HAG_1_QUIZ_INTRO, FLAG2_68A_DIALOG_CK_GRUNTY_HAG_1_SPELLS, FLAG2_68B_DIALOG_CK_GRUNTY_HAG_1_QUIZ_CORRECT, FLAG2_68C_DIALOG_CK_GRUNTY_HAG_1_QUIZ_WRONG, FLAG2_68D_DIALOG_CK_GRUNTY_HAG_1_LASERS_2, FLAG2_68E_DIALOG_CK_GRUNTY_HAG_1_MORTAR_CANNON_1, FLAG2_68F_DIALOG_CK_GRUNTY_HAG_1_MORTAR_CANNON_2, FLAG2_690_DIALOG_CK_GRUNTY_HAG_1_EXHAUST_PORT, 0, 0, FLAG2_691_CK_HAG_1_FIRST_BIG_FIREBALL, FLAG2_692_DIALOG_CK_GRUNTY_HAG_1_LOSING_POWER, FLAG2_693_DIALOG_CK_GRUNTY_HAG_1_MINIONS, FLAG2_694_DIALOG_CK_GRUNTY_HAG_1_TOXIC_GAS, 0};
-s16 D_80809F04_chdiggerboss[6] = {19, 1193, 22, 32000, 2, 0};
+s16 D_80809F04_chdiggerboss[6] = {19, SFX_4A9_UNKNOWN, 22, 32000, 2, 0};
 f32 D_80809F10_chdiggerboss[3] = {-350.0f, -100.0f, -400.0f};
 f32 D_80809F1C_chdiggerboss[3] = {350.0f, 800.0f, 350.0f};
 u16 D_80809F28_chdiggerboss[3][2] = {{0x1C30, 0x1C44}, {0x1C44, 0x1C58}, {0x1C58, 0x1C6C}};
 s16 D_80809F34_chdiggerboss[4] = {157, 159, -1, 0};
 u8 D_80809F3C_chdiggerboss[4] = {0x3C, 0x32, 0x40, 0xFE};
 u8 D_80809F40_chdiggerboss[4] = {0xE0, 0xFF, 0xE0, 0x80};
-s16 D_80809F44_chdiggerboss[12] = {19, 1205, 13, 217, 294, 22, 28000, 1, 1200, 8000, 0, 0};
-s16 D_80809F5C_chdiggerboss[12] = {19, 1169, 13, 307, 332, 22, 28000, 1, 1200, 8000, 0, 0};
-s16 D_80809F74_chdiggerboss[10] = {19, 1543, 13, 243, 268, 24, 1, 1200, 8000, 0};
-s16 D_80809F88_chdiggerboss[8] = {19, 1043, 22, 28000, 1, 1200, 8000, 0};
+s16 D_80809F44_chdiggerboss[12] = {19, SFX_4B5_MOTOR_RUCKUS, 13, 217, 294, 22, 28000, 1, 1200, 8000, 0, 0};
+s16 D_80809F5C_chdiggerboss[12] = {19, SFX_491_GRUNTY_SPELL_LANDING, 13, 307, 332, 22, 28000, 1, 1200, 8000, 0, 0};
+s16 D_80809F74_chdiggerboss[10] = {19, SFX_607_UNKNOWN, 13, 243, 268, 24, 1, 1200, 8000, 0};
+s16 D_80809F88_chdiggerboss[8] = {19, SFX_413_EXPLOSION_1, 22, 28000, 1, 1200, 8000, 0};
 f32 D_80809F98_chdiggerboss[3][2] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
-s16 D_80809FB0_chdiggerboss[8] = {19, 1520, 24, 1, 1200, 8000, 0, 0};
-s16 D_80809FC0_chdiggerboss[8] = {19, 1319, 29, 30, 1, 1200, 8000, 0};
-s16 D_80809FD0_chdiggerboss[8] = {19, 1520, 1, 1200, 8000, 24, 0, 0};
+s16 D_80809FB0_chdiggerboss[8] = {19, SFX_5F0_UNKNOWN, 24, 1, 1200, 8000, 0, 0};
+s16 D_80809FC0_chdiggerboss[8] = {19, SFX_527_UNKNOWN, 29, 30, 1, 1200, 8000, 0};
+s16 D_80809FD0_chdiggerboss[8] = {19, SFX_5F0_UNKNOWN, 1, 1200, 8000, 24, 0, 0};
 s16 D_80809FE0_chdiggerboss[36] = {
     29, ASSET_9DC_SPRITE_SMOKE_2, 50, 0, 22, 8704, 34, 128, 128, 512, 640, 39, -120, -120, 120, 120, 45, 500, 600, 27,
     40, 60, 21, 0, 153, 43, 256, 307, 14, 15, 30, 282, 48, 243, 0, 0
 };
-s16 D_8080A028_chdiggerboss[8] = {19, 1302, 29, 30, 1, 1200, 8000, 0};
+s16 D_8080A028_chdiggerboss[8] = {19, SFX_516_UNKNOWN, 29, 30, 1, 1200, 8000, 0};
 f32 D_8080A038_chdiggerboss[2] = {150.0f, 300.0f};
-s16 D_8080A040_chdiggerboss[12] = {19, 1247, 14, 204, 256, 128, 22, 6500, 1, 1200, 8000, 0};
+s16 D_8080A040_chdiggerboss[12] = {19, SFX_4DF_UNKNOWN, 14, 204, 256, 128, 22, 6500, 1, 1200, 8000, 0};
 s16 D_8080A058_chdiggerboss[4] = {4, 5, 6, 13};
 s16 D_8080A060_chdiggerboss[4] = {4, 3, 1, 2};
 u8 D_8080A068_chdiggerboss[4] = {0x8, 0x4, 0x1, 0x2};
@@ -445,16 +445,16 @@ s16 D_8080A0B4_chdiggerboss[28] = {
     29, ASSET_9E2_SPRITE_GOLD_SPARKLE, 22, 512, 6, 0, 4, 153, 7, 3, 21, 0, 204, 43, 384, 512, 34, 76, 89, 38, 51, 14, 5, 10,
     27, -1600, -1200, 0
 };
-s16 D_8080A0EC_chdiggerboss[12] = {19, 1674, 14, 243, 268, 25, 22, 28000, 1, 1200, 8000, 0};
+s16 D_8080A0EC_chdiggerboss[12] = {19, SFX_68A_HAG_1_BOSS_TURN_LOOP, 14, 243, 268, 25, 22, 28000, 1, 1200, 8000, 0};
 s16 D_8080A104_chdiggerboss[12] = {0x306, 0x21,  0xD,    0xF3, 0x10C, 0x18,
                                    0x1,   0x4B0, 0x1F40, 0x11, 0x0,   0x0};
-s16 D_8080A11C_chdiggerboss[2] = {1164, 1163};
-s16 D_8080A120_chdiggerboss[10] = {19, 1162, 22, 28000, 1, 1200, 8000, 32, 0, 0};
+s16 D_8080A11C_chdiggerboss[2] = {SFX_48C_GRUNTY_OHW, SFX_48B_GRUNTY_YOW};
+s16 D_8080A120_chdiggerboss[10] = {19, SFX_48A_GRUNTY_WEEEGH, 22, 28000, 1, 1200, 8000, 32, 0, 0};
 f32 D_8080A134_chdiggerboss[3] = {100.0f, 7500.0f, 100.0f};
-s16 D_8080A140_chdiggerboss[8] = {19, 1543, 24, 13, 243, 268, 0, 0};
+s16 D_8080A140_chdiggerboss[8] = {19, SFX_607_UNKNOWN, 24, 13, 243, 268, 0, 0};
 u8 D_8080A150_chdiggerboss[4] = {110, 100, 80, 224};
-s16 D_8080A154_chdiggerboss[6] = {19, 1214, 13, 243, 268, 0};
-s16 D_8080A160_chdiggerboss[6] = {19, 1244, 24, 2, 32, 0};
+s16 D_8080A154_chdiggerboss[6] = {19, SFX_4BE_DIGGER_GROUND_ALERT, 13, 243, 268, 0};
+s16 D_8080A160_chdiggerboss[6] = {19, SFX_4DC_SIZZLING_NOISE, 24, 2, 32, 0};
 s16 D_8080A16C_chdiggerboss[32] = {
     29, ASSET_9DC_SPRITE_SMOKE_2, 50, 0, 22, 512, 34, 128, 128, 512, 640, 32, -192, -8000, 39, -120, -120, 120, 120, 45,
     250, 350, 21, 25, 153, 43, 256, 358, 14, 15, 30, 0
@@ -468,9 +468,9 @@ s16 D_8080A1F4_chdiggerboss[3] = {68, 69, 70};
 s16 D_8080A1FC_chdiggerboss[3] = {71, 72, 73};
 DiggerBossDefeatStep D_8080A204_chdiggerboss[5] = {
     {0x21, 0x9C, 0.75f}, {0x23, 0x9D, 0.65f}, {0x26, 0x9E, 0.55f}, {0x28, 0x9F, 0.45f}, {0x1E, 0xA0, 3.5f}};
-s16 D_8080A22C_chdiggerboss[10] = {19, 1224, 22, 28000, 2, 13, 204, 230, 0, 0};
+s16 D_8080A22C_chdiggerboss[10] = {19, SFX_4C8_BREAK, 22, 28000, 2, 13, 204, 230, 0, 0};
 s16 D_8080A240_chdiggerboss[8] = {1, 0x12, 0x18, 0x1A, 0xA, 0xC, -1, 0};
-s16 D_8080A250_chdiggerboss[6] = {19, 1043, 24, 2, 0, 0};
+s16 D_8080A250_chdiggerboss[6] = {19, SFX_413_EXPLOSION_1, 24, 2, 0, 0};
 s16 D_8080A25C_chdiggerboss[28] = {
     29, ASSET_78F_SPRITE_PARTICLE_UNKNOWN, 21, 25, 102, 22, 512, 50, 2, 30, 30, 30, 24, 0, 0, 3840, 3840, 34, 256, 256, 1024,
     1024, 43, 307, 307, 41, 0, 0
@@ -4077,7 +4077,7 @@ void func_80807B54_chdiggerboss(Actor *actor)
             if (done) {
                 func_800B4470(shell->position, 0, D_8080A150_chdiggerboss, 1, 0.8f, 0.0f, 100,
                               150, 0);
-                func_800C4104(0x419, 1.0f, 28000, shell->position, 1200.0f, 8000.0f);
+                func_800C4104(SFX_419_BANJO_LANDING_09, 1.0f, 28000, shell->position, 1200.0f, 8000.0f);
                 shell->unk64_20 = 1;
                 data->unkA4 = 3;
             }

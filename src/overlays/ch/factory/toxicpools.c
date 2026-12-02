@@ -44,7 +44,7 @@ ActorData D_80800988_chfactorytoxicpools = {MARKER_343_SWITCH, PROP_3C5_GI_TOXIC
 ActorData D_808009D0_chfactorytoxicpools = {MARKER_034_GI_TOXIC_POOL_CONTROLLER, PROP_432_GI_TOXIC_POOL_CONTROLLER, 0, 1, NULL, func_80800670_chfactorytoxicpools, func_80102EC0, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xE4, 0, func_8080057C_chfactorytoxicpools,
     actor_new, {{-32768, 9730}}, NULL, NULL};
-s16 D_80800A18_chfactorytoxicpools[16] = {19, 1386, 24, 10, 192, 12, 0, 1843, 192, 268, 21, 51, 1868, 128, 20, 0};
+s16 D_80800A18_chfactorytoxicpools[16] = {19, SFX_56A_DRAIN_LOOP, 24, 10, 192, 12, 0, 1843, 192, 268, 21, 51, 1868, 128, 20, 0};
 s16 D_80800A38_chfactorytoxicpools[30] = {
     29, ASSET_95C_SPRITE_PARTICLE_UNKNOWN, 44, 0, 30, 0, 0, 60, 0, 27, 10, 20, 34, 25, 51, 12, 25, 21, 51, 204, 11, 20, 120, 20,
     -5, 43, 460, 563, 0, 0
@@ -53,7 +53,7 @@ s16 D_80800A74_chfactorytoxicpools[30] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 27, 43, 70, 45, 29, 48, 11, 18, 45, 30, 0, 32, -14593, -26715, 22, 512, 21, 51, 179,
     43, 514, 616, 34, 204, 307, 460, 563, 0
 };
-s16 D_80800AB0_chfactorytoxicpools[12] = {19, 1244, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
+s16 D_80800AB0_chfactorytoxicpools[12] = {19, SFX_4DC_SIZZLING_NOISE, 13, 256, 332, 21, 0, 128, 102, 2, 0, 0};
 f32 D_80800AC8_chfactorytoxicpools[3] = {0.0f, -1.3e+02f, 0.0f};
 
 ActorData* chfactorytoxicpools_entrypoint_0(void)

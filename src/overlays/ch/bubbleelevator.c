@@ -9,7 +9,7 @@ void func_80800000_chbubbleelevator(Actor* arg0);
 s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2);
 
 BubbleWarpData D_80800C20_chbubbleelevator[2] = {{0, 2, 0, 0, 0x14, 0x136, 3e+03f, 0.5f, 1.0f}, {0x1F, 0x21, 0, 0, 5, 0x15A, -3e+03f, 1.5f, 1.0f}};
-s16 D_80800C50_chbubbleelevator[4] = {19, 1158, 2, 0};
+s16 D_80800C50_chbubbleelevator[4] = {19, SFX_486_BOILING_AND_BUBBLING, 2, 0};
 ActorData D_80800C58_chbubbleelevator = {MARKER_356_BUBBLE_ELEVATOR, PROP_412_BUBBLE_ELEVATOR, 0xFFFF, 1, NULL, func_80800124_chbubbleelevator, func_80105834, func_80800A10_chbubbleelevator,
     0x3E8, 0, 0.0f, 0, 0, {{2, 1}}, NULL, func_80108ED0, 0, 0, func_80800000_chbubbleelevator,
     actor_new, {{-32768, 1024}}, func_8080090C_chbubbleelevator, NULL};
@@ -203,7 +203,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         break;
 
     case 3:
-        func_800C3F48(0x665F44B1);
+        func_800C3F48(0x665F4000 + SFX_4B1_TWINKLY_POP);
         //Set Bubble Flag False
         flag_setValueFalse(FLAG2_6CA_USING_BUBBLE_ELEVATOR);
         arg0->unk58 = 0.0f;
@@ -228,7 +228,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
 
     case 5:
         //Entering Bubble
-        func_800C3F48(0x7FF194D5);
+        func_800C3F48(0x7FF19000 + SFX_4D5_UNKNOWN);
         //Move the character towards the bubble
         func_800F78EC(character_getActiveIndex(), arg0->position, 840.0f, -1500.0f);
         new_var = arg0;
@@ -237,7 +237,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
 
     case 6:
         //Moving Bubble
-        func_800C3F48(0x665F44B1);
+        func_800C3F48(0x665F4000 + SFX_4B1_TWINKLY_POP);
         comusic_playTrack(0x4A);
         //Set Bubbled Flag True
         flag_setValueTrue(FLAG2_6CA_USING_BUBBLE_ELEVATOR);
@@ -274,7 +274,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         arg0->scale = 0.05f;
         arg0->unk50 = 3.0f;
         ELEVATOR_DATA(arg0)->unk10 = ELEVATOR_DATA(arg0)->unk14;
-        func_800C3F48(0x7FFF468B);
+        func_800C3F48(0x7FFF4000 + SFX_68B_BUBBLE_ELEVATOR_APPEAR);
         break;
 
   }

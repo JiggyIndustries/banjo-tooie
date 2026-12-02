@@ -1,7 +1,7 @@
 #include "ba/sfx.h"
 
-s16 D_80119200[4] = {1400, 1401, 1402, 1403};
-s16 D_80119208[4] = {1404, 1405, 1406, 1407};
+s16 D_80119200[4] = {SFX_578_BANJO_OW_1, SFX_579_BANJO_OW_2, SFX_57A_BANJO_OW_3, SFX_57B_BANJO_OW_4};
+s16 D_80119208[4] = {SFX_57C_BANJO_JUMP_1, SFX_57D_BANJO_JUMP_2, SFX_57E_BANJO_JUMP_3, SFX_57F_BANJO_JUMP_4};
 s16 D_80119210[8] = {262, 7, 0, 0, 0, 0, 0, 0};
 
 s32 func_8009D3D0(void) 
@@ -18,7 +18,7 @@ void func_8009D3F8(u8 id, s32 arg1)
 {
     PlayerState* self = character_getPlayerState(arg1);
 
-    func_8009DB04(self, 0x411, self->unk104->unk14, 0x55F0);
+    func_8009DB04(self, SFX_411_BANJO_LANDING_08, self->unk104->unk14, 0x55F0);
     sfxsource_freeSfxsourceByIndex(self->unk104->unk1);
     self->unk104->unk1 = 0;
 }
@@ -83,7 +83,7 @@ void func_8009D658(PlayerState* self)
 
     if (self->unk104->unk1 == 0) {
         self->unk104->unk1 = sfxsource_createSfxsourceAndReturnIndex();
-        sfxsource_setSfxId(self->unk104->unk1, 0x410);
+        sfxsource_setSfxId(self->unk104->unk1, SFX_410_BIGBUTT_SLIDE);
         sfxSource_setCallbackByIndex(self->unk104->unk1, func_8009D3F8, self->unk184);
         sfxsource_setVolume(self->unk104->unk1, 0x6D60);
         sfxSource_setunk43_7ByIndex(self->unk104->unk1, 2);
@@ -113,16 +113,16 @@ void func_8009D820(PlayerState* self, f32 volume)
     s32 sfx;
 
     if (rand_f() < 0.5f) {
-        sfx = 0x585;
+        sfx = SFX_585_BANJO_DIE_1;
     } else {
-        sfx = 0x586;
+        sfx = SFX_586_BANJO_DIE_2;
     }
     func_8009DE38(self, sfx, volume);
 }
 
 void func_8009D874(PlayerState* self)
 {
-    func_8009DE38(self, 0x442E, 1.117f);
+    func_8009DE38(self, 0x4000 + SFX_42E_KAZOOIE_AUW, 1.117f);
 }
 
 void func_8009D89C(PlayerState* self, f32 volume)
@@ -308,17 +308,17 @@ void func_8009DFD4(PlayerState* self, s32 sfx, f32 min, f32 max, s32 minRate, s3
 
 void func_8009E02C(PlayerState* self)
 {
-    func_8009DF18(self, 0x417, 0.8f, 0x7FFF);
+    func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x7FFF);
 }
 
 void func_8009E058(PlayerState* self)
 {
-    func_8009DF18(self, 0x417, 0.8f, 0x4650);
+    func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
 }
 
 void func_8009E084(PlayerState* self)
 {
-    func_8009DF18(self, 0x417, 1.0f, 0x36B0);
+    func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 1.0f, 0x36B0);
 }
 
 void func_8009E0AC(PlayerState* self, s32 arg1)

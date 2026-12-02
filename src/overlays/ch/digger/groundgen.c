@@ -11,7 +11,7 @@ s32 func_808000AC_chdiggergroundgen(Actor* arg0, s32 msg, s32 arg2);
 ActorData D_80800500_chdiggergroundgen = {MARKER_1A3_DIGGER_GROUND_GEN, PROP_132_DIGGER_GROUND_GEN, 0, 1, NULL, func_80800034_chdiggergroundgen, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0x14, 0, func_8080000C_chdiggergroundgen,
     actor_new, {{-32768, 2}}, func_808000AC_chdiggergroundgen, NULL};
-s16 D_80800548_chdiggergroundgen[6] = {19, 1214, 13, 243, 268, 0};
+s16 D_80800548_chdiggergroundgen[6] = {19, SFX_4BE_DIGGER_GROUND_ALERT, 13, 243, 268, 0};
 u8 D_80800554_chdiggergroundgen[12] = {110, 100, 80, 224, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chdiggergroundgen_entrypoint_0(void)
@@ -129,7 +129,7 @@ void func_8080035C_chdiggergroundgen(Actor* arg0)
     if (done)
     {
         func_800B4470(shell->position, NULL, D_80800554_chdiggergroundgen, 1, 0.8f, 0.0f, 100, 150, 0);
-        func_800C4104(0x419, 1.0f, 0x6D60, shell->position, 1250.0f, 2500.0f);
+        func_800C4104(SFX_419_BANJO_LANDING_09, 1.0f, 0x6D60, shell->position, 1250.0f, 2500.0f);
         shell->unk64_20 = 1;
         func_80101FDC(arg0, 1);
     }

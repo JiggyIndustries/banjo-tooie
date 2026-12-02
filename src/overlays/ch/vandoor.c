@@ -19,7 +19,7 @@ Actor* B_80800690_chvandoor[8];
 ActorData D_80800640_chvandoor = {MARKER_0AC_DOOR, PROP_3CC_VAN_DOOR, ASSET_7A5_MODEL_WW_VAN_DOOR, 1, NULL, func_80800104_chvandoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chvandoor,
     actor_new, {{-32768, 11282}}, func_80800280_chvandoor, NULL};
-s16 D_80800688_chvandoor[4] = {19, 1287, 0, 0};
+s16 D_80800688_chvandoor[4] = {19, SFX_507_UNKNOWN, 0, 0};
 
 ActorData* chvandoor_entrypoint_0(void)
 {

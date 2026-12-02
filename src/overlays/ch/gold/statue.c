@@ -4,9 +4,9 @@ void func_80800528_chgoldstatue(Actor* arg0);
 void func_808000B4_chgoldstatue(Actor* arg0, GraphicsBuffers* arg1);
 void func_808002C8_chgoldstatue(Actor* arg0);
 
-s16 D_80800890_chgoldstatue[8] = {19, 1228, 22, 32000, 1, 2500, 5000, 0};
-s16 D_808008A0_chgoldstatue[12] = {19, 1185, 13, 225, 243, 22, 11000, 1, 2500, 5000, 0, 0};
-s16 D_808008B8_chgoldstatue[12] = {19, 1586, 13, 140, 166, 22, 8000, 1, 2500, 5000, 0, 0};
+s16 D_80800890_chgoldstatue[8] = {19, SFX_4CC_MOVE_STOP, 22, 32000, 1, 2500, 5000, 0};
+s16 D_808008A0_chgoldstatue[12] = {19, SFX_4A1_GRIMLET_SQUEAK, 13, 225, 243, 22, 11000, 1, 2500, 5000, 0, 0};
+s16 D_808008B8_chgoldstatue[12] = {19, SFX_632_UNKNOWN, 13, 140, 166, 22, 8000, 1, 2500, 5000, 0, 0};
 ActorAnimation D_808008D0_chgoldstatue[8] = {
     {0.0f, 0, 0},
     {13.6f, ASSET_1ED_ANIM_GOLDEN_GOLIATH_RISE, 68},
@@ -137,8 +137,8 @@ void func_8080032C_chgoldstatue(Actor* arg0)
 
 f32 D_80800940_chgoldstatue[5] = {0.43f, 0.56f, 0.77f, 0.9f, -1.0f};
 f32 D_80800954_chgoldstatue[5] = {0.5f, 0.66f, 0.84f, 0.97f, -1.0f};
-s16 D_80800968_chgoldstatue[10] = {19, 1197, 22, 25000, 10, 153, 1, 2500, 5000, 0};
-s16 D_8080097C_chgoldstatue[10] = {19, 1193, 22, 25000, 10, 256, 1, 2500, 5000, 0};
+s16 D_80800968_chgoldstatue[10] = {19, SFX_4AD_MOVE_LOOP, 22, 25000, 10, 153, 1, 2500, 5000, 0};
+s16 D_8080097C_chgoldstatue[10] = {19, SFX_4A9_UNKNOWN, 22, 25000, 10, 256, 1, 2500, 5000, 0};
 ActorData D_80800990_chgoldstatue = {MARKER_275_GOLD_STATUE, PROP_163_GOLD_STATUE, ASSET_83E_MODEL_GOLDEN_IDOL_INGROUND, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
     func_808000B4_chgoldstatue, 0x3E8, 0, 0.0f, 0, 0, {{8, 321}}, NULL, NULL, 0,
     0, func_808002C8_chgoldstatue, actor_new, {{-32768, 1026}}, NULL, NULL};

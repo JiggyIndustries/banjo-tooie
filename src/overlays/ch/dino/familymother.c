@@ -342,7 +342,7 @@ void func_8080096C_chdinofamilymother(Actor* arg0)
             spD0[1] += 50.0f;
             func_800BABB8(spC8, spD0, NULL, 1.0f, D_80801440_chdinofamilymother);
             func_800BA22C(spC8, 3);
-            sfx_playFadeShorthand(0x59957C4B, spD0, 0x0BB80190);
+            sfx_playFadeShorthand(0x59957800 + SFX_44B_WALKING_NOISE_2, spD0, 0x0BB80190);
         }
         if (func_80101E14(arg0, 0.92f) != 0)
         {
@@ -357,7 +357,7 @@ void func_8080096C_chdinofamilymother(Actor* arg0)
             func_800BABB8(spA0, spB0, NULL, 1.0f, D_80801440_chdinofamilymother);
             func_800BA22C(spA0, 6);
             func_800BBCB8(spB0, NULL, 1.0f, 3, D_80801404_chdinofamilymother);
-            sfx_playFadeShorthand(0x4CAEA44B, spB0, 0x0BB80190);
+            sfx_playFadeShorthand(0x4CAEA000 + SFX_44B_WALKING_NOISE_2, spB0, 0x0BB80190);
         }
         else if ((func_80101E14(arg0, 0.1f) != 0) || (func_80101E14(arg0, 0.18f) != 0) || (func_80101E14(arg0, 0.25f) != 0))
         {
@@ -366,17 +366,17 @@ void func_8080096C_chdinofamilymother(Actor* arg0)
             sp88[1] -= 300.0f;
             mapModel_intersectLine(sp94, sp88, sp7C, 0);
             func_800BBCB8(sp88, NULL, 1.0f, 1, D_80801404_chdinofamilymother);
-            sfx_playFadeShorthand(0x4CAEA44B, sp88, 0x0BB80190);
+            sfx_playFadeShorthand(0x4CAEA000 + SFX_44B_WALKING_NOISE_2, sp88, 0x0BB80190);
         }
         if (func_80101E14(arg0, 0.42f) != 0)
         {
             _subaddieskeleton_entrypoint_0(arg0, 0x2B, sp70);
-            sfx_playFadeShorthand((((u16)(rand_fBounded(0.45f, 0.55f) * 1023.0f)) << 0x15) + 0xBBCCA, sp70, 0x0BB80190);
+            sfx_playFadeShorthand((((u16)(rand_fBounded(0.45f, 0.55f) * 1023.0f)) << 0x15) + 0xBB800 + SFX_4CA_GOBI_CRYING, sp70, 0x0BB80190);
         }
         if (func_80101E14(arg0, 0.772f) != 0)
         {
             _subaddieskeleton_entrypoint_0(arg0, 0x2B, sp64);
-            sfx_playFadeShorthand((((u16)(rand_fBounded(0.75f, 0.85f) * 1023.0f)) << 0x15) + 0xBBCCA, sp64, 0x0BB80190);
+            sfx_playFadeShorthand((((u16)(rand_fBounded(0.75f, 0.85f) * 1023.0f)) << 0x15) + 0xBB800 + SFX_4CA_GOBI_CRYING, sp64, 0x0BB80190);
         }
     }
     else
@@ -385,7 +385,7 @@ void func_8080096C_chdinofamilymother(Actor* arg0)
         {
             _subaddieskeleton_entrypoint_0(arg0, 0x37, sp58);
             func_800BBCB8(sp58, NULL, 1.0f, 1, D_80801404_chdinofamilymother);
-            sfx_playFadeShorthand(0x4CB57C4B, sp58, 0x0BB80190);
+            sfx_playFadeShorthand(0x4CB57800 + SFX_44B_WALKING_NOISE_2, sp58, 0x0BB80190);
         }
         if ((func_80101E14(arg0, 0.5f) != 0) || (func_80101E14(arg0, 0.7f) != 0))
         {
@@ -399,7 +399,7 @@ void func_8080096C_chdinofamilymother(Actor* arg0)
             func_800BABB8(sp30, sp40, NULL, 1.0f, D_80801440_chdinofamilymother);
             func_800BA22C(sp30, 6);
             func_800BBCB8(sp40, NULL, 1.0f, 1, D_80801404_chdinofamilymother);
-            sfx_playFadeShorthand(0x3FEDAC11, sp40, 0x0BB80190);
+            sfx_playFadeShorthand(0x3FEDA800 + SFX_411_BANJO_LANDING_08, sp40, 0x0BB80190);
         }
     }
 }

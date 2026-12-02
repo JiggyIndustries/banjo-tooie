@@ -151,12 +151,12 @@ ActorAnimation D_80802550_chtntmineshoot[6] = {
     {1.0f, ASSET_41D_ANIM_DYNAMITE_WALK, 0},
     {1.0f, ASSET_41D_ANIM_DYNAMITE_WALK, 0},
 };
-s16 D_80802580_chtntmineshoot[8] = {19, 1237, 22, 14000, 1, 300, 2000, 0};
-s16 D_80802590_chtntmineshoot[6] = {19, 1046, 1, 300, 2000, 0};
-s16 D_8080259C_chtntmineshoot[6] = {19, 1186, 1, 300, 2000, 0};
+s16 D_80802580_chtntmineshoot[8] = {19, SFX_4D5_UNKNOWN, 22, 14000, 1, 300, 2000, 0};
+s16 D_80802590_chtntmineshoot[6] = {19, SFX_416_HITTING_AN_ENEMY_2, 1, 300, 2000, 0};
+s16 D_8080259C_chtntmineshoot[6] = {19, SFX_4A2_SHWOOP, 1, 300, 2000, 0};
 s16 D_808025A8_chtntmineshoot[18] = {12, 80, 35, 960, 43, 480, 528, 21, 179, 204, 29, ASSET_9BB_SPRITE_PROP_UNKNOWN, 24, 0, 9, 3072, 3072, 0};
-s16 D_808025CC_chtntmineshoot[8] = {0x13, 0x413, 0x18, 0x1, 0x12C, 0xBB8, 0x0, 0x0};
-s16 D_808025DC_chtntmineshoot[14] = {2, 774, 519, 22, 32000, 21, 25, 640, 256, 19, 1193, 10, 256, 0};
+s16 D_808025CC_chtntmineshoot[8] = {0x13, SFX_413_EXPLOSION_1, 0x18, 0x1, 0x12C, 0xBB8, 0x0, 0x0};
+s16 D_808025DC_chtntmineshoot[14] = {2, 774, 519, 22, 32000, 21, 25, 640, 256, 19, SFX_4A9_UNKNOWN, 10, 256, 0};
 s16 D_808025F8_chtntmineshoot[38] = {
     29, ASSET_9CA_SPRITE_SMOKE_3, 24, 0, 10, 3200, 5120, 44, 0, 0, 0, 0, 30, 0, 10, -200, 0, -200, 200, 0, 200, 22, 16,
     34, 256, 640, 512, 1280, 21, 25, 230, 30, 50, 50, 43, 768, 768, 0
@@ -694,7 +694,7 @@ void func_80801318_chtntmineshoot(Actor *actor)
     switch (data->unk10) {
         case 0:
             sfxsource_set_position(data->unkC, actor->position);
-            sfxsource_setSfxId(data->unkC, 0x414);
+            sfxsource_setSfxId(data->unkC, SFX_414_ALARMCLOCK);
             sfxsource_setVolume(data->unkC, 0x7FFF);
             func_800C3BDC(data->unkC);
             actor->unk58 = 1.0f;
@@ -729,7 +729,7 @@ void func_8080146C_chtntmineshoot(Actor *actor)
     switch (data->unk10) {
         case 0:
             sfxsource_set_position(data->unkC, actor->position);
-            sfxsource_setSfxId(data->unkC, 0x414);
+            sfxsource_setSfxId(data->unkC, SFX_414_ALARMCLOCK);
             sfxsource_setVolume(data->unkC, 0x7FFF);
             func_800C3BDC(data->unkC);
             actor->unk58 = 1.0f;

@@ -59,16 +59,16 @@ ActorData D_80801124_chbilldrillplate = {MARKER_0A3_GI_FALLING_PLATFORM, PROP_3D
 ActorData D_8080116C_chbilldrillplate = {MARKER_0A4_GI_SCREWED_PLATFORM, PROP_3DE_GI_SCREWED_PLATFORM, ASSET_7AD_MODEL_GI_SCREWED_PLATFORM, 1, NULL, func_80800DA4_chbilldrillplate, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800D5C_chbilldrillplate,
     actor_new, {{-32760, 3090}}, func_80800F24_chbilldrillplate, NULL};
-s16 D_808011B4_chbilldrillplate[8] = {19, 1586, 13, 243, 268, 22, 25000, 0};
-s16 D_808011C4_chbilldrillplate[8] = {19, 1587, 13, 243, 268, 22, 25000, 0};
-s16 D_808011D4_chbilldrillplate[6] = {19, 1185, 13, 243, 268, 0};
-s16 D_808011E0_chbilldrillplate[8] = {19, 1184, 13, 192, 217, 24, 2, 0};
+s16 D_808011B4_chbilldrillplate[8] = {19, SFX_632_UNKNOWN, 13, 243, 268, 22, 25000, 0};
+s16 D_808011C4_chbilldrillplate[8] = {19, SFX_633_GI_PLATFORM_SHAKE, 13, 243, 268, 22, 25000, 0};
+s16 D_808011D4_chbilldrillplate[6] = {19, SFX_4A1_GRIMLET_SQUEAK, 13, 243, 268, 0};
+s16 D_808011E0_chbilldrillplate[8] = {19, SFX_4A0_METAL_BREAK, 13, 192, 217, 24, 2, 0};
 s16 D_808011F0_chbilldrillplate[24] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 32, -16192, -16256, 22, 8, 34, 307, 358, 460, 563, 21, 0, 153, 43, 256, 307, 45, 200,
     300, 282, 0, 0
 };
-s16 D_80801220_chbilldrillplate[10] = {19, 1576, 13, 243, 268, 2, 22, 28000, 0, 0};
-s16 D_80801234_chbilldrillplate[8] = {19, 1224, 13, 217, 243, 24, 2, 0};
+s16 D_80801220_chbilldrillplate[10] = {19, SFX_628_GI_CHAIN_LINKS_EXPLODE, 13, 243, 268, 2, 22, 28000, 0, 0};
+s16 D_80801234_chbilldrillplate[8] = {19, SFX_4C8_BREAK, 13, 217, 243, 24, 2, 0};
 s16 D_80801244_chbilldrillplate[30] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 32, -16192, -16256, 22, 8, 34, 307, 358, 460, 563, 21, 0, 153, 43, 256, 307, 45, 200,
     300, 282, 0, 0, 0, 0, 0, 0, 0, 0

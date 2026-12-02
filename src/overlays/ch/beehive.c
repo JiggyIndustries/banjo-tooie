@@ -8,8 +8,8 @@ void func_80800078_chbeehive(Actor* arg0);
 void func_80800000_chbeehive(Actor* arg0);
 s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_808002F0_chbeehive[8] = {19, 1035, 10, 256, 22, 28000, 0, 0};
-s16 D_80800300_chbeehive[8] = {19, 1031, 10, 256, 22, 28000, 0, 0};
+s16 D_808002F0_chbeehive[8] = {19, SFX_40B_WOOD_BREAKING_1, 10, 256, 22, 28000, 0, 0};
+s16 D_80800300_chbeehive[8] = {19, SFX_407_EGGSHELL_BREAKING, 10, 256, 22, 28000, 0, 0};
 ActorAnimation D_80800310_chbeehive[2] = {{0.0f, 0, 0}, {0.65f, ASSET_54_ANIM_BEEHIVE_IDLE, 1}};
 s16 D_80800320_chbeehive[34] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 22, 568, 21, 19, 102, 32, -1286, -1416, 30, 10, 20, 44, 0, 20, 0, 0, 50, 0, 43, 307,
@@ -64,7 +64,7 @@ void func_80800180_chbeehive(Actor* arg0)
     if (func_80101E4C(arg0, D_80800364_chbeehive)) {
         if (!arg0->unk5F) {
             arg0->unk5F = sfxsource_createSfxsourceAndReturnIndex();
-            sfxsource_setSfxId(arg0->unk5F, 0x447);
+            sfxsource_setSfxId(arg0->unk5F, SFX_447_BEEHIVE_CLONK);
             sfxsource_setVolume(arg0->unk5F, 12000);
             sfxsource_set_position(arg0->unk5F, arg0->position);
             sfxsource_set_fade_distances(arg0->unk5F, 300.0f, 1500.0f);

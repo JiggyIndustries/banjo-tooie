@@ -9,7 +9,7 @@ s16 D_80800128_chcoderoomdoor[36] = {
     1296, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,
     20, 40, 20, 32, -19276, -19296, 10, -200, 25, -200, 200, 75, 200, 1306, 0
 };
-s16 D_80800170_chcoderoomdoor[8] = {19, 1268, 24, 0, 0, 0, 0, 0};
+s16 D_80800170_chcoderoomdoor[8] = {19, SFX_4F4_SMASH, 24, 0, 0, 0, 0, 0};
 
 ActorData* chcoderoomdoor_entrypoint_0(void)
 {

@@ -54,16 +54,16 @@ ActorData D_80800EB4_chseaweedbaddy = {
 ActorData D_80800EFC_chseaweedbaddy = {MARKER_2F0_SEAWEED_BADDY_2, PROP_35D_SEAWEED_BADDY_2, ASSET_6CF_MODEL_JRL_SEAWEED_BADDY_2, 11, D_80800E54_chseaweedbaddy, func_8080043C_chseaweedbaddy, func_80105834,
     func_808006A8_chseaweedbaddy, 0x320, 0, 1.5f, 0, 0, {{0, 8}}, NULL, NULL, 0,
     0, func_8080065C_chseaweedbaddy, actor_new, {{-32768, 9218}}, NULL, NULL};
-s16 D_80800F44_chseaweedbaddy[6] = {19, 1279, 13, 499, 512, 0};
-s16 D_80800F50_chseaweedbaddy[6] = {19, 1181, 13, 358, 384, 0};
+s16 D_80800F44_chseaweedbaddy[6] = {19, SFX_4FF_UNKNOWN, 13, 499, 512, 0};
+s16 D_80800F50_chseaweedbaddy[6] = {19, SFX_49D_SHAKING_MOUTH, 13, 358, 384, 0};
 s16 D_80800F5C_chseaweedbaddy[26] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 34, 460, 512, 307, 358, 21, 0, 153, 25, 0, 7, 45, 50, 60, 43, 409, 460, 14, 60, 80,
     32, -32513, -32578, 0
 };
-s16 D_80800F90_chseaweedbaddy[6] = {19, 1278, 13, 499, 512, 0};
+s16 D_80800F90_chseaweedbaddy[6] = {19, SFX_4FE_UNKNOWN, 13, 499, 512, 0};
 s16 D_80800F9C_chseaweedbaddy[8] = {81, 83, 84, 85, 86, 87, 88, -1};
 f32 D_80800FAC_chseaweedbaddy[2] = {-9e+01f, 9e+01f};
-s16 D_80800FB4_chseaweedbaddy[6] = {19, 1023, 29, 0, 0, 0};
+s16 D_80800FB4_chseaweedbaddy[6] = {19, SFX_3FF_CLAW_SWIPE, 29, 0, 0, 0};
 
 ActorData* chseaweedbaddy_entrypoint_0(void)
 {

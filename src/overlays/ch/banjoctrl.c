@@ -35,9 +35,9 @@ ActorData D_80801270_chbanjoctrl = {MARKER_0B2_BANJO_CTRL, PROP_14D_BANJO_CTRL, 
     0, 0, 0.0f, 0, 0, {{0, 4}}, func_8080012C_chbanjoctrl, NULL, 0, 0, func_8080000C_chbanjoctrl,
     actor_new, {{-32768, 1538}}, NULL, NULL};
 f32 D_808012B8_chbanjoctrl[3] = {0.0f, 0.0f, 0.0f};
-s16 D_808012C4_chbanjoctrl[8] = {19, 1427, 13, 243, 268, 20, 0, 0};
-s16 D_808012D4_chbanjoctrl[8] = {19, 1296, 13, 243, 268, 20, 0, 0};
-s16 D_808012E4_chbanjoctrl[8] = {19, 1172, 24, 13, 302, 312, 20, 0};
+s16 D_808012C4_chbanjoctrl[8] = {19, SFX_593_KAZOOIE_OW_1, 13, 243, 268, 20, 0, 0};
+s16 D_808012D4_chbanjoctrl[8] = {19, SFX_510_MUMBO_OW_2, 13, 243, 268, 20, 0, 0};
+s16 D_808012E4_chbanjoctrl[8] = {19, SFX_494_BANJO_FREEZING, 24, 13, 302, 312, 20, 0};
 f32 D_808012F4_chbanjoctrl[3] = {0.0f, 0.0f, 0.0f};
 
 ActorData* chbanjoctrl_entrypoint_0(void)

@@ -10,7 +10,7 @@ void func_80800768_chsunlightspell(Actor* this, GraphicsBuffers* gfx);
 void func_80800000_chsunlightspell(Actor* this);
 s32 func_808007CC_chsunlightspell(Actor* this, s32 msg, s32 arg2);
 
-s16 D_80800890_chsunlightspell[10] = {19, 1651, 32, 2, 10, 281, 22, 20000, 0, 0};
+s16 D_80800890_chsunlightspell[10] = {19, SFX_673_UNKNOWN, 32, 2, 10, 281, 22, 20000, 0, 0};
 
 void func_80800000_chsunlightspell(Actor* this)
 {

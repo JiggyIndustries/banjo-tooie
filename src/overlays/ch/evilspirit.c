@@ -114,8 +114,8 @@ void func_8080000C_chevilspirit(Actor *actor);
 s32 func_808005EC_chevilspirit(Actor *actor, s32 msg, s32 data);
 
 f32 D_808021D0_chevilspirit[4] = {135.0f, 120.0f, 135.0f, 40.0f};
-s16 D_808021E0_chevilspirit[6] = {0x13, 0x4EA, 0xD, 0xF3, 0x10C, 0x0};
-s16 D_808021EC_chevilspirit[6] = {0x13, 0x4EB, 0xD, 0xF3, 0x10C, 0x0};
+s16 D_808021E0_chevilspirit[6] = {0x13, SFX_4EA_EVIL_SPIRIT_POSSESS, 0xD, 0xF3, 0x10C, 0x0};
+s16 D_808021EC_chevilspirit[6] = {0x13, SFX_4EB_EVIL_SPIRIT_LEAVE, 0xD, 0xF3, 0x10C, 0x0};
 ActorAnimation D_808021F8_chevilspirit[15] = {
     {0.0f, 0, 0},
     {5.0f, ASSET_49B_ANIM_EVIL_SPIRIT_IDLE, 1},
@@ -137,19 +137,19 @@ ActorData D_80802270_chevilspirit = {MARKER_18A_EVIL_SPIRIT, PROP_153_EVIL_SPIRI
     func_80800718_chevilspirit, 0, 0, 0.0f, 0, 0, {{2048, 4352}}, func_808005B4_chevilspirit,
     NULL, 0x58, 0, func_8080000C_chevilspirit, actor_new, {{-32768, 1026}}, func_808005EC_chevilspirit,
     NULL};
-s16 D_808022B8_chevilspirit[8] = {0x13, 0x4EE, 0x1B, 0xD, 0xF3, 0x10C, 0x0, 0x0};
-s16 D_808022C8_chevilspirit[6] = {0x13, 0x4ED, 0xD, 0xF3, 0x10C, 0x0};
+s16 D_808022B8_chevilspirit[8] = {0x13, SFX_4EE_DISAPPEAR, 0x1B, 0xD, 0xF3, 0x10C, 0x0, 0x0};
+s16 D_808022C8_chevilspirit[6] = {0x13, SFX_4ED_APPEAR, 0xD, 0xF3, 0x10C, 0x0};
 u8 D_808022D4_chevilspirit[4] = {0xFF, 0x0, 0x0, 0xFF};
 u8 D_808022D8_chevilspirit[4] = {0xFF, 0xFF, 0x0, 0xFF};
 u8 D_808022DC_chevilspirit[4] = {0xFF, 0xFF, 0xFF, 0xFF};
 u16 D_808022E0_chevilspirit[2] = {MAP_15F_CK_QUIZ, 0x0};
 u16 D_808022E4_chevilspirit[2] = {MAP_15F_CK_QUIZ, MAP_AF_SM_SPIRAL_MOUNTAIN};
-s16 D_808022E8_chevilspirit[6] = {19, 1260, 13, 294, 320, 0};
+s16 D_808022E8_chevilspirit[6] = {19, SFX_4EC_EVIL_SPIRIT_RETURN, 13, 294, 320, 0};
 s16 D_808022F4_chevilspirit[22] = {21, 25, 153, 34, 40, 51, 15, 20, 22, 4096, 43, 51, 102, 44, 0, 70, 0, 0, 90, 0, 0, 0};
 s32 D_80802320_chevilspirit[3] = {0xFF, 0x60, 0x20};
 s32 D_8080232C_chevilspirit[3] = {0xFF, 0x80, 0x20};
 Vec2f D_80802338_chevilspirit[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
-s16 D_80802350_chevilspirit[8] = {19, 1262, 13, 243, 268, 0, 0, 0};
+s16 D_80802350_chevilspirit[8] = {19, SFX_4EE_DISAPPEAR, 13, 243, 268, 0, 0, 0};
 
 ActorData* chevilspirit_entrypoint_0(void)
 {

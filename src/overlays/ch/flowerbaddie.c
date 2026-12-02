@@ -50,17 +50,17 @@ ActorData D_80800C14_chflowerbaddie = {
     func_8080000C_chflowerbaddie, actor_new, {{-32734, 21533}}, func_80800380_chflowerbaddie,
     D_80800BB8_chflowerbaddie
 };
-s16 D_80800C5C_chflowerbaddie[6] = {19, 1237, 13, 243, 268, 0};
+s16 D_80800C5C_chflowerbaddie[6] = {19, SFX_4D5_UNKNOWN, 13, 243, 268, 0};
 Vec2f D_80800C68_chflowerbaddie[3] = {{0.5f, 1.0f}, {0.75f, 0.2f}, {1.0f, 1.0f}};
 f32 D_80800C80_chflowerbaddie[5] = {0.56f, 0.68f, 0.79f, 0.89f, -1.0f};
 f32 D_80800C94_chflowerbaddie[5] = {0.0f, 0.25f, 0.5f, 0.75f, -1.0f};
 Vec2f D_80800CA8_chflowerbaddie[3] = {{0.0f, 1.0f}, {0.5f, 0.2f}, {1.0f, 1.0f}};
-s16 D_80800CC0_chflowerbaddie[6] = {19, 1156, 13, 243, 268, 0};
+s16 D_80800CC0_chflowerbaddie[6] = {19, SFX_484_SWOOSH, 13, 243, 268, 0};
 s16 D_80800CCC_chflowerbaddie[18] = {29, ASSET_9DD_SPRITE_SMOKE_1, 34, 384, 512, 512, 640, 21, 0, 153, 25, 0, 7, 45, 50, 100, 0, 0};
 s16 D_80800CF0_chflowerbaddie[10] = {43, 358, 409, 14, 30, 60, 32, -128, -66, 0};
 s16 D_80800D04_chflowerbaddie[10] = {43, 409, 460, 14, 60, 100, 32, -32576, -66, 0};
 s16 D_80800D18_chflowerbaddie[8] = {43, 307, 358, 32, -1, 16608, 0, 0};
-s16 D_80800D28_chflowerbaddie[12] = {774, 19, 1023, 13, 294, 320, 22, 15000, 3, 0, 0, 0};
+s16 D_80800D28_chflowerbaddie[12] = {774, 19, SFX_3FF_CLAW_SWIPE, 13, 294, 320, 22, 15000, 3, 0, 0, 0};
 
 ActorData* chflowerbaddie_entrypoint_0(void)
 {

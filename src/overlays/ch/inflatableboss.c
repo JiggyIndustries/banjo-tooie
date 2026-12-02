@@ -168,11 +168,11 @@ ActorData D_80802E50_chinflatableboss = {MARKER_18E_MR_PATCH, PROP_13C_MR_PATCH,
 f32 D_80802E98_chinflatableboss[2] = {0.05f, 0.22f};
 f32 D_80802EA0_chinflatableboss[5] = {0.35f, 0.43f, 0.55f, 0.64f, 0.74f};
 f32 D_80802EB4_chinflatableboss[4] = {0.01f, 0.15f, 0.4f, 0.7f};
-s16 D_80802EC4_chinflatableboss[6] = {19, 1279, 24, 29, 2, 0};
-s16 D_80802ED0_chinflatableboss[6] = {19, 1278, 24, 29, 2, 0};
-s16 D_80802EDC_chinflatableboss[6] = {19, 1201, 24, 2, 0, 0};
-s16 D_80802EE8_chinflatableboss[16] = {19, 1277, 23, 28000, 32000, 500, 21, 0, 819, 163, 14, 256, 332, 384, 2, 0};
-s16 D_80802F08_chinflatableboss[6] = {19, 1275, 24, 2, 0, 0};
+s16 D_80802EC4_chinflatableboss[6] = {19, SFX_4FF_UNKNOWN, 24, 29, 2, 0};
+s16 D_80802ED0_chinflatableboss[6] = {19, SFX_4FE_UNKNOWN, 24, 29, 2, 0};
+s16 D_80802EDC_chinflatableboss[6] = {19, SFX_4B1_TWINKLY_POP, 24, 2, 0, 0};
+s16 D_80802EE8_chinflatableboss[16] = {19, SFX_4FD_DEFLATE_LOOP, 23, 28000, 32000, 500, 21, 0, 819, 163, 14, 256, 332, 384, 2, 0};
+s16 D_80802F08_chinflatableboss[6] = {19, SFX_4FB_BURST, 24, 2, 0, 0};
 s16 D_80802F14_chinflatableboss[12] = {ASSET_79A_MODEL_MR_PATCH_PART_4, ASSET_798_MODEL_MR_PATCH_PART_2, ASSET_799_MODEL_MR_PATCH_PART_3, ASSET_798_MODEL_MR_PATCH_PART_2, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_799_MODEL_MR_PATCH_PART_3, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_797_MODEL_MR_PATCH_PART_1, ASSET_798_MODEL_MR_PATCH_PART_2, ASSET_799_MODEL_MR_PATCH_PART_3, ASSET_79A_MODEL_MR_PATCH_PART_4};
 s16 D_80802F2C_chinflatableboss[30] = {
     275, 2064, 34, 192, 217, 115, 140, 21, 0, 153, 39, -500, -500, 500, 500, 45, 1700, 2200, 27,
@@ -187,8 +187,8 @@ s16 D_80802FC4_chinflatableboss[26] = {
     275, 5148, 29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 45, 1200, 1500, 34, 384, 512, 1024, 1280, 21, 0, 153, 42, 0, 0,
     102, 128, 40, 1310, 0, 0
 };
-s16 D_80802FF8_chinflatableboss[8] = {19, 1244, 24, 13, 281, 307, 2, 0};
-s16 D_80803008_chinflatableboss[12] = {15, 19, 1274, 24, 2, 17, 0, 0, 0, 0, 0, 0};
+s16 D_80802FF8_chinflatableboss[8] = {19, SFX_4DC_SIZZLING_NOISE, 24, 13, 281, 307, 2, 0};
+s16 D_80803008_chinflatableboss[12] = {15, 19, SFX_4FA_INFLATE, 24, 2, 17, 0, 0, 0, 0, 0, 0};
 
 void func_808029AC_chinflatableboss(Actor *boss);
 

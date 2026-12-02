@@ -166,7 +166,7 @@ ActorData D_80801B34_chnicecavemen = {
 };
 subaddiedialog_UnkStruct2 D_80801B7C_chnicecavemen = {FLAG_16F_DIALOG_TDL_OOGLE_BOOGLES, 0, 300, 162, 0, 12, 6, 60, 0};
 CavemenSnd D_80801B8C_chnicecavemen = {0.64f, 0.72f, 0.78f, 0.85f, 0.92f, 0.99f, -1.0f};
-s16 D_80801BA8_chnicecavemen[12] = {19, 1178, 14, 307, 332, 38, 22, 20000, 1, 300, 1800, 0};
+s16 D_80801BA8_chnicecavemen[12] = {19, SFX_49A_FREEZING_SHIVER, 14, 307, 332, 38, 22, 20000, 1, 300, 1800, 0};
 s16 D_80801BC0_chnicecavemen[22] = {1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
 s16 D_80801BEC_chnicecavemen[24] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 31, -8537, 28928, 34, 51, 64, 76, 89, 21, 51, 179, 45, 20, 30, 43, 204, 256, 14, 8,
@@ -176,22 +176,22 @@ s16 D_80801C1C_chnicecavemen[34] = {
     29, ASSET_6A4_MODEL_UNKNOWN, 22, 4482, 27, -200, -300, 39, -600, -600, 600, 600, 45, 120, 140, 34, 7, 10, 3, 5, 43,
     358, 460, 21, 0, 179, 4, 102, 7, 2, 14, 5, 10, 0
 };
-s16 D_80801C60_chnicecavemen[12] = {19, 1026, 22, 24000, 13, 243, 268, 1, 300, 1800, 0, 0};
-s16 D_80801C78_chnicecavemen[10] = {19, 1241, 13, 153, 179, 1, 300, 1800, 0, 0};
-s16 D_80801C8C_chnicecavemen[10] = {19, 1180, 13, 384, 409, 1, 300, 1800, 0, 0};
-s16 D_80801CA0_chnicecavemen[12] = {19, 1387, 13, 217, 243, 22, 18000, 1, 300, 1800, 0, 0};
-s16 D_80801CB8_chnicecavemen[12] = {19, 1097, 13, 192, 217, 1, 300, 1800, 22, 15000, 0, 0};
+s16 D_80801C60_chnicecavemen[12] = {19, SFX_402_BANJO_LANDING_02, 22, 24000, 13, 243, 268, 1, 300, 1800, 0, 0};
+s16 D_80801C78_chnicecavemen[10] = {19, SFX_4D9_T_REX_JUMP_2, 13, 153, 179, 1, 300, 1800, 0, 0};
+s16 D_80801C8C_chnicecavemen[10] = {19, SFX_49C_CROC_BITE, 13, 384, 409, 1, 300, 1800, 0, 0};
+s16 D_80801CA0_chnicecavemen[12] = {19, SFX_56B_COLD_IDLE, 13, 217, 243, 22, 18000, 1, 300, 1800, 0, 0};
+s16 D_80801CB8_chnicecavemen[12] = {19, SFX_449_BANJO_HEADSCRATCH, 13, 192, 217, 1, 300, 1800, 22, 15000, 0, 0};
 f32 D_80801CD0_chnicecavemen[7] = {0.01f, 0.07f, 0.12f, 0.19f, 0.25f, 0.31f, -1.0f};
-s16 D_80801CEC_chnicecavemen[4] = {19, 1467, 2, 0};
-s16 D_80801CF4_chnicecavemen[10] = {19, 1076, 10, 153, 22, 28000, 1, 300, 1800, 0};
-s16 D_80801D08_chnicecavemen[10] = {19, 1180, 13, 192, 217, 1, 300, 1800, 0, 0};
+s16 D_80801CEC_chnicecavemen[4] = {19, SFX_5BB_UNKNOWN, 2, 0};
+s16 D_80801CF4_chnicecavemen[10] = {19, SFX_434_GULPING, 10, 153, 22, 28000, 1, 300, 1800, 0};
+s16 D_80801D08_chnicecavemen[10] = {19, SFX_49C_CROC_BITE, 13, 192, 217, 1, 300, 1800, 0, 0};
 f32 D_80801D1C_chnicecavemen[3] = {0.2f, 0.5f, -1.0f};
-s16 D_80801D28_chnicecavemen[8] = {19, 1459, 22, 18000, 1, 300, 1800, 0};
-s16 D_80801D38_chnicecavemen[8] = {19, 1460, 22, 18000, 1, 300, 1800, 0};
-s16 D_80801D48_chnicecavemen[10] = {19, 1380, 13, 166, 192, 1, 300, 1800, 0, 0};
+s16 D_80801D28_chnicecavemen[8] = {19, SFX_5B3_OOGLE_BOOGLE_DANCE_1, 22, 18000, 1, 300, 1800, 0};
+s16 D_80801D38_chnicecavemen[8] = {19, SFX_5B4_OOGLE_BOOGLE_DANCE_2, 22, 18000, 1, 300, 1800, 0};
+s16 D_80801D48_chnicecavemen[10] = {19, SFX_564_UNKNOWN, 13, 166, 192, 1, 300, 1800, 0, 0};
 f32 D_80801D5C_chnicecavemen[5] = {0.09f, 0.2f, 0.31f, 0.43f, -1.0f};
 f32 D_80801D70_chnicecavemen[9] = {0.09f, 0.23f, 0.35f, 0.48f, 0.6f, 0.73f, 0.85f, 0.97f, -1.0f};
-s16 D_80801D94_chnicecavemen[10] = {19, 1097, 13, 153, 179, 1, 300, 1800, 0, 0};
+s16 D_80801D94_chnicecavemen[10] = {19, SFX_449_BANJO_HEADSCRATCH, 13, 153, 179, 1, 300, 1800, 0, 0};
 f32 D_80801DA8_chnicecavemen[4] = {0.06f, 0.15f, 0.24f, -1.0f};
 f32 D_80801DB8_chnicecavemen[6] = {0.06f, 0.15f, 0.24f, -1.0f, 0.0f, 0.0f};
 

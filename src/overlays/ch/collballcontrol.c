@@ -178,11 +178,11 @@ void func_808044F4_chcollballcontrol(Actor *actor);
 f32 func_808000F4_chcollballcontrol(Actor *actor);
 void func_80803208_chcollballcontrol(Actor *arg0);
 
-s16 D_80804C50_chcollballcontrol[10] = {19, 1201, 10, 166, 22, 20000, 1, 500, 5000, 0};
-s16 D_80804C64_chcollballcontrol[8] = {19, 1043, 24, 1, 500, 5000, 0, 0};
-s16 D_80804C74_chcollballcontrol[8] = {19, 1268, 22, 20000, 1, 500, 5000, 0};
-s16 D_80804C84_chcollballcontrol[10] = {19, 1154, 10, 256, 22, 32000, 1, 500, 5000, 0};
-s16 D_80804C98_chcollballcontrol[14] = {19, 1340, 10, 256, 22, 32000, 1, 0, 2, 1, 500, 5000, 0, 0};
+s16 D_80804C50_chcollballcontrol[10] = {19, SFX_4B1_TWINKLY_POP, 10, 166, 22, 20000, 1, 500, 5000, 0};
+s16 D_80804C64_chcollballcontrol[8] = {19, SFX_413_EXPLOSION_1, 24, 1, 500, 5000, 0, 0};
+s16 D_80804C74_chcollballcontrol[8] = {19, SFX_4F4_SMASH, 22, 20000, 1, 500, 5000, 0};
+s16 D_80804C84_chcollballcontrol[10] = {19, SFX_482_BANJO_LANDING_10, 10, 256, 22, 32000, 1, 500, 5000, 0};
+s16 D_80804C98_chcollballcontrol[14] = {19, SFX_53C_KICKBALL_KICK, 10, 256, 22, 32000, 1, 0, 2, 1, 500, 5000, 0, 0};
 f32 D_80804CB4_chcollballcontrol[5] = {1.5e+02f, 225.0f, 3e+02f, 0.0f, 4e+02f};
 f32 D_80804CC8_chcollballcontrol[5][2] = {1.0f,  0.0f,    0.75f,   1.0f,    0.75f,
                                           0.75f, 0.3333f, 0.6666f, 0.3333f, 0.6666f};

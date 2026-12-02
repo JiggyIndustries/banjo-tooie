@@ -547,10 +547,10 @@ void func_80800BC4_bstrexlarge(PlayerState* self, s32 arg1)
         baphysics_set_gravity(self, -1350.0f);
         if (rand_f() > 0.5f)
         {
-            func_8009DBB0(self, 0x4D8, 0.5, 0.55f, 0x61A8);
+            func_8009DBB0(self, SFX_4D8_T_REX_JUMP_1, 0.5, 0.55f, 0x61A8);
             return;
         }
-        func_8009DBB0(self, 0x4D9, 0.5, 0.55f, 0x61A8);
+        func_8009DBB0(self, SFX_4D9_T_REX_JUMP_2, 0.5, 0.55f, 0x61A8);
         return;
     case 2:
         baanim_setEndAndDuration(self, 1, 0.8f);
@@ -687,7 +687,7 @@ void func_80801110_bstrexlarge(PlayerState* self) {
 
     player_getCoords(self, sp24);
     self->unk160.word = func_800E1610(0, 30.0f, 1.0f, sp24);
-    func_8009DF18(self, 0x56C, 1.0f, 0x7FFF);
+    func_8009DF18(self, SFX_56C_T_REX_ROAR, 1.0f, 0x7FFF);
     func_8009E5A4(self, 2, 1);
     func_8009E55C(self, 2, 600.0f);
     _bamotor_entrypoint_1(self, 1.0f, 1.0f, 5.0f);
@@ -825,16 +825,16 @@ void func_808016B4_bstrexlarge(PlayerState* self) {
     func_8080000C_bstrexlarge(self);
     bstrexlarge_entrypoint_3(self);
     if (baanim_isAt(self, 0.095f) != 0) {
-        func_8009DF18(self, 0x570, 0.9f, 0x4650);
+        func_8009DF18(self, SFX_570_EYRIE_LIP_SMACK, 0.9f, 0x4650);
     }
     if (baanim_isAt(self, 0.545f) != 0) {
-        func_8009DEC0(self, 0x56F, 0.9f, 1.1f, 0x4E20, 0x55F0);
+        func_8009DEC0(self, SFX_56F_T_REX_IDLE, 0.9f, 1.1f, 0x4E20, 0x55F0);
     }
     if (baanim_isAt(self, 0.82f) != 0) {
-        func_8009DF18(self, 0x570, 0.9f, 0x4E20);
+        func_8009DF18(self, SFX_570_EYRIE_LIP_SMACK, 0.9f, 0x4E20);
     }
     if (baanim_isAt(self, 0.92f) != 0) {
-        func_8009DF18(self, 0x570, 1.0f, 0x32C8);
+        func_8009DF18(self, SFX_570_EYRIE_LIP_SMACK, 1.0f, 0x32C8);
     }
     func_808004B4_bstrexlarge(self);
     bs_setState(self, func_808003C4_bstrexlarge(self, BS_STATE_0_INVALID, 1));

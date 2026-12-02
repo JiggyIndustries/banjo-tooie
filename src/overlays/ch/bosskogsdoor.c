@@ -22,17 +22,17 @@ s16 D_808008B0_chbosskogsdoor[28] = {
     29, ASSET_9CD_SPRITE_ELECTRICITY, 27, -1000, -800, 45, 300, 400, 22, 4352, 24, 0, 4, 7680, 8960, 34, 64, 89, 25, 51, 21,
     0, 204, 43, 128, 128, 0, 0
 };
-s16 D_808008E8_chbosskogsdoor[8] = {19, 1320, 10, 192, 1, 200, 6000, 0};
-s16 D_808008F8_chbosskogsdoor[6] = {19, 1184, 10, 153, 0, 0};
-s16 D_80800904_chbosskogsdoor[4] = {19, 1230, 0, 0};
-s16 D_8080090C_chbosskogsdoor[6] = {19, 1250, 10, 102, 0, 0};
+s16 D_808008E8_chbosskogsdoor[8] = {19, SFX_528_UNKNOWN, 10, 192, 1, 200, 6000, 0};
+s16 D_808008F8_chbosskogsdoor[6] = {19, SFX_4A0_METAL_BREAK, 10, 153, 0, 0};
+s16 D_80800904_chbosskogsdoor[4] = {19, SFX_4CE_SLAM, 0, 0};
+s16 D_8080090C_chbosskogsdoor[6] = {19, SFX_4E2_UNKNOWN, 10, 102, 0, 0};
 ActorData D_80800918_chbosskogsdoor = {MARKER_118_BOSS_KOGS_DOOR, PROP_3FD_BOSS_KOGS_DOOR, ASSET_880_MODEL_GI_BASEMENT_DOOR, 1, NULL, func_80800090_chbosskogsdoor, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chbosskogsdoor,
     actor_new, {{-32760, 1026}}, func_80800458_chbosskogsdoor, NULL};
 ActorAnimation D_80800960_chbosskogsdoor[5] = {{0.0f, 0, 0}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 68}, {1.0f, ASSET_D4_ANIM_SWITCH_DOWN, 66}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 132}, {0.5f, ASSET_D4_ANIM_SWITCH_DOWN, 132}};
-s16 D_80800988_chbosskogsdoor[6] = {19, 1110, 10, 204, 0, 0};
-s16 D_80800994_chbosskogsdoor[6] = {19, 1307, 10, 128, 0, 0};
-s16 D_808009A0_chbosskogsdoor[8] = {19, 1308, 10, 307, 1, 200, 6000, 0};
+s16 D_80800988_chbosskogsdoor[6] = {19, SFX_456_SWITCH_PRESS, 10, 204, 0, 0};
+s16 D_80800994_chbosskogsdoor[6] = {19, SFX_51B_WHIPCRACK_CREAKING, 10, 128, 0, 0};
+s16 D_808009A0_chbosskogsdoor[8] = {19, SFX_51C_UNKNOWN, 10, 307, 1, 200, 6000, 0};
 s16 D_808009B0_chbosskogsdoor[30] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 512, 768, 34, 256, 384, 768, 1024, 21, 0, 51, 13, 100, 25, 0, 7, 44, -20, 20, 20,
     20, 40, 20, 32, -32146, 24704, 0, 0

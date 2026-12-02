@@ -62,14 +62,14 @@ int func_80800248_bsbflap(PlayerState *self, f32 value) {
 void func_80800294_bsbflap(PlayerState *self) {
     AnimCtrl *anctrl = baanim_getAnimCtrlPtr(self);
     if (func_80800248_bsbflap(self, 0.08f)) {
-        func_8009DB04(self, 0x4435, 1.24f, 0x4e20);
+        func_8009DB04(self, 0x4000 + SFX_435_KAZOOIE_BRUIII, 1.24f, 0x4e20);
     }
 
     if ((0.7f < self->unk170) && anctrl_isAt(anctrl, 0.5698f)) {
-        func_8009DF18(self, 0x4431, 1.0f, 22000);
+        func_8009DF18(self, 0x4000 + SFX_431_KAZOOIE_HEUGH, 1.0f, 22000);
     }
     if ((anctrl_getIndex(anctrl) == ASSET_17_ANIM_BSBFLAP) && anctrl_isAt(anctrl, 0.02f)) {
-        func_8009DF94(self, 0x3FF, rand_fBounded(0.92f, 1.02f), 16000);
+        func_8009DF94(self, SFX_3FF_CLAW_SWIPE, rand_fBounded(0.92f, 1.02f), 16000);
     }
 }
 

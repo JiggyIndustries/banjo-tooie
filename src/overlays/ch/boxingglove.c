@@ -29,8 +29,8 @@ ActorData D_80800708_chboxingglove = {MARKER_1B4_BOXING_GLOVE, PROP_13E_BOXING_G
 ActorData D_80800750_chboxingglove = {MARKER_1AD_BOXING_GLOVE_MOLEHILL, PROP_36E_BOXING_GLOVE_MOLEHILL, ASSET_629_MODEL_MOLEHILL, 1, NULL, func_808001CC_chboxingglove, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_808002AC_chboxingglove,
     actor_new, {{-32768, 2}}, NULL, NULL};
-s16 D_80800798_chboxingglove[4] = {19, 1234, 0, 0};
-s16 D_808007A0_chboxingglove[8] = {19, 1288, 24, 0, 0, 0, 0, 0};
+s16 D_80800798_chboxingglove[4] = {19, SFX_4D2_UNKNOWN, 0, 0};
+s16 D_808007A0_chboxingglove[8] = {19, SFX_508_BOXING_GLOVE_PUNCH, 24, 0, 0, 0, 0, 0};
 
 ActorData* chboxingglove_entrypoint_0(void)
 {

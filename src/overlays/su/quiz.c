@@ -28,7 +28,7 @@ typedef struct {
     QPair p[6];
 } QRow;
 typedef struct {
-    s32 unk_0;
+    SfxId unk_0;
     f32 unk_4;
     s32 unk_8;
 } QuizPackedColor27;
@@ -51,13 +51,13 @@ f32 D_80801050_suquiz[6][3][2] = {0.1f, 0.9f, 0.2f, 0.9f, 0.25f, 0.9f, 0.4f, 0.8
 Broad50QuizList D_808010E0_suquiz = {-0x1, -0x1, -0x1, -0x1};
 f32 D_808010F0_suquiz[3] = {0.0f, 0.0f, 0.0f};
 QuizPackedColor27 D_808010FC_suquiz[7][4] = {
-    0x620, 1.0f, 0x7D00, 0x650, 1.0f, 0x7D00, 0x652, 1.0f, 0x7D00, 0x681, 1.0f, 0x7D00,
-    0x621, 1.0f, 0x7D00, 0x64E, 1.0f, 0x7D00, 0x64F, 1.0f, 0x7D00, 0x680, 1.0f, 0x7D00,
-    0x622, 1.0f, 0x7D00, 0x3EA, 1.0f, 0x7D00, 0x3EB, 1.0f, 0x7D00, 0x427, 1.0f, 0x7D00,
-    0x620, 1.0f, 0x7D00, 0x5A2, 1.0f, 0x7D00, 0x5A4, 1.0f, 0x7D00, 0x50F, 1.0f, 0x7D00,
-    0x621, 1.0f, 0x7D00, 0x68F, 1.0f, 0x7D00, 0x68C, 1.0f, 0x7D00, 0x683, 1.0f, 0x7D00,
-    0x659, 1.0f, 0x7D00, 0x3EA, 1.0f, 0x7D00, 0x3EB, 1.0f, 0x7D00, 0x427, 1.0f, 0x7D00,
-    0x622, 1.0f, 0x7D00, 0x654, 1.0f, 0x7D00, 0x655, 1.0f, 0x7D00, 0x67F, 1.0f, 0x7D00};
+    SFX_620_QUIZ_PODIUM_BUZZ_1, 1.0f, 0x7D00, SFX_650_MINGELLA_TALK_1, 1.0f, 0x7D00, SFX_652_MINGELLA_TALK_3, 1.0f, 0x7D00, SFX_681_MINGELLA_OW, 1.0f, 0x7D00,
+    SFX_621_QUIZ_PODIUM_BUZZ_2, 1.0f, 0x7D00, SFX_64E_BLOBBELDA_TALK_2, 1.0f, 0x7D00, SFX_64F_BLOBBELDA_TALK_3, 1.0f, 0x7D00, SFX_680_BLOBBELDA_OW_2, 1.0f, 0x7D00,
+    SFX_622_QUIZ_PODIUM_BUZZ_3, 1.0f, 0x7D00, SFX_3EA_BANJO_GUH_HUH, 1.0f, 0x7D00, SFX_3EB_BANJO_TIMEOUT, 1.0f, 0x7D00, SFX_427_BANJO_AYE_1, 1.0f, 0x7D00,
+    SFX_620_QUIZ_PODIUM_BUZZ_1, 1.0f, 0x7D00, SFX_5A2_MUMBO_APPEAR, 1.0f, 0x7D00, SFX_5A4_MUMBO_DISAPPEAR, 1.0f, 0x7D00, SFX_50F_MUMBO_OW_1, 1.0f, 0x7D00,
+    SFX_621_QUIZ_PODIUM_BUZZ_2, 1.0f, 0x7D00, SFX_68F_JAMJARS_TALK_4, 1.0f, 0x7D00, SFX_68C_JAMJARS_TALK_1, 1.0f, 0x7D00, SFX_683_JAMJARS_DIE, 1.0f, 0x7D00,
+    SFX_659_TOWER_OF_TRAGEDY_BUZZER_BUZZ, 1.0f, 0x7D00, SFX_3EA_BANJO_GUH_HUH, 1.0f, 0x7D00, SFX_3EB_BANJO_TIMEOUT, 1.0f, 0x7D00, SFX_427_BANJO_AYE_1, 1.0f, 0x7D00,
+    SFX_622_QUIZ_PODIUM_BUZZ_3, 1.0f, 0x7D00, SFX_654_WUMBA_TALK_1, 1.0f, 0x7D00, SFX_655_WUMBA_TALK_2, 1.0f, 0x7D00, SFX_67F_WUMBA_OW, 1.0f, 0x7D00};
 
 s32 func_80800000_suquiz(u32 contestant)
 {
@@ -149,7 +149,7 @@ void suquiz_entrypoint_1(void)
         if (active) {
             D_80127614->time_left -= dt;
             if (D_80127614->time_left <= 0.0f) {
-                func_800C3F48(0x7FFFFE90);
+                func_800C3F48(0x7FFFF800 + SFX_690_TOWER_OF_TRAGEDY_TIME_UP);
                 D_80127614->timer_on = 0;
             }
             func_800D2498(0x117, D_80127614->time_left, 0);

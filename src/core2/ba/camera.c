@@ -172,20 +172,20 @@ void func_800A4190(PlayerState* arg0) {
             temp_v1 = temp_v0->unk2;
             switch (temp_v1) {
             case 1:
-                func_8009DB04(arg0, 0x488, 1.0f, 0x2EE0);
+                func_8009DB04(arg0, SFX_488_CAMERA_ZOOM_MEDIUM, 1.0f, 0x2EE0);
                 func_800A3D78(arg0, 2, 1);
                 break;
             case 2:
                 if ((temp_v0->unk20 != 0) && (temp_v0->unk39 == 0)) {
-                    func_8009DB04(arg0, 0x488, 1.2f, 0x2EE0);
+                    func_8009DB04(arg0, SFX_488_CAMERA_ZOOM_MEDIUM, 1.2f, 0x2EE0);
                     func_800A3D78(arg0, 3, 1);
                 } else {
-                    func_8009DB04(arg0, 0x487, 1.0f, 0x2EE0);
+                    func_8009DB04(arg0, SFX_487_CAMERA_ZOOM_CLOSEST, 1.0f, 0x2EE0);
                     func_800A3D78(arg0, 1, 1);
                 }
                 break;
             case 3:
-                func_8009DB04(arg0, 0x487, 1.0f, 0x2EE0);
+                func_8009DB04(arg0, SFX_487_CAMERA_ZOOM_CLOSEST, 1.0f, 0x2EE0);
                 func_800A3D78(arg0, 1, 1);
                 break;
             }

@@ -33,25 +33,25 @@ void bschokedie_entrypoint_1(PlayerState* self) {
         func_8009514C(self);
     }
     if (baanim_isAt(self, 0.05f) != 0) {
-        func_8009DF18(self, 0x574, 1.0f, 0x7FFF);
+        func_8009DF18(self, SFX_574_BANJO_CHOKE_DIE_1, 1.0f, 0x7FFF);
     }
     if (baanim_isAt(self, 0.2f) != 0) {
-        func_8009DF18(self, 0x575, 1.0f, 0x7FFF);
+        func_8009DF18(self, SFX_575_BANJO_CHOKE_DIE_2, 1.0f, 0x7FFF);
     }
     if (baanim_isAt(self, 0.4f) != 0) {
-        func_8009DF18(self, 0x576, 1.0f, 0x7FFF);
+        func_8009DF18(self, SFX_576_BANJO_CHOKE_DIE_3, 1.0f, 0x7FFF);
     }
     if (baanim_isAt(self, 0.66f) != 0) {
-        func_8009DF18(self, 0x577, 1.0f, 0x7FFF);
+        func_8009DF18(self, SFX_577_BANJO_CHOKE_DIE_4, 1.0f, 0x7FFF);
     }
     if (baanim_isAt(self, 0.5999f) != 0) {
-        func_8009DF94(self, 0x417, 1.2f, 0x3E80);
+        func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 1.2f, 0x3E80);
     }
     if (baanim_isAt(self, 0.7891f) != 0) {
-        func_8009DF94(self, 0x417, 0.9f, 0x4E20);
+        func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 0.9f, 0x4E20);
     }
     if (baanim_isAt(self, 0.9291f) != 0) {
-        func_8009DF94(self, 0x417, 1.4f, 0x2328);
+        func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 1.4f, 0x2328);
     }
     if (_batimer_decrement(self, 0) != 0) {
         _basudie_entrypoint_0(self);

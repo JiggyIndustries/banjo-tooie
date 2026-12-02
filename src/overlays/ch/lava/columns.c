@@ -6,8 +6,8 @@ void chlavacolumns_update(Actor* arg0);
 void func_80800000_chlavacolumns(Actor* arg0);
 s32 chlavacolumns_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_80800250_chlavacolumns[4] = {19, 1197, 2, 0};
-s16 D_80800258_chlavacolumns[4] = {19, 1223, 2, 0};
+s16 D_80800250_chlavacolumns[4] = {19, SFX_4AD_MOVE_LOOP, 2, 0};
+s16 D_80800258_chlavacolumns[4] = {19, SFX_4C7_HEAVYDOOR_SLAM, 2, 0};
 ActorData D_80800260_chlavacolumns = {MARKER_158_GENERIC, PROP_27F_HFP_LAVA_COLUMNS, ASSET_95F_MODEL_HFP_LAVA_SIDE_COLUMNS, 1, NULL, chlavacolumns_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800000_chlavacolumns, actor_new,
     {{-32768, 11778}}, chlavacolumns_eventHandler, NULL};

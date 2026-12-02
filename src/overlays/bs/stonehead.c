@@ -157,7 +157,7 @@ void func_80800194_bsstonehead(PlayerState* self, s32 arg1)
             } else {
                 self->unk16C = 600.0f;
             }
-            func_8009DF94(self, 0x5A7, 1.4f, 0x55F0);
+            func_8009DF94(self, SFX_5A7_PLAYER_ATTACK, 1.4f, 0x55F0);
             baflag_set(self, 0x20);
             _batimer_set(self, 0, 0.01f);
             func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
@@ -279,8 +279,8 @@ void func_808005F0_bsstonehead(PlayerState* self, s32 arg1)
             break;
         case 2:
             baanim_setEnd(self, 1.0f);
-            func_8009DF94(self, 0x417, 0.8f, 0x4650);
-            func_8009DF18(self, 0x428, 1.8f, 0x4650);
+            func_8009DF94(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+            func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.8f, 0x4650);
             break;
         case 3:
             break;

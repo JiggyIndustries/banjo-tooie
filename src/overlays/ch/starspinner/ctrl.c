@@ -45,8 +45,8 @@ s16 D_80800A50_chstarspinnerctrl[36] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 46, 0, 0, 150, 0, 45, 250, 10, 0, -15, 0, 0, 15, 0, 32, -16192, -16192, 22, 8, 34,
     153, 179, 217, 230, 21, 0, 153, 30, 79, 79, 43, 307, 409, 0
 };
-s16 D_80800A98_chstarspinnerctrl[8] = {19, 1043, 10, 332, 1, 1250, 2500, 0};
-s16 D_80800AA8_chstarspinnerctrl[12] = {19, 1165, 10, 204, 1, 1250, 2500, 0, 0, 0, 0, 0};
+s16 D_80800A98_chstarspinnerctrl[8] = {19, SFX_413_EXPLOSION_1, 10, 332, 1, 1250, 2500, 0};
+s16 D_80800AA8_chstarspinnerctrl[12] = {19, SFX_48D_GLASS_BREAKING_7, 10, 204, 1, 1250, 2500, 0, 0, 0, 0, 0};
 
 ActorData* chstarspinnerctrl_entrypoint_0(void)
 {

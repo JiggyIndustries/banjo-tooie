@@ -11,12 +11,12 @@ void func_80800000_bscrashout(PlayerState* self)
 {
     if (baanim_isAt(self, 0.3659f) != 0)
     {
-        func_8009DB04(self, 0x417, 1.0f, 0x36B0);
+        func_8009DB04(self, SFX_417_HITTING_AN_ENEMY_3, 1.0f, 0x36B0);
     }
     if (baanim_isAt(self, 0.6862f) != 0)
     {
-        func_8009DB04(self, 0x417, 0.8f, 0x4650);
-        func_8009DB04(self, 0x427, 1.0f, 0x55F0);
+        func_8009DB04(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+        func_8009DB04(self, SFX_427_BANJO_AYE_1, 1.0f, 0x55F0);
     }
     if (baanim_getTimer(self) < 0.8f)
     {

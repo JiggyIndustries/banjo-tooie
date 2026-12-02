@@ -24,14 +24,14 @@ s16 D_808009AC_chtoxicroomprops[26] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 24, 0, 12, 0, 43, 14, 10, 100, 31, 255, 1024, 6402, 34, 256, 307, 0, 0, 21, 76, 76,
     43, 128, 128, 0
 };
-s16 D_808009E0_chtoxicroomprops[4] = {19, 1204, 0, 0};
+s16 D_808009E0_chtoxicroomprops[4] = {19, SFX_4B4_GENERATOR_RUNNING, 0, 0};
 ActorData D_808009E8_chtoxicroomprops = {MARKER_158_GENERIC, PROP_3EC_GI_EXTRACTOR_FAN, ASSET_886_MODEL_GI_EXTRACTOR_FAN, 1, NULL, func_80800000_chtoxicroomprops, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{4224, 11264}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     9218}}, func_8080030C_chtoxicroomprops, NULL};
 ActorData D_80800A30_chtoxicroomprops = {MARKER_158_GENERIC, PROP_47C_GI_EXTRACTOR_FAN_ECONOMY_DETOX, 0, 0, NULL, func_80800670_chtoxicroomprops, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800650_chtoxicroomprops,
     actor_new, {{-32768, 2}}, NULL, NULL};
-s16 D_80800A78_chtoxicroomprops[6] = {19, 1223, 24, 2, 0, 0};
+s16 D_80800A78_chtoxicroomprops[6] = {19, SFX_4C7_HEAVYDOOR_SLAM, 24, 2, 0, 0};
 ActorData D_80800A84_chtoxicroomprops = {MARKER_158_GENERIC, PROP_416_GI_QUALITY_CONTROL_DOOR, ASSET_830_MODEL_GI_QUALITY_CONTROL_DOOR, 1, NULL, func_80800758_chtoxicroomprops, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800700_chtoxicroomprops,
     actor_new, {{-32768, 1026}}, NULL, NULL};
@@ -115,7 +115,7 @@ void func_80800390_chtoxicroomprops(Actor* this, f32 accel)
     this->rotation[2] = ml_normalizeAngle_f(this->rotation[2] + time_getDelta() * PROPS_DATA(this)->speed);
     if (PROPS_DATA(this)->speed > 45.0f) {
         if (ml_remainder_f(this->unk54, 90.0f) > ml_remainder_f(this->rotation[2], 90.0f)) {
-            sfx_playFadeShorthand(((((s32)((s32)ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 18000.0f, 24000.0f) * 0.5f) >> 5) & 0x3FF) << 11) + (((u16)(u32)((ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 0.3f, 0.6f) + rand_fBounded(-0.02f, 0.02f)) * 1023.0f)) << 21) + 0x3FF, this->position, 0xBB800C8);
+            sfx_playFadeShorthand(((((s32)((s32)ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 18000.0f, 24000.0f) * 0.5f) >> 5) & 0x3FF) << 11) + (((u16)(u32)((ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 0.3f, 0.6f) + rand_fBounded(-0.02f, 0.02f)) * 1023.0f)) << 21) + SFX_3FF_CLAW_SWIPE, this->position, 0xBB800C8);
         }
         _subaddieaudioloop_entrypoint_0(this, ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 0.2f, 0.5f));
         _subaddieaudioloop_entrypoint_1(this, ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 18000.0f, 24000.0f));

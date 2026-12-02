@@ -17,13 +17,13 @@ s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2);
 
 f32 B_808011C0_chwumbawigwam[5][3];
 Vec3f D_808010E0_chwumbawigwam = {{0.0f, 4e+03f, 1.85e+03f}};
-s16 D_808010EC_chwumbawigwam[10] = {19, 1053, 10, 89, 22, 28000, 1, 3000, 6000, 0};
-s16 D_80801100_chwumbawigwam[10] = {19, 1054, 10, 256, 22, 28000, 1, 3000, 6000, 0};
+s16 D_808010EC_chwumbawigwam[10] = {19, SFX_41D_PULLING_NOISE, 10, 89, 22, 28000, 1, 3000, 6000, 0};
+s16 D_80801100_chwumbawigwam[10] = {19, SFX_41E_KABOING, 10, 256, 22, 28000, 1, 3000, 6000, 0};
 s16 D_80801114_chwumbawigwam[34] = {
     29, ASSET_6A0_MODEL_UNKNOWN, 27, -700, -600, 44, -700, 0, -700, 700, 0, 700, 14, 60, 60, 22, 1026, 39, 700, 700,
     1000, 1000, 36, 192, 256, 43, 1280, 1536, 4, 102, 7, 3, 0, 0
 };
-s16 D_80801158_chwumbawigwam[10] = {19, 1054, 10, 256, 1, 3000, 6000, 22, 28000, 0};
+s16 D_80801158_chwumbawigwam[10] = {19, SFX_41E_KABOING, 10, 256, 1, 3000, 6000, 22, 28000, 0};
 ActorData D_8080116C_chwumbawigwam = {MARKER_158_GENERIC, PROP_28D_WUMBA_WIGWAM, ASSET_6F2_MODEL_WUMBAS_WIGWAM, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chwumbawigwam,
     actor_new, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, NULL};
@@ -131,7 +131,7 @@ void func_80800158_chwumbawigwam(Actor* this)
             if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) <= 2.0f && !this->unk74_29) {
                 pos = D_808010E0_chwumbawigwam;
                 func_800BBCB8(pos.f, pos.f, 1.0f, 0xF, D_80801114_chwumbawigwam);
-                sfx_playFadeShorthand(0x7FFB5BF2, pos.f, 0x1F4003E8);
+                sfx_playFadeShorthand(0x7FFB5800 + SFX_3F2_WUMBA_WIGWAM_ENLARGE, pos.f, 0x1F4003E8);
                 this->unk74_29 = TRUE;
             }
             break;

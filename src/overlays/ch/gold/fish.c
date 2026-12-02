@@ -321,7 +321,7 @@ void func_80800964_chgoldfish(f32 *pos)
     splash_pos[0] = pos[0];
     splash_pos[1] = water_y;
     splash_pos[2] = pos[2];
-    sfx_playFadeShorthand(0x7FFB5C09, pos, 0x4B000FA);
+    sfx_playFadeShorthand(0x7FFB5800 + SFX_409_SMALL_WATER_SPLASH, pos, 0x4B000FA);
     fx = _fxsplash_entrypoint_2(splash_pos, 35.0f);
     _fxripple_entrypoint_0(3, splash_pos);
     func_800BA930(fx, -350, 300, -350, 350, 500, 350);

@@ -63,7 +63,7 @@ ActorData D_80800CF0_chboggygirl = {MARKER_193_SOGGY, PROP_141_SOGGY, ASSET_75A_
     NULL};
 subaddiedialog_UnkStruct2 D_80800D38_chboggygirl = {0, 0, 0x190, 60, 0, 0xE, 0x40, 0, 4};
 f32 D_80800D48_chboggygirl[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
-s16 D_80800D58_chboggygirl[12] = {19, 1188, 10, 320, 0, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800D58_chboggygirl[12] = {19, SFX_4A4_UNKNOWN, 10, 320, 0, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chboggygirl_entrypoint_0(void)
 {
@@ -254,7 +254,7 @@ s32 chboggygirl_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_2D_ITEM_RECEIVED:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800D58_chboggygirl);
-            timed_playSfxAtPosition(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
+            timed_playSfxAtPosition(1.0f, SFX_525_BOGGY_KID_HAPPY, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
 
         case EVENT_30_ACTOR_DIALOG_GET_VALUE:

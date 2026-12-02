@@ -23,14 +23,14 @@ ActorData D_80800410_chweldarbossfireball = {MARKER_300_WELDAR_BOSS_FIREBALL, PR
     0, 0, 0.0f, 0, 0, {{0, 4100}}, func_8080017C_chweldarbossfireball, func_80108ED0,
     0, 0, func_8080000C_chweldarbossfireball, actor_new, {{0, 0}}, func_80800284_chweldarbossfireball,
     NULL};
-s16 D_80800458_chweldarbossfireball[8] = {19, 1537, 24, 2, 13, 243, 268, 0};
+s16 D_80800458_chweldarbossfireball[8] = {19, SFX_601_UNKNOWN, 24, 2, 13, 243, 268, 0};
 s32 D_80800468_chweldarbossfireball[3] = {0, 0xE0, 0xFF};
 s32 D_80800474_chweldarbossfireball[3] = {0xFF, 0xFF, 0xFF};
 s16 D_80800480_chweldarbossfireball[34] = {
     29, ASSET_9E5_SPRITE_LIGHT_BLUE_SPARKLE, 22, 1414, 43, 307, 409, 39, 200, 200, 400, 400, 45, 500, 600, 27, -1000, -800, 34,
     256, 307, 128, 153, 21, 0, 204, 14, 30, 50, 4, 204, 7, 3, 0
 };
-s16 D_808004C4_chweldarbossfireball[14] = {19, 1043, 22, 25000, 2, 13, 294, 320, 0, 0, 0, 0, 0, 0};
+s16 D_808004C4_chweldarbossfireball[14] = {19, SFX_413_EXPLOSION_1, 22, 25000, 2, 13, 294, 320, 0, 0, 0, 0, 0, 0};
 
 ActorData* chweldarbossfireball_entrypoint_0(void)
 {

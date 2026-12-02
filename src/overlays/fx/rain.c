@@ -165,7 +165,7 @@ void fxrain_entrypoint_9(FxRain* this)
         {
             this->sfxId = sfxsource_createSfxsourceAndReturnIndex();
             sfxSource_setunk43_7ByIndex(this->sfxId, 3);
-            sfxsource_setSfxId(this->sfxId, 0x465);
+            sfxsource_setSfxId(this->sfxId, SFX_465_WATERFALL);
             func_800C37E0(this->sfxId, 0.95f, 1.05f, 0.01f);
             func_800C3A40(this->sfxId, 3.0f, 12960000.0f, 0.0f);
             func_800C3418(this->sfxId, 2);

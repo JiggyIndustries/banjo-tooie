@@ -271,8 +271,8 @@ void func_808005E4_bsvan(PlayerState* self) {
         if (player_isStable(self) != 0)
         {
             baanim_setEnd(self, 0.7453f);
-            func_8009DF18(self, 0x417, 0.8f, 0x4650);
-            func_8009DF18(self, 0x428, 1.8f, 0x4650);
+            func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+            func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.8f, 0x4650);
             baphysics_set_vertical_velocity(self, 400.0f);
             self->unk15C.word = 1;
         }
@@ -280,8 +280,8 @@ void func_808005E4_bsvan(PlayerState* self) {
     case 1:
         if (player_isStable(self) != 0) {
             baanim_setEnd(self, 1.0f);
-            func_8009DF18(self, 0x417, 0.8f, 0x4650);
-            func_8009DF18(self, 0x428, 1.8f, 0x4650);
+            func_8009DF18(self, SFX_417_HITTING_AN_ENEMY_3, 0.8f, 0x4650);
+            func_8009DF18(self, SFX_428_BANJO_AYE_2, 1.8f, 0x4650);
             self->unk15C.word = 2;
         }
         break;
@@ -819,7 +819,7 @@ void func_80801890_bsvan(PlayerState* self)
     case 2:
         if (baanim_isAt(self, 0.08f) != 0)
         {
-            func_8009DF18(self, 0x56D, 1.0f, 0x55F0);
+            func_8009DF18(self, SFX_56D_DOOR_OPEN, 1.0f, 0x55F0);
         }
         if (baanim_isAt(self, 0.5049f) != 0)
         {

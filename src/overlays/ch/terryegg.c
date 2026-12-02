@@ -38,7 +38,7 @@ s32 func_80800C70_chterryegg(Actor* arg0, s32 arg1, s32 arg2);
 Prop* B_80801460_chterryegg[4];
 TaxiCallbacks D_80801260_chterryegg = {func_80800E0C_chterryegg, func_80800D20_chterryegg};
 u8 D_80801268_chterryegg[4] = {0x14, 0x10, 0xD, 0x4E};
-s16 D_8080126C_chterryegg[10] = {19, 1378, 13, 243, 268, 1, 400, 1500, 0, 0};
+s16 D_8080126C_chterryegg[10] = {19, SFX_562_UNKNOWN, 13, 243, 268, 1, 400, 1500, 0, 0};
 ActorAnimation D_80801280_chterryegg[8] = {
     {0.0f, 0, 0},
     {0.0f, 0, 0},
@@ -75,11 +75,11 @@ ActorData D_80801370_chterryegg = {MARKER_09E_TERRY_BABY, PROP_3D6_TERRY_BABY, A
 ActorData D_808013B8_chterryegg = {MARKER_09E_TERRY_BABY, PROP_3D7_TERRY_BABY_IN_NEST, ASSET_703_MODEL_TERRY_BABY_2, 11, D_808012C0_chterryegg, func_80800C48_chterryegg, func_80105834,
     actor_draw, 0x7D0, 0, 0.4f, 0, 0, {{20608, 8448}}, NULL, NULL, 0, 0, NULL,
     actor_new, {{-32256, 9234}}, func_80800C70_chterryegg, NULL};
-s16 D_80801400_chterryegg[8] = {19, 1023, 13, 294, 320, 22, 12000, 0};
-s16 D_80801410_chterryegg[10] = {19, 1379, 13, 243, 268, 1, 400, 1500, 23045, 0};
-s16 D_80801424_chterryegg[10] = {19, 1379, 13, 243, 268, 1, 400, 1500, 0, 0};
+s16 D_80801400_chterryegg[8] = {19, SFX_3FF_CLAW_SWIPE, 13, 294, 320, 22, 12000, 0};
+s16 D_80801410_chterryegg[10] = {19, SFX_563_TERRY_BABY_IDLE, 13, 243, 268, 1, 400, 1500, 23045, 0};
+s16 D_80801424_chterryegg[10] = {19, SFX_563_TERRY_BABY_IDLE, 13, 243, 268, 1, 400, 1500, 0, 0};
 f32 D_80801438_chterryegg[6] = {0.1f, 0.15f, 0.21f, 0.6f, 0.96f, -1.0f};
-s16 D_80801450_chterryegg[8] = {19, 1377, 2, 24, 0, 0, 0, 0};
+s16 D_80801450_chterryegg[8] = {19, SFX_561_EGG_HATCH, 2, 24, 0, 0, 0, 0};
 
 TaxiCallbacks *chterryegg_entrypoint_0(void) {
     return &D_80801260_chterryegg;

@@ -21,7 +21,7 @@ void bsbbarge_setSubstate(PlayerState *self, int substate) {
             baanim_setEndAndDuration(self, 0.565f, 1.0f);
             baphysics_set_target_horizontal_velocity(self, self->unk16C);
             baphysics_set_horizontal_velocity(self, yaw_getIdeal(self), baphysics_get_target_horizontal_velocity(self));
-            func_8009DF18(self, 0x3FF, 0.558f, 0x55F0);
+            func_8009DF18(self, SFX_3FF_CLAW_SWIPE, 0.558f, 0x55F0);
             _badust_entrypoint_12(self, 2);
             baflag_set(self, 0x20);
             break;
@@ -94,9 +94,9 @@ void bsbbarge_update(PlayerState *self) {
             _batimer_decrement(self, 1);
             if (baflag_isFalse(self, BA_FLAG_B) && _batimer_isLessThan(self, 1, 0.1f)) {
                 if (baflag_isTrue(self, BA_FLAG_C)) {
-                    func_8009DF94(self, 0x4400, 1.0f, 0x7530);
+                    func_8009DF94(self, 0x4000 + SFX_400_KAZOOIE_RUUUUUH, 1.0f, 0x7530);
                 } else {
-                    func_8009DF94(self, 0x442D, 1.0f, 0x7530);
+                    func_8009DF94(self, 0x4000 + SFX_42D_KAZOOIE_RUH, 1.0f, 0x7530);
                 }
                 baflag_set(self, BA_FLAG_B);
             }

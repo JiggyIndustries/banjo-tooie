@@ -106,7 +106,7 @@ void func_800EDCB8(unkStruct800ECD60*, f32);
 void func_800EDCEC(unkStruct800ECD60*, f32);
 void func_800EDDDC(unkStruct800ECD60*, f32*, f32*, f32);
 void func_800EE010(unkStruct800ECD60*);
-void func_800EE040(unkStruct800ECD60* arg0, s32 arg1, f32 arg2, f32 arg3);
+void func_800EE040(unkStruct800ECD60* arg0, SfxId arg1, f32 arg2, f32 arg3);
 void func_800EE108(unkStruct800ECD60 *, struct GlIdMake *, s32);
 
 #endif

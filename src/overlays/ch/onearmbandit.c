@@ -31,7 +31,7 @@ void func_80801040_chonearmbandit(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800F80_chonearmbandit(Actor* arg0);
 s32 func_80801008_chonearmbandit(Actor* arg0, s32 msg, s32 arg2);
 
-s16 D_808011F0_chonearmbandit[6] = {19, 1047, 22, 15000, 0, 0};
+s16 D_808011F0_chonearmbandit[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 22, 15000, 0, 0};
 Vec2f D_808011FC_chonearmbandit[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
 Unk80107388Entry D_80801214_chonearmbandit[5] = {{1, 0}, {8, 0}, {8, 0}, {9, 0}, {10, 0}};
 ActorAnimation D_80801228_chonearmbandit[11] = {
@@ -63,18 +63,18 @@ ActorData D_808012BC_chonearmbandit = {
 ActorData D_80801304_chonearmbandit = {MARKER_2EE_ONE_ARM_BANDIT_PROJECTILE, PROP_35B_ONE_ARM_BANDIT_PROJECTILE, ASSET_6CA_MODEL_WW_ONE_ARM_BANDIT_PROJECTILE, 1, NULL, func_80800EBC_chonearmbandit, func_80105834, func_80801040_chonearmbandit,
     0, 0, 1.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80800F80_chonearmbandit,
     actor_new, {{-32768, 1040}}, func_80801008_chonearmbandit, NULL};
-s16 D_8080134C_chonearmbandit[4] = {19, 1325, 24, 0};
-s16 D_80801354_chonearmbandit[8] = {19, 1327, 13, 268, 294, 24, 0, 0};
+s16 D_8080134C_chonearmbandit[4] = {19, SFX_52D_ONE_ARM_BANDIT_SHOOT, 24, 0};
+s16 D_80801354_chonearmbandit[8] = {19, SFX_52F_ONE_ARM_BANDIT_ATTACK, 13, 268, 294, 24, 0, 0};
 s16 D_80801364_chonearmbandit[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 32, -16192, -16256, 22, 8, 34, 153, 204, 256, 307, 21, 51, 153, 43, 179, 230, 11, 10,
     20, 5, 2, 45, 300, 400, 0, 0
 };
-s16 D_8080139C_chonearmbandit[4] = {19, 1043, 0, 0};
+s16 D_8080139C_chonearmbandit[4] = {19, SFX_413_EXPLOSION_1, 0, 0};
 s16 D_808013A4_chonearmbandit[28] = {
     29, ASSET_75C_MODEL_ONE_ARM_BANDIT_UNKNOWN, 21, 51, 153, 39, 100, 200, 100, 200, 43, 204, 256, 22, 5120, 27, -400, -300, 45, 300, 400,
     30, 5, 5, 13, 10, 0, 0
 };
-s16 D_808013DC_chonearmbandit[6] = {19, 1324, 13, 243, 268, 0};
+s16 D_808013DC_chonearmbandit[6] = {19, SFX_52C_ONE_ARM_BANDIT_PROJECTILE_HIT, 13, 243, 268, 0};
 s16 D_808013E8_chonearmbandit[28] = {
     29, ASSET_9E6_SPRITE_BROWN_SPARKLE, 21, 51, 153, 39, 100, 200, 100, 200, 43, 76, 102, 22, 4096, 36, 76, 102, 12, 10, 0, 0,
     0, 0, 0, 0, 0, 0

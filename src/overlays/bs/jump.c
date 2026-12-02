@@ -105,7 +105,7 @@ void bsjump_entrypoint_0(PlayerState* self)
 	self->unk15C.word = 0;
 	if (self->unk164.word != 0)
 	{
-		func_8009DE38(self, 0x422, 1.0f);
+		func_8009DE38(self, SFX_422_BANJO_AHOO, 1.0f);
 		return;
 	}
 	func_80800000_bsjump(self);
@@ -541,7 +541,7 @@ void bsjump_entrypoint_17(PlayerState* self)
 	{
 		_batimer_set(self, 0, 0.5f);
 		_batimer_set(self, 1, 0.41f);
-		func_8009DF18(self, 0x439, 1.0f, 0x55F0);
+		func_8009DF18(self, SFX_439_BANJO_YAH_OH, 1.0f, 0x55F0);
 	}
 	else
 	{
@@ -558,7 +558,7 @@ void bsjump_entrypoint_18(PlayerState* self)
 	nextState = BS_STATE_0_INVALID;
 	if (_batimer_decrement(self, 1) != 0)
 	{
-		func_8009DF18(self, 0x446, 1.0f, 0x7D00);
+		func_8009DF18(self, SFX_446_BANJO_UWAAAAOOH, 1.0f, 0x7D00);
 	}
 	_batimer_decrement(self, 0);
 	_bswalk_entrypoint_1(self);

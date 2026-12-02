@@ -107,14 +107,14 @@ ActorData D_808018C0_chfishshootgame = {MARKER_158_GENERIC, PROP_1BE_CHRIS_P_BAC
     actor_draw, 0x1388, 0, 2.0f, 0, 0, {{0, 256}}, func_80800178_chfishshootgame,
     NULL, 0xC8, 0, NULL, actor_new, {{-32768, 1026}}, func_80801110_chfishshootgame,
     NULL};
-s16 D_80801908_chfishshootgame[4] = {19, 1371, 27, 0};
+s16 D_80801908_chfishshootgame[4] = {19, SFX_55B_CHRIS_P_BACON_SPLASH, 27, 0};
 s16 D_80801910_chfishshootgame[18] = {29, ASSET_9DB_SPRITE_RIPPLE, 22, 4097, 42, 0, 0, 512, 640, 21, 0, 128, 34, 512, 512, 1536, 1536, 0};
 s16 D_80801934_chfishshootgame[34] = {
     29, ASSET_9DA_SPRITE_WATER_DROP, 32, -1, -332, 27, -1300, -1300, 7, 1, 21, 0, 204, 34, 5, 10, 2, 2, 43, 512, 512, 22,
     4096, 45, 400, 700, 11, 100, 120, 0, 0, 7706, 0, 0
 };
-s16 D_80801978_chfishshootgame[6] = {19, 1370, 29, 27, 0, 0};
-s16 D_80801984_chfishshootgame[4] = {19, 1374, 27, 0};
+s16 D_80801978_chfishshootgame[6] = {19, SFX_55A_CHRIS_P_BACON_DIVE, 29, 27, 0, 0};
+s16 D_80801984_chfishshootgame[4] = {19, SFX_55E_UNKNOWN, 27, 0};
 
 ActorData* chfishshootgame_entrypoint_0(void)
 {
@@ -445,9 +445,9 @@ void func_808009C0_chfishshootgame(Actor *param_0)
     _subaddiedialog_entrypoint_7(param_0, param_0->position, &D_8080198C_chfishshootgame);
 }
 
-s16 D_808019A8_chfishshootgame[8] = {518, 19, 1302, 22, 20000, 27, 0, 0};
+s16 D_808019A8_chfishshootgame[8] = {518, 19, SFX_516_UNKNOWN, 22, 20000, 27, 0, 0};
 f32 D_808019B8_chfishshootgame[4] = {0.16f, 0.28f, 0.4f, -1.0f};
-s16 D_808019C8_chfishshootgame[4] = {19, 1375, 0, 0};
+s16 D_808019C8_chfishshootgame[4] = {19, SFX_55F_CHRIS_P_BACON_TALK, 0, 0};
 ActorAnimation D_808019D0_chfishshootgame[6] = {
     {0.0f, 0, 0},
     {1.0f, ASSET_1C2_ANIM_TEMPLE_OF_FISHES_FISH_SWIM, 0},
@@ -461,9 +461,9 @@ ActorData D_80801A00_chfishshootgame = {MARKER_1C8_JRL_TEMPLE_OF_FISHES_FISH, PR
     func_80801568_chfishshootgame, actor_new, {{-32736, 0}}, func_80801768_chfishshootgame,
     NULL};
 s16 D_80801A48_chfishshootgame[14] = {44, -40, -40, -40, 40, 40, 40, 34, 12, 23, 12, 23, 5146, 0};
-s16 D_80801A64_chfishshootgame[4] = {19, 1373, 27, 0};
-s16 D_80801A6C_chfishshootgame[4] = {19, 1372, 27, 0};
-s16 D_80801A74_chfishshootgame[4] = {19, 1180, 27, 0};
+s16 D_80801A64_chfishshootgame[4] = {19, SFX_55D_TEMPLE_OF_FISHES_FISH_APPEAR, 27, 0};
+s16 D_80801A6C_chfishshootgame[4] = {19, SFX_55C_TEMPLE_OF_FISHES_FISH_DIE, 27, 0};
+s16 D_80801A74_chfishshootgame[4] = {19, SFX_49C_CROC_BITE, 27, 0};
 ActorData D_80801A7C_chfishshootgame = {MARKER_158_GENERIC, PROP_1D0_CHRIS_P_BACON_UNKNOWN, ASSET_6F3_MODEL_CHRIS_P_BACON_UNKNOWN, 1, D_80801840_chfishshootgame, func_80102EC0, func_80102EC0, actor_draw,
     0x1388, 0, 0.0f, 0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};

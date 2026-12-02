@@ -124,8 +124,8 @@ void func_80802844_changlerboss(Actor *actor);
 s32 func_80802A90_changlerboss(Actor *actor, s32 msg, s32 param_2);
 
 f32 B_808030B0_changlerboss[3];
-s16 D_80802DA0_changlerboss[6] = {19, 1506, 24, 2, 0, 0};
-s16 D_80802DAC_changlerboss[8] = {19, 1506, 24, 13, 204, 230, 2, 0};
+s16 D_80802DA0_changlerboss[6] = {19, SFX_5E2_LORD_WOO_FAK_FAK_TALK, 24, 2, 0, 0};
+s16 D_80802DAC_changlerboss[8] = {19, SFX_5E2_LORD_WOO_FAK_FAK_TALK, 24, 13, 204, 230, 2, 0};
 ActorAnimation D_80802DBC_changlerboss[31] = {
     {0.0f, 0, 0},
     {2.7f, ASSET_3EB_ANIM_LORD_WOO_FAK_FAK_IDLE, 1},
@@ -166,17 +166,17 @@ ActorData D_80802EB4_changlerboss = {MARKER_002_LORD_WOO_FAK_FAK, PROP_45D_LORD_
 ActorData D_80802EFC_changlerboss = {MARKER_158_GENERIC, PROP_45E_LORD_WOO_FAK_FAK_LIGHT, ASSET_7FB_MODEL_FLARE, 1, NULL, func_80802888_changlerboss, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{2, 5124}}, NULL, NULL, 0, 0, func_80802844_changlerboss,
     actor_new, {{-32768, 2}}, func_80802A90_changlerboss, NULL};
-s16 D_80802F44_changlerboss[6] = {19, 1682, 24, 2, 0, 0};
-s16 D_80802F50_changlerboss[8] = {19, 1507, 24, 2, 13, 320, 345, 0};
-s16 D_80802F60_changlerboss[8] = {19, 1508, 24, 2, 13, 320, 345, 0};
-s16 D_80802F70_changlerboss[8] = {19, 1551, 13, 192, 217, 24, 2, 0};
-s16 D_80802F80_changlerboss[6] = {19, 1505, 24, 2, 0, 0};
+s16 D_80802F44_changlerboss[6] = {19, SFX_692_LORD_WOO_FAK_FAK_BOILS_DESTROYED, 24, 2, 0, 0};
+s16 D_80802F50_changlerboss[8] = {19, SFX_5E3_LORD_WOO_FAK_FAK_ATTACK_1, 24, 2, 13, 320, 345, 0};
+s16 D_80802F60_changlerboss[8] = {19, SFX_5E4_LORD_WOO_FAK_FAK_ATTACK_2, 24, 2, 13, 320, 345, 0};
+s16 D_80802F70_changlerboss[8] = {19, SFX_60F_BANJO_LANDING_05, 13, 192, 217, 24, 2, 0};
+s16 D_80802F80_changlerboss[6] = {19, SFX_5E1_BADDY_DIE, 24, 2, 0, 0};
 s16 D_80802F8C_changlerboss[6][3][3] = {
     0x3,  0x6,  -0x1, 0x4,  0x7,  -0x1, 0x5,  0x8,  -0x1, 0x9,  -0x1, 0x0,  0xA,  -0x1,
     0x0,  0xB,  -0x1, 0x0,  0xC,  0xF,  -0x1, 0xD,  0x10, -0x1, 0xE,  0x11, -0x1, 0x12,
     -0x1, 0x0,  0x13, -0x1, 0x0,  0x14, -0x1, 0x0,  0x15, -0x1, 0x0,  0x16, -0x1, 0x0,
     0x17, -0x1, 0x0,  0x18, -0x1, 0x0,  0x19, -0x1, 0x0,  0x1A, -0x1, 0x0};
-s16 D_80802FF8_changlerboss[8] = {19, 1021, 13, 166, 192, 2, 0, 0};
+s16 D_80802FF8_changlerboss[8] = {19, SFX_3FD_BLOOP, 13, 166, 192, 2, 0, 0};
 s16 D_80803008_changlerboss[38] = {
     29, ASSET_9D9_SPRITE_BUBBLE, 22, 4608, 1, 0, 35, 0, 0, 50, 0, 27, 150, 200, 7, 1, 21, 0, 204, 14, 50, 60, 43, 384,
     1152, 32, -1, -257, 47, 64, 64, 0, 0, 25, 0, 51, 0, 0

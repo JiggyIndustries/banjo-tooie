@@ -60,9 +60,9 @@ ActorAnimation D_808012C0_chlavahand[10] = {
     {2.2f, ASSET_423_ANIM_HOTHAND_ATTACK, 68},
 };
 Unk80107388Entry D_80801310_chlavahand[5] = {{1, 0}, {6, 0}, {6, 3}, {8, 0}, {9, 0}};
-s16 D_80801324_chlavahand[6] = {19, 1155, 10, 256, 0, 0};
+s16 D_80801324_chlavahand[6] = {19, SFX_483_FIRE_CRACKING, 10, 256, 0, 0};
 s16 D_80801330_chlavahand[56] = {
-    272, 29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 19, 1536, 2560, 27, 450, 600, 32, -27026, 23240, 34, 51, 51, 512, 768, 21,
+    272, 29, ASSET_9DC_SPRITE_SMOKE_2, 24, 0, 19, SFX_600_DRAGON_BROTHER_ATTACK, 2560, 27, 450, 600, 32, -27026, 23240, 34, 51, 51, 512, 768, 21,
     102, 115, 42, 256, 256, 512, 640, 22, 4112, 282, 272, 29, ASSET_927_MODEL_HOTHAND_FLAME_1, 27, 450, 600, 32, -27026, 23295,
     34, 256, 512, 0, 0, 21, 25, 25, 43, 256, 384, 7, 1, 22, 4112, 282, 0
 };
@@ -160,11 +160,11 @@ void func_80800124_chlavahand(Actor *actor)
 
             if (func_80101E14(actor, 0.2f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
-                                  0x1B5E01,
+                                  0x1B5800 + SFX_601_UNKNOWN,
                               actor->position, 0x04B000FA);
             } else if (func_80101E14(actor, 0.52f)) {
                 sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f) << 21) +
-                                  0x1B5E01,
+                                  0x1B5800 + SFX_601_UNKNOWN,
                               actor->position, 0x04B000FA);
             } else if (func_80101DDC(actor)) {
                 if (actor->unk64_29) {
@@ -203,10 +203,10 @@ void func_80800124_chlavahand(Actor *actor)
                 actor->scale, actor->unk54, 0.1f);
 
             if (func_80101E14(actor, 0.02f)) {
-                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.4f, 1.5f) * 1023.0f) << 21) + 0x1D4E05,
+                sfx_playFadeShorthand(((u16) (u32) (rand_fBounded(1.4f, 1.5f) * 1023.0f) << 21) + 0x1D4800 + SFX_605_DRAGON_BROTHER_DIE,
                               actor->position, 0x04B000FA);
             } else if (func_80101E14(actor, 0.7f)) {
-                sfx_playFadeShorthand(0x665F4601, actor->position, 0x04B000FA);
+                sfx_playFadeShorthand(0x665F4000 + SFX_601_UNKNOWN, actor->position, 0x04B000FA);
             }
 
             if (func_80101DDC(actor)) {

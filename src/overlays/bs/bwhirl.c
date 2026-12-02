@@ -212,7 +212,7 @@ void func_80800430_bsbwhirl(PlayerState* self, BanjoStateId* arg1)
         _suinv_entrypoint_0((s32 *) arg1, 0x1E, -1, ITEM_47_GOLD_FEATHER, 1);
         if (*arg1 != 0x1E) 
         {
-            func_8009DF18(self, 0x3E9, 0.8f, 0x6D60);
+            func_8009DF18(self, SFX_3E9_UNKNOWN, 0.8f, 0x6D60);
             _chusefeather_entrypoint_1(self->unk184, 1);
         }
     }

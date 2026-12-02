@@ -18,7 +18,7 @@ ActorAnimation D_80800660_chdinofamilymissing[8] = {
     {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
     {2.2f, ASSET_3F8_ANIM_STYRACOSAURUS_KID_IDLE, 1},
 };
-s16 D_808006A0_chdinofamilymissing[6] = {19, 1100, 10, 179, 0, 0};
+s16 D_808006A0_chdinofamilymissing[6] = {19, SFX_44C_WALKING_NOISE_3, 10, 179, 0, 0};
 Vec2f D_808006AC_chdinofamilymissing[4] = {{0.0f, 1.0f}, {0.25f, 0.75f}, {0.5f, 1.0f}, {0.75f, 0.75f}};
 f32 D_808006CC_chdinofamilymissing[4] = {2e+02f, 1e+02f, 2e+02f, 1e+02f};
 ActorData D_808006DC_chdinofamilymissing = {

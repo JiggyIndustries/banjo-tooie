@@ -126,7 +126,7 @@ void chfactorylight_update(Actor *actor)
         if (actor->unk70_10 == 3 || actor->unk70_10 == 1) {
             if (timer_reachedZeroRepeating(&FACTORYLIGHT_DATA(actor)->unkC, 1.3f)) {
                 t = (u32) (ml_mapNormal_f(actor->unk54, 0.9f, 1.1f) * 1023.0f);
-                sfx_playFadeShorthand((t << 21) + 0x1F4566, actor->position, 0x138800FA);
+                sfx_playFadeShorthand((t << 21) + 0x1F4000 + SFX_566_GI_LIGHT_SPIN, actor->position, 0x138800FA);
             }
         }
     }

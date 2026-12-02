@@ -407,8 +407,8 @@ f32 D_8080A5B0_bsfirstp[2][4] = {{0.0f, -0.1f, -0.1f, 0.0f}, {0.0f, -0.2f, -0.15
 f32 D_8080A5D0_bsfirstp[2][12] = {
     38.0f, 14.25f, 38.0f, 14.25f, 8.0f, 7.0f, 114.0f, 85.5f, 37.620003f, 28.215002f, 8.0f, 7.0f,
     76.0f, 14.25f, 76.0f, 14.25f, 8.0f, 7.0f, 114.0f, 85.5f, 37.620003f, 28.215002f, 8.0f, 7.0f};
-s16 D_8080A630_bsfirstp[8] = {19, 1131, 10, 358, 22, 10000, 0, 0};
-s16 D_8080A640_bsfirstp[8] = {19, 1132, 10, 358, 22, 10000, 0, 0};
+s16 D_8080A630_bsfirstp[8] = {19, SFX_46B_PAUSE_MENU_HOIP, 10, 358, 22, 10000, 0, 0};
+s16 D_8080A640_bsfirstp[8] = {19, SFX_46C_PAUSE_MENU_SHWOOP, 10, 358, 22, 10000, 0, 0};
 f32 D_8080A650_bsfirstp[6][5] = {
     2e+02f, 1e+02f, -1.2e+03f, 0.125f, 1.0f, 2e+02f, 1e+02f,   -1.2e+03f, 0.1f, 0.5f,
     0.0f,   1e+02f, -1.2e+03f, 0.0f,   0.0f, 2e+02f, 3e+02f,   -1.2e+03f, 0.1f, 0.5f,
@@ -571,74 +571,74 @@ FirstPersonAnim D_8080B230_bsfirstp[5] = {
 FirstPersonAnim D_8080B258_bsfirstp[5] = {
     {ASSET_26E_ANIM_BSFIRSTP_EGG_FIRE, 0, 0.4f}, {ASSET_47D_ANIM_BSFIRSTP_MUMBO_JINJO_EGG_FIRE_VIEW, 0, 0.25f}, {ASSET_47D_ANIM_BSFIRSTP_MUMBO_JINJO_EGG_FIRE_VIEW, 0, 0.25f}, {ASSET_4E6_ANIM_BSFIRSTP_JAMJARS_EGG_FIRE_VIEW, 0, 0.4f}, {ASSET_4CD_ANIM_BSFIRSTP_GRUNTY_EGG_FIRE_VIEW, 0, 0.4f}};
 FirstPersonSfx D_8080B280_bsfirstp[12] = {
-    {1189, 32767, 1.0f},
-    {1086, 32767, 1.0f},
-    {1424, 32767, 1.0f},
-    {1431, 32767, 1.0f},
-    {1425, 32767, 1.0f},
-    {1423, 32767, 1.0f},
-    {1423, 32767, 1.0f},
-    {1086, 32767, 1.0f},
-    {1066, 22000, 1.0f},
-    {1441, 22000, 1.0f},
+    {SFX_4A5_KAZOOIE_CHOKING_UP, 32767, 1.0f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.0f},
+    {SFX_590_FIRE_EGG_SHOOT, 32767, 1.0f},
+    {SFX_597_ICE_EGG_SHOOT, 32767, 1.0f},
+    {SFX_591_GRENADE_EGG_SHOOT, 32767, 1.0f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.0f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.0f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.0f},
+    {SFX_42A_BANJO_GAAH, 22000, 1.0f},
+    {SFX_5A1_KAZOOIE_ATTACK_3, 22000, 1.0f},
     {0, 0, 0.0f},
     {0, 0, 0.0f},
 };
 FirstPersonSfx D_8080B2E0_bsfirstp[12] = {
-    {1189, 32767, 1.25f},
-    {1086, 32767, 1.33f},
-    {1424, 32767, 1.25f},
-    {1431, 32767, 1.25f},
-    {1425, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1086, 32767, 1.25f},
-    {1297, 22000, 1.0f},
-    {1441, 22000, 1.15f},
-    {1295, 22000, 1.0f},
-    {1294, 22000, 1.0f},
+    {SFX_4A5_KAZOOIE_CHOKING_UP, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.33f},
+    {SFX_590_FIRE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_597_ICE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_591_GRENADE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.25f},
+    {SFX_511_MUMBO_JUMP, 22000, 1.0f},
+    {SFX_5A1_KAZOOIE_ATTACK_3, 22000, 1.15f},
+    {SFX_50F_MUMBO_OW_1, 22000, 1.0f},
+    {SFX_50E_MUMBO_DIE, 22000, 1.0f},
 };
 FirstPersonSfx D_8080B340_bsfirstp[12] = {
-    {1189, 32767, 1.25f},
-    {1086, 32767, 1.33f},
-    {1424, 32767, 1.25f},
-    {1431, 32767, 1.25f},
-    {1425, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1086, 32767, 1.25f},
-    {1266, 22000, 1.0f},
-    {1441, 22000, 1.25f},
-    {1266, 32767, 1.5f},
-    {1266, 32767, 0.7f},
+    {SFX_4A5_KAZOOIE_CHOKING_UP, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.33f},
+    {SFX_590_FIRE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_597_ICE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_591_GRENADE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.25f},
+    {SFX_4F2_JINJO_TALKING, 22000, 1.0f},
+    {SFX_5A1_KAZOOIE_ATTACK_3, 22000, 1.25f},
+    {SFX_4F2_JINJO_TALKING, 32767, 1.5f},
+    {SFX_4F2_JINJO_TALKING, 32767, 0.7f},
 };
 FirstPersonSfx D_8080B3A0_bsfirstp[12] = {
-    {1189, 32767, 1.25f},
-    {1086, 32767, 1.33f},
-    {1424, 32767, 1.25f},
-    {1431, 32767, 1.25f},
-    {1425, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1086, 32767, 1.25f},
-    {1676, 32767, 1.0f},
-    {1441, 22000, 1.3f},
-    {1677, 32767, 1.0f},
-    {1667, 32767, 0.8f},
+    {SFX_4A5_KAZOOIE_CHOKING_UP, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.33f},
+    {SFX_590_FIRE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_597_ICE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_591_GRENADE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.25f},
+    {SFX_68C_JAMJARS_TALK_1, 32767, 1.0f},
+    {SFX_5A1_KAZOOIE_ATTACK_3, 22000, 1.3f},
+    {SFX_68D_JAMJARS_TALK_2, 32767, 1.0f},
+    {SFX_683_JAMJARS_DIE, 32767, 0.8f},
 };
 FirstPersonSfx D_8080B400_bsfirstp[12] = {
-    {1189, 32767, 1.25f},
-    {1086, 32767, 1.33f},
-    {1424, 32767, 1.25f},
-    {1431, 32767, 1.25f},
-    {1425, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1423, 32767, 1.25f},
-    {1086, 32767, 1.25f},
-    {1157, 32767, 1.0f},
-    {1441, 22000, 1.2f},
-    {1163, 32767, 1.0f},
-    {1175, 32767, 1.0f},
+    {SFX_4A5_KAZOOIE_CHOKING_UP, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.33f},
+    {SFX_590_FIRE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_597_ICE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_591_GRENADE_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_58F_CLOCKWORK_EGG_SHOOT, 32767, 1.25f},
+    {SFX_43E_KAZOOIE_HEGH, 32767, 1.25f},
+    {SFX_485_GRUNTY_AH, 32767, 1.0f},
+    {SFX_5A1_KAZOOIE_ATTACK_3, 22000, 1.2f},
+    {SFX_48B_GRUNTY_YOW, 32767, 1.0f},
+    {SFX_497_GRUNTY_DAMAGE, 32767, 1.0f},
 };
 FirstPersonSfx *D_8080B460_bsfirstp[5] = {
     D_8080B280_bsfirstp, D_8080B2E0_bsfirstp, D_8080B340_bsfirstp, D_8080B3A0_bsfirstp, D_8080B400_bsfirstp};
@@ -660,7 +660,7 @@ BsScript D_8080B494_bsfirstp[4] = {
     func_808037E4_bsfirstp,
     func_80803828_bsfirstp
 };
-s16 D_8080B4A4_bsfirstp[4] = {19, 1323, 24, 0};
+s16 D_8080B4A4_bsfirstp[4] = {19, SFX_52B_FREEZE, 24, 0};
 f32 D_8080B4AC_bsfirstp[3] = {-1.75f, 74.0f, 3.8f};
 f32 D_8080B4B8_bsfirstp[3] = {-0.32f, 34.3f, 1.32f};
 f32 D_8080B4C4_bsfirstp[3] = {4.1f, 4e+01f, 1.2e+02f};
@@ -2990,13 +2990,13 @@ void func_80804BA4_bsfirstp(PlayerState *player)
         if (baanim_isAt(player, 0.1081f))
             func_800936E8(player, 1);
         if (baanim_isAt(player, 0.25f))
-            func_8009DE38(player, 0x442E, 1.117f);
+            func_8009DE38(player, 0x4000 + SFX_42E_KAZOOIE_AUW, 1.117f);
         if (player->unk15C.word == 0 && baanim_isAt(player, 0.4f))
             func_80801A34_bsfirstp(player);
         if (baanim_isAt(player, 0.5f))
-            func_8009DB04(player, 0x4639, 1.0f, 20000);
+            func_8009DB04(player, 0x4000 + SFX_639_FIRST_PERSON_ENTER_1, 1.0f, 20000);
         if (baanim_isAt(player, 0.61f))
-            func_8009DB04(player, 0x463A, 1.0f, 20000);
+            func_8009DB04(player, 0x4000 + SFX_63A_FIRST_PERSON_ENTER_2, 1.0f, 20000);
         if (player->unk15C.word == 1) {
             if (baanim_isStopped(player)) {
                 __bsfirstp_notifyEntered(player);
@@ -3099,7 +3099,7 @@ void func_80804FD4_bsfirstp(PlayerState *player)
 
     func_80807D48_bsfirstp(player);
     if (baanim_isAt(player, 0.3f) != 0) {
-        func_8009DBF0(player, 0x45A5, 1.0f);
+        func_8009DBF0(player, 0x4000 + SFX_5A5_KAZOOIE_JUMP, 1.0f);
     }
     if (baanim_isStopped(player) != 0) {
         player_setTransformation(player, TRANSFORM_1_BK);

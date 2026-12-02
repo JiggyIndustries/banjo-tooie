@@ -12,7 +12,7 @@ ActorData D_808000E0_chpumproomgrill = {
     {{16386, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chpumproomgrill, actor_new,
     {{-32760, 11280}}, func_80800014_chpumproomgrill, NULL
 };
-s16 D_80800128_chpumproomgrill[12] = {19, 1184, 10, 230, 24, 0, 0, 0, 0, 0, 0, 0};
+s16 D_80800128_chpumproomgrill[12] = {19, SFX_4A0_METAL_BREAK, 10, 230, 24, 0, 0, 0, 0, 0, 0, 0};
 
 ActorData* chpumproomgrill_entrypoint_0(void)
 {

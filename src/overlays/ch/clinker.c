@@ -52,7 +52,7 @@ void func_80800FFC_chclinker(Actor *arg0);
 s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_808013F0_chclinker[3] = {{0.0f, 0, 0}, {1.3f, ASSET_31B_ANIM_CLINKER_IDLE, 0}, {1.3f, ASSET_31B_ANIM_CLINKER_IDLE, 0}};
-s16 D_80801408_chclinker[8] = {19, 1597, 1, 300, 2000, 22, 28000, 0};
+s16 D_80801408_chclinker[8] = {19, SFX_63D_UNKNOWN, 1, 300, 2000, 22, 28000, 0};
 s16 D_80801418_chclinker[22] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 31, -32704, 0, 24, 0, 0, 3840, 3840, 22, 16, 37, 448, 448, 43, 307, 309, 21, 0, 102, 0
 };
@@ -68,8 +68,8 @@ ActorData D_808014D4_chclinker = {MARKER_16C_CLINKER, PROP_2C1_CLINKER, ASSET_84
     func_80800368_chclinker, 0x5DC, 0, 0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0,
     0xC, 0, func_80800000_chclinker, actor_new, {{-32768, 9216}}, func_808002B0_chclinker,
     NULL};
-s16 D_8080151C_chclinker[12] = {19, 1659, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
-s16 D_80801534_chclinker[12] = {19, 1660, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
+s16 D_8080151C_chclinker[12] = {19, SFX_67B_CLINKER_IDLE_1, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
+s16 D_80801534_chclinker[12] = {19, SFX_67C_CLINKER_IDLE_2, 1, 300, 1000, 13, 243, 268, 22, 20000, 0, 0};
 u8 D_8080154C_chclinker[4] = {4, 5, 0, 0};
 ActorData D_80801550_chclinker = {MARKER_158_GENERIC, PROP_2BF_CLINKERS_CAVERN_CONTROLLER, 0, 1, NULL, func_808007BC_chclinker, func_80105834, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 0}}, func_808008C0_chclinker, NULL, 0x1C, 0, func_80800574_chclinker,

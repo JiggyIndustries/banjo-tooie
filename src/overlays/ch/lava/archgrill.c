@@ -38,8 +38,8 @@ GrillEvent D_80800610_chlavaarchgrill[12] = {
     0x0,  EVENT_61_ARCH_GRILL_SWITCH_2_ON, 0x0,  0x1,  0x2,  0x1E, 0x1,  0x2,  0x33, 0x0,  EVENT_62_ARCH_GRILL_SWITCH_2_OFF, 0x0,  0x4,  0x8,  0x40, 0x1,
     0x2,  0x33, 0x0,  EVENT_5D_ARCH_GRILL_SWITCH_3_ON, 0x0,  0x4,  0x5,  0x40, 0x1,  0x2,  0x33, 0x0,  EVENT_0B_CAMERA_PATH_ENDED,  0x40, 0x7,  0x7,
     0x1C, 0x4,  0x2,  0x34, 0x0,  EVENT_5D_ARCH_GRILL_SWITCH_3_ON, 0x0,  0x1,  0xA,  0x0,  0x5,  0x3};
-s16 D_80800688_chlavaarchgrill[8] = {19, 1287, 24, 2, 10, 140, 0, 0};
-s16 D_80800698_chlavaarchgrill[6] = {19, 1223, 24, 2, 0, 0};
+s16 D_80800688_chlavaarchgrill[8] = {19, SFX_507_UNKNOWN, 24, 2, 10, 140, 0, 0};
+s16 D_80800698_chlavaarchgrill[6] = {19, SFX_4C7_HEAVYDOOR_SLAM, 24, 2, 0, 0};
 ActorData D_808006A4_chlavaarchgrill = {MARKER_0AC_DOOR, PROP_288_HFP_ARCH_GRILL, ASSET_8D8_MODEL_HFP_ARCH_GRILL, 1, NULL, chlavaarchgrill_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chlavaarchgrill,
     actor_new, {{-32768, 2}}, chlavaarchgrill_eventHandler, NULL};

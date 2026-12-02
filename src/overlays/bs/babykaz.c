@@ -389,7 +389,7 @@ void func_808009EC_bsbabykaz(PlayerState* self)
     baphysics_set_vertical_velocity(self, 475.0f);
     baphysics_set_gravity(self, -1200.0f);
     self->unk15C.word = 0;
-    func_8009DE38(self, 0x432, 1.4f);
+    func_8009DE38(self, SFX_432_KAZOOIE_RUUH, 1.4f);
 }
 
 void func_80800B54_bsbabykaz(PlayerState* self)
@@ -506,10 +506,10 @@ void func_80800EC8_bsbabykaz(PlayerState* self)
     bsbabykaz_entrypoint_5(self);
     func_8009D2F0(self, 0, 0.5f);
     if (baanim_isAt(self, 0.47f)) {
-        func_8009DBB0(self, 0x555, 1.25f, 1.35f, 10000);
+        func_8009DBB0(self, SFX_555_CAULDRON_SQUEAK_1, 1.25f, 1.35f, 10000);
     }
     if (baanim_isAt(self, 0.97f)) {
-        func_8009DBB0(self, 0x556, 1.25f, 1.35f, 10000);
+        func_8009DBB0(self, SFX_556_CAULDRON_SQUEAK_2, 1.25f, 1.35f, 10000);
     }
     func_80800134_bsbabykaz(self);
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && func_8009BCD4(self, 3.0f)) {

@@ -4,7 +4,7 @@ void func_808002E8_bsmumattack(PlayerState *self);
 void func_80800344_bsmumattack(PlayerState *self);
 void func_808003DC_bsmumattack(PlayerState *self);
 
-s16 D_808006F0_bsmumattack[8] = {774, 19, 1292, 22, 30000, 17, 0, 0};
+s16 D_808006F0_bsmumattack[8] = {774, 19, SFX_50C_UNKNOWN, 22, 30000, 17, 0, 0};
 BsScript D_80800700_bsmumattack[4] = {
     func_808002E8_bsmumattack,
     func_80800344_bsmumattack,
@@ -136,8 +136,8 @@ void func_808003DC_bsmumattack(PlayerState *self) {
                 baflag_set(self, BA_FLAG_2C);
             }
             if (anctrl_isAt(anim_ctrl, 0.1815f) != 0) {
-                func_8009DE38(self, 0x50D, 1.0f);
-                func_8009DBF0(self, 0x3FF, 1.13f);
+                func_8009DE38(self, SFX_50D_MUMBO_ATTACK, 1.0f);
+                func_8009DBF0(self, SFX_3FF_CLAW_SWIPE, 1.13f);
             }
             if (anctrl_isAt(anim_ctrl, 0.335f) != 0) {
                 _bamum_entrypoint_5(self, 1.0f);
@@ -165,9 +165,9 @@ void func_808003DC_bsmumattack(PlayerState *self) {
             }
             if (_batimer_isZero(self, 0) != 0) {
                 if (rand_f() < 0.5f) {
-                    func_8009DE38(self, 0x512, 1.0f);
+                    func_8009DE38(self, SFX_512_MUMBO_ATTACK_END_1, 1.0f);
                 } else {
-                    func_8009DE38(self, 0x513, 1.0f);
+                    func_8009DE38(self, SFX_513_MUMBO_ATTACK_END_2, 1.0f);
                 }
             }
             if ((bakey_held(self, BUTTON_B) == 0) || (_batimer_isZero(self, 0) != 0)) {

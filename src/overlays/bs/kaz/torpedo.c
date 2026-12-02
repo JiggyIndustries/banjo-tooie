@@ -505,7 +505,7 @@ void func_80800FB4_bskaztorpedo(PlayerState *self) {
     func_800E0AF0(sp54, 1.0f);
     func_800E0AFC(sp54, 0x6AU, 1.0f, 0.0f, 0.0f, self->unk174);
     if ((baanim_isAt(self, 0.0001f) != 0) || (baanim_isAt(self, 0.5f) != 0)) {
-        func_8009DF18(self, 0x3FF, 1.0f, 0x3E80);
+        func_8009DF18(self, SFX_3FF_CLAW_SWIPE, 1.0f, 0x3E80);
     }
     self->unk174 += 1200.0f * time_getDelta();
     func_80091290(self, 40.0f, 0, 0xD);
@@ -521,7 +521,7 @@ void func_80800FB4_bskaztorpedo(PlayerState *self) {
         func_800A3904(sp34, 1);
         func_800D5234(0);
         func_800A16BC(0);
-        func_8009DB04(self, 0x45A5, 1.0f, 0x55F0);
+        func_8009DB04(self, 0x4000 + SFX_5A5_KAZOOIE_JUMP, 1.0f, 0x55F0);
         if (bs_getCurrentState(sp34) == 0xED) {
             bs_setState(sp34, BS_STATE_84);
             return;

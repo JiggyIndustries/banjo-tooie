@@ -12,7 +12,7 @@ void func_80800000_chcrashmat(Actor* arg0)
 
     found = _marker_getCharacterOnTop(arg0->unk0);
     if (!found && timer_reachedZero_dupe(&arg0->unk58) && !arg0->unk64_20) {
-        func_800C3F48(0x599C5699);
+        func_800C3F48(0x599C5000 + SFX_699_LAND);
         arg0->unk58 = 0.5f;
     }
     arg0->unk64_20 = (found == 0);
