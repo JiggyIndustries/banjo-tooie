@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core2/flags_bitfield.h"
 
-struct MusicTrack;
+struct CoMusic;
 
 void func_800FDC28(u32);
 void func_800FE3EC(void);

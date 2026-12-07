@@ -11,7 +11,7 @@ typedef struct {
     /* 0x4 */ s32 step;
 } MusicRequest;
 
-typedef struct MusicTrack {
+typedef struct CoMusic {
     /* 0x00 */ f32 delay;
     /* 0x04 */ f32 elapsed;
     /* 0x08 */ f32 normal_0;
@@ -42,9 +42,9 @@ typedef struct MusicTrack {
     /* 0x35 */ u8 pad35[3];
     /* 0x38 */ FreeList *requests; // of MusicRequest
     /* 0x3C */ s32 request_index[5];
-} MusicTrack;
+} CoMusic;
 
-void func_800FB650(MusicTrack *, s32, s32);
+void func_800FB650(CoMusic *, s32, s32);
 void coMusicPlayer_init(void);
 void coMusicPlayer_free(void);
 void coMusicPlayer_update(void);
