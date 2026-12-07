@@ -134,7 +134,7 @@ s16 D_808053E0_chdragonbrothers[24] = {
 };
 s16 D_80805410_chdragonbrothers[10] = {19, SFX_416_HITTING_AN_ENEMY_2, 10, 192, 22, 24000, 1, 8000, 10000, 0};
 s16 D_80805424_chdragonbrothers[12] = {19, SFX_3FF_CLAW_SWIPE, 13, 204, 230, 25, 18000, 24000, 1, 5000, 10000, 0};
-s16 D_8080543C_chdragonbrothers[6] = {19, SFX_686_HFP_EGG_POD_HIT, 24, 2, 0, 0};
+s16 D_8080543C_chdragonbrothers[6] = {19, SFX_686_HFP_CANNON_HIT, 24, 2, 0, 0};
 s16 D_80805448_chdragonbrothers[12] = {19, SFX_413_EXPLOSION_1, 13, 243, 268, 22, 28000, 1, 10000, 15000, 0, 0};
 s16 D_80805460_chdragonbrothers[10] = {19, SFX_601_UNKNOWN, 13, 243, 268, 24, 1, 5000, 10000, 0};
 s16 D_80805474_chdragonbrothers[10] = {19, SFX_603_ICE_ROCK_THROW, 13, 243, 268, 24, 1, 5000, 10000, 0};
@@ -192,18 +192,18 @@ ActorData D_808056A8_chdragonbrothers = {MARKER_02E_DRAGON_BROTHER, PROP_377_DRA
     actor_new, {{-32736, 2}}, func_80801D40_chdragonbrothers, NULL};
 ActorAnimation D_808056F0_chdragonbrothers[10] = {
     {0.0f, 0, 0},
-    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
-    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
-    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 74},
-    {0.5f, ASSET_333_ANIM_HFP_EGG_POD_LAUNCH, 68},
-    {0.15f, ASSET_333_ANIM_HFP_EGG_POD_LAUNCH, 2},
-    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 146},
-    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 146},
-    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
-    {0.9375f, ASSET_332_ANIM_HFP_EGG_POD_OPEN, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_CANNON_OPEN, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_CANNON_OPEN, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_CANNON_OPEN, 74},
+    {0.5f, ASSET_333_ANIM_HFP_CANNON_LAUNCH, 68},
+    {0.15f, ASSET_333_ANIM_HFP_CANNON_LAUNCH, 2},
+    {0.9375f, ASSET_332_ANIM_HFP_CANNON_OPEN, 146},
+    {0.9375f, ASSET_332_ANIM_HFP_CANNON_OPEN, 146},
+    {0.9375f, ASSET_332_ANIM_HFP_CANNON_OPEN, 68},
+    {0.9375f, ASSET_332_ANIM_HFP_CANNON_OPEN, 68},
 };
 Vec3f D_80805740_chdragonbrothers = {0.0f, 264.0f, -118.0f};
-ActorData D_8080574C_chdragonbrothers = {MARKER_02F_HFP_EGG_POD, PROP_378_HFP_EGG_POD, ASSET_801_MODEL_HFP_EGG_POD, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
+ActorData D_8080574C_chdragonbrothers = {MARKER_02F_HFP_CANNON, PROP_378_HFP_CANNON, ASSET_801_MODEL_HFP_CANNON, 1, D_808056F0_chdragonbrothers, func_808038AC_chdragonbrothers,
     func_80105834, func_80803EFC_chdragonbrothers, 0, 0, 0.0f, 0, 0, {{8, 3140}},
     func_808036E4_chdragonbrothers, func_80108ED0, 0, 0, func_80803574_chdragonbrothers,
     actor_new, {{0, 0}}, func_80803DC4_chdragonbrothers, NULL};
@@ -1608,7 +1608,7 @@ ActorData* chdragonbrothers_entrypoint_0(void)
 {
     return &D_808056A8_chdragonbrothers;
 }
-// Four pods around the arena: react to the player's eggs and launch the large egg on message 0x3D.
+// Four cannons around the arena: react to the player's eggs and launch the large egg on message 0x3D.
 void func_80803574_chdragonbrothers(Actor *actor)
 {
     s32 unk_0;
