@@ -199,7 +199,7 @@ int func_80800000_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
     u32 local_1;
     local_0 = param_0->unk0;
     local_1 = param_2 | 0xE;
-    return _subaddiedialog_entrypoint_11(local_0, param_1, local_1, param_0->position, 0x33);
+    return _subaddiedialog_entrypoint_11(local_0, param_1, local_1, param_0->position, ZOOMBOX_SPRITE_33_FRIENDLY_STONY_KICKBALL);
 }
 
 // Stony team members: speed by difficulty, AI chase and kick, controller mode, knock-back, spin.

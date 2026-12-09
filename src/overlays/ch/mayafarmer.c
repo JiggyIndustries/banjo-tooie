@@ -95,7 +95,7 @@ void func_80800138_chmayafarmer(Actor* arg0)
 void func_80800180_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
 {
     arg2 |= 4;
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x2A);
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, ZOOMBOX_SPRITE_2A_BOVINA);
     arg0->unk74_30 = 1;
 }
 

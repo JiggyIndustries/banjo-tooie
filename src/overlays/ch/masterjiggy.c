@@ -155,7 +155,7 @@ void __chMasterJiggy_startChallenge(Actor *arg0)
 
 s32 func_808001D0_chmasterjiggy(Actor* arg0, s32 arg1)
 {
-   return _subaddiedialog_entrypoint_11(arg0->unk0, D_80801620_chmasterjiggy[arg1][0], D_80801620_chmasterjiggy[arg1][1], arg0->position, 0x97U);
+   return _subaddiedialog_entrypoint_11(arg0->unk0, D_80801620_chmasterjiggy[arg1][0], D_80801620_chmasterjiggy[arg1][1], arg0->position, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
 }
 
 void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1)

@@ -505,7 +505,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             actor->unk79_4 = 2;
 
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1412_DIALOG_MR_FIT_SACK_RACE_REFUSE, 0xF,
-                                          actor->position, 0x6B);
+                                          actor->position, ZOOMBOX_SPRITE_6B_MR_FIT);
             break;
 
         case 10:
@@ -524,7 +524,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             func_808018B8_chfantasyathlete(actor, data, 2, 6);
 
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13E5_DIALOG_MR_FIT_SACK_RACE_START, 0xF, dialog_pos,
-                                          0x6B);
+                                          ZOOMBOX_SPRITE_6B_MR_FIT);
 
             func_80802C94_chfantasyathlete(actor, 2, 0);
             _subaddieDll_entrypoint_4(actor, 1);
@@ -566,7 +566,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
 
         case 16:
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1413_DIALOG_MR_FIT_SACK_RACE_REMATCH_REFUSE, 0xF,
-                                          actor->position, 0x6B);
+                                          actor->position, ZOOMBOX_SPRITE_6B_MR_FIT);
 
             func_800F7B9C(character_getActiveIndex(), 0x80);
             break;
@@ -627,7 +627,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             actor->unk79_4 = 2;
 
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1414_DIALOG_MR_FIT_SPRINT_RACE_REFUSE, 0xF,
-                                          actor->position, 0x6B);
+                                          actor->position, ZOOMBOX_SPRITE_6B_MR_FIT);
             break;
 
         case 24:
@@ -646,7 +646,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             func_808018B8_chfantasyathlete(actor, data, 5, 6);
 
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13EA_DIALOG_MR_FIT_SPRINT_RACE_START, 0xF, dialog_pos2,
-                                          0x6B);
+                                          ZOOMBOX_SPRITE_6B_MR_FIT);
             break;
 
         case 26:
@@ -689,7 +689,7 @@ void func_8080094C_chfantasyathlete(Actor *actor, s32 state)
             func_800F82D4(character_getActiveIndex(), 0);
 
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1415_DIALOG_MR_FIT_SPRINT_RACE_REMATCH_REFUSE, 0xF,
-                                          actor->position, 0x6B);
+                                          actor->position, ZOOMBOX_SPRITE_6B_MR_FIT);
             break;
 
         case 31:
@@ -1047,7 +1047,7 @@ s32 func_80802730_chfantasyathlete(Actor *actor, s32 flag_id, s32 range, s16 tex
                         if (controller_getHeldFrames(0, 1)) {
                             actor->unk79_4 = 1;
                             _subaddiedialog_entrypoint_11(actor->unk0, text_repeat, dialog_flags,
-                                                          actor->position, 0x6B);
+                                                          actor->position, ZOOMBOX_SPRITE_6B_MR_FIT);
                             func_80802D74_chfantasyathlete(actor);
                             return 1;
                         }
@@ -1056,14 +1056,14 @@ s32 func_80802730_chfantasyathlete(Actor *actor, s32 flag_id, s32 range, s16 tex
                         pos = actor->position;
                         flag_setValueTrue(flag_id);
                         _subaddiedialog_entrypoint_11(actor->unk0, text_first, dialog_flags, pos,
-                                                      0x6B);
+                                                      ZOOMBOX_SPRITE_6B_MR_FIT);
                         func_80802D74_chfantasyathlete(actor);
                         return 1;
                     }
                 } else {
                     actor->unk79_4 = 1;
                     _subaddiedialog_entrypoint_11(actor->unk0, text_first, dialog_flags,
-                                                  actor->position, 0x6B);
+                                                  actor->position, ZOOMBOX_SPRITE_6B_MR_FIT);
                     func_80802D74_chfantasyathlete(actor);
                     return 1;
                 }

@@ -67,8 +67,8 @@ s16 D_808012D0_chamazongoldhordeofficial[6] = {4, 5, 4, 5, 4, 5};
 f32 D_808012DC_chamazongoldhordeofficial[6] = {0.33f, 0.4f, 0.478f, 0.55f, 0.63f, 0.7f};
 s16 D_808012F4_chamazongoldhordeofficial[4] = {ASSET_65A_MODEL_CHIEF_BLOATAZIN_PARTICLE_1, ASSET_65B_MODEL_CHIEF_BLOATAZIN_PARTICLE_2, ASSET_65C_MODEL_CHIEF_BLOATAZIN_PARTICLE_3, -1};
 s16 D_808012FC_chamazongoldhordeofficial[20] = {528, 27, -2100, -2100, 42, 768, 768, 768, 768, 21, 2, 2, 7, 2, 5, 0, 4, 153, 0, 0};
-subaddiedialog_UnkStruct0 D_80801324_chamazongoldhordeofficial = {0, 500, 0, ASSET_F2F_DIALOG_CHIEF_BLOATAZIN_REMINDER, 513, ASSET_F58_DIALOG_CHIEF_BLOATAZIN_REFUSE, 0, 49, 0, 12, 0, 0, 7};
-subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {FLAG_05A_MT_GOLD_RELIC_RETURNED, 500, 0, ASSET_F2E_DIALOG_CHIEF_BLOATAZIN_THANKS_AGAIN, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 49, 0, 12, 0, 0, 0};
+subaddiedialog_UnkStruct0 D_80801324_chamazongoldhordeofficial = {0, 500, 0, ASSET_F2F_DIALOG_CHIEF_BLOATAZIN_REMINDER, 513, ASSET_F58_DIALOG_CHIEF_BLOATAZIN_REFUSE, 0, ZOOMBOX_SPRITE_31_CHIEF_BLOATAZIN, 0, 12, 0, 0, 7};
+subaddiedialog_UnkStruct0 D_80801340_chamazongoldhordeofficial = {FLAG_05A_MT_GOLD_RELIC_RETURNED, 500, 0, ASSET_F2E_DIALOG_CHIEF_BLOATAZIN_THANKS_AGAIN, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_31_CHIEF_BLOATAZIN, 0, 12, 0, 0, 0};
 f32 D_8080135C_chamazongoldhordeofficial[3] = {0.42f, 0.92f, -1.0f};
 f32 D_80801368_chamazongoldhordeofficial[6] = {0.2f, 0.34f, 0.48f, 0.64f, 0.8f, -1.0f};
 s16 D_80801380_chamazongoldhordeofficial[8] = {19, SFX_612_UNKNOWN, 13, 268, 294, 0, 0, 0};
@@ -201,7 +201,7 @@ void func_80800150_chamazongoldhordeofficial(Actor* arg0)
             ml_vec3f_add(pos2, arg0->position);
             func_80090768(pos2);
             flag_setValueTrue(FLAG_05A_MT_GOLD_RELIC_RETURNED);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F2D_DIALOG_CHIEF_BLOATAZIN_RELIC_RETURNED, 0xE, arg0->position, 0x31);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F2D_DIALOG_CHIEF_BLOATAZIN_RELIC_RETURNED, 0xE, arg0->position, ZOOMBOX_SPRITE_31_CHIEF_BLOATAZIN);
             func_80102424(arg0, 6);
         }
         break;
@@ -267,7 +267,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
             if (!flag_getValue(FLAG_59C_MT_TREASURE_CHAMBER_OPEN_TOP) && !_glcutDll_entrypoint_20())
             {
                 _susubgame_entrypoint_5(arg0, &GOLDHORDEOFFICIAL_MEM(arg0)->game, 3, 1, 0x2000);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F59_DIALOG_CHIEF_BLOATAZIN_OPEN_OTHER_ENTRANCE, 0xE, arg0->position, 0x31);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F59_DIALOG_CHIEF_BLOATAZIN_OPEN_OTHER_ENTRANCE, 0xE, arg0->position, ZOOMBOX_SPRITE_31_CHIEF_BLOATAZIN);
             }
         }
         else if (func_80800C18_chamazongoldhordeofficial() && activePlayer_getTransformation() == TRANSFORM_1_BK)
@@ -296,7 +296,7 @@ s32 func_808006F8_chamazongoldhordeofficial(Actor* arg0, s32 msg, s32 arg2)
         func_800904C8(0x8D);
         if (arg0->unk70_10 == 9)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F0D_DIALOG_CHIEF_BLOATAZIN_FIRST_MEET, 0xE, arg0->position, 0x31);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F0D_DIALOG_CHIEF_BLOATAZIN_FIRST_MEET, 0xE, arg0->position, ZOOMBOX_SPRITE_31_CHIEF_BLOATAZIN);
             return TRUE;
         }
         func_80102424(arg0, 0xB);

@@ -89,7 +89,7 @@ void func_8080000C_chdinofamilysick(Actor *actor)
         case 1:
             pos = actor->position;
             if (_subaddiedialog_entrypoint_4(pos, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C7_DIALOG_SCRAT_SICK, 15, pos, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C7_DIALOG_SCRAT_SICK, 15, pos, ZOOMBOX_SPRITE_39_SCRUT);
             }
             _sudeflect_entrypoint_1(pos, actor->scale * 235.0f, 0.0f, actor->scale * 179.0f,
                                     30);
@@ -115,7 +115,7 @@ void func_8080000C_chdinofamilysick(Actor *actor)
             // Matching: extra pointer to the local, needed for the match.
             pos_ref = &pos;
             if (_subaddiedialog_entrypoint_4(pos, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C8_DIALOG_SCRAT_STILL_SICK, 15, *pos_ref, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C8_DIALOG_SCRAT_STILL_SICK, 15, *pos_ref, ZOOMBOX_SPRITE_39_SCRUT);
             }
             _sudeflect_entrypoint_1(pos, actor->scale * 235.0f, 0.0f, actor->scale * 179.0f,
                                     30);
@@ -289,7 +289,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (_subaddiedialog_entrypoint_4(actor->position, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C8_DIALOG_SCRAT_STILL_SICK, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C8_DIALOG_SCRAT_STILL_SICK, 0xF, actor->position, ZOOMBOX_SPRITE_39_SCRUT);
             }
             break;
         case 2:
@@ -301,7 +301,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
             break;
         case 3:
             if (_subaddiedialog_entrypoint_4(actor->position, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C9_DIALOG_SCRAT_HEALED_1, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C9_DIALOG_SCRAT_HEALED_1, 0xF, actor->position, ZOOMBOX_SPRITE_39_SCRUT);
             }
             _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,
                                     actor->scale * 179.0f, 30);
@@ -313,7 +313,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
             } else {
                 if (func_80105998(actor, 0.15f)) {
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_180D_DIALOG_SCRAT_HEALED_2, 0xF, actor->position,
-                                                  0x39);
+                                                  ZOOMBOX_SPRITE_39_SCRUT);
                 }
                 func_80800A1C_chdinofamilysick(actor);
             }
@@ -330,7 +330,7 @@ void func_80800768_chdinofamilysick(Actor *actor)
             break;
         case 6:
             if (_subaddiedialog_entrypoint_4(actor->position, 600, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CA_DIALOG_SCRAT_HOME_HEALED, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CA_DIALOG_SCRAT_HOME_HEALED, 0xF, actor->position, ZOOMBOX_SPRITE_39_SCRUT);
             }
     }
     _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,

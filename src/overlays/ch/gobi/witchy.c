@@ -21,7 +21,7 @@ ActorData D_80800410_chgobiwitchy = {MARKER_188_GOBI, PROP_137_WW_GOBI, ASSET_78
     NULL, 0, 0, func_808001E8_chgobiwitchy, actor_new, {{-32768, 1042}}, chgobiwitchy_eventHandler,
     NULL};
 f32 D_80800458_chgobiwitchy[4] = {1.5e+02f, 5e+02f, 2.8e+02f, 1.2e+02f};
-subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {FLAG_087_DIALOG_WW_GOBI, 0, 600, 56, 0, 14, 0, 0, 2};
+subaddiedialog_UnkStruct2 D_80800468_chgobiwitchy = {FLAG_087_DIALOG_WW_GOBI, 0, 600, ZOOMBOX_SPRITE_38_GOBI, 0, 14, 0, 0, 2};
 
 ActorData* chgobiwitchy_entrypoint_0(void)
 {
@@ -116,7 +116,7 @@ void func_808002DC_chgobiwitchy(Actor* arg0)
         if (!func_800DB9B0()) {
             func_800F82D4(character_getActiveIndex(), 0);
             flag_setValueFalse(FLAG_087_DIALOG_WW_GOBI);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107B_DIALOG_GOBI_WW_FREED, 0xE, NULL, 0x38);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107B_DIALOG_GOBI_WW_FREED, 0xE, NULL, ZOOMBOX_SPRITE_38_GOBI);
             func_80101FDC(arg0, 3);
             talked = TRUE;
         }

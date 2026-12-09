@@ -143,7 +143,7 @@ void func_80800294_chhumba(Actor* arg0, s32 arg1)
 void func_80800338_chhumba(Actor* arg0, u32 arg1, u32 arg2)
 {
     arg2 |= 4;
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x40U);
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, ZOOMBOX_SPRITE_40_WUMBA);
     arg0->unk74_30 = 1;
 }
 

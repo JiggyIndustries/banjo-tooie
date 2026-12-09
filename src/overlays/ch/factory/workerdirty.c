@@ -56,9 +56,9 @@ s16 D_80800F90_chfactoryworkerdirty[8] = {19, SFX_5CA_UNKNOWN, 22, 22000, 13, 21
 s16 D_80800FA0_chfactoryworkerdirty[8] = {19, SFX_55E_UNKNOWN, 13, 332, 332, 22, 18000, 0};
 s16 D_80800FB0_chfactoryworkerdirty[8] = {19, SFX_4E4_UNKNOWN, 22, 22000, 13, 345, 358, 0};
 s16 D_80800FC0_chfactoryworkerdirty[8] = {19, SFX_4E5_UNKNOWN, 22, 22000, 13, 345, 358, 0};
-subaddiedialog_UnkStruct0 D_80800FD0_chfactoryworkerdirty= {0, 0xE6, ASSET_134C_DIALOG_SKIVVY_MEET_AS_WASHING_MACHINE, ASSET_134D_DIALOG_SKIVVY_REPEAT_AS_WASHING_MACHINE, 0x40, 0, 0, 0x8F, 0, 6, 0x47, 0x32, 0};
-subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {FLAG_42C_DIALOG_GI_SKIVVY, 230, ASSET_134A_DIALOG_SKIVVY_FIRST_MEET, ASSET_134B_DIALOG_SKIVVY_REPEAT, 0xFFFFFFFF, 0, 0, 143, 0, 6, 7, 50, 0};
-subaddiedialog_UnkStruct0 D_80801008_chfactoryworkerdirty = {0, 0xE6, 0, ASSET_1351_DIALOG_SKIVVY_WASHED_REPEAT, 0x40, ASSET_1351_DIALOG_SKIVVY_WASHED_REPEAT, 0, 0x8E, 0, 6, 0x47, 0x32, 0};
+subaddiedialog_UnkStruct0 D_80800FD0_chfactoryworkerdirty= {0, 0xE6, ASSET_134C_DIALOG_SKIVVY_MEET_AS_WASHING_MACHINE, ASSET_134D_DIALOG_SKIVVY_REPEAT_AS_WASHING_MACHINE, 0x40, 0, 0, ZOOMBOX_SPRITE_8F_SKIVVY, 0, 6, 0x47, 0x32, 0};
+subaddiedialog_UnkStruct0 D_80800FEC_chfactoryworkerdirty = {FLAG_42C_DIALOG_GI_SKIVVY, 230, ASSET_134A_DIALOG_SKIVVY_FIRST_MEET, ASSET_134B_DIALOG_SKIVVY_REPEAT, 0xFFFFFFFF, 0, 0, ZOOMBOX_SPRITE_8F_SKIVVY, 0, 6, 7, 50, 0};
+subaddiedialog_UnkStruct0 D_80801008_chfactoryworkerdirty = {0, 0xE6, 0, ASSET_1351_DIALOG_SKIVVY_WASHED_REPEAT, 0x40, ASSET_1351_DIALOG_SKIVVY_WASHED_REPEAT, 0, ZOOMBOX_SPRITE_8E_SKIVVY_WASHED, 0, 6, 0x47, 0x32, 0};
 // A field of D_80801008_chfactoryworkerdirty that the match needs as a linker symbol (undefined_syms.us.txt).
 #ifdef NON_MATCHING
 #define D_8080100C_chfactoryworkerdirty (D_80801008_chfactoryworkerdirty.unk4)

@@ -63,8 +63,8 @@ ActorData D_80800AD8_chmrsboggy = {MARKER_191_MRS_BOGGY, PROP_13F_MRS_BOGGY, ASS
     actor_draw, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
     NULL, 0, 0, func_8080000C_chmrsboggy, actor_new, {{-31728, 29718}}, (s32 (*)(Actor *, s32, s32)) func_808002B0_chmrsboggy,
     NULL};
-subaddiedialog_UnkStruct2 D_80800B20_chmrsboggy = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 300, 62, 0, 14, 6, 60, 7};
-subaddiedialog_UnkStruct2 D_80800B30_chmrsboggy = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 300, 62, 0, 14, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_80800B20_chmrsboggy = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 300, ZOOMBOX_SPRITE_3E_MRS_BOGGY, 0, 14, 6, 60, 7};
+subaddiedialog_UnkStruct2 D_80800B30_chmrsboggy = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 300, ZOOMBOX_SPRITE_3E_MRS_BOGGY, 0, 14, 6, 60, 2};
 
 ActorData* chmrsboggy_entrypoint_0(void)
 {
@@ -118,7 +118,7 @@ void func_80800088_chmrsboggy(Actor* arg0)
                 func_800F82D4(character_getActiveIndex(), 0);
                 if (flag_countTrue(FLAG_08C_WW_MOGGY_RETURNED, 3) == 3) {
                     func_80800910_chmrsboggy(arg0, 0x4B, 0x10);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_109E_DIALOG_MRS_BOGGY_WW_COMPLETE, 0x4E, position, 0x3E);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_109E_DIALOG_MRS_BOGGY_WW_COMPLETE, 0x4E, position, ZOOMBOX_SPRITE_3E_MRS_BOGGY);
                     func_80102424(arg0, 7);
                 } else {
                     func_80800878_chmrsboggy(arg0, 0xE, 0x31, _subaddiefind_entrypoint_2(PROP_142_GROGGY, 0)->unk0);
@@ -158,7 +158,7 @@ s32 func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
             flag_setValueTrue(FLAG_08B_DIALOG_WW_MRS_BOGGY);
             func_80102424(actor, 3);
             func_808007CC_chmrsboggy(actor, 3, 1);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_109D_DIALOG_MRS_BOGGY_WW_GROGGY_RETURNED, 6, actor->position, 0x3E);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_109D_DIALOG_MRS_BOGGY_WW_GROGGY_RETURNED, 6, actor->position, ZOOMBOX_SPRITE_3E_MRS_BOGGY);
             func_800F82D4(character_getActiveIndex(), 2);
             return 1;
         case EVENT_29_MODEL_LOADED:

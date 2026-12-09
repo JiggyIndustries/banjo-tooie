@@ -108,7 +108,7 @@ void func_80800118_chfloaty(Actor* this)
             if (timer_reachedZero_dupe(&this->unk50)) {
                 if (!flag_getValue(FLAG_340_DIALOG_CCL_FLOATUS_FLOATIUM)) {
                     flag_setValueTrue(FLAG_340_DIALOG_CCL_FLOATUS_FLOATIUM);
-                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1431_DIALOG_FLOATUS_FLOATIUM_MEET, 0xE, this->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1431_DIALOG_FLOATUS_FLOATIUM_MEET, 0xE, this->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                 }
                 func_808006AC_chfloaty(this, 4);
             } else {
@@ -140,12 +140,12 @@ void func_80800118_chfloaty(Actor* this)
             if (character_includedInTransformMask(character_getActiveIndex(), 0xA)) {
                 if (!flag_getValue(FLAG2_6DD_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_1) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
                     flag_setValueTrue(FLAG2_6DD_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_1);
-                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1432_DIALOG_FLOATUS_FLOATIUM_TALK_1, 0xE, this->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1432_DIALOG_FLOATUS_FLOATIUM_TALK_1, 0xE, this->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                 }
             } else {
                 if (!flag_getValue(FLAG2_6DE_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_2) && _subaddiedialog_entrypoint_4(this->position, 500, 0)) {
                     flag_setValueTrue(FLAG2_6DE_DIALOG_CCL_FLOATUS_FLOATIUM_TALK_2);
-                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1433_DIALOG_FLOATUS_FLOATIUM_TALK_2, 0xE, this->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_1433_DIALOG_FLOATUS_FLOATIUM_TALK_2, 0xE, this->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                 }
             }
             this->unk54 = func_8010CD28(this);

@@ -1131,7 +1131,7 @@ void func_808022BC_chboilerboss(Actor *actor)
 void func_8080238C_chboilerboss(Actor *actor, s32 text_id, s32 flags)
 {
     flags |= 0x104;
-    _subaddiedialog_entrypoint_11(actor->unk0, text_id, flags, actor->position, 0x42);
+    _subaddiedialog_entrypoint_11(actor->unk0, text_id, flags, actor->position, ZOOMBOX_SPRITE_42_OLD_KING_COAL);
 }
 
 s32 func_808023C8_chboilerboss(Actor *actor)

@@ -305,7 +305,7 @@ s32 func_808009BC_chfactorycrusher(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == EVENT_07_ACTIVATE) {
         _chmrtannoy_entrypoint_0();
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1340_DIALOG_MR_TANNOY_WALL_CRUSHER_OFF, 4, arg0->position, 0xA3);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1340_DIALOG_MR_TANNOY_WALL_CRUSHER_OFF, 4, arg0->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
         return TRUE;
     }
     return _chswitch_entrypoint_10(arg0, msg, arg2);

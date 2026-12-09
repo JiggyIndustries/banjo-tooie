@@ -25,13 +25,13 @@ s16 D_808012C0_chsilo[8] = {19, SFX_51C_UNKNOWN, 10, 204, 22, 28000, 0, 0};
 s16 D_808012D0_chsilo[8] = {19, SFX_5B9_MACHINE_MOVE_LOOP, 14, 243, 268, 25, 0, 0};
 s16 D_808012E0_chsilo[6] = {19, SFX_4C7_HEAVYDOOR_SLAM, 22, 20000, 0, 0};
 SiloEntry D_808012EC_chsilo[7] = {
-    {ROM_HIDDEN(0x61A0CC0, MAP_142_JV_JINJO_VILLAGE), 4, 174},
-    {ROM_HIDDEN(0x5400B74, MAP_14F_IOH_WOODED_HOLLOW), 6, 151},
-    {ROM_HIDDEN(0x5400290, MAP_152_IOH_PLATEAU), 5, 155},
-    {ROM_HIDDEN(0x6E40A68, MAP_154_IOH_PINE_GROVE), 5, 64},
-    {ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP), 7, 16},
-    {ROM_HIDDEN(0x5400CC8, MAP_15A_IOH_WASTELAND), 4, 101},
-    {ROM_HIDDEN(0x5400004, MAP_15C_IOH_QUAGMIRE), 4, 34},
+    {ROM_HIDDEN(0x61A0CC0, MAP_142_JV_JINJO_VILLAGE), 4, ZOOMBOX_SPRITE_AE_KING_JINGALING},
+    {ROM_HIDDEN(0x5400B74, MAP_14F_IOH_WOODED_HOLLOW), 6, ZOOMBOX_SPRITE_97_JIGGYWIGGY},
+    {ROM_HIDDEN(0x5400290, MAP_152_IOH_PLATEAU), 5, ZOOMBOX_SPRITE_9B_HONEY_B},
+    {ROM_HIDDEN(0x6E40A68, MAP_154_IOH_PINE_GROVE), 5, ZOOMBOX_SPRITE_40_WUMBA},
+    {ROM_HIDDEN(0x5400C68, MAP_155_IOH_CLIFF_TOP), 7, ZOOMBOX_SPRITE_10_MUMBO},
+    {ROM_HIDDEN(0x5400CC8, MAP_15A_IOH_WASTELAND), 4, ZOOMBOX_SPRITE_65_SCROTTY},
+    {ROM_HIDDEN(0x5400004, MAP_15C_IOH_QUAGMIRE), 4, ZOOMBOX_SPRITE_22_GRUNTY},
 };
 ActorAnimation D_80801324_chsilo[12] = {
     {0.0f, 0, 0},
@@ -91,7 +91,7 @@ void func_80800104_chsilo(Actor* arg0, s32 textId, s32 arg2)
 {
     if (!arg0->unk74_30) {
         arg2 |= 6;
-        _subaddiedialog_entrypoint_11(arg0->unk0, textId, arg2, arg0->position, 0x6F);
+        _subaddiedialog_entrypoint_11(arg0->unk0, textId, arg2, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS);
         arg0->unk74_30 = TRUE;
     }
 }
@@ -123,7 +123,7 @@ s32 func_808001A8_chsilo(Actor* arg0)
 
 void func_80800210_chsilo(Actor* arg0, NewOptionMenu* arg1)
 {
-    _gcnewoption_entrypoint_32(arg1, 0x6F);
+    _gcnewoption_entrypoint_32(arg1, ZOOMBOX_SPRITE_6F_JAMJARS);
 }
 
 void func_80800238_chsilo(Actor* arg0, NewOptionMenu* arg1)

@@ -391,7 +391,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
             }
             if (!flag_getValue(FLAG2_6D4_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR)) {
                 flag_setValueTrue(FLAG2_6D4_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141A_DIALOG_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR, 0xF, actor->position, 0x22);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141A_DIALOG_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR, 0xF, actor->position, ZOOMBOX_SPRITE_22_GRUNTY);
             }
             break;
         case 3:
@@ -401,7 +401,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
         case 10:
             if (actor->unk64_20 && !flag_getValue(FLAG2_6D5_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_HIT)) {
                 flag_setValueTrue(FLAG2_6D5_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_HIT);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141B_DIALOG_EYEBALLUS_JIGGIUM_PLANT_HIT, 0xF, actor->position, 0x22);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141B_DIALOG_EYEBALLUS_JIGGIUM_PLANT_HIT, 0xF, actor->position, ZOOMBOX_SPRITE_22_GRUNTY);
             }
             sfx_playFadeShorthand(0xB31B5800 + SFX_5B8_UNKNOWN, actor->position, 0x1B5801F4);
             if (actor->unk64_20) {
@@ -427,7 +427,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
                 } else if (!flag_getValue(FLAG2_6BD_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED)) {
                     flag_setValueTrue(FLAG2_6BD_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED);
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_141C_DIALOG_EYEBALLUS_JIGGIUM_PLANTS_ALL_KILLED, 0xF, actor->position,
-                                                  0x22);
+                                                  ZOOMBOX_SPRITE_22_GRUNTY);
                 }
             }
             actor->unk64_19 = 0;

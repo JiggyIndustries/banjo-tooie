@@ -256,7 +256,7 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
             if (_susubgame_entrypoint_9()) {
                 _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, state->unkA4,
-                                              state->unkA8, 0, 0xA3);
+                                              state->unkA8, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
                 func_80101FDC(actor, 5);
             }
             break;
@@ -301,7 +301,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             }
             _chmrtannoy_entrypoint_0();
             _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, actor->position, 0xA3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, actor->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
             func_800F82D4(character_getActiveIndex(), 2);
             return 1;
         case EVENT_57_DIALOG_CAMERA_REQUEST:
@@ -310,7 +310,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
         case EVENT_32_PLAYER_GOTO_DONE:
             _chmrtannoy_entrypoint_0();
             _subaddiedialog_entrypoint_11(actor->unk0, game_isReplayMinigame() ? ASSET_1385_DIALOG_MR_TANNOY_TWINKLIES_PACKING_REPLAY_INTRO : ASSET_1344_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INTRO, 0x46,
-                                          actor->position, 0xA3);
+                                          actor->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
         default:
@@ -358,17 +358,17 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
         case ASSET_1385_DIALOG_MR_TANNOY_TWINKLIES_PACKING_REPLAY_INTRO:
             if (choice > 0) {
                 _susubgame_entrypoint_6(actor, &state->unkAC, 6, 0x20, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1345_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INSTRUCTIONS, 0x44, 0, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1345_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INSTRUCTIONS, 0x44, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
                 actor_queueSpawnCall(actor, 0);
             } else {
                 _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
             }
             _gcfrontend_entrypoint_9(0x6D);
             return;
         case ASSET_1345_DIALOG_MR_TANNOY_TWINKLIES_PACKING_INSTRUCTIONS:
             _susubgame_entrypoint_5(actor, &state->unkAC, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xA3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
             return;
         case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             func_800F82D4(character_getActiveIndex(), 0);
@@ -404,7 +404,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
         case ASSET_1374_DIALOG_MR_TANNOY_TWINKLIES_PACKING_LOSE:
         case ASSET_1375_DIALOG_MR_TANNOY_TWINKLIES_PACKING_RECORD_NOT_BEATEN:
         case ASSET_1376_DIALOG_MR_TANNOY_TWINKLIES_PACKING_RECORD_EQUALED:
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0xA3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
     }
 }
 
@@ -539,7 +539,7 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
         case 1:
             if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
                 func_80101FDC(actor, 2);
             }
             break;
@@ -662,7 +662,7 @@ void func_808011B0_chfactorytwinklies(Actor *actor)
     }
     _subaddiemulti_entrypoint_1(0, 0);
     func_80101FDC(actor, 5);
-    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 6, 0, 0xA3);
+    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 6, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
 }
 
 void func_808013BC_chfactorytwinklies(Actor *actor, s32 show_winner)

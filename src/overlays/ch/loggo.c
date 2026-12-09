@@ -31,7 +31,7 @@ ActorData D_80800690_chloggo = {
     {{16384, 2048}}, NULL, func_80108ED0, 0, 0, func_808004F8_chloggo, actor_new, {{-32760,
     10256}}, func_80800528_chloggo, NULL
 };
-subaddiedialog_UnkStruct2 D_808006D8_chloggo = {FLAG_169_DIALOG_GI_LOGGO, 0, 300, 173, 0, 12, 2, 60, 2};
+subaddiedialog_UnkStruct2 D_808006D8_chloggo = {FLAG_169_DIALOG_GI_LOGGO, 0, 300, ZOOMBOX_SPRITE_AD_LOGGO, 0, 12, 2, 60, 2};
 s16 D_808006E8_chloggo[8] = {19, SFX_42B_POOP_NOISE, 10, 128, 24, 2, 0, 0};
 s16 D_808006F8_chloggo[12] = {19, SFX_627_LOGGO_LID_CLAP, 1, 400, 1000, 13, 243, 268, 22, 22000, 0, 0};
 s16 D_80800710_chloggo[12] = {19, SFX_5C1_METAL_CLANK_1, 1, 400, 1000, 13, 422, 448, 22, 12000, 0, 0};
@@ -126,7 +126,7 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2)
 
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 6) {
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1367_DIALOG_LOGGO_CHEATO_PAGE, 6, this->position, 0xAD);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1367_DIALOG_LOGGO_CHEATO_PAGE, 6, this->position, ZOOMBOX_SPRITE_AD_LOGGO);
             }
             return 3;
 
@@ -155,7 +155,7 @@ void func_80800398_chloggo(Actor* this)
     } else {
         text = ASSET_1380_DIALOG_LOGGO_UNBLOCKED_2;
     }
-    _subaddiedialog_entrypoint_11(this->unk0, text, 6, this->position, 0xAD);
+    _subaddiedialog_entrypoint_11(this->unk0, text, 6, this->position, ZOOMBOX_SPRITE_AD_LOGGO);
     func_80102424(this, 2);
     actor_disableCollision(this);
     _capod_entrypoint_13(this->unk0, NULL, 3, 0x30);

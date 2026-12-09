@@ -44,7 +44,7 @@ subaddiedialog_UnkStruct1 D_808009AC_chfantasysafe[5] = {
     {0xFFFEDFFF, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 3, 0},
 };
 s16 D_808009D4_chfantasysafe[4] = {19, SFX_4C7_HEAVYDOOR_SLAM, 0, 0};
-subaddiedialog_UnkStruct2 D_808009DC_chfantasysafe = {FLAG_388_DIALOG_CCL_SUPERSTASH, 0, 1000, 105, 0, 15, 0, 0, 1};
+subaddiedialog_UnkStruct2 D_808009DC_chfantasysafe = {FLAG_388_DIALOG_CCL_SUPERSTASH, 0, 1000, ZOOMBOX_SPRITE_69_SUPERSTASH, 0, 15, 0, 0, 1};
 s16 D_808009EC_chfantasysafe[4] = {19, SFX_521_PAWNOS_REGISTER_SELL, 0, 0};
 s16 D_808009F4_chfantasysafe[4] = {19, SFX_507_UNKNOWN, 0, 0};
 s16 D_808009FC_chfantasysafe[6] = {19, SFX_4A1_GRIMLET_SQUEAK, 10, 153, 0, 0};

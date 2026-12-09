@@ -42,7 +42,7 @@ ActorAnimation D_80800E60_chcheato[7] = {
 ActorData D_80800E98_chcheato = {MARKER_186_CHEATO, PROP_135_CHEATO, ASSET_787_MODEL_CHEATO, 1, D_80800E60_chcheato, func_80800068_chcheato, func_80105834,
     func_8080035C_chcheato, 0, 0, 2.0f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0x14, func_8080000C_chcheato,
     actor_new, {{-32768, 1154}}, func_80800204_chcheato, NULL};
-subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {FLAG_068_DIALOG_CHEATO, 350, ASSET_1142_DIALOG_CHEATO_MEET, 0, 0x201, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 55, 0, 14, 8, 0, 2};
+subaddiedialog_UnkStruct0 D_80800EE0_chcheato = {FLAG_068_DIALOG_CHEATO, 350, ASSET_1142_DIALOG_CHEATO_MEET, 0, 0x201, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_37_CHEATO, 0, 14, 8, 0, 2};
 extern s16 D_80800F08_chcheato[];
 
 ActorData* chcheato_entrypoint_0(void) {
@@ -81,7 +81,7 @@ void func_80800068_chcheato(Actor* arg0)
         if (_subaddieitem_entrypoint_3(arg0, sp34, actor_getAdditionalMem(arg0, 1U)) != 0)
         {
             func_80102424(arg0, 2);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_115D_DIALOG_CHEATO_PAGES_RECEIVED, 0xEU, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_115D_DIALOG_CHEATO_PAGES_RECEIVED, 0xEU, arg0->position, ZOOMBOX_SPRITE_37_CHEATO);
             return;
         }
         break;
@@ -116,7 +116,7 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         if (arg2 == 1)
         {
             arg0->unk64_19 = 1;
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1143_DIALOG_CHEATO_PAGE_MEET, 4U, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1143_DIALOG_CHEATO_PAGE_MEET, 4U, arg0->position, ZOOMBOX_SPRITE_37_CHEATO);
             _capod_entrypoint_13(arg0->unk0, NULL, 1U, 0x830U);
         }
         break;
@@ -178,13 +178,13 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 3);
         return;
     case ASSET_115D_DIALOG_CHEATO_PAGES_RECEIVED:
-        _subaddiedialog_entrypoint_11(arg0->unk0, func_80800888_chcheato(), 0xEU, arg0->position, 0x37U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, func_80800888_chcheato(), 0xEU, arg0->position, ZOOMBOX_SPRITE_37_CHEATO);
         return;
     case ASSET_1142_DIALOG_CHEATO_MEET:
         if (inventory_getValue(ITEM_4A_CHEATO_PAGE) != 0)
         {
             sp2C = 0xE;
-            _subaddiedialog_entrypoint_11(arg0->unk0, func_80800824_chcheato(&sp2C), sp2C, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, func_80800824_chcheato(&sp2C), sp2C, arg0->position, ZOOMBOX_SPRITE_37_CHEATO);
             return;
         }
         func_800C01A8(0x64, 0);
@@ -227,10 +227,10 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         }
         if (flag_getValue(FLAG_069_CHEATO_CODE_CHAMBER_CLUE_GIVEN) == 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1148_DIALOG_CHEATO_CODE_CHAMBER_CLUE, 0xEU, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1148_DIALOG_CHEATO_CODE_CHAMBER_CLUE, 0xEU, arg0->position, ZOOMBOX_SPRITE_37_CHEATO);
             return;
         }
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_115E_DIALOG_CHEATO_NO_MORE_CHEATS_FOR_NOW, 0xEU, arg0->position, 0x37U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_115E_DIALOG_CHEATO_NO_MORE_CHEATS_FOR_NOW, 0xEU, arg0->position, ZOOMBOX_SPRITE_37_CHEATO);
         return;
     case ASSET_1143_DIALOG_CHEATO_PAGE_MEET:
         _capod_entrypoint_14();
@@ -337,7 +337,7 @@ void func_8080098C_chcheato(Actor *arg0, NewOptionMenu* arg1)
 {
     _gcnewoption_entrypoint_14(arg1, 0U, 1U, 2U, 4.0f);
     _gcnewoption_entrypoint_40(arg1, 0x41, 0x22, 0x20U, 0.8f, 1.0f);
-    _gcnewoption_entrypoint_32(arg1, 0x37U);
+    _gcnewoption_entrypoint_32(arg1, ZOOMBOX_SPRITE_37_CHEATO);
 }
 
 void func_80800A04_chcheato(NewOptionMenu* arg0)

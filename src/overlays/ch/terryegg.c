@@ -182,11 +182,11 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         {
             if (flag_getAndSetValue(FLAG_039_DIALOG_TDL_TERRYS_EGG, 1) == 0)
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_180B_DIALOG_TERRY_HATCH_EGG, 0xEU, NULL, 0x57U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_180B_DIALOG_TERRY_HATCH_EGG, 0xEU, NULL, ZOOMBOX_SPRITE_57_TERRY);
             }
             else
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_180C_DIALOG_TERRY_HATCH_EGG_REPEAT, 0xFU, NULL, 0x57U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_180C_DIALOG_TERRY_HATCH_EGG_REPEAT, 0xFU, NULL, ZOOMBOX_SPRITE_57_TERRY);
             }
             func_80102424(arg0, 2);
         }

@@ -90,7 +90,7 @@ void func_8080005C_chmadamegrunty(Actor* this)
 
         case 7:
             if (timer_reachedZero_dupe(&this->unk58)) {
-                if (_subaddiedialog_entrypoint_16() && _subaddiedialog_entrypoint_11(this->unk0, ASSET_10CB_DIALOG_MADAME_GRUNTY_TENT_OPEN, 0, NULL, 0x43)) {
+                if (_subaddiedialog_entrypoint_16() && _subaddiedialog_entrypoint_11(this->unk0, ASSET_10CB_DIALOG_MADAME_GRUNTY_TENT_OPEN, 0, NULL, ZOOMBOX_SPRITE_43_MADAME_GRUNTY)) {
                     func_8080082C_chmadamegrunty(this, 1);
                     event_sendToActorsOfType(PROP_3D4_WW_MADAME_GRUNTY_DOOR, EVENT_07_ACTIVATE, 0);
                     _subaddieDll_entrypoint_4(this, 0);
@@ -168,10 +168,10 @@ void func_80800460_chmadamegrunty(Actor* this)
     switch (this->unk70_10) {
         case 2:
             if (!character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK)) {
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_10A0_DIALOG_MADAME_GRUNTY_REFUSE, 0xF, NULL, 0x43);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_10A0_DIALOG_MADAME_GRUNTY_REFUSE, 0xF, NULL, ZOOMBOX_SPRITE_43_MADAME_GRUNTY);
                 func_8080082C_chmadamegrunty(this, 3);
             } else {
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_109F_DIALOG_MADAME_GRUNTY_MEET, 0xF, NULL, 0x43);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_109F_DIALOG_MADAME_GRUNTY_MEET, 0xF, NULL, ZOOMBOX_SPRITE_43_MADAME_GRUNTY);
                 func_8080082C_chmadamegrunty(this, 3);
             }
             func_800F82D4(character_getActiveIndex(), 2);
@@ -224,7 +224,7 @@ void func_80800670_chmadamegrunty(Actor* this)
         case 0:
             cheat_setTypeable(6);
             func_800FC660(0xE);
-            _subaddiedialog_entrypoint_11(this->unk0, ASSET_10A9_DIALOG_MADAME_GRUNTY_SECRET_CHEAT, 0xE, NULL, 0x43);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_10A9_DIALOG_MADAME_GRUNTY_SECRET_CHEAT, 0xE, NULL, ZOOMBOX_SPRITE_43_MADAME_GRUNTY);
             break;
 
         case 1:
@@ -252,7 +252,7 @@ void func_80800784_chmadamegrunty(Actor* this, s32 textId, s32 arg2)
 {
     switch (textId) {
         case ASSET_109F_DIALOG_MADAME_GRUNTY_MEET:
-            _subaddiedialog_entrypoint_11(this->unk0, func_80800564_chmadamegrunty(this), 0xE, NULL, 0x43);
+            _subaddiedialog_entrypoint_11(this->unk0, func_80800564_chmadamegrunty(this), 0xE, NULL, ZOOMBOX_SPRITE_43_MADAME_GRUNTY);
             break;
 
         case ASSET_10A9_DIALOG_MADAME_GRUNTY_SECRET_CHEAT:
@@ -279,7 +279,7 @@ void func_8080082C_chmadamegrunty(Actor* this, s32 state)
     if (state == 7) {
         _subaddieDll_entrypoint_4(this, 1);
         this->unk58 = 60.0f;
-        _subaddiedialog_entrypoint_11(this->unk0, ASSET_10CA_DIALOG_MADAME_GRUNTY_TENT_CLOSED, 4, NULL, 0x43);
+        _subaddiedialog_entrypoint_11(this->unk0, ASSET_10CA_DIALOG_MADAME_GRUNTY_TENT_CLOSED, 4, NULL, ZOOMBOX_SPRITE_43_MADAME_GRUNTY);
     }
 }
 

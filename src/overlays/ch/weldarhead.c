@@ -21,7 +21,7 @@ f32 D_808004E0_chweldarhead[4] = {146.0f, 146.0f, 146.0f, 73.0f};
 ActorData D_808004F0_chweldarhead = {MARKER_158_GENERIC, PROP_146_WELDAR_HEAD, ASSET_870_MODEL_WELDAR_HEAD, 1, NULL, func_80800170_chweldarhead, func_80105834, actor_draw,
     0x3E8, 0, 2.4f, 0, 0, {{0, 1280}}, NULL, NULL, 0x30, 0, func_8080000C_chweldarhead,
     actor_new, {{-32768, 1026}}, func_808001E4_chweldarhead, NULL};
-subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, ASSET_120F_DIALOG_NPC_REFUSE_STRANGER, 0, 181, 0, 12, 0, 0, 2};
+subaddiedialog_UnkStruct0 D_80800538_chweldarhead = {0, 400, 0, 0, 513, ASSET_120F_DIALOG_NPC_REFUSE_STRANGER, 0, ZOOMBOX_SPRITE_B5_WELDAR, 0, 12, 0, 0, 2};
 
 ActorData* chweldarhead_entrypoint_0(void)
 {
@@ -86,12 +86,12 @@ s32 func_808001E4_chweldarhead(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_32_PLAYER_GOTO_DONE:
-            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1360_DIALOG_WELDAR_HEAD_MEET, 0xE, this->position, 0xB5);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1360_DIALOG_WELDAR_HEAD_MEET, 0xE, this->position, ZOOMBOX_SPRITE_B5_WELDAR);
             return TRUE;
 
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x48) {
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1384_DIALOG_WELDAR_HEAD_JIGGY_HINT, 0xE, this->position, 0xB5);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1384_DIALOG_WELDAR_HEAD_JIGGY_HINT, 0xE, this->position, ZOOMBOX_SPRITE_B5_WELDAR);
                 return 4;
             }
             return 3;

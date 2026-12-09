@@ -825,7 +825,7 @@ void func_80801A94_chclockworkmouse(Actor* actor) {
 
 void func_80801B44_chclockworkmouse(Actor *actor, s32 arg1, s32 arg2) {
     arg2 |= 4;
-    _subaddiedialog_entrypoint_11(actor->unk0, arg1, arg2, actor->position, 0x36);
+    _subaddiedialog_entrypoint_11(actor->unk0, arg1, arg2, actor->position, ZOOMBOX_SPRITE_36_CANARY_MARY);
     actor->unk74_30 = 1;
 }
 

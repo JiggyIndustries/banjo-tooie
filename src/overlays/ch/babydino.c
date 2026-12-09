@@ -32,8 +32,8 @@ ActorData D_80800770_chbabydino = {MARKER_189_WW_SCRUT, PROP_138_WW_SCRUT, ASSET
     actor_drawWithPreDrawEvent, 0, 0, 2.5f, 0, 0, {{16388, 288}}, func_8080028C_chbabydino, NULL,
     0, 0, func_8080000C_chbabydino, actor_new, {{-32768, 1106}}, func_808002AC_chbabydino,
     NULL};
-subaddiedialog_UnkStruct0 D_808007B8_chbabydino = {0, 700, 0, ASSET_1081_DIALOG_SCRUT_ON_CHUFFY, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, 57, 0, 12, 0, 0, 1};
-subaddiedialog_UnkStruct2 D_808007D4_chbabydino = {FLAG_089_DIALOG_WW_SCRUT, 0, 700, 57, 0, 12, 0, 0, 1};
+subaddiedialog_UnkStruct0 D_808007B8_chbabydino = {0, 700, 0, ASSET_1081_DIALOG_SCRUT_ON_CHUFFY, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, ZOOMBOX_SPRITE_39_SCRUT, 0, 12, 0, 0, 1};
+subaddiedialog_UnkStruct2 D_808007D4_chbabydino = {FLAG_089_DIALOG_WW_SCRUT, 0, 700, ZOOMBOX_SPRITE_39_SCRUT, 0, 12, 0, 0, 1};
 
 ActorData* chbabydino_entrypoint_0(void)
 {
@@ -184,10 +184,10 @@ void func_80800448_chbabydino(Actor* arg0)
             if (flag_getValue(FLAG_4EE_TRAIN_PARKED_IN_WW)) {
                 func_80102424(arg0, 3);
                 _subaddieDll_entrypoint_4(arg0, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107E_DIALOG_SCRUT_WW_FREED, 0xC, NULL, 0x39);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107E_DIALOG_SCRUT_WW_FREED, 0xC, NULL, ZOOMBOX_SPRITE_39_SCRUT);
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x31);
             } else {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107F_DIALOG_SCRUT_WW_FREED_NO_TRAIN, 0xE, NULL, 0x39);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_107F_DIALOG_SCRUT_WW_FREED_NO_TRAIN, 0xE, NULL, ZOOMBOX_SPRITE_39_SCRUT);
                 func_80102424(arg0, 1);
                 talk = TRUE;
             }
@@ -220,7 +220,7 @@ s32 func_808005F0_chbabydino(Actor* arg0, s32 arg1)
             if (_glcutDll_entrypoint_19(0x1F)) {
                 func_80102424(arg0, 3);
                 _subaddieDll_entrypoint_4(arg0, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1080_DIALOG_SCRUT_WW_TRAIN_ARRIVED, 0xC, NULL, 0x39);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1080_DIALOG_SCRUT_WW_TRAIN_ARRIVED, 0xC, NULL, ZOOMBOX_SPRITE_39_SCRUT);
                 _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x2821);
                 return TRUE;
             }

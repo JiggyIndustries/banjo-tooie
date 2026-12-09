@@ -131,7 +131,7 @@ s16 D_808027FC_chaliendad[6] = {19, SFX_5F1_ALIEN_LEAVE, 13, 243, 268, 0};
 s16 D_80802808_chaliendad[6] = {19, SFX_5F1_ALIEN_LEAVE, 13, 243, 268, 0};
 s16 D_80802814_chaliendad[4] = {19, SFX_5EF_ALIEN_LEAVE_LOOP, 2, 0};
 s16 D_8080281C_chaliendad[4] = {19, SFX_51C_UNKNOWN, 2, 0};
-subaddiedialog_UnkStruct2 D_80802824_chaliendad = {0, 0, 450, 98, 0, 12, 6, 60, 10};
+subaddiedialog_UnkStruct2 D_80802824_chaliendad = {0, 0, 450, ZOOMBOX_SPRITE_62_ALPH, 0, 12, 6, 60, 10};
 s16 D_80802834_chaliendad[14] = {19, SFX_4DF_UNKNOWN, 22, 12000, 2, 1, 2000, 8000, 0, 0, 0, 0, 0, 0};
 
 ActorData* chaliendad_entrypoint_0(void) {
@@ -234,7 +234,7 @@ void func_808000AC_chaliendad(Actor *actor)
                 func_80102424(actor, 3);
 
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1288_DIALOG_ALIEN_DAD_JETPACK, 0x44,
-                                              actor->position, 0x62);
+                                              actor->position, ZOOMBOX_SPRITE_62_ALPH);
 
                 func_80801D40_chaliendad(actor, 7, 0x31, 0);
 
@@ -282,7 +282,7 @@ void func_808000AC_chaliendad(Actor *actor)
                 func_800BBCB8(pos, 0, 1.2f, 1, D_808027D4_chaliendad);
 
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1289_DIALOG_ALIEN_DAD_DEAD, 0x44,
-                                              actor->position, 0x62);
+                                              actor->position, ZOOMBOX_SPRITE_62_ALPH);
             }
 
             if (func_80101E14(actor, 0.9f)) {
@@ -312,7 +312,7 @@ void func_808000AC_chaliendad(Actor *actor)
                 func_80801C9C_chaliendad(actor, 3, 1);
 
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1287_DIALOG_ALIEN_DAD_REVIVED, 0xE,
-                                              actor->position, 0x62);
+                                              actor->position, ZOOMBOX_SPRITE_62_ALPH);
 
                 func_80102424(actor, 0xA);
             }
@@ -562,7 +562,7 @@ s32 func_80800A54_chaliendad(Actor *actor, s32 msg, s32 arg)
         case EVENT_31_RETURNED:
             if (arg == 0x45B) {
                 func_80801D40_chaliendad(actor, 0x1A, 0x30, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12AA_DIALOG_ALIEN_DAD_COMPLETE, 7, actor->position, 0x62);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12AA_DIALOG_ALIEN_DAD_COMPLETE, 7, actor->position, ZOOMBOX_SPRITE_62_ALPH);
                 func_80102424(actor, 10);
                 return 1;
             }
@@ -627,7 +627,7 @@ void func_80800F28_chaliendad(Actor *actor)
             func_80102424(actor, 1);
             func_80101FDC(ufo, 2);
             actor->unk64_16 = 0;
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12A0_DIALOG_ALIEN_DAD_KIDS_LOCATED, 0x44, actor->position, 0x62);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12A0_DIALOG_ALIEN_DAD_KIDS_LOCATED, 0x44, actor->position, ZOOMBOX_SPRITE_62_ALPH);
             func_80801D40_chaliendad(actor, 0x2A, dialog_flags, ufo->unk0);
         }
     }
@@ -657,7 +657,7 @@ void func_80801110_chaliendad(Actor *actor, s32 dialog_id, s32 param_2)
     switch (dialog_id) {
         case ASSET_1287_DIALOG_ALIEN_DAD_REVIVED:
             func_80102424(actor, 0xB);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12B4_DIALOG_ALIEN_DAD_KIDS_HIDING, 0x144, actor->position, 0x62);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12B4_DIALOG_ALIEN_DAD_KIDS_HIDING, 0x144, actor->position, ZOOMBOX_SPRITE_62_ALPH);
             func_80801D40_chaliendad(actor, 0x37, 0x30, NULL);
             actor->unk58 = 1.5f;
             break;
@@ -904,7 +904,7 @@ void func_80801BD4_chaliendad(Actor *actor)
     _subaddieDll_entrypoint_4(actor, 1);
     func_80102424(actor, 2);
     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12B3_DIALOG_ALIEN_DAD_UFO_LANDING, 0x44, actor->position,
-                                  0x62);
+                                  ZOOMBOX_SPRITE_62_ALPH);
     func_80801D40_chaliendad(actor, 0x22, 0x30, 0);
     raw = _subaddiefind_entrypoint_2(PROP_45B_ALIEN_DAD_UFO, 0);
     raw->unk64_16 = 0;

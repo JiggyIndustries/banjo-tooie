@@ -49,7 +49,7 @@ void func_808000BC_chtemplelobbydoor(Actor* arg0)
 void func_808000E4_chtemplelobbydoor(Actor *actor)
 {
     static subaddiedialog_UnkStruct0 D_808003E8_chtemplelobbydoor = {0, 0x190, 0xF37, 0xF38, 0x101, 0x120A, 0,
-                                                                     0xB2, 0, 0xA, 0x40, 0, 0};
+                                                                     ZOOMBOX_SPRITE_B2_TARGITZAN, 0, 0xA, 0x40, 0, 0};
 
     if (ability_getValue(ABILITY_15_BREEGULL_BLASTER)) {
         D_808003E8_chtemplelobbydoor.unk4 = ASSET_F39_DIALOG_TARGITZAN_TEMPLE_DOOR_OPEN;
@@ -80,7 +80,7 @@ void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
     case 2:
         if (!flag_getValue(FLAG_36F_MT_TARGITZAN_DEFEATED))
         {
-            func_800C9CD0(0.8f, arg0->unk0, ASSET_F50_DIALOG_TARGITZAN_COWARD, 2, NULL, 0xB2);
+            func_800C9CD0(0.8f, arg0->unk0, ASSET_F50_DIALOG_TARGITZAN_COWARD, 2, NULL, ZOOMBOX_SPRITE_B2_TARGITZAN);
             _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x2020);
         }
         break;

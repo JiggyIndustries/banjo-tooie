@@ -411,7 +411,7 @@ void func_808009DC_chheggy(Actor* arg0)
             {
                 var_a1 = ASSET_1547_DIALOG_HEGGY_EGG_STILL_TO_FIND;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         }
         break;
     case 3:
@@ -457,20 +457,20 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         func_80800750_chheggy(arg0, arg0->unk0, 8, 0x40);
         break;
     case 3:
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153C_DIALOG_HEGGY_NO_SPECIAL_EGGS, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153C_DIALOG_HEGGY_NO_SPECIAL_EGGS, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         break;
     case 4:
         if ((flag_getValue(FLAG_3E4_SNS_BLUE_EGG_HATCHED) != 0) || (flag_getValue(FLAG_3E6_SNS_PINK_EGG_HATCHED) != 0))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153E_DIALOG_HEGGY_ANOTHER_SPECIAL_EGG, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153E_DIALOG_HEGGY_ANOTHER_SPECIAL_EGG, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         }
         else
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153D_DIALOG_HEGGY_ONE_SPECIAL_EGG, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153D_DIALOG_HEGGY_ONE_SPECIAL_EGG, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         }
         break;
     case 5:
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153F_DIALOG_HEGGY_BOTH_SPECIAL_EGGS, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_153F_DIALOG_HEGGY_BOTH_SPECIAL_EGGS, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         break;
     case 6:
         if (flag_getValue(FLAG_3E3_SNS_BLUE_EGG_ACQUIRED) != 0)
@@ -504,7 +504,7 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         break;
     case 11:
         func_80090708(0);
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1540_DIALOG_HEGGY_HATCH, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1540_DIALOG_HEGGY_HATCH, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         break;
     case 12:
         func_800F82D4(character_getActiveIndex(), 2);
@@ -569,13 +569,13 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         {
             flag_setValueTrue(FLAG_3E4_SNS_BLUE_EGG_HATCHED);
             cheat_setTypeable(0xC);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1541_DIALOG_HEGGY_HATCH_BLUE_EGG, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1541_DIALOG_HEGGY_HATCH_BLUE_EGG, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         }
         else
         {
             flag_setValueTrue(FLAG_3E6_SNS_PINK_EGG_HATCHED);
             ability_setValueWithEvent(ABILITY_32_BREEGULL_BASH, 1);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1542_DIALOG_HEGGY_HATCH_PINK_EGG, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1542_DIALOG_HEGGY_HATCH_PINK_EGG, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         }
         break;
     case 18:
@@ -632,7 +632,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         {
         case 1:
             func_808007D4_chheggy(arg0, 2, 0);
-            _subaddiedialog_entrypoint_11(arg0->unk0, flag_getValue(FLAG_3E8_DIALOG_IOH_HEGGY) != 0 ? ASSET_153B_DIALOG_HEGGY_REPEAT : ASSET_153A_DIALOG_HEGGY_FIRST_MEET, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, flag_getValue(FLAG_3E8_DIALOG_IOH_HEGGY) != 0 ? ASSET_153B_DIALOG_HEGGY_REPEAT : ASSET_153A_DIALOG_HEGGY_FIRST_MEET, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
             return 1;
         case 6:
             func_80800ECC_chheggy(arg0, 7);
@@ -706,7 +706,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_18_HATCH:
         if (arg2 != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1543_DIALOG_HEGGY_HATCH_YELLOW_EGG, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1543_DIALOG_HEGGY_HATCH_YELLOW_EGG, 0xEU, arg0->position, ZOOMBOX_SPRITE_CB_HEGGY);
         }
         return 1;
     case EVENT_52_DIALOG_CAMERA_FRAMING:

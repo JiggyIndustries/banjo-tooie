@@ -208,7 +208,7 @@ void func_808000BC_chmonsterinterior(Actor *actor)
             if (_susubgame_entrypoint_9()) {
                 _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, data->unk8,
-                                              data->unkC, NULL, 0xB3);
+                                              data->unkC, NULL, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
                 func_80101FDC(actor, 5);
             }
             break;
@@ -267,7 +267,7 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
                 func_800F7B9C(player, 0x63);
                 func_800F7C58(player, 0x61, 0);
                 _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 0x46, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 0x46, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
                 func_800F82D4(character_getActiveIndex(), 2);
             }
             func_80101FDC(actor, 2);
@@ -278,7 +278,7 @@ s32 func_808002D4_chmonsterinterior(Actor *actor, s32 event, s32 arg)
             } else {
                 dialog_id = ASSET_17F2_DIALOG_CHOMPASAURUS_BELLY_INTRO;
             }
-            _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x46, 0, 0xB3);
+            _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x46, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
         case EVENT_57_DIALOG_CAMERA_REQUEST:
@@ -344,15 +344,15 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
         case ASSET_181A_DIALOG_CHOMPASAURUS_BELLY_REPLAY_INTRO:
             if (answer > 0) {
                 _susubgame_entrypoint_6(actor, &data->unk10, 3, 0x20, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17F3_DIALOG_CHOMPASAURUS_BELLY_INSTRUCTIONS, 0x44, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17F3_DIALOG_CHOMPASAURUS_BELLY_INSTRUCTIONS, 0x44, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
                 actor_queueSpawnCall(actor, 0);
             } else
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
             _gcfrontend_entrypoint_9(0x6B);
             break;
         case ASSET_17F3_DIALOG_CHOMPASAURUS_BELLY_INSTRUCTIONS:
             _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xB3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
             break;
         case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             func_800F82D4(character_getActiveIndex(), 0);
@@ -378,7 +378,7 @@ void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer)
         case ASSET_1807_DIALOG_CHOMPASAURUS_BELLY_LOSE:
         case ASSET_1808_DIALOG_CHOMPASAURUS_BELLY_BELOW_BEST:
         case ASSET_1809_DIALOG_CHOMPASAURUS_BELLY_MATCH_BEST:
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0xB3);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
     }
 }
 
@@ -515,7 +515,7 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
     switch (state) {
         case 1:
             if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0xB3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
                 func_80101FDC(actor, 2);
             }
             break;
@@ -547,7 +547,7 @@ void func_80800E0C_chmonsterinterior(Actor *actor)
             if (_susubgame_entrypoint_9()) {
                 _susubgame_entrypoint_5(actor, &data->unk10, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, data->unk8,
-                                              data->unkC, 0, 0xB3);
+                                              data->unkC, 0, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
                 func_80101FDC(actor, 5);
             }
     }

@@ -208,7 +208,7 @@ void func_808006CC_chjigsaw(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    if ((_subaddiedialog_entrypoint_16() != 0) && (_subaddiedialog_entrypoint_11(NULL, ASSET_D0A_DIALOG_JIGGY_COLLECT_ALL, 0U, arg0->position, 0x6FU) != 0))
+    if ((_subaddiedialog_entrypoint_16() != 0) && (_subaddiedialog_entrypoint_11(NULL, ASSET_D0A_DIALOG_JIGGY_COLLECT_ALL, 0U, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS) != 0))
     {
         _gcfrontend_entrypoint_9(0x85);
         actor_mark_delete(arg0);

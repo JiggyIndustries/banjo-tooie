@@ -882,7 +882,7 @@ int func_80801974_chtntmineshoot(Actor *actor, s32 dialog_id)
         case ASSET_FA4_DIALOG_BULLION_BILL_ORDNANCE_STORAGE_RETRY:
             break;
     }
-    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, unk_0, 0, 0x3F);
+    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, unk_0, 0, ZOOMBOX_SPRITE_3F_BULLION_BILL);
     return 1;
 }
 

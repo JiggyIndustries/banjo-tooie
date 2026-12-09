@@ -72,7 +72,7 @@ ActorData D_80801018_chpawnbroker = {MARKER_2B5_PAWNOS_GLASS_CABINET, PROP_353_P
 ActorData D_80801060_chpawnbroker = {MARKER_2B6_PAWNOS_REGISTER, PROP_354_PAWNOS_REGISTER, ASSET_6C4_MODEL_PAWNOS_REGISTER, 1, D_80800FB8_chpawnbroker, func_80800DE8_chpawnbroker, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800E34_chpawnbroker,
     actor_new, {{-32768, 8194}}, NULL, NULL};
-subaddiedialog_UnkStruct2 D_808010A8_chpawnbroker = {0, 0, 480, 83, 0, 12, 38, 50, 1};
+subaddiedialog_UnkStruct2 D_808010A8_chpawnbroker = {0, 0, 480, ZOOMBOX_SPRITE_53_PAWNO, 0, 12, 38, 50, 1};
 f32 D_808010B8_chpawnbroker[3] = {461.0f, 95.0f, -100.0f};
 s16 D_808010C4_chpawnbroker[4] = {19, SFX_532_PAWNO_SELL, 0, 0};
 s16 D_808010CC_chpawnbroker[6] = {19, SFX_533_UNKNOWN, 13, 320, 345, 0};
@@ -175,7 +175,7 @@ void func_80800024_chpawnbroker(Actor* arg0)
             if (_subaddieitem_entrypoint_3(arg0, temp, actor_getAdditionalMem(arg0, 0U)) != 0)
             {
                 //Start Sale Complete Dialog
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_FE8_DIALOG_PAWNO_PURCHASE_COMPLETE, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_FE8_DIALOG_PAWNO_PURCHASE_COMPLETE, 0xEU, arg0->position, ZOOMBOX_SPRITE_53_PAWNO);
                 func_80102424(arg0, 1);
                 return;
             }
@@ -362,13 +362,13 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
         case ASSET_FE4_DIALOG_PAWNO_JIGGY_REMINDER:
         case ASSET_FE6_DIALOG_PAWNO_CHEATO_PAGE_REMINDER:
         case ASSET_105B_DIALOG_PAWNO_CHEATO_PAGE_REPEAT_AS_BANJO:
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_FEA_DIALOG_PAWNO_PURCHASE_QUESTION, 0x4EU, arg0->position, 0x53U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_FEA_DIALOG_PAWNO_PURCHASE_QUESTION, 0x4EU, arg0->position, ZOOMBOX_SPRITE_53_PAWNO);
             return;
         case ASSET_FEA_DIALOG_PAWNO_PURCHASE_QUESTION:
             if (flag_getValue(FLAG_0B4_JRL_PAWNOS_JIGGY_PURCHASED) != 0)
             {
                 SecondSaleResponse = func_80800C00_chpawnbroker(5, choiceResult);
-                _subaddiedialog_entrypoint_11(arg0->unk0, SecondSaleResponse, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, SecondSaleResponse, 0xEU, arg0->position, ZOOMBOX_SPRITE_53_PAWNO);
                 //If we are going through with the sale
                 if (SecondSaleResponse == ASSET_1040_DIALOG_PAWNO_PAY)
                 {
@@ -378,7 +378,7 @@ void func_8080083C_chpawnbroker(Actor* arg0, s32 dialogEnded, s32 choiceResult)
             else
             {
                 FirstSaleResponse = func_80800C00_chpawnbroker(20, choiceResult);
-                _subaddiedialog_entrypoint_11(arg0->unk0, FirstSaleResponse, 0xEU, arg0->position, 0x53U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, FirstSaleResponse, 0xEU, arg0->position, ZOOMBOX_SPRITE_53_PAWNO);
                 //If we are going through with the sale
                 if (FirstSaleResponse == ASSET_1040_DIALOG_PAWNO_PAY)
                 {

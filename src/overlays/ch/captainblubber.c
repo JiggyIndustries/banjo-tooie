@@ -135,7 +135,7 @@ void func_808001F0_chcaptainblubber(Actor* arg0)
                 }
             } else {
                 if (_subaddiedialog_entrypoint_6(arg0->position, arg0->rotation[1], 300, 60, 0)) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0xE, arg0->position, 100);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0xE, arg0->position, ZOOMBOX_SPRITE_64_BLUBBER);
                 }
             }
             break;
@@ -152,7 +152,7 @@ void func_808001F0_chcaptainblubber(Actor* arg0)
 
         case 6:
             if (func_80101DDC(arg0)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_100B_DIALOG_CAPTAIN_BLUBBER_ITEM_UNLOCKED, 0xE, arg0->position, 100);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_100B_DIALOG_CAPTAIN_BLUBBER_ITEM_UNLOCKED, 0xE, arg0->position, ZOOMBOX_SPRITE_64_BLUBBER);
                 arg0->unk64_19 = FALSE;
                 func_80102424(arg0, 7);
                 arg0->position[0] -= 175.0f;
@@ -224,20 +224,20 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
                 case ASSET_1006_DIALOG_CAPTAIN_BLUBBER_MEET:
                 case ASSET_1007_DIALOG_CAPTAIN_BLUBBER_REPEAT:
                 case ASSET_106B_DIALOG_CAPTAIN_BLUBBER_MEET_AS_BANJO:
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1008_DIALOG_CAPTAIN_BLUBBER_SALE_QUESTION, 0x4E, arg0->position, 100);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1008_DIALOG_CAPTAIN_BLUBBER_SALE_QUESTION, 0x4E, arg0->position, ZOOMBOX_SPRITE_64_BLUBBER);
                     func_80102424(arg0, 2);
                     return TRUE;
 
                 case ASSET_1008_DIALOG_CAPTAIN_BLUBBER_SALE_QUESTION:
                     if (((s16*)&arg2)[1] > 0) {
                         if (inventory_getValue(ITEM_4E_DOUBLOON) <= 0) {
-                            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_100A_DIALOG_CAPTAIN_BLUBBER_NOT_ENOUGH_DOUBLOONS, 0xE, arg0->position, 100);
+                            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_100A_DIALOG_CAPTAIN_BLUBBER_NOT_ENOUGH_DOUBLOONS, 0xE, arg0->position, ZOOMBOX_SPRITE_64_BLUBBER);
                             return TRUE;
                         }
                         func_80800078_chcaptainblubber(arg0);
                         return TRUE;
                     }
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1009_DIALOG_CAPTAIN_BLUBBER_SALE_DECLINED, 0xE, arg0->position, 100);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1009_DIALOG_CAPTAIN_BLUBBER_SALE_DECLINED, 0xE, arg0->position, ZOOMBOX_SPRITE_64_BLUBBER);
                     return TRUE;
 
                 case ASSET_1009_DIALOG_CAPTAIN_BLUBBER_SALE_DECLINED:
@@ -246,7 +246,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
                     return TRUE;
 
                 case ASSET_100B_DIALOG_CAPTAIN_BLUBBER_ITEM_UNLOCKED:
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_103F_DIALOG_CAPTAIN_BLUBBER_LEAVES_FOR_QUIZ, 0x4E, arg0->position, 100);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_103F_DIALOG_CAPTAIN_BLUBBER_LEAVES_FOR_QUIZ, 0x4E, arg0->position, ZOOMBOX_SPRITE_64_BLUBBER);
                     flag_setValueTrue(FLAG_0E0_JRL_BLUBBERS_ITEM_UNLOCKED);
                     inventory_addValue(ITEM_4E_DOUBLOON, -1);
                     return TRUE;
@@ -340,7 +340,7 @@ s32 func_80800580_chcaptainblubber(Actor* arg0, s32 msg, s32 arg2)
                     break;
             }
             if (textId) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, textId, sp24, arg0->position, 100);
+                _subaddiedialog_entrypoint_11(arg0->unk0, textId, sp24, arg0->position, ZOOMBOX_SPRITE_64_BLUBBER);
             }
             arg0->unk64_20 = FALSE;
             return TRUE;

@@ -431,7 +431,7 @@ s32 func_80800BDC_chclinker(Actor* arg0, s32 textId)
             break;
     }
     _chmrtannoy_entrypoint_0();
-    _subaddiedialog_entrypoint_11(arg0->unk0, textId, arg2, arg0->position, 0xA3);
+    _subaddiedialog_entrypoint_11(arg0->unk0, textId, arg2, arg0->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
     return TRUE;
 }
 

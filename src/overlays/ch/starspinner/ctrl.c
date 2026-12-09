@@ -163,7 +163,7 @@ s32 func_808004CC_chstarspinnerctrl(Actor* this, s32 msg, s32 arg2)
             flag_setValueTrue(FLAG2_679_WW_STAR_SPINNER_BREAKABLE_BROKEN);
             func_80800554_chstarspinnerctrl(this);
             func_800FC660(0xE);
-            _subaddiedialog_entrypoint_11(this->unk0, ASSET_10F4_DIALOG_GRUNTY_WW_STAR_SPINNER_VANDAL, 4, this->position, 0x22);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_10F4_DIALOG_GRUNTY_WW_STAR_SPINNER_VANDAL, 4, this->position, ZOOMBOX_SPRITE_22_GRUNTY);
             break;
 
         default:

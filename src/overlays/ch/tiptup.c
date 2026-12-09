@@ -71,7 +71,7 @@ s16 D_8080152C_chtiptup[16] = {11, 20, 20, 0, 0, 45, 200, 250, 30, -5, -5, 27, 2
 s16 D_8080154C_chtiptup[6] = {19, SFX_410_BIGBUTT_SLIDE, 22, 28000, 0, 0};
 s16 D_80801558_chtiptup[8] = {19, SFX_612_UNKNOWN, 13, 358, 384, 22, 28000, 0};
 s16 D_80801568_chtiptup[4] = {32, -7968, -8000, 0};
-subaddiedialog_UnkStruct2 D_80801570_chtiptup = {FLAG_0BC_DIALOG_JRL_TIPTUP, 0, 0x15E, 84, 0, 0xC, 6, 0x32, 2};
+subaddiedialog_UnkStruct2 D_80801570_chtiptup = {FLAG_0BC_DIALOG_JRL_TIPTUP, 0, 0x15E, ZOOMBOX_SPRITE_54_TIPTUP, 0, 0xC, 6, 0x32, 2};
 s16 D_80801580_chtiptup[24] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, 24646, 7880, 22, 8, 34, 102, 128, 153, 204, 21, 51, 153, 43, 153, 204, 13, 20, 45,
     50, 100, 0
@@ -364,7 +364,7 @@ void func_808009B4_chtiptup(Actor *actor)
                 actor_enableCollision(actor);
                 partner = actorList_getFromMarker(actor->unk3C);
                 func_800F82D4(character_getActiveIndex(), 0);
-                _subaddiedialog_entrypoint_11(partner->unk0, ASSET_FF9_DIALOG_TIPTUP_EGG_HATCHED, 0xC, partner->position, 0x54);
+                _subaddiedialog_entrypoint_11(partner->unk0, ASSET_FF9_DIALOG_TIPTUP_EGG_HATCHED, 0xC, partner->position, ZOOMBOX_SPRITE_54_TIPTUP);
             }
             break;
         case 3:
@@ -386,7 +386,7 @@ void func_808009B4_chtiptup(Actor *actor)
                 func_80102424(partner_b, 3);
                 _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, D_80801638_chtiptup);
                 func_80800808_chtiptup(partner_b, 3, 1);
-                _subaddiedialog_entrypoint_11(partner_b->unk0, ASSET_FFA_DIALOG_TIPTUP_BABY_RIGHTED, 0x46, partner_b->position, 0x54);
+                _subaddiedialog_entrypoint_11(partner_b->unk0, ASSET_FFA_DIALOG_TIPTUP_BABY_RIGHTED, 0x46, partner_b->position, ZOOMBOX_SPRITE_54_TIPTUP);
                 _subaddieDll_entrypoint_4(partner_b, 1);
             }
             break;
@@ -559,7 +559,7 @@ s32 func_80801180_chtiptup(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_40_ACTOR_KILLED:
             actor = _subaddiefind_entrypoint_2(PROP_358_TIPTUP, NULL);
             if (actor != NULL && actor->unk70_10 == 1) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1045_DIALOG_TIPTUP_EGG_ATTACKED, 0xE, actor->position, 0x54);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1045_DIALOG_TIPTUP_EGG_ATTACKED, 0xE, actor->position, ZOOMBOX_SPRITE_54_TIPTUP);
                 func_80102424(actor, 2);
             }
             break;

@@ -273,7 +273,7 @@ void func_8080000C_chinflatableboss(Actor *actor)
         _plcamera_entrypoint_8(player);
         flag_setValueTrue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_2_FIRST_SPOTLIGHT_ON);
         func_80802A00_chinflatableboss(actor, 0x22, 0x20);
-        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1087_DIALOG_MR_PATCH_RETRY, 0x107, pos, 0x3A);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1087_DIALOG_MR_PATCH_RETRY, 0x107, pos, ZOOMBOX_SPRITE_3A_MR_PATCH);
         func_80800F84_chinflatableboss(actor, 3);
         func_8010A85C(actor, 1);
         return;
@@ -326,7 +326,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
             func_80802264_chinflatableboss(actor, 0.3f, 0.3f, D_80802E98_chinflatableboss, 2);
             func_80802264_chinflatableboss(actor, 0.3f, 0.5f, D_80802EA0_chinflatableboss, 5);
             if (func_80101DDC(actor) != 0) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1082_DIALOG_MR_PATCH_MEET, 0x106, actor->position, 0x3A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1082_DIALOG_MR_PATCH_MEET, 0x106, actor->position, ZOOMBOX_SPRITE_3A_MR_PATCH);
                 func_80800F84_chinflatableboss(actor, 3);
                 func_8008B1C8(func_80104248(actor), 0.8f);
             }
@@ -341,7 +341,7 @@ void func_808004A0_chinflatableboss(Actor *actor)
                 if (boss->unk49C != 0) {
                     func_80802910_chinflatableboss(actor);
                 } else {
-                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1083_DIALOG_MR_PATCH_FIGHT_START, 0x106, dialog_pos, 0x3A);
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1083_DIALOG_MR_PATCH_FIGHT_START, 0x106, dialog_pos, ZOOMBOX_SPRITE_3A_MR_PATCH);
                     func_80800F84_chinflatableboss(actor, 5);
                     func_8008B1C8(func_80104248(actor), 0.8f);
                 }
@@ -529,7 +529,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
                 func_800F49D4(character_getActiveIndex(), actor_sendGotoDone, actor->unk0);
                 func_800F4A58(character_getActiveIndex(), boss->unk48[1], 300.0f);
                 func_80802A00_chinflatableboss(actor, 0x19, 0x20);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_10CC_DIALOG_BANJO_WW_BIG_TOP_SEAT, 0x44, actor->position, 0x3A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_10CC_DIALOG_BANJO_WW_BIG_TOP_SEAT, 0x44, actor->position, ZOOMBOX_SPRITE_3A_MR_PATCH);
                 event_sendToActorsOfType(PROP_46E_MR_PATCH_DOOR, EVENT_08_DEACTIVATE, 0);
                 return 1;
             }
@@ -565,7 +565,7 @@ s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, s32 arg)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0x3A);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, ZOOMBOX_SPRITE_3A_MR_PATCH);
             break;
         case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
@@ -613,7 +613,7 @@ void func_80800F84_chinflatableboss(Actor *actor, s32 state)
             break;
         case 14:
             func_80802A00_chinflatableboss(actor, 0x2B, 0x30);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1084_DIALOG_MR_PATCH_DEFEAT, 0x10C, actor->position, 0x3A);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1084_DIALOG_MR_PATCH_DEFEAT, 0x10C, actor->position, ZOOMBOX_SPRITE_3A_MR_PATCH);
             actor_disableCollision(actor);
             func_8008B1C8(func_80104248(actor), 0.8f);
             break;
@@ -636,7 +636,7 @@ void func_808010BC_chinflatableboss(Actor *actor, s32 arg)
             patch -= 3;
             if (boss->unk487[patch] != 2) {
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1086_DIALOG_MR_PATCH_HIT_BY_WEAK_EGG, 0x10E, actor->position,
-                                              0x3A);
+                                              ZOOMBOX_SPRITE_3A_MR_PATCH);
                 flag_setValueTrue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_5_WEAK_EGGS_TEXT_DONE);
                 actor->unk74_30 = 1;
             }
@@ -674,7 +674,7 @@ void func_80801164_chinflatableboss(Actor *actor, s32 section)
                 if (unk_1 == 11) {
                     flag_setValueTrue(WW_INSIDE_BIG_TOP_SPECIFIC_FLAG_5_WEAK_EGGS_TEXT_DONE);
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1085_DIALOG_MR_PATCH_FIRST_PATCH_HIT, 0x10E, actor->position,
-                                                  0x3A);
+                                                  ZOOMBOX_SPRITE_3A_MR_PATCH);
                     func_80802A00_chinflatableboss(actor, 0x2D, 0x20);
                     actor->unk74_30 = 1;
                 }

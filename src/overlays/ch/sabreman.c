@@ -133,7 +133,7 @@ ActorData D_80801D78_chsabreman = {MARKER_0B0_SABREMAN, PROP_347_SABREMAN_SLEEPI
 ActorData D_80801DC0_chsabreman = {MARKER_158_GENERIC, PROP_1FE_SABREMAN_COMPANION, ASSET_7ED_MODEL_SABREMAN_COMPANION, 1, D_80801D10_chsabreman, func_808018DC_chsabreman, func_80105834,
     func_8080193C_chsabreman, 0, 0, 0.0f, 0, 0, {{0, 2060}}, NULL, NULL, 0, 0, func_80801864_chsabreman,
     actor_new, {{-32768, 10754}}, func_808019A4_chsabreman, NULL};
-subaddiedialog_UnkStruct2 D_80801E08_chsabreman = {0, 0, 300, 170, 0, 14, 6, 60, 0};
+subaddiedialog_UnkStruct2 D_80801E08_chsabreman = {0, 0, 300, ZOOMBOX_SPRITE_AA_SABREMAN, 0, 14, 6, 60, 0};
 Vec3f D_80801E18_chsabreman = {0.24f, 0.28f, -1.0f};
 extern s16 D_80801E30_chsabreman[8];
 extern s16 D_80801E40_chsabreman[8];
@@ -260,7 +260,7 @@ void func_80800218_chsabreman(Actor *actor)
                 func_80801724_chsabreman(actor, 3, 1);
                 actor_enableCollision(actor);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1271_DIALOG_SABREMAN_THAWED, 0xE, actor->position, 0xAA);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1271_DIALOG_SABREMAN_THAWED, 0xE, actor->position, ZOOMBOX_SPRITE_AA_SABREMAN);
 
                 func_808011F8_chsabreman(actor, 6);
                 flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 1, 2);
@@ -323,7 +323,7 @@ void func_80800218_chsabreman(Actor *actor)
                 flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 2, 2);
                 func_80801724_chsabreman(actor, 2, 1);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, text_id, 0xE, actor->position, 0xAA);
+                _subaddiedialog_entrypoint_11(actor->unk0, text_id, 0xE, actor->position, ZOOMBOX_SPRITE_AA_SABREMAN);
             }
             break;
 
@@ -350,7 +350,7 @@ void func_80800218_chsabreman(Actor *actor)
             if (_subaddietaxi_entrypoint_1(actor, 0xB)) {
                 func_808011F8_chsabreman(actor, 0x11);
 
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1275_DIALOG_SABREMAN_COMPLETE, 0xE, actor->position, 0xAA);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1275_DIALOG_SABREMAN_COMPLETE, 0xE, actor->position, ZOOMBOX_SPRITE_AA_SABREMAN);
 
                 flag_setMultipleValue(FLAG_1CA_SABREMAN_STATE, 3, 2);
             }
@@ -431,7 +431,7 @@ void func_80800218_chsabreman(Actor *actor)
             if (!gcdialog_hasCurrentTextId() && timer_reachedZero_dupe(&actor->unk58) &&
                 func_8010CAC0(actor->position, 0x190) && actor->unk58 <= 0.0f) {
                 _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 3) + 0x1293, 0,
-                                              actor->position, 0xAA);
+                                              actor->position, ZOOMBOX_SPRITE_AA_SABREMAN);
 
                 func_80102424(actor, 0x18);
 

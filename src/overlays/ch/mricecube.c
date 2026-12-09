@@ -46,7 +46,7 @@ s16 D_80800970_chmricecube[8] = {19, SFX_446_BANJO_UWAAAAOOH, 10, 409, 2, 24, 0,
 s16 D_80800980_chmricecube[8] = {19, SFX_410_BIGBUTT_SLIDE, 10, 307, 2, 24, 0, 0};
 s16 D_80800990_chmricecube[12] = {19, SFX_4DC_SIZZLING_NOISE, 10, 332, 24, 21, 0, 1024, 102, 2, 0, 0};
 f32 D_808009A8_chmricecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
-subaddiedialog_UnkStruct2 D_808009B8_chmricecube = {FLAG_1C9_DIALOG_CCL_GEORGE_ICE_CUBE, 0, 400, 169, 0, 12, 0, 0, 2};
+subaddiedialog_UnkStruct2 D_808009B8_chmricecube = {FLAG_1C9_DIALOG_CCL_GEORGE_ICE_CUBE, 0, 400, ZOOMBOX_SPRITE_A9_GEORGE, 0, 12, 0, 0, 2};
 s16 D_808009C8_chmricecube[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 512, 45, 400, 600, 11, 240, 250, 0, 0, 34, 153, 256, 768, 896, 21, 0, 179, 43,
     128, 153, 30, 100, 100, 0, 0
@@ -208,7 +208,7 @@ s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
     case EVENT_49_MAP_LOADED:
         if ((map_getCurrent() == MAP_127_HFP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49) != 0))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_13CC_DIALOG_GEORGE_ICE_CUBE_WRONG_SIDE, 4, NULL, 0xA9);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_13CC_DIALOG_GEORGE_ICE_CUBE_WRONG_SIDE, 4, NULL, ZOOMBOX_SPRITE_A9_GEORGE);
             func_80102424(arg0, 8);
             _subaddieDll_entrypoint_4(arg0, 1);
             MRICECUBE_DATA(arg0)->unk18 = 100.0f;

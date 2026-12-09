@@ -50,11 +50,11 @@ ActorData D_808011F0_chkingjinjo = {MARKER_158_GENERIC, PROP_147_JINGALING_COUCH
     func_80800F74_chkingjinjo, 0, 0, 0.0f, 0, 0, {{128, 1284}}, NULL, NULL, 0, 0,
     func_80800D80_chkingjinjo, actor_new, {{-32768, 9218}}, func_80800F60_chkingjinjo,
     NULL};
-subaddiedialog_UnkStruct0 D_80801238_chkingjinjo = {0, 350, 0, ASSET_14FE_DIALOG_KING_JINGALING_REMINDER, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 174, 0, 14, 6, 60, 4};
+subaddiedialog_UnkStruct0 D_80801238_chkingjinjo = {0, 350, 0, ASSET_14FE_DIALOG_KING_JINGALING_REMINDER, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_AE_KING_JINGALING, 0, 14, 6, 60, 4};
 s16 D_80801254_chkingjinjo[8] = {774, 19, SFX_697_ZOMBIE_JINGALING_WALK, 13, 243, 268, 17, 0};
 s16 D_80801264_chkingjinjo[8] = {19, SFX_531_ZOMBIE_JINGALING_OW, 13, 140, 166, 24, 0, 0};
 s16 D_80801274_chkingjinjo[8] = {19, SFX_617_UNKNOWN, 13, 140, 166, 24, 0, 0};
-subaddiedialog_UnkStruct0 D_80801284_chkingjinjo = {FLAG_1A5_DIALOG_JV_KING_JINGALING, 350, ASSET_1556_DIALOG_KING_JINGALING_REVIVED_FIRST_MEET_1, ASSET_1557_DIALOG_KING_JINGALING_REVIVED_REPEAT_1, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 174, 0, 14, 6, 60, 10};
+subaddiedialog_UnkStruct0 D_80801284_chkingjinjo = {FLAG_1A5_DIALOG_JV_KING_JINGALING, 350, ASSET_1556_DIALOG_KING_JINGALING_REVIVED_FIRST_MEET_1, ASSET_1557_DIALOG_KING_JINGALING_REVIVED_REPEAT_1, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_AE_KING_JINGALING, 0, 14, 6, 60, 10};
 f32 D_808012A0_chkingjinjo[4] = {4e+02f, 3e+02f, 1.3e+02f, 1.8e+02f};
 f32 D_808012B0_chkingjinjo[4] = {4.5e+02f, 1.5e+02f, 2.5e+02f, 2.5e+02f};
 s16 D_808012C0_chkingjinjo[8] = {19, SFX_5CA_UNKNOWN, 13, 243, 268, 22, 26000, 0};
@@ -136,7 +136,7 @@ void func_80800194_chkingjinjo(Actor* arg0)
                 mem->unkC = rand_fBounded(4.0f, 6.0f);
             }
             if (!gcdialog_hasCurrentTextId() && func_8010CAC0(arg0->position, 1000) && timer_reachedZero_dupe(&arg0->unk58)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, rand_iBounded(0, 6) + 0x152F, 0x44, arg0->position, 0xA5);
+                _subaddiedialog_entrypoint_11(arg0->unk0, rand_iBounded(0, 6) + 0x152F, 0x44, arg0->position, ZOOMBOX_SPRITE_A5_ZOMBIE_JINGALING);
                 arg0->unk58 = rand_fBounded(8.0f, 12.0f);
             }
             if (func_8010D248() && func_8010C500(arg0)) {
@@ -259,7 +259,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 1) {
                 func_80800C60_chkingjinjo(arg0, 3, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1535_DIALOG_KING_JINGALING_SEE_JIGGYWIGGY, 6, arg0->position, 0xAE);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1535_DIALOG_KING_JINGALING_SEE_JIGGYWIGGY, 6, arg0->position, ZOOMBOX_SPRITE_AE_KING_JINGALING);
                 return 4;
             }
             return 3;
@@ -267,7 +267,7 @@ s32 func_80800634_chkingjinjo(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_32_PLAYER_GOTO_DONE:
             switch (arg0->unk70_10) {
                 case 1:
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_14FD_DIALOG_KING_JINGALING_MEET, 0xE, arg0->position, 0xAE);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_14FD_DIALOG_KING_JINGALING_MEET, 0xE, arg0->position, ZOOMBOX_SPRITE_AE_KING_JINGALING);
                     break;
 
                 case 2:

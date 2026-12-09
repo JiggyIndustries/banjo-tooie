@@ -78,7 +78,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
         func_80105834(arg0);
         if (func_80105998(arg0, 0.15f))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17CD_DIALOG_SCRUT_RETURNING_HOME, 0xF, arg0->position, 0x39);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17CD_DIALOG_SCRUT_RETURNING_HOME, 0xF, arg0->position, ZOOMBOX_SPRITE_39_SCRUT);
         }
         if (func_80105A5C(arg0))
         {
@@ -115,7 +115,7 @@ void func_80800104_chdinofamilymissing(Actor* arg0)
         _sudeflect_entrypoint_1(arg0->position, arg0->scale * 235.0f, 0.0f, arg0->scale * 179.0f, 0x1E);
         if (_subaddiedialog_entrypoint_4(arg0->position, 600, 0))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17CE_DIALOG_SCRUT_HOME, 0xF, arg0->position, 0x39);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17CE_DIALOG_SCRUT_HOME, 0xF, arg0->position, ZOOMBOX_SPRITE_39_SCRUT);
         }
         break;
     }

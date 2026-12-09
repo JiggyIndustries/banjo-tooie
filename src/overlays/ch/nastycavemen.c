@@ -156,7 +156,7 @@ void func_80800268_chnastycavemen(Actor* arg0, s32 arg1, s32 arg2)
 
         case 4:
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801130_chnastycavemen);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EE_DIALOG_UNGA_BUNGA_RELIC_GONE, 8, arg0->position, 0x96);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EE_DIALOG_UNGA_BUNGA_RELIC_GONE, 8, arg0->position, ZOOMBOX_SPRITE_96_UNGA_BUNGA);
             break;
 
         case 3:
@@ -172,7 +172,7 @@ void func_80800268_chnastycavemen(Actor* arg0, s32 arg1, s32 arg2)
             {
                 textId = ASSET_17DA_DIALOG_UNGA_BUNGA_THROW_OUT;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0x6C, arg0->position, 0x96);
+            _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0x6C, arg0->position, ZOOMBOX_SPRITE_96_UNGA_BUNGA);
             break;
 
         case 5:
@@ -407,7 +407,7 @@ void func_80800BE0_chnastycavemen(Actor* arg0)
                 {
                     textId = ASSET_17F1_DIALOG_UNGA_BUNGA_LET_IN;
                 }
-                _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0xA, arg0->position, 0x96);
+                _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0xA, arg0->position, ZOOMBOX_SPRITE_96_UNGA_BUNGA);
                 func_80102424(arg0, 2);
             }
             break;
@@ -446,7 +446,7 @@ void func_80800BE0_chnastycavemen(Actor* arg0)
                 }
                 if (msgId)
                 {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, msgId, 0xA, arg0->position, 0x96);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, msgId, 0xA, arg0->position, ZOOMBOX_SPRITE_96_UNGA_BUNGA);
                     func_80102424(arg0, 2);
                 }
             }

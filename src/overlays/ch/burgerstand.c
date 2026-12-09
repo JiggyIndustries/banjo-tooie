@@ -58,7 +58,7 @@ f32 D_80800DB8_chburgerstand[5] = {0.52f, 0.55f, 0.72f, 0.75f, -1.0f};
 f32 D_80800DCC_chburgerstand[4] = {0.2f, 0.242f, 0.3f, -1.0f};
 f32 D_80800DDC_chburgerstand[4] = {0.12f, 0.62f, 0.65f, -1.0f};
 s16 D_80800DEC_chburgerstand[20] = {784, 29, ASSET_9DD_SPRITE_SMOKE_1, 22, 520, 31, 20672, 20480, 34, 51, 76, 204, 256, 21, 0, 153, 43, 256, 307, 0};
-subaddiedialog_UnkStruct2 D_80800E14_chburgerstand = {FLAG_09D_DIALOG_WW_BIG_AL, 0, 400, 80, 0, 6, 7, 50, 2};
+subaddiedialog_UnkStruct2 D_80800E14_chburgerstand = {FLAG_09D_DIALOG_WW_BIG_AL, 0, 400, ZOOMBOX_SPRITE_50_BIG_AL, 0, 6, 7, 50, 2};
 
 ActorData* chburgerstand_entrypoint_0(void)
 {
@@ -122,7 +122,7 @@ void func_808000C4_chburgerstand(Actor* arg0)
                 func_80102424(arg0, 1);
                 actorMarker_mark_delete(arg0->unk3C);
                 arg0->unk3C = NULL;
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10FE_DIALOG_BIG_AL_OUT_OF_BURGERS, 6, arg0->position, 0x51);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10FE_DIALOG_BIG_AL_OUT_OF_BURGERS, 6, arg0->position, ZOOMBOX_SPRITE_51_SALTY_JOE);
             }
             break;
 
@@ -172,7 +172,7 @@ s32 func_808002A4_chburgerstand(Actor* arg0, s32 msg, s32 arg2)
                 actorList_getFromMarker(arg0->unk3C)->unk64_16 = arg0->unk64_16;
             }
             _capod_entrypoint_13(arg0->unk0, NULL, 0x11, 0x30);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10DF_DIALOG_BIG_AL_STAND_OPENED, 4, arg0->position, 0x50);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10DF_DIALOG_BIG_AL_STAND_OPENED, 4, arg0->position, ZOOMBOX_SPRITE_50_BIG_AL);
             break;
 
         case EVENT_29_MODEL_LOADED:

@@ -2037,7 +2037,7 @@ void func_80803224_chdiggerboss(Actor* arg0)
 	_gcnewoption_entrypoint_9(optionState, 3U);
 	_gcnewoption_entrypoint_10(optionState, 2U);
 	_gcnewoption_entrypoint_14(optionState, 0U, 0U, 0U, 4.0f);
-	_gcnewoption_entrypoint_32(optionState, 0x22U);
+	_gcnewoption_entrypoint_32(optionState, ZOOMBOX_SPRITE_22_GRUNTY);
 	_gcnewoption_entrypoint_30(optionState, D_80809F34_chdiggerboss);
 	_gcnewoption_entrypoint_28(optionState);
 	_gcnewoption_entrypoint_29(optionState, 1);
@@ -2161,7 +2161,7 @@ void func_80803610_chdiggerboss(Actor* arg0)
 //Grunty
 void func_80803660_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2)
 {
-	_subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x22U);
+	_subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, ZOOMBOX_SPRITE_22_GRUNTY);
 }
 
 //Grunty

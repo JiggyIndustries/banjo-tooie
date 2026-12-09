@@ -58,7 +58,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
     switch (arg0->unk70_10) {
         case 1:
             if (timer_reachedZero(&arg0->unk58)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_126E_DIALOG_GOBI_HFP_ARRIVED, 4, NULL, 0x38);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_126E_DIALOG_GOBI_HFP_ARRIVED, 4, NULL, ZOOMBOX_SPRITE_38_GOBI);
             }
             if (arg0->unk58 == 0.0f) {
                 func_80105834(arg0);
@@ -85,7 +85,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
             if (_marker_getCharacterOnTop(arg0->unk0) != -1 && arg0->unk64_19) {
                 if (!arg0->unk74_30) {
                     arg0->unk74_30 = TRUE;
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C3_DIALOG_GOBI_HFP_STOOD_ON, 4, arg0->position, 0x38);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C3_DIALOG_GOBI_HFP_STOOD_ON, 4, arg0->position, ZOOMBOX_SPRITE_38_GOBI);
                 }
                 func_80102424(arg0, 6);
                 arg0->unk58 = 0.6f;
@@ -138,7 +138,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
                         if (gcdialog_getCurrentTextId() == ASSET_12C3_DIALOG_GOBI_HFP_STOOD_ON) {
                             func_800C067C(ASSET_12C3_DIALOG_GOBI_HFP_STOOD_ON);
                         }
-                        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C4_DIALOG_GOBI_HFP_WATER_TAKEN, 4, arg0->position, 0x38);
+                        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C4_DIALOG_GOBI_HFP_WATER_TAKEN, 4, arg0->position, ZOOMBOX_SPRITE_38_GOBI);
                         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800818_chgobihailfire);
                         func_80102424(arg0, 7);
                         actor_queueSpawnCall(arg0, 0);
@@ -154,7 +154,7 @@ s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0x11) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C6_DIALOG_OLD_KING_COAL_HFP_BOILER_COOLED, 0x44, arg0->position, 0x42);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12C6_DIALOG_OLD_KING_COAL_HFP_BOILER_COOLED, 0x44, arg0->position, ZOOMBOX_SPRITE_42_OLD_KING_COAL);
                 func_80090658(0);
                 actor_enableCollision(arg0);
             }

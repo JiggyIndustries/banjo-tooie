@@ -123,7 +123,7 @@ void func_808002B4_chdingpot(Actor* arg0, f32* arg1)
 }
 
 s16 D_808005B8_chdingpot[8] = {774, 13, 256, 281, 22, 11000, 3, 0};
-subaddiedialog_UnkStruct2 D_808005C8_chdingpot = {FLAG_1AC_DIALOG_CK_DINGPOT, 0, 350, 164, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_808005C8_chdingpot = {FLAG_1AC_DIALOG_CK_DINGPOT, 0, 350, ZOOMBOX_SPRITE_A4_DINGPOT, 0, 12, 6, 60, 2};
 s16 D_808005D8_chdingpot[12] = {19, SFX_41F_ORANGE_SPLAT, 13, 192, 217, 0, 0, 0, 0, 0, 0, 0};
 
 s32 func_80800350_chdingpot(Actor* arg0)

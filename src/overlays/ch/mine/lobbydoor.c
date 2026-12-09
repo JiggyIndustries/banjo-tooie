@@ -35,7 +35,7 @@ void func_808000A8_chminelobbydoor(Actor* arg0)
 void func_808000D0_chminelobbydoor(Actor *door)
 {
     static subaddiedialog_UnkStruct0 D_80800238_chminelobbydoor = {0, 0x190, 0xFAA, 0xFAA, 0x101, 0x120A, 0,
-                                                                   0x3F, 0, 0xA, 0x40, 0, 0};
+                                                                   ZOOMBOX_SPRITE_3F_BULLION_BILL, 0, 0xA, 0x40, 0, 0};
     s32 moves;
 
     moves = ability_getValue(ABILITY_15_BREEGULL_BLASTER) ? 1 : 0;

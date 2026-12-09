@@ -54,7 +54,7 @@ void func_80800130_chbkcart(Actor* arg0)
     switch (arg0->unk70_10) {
         case 1:
             if (func_8010CA74(arg0->position, 600) && !arg0->unk74_30) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_154B_DIALOG_JAMJARS_GAME_PAK_MEET, 0xF, arg0->position, 0x6F);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_154B_DIALOG_JAMJARS_GAME_PAK_MEET, 0xF, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                 arg0->unk74_30 = TRUE;
             }
             func_8010CEAC(arg0);

@@ -659,7 +659,7 @@ void func_808013E8_chlakemonster(Actor *actor)
 void func_80801448_chlakemonster(Actor *actor, s32 text_id, s32 flags)
 {
     flags |= 7;
-    _subaddiedialog_entrypoint_11(actor->unk0, text_id, flags, actor->position, 0xb3);
+    _subaddiedialog_entrypoint_11(actor->unk0, text_id, flags, actor->position, ZOOMBOX_SPRITE_B3_CHOMPASAURUS);
     actor->unk74_30 = 1;
 }
 

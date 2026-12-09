@@ -35,7 +35,7 @@ ActorAnimation D_80800CC0_chgoldfish[12] = {
     {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
     {2.0f, ASSET_1B7_ANIM_ROYSTEN_SWIM, 73},
 };
-subaddiedialog_UnkStruct0 D_80800D20_chgoldfish = {FLAG_33F_DIALOG_SM_ROYSTEN, 400, ASSET_15BE_DIALOG_ROYSTEN_FIRST_MEET, ASSET_15C1_DIALOG_ROYSTEN_REPEAT, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 103, 0, 14, 2, 60, 0};
+subaddiedialog_UnkStruct0 D_80800D20_chgoldfish = {FLAG_33F_DIALOG_SM_ROYSTEN, 400, ASSET_15BE_DIALOG_ROYSTEN_FIRST_MEET, ASSET_15C1_DIALOG_ROYSTEN_REPEAT, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_67_ROYSTEN, 0, 14, 2, 60, 0};
 f32 D_80800D3C_chgoldfish[4] = {5e+01f, 5e+01f, 5e+01f, 0.0f};
 s16 D_80800D4C_chgoldfish[36] = {
     29, ASSET_9DE_SPRITE_WHITE_SPARKLE, 21, 25, 28, 10, -12, 0, -12, 12, 2, 12, 27, -400, -800, 34, 51, 64, 12, 12, 44, -20,
@@ -93,7 +93,7 @@ void chgoldfish_update(Actor *actor)
         case 2:
             if (!flag_getValue(FLAG_1DA_DIALOG_SM_ROYSTEN_BOULDER_BROKEN)) {
                 flag_setValueTrue(FLAG_1DA_DIALOG_SM_ROYSTEN_BOULDER_BROKEN);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15BF_DIALOG_ROYSTEN_BOULDER_BROKEN, 0xE, actor->position, 0x67);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15BF_DIALOG_ROYSTEN_BOULDER_BROKEN, 0xE, actor->position, ZOOMBOX_SPRITE_67_ROYSTEN);
             }
 
             return;
@@ -139,7 +139,7 @@ void chgoldfish_update(Actor *actor)
             if (timer_reachedZero_dupe(&actor->unk58)) {
                 actor->unk58 = 40.0f;
                 _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_15C2_DIALOG_ROYSTEN_CARRIED_1, ASSET_15C4_DIALOG_ROYSTEN_CARRIED_3 + 1), 0xE,
-                                              actor->position, 0x67);
+                                              actor->position, ZOOMBOX_SPRITE_67_ROYSTEN);
             }
 
             if (func_800F71D4(character_getActiveIndex())) {
@@ -293,7 +293,7 @@ void func_808005F0_chgoldfish(Actor *actor, s32 state)
             func_80102424(actor, 8);
             return;
         case 9:
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15C0_DIALOG_ROYSTEN_COMPLETE, 0x4E, actor->position, 0x67);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15C0_DIALOG_ROYSTEN_COMPLETE, 0x4E, actor->position, ZOOMBOX_SPRITE_67_ROYSTEN);
             func_80102424(actor, 9);
             return;
         case 10:

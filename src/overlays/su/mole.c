@@ -845,7 +845,7 @@ s32 sumole_entrypoint_17(Actor* arg0, s16 message, s32 arg2, s32 arg3)
         }
         else
         {
-            gcdialog_showDialog(message, 7, arg0->position, NULL, 0, 0, flag_getValue(FLAG_578_BOTTLES_ENERGY_RESTORED) != 0 ? 0xF : 0x84);
+            gcdialog_showDialog(message, 7, arg0->position, NULL, 0, 0, flag_getValue(FLAG_578_BOTTLES_ENERGY_RESTORED) != 0 ? ZOOMBOX_SPRITE_0F_BOTTLES : ZOOMBOX_SPRITE_84_ANGEL_BOTTLES_OTHER_SIDE);
         }
         arg0->unk58 = 1.0f;
     default:

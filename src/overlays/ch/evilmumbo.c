@@ -303,11 +303,11 @@ void func_80800354_chevilmumbo(Actor* arg0, s16 arg1, s32 arg2)
 
     if (arg0->unk64_20)
     {
-        var_v0 = 0x77;
+        var_v0 = ZOOMBOX_SPRITE_77_MINGY_JONGO;
     }
     else
     {
-        var_v0 = 0x10;
+        var_v0 = ZOOMBOX_SPRITE_10_MUMBO;
     }
     if (arg2 != 0)
     {

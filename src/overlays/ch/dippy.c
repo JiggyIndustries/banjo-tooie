@@ -140,7 +140,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_80800800_chdippy(arg0);
         if (func_80101DDC(arg0) != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17E9_DIALOG_DIPPY_FIRST_MEET, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17E9_DIALOG_DIPPY_FIRST_MEET, 6, arg0->position, ZOOMBOX_SPRITE_AC_DIPPY);
             func_80800654_chdippy(arg0, 5);
             return;
         }
@@ -155,7 +155,7 @@ void func_808000D8_chdippy(Actor* arg0)
                 func_80800654_chdippy(arg0, 0xA);
                 return;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EA_DIALOG_DIPPY_REMINDER, 7, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EA_DIALOG_DIPPY_REMINDER, 7, arg0->position, ZOOMBOX_SPRITE_AC_DIPPY);
             func_80800654_chdippy(arg0, 5);
             return;
         }
@@ -172,7 +172,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_80800990_chdippy(arg0);
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EB_DIALOG_DIPPY_POOL_FILLED, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EB_DIALOG_DIPPY_POOL_FILLED, 6, arg0->position, ZOOMBOX_SPRITE_AC_DIPPY);
             func_80800654_chdippy(arg0, 8);
             return;
         }
@@ -189,7 +189,7 @@ void func_808000D8_chdippy(Actor* arg0)
         func_808009D8_chdippy(arg0);
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EC_DIALOG_DIPPY_COMPLETE, 6, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17EC_DIALOG_DIPPY_COMPLETE, 6, arg0->position, ZOOMBOX_SPRITE_AC_DIPPY);
             func_80800654_chdippy(arg0, 8);
             return;
         }
@@ -197,7 +197,7 @@ void func_808000D8_chdippy(Actor* arg0)
     case 11:
         if (func_80101DDC(arg0) != 0) 
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17ED_DIALOG_DIPPY_DONE, 7, arg0->position, 0xAC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17ED_DIALOG_DIPPY_DONE, 7, arg0->position, ZOOMBOX_SPRITE_AC_DIPPY);
             func_80800654_chdippy(arg0, 0xC);
             return;
         }

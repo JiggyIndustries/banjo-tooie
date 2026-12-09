@@ -1023,7 +1023,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
             arg0->unk64_20 = 0;
             arg0->unk58 = 1.0f;
             _chmrtannoy_entrypoint_0();
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_133B_DIALOG_MR_TANNOY_TINTOPS_FIGHT_START, 7U, arg0->position, 0xA3U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_133B_DIALOG_MR_TANNOY_TINTOPS_FIGHT_START, 7U, arg0->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
         }
         break;
     case 6:
@@ -1207,7 +1207,7 @@ s32 func_80802470_chfactoryrobot(Actor* arg0, s32 arg1)
             temp_v0->unk64_20 = 0;
             temp_v0->unk58 = 1.0f;
             func_800FC660(0x10U);
-            _subaddiedialog_entrypoint_11(temp_v0->unk0, ASSET_137B_DIALOG_MR_TANNOY_TINTOPS_DEFEATED, 0x44U, temp_v0->position, 0xA3U);
+            _subaddiedialog_entrypoint_11(temp_v0->unk0, ASSET_137B_DIALOG_MR_TANNOY_TINTOPS_DEFEATED, 0x44U, temp_v0->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
         }
     }
 

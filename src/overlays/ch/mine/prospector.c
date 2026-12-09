@@ -112,7 +112,7 @@ ActorData D_808010BC_chmineprospector = {MARKER_1A7_GGM_DILBERTA, PROP_152_GGM_D
     NULL, 0, 0, func_80800BF4_chmineprospector, actor_new, {{-32256, 1426}},
     func_80800CD4_chmineprospector, NULL};
 s16 D_80801104_chmineprospector[4] = {19, SFX_451_WALKING_NOISE_8, 24, 0};
-subaddiedialog_UnkStruct2 D_8080110C_chmineprospector = {FLAG_082_DIALOG_GGM_BULLION_BILL, 0, 300, 63, 0, 12, 6, 50, 2};
+subaddiedialog_UnkStruct2 D_8080110C_chmineprospector = {FLAG_082_DIALOG_GGM_BULLION_BILL, 0, 300, ZOOMBOX_SPRITE_3F_BULLION_BILL, 0, 12, 6, 50, 2};
 s16 D_8080111C_chmineprospector[6] = {19, SFX_4E3_UNKNOWN, 13, 192, 204, 0};
 s16 D_80801128_chmineprospector[6] = {19, SFX_419_BANJO_LANDING_09, 22, 9000, 0, 0};
 s16 D_80801134_chmineprospector[8] = {19, SFX_4E5_UNKNOWN, 22, 28000, 13, 192, 217, 0};
@@ -178,7 +178,7 @@ void func_80800024_chmineprospector(Actor *param_0)
             if (func_80101DDC(param_0)) {
                 func_808009B0_chmineprospector(param_0, 3, 1);
                 _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_F90_DIALOG_BULLION_BILL_COMPLETE, 0xE,
-                                              MINEPROSPECTOR_DATA(param_0)->unk10, 0x3F);
+                                              MINEPROSPECTOR_DATA(param_0)->unk10, ZOOMBOX_SPRITE_3F_BULLION_BILL);
                 func_80102424(param_0, 7);
             }
             _subaddieaudioquick_entrypoint_3(param_0, param_0->position,
@@ -458,7 +458,7 @@ void func_80800AF0_chmineprospector(Actor *param_0)
         case 1:
             func_80105834(param_0);
             if (func_80105998(param_0, 0.2f)) {
-                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_F91_DIALOG_DILBERTA_GGM_RETURNED, 6, param_0->position, 0x32);
+                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_F91_DIALOG_DILBERTA_GGM_RETURNED, 6, param_0->position, ZOOMBOX_SPRITE_32_DILBERTA);
             }
             if (func_80105998(param_0, 0.6f)) {
                 event_sendToActorsOfType(PROP_143_BULLION_BILL, EVENT_31_RETURNED, 0);

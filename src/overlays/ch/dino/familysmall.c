@@ -91,7 +91,7 @@ void func_80800090_chdinofamilysmall(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (_subaddiedialog_entrypoint_4(actor->position, 0x258, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CB_DIALOG_SCRIT_SMALL, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CB_DIALOG_SCRIT_SMALL, 0xF, actor->position, ZOOMBOX_SPRITE_39_SCRUT);
             }
             _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,
                                     actor->scale * 179.0f, 0x1E);
@@ -206,7 +206,7 @@ void func_80800090_chdinofamilysmall(Actor *actor)
             break;
         case 9:
             if (_subaddiedialog_entrypoint_4(actor->position, 0x258, 0)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CC_DIALOG_SCRIT_ENLARGED, 0xF, actor->position, 0x39);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17CC_DIALOG_SCRIT_ENLARGED, 0xF, actor->position, ZOOMBOX_SPRITE_39_SCRUT);
             }
             _sudeflect_entrypoint_1(actor->position, actor->scale * 235.0f, 0.0f,
                                     actor->scale * 179.0f, 0x1E);

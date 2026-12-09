@@ -87,7 +87,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
                 _capod_entrypoint_13(this->unk0, NULL, 8, 0x10);
                 event_sendToActorsOfType(PROP_3A7_GI_LIGHT, EVENT_0A_TRIGGER, 1);
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1334_DIALOG_MR_TANNOY_TRASH_COMPACTOR_INTRUDER, 0x44, this->position, 0xA3);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1334_DIALOG_MR_TANNOY_TRASH_COMPACTOR_INTRUDER, 0x44, this->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
                 flag_setValueTrue(FLAG_1A0_DIALOG_GI_TRASH_COMPACTOR_INTRUDER);
                 func_80101FDC(this, 2);
                 this->unk58 = 8.0f;

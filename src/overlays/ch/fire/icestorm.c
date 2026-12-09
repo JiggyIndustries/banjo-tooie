@@ -355,9 +355,9 @@ int func_80800980_chfireicestorm(Actor *actor, s32 dialog_id, s32 arg)
     s32 speaker;
 
     if (actor->unk64_20) {
-        speaker = 0x75;
+        speaker = ZOOMBOX_SPRITE_75_CHILLY_WILLY;
     } else {
-        speaker = 0x76;
+        speaker = ZOOMBOX_SPRITE_76_CHILLI_BILLI;
     }
     return _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, arg, 0, speaker);
 }

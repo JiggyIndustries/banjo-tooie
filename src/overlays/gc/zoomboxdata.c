@@ -322,7 +322,7 @@ u16 gczoomboxdata_entrypoint_5(s32 portrait_id)
 {
     u16 asset_id;
 
-    if (portrait_id == 0x44) {
+    if (portrait_id == ZOOMBOX_SPRITE_44_NONE) {
         return 0;
     }
     asset_id = D_80800AA8_gczoomboxdata[portrait_id].unk0;

@@ -105,7 +105,7 @@ ActorData D_80802B40_chdinoboss = {MARKER_2FA_TERRY, PROP_36F_TERRY, ASSET_6DA_M
 ActorData D_80802B88_chdinoboss = {MARKER_09F_TDL_TERRY_FLIGHT_PAD_SPAWNER, PROP_3D8_TDL_TERRY_FLIGHT_PAD_SPAWNER, 0, 1, NULL, func_80802684_chdinoboss, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_808025E8_chdinoboss, actor_new,
     {{-32768, 1538}}, func_808026D0_chdinoboss, NULL};
-subaddiedialog_UnkStruct0 D_80802BD0_chdinoboss = {0, 0x9C4, 0, ASSET_17B7_DIALOG_TERRY_EGGS_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, 87, 0, 14, 34, 40, 21};
+subaddiedialog_UnkStruct0 D_80802BD0_chdinoboss = {0, 0x9C4, 0, ASSET_17B7_DIALOG_TERRY_EGGS_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, ZOOMBOX_SPRITE_57_TERRY, 0, 14, 34, 40, 21};
 s16 D_80802BEC_chdinoboss[4] = {19, SFX_4AA_UNKNOWN, 2, 0};
 s16 D_80802BF4_chdinoboss[8] = {19, SFX_535_TERRY_IDLE_2, 2, 13, 243, 268, 0, 0};
 s16 D_80802C04_chdinoboss[8] = {19, SFX_534_TERRY_IDLE_1, 2, 24, 13, 243, 268, 0};
@@ -157,7 +157,7 @@ void func_80800018_chdinoboss(Actor *actor)
         if (flag_getValue(FLAG_172_HAS_ENTERED_TERRY_FIGHT)) {
             func_8080248C_chdinoboss(actor, 0xD, 0x30);
             func_80800F70_chdinoboss(actor, 3);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1801_DIALOG_TERRY_FIGHT_RETURN, 6, pos, 0x57);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1801_DIALOG_TERRY_FIGHT_RETURN, 6, pos, ZOOMBOX_SPRITE_57_TERRY);
         } else {
             func_8080248C_chdinoboss(actor, 0x28, 0x30);
             func_80800F70_chdinoboss(actor, 2);
@@ -228,7 +228,7 @@ void func_80800220_chdinoboss(Actor *actor)
                         func_8080248C_chdinoboss(actor, 0xD, 0x30);
 
                         _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1801_DIALOG_TERRY_FIGHT_RETURN, 6,
-                                                      actor->position, 0x57);
+                                                      actor->position, ZOOMBOX_SPRITE_57_TERRY);
 
                         func_80800F70_chdinoboss(actor, 3);
                     } else {
@@ -482,7 +482,7 @@ void func_80800220_chdinoboss(Actor *actor)
                 func_8080248C_chdinoboss(actor, 0x13, 0x20);
 
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17B6_DIALOG_TERRY_FIGHT_COMPLETE, 0xE,
-                                              actor->position, 0x57);
+                                              actor->position, ZOOMBOX_SPRITE_57_TERRY);
 
                 ml_vec3f_clear(cam_pos);
 
@@ -578,7 +578,7 @@ s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg)
                 case 40:
                     func_8080248C_chdinoboss(actor, 1, 0x30);
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17B3_DIALOG_TERRY_FIGHT_INTRO, 6, actor->position,
-                                                  0x57);
+                                                  ZOOMBOX_SPRITE_57_TERRY);
                     func_80800F70_chdinoboss(actor, 3);
                     return 4;
             }
@@ -588,7 +588,7 @@ s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg)
             return 1;
         case EVENT_31_RETURNED:
             func_8080248C_chdinoboss(actor, 0x1B, 0x30);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17DF_DIALOG_TERRY_EGGS_COMPLETE, 6, actor->position, 0x57);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17DF_DIALOG_TERRY_EGGS_COMPLETE, 6, actor->position, ZOOMBOX_SPRITE_57_TERRY);
             return 1;
         case EVENT_3D_SPAWN_QUEUE_CALL:
             func_80801900_chdinoboss(actor);
@@ -596,7 +596,7 @@ s32 func_80800C50_chdinoboss(Actor *actor, s32 msg, s32 arg)
         case EVENT_96_PLAYER_RESPAWN:
             if (!game_isReplayMinigame())
                 return 0;
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4E, actor->position, 0x57);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x4E, actor->position, ZOOMBOX_SPRITE_57_TERRY);
             return 1;
         default:
             return 0;
@@ -698,7 +698,7 @@ void func_80800F70_chdinoboss(Actor *actor, s32 state)
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
             if (rec->unk12A == 0) {
                 rec->unk12A = 1;
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17FC_DIALOG_TERRY_FIGHT_VANTAGE_POINT, 0x44, actor->position, 0x57);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17FC_DIALOG_TERRY_FIGHT_VANTAGE_POINT, 0x44, actor->position, ZOOMBOX_SPRITE_57_TERRY);
             }
             func_80109FE8(actor, 1);
             rec->unk11C = actor->unk5C[2];
@@ -721,7 +721,7 @@ void func_80800F70_chdinoboss(Actor *actor, s32 state)
                 if (gcdialog_getCurrentTextId() == ASSET_17FC_DIALOG_TERRY_FIGHT_VANTAGE_POINT) {
                     func_800C067C(ASSET_17FC_DIALOG_TERRY_FIGHT_VANTAGE_POINT);
                 }
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17B4_DIALOG_TERRY_FIGHT_MUCOIDS, 0x44, actor->position, 0x57);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17B4_DIALOG_TERRY_FIGHT_MUCOIDS, 0x44, actor->position, ZOOMBOX_SPRITE_57_TERRY);
             }
             rec->unk120 = rec->unk120 - 1;
             cam_mode = 1;
@@ -742,7 +742,7 @@ void func_80800F70_chdinoboss(Actor *actor, s32 state)
         case 15:
             if (!rec->unk128_27) {
                 rec->unk128_27 = 1;
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1802_DIALOG_TERRY_FIGHT_SNOTTY_BUDDIES_GONE, 0x44, actor->position, 0x57);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1802_DIALOG_TERRY_FIGHT_SNOTTY_BUDDIES_GONE, 0x44, actor->position, ZOOMBOX_SPRITE_57_TERRY);
             }
             actor->unk64_16 = 1;
             actor->unk58 = 4.0f;
@@ -758,7 +758,7 @@ void func_80800F70_chdinoboss(Actor *actor, s32 state)
             func_80801660_chdinoboss(actor, 0.0f, 0.0f);
             func_80109EEC(actor, 1);
             func_80109FE8(actor, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17B5_DIALOG_TERRY_DEFEATED, 0x44, actor->position, 0x57);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17B5_DIALOG_TERRY_DEFEATED, 0x44, actor->position, ZOOMBOX_SPRITE_57_TERRY);
             flag_setValueTrue(FLAG_0E5_TDL_TERRY_DEFEATED);
             flag_setValueFalse(TDL_TERRYS_NEST_SPECIFIC_FLAG_1_FIGHT_ACTIVE);
             func_800FDC28(0);
@@ -1317,7 +1317,7 @@ s32 func_808026D0_chdinoboss(Actor *actor, s32 msg, s32 msg_data)
                 case 0x112:
                     actor->unk58 = 0.8f;
                     actor->actorData[4] = 0x1D;
-                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17FB_DIALOG_TERRY_EGG_HUNT_HELP, 0x44, 0, 0x57);
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17FB_DIALOG_TERRY_EGG_HUNT_HELP, 0x44, 0, ZOOMBOX_SPRITE_57_TERRY);
                     _capod_entrypoint_13(actor->unk0, 0, 0x1D, 0x2820);
                     break;
                 case 0x115:

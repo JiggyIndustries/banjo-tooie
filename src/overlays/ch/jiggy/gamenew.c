@@ -386,7 +386,7 @@ void __chJiggyGameNew_onSolved(Unk80132ED0 *param_0)
         dialog_id = ASSET_14FA_DIALOG_JIGGYWIGGY_CHALLENGE_COMPLETE;
     }
     func_800C082C(0);
-    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x4C6, 0, 0x97);
+    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x4C6, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
     func_800C082C(1);
     JIGGYGAMENEW_DATA(actor)->unk10 = 6;
 }
@@ -406,7 +406,7 @@ void __chJiggyGameNew_onTimeUp(Unk80132ED0 *param_0, s32 param_1, s32 dialog_id)
     if (_sujiggy_entrypoint_21())
         dialog_id = 0x155E;
     func_800C082C(0);
-    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x4C6, 0, 0x97);
+    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x4C6, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
     func_800C082C(1);
     func_80800B88_chjiggygamenew(actor);
 }
@@ -1037,12 +1037,12 @@ void chJiggyGameNew_boardUpdate(Actor *param_0)
                 if (_sujiggy_entrypoint_21()) {
                     if (!flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE)) {
                         func_800C082C(0);
-                        _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_155F_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_INSTRUCTIONS, 0x4C7, 0, 0x97);
+                        _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_155F_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_INSTRUCTIONS, 0x4C7, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
                         func_800C082C(1);
                         JIGGYGAMENEW_DATA(param_0)->unk10 = 3;
                     } else if (_sujiggy_entrypoint_24()) {
                         func_800C082C(0);
-                        _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_1560_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_TIME_TO_BEAT, 0x4C7, 0, 0x97);
+                        _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_1560_DIALOG_JIGGYWIGGY_SUPER_SPECIAL_CHALLENGE_TIME_TO_BEAT, 0x4C7, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
                         func_800C082C(1);
                         JIGGYGAMENEW_DATA(param_0)->unk10 = 3;
                     } else {
@@ -1050,12 +1050,12 @@ void chJiggyGameNew_boardUpdate(Actor *param_0)
                     }
                 } else if (!flag_getValue(FLAG5_D49_TEMPCOPY_ATTEMPTED_JIGGYWIGGY_PUZZLE)) {
                     func_800C082C(0);
-                    _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_14F9_DIALOG_JIGGYWIGGY_CHALLENGE_INSTRUCTIONS, 0x4C7, 0, 0x97);
+                    _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_14F9_DIALOG_JIGGYWIGGY_CHALLENGE_INSTRUCTIONS, 0x4C7, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
                     func_800C082C(1);
                     JIGGYGAMENEW_DATA(param_0)->unk10 = 3;
                 } else if (_sujiggy_entrypoint_18()) {
                     func_800C082C(0);
-                    _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_1554_DIALOG_JIGGYWIGGY_OFFER_REMOVE_TIMER, 0x4C7, 0, 0x97);
+                    _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_1554_DIALOG_JIGGYWIGGY_OFFER_REMOVE_TIMER, 0x4C7, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
                     func_800C082C(1);
                     JIGGYGAMENEW_DATA(param_0)->unk10 = 3;
                 } else {
@@ -1065,7 +1065,7 @@ void chJiggyGameNew_boardUpdate(Actor *param_0)
             break;
         case 4:
             func_800C082C(0);
-            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_1555_DIALOG_JIGGYWIGGY_TIMER_REMOVED, 0x4C6, 0, 0x97);
+            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_1555_DIALOG_JIGGYWIGGY_TIMER_REMOVED, 0x4C6, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
             func_800C082C(1);
             JIGGYGAMENEW_DATA(param_0)->unk10 = 3;
             break;
@@ -1234,7 +1234,7 @@ s32 chJiggyGameNew_boardHandleEvent(Actor *actor, s32 event, s32 data)
                 case 0x1554:
                     if (dialog->local_1[1] == 1) {
                         if (!flag_getValue(FLAG5_D74_TEMPCOPY_DIALOG_JIGGYWIGGY_TIMER_REMOVED)) {
-                            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1555_DIALOG_JIGGYWIGGY_TIMER_REMOVED, 0x4C7, 0, 0x97);
+                            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1555_DIALOG_JIGGYWIGGY_TIMER_REMOVED, 0x4C7, 0, ZOOMBOX_SPRITE_97_JIGGYWIGGY);
                             flag_setValueTrue(FLAG5_D74_TEMPCOPY_DIALOG_JIGGYWIGGY_TIMER_REMOVED);
                         } else {
                             __chJiggyGameNew_startPlay(actor, 1);

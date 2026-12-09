@@ -150,7 +150,7 @@ void func_80800404_chsunlightspell(Actor* this, s32 state)
             flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);
             flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
             flag_setValueTrue(FLAG_0E9_MUMBO_MAGIC_SUNLIGHT_OXYGENATED_WATER);
-            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1035_DIALOG_MUMBO_JRL_SUNLIGHT_OXYGENATED_WATER, 7, this->position, 0x10);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1035_DIALOG_MUMBO_JRL_SUNLIGHT_OXYGENATED_WATER, 7, this->position, ZOOMBOX_SPRITE_10_MUMBO);
             this->unk64_16 = FALSE;
             _subaddieaudioloop_entrypoint_2(this);
             actor_mark_delete(this);

@@ -539,15 +539,15 @@ GameSelectHook D_808083A0_chgameselect[5] = {
 s16 D_808083C8_chgameselect[4] = {0, 255, 255, 0};
 s16 D_808083D0_chgameselect[4] = {255, 255, 255, 0};
 s16 D_808083D8_chgameselect[4] = {255, 255, 0, 0};
-s16 D_808083E0_chgameselect[4] = {0xAF, 0x47, 0xA3, 0x0};
-s16 D_808083E8_chgameselect[3][3] = {ASSET_18E5_DIALOG_REPLAY_MINIGAME_NAMES, 0x0, 0x41, ASSET_18E6_DIALOG_REPLAY_BOSS_NAMES, 0x1, 0x42, ASSET_18E8_DIALOG_REPLAY_CINEMA_NAMES, 0x2, 0x22};
-u8 D_808083FC_chgameselect[4] = {0x10, 0x6F, 0x22, 0x0};
+s16 D_808083E0_chgameselect[4] = {ZOOMBOX_SPRITE_AF_MRS_BOTTLES, ZOOMBOX_SPRITE_47_BOGGY, ZOOMBOX_SPRITE_A3_MR_TANNOY, 0x0};
+s16 D_808083E8_chgameselect[3][3] = {ASSET_18E5_DIALOG_REPLAY_MINIGAME_NAMES, 0x0, ZOOMBOX_SPRITE_41_SAUCER, ASSET_18E6_DIALOG_REPLAY_BOSS_NAMES, 0x1, ZOOMBOX_SPRITE_42_OLD_KING_COAL, ASSET_18E8_DIALOG_REPLAY_CINEMA_NAMES, 0x2, ZOOMBOX_SPRITE_22_GRUNTY};
+u8 D_808083FC_chgameselect[4] = {ZOOMBOX_SPRITE_10_MUMBO, ZOOMBOX_SPRITE_6F_JAMJARS, ZOOMBOX_SPRITE_22_GRUNTY, 0x0};
 u8 D_80808400_chgameselect[4] = {12, 13, 16, 0};
 u8 D_80808404_chgameselect[4] = {0xC, 0x9F, 0x6F, 0x5};
 u8 D_80808408_chgameselect[4] = {54, 107, 70, 172};
-u8 D_8080840C_chgameselect[8] = {0xD, 0x7E, 0x40, 0xA2, 0xCB, 0x0, 0x0, 0x0};
+u8 D_8080840C_chgameselect[8] = {ZOOMBOX_SPRITE_0D_KAZOOIE, ZOOMBOX_SPRITE_7E_BLOBBELDA, ZOOMBOX_SPRITE_40_WUMBA, ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE, ZOOMBOX_SPRITE_CB_HEGGY, 0x0, 0x0, 0x0};
 u8 D_80808414_chgameselect[8] = {5, 6, 7, 8, 9, 0, 0, 0};
-u8 D_8080841C_chgameselect[8] = {0xC, 0x10, 0x13, 0x6F, 0x22, 0x0, 0x0, 0x0};
+u8 D_8080841C_chgameselect[8] = {ZOOMBOX_SPRITE_0C_BANJO, ZOOMBOX_SPRITE_10_MUMBO, ZOOMBOX_SPRITE_13_BLUE_JINJO, ZOOMBOX_SPRITE_6F_JAMJARS, ZOOMBOX_SPRITE_22_GRUNTY, 0x0, 0x0, 0x0};
 GameSelEntry D_80808424_chgameselect[12] = {
     0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
     0x3, 0xF,  0x3, -0x1, ASSET_18E1_DIALOG_GAME_SELECT_MULTIPLAYER_MENU, 0x0,    D_80808400_chgameselect,
@@ -1457,7 +1457,7 @@ void func_808021E4_chgameselect(Actor *actor)
 {
     ZoomBox *zoombox;
 
-    zoombox = _gczoombox_entrypoint_5(0xC8, 0xC, 2, 0, 0);
+    zoombox = _gczoombox_entrypoint_5(0xC8, ZOOMBOX_SPRITE_0C_BANJO, 2, 0, 0);
     GAMESELECTTEXT_DATA(actor)->unk10 = zoombox;
     _gczoombox_entrypoint_19(zoombox);
     GAMESELECTTEXT_DATA(actor)->unkC = heap_alloc(0x40);
@@ -1541,7 +1541,7 @@ void func_808024D4_chgameselect(Actor *actor)
 {
     ZoomBox *zoombox;
 
-    zoombox = _gczoombox_entrypoint_5(0x1C, 0xD, 2, 1, 0);
+    zoombox = _gczoombox_entrypoint_5(0x1C, ZOOMBOX_SPRITE_0D_KAZOOIE, 2, 1, 0);
     GAMESELECTTEXT_DATA(actor)->unk10 = zoombox;
     _gczoombox_entrypoint_9(zoombox);
     _gczoombox_entrypoint_11(GAMESELECTTEXT_DATA(actor)->unk10);
@@ -3677,7 +3677,7 @@ void func_80806C54_chgameselect(Actor *actor)
     data = actor_getAdditionalMem(actor, 0);
     actor->unk6C_0 = _gcstatusDll_entrypoint_10();
     for (i = 0; i < actor->unk6C_0; i++) {
-        data->unk0[i] = _gczoombox_entrypoint_5(i * 38 + 66, 12, 2, 0, 0);
+        data->unk0[i] = _gczoombox_entrypoint_5(i * 38 + 66, ZOOMBOX_SPRITE_0C_BANJO, 2, 0, 0);
         _gczoombox_entrypoint_26(data->unk0[i], 65, 0.8f, 1.0f, 0);
         timed_sendDelayElapsed(i * 0.1f, actor->unk0, i);
         data->unk10[i] = heap_alloc(0x100);

@@ -45,7 +45,7 @@ void func_808000C0_chmole_maya(Actor* actor)
     {
         actor->unk7C_14 = 0;
         flag_setValueTrue(FLAG_506_JAMJARS_CUTSCENE);
-        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_DBF_DIALOG_JAMJARS_MT_CALL_OVER, 0xCU, actor->position, 0x6FU);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_DBF_DIALOG_JAMJARS_MT_CALL_OVER, 0xCU, actor->position, ZOOMBOX_SPRITE_6F_JAMJARS);
         _capod_entrypoint_13(actor->unk0, NULL, 0xBU, 0x20U);
     }
 }

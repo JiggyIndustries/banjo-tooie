@@ -168,7 +168,7 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
                     } else {
                         textId = ASSET_17E4_DIALOG_ROCKNUT_DEFEATED;
                     }
-                    _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0x44, arg0->position, 0xA6);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0x44, arg0->position, ZOOMBOX_SPRITE_A6_ROCKNUT);
                     arg0->unk74_17 = 0;
                     return TRUE;
                 }
@@ -271,7 +271,7 @@ void func_8080095C_charmouredcaveman(Actor* arg0)
 {
     arg0->unk64_19 = 0;
     if (!flag_getValue(FLAG2_66C_DIALOG_TDL_ROCKNUT_FIRST_MEET)) {
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17E2_DIALOG_ROCKNUT_FIRST_MEET, 0xE, arg0->position, 0xA6);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17E2_DIALOG_ROCKNUT_FIRST_MEET, 0xE, arg0->position, ZOOMBOX_SPRITE_A6_ROCKNUT);
         arg0->unk64_20 = 1;
         actor_disableCollision(arg0);
     }

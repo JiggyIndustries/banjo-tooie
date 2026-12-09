@@ -69,7 +69,7 @@ ActorData D_808011DC_chboggyfatboy = {MARKER_194_GROGGY, PROP_142_GROGGY, ASSET_
     actor_draw, 0x9C4, 0, 2.0f, 0, 0, {{16388, 356}}, func_80800978_chboggyfatboy,
     func_80108ED0, 0x24, 0, NULL, actor_new, {{-32752, 20500}}, chboggyfatboy_eventHandler,
     NULL};
-subaddiedialog_UnkStruct2 D_80801224_chboggyfatboy = {0, 0, 0x190, 61, 0, 0xE, 0x46, 0x3C, 4};
+subaddiedialog_UnkStruct2 D_80801224_chboggyfatboy = {0, 0, 0x190, ZOOMBOX_SPRITE_3D_GROGGY, 0, 0xE, 0x46, 0x3C, 4};
 f32 D_80801234_chboggyfatboy[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};
 s16 D_80801244_chboggyfatboy[6] = {19, SFX_4A4_UNKNOWN, 10, 320, 0, 0};
 s16 D_80801250_chboggyfatboy[6] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 230, 281, 0};
@@ -198,7 +198,7 @@ void chboggyfatboy_update(Actor *actor)
             if (_subaddieitem_entrypoint_3(actor, 0, &fatboy_data->unkC)) {
                 dialog_id = character_includedInTransformMask(character_getActiveIndex(), 0x200) ? ASSET_1111_DIALOG_GROGGY_WW_FED_AS_BANJO : ASSET_1095_DIALOG_GROGGY_WW_FED;
                 flag_setValueTrue(FLAG_0BB_WW_GROGGY_FED);
-                _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position, 0x3B);
+                _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position, ZOOMBOX_SPRITE_3B_MOGGY);
                 func_80102424(actor, 4);
             }
     }
@@ -300,7 +300,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
     mem = actor_getAdditionalMem(arg0, 0);
     switch (arg1) {
         case ASSET_1093_DIALOG_GROGGY_WW_SEES_BURGERS:
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108B_DIALOG_BOGGY_KIDS_WW_GIVE_FOOD_QUESTION, 0x4E, arg0->position, 0x3D);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_108B_DIALOG_BOGGY_KIDS_WW_GIVE_FOOD_QUESTION, 0x4E, arg0->position, ZOOMBOX_SPRITE_3D_GROGGY);
             break;
 
         case ASSET_1095_DIALOG_GROGGY_WW_FED:
@@ -313,7 +313,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
                 func_80102424(arg0, 0xF);
                 _subaddieitem_entrypoint_2(&mem->unkC);
             } else {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1094_DIALOG_GROGGY_WW_BURGER_REFUSED, 0xE, arg0->position, 0x3D);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1094_DIALOG_GROGGY_WW_BURGER_REFUSED, 0xE, arg0->position, ZOOMBOX_SPRITE_3D_GROGGY);
             }
             break;
 
@@ -321,7 +321,7 @@ void func_80800808_chboggyfatboy(Actor* arg0, s32 arg1, s32 arg2)
             if (_subaddiedialog_entrypoint_9(arg0, arg1, D_80801128_chboggyfatboy, 4) == 1) {
                 flag_setValueTrue(FLAG_0BA_DIALOG_WW_GROGGY);
                 if (func_80800FE0_chboggyfatboy(PROP_3CA_PICKUP_BURGER)) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1093_DIALOG_GROGGY_WW_SEES_BURGERS, 0xE, arg0->position, 0x3D);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1093_DIALOG_GROGGY_WW_SEES_BURGERS, 0xE, arg0->position, ZOOMBOX_SPRITE_3D_GROGGY);
                 } else {
                     func_800C01A8(0x64, 0);
                     func_800C0850();

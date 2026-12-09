@@ -159,7 +159,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                 }
                 func_800FDC28(0);
                 comusic_playTrack(sp3C);
-                _subaddiedialog_entrypoint_11(arg0->unk0, textId[0], sp40, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, textId[0], sp40, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
                 func_80101FDC(arg0, 3);
                 break;
             }
@@ -187,7 +187,7 @@ void func_808000C8_chminisubgame(Actor* arg0)
                 mem2 = actor_getAdditionalMem(arg0, 0);
                 func_80090708(2);
                 _susubgame_entrypoint_5(arg0, &mem2->game, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
                 func_80101FDC(arg0, 3);
             }
             break;
@@ -226,16 +226,16 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             flag_setValueTrue(JRL_SEA_BOTTOM_CAVERN_SPECIFIC_FLAG_0_MINI_SUB_SHOOTOUT_INTRO_ACTIVE);
             if (game_isReplayMinigame()) {
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1049_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_INTRO, 6, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1049_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_REPLAY_INTRO, 6, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
                 return TRUE;
             }
             if (flag_getValue(FLAG2_6E5_JRL_MINI_SUB_CHALLENGE_PLAYED)) {
                 _susubgame_entrypoint_5(arg0, &mem->game, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN, 6, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN, 6, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
                 return TRUE;
             }
             _susubgame_entrypoint_6(arg0, &mem->game, 5, 0x20, NULL);
-            _subaddiedialog_entrypoint_11(arg0->unk0, !collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) ? ASSET_102C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INTRO : ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN, 6, NULL, 0x22);
+            _subaddiedialog_entrypoint_11(arg0->unk0, !collectable_isSpawned(JIGGY_1F_JRL_MINI_SUB_CHALLENGE, TYPE_1_JIGGY) ? ASSET_102C_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_INTRO : ASSET_102D_DIALOG_GRUNTY_JRL_MINI_SUB_CHALLENGE_RETURN, 6, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
             return TRUE;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:
@@ -329,7 +329,7 @@ s32 func_80800484_chminisubgame(Actor* arg0, s32 msg, s32 arg2)
             }
             func_800BF99C(0, 0x5AA, 1);
             event_sendToActorsOfType(PROP_4AE_MINI_SUB_CHALLENGE_SHRAPNEL, EVENT_3E_ACTOR_TOUCHED, 0);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, 0x22);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
             func_80101FDC(arg0, 3);
             break;
 
@@ -468,7 +468,7 @@ void func_80800BA8_chminisubgame(Actor* arg0, s32 textId, s32 arg2)
             break;
     }
     if (next) {
-        _subaddiedialog_entrypoint_11(arg0->unk0, next, sp2C, NULL, 0x22);
+        _subaddiedialog_entrypoint_11(arg0->unk0, next, sp2C, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
     }
 }
 

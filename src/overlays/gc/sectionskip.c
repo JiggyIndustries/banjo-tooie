@@ -287,7 +287,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             if (ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM) == 0)
             {
                 func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(ASSET_10FB_DIALOG_GRUNTY_WW_BALLOON_BURST_NEED_AIRBORNE_EGG_AIM, 0x22);
+                func_80800EF8_gcsectionskip(ASSET_10FB_DIALOG_GRUNTY_WW_BALLOON_BURST_NEED_AIRBORNE_EGG_AIM, ZOOMBOX_SPRITE_22_GRUNTY);
                 return 0;
             }
             break;
@@ -302,26 +302,26 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 17:
             if (sp24 != TRANSFORM_C_SUB)
             {
-                func_80800EF8_gcsectionskip(ASSET_1219_DIALOG_JAMJARS_JRL_NEED_SUBMARINE, 0x22);
+                func_80800EF8_gcsectionskip(ASSET_1219_DIALOG_JAMJARS_JRL_NEED_SUBMARINE, ZOOMBOX_SPRITE_22_GRUNTY);
                 return 0;
             }
             break;
         case 18:
             if (sp24 == TRANSFORM_A_BANJO)
             {
-                func_80800EF8_gcsectionskip(ASSET_1545_DIALOG_HEGGY_REFUSE_AS_BANJO, 0xCB);
+                func_80800EF8_gcsectionskip(ASSET_1545_DIALOG_HEGGY_REFUSE_AS_BANJO, ZOOMBOX_SPRITE_CB_HEGGY);
                 return 0;
             }
             if (sp24 == TRANSFORM_B_KAZOOIE)
             {
-                func_80800EF8_gcsectionskip(ASSET_1544_DIALOG_HEGGY_REFUSE_AS_KAZOOIE, 0xCB);
+                func_80800EF8_gcsectionskip(ASSET_1544_DIALOG_HEGGY_REFUSE_AS_KAZOOIE, ZOOMBOX_SPRITE_CB_HEGGY);
                 return 0;
             }
             break;
         case 19:
             if (sp24 != TRANSFORM_8_STONY)
             {
-                func_80800EF8_gcsectionskip(ASSET_F56_DIALOG_OFFICER_UNOGOPAZ_STONIES_ONLY, 0xCB);
+                func_80800EF8_gcsectionskip(ASSET_F56_DIALOG_OFFICER_UNOGOPAZ_STONIES_ONLY, ZOOMBOX_SPRITE_CB_HEGGY);
                 func_808002A0_gcsectionskip(temp_v0, arg0);
                 return 0;
             }
@@ -330,18 +330,18 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             if (sp24 != TRANSFORM_1_BK)
             {
                 func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(ASSET_1221_DIALOG_GRUNTY_CK_HAG_1_REFUSE_SPLIT_UP, 0x22);
+                func_80800EF8_gcsectionskip(ASSET_1221_DIALOG_GRUNTY_CK_HAG_1_REFUSE_SPLIT_UP, ZOOMBOX_SPRITE_22_GRUNTY);
                 return 0;
             }
             if (ability_getValue(ABILITY_15_BREEGULL_BLASTER) == 0) {
                 func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(ASSET_1227_DIALOG_GRUNTY_CK_HAG_1_NEED_BREEGULL_BLASTER, 0x22);
+                func_80800EF8_gcsectionskip(ASSET_1227_DIALOG_GRUNTY_CK_HAG_1_NEED_BREEGULL_BLASTER, ZOOMBOX_SPRITE_22_GRUNTY);
                 return 0;
             }
             if (ability_getValue(ABILITY_2E_EGGS_CLOCKWORK) == 0)
             {
                 func_808002A0_gcsectionskip(temp_v0, arg0);
-                func_80800EF8_gcsectionskip(ASSET_122A_DIALOG_GRUNTY_CK_HAG_1_NEED_CLOCKWORK_EGGS, 0x22);
+                func_80800EF8_gcsectionskip(ASSET_122A_DIALOG_GRUNTY_CK_HAG_1_NEED_CLOCKWORK_EGGS, ZOOMBOX_SPRITE_22_GRUNTY);
                 return 0;
             }
             if ((flag_getValue(FLAG_044_HAS_ENTERED_HAG_1_FIGHT) != 0) && (flag_getValue(FLAG_043_CK_HAG_1_DEFEATED) == 0))
@@ -358,7 +358,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 22:
             if (character_includedInTransformMask(temp_v0, ALLOW_BANJO | ALLOW_KAZOOIE | ALLOW_BK) == 0)
             {
-                func_80800EF8_gcsectionskip(ASSET_1211_DIALOG_JAMJARS_REFUSE_ENTRANCE_AS_TRANSFORMATION, 0x6F);
+                func_80800EF8_gcsectionskip(ASSET_1211_DIALOG_JAMJARS_REFUSE_ENTRANCE_AS_TRANSFORMATION, ZOOMBOX_SPRITE_6F_JAMJARS);
                 func_808002A0_gcsectionskip(temp_v0, arg0);
                 return 0;
             }
@@ -366,13 +366,13 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
         case 23:
             if (character_includedInTransformMask(temp_v0, ALLOW_SUB | ALLOW_BK) == 0)
             {
-                func_80800EF8_gcsectionskip(ASSET_1223_DIALOG_NPC_REFUSE_TOO_DANGEROUS, 0x6F);
+                func_80800EF8_gcsectionskip(ASSET_1223_DIALOG_NPC_REFUSE_TOO_DANGEROUS, ZOOMBOX_SPRITE_6F_JAMJARS);
                 func_808002A0_gcsectionskip(temp_v0, arg0);
                 return 0;
             }
             if (((ability_getValue(ABILITY_1F_SUB_AQUA_EGG_AIM) == 0) || (ability_getValue(ABILITY_2D_EGGS_GRENADE) == 0)))
             {
-                func_80800EF8_gcsectionskip(ASSET_1226_DIALOG_JAMJARS_JRL_NEED_UNDERWATER_GRENADE_EGGS, 0x6F);
+                func_80800EF8_gcsectionskip(ASSET_1226_DIALOG_JAMJARS_JRL_NEED_UNDERWATER_GRENADE_EGGS, ZOOMBOX_SPRITE_6F_JAMJARS);
                 func_808002A0_gcsectionskip(temp_v0, arg0);
                 return 0;
             }

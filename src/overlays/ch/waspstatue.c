@@ -70,7 +70,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
             this->unk58 = 0.0f;
             if (!flag_getValue(FLAG2_6D8_CCL_ZUBBA_STATUE_FIRST_HIT_CUTSCENE)) {
                 _capod_entrypoint_13(this->unk0, this->unk0, 0x15, 0x810);
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1416_DIALOG_ZUBBA_STATUE_FIRST_HIT, 0xF, this->position, 0x6D);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1416_DIALOG_ZUBBA_STATUE_FIRST_HIT, 0xF, this->position, ZOOMBOX_SPRITE_6D_ZUBBA_STATUE);
             } else {
                 func_800CE88C(0, 1);
             }
@@ -86,7 +86,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
         case 4:
             if (!flag_getValue(FLAG2_6D9_DIALOG_CCL_ZUBBA_STATUE_TIME_UP)) {
                 flag_setValueTrue(FLAG2_6D9_DIALOG_CCL_ZUBBA_STATUE_TIME_UP);
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1419_DIALOG_ZUBBA_STATUE_TIME_UP, 0xF, this->position, 0x6D);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1419_DIALOG_ZUBBA_STATUE_TIME_UP, 0xF, this->position, ZOOMBOX_SPRITE_6D_ZUBBA_STATUE);
                 _capod_entrypoint_13(this->unk0, this->unk0, 0x1B, 0x810);
             }
             comusic_playTrack(0x19);
@@ -96,7 +96,7 @@ void func_80800134_chwaspstatue(Actor* this, s32 state)
         case 5:
             comusic_playTrack(0x10);
             func_800D2498(0xFF, 0, 0);
-            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1418_DIALOG_ZUBBA_STATUE_NEST_OPEN, 0xF, this->position, 0x6D);
+            _subaddiedialog_entrypoint_11(this->unk0, ASSET_1418_DIALOG_ZUBBA_STATUE_NEST_OPEN, 0xF, this->position, ZOOMBOX_SPRITE_6D_ZUBBA_STATUE);
             event_sendToActorsOfType(PROP_411_CCL_ZUBBAS_NEST_DOOR, EVENT_07_ACTIVATE, 0);
             flag_setValueTrue(FLAG_35A_CCL_ZUBBAS_NEST_OPEN);
             this->unk58 = 2.0f;
@@ -119,7 +119,7 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
         case EVENT_3F_ACTOR_HIT:
             if (!flag_getValue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER)) {
                 flag_setValueTrue(FLAG2_6DA_DIALOG_CCL_ZUBBA_STATUE_ONLY_BEES_ENTER);
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1417_DIALOG_ZUBBA_STATUE_ONLY_BEES_ENTER, 0xF, this->position, 0x6D);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1417_DIALOG_ZUBBA_STATUE_ONLY_BEES_ENTER, 0xF, this->position, ZOOMBOX_SPRITE_6D_ZUBBA_STATUE);
             }
             return TRUE;
 

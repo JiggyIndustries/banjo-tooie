@@ -69,7 +69,7 @@ s32 chklungospiral_eventHandler(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg2 == 0xF) {
                 func_808002FC_chklungospiral(arg0, 3, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1638_DIALOG_KLUNGO_INTRO_CUTSCENE, 0xE, NULL, 0xAB);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1638_DIALOG_KLUNGO_INTRO_CUTSCENE, 0xE, NULL, ZOOMBOX_SPRITE_AB_KLUNGO);
                 return 4;
             }
             return 3;

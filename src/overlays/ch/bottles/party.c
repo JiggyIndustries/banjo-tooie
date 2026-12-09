@@ -26,7 +26,7 @@ ActorData D_80800458_chbottlesparty = {MARKER_158_GENERIC, PROP_4F9_BOTTLES_PART
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800234_chbottlesparty, actor_new,
     {{-32768, 9218}}, func_808003E4_chbottlesparty, NULL};
 f32 D_808004A0_chbottlesparty[4] = {267.0f, 267.0f, 267.0f, 133.5f};
-subaddiedialog_UnkStruct0 D_808004B0_chbottlesparty = {FLAG2_67C_DIALOG_JV_BOTTLES_PARTY_REFUSE, 500, ASSET_154E_DIALOG_BOTTLES_PARTY_REFUSE_1, 0, 0x601, 0, 0, 15, 0, 12, 0, 0, 2};
+subaddiedialog_UnkStruct0 D_808004B0_chbottlesparty = {FLAG2_67C_DIALOG_JV_BOTTLES_PARTY_REFUSE, 500, ASSET_154E_DIALOG_BOTTLES_PARTY_REFUSE_1, 0, 0x601, 0, 0, ZOOMBOX_SPRITE_0F_BOTTLES, 0, 12, 0, 0, 2};
 s32 D_808004CC_chbottlesparty[4][3] = {{255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0}};
 s32 D_808004FC_chbottlesparty[3] = {32, 32, 32};
 Vec2f D_80800508_chbottlesparty[3] = {{0.0f, 0.0f}, {0.5f, 1.0f}, {1.0f, 0.0f}};
@@ -91,7 +91,7 @@ void func_80800170_chbottlesparty(Actor* arg0)
         if (!flag_getValue(FLAG2_67C_DIALOG_JV_BOTTLES_PARTY_REFUSE)) {
             _subaddiedialog_entrypoint_7(arg0, arg0->position, &D_808004B0_chbottlesparty);
         } else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(arg0->position, 0x1F4) && timer_reachedZero_dupe(&BOTTLESPARTY_DATA(arg0)->unk10)) {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_154F_DIALOG_BOTTLES_PARTY_REFUSE_2, 4, NULL, 0xF);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_154F_DIALOG_BOTTLES_PARTY_REFUSE_2, 4, NULL, ZOOMBOX_SPRITE_0F_BOTTLES);
             func_80101FDC(arg0, 2);
         }
     }

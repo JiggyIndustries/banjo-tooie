@@ -274,7 +274,7 @@ void func_80800224_chfactorymagnet(Actor *actor)
             if (_sumumbofx_entrypoint_27(spell_fx_11)) {
                 flag_setValueTrue(FLAG3_9DF_MUMBO_SPELL_DONE);
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1337_DIALOG_MR_TANNOY_MAGNET_MALFUNCTION, 4, actor->position, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1337_DIALOG_MR_TANNOY_MAGNET_MALFUNCTION, 4, actor->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
                 func_80800898_chfactorymagnet(actor, 12);
             }
             break;
@@ -620,7 +620,7 @@ void chfactorymagnet_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
     }
     if (!flag_getValue(FLAG_1B8_GI_ELECTROMAGNET_CHAMBER_BIG_SWITCH_PRESSED)) {
         _chmrtannoy_entrypoint_0();
-        gcdialog_showDialog(ASSET_1338_DIALOG_MR_TANNOY_ELECTROMAGNET_REACTIVATED, 4, 0, 0, 0, 0, 0xA3);
+        gcdialog_showDialog(ASSET_1338_DIALOG_MR_TANNOY_ELECTROMAGNET_REACTIVATED, 4, 0, 0, 0, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
     }
 }
 

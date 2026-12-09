@@ -51,7 +51,7 @@ s32 func_8080026C_chbeanstalkseed(Actor* arg0, s32 msg, s32 arg2)
         comusic_playTrack(0);
         inventory_incrementValue(ITEM_50_BEANSTALK_SEED);
         if (!flag_getValue(FLAG2_6BE_DIALOG_BEANSTALK_SEED) && character_getTransform(character_getActiveIndex()) == TRANSFORM_1_BK) {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1430_DIALOG_BEANSTALK_SEED_MEET, 6, arg0->position, 0xC);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1430_DIALOG_BEANSTALK_SEED_MEET, 6, arg0->position, ZOOMBOX_SPRITE_0C_BANJO);
             flag_setValueTrue(FLAG2_6BE_DIALOG_BEANSTALK_SEED);
         }
         actorMarker_mark_delete(arg0->unk0);

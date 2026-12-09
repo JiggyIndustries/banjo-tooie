@@ -124,9 +124,9 @@ void func_80800364_chcheatomenu(Actor* arg0, NewOptionMenu* arg1)
     count = ml_min_i(5, func_80800800_chcheatomenu());
     _gcnewoption_entrypoint_14(arg1, 0, 1, 3, 4.0f);
     _gcnewoption_entrypoint_40(arg1, 0x41, 0x22, 0x20, 0.8f, 1.0f);
-    _gcnewoption_entrypoint_32(arg1, 0x37);
+    _gcnewoption_entrypoint_32(arg1, ZOOMBOX_SPRITE_37_CHEATO);
     for (i = 0; i < count; i++) {
-        _gcnewoption_entrypoint_31(arg1, i, 0x37);
+        _gcnewoption_entrypoint_31(arg1, i, ZOOMBOX_SPRITE_37_CHEATO);
     }
 }
 
@@ -184,7 +184,7 @@ void func_8080058C_chcheatomenu(Actor* arg0)
         if (done) {
             flag_setValueTrue(FLAG_0D3_DIALOG_CHEATO_CODE_CHAMBER_MENU);
             if (!func_80800800_chcheatomenu()) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1149_DIALOG_CHEATO_MT_CODE_CHAMBER_MENU_NO_CHEATS, 0xF, arg0->position, 0x37);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1149_DIALOG_CHEATO_MT_CODE_CHAMBER_MENU_NO_CHEATS, 0xF, arg0->position, ZOOMBOX_SPRITE_37_CHEATO);
                 func_80101FDC(arg0, 2);
                 func_80800720_chcheatomenu(arg0);
             } else {

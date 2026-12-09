@@ -83,8 +83,8 @@ ActorData D_808013E8_chjollyroger = {
 };
 s16 D_80801430_chjollyroger[6] = {19, SFX_451_WALKING_NOISE_8, 13, 243, 268, 0};
 f32 D_8080143C_chjollyroger[3] = {0.11f, 0.95f, -1.0f};
-subaddiedialog_UnkStruct2 D_80801448_chjollyroger = {FLAG_0C3_DIALOG_JRL_JOLLY_ROGER, 0, 0x1F4, 85, 0, 0xE, 6, 0x3C, 0};
-subaddiedialog_UnkStruct2 D_80801458_chjollyroger = {FLAG_0C4_DIALOG_JRL_MERRY_MAGGIE, 0, 0x244, 86, 0, 0xE, 6, 0x3C, 6};
+subaddiedialog_UnkStruct2 D_80801448_chjollyroger = {FLAG_0C3_DIALOG_JRL_JOLLY_ROGER, 0, 0x1F4, ZOOMBOX_SPRITE_55_JOLLY_ROGER, 0, 0xE, 6, 0x3C, 0};
+subaddiedialog_UnkStruct2 D_80801458_chjollyroger = {FLAG_0C4_DIALOG_JRL_MERRY_MAGGIE, 0, 0x244, ZOOMBOX_SPRITE_56_MERRY_MAGGIE, 0, 0xE, 6, 0x3C, 6};
 s16 D_80801468_chjollyroger[36] = {
     784, 29, 2525, 43, 2048, 2560, 34, 512, 640, 1536, 2048, 21, 0, 38, 25, 0, 7, 45, 50, 80, 32, -8537,
     29120, 10, -50, 25, -50, 50, 40, 50, 794, 0, 0, 0, 0, 0
@@ -151,7 +151,7 @@ void func_80800024_chjollyroger(Actor *this)
         case 8:
             func_80103DFC(this, item);
             if (_subaddieitem_entrypoint_3(this, item, actor_getAdditionalMem(this, 0))) {
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1004_DIALOG_JOLLY_ROGER_RENT_ROOM_PAID, 0xE, this->position, 0x55);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_1004_DIALOG_JOLLY_ROGER_RENT_ROOM_PAID, 0xE, this->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                 func_80102424(this, flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) ? 5 : 2);
             }
             break;
@@ -189,7 +189,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
                     if (!flag_getValue(FLAG_0C2_JRL_JOLLYS_ROOM_RENTED) && !flag_getValue(FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN)) {
                         func_80800E6C_chjollyroger(actor, 3, 1);
                         _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1002_DIALOG_JOLLY_ROGER_RENT_ROOM_QUESTION, 0x4E,
-                                                      actor->position, 0x55);
+                                                      actor->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                         return 4;
                     }
                     func_80800E30_chjollyroger(actor);
@@ -198,7 +198,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
                 case 3:
                     dialog_id = flag_getValue(FLAG_0C0_JRL_MERRY_MAGGIE_RESCUED) ? ASSET_1043_DIALOG_JOLLY_ROGER_ROOM_RENTED_MAGGIE_RESCUED : ASSET_1042_DIALOG_JOLLY_ROGER_ROOM_RENTED_MAGGIE_MISSING;
                     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position,
-                                                  0x55);
+                                                  ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                 default:
                     return 3;
             }
@@ -253,18 +253,18 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
         case ASSET_1002_DIALOG_JOLLY_ROGER_RENT_ROOM_QUESTION:
             if (arg2 > 0) {
                 if (inventory_getValue(ITEM_4E_DOUBLOON) < 2) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1005_DIALOG_JOLLY_ROGER_RENT_ROOM_NOT_ENOUGH_DOUBLOONS, 0xE, arg0->position, 0x55);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1005_DIALOG_JOLLY_ROGER_RENT_ROOM_NOT_ENOUGH_DOUBLOONS, 0xE, arg0->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                     return;
                 }
                 if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK)) {
                     func_80800FBC_chjollyroger(arg0, 0xD, 0);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1041_DIALOG_JOLLY_ROGER_RENT_ROOM_PAY, 0xE, arg0->position, 0x55);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1041_DIALOG_JOLLY_ROGER_RENT_ROOM_PAY, 0xE, arg0->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                     return;
                 }
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1225_DIALOG_NPC_JRL_REFUSE_PAY_WITH_EGGS, 0xE, arg0->position, 0x55);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1225_DIALOG_NPC_JRL_REFUSE_PAY_WITH_EGGS, 0xE, arg0->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                 return;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1003_DIALOG_JOLLY_ROGER_RENT_ROOM_DECLINED, 0xE, arg0->position, 0x55);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1003_DIALOG_JOLLY_ROGER_RENT_ROOM_DECLINED, 0xE, arg0->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
             return;
         case ASSET_1041_DIALOG_JOLLY_ROGER_RENT_ROOM_PAY:
             _subaddieitem_entrypoint_2(actor_getAdditionalMem(arg0, 0));
@@ -286,7 +286,7 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
                 }
             case 2:
                 if (!flag_getValue(FLAG_0C2_JRL_JOLLYS_ROOM_RENTED) && !flag_getValue(FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN)) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1002_DIALOG_JOLLY_ROGER_RENT_ROOM_QUESTION, 0x4E, arg0->position, 0x55);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1002_DIALOG_JOLLY_ROGER_RENT_ROOM_QUESTION, 0x4E, arg0->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                     return;
                 }
                 func_800C01A8(0x64, 0);
@@ -298,7 +298,7 @@ void func_80800624_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
         result = _subaddiedialog_entrypoint_9(arg0, arg1, D_80801200_chjollyroger, 7);
         if (result == 1 || result == 2) {
             if (!flag_getValue(FLAG_0C2_JRL_JOLLYS_ROOM_RENTED) && !flag_getValue(FLAG_041_JRL_JOLLYS_ROOM_DOOR_BROKEN)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1002_DIALOG_JOLLY_ROGER_RENT_ROOM_QUESTION, 0x4E, arg0->position, 0x55);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1002_DIALOG_JOLLY_ROGER_RENT_ROOM_QUESTION, 0x4E, arg0->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
                 return;
             }
             func_800C01A8(0x64, 0);
@@ -400,7 +400,7 @@ s32 func_80800BA0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
 
 void func_80800CC4_chjollyroger(Actor* arg0)
 {
-    _subaddiedialog_entrypoint_11(arg0->unk0, character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO) ? ASSET_1054_DIALOG_MERRY_MAGGIE_MEET_AS_BANJO : ASSET_FFB_DIALOG_MERRY_MAGGIE_FIRST_MEET, 6, arg0->position, 0x56);
+    _subaddiedialog_entrypoint_11(arg0->unk0, character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO) ? ASSET_1054_DIALOG_MERRY_MAGGIE_MEET_AS_BANJO : ASSET_FFB_DIALOG_MERRY_MAGGIE_FIRST_MEET, 6, arg0->position, ZOOMBOX_SPRITE_56_MERRY_MAGGIE);
     func_80102424(arg0, 3);
 }
 
@@ -512,7 +512,7 @@ s32 func_808010A0_chjollyroger(Actor* arg0, s32 arg1, s32 arg2)
             ml_translateAngleDist(pos, arg0->rotation[1] - 90.0f, 100.0f);
             pos[1] += 25.0f;
             _chexploder_entrypoint_3(arg0, pos, 0x28);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1044_DIALOG_JOLLY_ROGER_ROOM_DOOR_BROKEN, 0x4C, actor->position, 0x55);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1044_DIALOG_JOLLY_ROGER_ROOM_DOOR_BROKEN, 0x4C, actor->position, ZOOMBOX_SPRITE_55_JOLLY_ROGER);
             func_80102424(actor, 2);
             break;
         default:

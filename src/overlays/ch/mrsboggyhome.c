@@ -13,7 +13,7 @@ ActorData D_808001F0_chmrsboggyhome = {MARKER_158_GENERIC, PROP_430_MRS_BOGGY_HO
     actor_draw, 0, 0, 1.75f, 0, 0, {{0, 288}}, func_808000D0_chmrsboggyhome, NULL,
     0, 0, func_8080000C_chmrsboggyhome, actor_new, {{-32768, 1026}}, func_808000F0_chmrsboggyhome,
     NULL};
-subaddiedialog_UnkStruct2 D_80800238_chmrsboggyhome = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 400, 62, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct2 D_80800238_chmrsboggyhome = {FLAG_08B_DIALOG_WW_MRS_BOGGY, 0, 400, ZOOMBOX_SPRITE_3E_MRS_BOGGY, 0, 12, 6, 60, 2};
 
 ActorData* chmrsboggyhome_entrypoint_0(void)
 {

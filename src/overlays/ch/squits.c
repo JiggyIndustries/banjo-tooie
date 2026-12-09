@@ -73,7 +73,7 @@ void func_80800054_chsquits(Actor* arg0) {
     s32 pad;
 
     if (arg0->unk70_10 == 1 && timer_reachedZero_dupe(&arg0->unk58) && func_8010CAC0(arg0->position, 400)) {
-        if (_subaddiedialog_entrypoint_11(arg0->unk0, func_808001A4_chsquits(arg0), 0, arg0->position, 0x8F)) {
+        if (_subaddiedialog_entrypoint_11(arg0->unk0, func_808001A4_chsquits(arg0), 0, arg0->position, ZOOMBOX_SPRITE_8F_SKIVVY)) {
             func_80101FDC(arg0, 2);
         }
         arg0->unk58 = rand_fBounded(5.0f, 8.0f);

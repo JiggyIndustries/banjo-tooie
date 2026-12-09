@@ -182,7 +182,7 @@ void func_80800274_chmoley(Actor *actor)
             break;
         case 6:
             if (func_80101E14(actor, 0.0f)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_DBD_DIALOG_JAMJARS_DISMISSED, 4, actor->position, 0x6F);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_DBD_DIALOG_JAMJARS_DISMISSED, 4, actor->position, ZOOMBOX_SPRITE_6F_JAMJARS);
             } else if (func_80101DDC(actor)) {
                 if (rand_percentChance(0.09999084473f)) {
                     _chmolehill_entrypoint_2(actorList_getFromMarker(actor->unk3C), 11);

@@ -66,7 +66,7 @@ f32 D_80801154_chbiggafoot[2] = {0.04f, 0.2f};
 s16 D_8080115C_chbiggafoot[10] = {19, SFX_601_UNKNOWN, 10, 217, 24, 1, 1000, 5000, 0, 0};
 s16 D_80801170_chbiggafoot[12] = {19, SFX_417_HITTING_AN_ENEMY_3, 13, 268, 294, 22, 26000, 1, 800, 5000, 0, 0};
 f32 D_80801188_chbiggafoot[4] = {143.0f, 163.0f, 163.0f, 81.5f};
-subaddiedialog_UnkStruct0 D_80801198_chbiggafoot = {FLAG_1C7_DIALOG_HFP_BIGGAFOOT, 400, ASSET_126F_DIALOG_BIGGAFOOT_MEET, ASSET_1270_DIALOG_BIGGAFOOT_RETURN, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 168, 0, 12, 6, 60, 2};
+subaddiedialog_UnkStruct0 D_80801198_chbiggafoot = {FLAG_1C7_DIALOG_HFP_BIGGAFOOT, 400, ASSET_126F_DIALOG_BIGGAFOOT_MEET, ASSET_1270_DIALOG_BIGGAFOOT_RETURN, 513, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_A8_BIGGAFOOT, 0, 12, 6, 60, 2};
 s16 D_808011B4_chbiggafoot[8] = {19, SFX_5EC_UNKNOWN, 13, 102, 128, 24, 0, 0};
 s16 D_808011C4_chbiggafoot[8] = {19, SFX_49C_CROC_BITE, 13, 243, 268, 22, 12000, 0};
 s16 D_808011D4_chbiggafoot[8] = {19, SFX_5BB_UNKNOWN, 13, 243, 268, 22, 28000, 0};
@@ -232,7 +232,7 @@ s32 func_808004D4_chbiggafoot(Actor* arg0, s32 arg1, s32 arg2)
             func_8010D930(1, arg0->unk70_0, arg0->position, D_80801170_chbiggafoot);
             if (!arg0->unk64_19) {
                 arg0->unk64_19 = 1;
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B1_DIALOG_BIGGAFOOT_HITS_PLAYER, 0xE, arg0->position, 0xA8);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B1_DIALOG_BIGGAFOOT_HITS_PLAYER, 0xE, arg0->position, ZOOMBOX_SPRITE_A8_BIGGAFOOT);
             }
             break;
         case EVENT_1F_ACTOR_PRE_DRAW:
@@ -371,7 +371,7 @@ void func_80800C04_chbiggafoot(Actor* arg0)
         arg0->unk6C_0++;
         if (arg0->unk6C_0 == 4) {
             _capod_entrypoint_20(arg0->unk0, 0x7F, 0x10);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B2_DIALOG_BIGGAFOOT_DEFEAT, 6, arg0->position, 0xA8);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12B2_DIALOG_BIGGAFOOT_DEFEAT, 6, arg0->position, ZOOMBOX_SPRITE_A8_BIGGAFOOT);
             func_80102424(arg0, 8);
         } else {
             _capod_entrypoint_20(arg0->unk0, D_80801030_chbiggafoot[arg0->unk6C_0], 0x10);

@@ -1378,7 +1378,7 @@ int func_80802214_chweldarboss(Actor *actor, s32 text_id, s32 unk_0)
         }
     }
 
-    return _subaddiedialog_entrypoint_11(actor->unk0, text_id, unk_0, actor->position, 0xB5);
+    return _subaddiedialog_entrypoint_11(actor->unk0, text_id, unk_0, actor->position, ZOOMBOX_SPRITE_B5_WELDAR);
 }
 
 void func_8080227C_chweldarboss(Actor *actor, s32 kind)

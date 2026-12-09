@@ -267,9 +267,9 @@ void chmole_training_entrypoint_0(Unk80132ED0 *menu, NewOptionMenu *unk_1, s32 i
 void func_808008E4_chmole_training(Actor *actor, NewOptionMenu *menu, s32 count)
 {
     s32 i;
-    _gcnewoption_entrypoint_32(menu, flag_getValue(FLAG_578_BOTTLES_ENERGY_RESTORED) ? 0xF : 0x9E);
+    _gcnewoption_entrypoint_32(menu, flag_getValue(FLAG_578_BOTTLES_ENERGY_RESTORED) ? ZOOMBOX_SPRITE_0F_BOTTLES : ZOOMBOX_SPRITE_9E_ANGEL_BOTTLES);
     for (i = 0; i < count; i++) {
-        _gcnewoption_entrypoint_31(menu, i, (i & 1) ? 0xD : 0xC);
+        _gcnewoption_entrypoint_31(menu, i, (i & 1) ? ZOOMBOX_SPRITE_0D_KAZOOIE : ZOOMBOX_SPRITE_0C_BANJO);
     }
 }
 

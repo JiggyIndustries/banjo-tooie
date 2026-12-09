@@ -7,6 +7,7 @@
 #include "markers.h"
 #include "props.h"
 #include "sfxids.h"
+#include "zoomboxsprites.h"
 
 struct UNKfunc_800DBEB0_ARG0;
 struct Unk80132ED0;

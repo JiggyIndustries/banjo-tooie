@@ -86,8 +86,8 @@ ActorData D_80801438_chpoolkids = {MARKER_30D_TROTTY, PROP_3A4_TROTTY, ASSET_7D5
 ActorData D_80801480_chpoolkids = {MARKER_32D_JRL_POOL_WATER_CONTROLLER, PROP_3CD_JRL_POOL_WATER_CONTROLLER, 0, 1, NULL, func_80800B68_chpoolkids, func_80102EC0, func_8010A730, 0xBB8,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x34, 0, NULL, actor_new, {{-32768,
     9730}}, func_80800D3C_chpoolkids, NULL};
-subaddiedialog_UnkStruct2 D_808014C8_chpoolkids = {FLAG_168_DIALOG_JRL_PIGGLES, 0, 250, 160, 0, 12, 6, 50, 2};
-subaddiedialog_UnkStruct2 D_808014D8_chpoolkids = {FLAG_1CE_DIALOG_JRL_TROTTY, 0, 250, 161, 0, 12, 6, 50, 2};
+subaddiedialog_UnkStruct2 D_808014C8_chpoolkids = {FLAG_168_DIALOG_JRL_PIGGLES, 0, 250, ZOOMBOX_SPRITE_A0_PIGGLES, 0, 12, 6, 50, 2};
+subaddiedialog_UnkStruct2 D_808014D8_chpoolkids = {FLAG_1CE_DIALOG_JRL_TROTTY, 0, 250, ZOOMBOX_SPRITE_A1_TROTTY, 0, 12, 6, 50, 2};
 f32 D_808014E8_chpoolkids[4] = {1.4e+02f, 1e+02f, 1e+02f, 4e+01f};
 f32 D_808014F8_chpoolkids[4] = {1.4e+02f, 1.5e+02f, 1.5e+02f, 4e+01f};
 f32 D_80801508_chpoolkids[3] = {-15700.0f, 8189.0f, -7000.0f};
@@ -240,15 +240,15 @@ s32 func_808003DC_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         flag2 = flag_getValue(FLAG_167_HFP_DRAINED_HOT_POOL);
         if (flag1 && flag2)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1022_DIALOG_POOL_KIDS_COMPLETE, 6, arg0->position, 0xA0);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1022_DIALOG_POOL_KIDS_COMPLETE, 6, arg0->position, ZOOMBOX_SPRITE_A0_PIGGLES);
             return 3;
         }
         if (flag1)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1021_DIALOG_POOL_KIDS_WATER_CLEANED, 6, arg0->position, 0xA0);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1021_DIALOG_POOL_KIDS_WATER_CLEANED, 6, arg0->position, ZOOMBOX_SPRITE_A0_PIGGLES);
             return 3;
         }
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1020_DIALOG_POOL_KIDS_WATER_WARMED, 6, arg0->position, 0xA0);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1020_DIALOG_POOL_KIDS_WATER_WARMED, 6, arg0->position, ZOOMBOX_SPRITE_A0_PIGGLES);
         return 3;
     case EVENT_1F_ACTOR_PRE_DRAW:
         model = *(ModelBin**)&arg2;

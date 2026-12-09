@@ -197,7 +197,7 @@ void func_808003EC_chbadjinjo(Actor *actor)
 Vec2f D_80801348_chbadjinjo[5] = {{0.0f, 0.85f}, {0.25f, 1.0f}, {0.5f, 0.85f}, {0.75f, 1.0f}, {1.0f, 0.85f}};
 Vec3f D_80801370_chbadjinjo = {{0.9f, -0.002f, 0.3f}};
 f32 D_8080137C_chbadjinjo[2] = {0.6f, -1.0f};
-s16 D_80801384_chbadjinjo[14] = {43, 44, 45, 46, 134, 135, 136, 137, 138, 0, 0, 0, 0, 0};
+s16 D_80801384_chbadjinjo[14] = {ZOOMBOX_SPRITE_2B_WHITE_MINJO, ZOOMBOX_SPRITE_2C_ORANGE_MINJO, ZOOMBOX_SPRITE_2D_YELLOW_MINJO, ZOOMBOX_SPRITE_2E_BROWN_MINJO, ZOOMBOX_SPRITE_86_GREEN_MINJO, ZOOMBOX_SPRITE_87_RED_MINJO, ZOOMBOX_SPRITE_88_BLUE_MINJO, ZOOMBOX_SPRITE_89_PURPLE_MINJO, ZOOMBOX_SPRITE_8A_BLACK_MINJO, 0, 0, 0, 0, 0};
 
 // func_8080059C_chbadjinjo
 void chbadjinjo_update(Actor* arg0)

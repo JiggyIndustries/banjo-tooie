@@ -21,8 +21,8 @@ void func_80800000_chdinofamilymother(Actor* arg0);
 
 ActorAnimation D_80801340_chdinofamilymother[11] = {{0.0f, 0, 0}, {7.0f, ASSET_3AC_ANIM_SCROTTY_IDLE, 1}, {7.0f, ASSET_3AC_ANIM_SCROTTY_IDLE, 1}, {7.0f, ASSET_3AC_ANIM_SCROTTY_IDLE, 1}, {7.0f, ASSET_3AC_ANIM_SCROTTY_IDLE, 1},
     {7.0f, ASSET_3AC_ANIM_SCROTTY_IDLE, 1}, {7.0f, ASSET_3AD_ANIM_SCROTTY_THANKS, 1}, {7.0f, ASSET_3AD_ANIM_SCROTTY_THANKS, 1}, {7.0f, ASSET_3AD_ANIM_SCROTTY_THANKS, 1}, {7.0f, ASSET_3AD_ANIM_SCROTTY_THANKS, 1}, {7.0f, ASSET_3AD_ANIM_SCROTTY_THANKS, 1}};
-subaddiedialog_UnkStruct0 D_80801398_chdinofamilymother = {FLAG_15D_DIALOG_TDL_SCROTTY, 0x4B0, ASSET_17BA_DIALOG_SCROTTY_FIRST_MEET, ASSET_17C0_DIALOG_SCROTTY_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, 0x65, 0, 0xC, 0x20, 0x3C, 0};
-subaddiedialog_UnkStruct0 D_808013B4_chdinofamilymother = {FLAG_15D_DIALOG_TDL_SCROTTY, 0x4B0, ASSET_17BB_DIALOG_SCROTTY_FIRST_MEET_SCRUT_RETURNED, ASSET_17C0_DIALOG_SCROTTY_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, 0x65, 0, 0xC, 0x20, 0x3C, 0};
+subaddiedialog_UnkStruct0 D_80801398_chdinofamilymother = {FLAG_15D_DIALOG_TDL_SCROTTY, 0x4B0, ASSET_17BA_DIALOG_SCROTTY_FIRST_MEET, ASSET_17C0_DIALOG_SCROTTY_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, ZOOMBOX_SPRITE_65_SCROTTY, 0, 0xC, 0x20, 0x3C, 0};
+subaddiedialog_UnkStruct0 D_808013B4_chdinofamilymother = {FLAG_15D_DIALOG_TDL_SCROTTY, 0x4B0, ASSET_17BB_DIALOG_SCROTTY_FIRST_MEET_SCRUT_RETURNED, ASSET_17C0_DIALOG_SCROTTY_REMINDER, 0x601, ASSET_120B_DIALOG_NPC_REFUSE_TRANSFORMATION, 0, ZOOMBOX_SPRITE_65_SCROTTY, 0, 0xC, 0x20, 0x3C, 0};
 f32 D_808013D0_chdinofamilymother[3] = {-8e+02f, 0.0f, -2.3e+03f};
 f32 D_808013DC_chdinofamilymother[4] = {6e+02f, 6e+02f, 7e+02f, 2e+02f};
 
@@ -84,7 +84,7 @@ void func_808000A0_chdinofamilymother(Actor* arg0)
     case 9:
         if (_subaddiedialog_entrypoint_4(DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x4B0, 0) != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17C6_DIALOG_SCROTTY_DONE, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17C6_DIALOG_SCROTTY_DONE, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
         }
         break;
     }
@@ -189,14 +189,14 @@ s32 func_80800218_chdinofamilymother(Actor *actor, s32 msg, s32 msg_arg)
 
                 switch (msg_arg) {
                     case 0:
-                        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C3_DIALOG_SCROTTY_THANKS_SCRAT_HEALED, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
+                        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C3_DIALOG_SCROTTY_THANKS_SCRAT_HEALED, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
                         break;
                     case 1:
-                        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C4_DIALOG_SCROTTY_THANKS_SCRIT_ENLARGED, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
+                        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C4_DIALOG_SCROTTY_THANKS_SCRIT_ENLARGED, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
                         func_8080119C_chdinofamilymother(actor, 3, 1, 0x2000);
                         break;
                     case 2:
-                        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C5_DIALOG_SCROTTY_THANKS_SCRUT_RETURNED, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, 0x65);
+                        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17C5_DIALOG_SCROTTY_THANKS_SCRUT_RETURNED, 12, DINOFAMILYMOTHER_DATA(actor)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
                 }
             }
             return 1;
@@ -219,11 +219,11 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 0, 0x10);
             if (character_getTransform(character_getActiveIndex()) == TRANSFORM_A_BANJO)
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1815_DIALOG_SCROTTY_SCRAT_SICK_AS_BANJO, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1815_DIALOG_SCROTTY_SCRAT_SICK_AS_BANJO, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
             }
             else
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BC_DIALOG_SCROTTY_SCRAT_SICK, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BC_DIALOG_SCROTTY_SCRAT_SICK, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
             }
             event_sendToActorsOfType(PROP_291_SCRAT_SICK, EVENT_37_RESTART_ANIM, 0);
             break;
@@ -232,7 +232,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         arg1 = 3;
         if (flag_getValue(FLAG_15F_MUMBO_MAGIC_ENLARGE_SCRIT) == 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BD_DIALOG_SCROTTY_SCRIT_SMALL, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BD_DIALOG_SCROTTY_SCRIT_SMALL, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 2, 0x10);
             break;
         }
@@ -253,15 +253,15 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
                 sp2C = ASSET_1817_DIALOG_SCROTTY_SCRUT_MISSING_AS_KAZOOIE;
                 break;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, sp2C, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, sp2C, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 4, 0x10);
             break;
         }
     case 5:
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BF_DIALOG_SCROTTY_HELP_ACCEPTED, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17BF_DIALOG_SCROTTY_HELP_ACCEPTED, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
         break;
     case 6:
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17C1_DIALOG_SCROTTY_COMPLETE, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17C1_DIALOG_SCROTTY_COMPLETE, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
         func_80801118_chdinofamilymother(arg0, arg0->unk0, 0x1D, 0x30);
         break;
     case 7:
@@ -269,12 +269,12 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         {
             collectable_spawnItem(JIGGY_2B_TDL_SCROTTY, TYPE_1_JIGGY, NULL, 1U, NULL);
             func_80801118_chdinofamilymother(arg0, arg0->unk0, 9, 0x10);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1818_DIALOG_MUMBO_TDL_PASS_SCROTTY_JIGGY, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1818_DIALOG_MUMBO_TDL_PASS_SCROTTY_JIGGY, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
         }
         else
         {
             func_800D0C78(0x2BU, TYPE_1_JIGGY, 0U);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17C2_DIALOG_SCROTTY_REFUSE_SECOND_JIGGY, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17C2_DIALOG_SCROTTY_REFUSE_SECOND_JIGGY, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
         }
         break;
     case 9:

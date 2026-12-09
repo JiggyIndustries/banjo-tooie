@@ -192,7 +192,7 @@ void func_80800018_chwaspnestgame(Actor *actor, s32 state)
             }
             func_800FDC28(0);
             comusic_playTrack(unk_0);
-            _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 6, 0, 0x99);
+            _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 6, 0, ZOOMBOX_SPRITE_99_ZUBBA);
             break;
         case 5:
             func_80090708(0);
@@ -290,7 +290,7 @@ void func_8080047C_chwaspnestgame(Actor *this)
                 local2 = actor_getAdditionalMem(this, 0);
                 func_80090708(2);
                 _susubgame_entrypoint_5(this, &local2->unk24, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x99);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, ZOOMBOX_SPRITE_99_ZUBBA);
                 func_80101FDC(this, 3);
             }
     }
@@ -315,19 +315,19 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                 func_80090708(2);
                 if (game_isReplayMinigame()) {
                     _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
-                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_144D_DIALOG_ZUBBA_SHOOTOUT_REPLAY_INTRO, 6, 0, 0x99);
+                    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_144D_DIALOG_ZUBBA_SHOOTOUT_REPLAY_INTRO, 6, 0, ZOOMBOX_SPRITE_99_ZUBBA);
                 } else if (flag_getValue(FLAG2_6E6_CCL_ZUBBAS_NEST_SHOOTOUT_PLAYED)) {
                     _susubgame_entrypoint_5(actor, &data->unk24, 5, 1, 0);
                     no_jiggy = !collectable_isSpawned(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY);
                     no_page = !collectable_isSpawned(CHEATO_PAGE_18_CCL_ZUBBAS_NEST, TYPE_4_CHEATO);
                     _subaddiedialog_entrypoint_11(actor->unk0, -no_page - no_jiggy + 0x144B, 6, 0,
-                                                  0x99);
+                                                  ZOOMBOX_SPRITE_99_ZUBBA);
                 } else {
                     _susubgame_entrypoint_6(actor, &data->unk24, 8, 0x20, 0);
                     no_jiggy = !collectable_isSpawned(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY);
                     no_page = !collectable_isSpawned(CHEATO_PAGE_18_CCL_ZUBBAS_NEST, TYPE_4_CHEATO);
                     _subaddiedialog_entrypoint_11(actor->unk0, -no_page - no_jiggy + 0x1407, 6, 0,
-                                                  0x99);
+                                                  ZOOMBOX_SPRITE_99_ZUBBA);
                     flag_setValueTrue(CCL_ZUBBAS_NEST_SPECIFIC_FLAG_0_ZUBBAS_NEST_SHOOTOUT_INTRO_ACTIVE);
                     actor_queueSpawnCall(actor, 0);
                 }
@@ -366,7 +366,7 @@ s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
                 return 0;
             }
             event_sendToActorsOfType(PROP_1E4_ZUBBA_SHOOTOUT_ZUBBA, EVENT_45_MINIGAME_CLEAR, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x99);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, ZOOMBOX_SPRITE_99_ZUBBA);
             func_80101FDC(actor, 3);
             break;
         default:
@@ -459,7 +459,7 @@ s32 func_80800DE4_chwaspnestgame(Actor *controller, s32 phase)
         case 0:
             if ((collectable_isSpawned(JIGGY_4B_CCL_ZUBBAS_NEST, TYPE_1_JIGGY) == 0) && (WASPNESTGAME2_DATA(controller)->unkC >= 0x32)) {
                 _susubgame_entrypoint_5(controller, &state->unk24, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(controller->unk0, ASSET_140B_DIALOG_ZUBBA_SHOOTOUT_WIN_FIRST_PRIZE_TOO, 4, 0, 0x99);
+                _subaddiedialog_entrypoint_11(controller->unk0, ASSET_140B_DIALOG_ZUBBA_SHOOTOUT_WIN_FIRST_PRIZE_TOO, 4, 0, ZOOMBOX_SPRITE_99_ZUBBA);
                 return 4;
             }
             func_80800018_chwaspnestgame(controller, 5);
@@ -597,7 +597,7 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
     }
 
     if (next_dialog != 0) {
-        _subaddiedialog_entrypoint_11(controller->unk0, next_dialog, dialog_arg, 0, 0x99);
+        _subaddiedialog_entrypoint_11(controller->unk0, next_dialog, dialog_arg, 0, ZOOMBOX_SPRITE_99_ZUBBA);
     }
 }
 

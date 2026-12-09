@@ -240,7 +240,7 @@ void func_8080000C_chstatueboss(Actor *actor)
     func_800F8294(unk_0, data->unkF4.position);
     func_800F497C(unk_0);
     func_80800DA8_chstatueboss(actor, 6);
-    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F41_DIALOG_TARGITZAN_RETURN, 6, actor->position, 0xB2);
+    _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F41_DIALOG_TARGITZAN_RETURN, 6, actor->position, ZOOMBOX_SPRITE_B2_TARGITZAN);
     actor_queueSpawnCall(actor, 3);
     actor_queueSpawnCall(actor, 4);
     data->unk1CC = 1;
@@ -289,7 +289,7 @@ void func_80800298_chstatueboss(Actor *actor)
                     data->unk1D0 = 1;
 
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F43_DIALOG_TARGITZAN_ARENA_ENTER, 0x44, actor->position,
-                                                  0xB2);
+                                                  ZOOMBOX_SPRITE_B2_TARGITZAN);
                 }
             }
 
@@ -308,7 +308,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801A6C_chstatueboss(actor, 0.35f);
 
             if (func_80101DDC(actor)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F33_DIALOG_TARGITZAN_INTRO_1, 6, actor->position, 0xB2);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F33_DIALOG_TARGITZAN_INTRO_1, 6, actor->position, ZOOMBOX_SPRITE_B2_TARGITZAN);
 
                 func_80800DA8_chstatueboss(actor, 4);
             }
@@ -327,7 +327,7 @@ void func_80800298_chstatueboss(Actor *actor)
             func_80801AC4_chstatueboss(actor, unk_1);
 
             if (func_80101DDC(actor)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F34_DIALOG_TARGITZAN_INTRO_2, 6, actor->position, 0xB2);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F34_DIALOG_TARGITZAN_INTRO_2, 6, actor->position, ZOOMBOX_SPRITE_B2_TARGITZAN);
 
                 func_80800DA8_chstatueboss(actor, 6);
             }
@@ -543,7 +543,7 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0xB2);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, ZOOMBOX_SPRITE_B2_TARGITZAN);
             break;
         case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
@@ -664,7 +664,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
                                      actor->scale, 0);
             return;
         case 9:
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F35_DIALOG_TARGITZAN_FIRST_SECTION_DESTROYED, 6, actor->position, 0xB2);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F35_DIALOG_TARGITZAN_FIRST_SECTION_DESTROYED, 6, actor->position, ZOOMBOX_SPRITE_B2_TARGITZAN);
             func_80801E24_chstatueboss(actor, 10, 48);
         case 13:
         case 17:
@@ -690,7 +690,7 @@ void func_80800DA8_chstatueboss(Actor *actor, s32 state)
             return;
         case 23:
             func_80801E24_chstatueboss(actor, 20, 48);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F36_DIALOG_TARGITZAN_DEFEAT, 6, actor->position, 0xB2);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F36_DIALOG_TARGITZAN_DEFEAT, 6, actor->position, ZOOMBOX_SPRITE_B2_TARGITZAN);
             return;
         case 24:
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808027C8_chstatueboss);

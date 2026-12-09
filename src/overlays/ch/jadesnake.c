@@ -145,7 +145,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_434_DIALOG_MT_SSSLUMBER);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F3C_DIALOG_SSSLUMBER_FIRST_MEET, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F3C_DIALOG_SSSLUMBER_FIRST_MEET, 0xCU, arg0->position, ZOOMBOX_SPRITE_46_SSSLUMBER);
                 func_80102424(arg0, 5);
             }
         }
@@ -182,7 +182,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_435_DIALOG_MT_SSSLUMBER_BACK_TO_SLEEP);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F3D_DIALOG_SSSLUMBER_BACK_TO_SLEEP, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F3D_DIALOG_SSSLUMBER_BACK_TO_SLEEP, 0xCU, arg0->position, ZOOMBOX_SPRITE_46_SSSLUMBER);
                 func_80102424(arg0, 7);
             }
         }

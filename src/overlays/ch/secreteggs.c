@@ -145,7 +145,7 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             }
             if (var_a1 != 0)
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 4, arg0->position, 0x6F);
+                _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 4, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS);
             }
             inventory_incrementValue(ITEM_52_SNS_EGG);
             func_80800000_chsecreteggs(arg0);

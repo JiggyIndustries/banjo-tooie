@@ -50,7 +50,7 @@ s32 chtemplebossdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             if (arg2 != index) {
                 return FALSE;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, index ? ASSET_F3B_DIALOG_TARGITZAN_REALLY_SACRED_CHAMBER_OPEN : ASSET_F3A_DIALOG_TARGITZAN_SLIGHTLY_SACRED_CHAMBER_OPEN, 0x106, arg0->position, 0xB2);
+            _subaddiedialog_entrypoint_11(arg0->unk0, index ? ASSET_F3B_DIALOG_TARGITZAN_REALLY_SACRED_CHAMBER_OPEN : ASSET_F3A_DIALOG_TARGITZAN_SLIGHTLY_SACRED_CHAMBER_OPEN, 0x106, arg0->position, ZOOMBOX_SPRITE_B2_TARGITZAN);
             break;
 
         case EVENT_2E_ACTOR_DIALOG_ENDED:

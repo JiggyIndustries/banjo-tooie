@@ -54,7 +54,7 @@ void func_80800000_chtoxicroomprops(Actor* this)
             if (!this->unk74_30 && this->rotation[1] == 193.0f) {
                 this->unk74_30 = TRUE;
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(this->unk0, ASSET_133D_DIALOG_MR_TANNOY_DETOX_COUNTDOWN, 7, this->position, 0xA3);
+                _subaddiedialog_entrypoint_11(this->unk0, ASSET_133D_DIALOG_MR_TANNOY_DETOX_COUNTDOWN, 7, this->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
             }
             if (rand_f() < 0.1f && _subaddiefade_entrypoint_0(other) > 0x50) {
                 pos = D_808009A0_chtoxicroomprops;

@@ -302,7 +302,7 @@ s32 func_80800CB0_chtoxicroombits(Actor* this, s32 msg, s32 arg2)
             } else {
                 if (!flag_getValue(FLAG2_6AB_DIALOG_GI_MR_TANNOY_TOXIC_GAS_ALERT)) {
                     _chmrtannoy_entrypoint_0();
-                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_133E_DIALOG_MR_TANNOY_TOXIC_GAS_ALERT, 7, this->position, 0xA3);
+                    _subaddiedialog_entrypoint_11(this->unk0, ASSET_133E_DIALOG_MR_TANNOY_TOXIC_GAS_ALERT, 7, this->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
                     flag_setValueTrue(FLAG2_6AB_DIALOG_GI_MR_TANNOY_TOXIC_GAS_ALERT);
                 } else {
                     hudtimer_pushWaterType(4);

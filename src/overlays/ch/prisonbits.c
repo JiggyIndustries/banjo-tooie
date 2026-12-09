@@ -134,7 +134,7 @@ void func_808000C0_chprisonbits(Actor* arg0)
     arg0->unk64_19 = flag_getValue(FLAG_0D5_MT_PRISON_COMPOUND_CELL_DOOR_OPEN);
 }
 
-subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {FLAG_05B_DIALOG_MT_DILBERTA, 350, ASSET_F16_DIALOG_DILBERTA_MT_FIRST_MEET, ASSET_F17_DIALOG_DILBERTA_MT_REMINDER, 641, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 50, 0, 12, 0, 0, 6};
+subaddiedialog_UnkStruct0 D_80801100_chprisonbits = {FLAG_05B_DIALOG_MT_DILBERTA, 350, ASSET_F16_DIALOG_DILBERTA_MT_FIRST_MEET, ASSET_F17_DIALOG_DILBERTA_MT_REMINDER, 641, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_32_DILBERTA, 0, 12, 0, 0, 6};
 s16 D_8080111C_chprisonbits[8] = {19, SFX_402_BANJO_LANDING_02, 22, 14000, 10, 281, 0, 0};
 s16 D_8080112C_chprisonbits[6] = {19, SFX_44C_WALKING_NOISE_3, 22, 15000, 0, 0};
 s16 D_80801138_chprisonbits[6] = {19, SFX_43A_BANJO_HUIII, 13, 460, 509, 0};
@@ -292,7 +292,7 @@ void func_80800518_chprisonbits(Actor *actor)
                 _capod_entrypoint_22();
                 func_800F7F98(character_getActiveIndex(), 0);
                 _susubgame_entrypoint_5(actor, &state->game, 3, 1, 0x2000);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F18_DIALOG_DILBERTA_MT_BOULDER_BROKEN, 0xE, actor->position, 0x32);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F18_DIALOG_DILBERTA_MT_BOULDER_BROKEN, 0xE, actor->position, ZOOMBOX_SPRITE_32_DILBERTA);
                 func_80102424(actor, 4);
             }
             break;
@@ -357,7 +357,7 @@ s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_49_MAP_LOADED:
             if (arg2 == 0xC) {
                 _susubgame_entrypoint_6(arg0, &((PrisonBitsMem*)actor_getAdditionalMem(arg0, 0))->game, 0x11, 0x2820, NULL);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F42_DIALOG_DILBERTA_MT_CUTSCENE, 0x44, arg0->position, 0x32);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_F42_DIALOG_DILBERTA_MT_CUTSCENE, 0x44, arg0->position, ZOOMBOX_SPRITE_32_DILBERTA);
                 func_80102424(arg0, 9);
                 break;
             }
@@ -464,7 +464,7 @@ void chprisonbits_entrypoint_5(Prop *arg0, Unk80132ED0 *arg1)
     actor = _subaddiefind_entrypoint_2(PROP_117_MT_DILBERTA, NULL);
     if (actor != NULL && !flag_getValue(FLAG2_6A4_DIALOG_MT_DILBERTA_CALL_FOR_HELP)) {
         _susubgame_entrypoint_6(actor, &((PrisonBitsMem*)actor_getAdditionalMem(actor, 0))->game, 2, 0x430, NULL);
-        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F4F_DIALOG_DILBERTA_MT_CALL_FOR_HELP, 0x44, actor->position, 0x32);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_F4F_DIALOG_DILBERTA_MT_CALL_FOR_HELP, 0x44, actor->position, ZOOMBOX_SPRITE_32_DILBERTA);
         func_80102424(actor, 9);
         flag_setValueTrue(FLAG2_6A4_DIALOG_MT_DILBERTA_CALL_FOR_HELP);
     }

@@ -196,7 +196,7 @@ void func_80800104_chevilspirit(Actor *actor)
             func_80801344_chevilspirit(actor);
             if (func_800DB9B0()) {
                 flag_setValueTrue(FLAG_038_DIALOG_SM_BOTTLES_REVENGE_DIGGER_TUNNEL);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15CA_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_DIGGER_TUNNEL, 0x44, 0, 0xBB);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15CA_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_DIGGER_TUNNEL, 0x44, 0, ZOOMBOX_SPRITE_BB_EVIL_SPIRIT);
                 func_80102424(actor, 3);
             }
             break;
@@ -277,7 +277,7 @@ void func_80800104_chevilspirit(Actor *actor)
             func_801078DC(actor, &state->unk3C);
             if (_subaddiefade_entrypoint_0(actor) == 0xFF) {
                 func_80102424(actor, 0xC);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15CB_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INSTRUCTIONS, 6, actor->position, 0xBB);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15CB_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INSTRUCTIONS, 6, actor->position, ZOOMBOX_SPRITE_BB_EVIL_SPIRIT);
             }
             break;
         case 13:
@@ -288,7 +288,7 @@ void func_80800104_chevilspirit(Actor *actor)
             }
             if (timer_done && func_8010CAC0(actor->position, 500)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 4) + 0x15C6, 0x44,
-                                              actor->position, 0xBB);
+                                              actor->position, ZOOMBOX_SPRITE_BB_EVIL_SPIRIT);
                 func_80102424(actor, 0xE);
             }
             break;
@@ -837,7 +837,7 @@ void func_80801C04_chevilspirit(Actor *actor)
             func_80102424(actor, 9);
             func_800F82D4(character_getActiveIndex(), 1);
             _susubgame_entrypoint_6(actor, (&state->unk40), 8, 0x20, 0);
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15C5_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INTRO, 6, pos, 0xBB);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_15C5_DIALOG_EVIL_SPIRIT_BOTTLES_REVENGE_INTRO, 6, pos, ZOOMBOX_SPRITE_BB_EVIL_SPIRIT);
         }
     }
     if (func_800BF8E4() && !func_80800FF8_chevilspirit(actor)) {

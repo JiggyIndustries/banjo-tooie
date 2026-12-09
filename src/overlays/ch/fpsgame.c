@@ -594,7 +594,7 @@ void func_80800FF4_chfpsgame(Actor *actor)
     switch (ctrl->state) {
         case 0:
             if (func_800C954C() == 0) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 0x22, 0, 0x6F);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 0x22, 0, ZOOMBOX_SPRITE_6F_JAMJARS);
                 func_80800CF8_chfpsgame(actor, 1);
             }
 

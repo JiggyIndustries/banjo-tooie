@@ -189,7 +189,7 @@ void func_8080016C_chhoopswoop(Actor *param_0)
                 _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
                 func_80101FDC(param_0, 5);
                 _subaddiedialog_entrypoint_11(param_0->unk0, local_0->unkC,
-                                              local_0->unk10, NULL, 0x22);
+                                              local_0->unk10, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
                 // Matching: empty block needed for the match.
                 if (param_0) {
                 }
@@ -220,7 +220,7 @@ s32 func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
             break;
         case EVENT_32_PLAYER_GOTO_DONE:
             _subaddiedialog_entrypoint_11(param_0->unk0, game_isReplayMinigame() ? ASSET_1119_DIALOG_GRUNTY_WW_HOOP_HURRY_REPLAY_INTRO : ASSET_10C1_DIALOG_GRUNTY_WW_HOOP_HURRY_INTRO, 0x46,
-                                          param_0->position, 0x22);
+                                          param_0->position, ZOOMBOX_SPRITE_22_GRUNTY);
             func_800F82D4(character_getActiveIndex(), 2);
             break;
         case EVENT_57_DIALOG_CAMERA_REQUEST:
@@ -249,7 +249,7 @@ void func_808004BC_chhoopswoop(Actor *param_0)
             _susubgame_entrypoint_6(param_0, &local_0->unk4C4, 0, 0x20, 0);
         } else {
             _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, param_0->position, 0x22);
+            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, param_0->position, ZOOMBOX_SPRITE_22_GRUNTY);
             func_800F82D4(character_getActiveIndex(), 2);
         }
         func_80101FDC(param_0, 2);
@@ -257,7 +257,7 @@ void func_808004BC_chhoopswoop(Actor *param_0)
     }
     func_800F8300(character_getActiveIndex(), 2, 0);
     _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
-    _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, 0x22);
+    _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
 }
 
 void func_80800620_chhoopswoop(Actor *param_0)
@@ -349,12 +349,12 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
             if (param_2 > 0) {
                 flag_setValueTrue(WW_HOOP_HURRY_SPECIFIC_FLAG_0_RULES_ACTIVE);
                 _susubgame_entrypoint_6(param_0, &local_0->unk4C4, 7, 0x20, 0);
-                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_10C2_DIALOG_GRUNTY_WW_HOOP_HURRY_INSTRUCTIONS, 0x44, 0, 0x22);
+                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_10C2_DIALOG_GRUNTY_WW_HOOP_HURRY_INSTRUCTIONS, 0x44, 0, ZOOMBOX_SPRITE_22_GRUNTY);
                 actor_queueSpawnCall(param_0, 0);
             } else {
                 _plcamera_entrypoint_8(character_getActiveIndex());
                 _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
-                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0x22);
+                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_22_GRUNTY);
             }
             flag_setValueTrue(FLAG_1AD_DIALOG_WW_HOOP_HURRY_INSTRUCTIONS);
             _gcfrontend_entrypoint_9(0x67);
@@ -362,13 +362,13 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
         case ASSET_10C2_DIALOG_GRUNTY_WW_HOOP_HURRY_INSTRUCTIONS:
             _plcamera_entrypoint_8(character_getActiveIndex());
             _susubgame_entrypoint_5(param_0, &local_0->unk4C4, 5, 1, 0);
-            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, 0x22);
+            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, 0, ZOOMBOX_SPRITE_22_GRUNTY);
             break;
         case ASSET_10C3_DIALOG_GRUNTY_WW_HOOP_HURRY_NEW_BEST_SCORE:
         case ASSET_10F5_DIALOG_GRUNTY_WW_HOOP_HURRY_LOSE:
         case ASSET_10F6_DIALOG_GRUNTY_WW_HOOP_HURRY_BEST_SCORE_NOT_BEATEN:
         case ASSET_10F7_DIALOG_GRUNTY_WW_HOOP_HURRY_BEST_SCORE_EQUALED:
-            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, 0x22);
+            _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x46, 0, ZOOMBOX_SPRITE_22_GRUNTY);
             break;
         case ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN:
             func_800F82D4(character_getActiveIndex(), 0);
@@ -565,7 +565,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
     switch (param_0->unk70_10) {
         case 1:
             if (!func_800C954C() && !flag_getValue(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT)) {
-                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, NULL, 0x22);
+                _subaddiedialog_entrypoint_11(param_0->unk0, ASSET_CEC_DIALOG_MINIGAME_COUNTDOWN, 7, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
                 func_80101FDC(param_0, 2);
             }
             break;
@@ -588,7 +588,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
             if (_susubgame_entrypoint_9() || timer_reachedZero(&local_2->unk9F8)) {
                 _susubgame_entrypoint_5(param_0, &local_2->unk4C4, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, local_2->unkC,
-                                              local_2->unk10, NULL, 0x22);
+                                              local_2->unk10, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
                 func_80101FDC(param_0, 5);
             }
     }

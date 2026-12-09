@@ -18,7 +18,7 @@ ActorData D_808008C8_chjiggytemple = {MARKER_158_GENERIC, PROP_1E6_DISCIPLE_JIGG
     actor_draw, 0x3E8, 0, 0.0f, 0, 0, {{0, 296}}, func_808000A8_chjiggytemple,
     NULL, 0, 0, NULL, actor_new, {{-32768, 9218}}, func_808000B0_chjiggytemple,
     NULL};
-subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {FLAG_3ED_DIALOG_IOH_JIGGYWIGGY_DISCIPLE, 300, ASSET_1505_DIALOG_JIGGYWIGGY_DISCIPLE_FIRST_MEET, ASSET_1506_DIALOG_JIGGYWIGGY_DISCIPLE_REPEAT, 0xFFFFFFFF, 0, 0, 152, 0, 8, 6, 40, 0};
+subaddiedialog_UnkStruct0 D_80800910_chjiggytemple = {FLAG_3ED_DIALOG_IOH_JIGGYWIGGY_DISCIPLE, 300, ASSET_1505_DIALOG_JIGGYWIGGY_DISCIPLE_FIRST_MEET, ASSET_1506_DIALOG_JIGGYWIGGY_DISCIPLE_REPEAT, 0xFFFFFFFF, 0, 0, ZOOMBOX_SPRITE_98_JIGGYWIGGY_DISCIPLE, 0, 8, 6, 40, 0};
 ActorData D_8080092C_chjiggytemple = {MARKER_0AC_DOOR, PROP_1E7_IOH_JIGGYWIGGY_TEMPLE_DOOR, ASSET_968_MODEL_IOH_JIGGYWIGGY_TEMPLE_DOOR, 1, NULL, _chdoor_update, func_80102EC0, actor_draw, 0,
     0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800320_chjiggytemple, actor_new,
     {{-32768, 9218}}, func_80800438_chjiggytemple, NULL};
@@ -99,7 +99,7 @@ s32 func_808000B0_chjiggytemple(Actor* this, s32 msg, s32 arg2)
                     break;
             }
             if (textId) {
-                _subaddiedialog_entrypoint_11(this->unk0, textId, 0xF, this->position, 0x98);
+                _subaddiedialog_entrypoint_11(this->unk0, textId, 0xF, this->position, ZOOMBOX_SPRITE_98_JIGGYWIGGY_DISCIPLE);
             }
             break;
 

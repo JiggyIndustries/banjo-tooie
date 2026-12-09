@@ -246,7 +246,7 @@ void func_80800018_changlerboss(Actor *actor)
         func_800F608C(player, 1);
         func_800F8294(player, data->unkD4.position);
         _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1028_DIALOG_LORD_WOO_FAK_FAK_RETRY, 0x106,
-                                      actor->position, 0xB4);
+                                      actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
         func_808021E4_changlerboss(actor, 0x12, 0x30);
         data->unk12A = 1;
         return;
@@ -309,7 +309,7 @@ void func_808002E0_changlerboss(Actor *actor)
                     data->unk12E = 1;
 
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_103E_DIALOG_KAZOOIE_JRL_WOO_FAK_FAK_JIGGY_SPOTTED, 0x144,
-                                                  actor->position, 0xB4);
+                                                  actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
                 }
             }
 
@@ -338,7 +338,7 @@ void func_808002E0_changlerboss(Actor *actor)
                 func_808012E0_changlerboss(actor, 4);
 
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1027_DIALOG_LORD_WOO_FAK_FAK_MEET, 0x106,
-                                              actor->position, 0xB4);
+                                              actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
 
                 func_808021E4_changlerboss(actor, 0xA, 0x30);
             }
@@ -401,7 +401,7 @@ void func_808002E0_changlerboss(Actor *actor)
                         break;
                     case 5:
                         _subaddiedialog_entrypoint_11(actor->unk0, ASSET_102A_DIALOG_LORD_WOO_FAK_FAK_FIRST_BOIL_HIT, 0x106,
-                                                      actor->position, 0xB4);
+                                                      actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
 
                         func_808012E0_changlerboss(actor, 0xA);
                         break;
@@ -553,7 +553,7 @@ void func_808002E0_changlerboss(Actor *actor)
 
                 if (data->unk96 == 5) {
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1036_DIALOG_LORD_WOO_FAK_FAK_FIRST_EYE_HIT, 0x106,
-                                                  actor->position, 0xB4);
+                                                  actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
 
                     func_808012E0_changlerboss(actor, 0x17);
                 } else {
@@ -584,7 +584,7 @@ void func_808002E0_changlerboss(Actor *actor)
                         dialog_var = rand_iBounded(0, 4);
 
                         _subaddiedialog_entrypoint_11(actor->unk0, dialog_var + 0x1037, 0x144,
-                                                      actor->position, 0xB4);
+                                                      actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
 
                         func_808012E0_changlerboss(actor, 0x1B);
                     }
@@ -674,7 +674,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
             if (!game_isReplayMinigame()) {
                 return 0;
             }
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, 0xB4);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_CEB_DIALOG_MINIGAME_PLAY_AGAIN, 0x146, actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
             break;
         case EVENT_9F_PLAYER_DIED:
             func_800FDC28(0);
@@ -758,7 +758,7 @@ void func_80801070_changlerboss(Actor *actor, s32 param_1)
     if (flag_getValue(FLAG_377_JRL_LORD_WOO_FAK_FAK_DEFEATED)) {
         if (actor->unk70_10 == 0x1A) {
             _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 3) + 0x103B, 0x144,
-                                          actor->position, 0xB4);
+                                          actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
             func_808012E0_changlerboss(actor, 0x1B);
         }
     } else {
@@ -856,7 +856,7 @@ void func_808012E0_changlerboss(Actor *actor, s32 state)
             func_800D2770(0xFE, 0);
             return;
         case 12:
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_102B_DIALOG_LORD_WOO_FAK_FAK_BOILS_DESTROYED, 0x106, actor->position, 0xB4);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_102B_DIALOG_LORD_WOO_FAK_FAK_BOILS_DESTROYED, 0x106, actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
             return;
         case 17:
             actor->unk58 = 2.0f;
@@ -877,7 +877,7 @@ void func_808012E0_changlerboss(Actor *actor, s32 state)
             func_808021E4_changlerboss(actor, 22, 56);
             return;
         case 25:
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1029_DIALOG_LORD_WOO_FAK_FAK_DEFEAT, 0x106, actor->position, 0xB4);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1029_DIALOG_LORD_WOO_FAK_FAK_DEFEAT, 0x106, actor->position, ZOOMBOX_SPRITE_B4_LORD_WOO_FAK_FAK);
             return;
         case 26:
             func_80109FE8(actor, 1);

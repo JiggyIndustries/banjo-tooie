@@ -605,7 +605,7 @@ void func_80800C08_chdragonbrothers(Actor *actor)
 void func_80800D20_chdragonbrothers(Actor *actor, s16 dialog_id, u32 flags)
 {
     flags |= 6;
-    gcdialog_showDialog(dialog_id, flags, actor->position, actor->unk0, 0, 0, actor->unk7A_8 ? 0x75 : 0x76);
+    gcdialog_showDialog(dialog_id, flags, actor->position, actor->unk0, 0, 0, actor->unk7A_8 ? ZOOMBOX_SPRITE_75_CHILLY_WILLY : ZOOMBOX_SPRITE_76_CHILLI_BILLI);
     actor->unk74_30 = 1;
 }
 

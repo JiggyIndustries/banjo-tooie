@@ -506,7 +506,7 @@ void func_80800FE0_gczoombox(ZoomBox *zoombox)
     } else if (zoombox->unk1E4_19) {
         graphics_setSimpleTextFont(2);
     }
-    if (zoombox->portrait_id == 0x44) {
+    if (zoombox->portrait_id == ZOOMBOX_SPRITE_44_NONE) {
         text_x = zoombox->unk1AE + 4.0f * zoombox->unk1DC;
     } else if (zoombox->unk1E4_24) {
         if (getGameMode() == 4) {
@@ -563,7 +563,7 @@ void func_808014A8_gczoombox(ZoomBox *zoombox, GraphicsBuffers *gfx, s32 x, s32 
     // Matching: the extra temporaries here are needed for the match.
     f32 scale_copy;
     f32 scale;
-    if (zoombox->portrait_id != 0x44) {
+    if (zoombox->portrait_id != ZOOMBOX_SPRITE_44_NONE) {
         scale = zoombox->unk1DC;
         scale_copy = zoombox->unk1DC;
         _fxdialog_entrypoint_4(
@@ -1081,7 +1081,7 @@ void gczoombox_entrypoint_4(ZoomBox *zoombox)
 // Load the portrait asset; 0x44 means no portrait.
 void func_80802B94_gczoombox(ZoomBox *box, s32 portrait_id)
 {
-    if (portrait_id != 0x44) {
+    if (portrait_id != ZOOMBOX_SPRITE_44_NONE) {
         box->asset = _gczoomboxdata_entrypoint_1(portrait_id);
         box->frame_count = func_800AF5A0(asset_load(box->asset));
         box->frame = 0;

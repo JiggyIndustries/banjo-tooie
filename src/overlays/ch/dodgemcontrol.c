@@ -330,7 +330,7 @@ void func_8080061C_chdodgemcontrol(Actor *args, int dialog_id, int flags)
             comusic_playTrack(0x17);
             func_800FDC28(0);
     }
-    _subaddiedialog_entrypoint_11(args->unk0, dialog_id, flags, args->position, 0x22);
+    _subaddiedialog_entrypoint_11(args->unk0, dialog_id, flags, args->position, ZOOMBOX_SPRITE_22_GRUNTY);
 }
 
 void func_808006CC_chdodgemcontrol(Actor *actor, s32 dialog_id, s32 choice)
@@ -1842,15 +1842,15 @@ void func_808042A4_chdodgemcontrol(Unk80132ED0 *param_0, s32 param_1)
             switch (local_0->unk6C_0) {
                 case 1:
                     _subaddiedialog_entrypoint_11(local_0->unk3C, ASSET_10BB_DIALOG_DODGEM_CAR_TAUNT_1, 4, local_0->position,
-                                                  0x78);
+                                                  ZOOMBOX_SPRITE_78_DODGEM_ORANGE);
                     break;
                 case 2:
                     _subaddiedialog_entrypoint_11(local_0->unk3C, ASSET_10BD_DIALOG_DODGEM_CAR_TAUNT_2, 4, local_0->position,
-                                                  0x78);
+                                                  ZOOMBOX_SPRITE_78_DODGEM_ORANGE);
                     break;
                 case 3:
                     _subaddiedialog_entrypoint_11(local_0->unk3C, ASSET_10BC_DIALOG_DODGEM_CAR_TAUNT_3, 4, local_0->position,
-                                                  0x78);
+                                                  ZOOMBOX_SPRITE_78_DODGEM_ORANGE);
             }
         case 3:
             switch (local_0->unk6C_0) {

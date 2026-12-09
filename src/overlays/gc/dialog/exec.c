@@ -211,7 +211,7 @@ void func_8080052C_gcdialogexec(DialogExec *dialog)
         string_copy(dialog->unk130, _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, ASSET_1865_DIALOG_YES_NO_PROMPTS),
                                                                 dialog->unk158));
         _gldbstring_free(ASSET_1865_DIALOG_YES_NO_PROMPTS);
-        dialog->unk12C = _gczoombox_entrypoint_5(0x72, 0x44, 2, 0, func_800C0890);
+        dialog->unk12C = _gczoombox_entrypoint_5(0x72, ZOOMBOX_SPRITE_44_NONE, 2, 0, func_800C0890);
         scale = (D_80802EA0_gcdialogexec)[dialog->unk158];
         _gczoombox_entrypoint_26(dialog->unk12C,
                                  (s32) ((304.0f - scale * 216.0f) * 0.5f), 1.0f, scale, 0);
@@ -530,8 +530,8 @@ void func_80801268_gcdialogexec(DialogExec *dialog, s32 text_id, s32 flags,
         dialog->box_flags[i].busy = 0;
         if (dialog->lines[i][j].command >= 0) {
             if (!dialog->box_flags[i].available) {
-                if (dialog->lines[i][j].command + 0xC != 0x29 &&
-                    dialog->lines[i][j].command + 0xC != 0x84) {
+                if (dialog->lines[i][j].command + 0xC != ZOOMBOX_SPRITE_29_BOTTLES_OTHER_SIDE &&
+                    dialog->lines[i][j].command + 0xC != ZOOMBOX_SPRITE_84_ANGEL_BOTTLES_OTHER_SIDE) {
                     dialog->box[i] = _gczoombox_entrypoint_5(
                         dialog->zoomboxYPosition[i], dialog->lines[i][j].command + 0xC, 0,
                         func_80801020_gcdialogexec(i), func_800C01D8);

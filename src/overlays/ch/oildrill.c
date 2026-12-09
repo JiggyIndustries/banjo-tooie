@@ -405,12 +405,12 @@ s32 func_80801110_choildrill(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_91_ACTOR_STOOD_ON:
             if (func_800F6B94(character_getActiveIndex())) {
                 if (!arg0->unk74_29 && !flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED)) {
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12BE_DIALOG_JAMJARS_HFP_OIL_DRILL_SWITCH, 0xC, arg0->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12BE_DIALOG_JAMJARS_HFP_OIL_DRILL_SWITCH, 0xC, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                     arg0->unk74_29 = 1;
                     return _chswitch_entrypoint_10(arg0, arg1, arg2);
                 }
             } else if (!arg0->unk74_30 && !flag_getValue(FLAG_351_HFP_OIL_DRILL_SWITCH_PRESSED)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12BD_DIALOG_JAMJARS_HFP_OIL_DRILL_SWITCH_TOO_LIGHT, 4, arg0->position, 0x6F);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12BD_DIALOG_JAMJARS_HFP_OIL_DRILL_SWITCH_TOO_LIGHT, 4, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                 arg0->unk74_30 = 1;
             }
             return 0;

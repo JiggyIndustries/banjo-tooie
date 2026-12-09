@@ -64,7 +64,7 @@ s16 D_80801044_chfriesstand[6] = {19, SFX_503_BIG_AL_SERVE_4, 13, 294, 320, 0};
 s16 D_80801050_chfriesstand[6] = {19, SFX_501_BIG_AL_SERVE_2, 13, 294, 320, 0};
 f32 D_8080105C_chfriesstand[4] = {0.81f, 0.84f, 0.865f, -1.0f};
 s16 D_8080106C_chfriesstand[14] = {29, ASSET_95C_SPRITE_PARTICLE_UNKNOWN, 34, 2, 5, 7, 12, 21, 0, 153, 43, 128, 204, 0};
-subaddiedialog_UnkStruct2 D_80801088_chfriesstand = {FLAG_09E_DIALOG_WW_SALTY_JOE, 0, 300, 81, 0, 6, 7, 50, 3};
+subaddiedialog_UnkStruct2 D_80801088_chfriesstand = {FLAG_09E_DIALOG_WW_SALTY_JOE, 0, 300, ZOOMBOX_SPRITE_51_SALTY_JOE, 0, 6, 7, 50, 3};
 
 ActorData* chfriesstand_entrypoint_0(void)
 {
@@ -144,7 +144,7 @@ void func_808000C4_chfriesstand(Actor* arg0)
                     actorMarker_mark_delete(arg0->unk3C);
                     arg0->unk3C = NULL;
                 }
-                _subaddiedialog_entrypoint_11(arg0->unk0, character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO) ? ASSET_110B_DIALOG_SALTY_JOE_SIDEKICK_AS_BANJO : ASSET_10FD_DIALOG_SALTY_JOE_OUT_OF_FRIES, 6, arg0->position, 0x51);
+                _subaddiedialog_entrypoint_11(arg0->unk0, character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO) ? ASSET_110B_DIALOG_SALTY_JOE_SIDEKICK_AS_BANJO : ASSET_10FD_DIALOG_SALTY_JOE_OUT_OF_FRIES, 6, arg0->position, ZOOMBOX_SPRITE_51_SALTY_JOE);
             }
             if (func_80101DDC(arg0)) {
                 arg0->unk6C_0 = 0;
@@ -208,7 +208,7 @@ s32 func_808003B8_chfriesstand(Actor* arg0, s32 msg, s32 arg2)
                 actorList_getFromMarker(arg0->unk3C)->unk64_16 = arg0->unk64_16;
             }
             _capod_entrypoint_13(arg0->unk0, NULL, 0x16, 0x30);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10E0_DIALOG_SALTY_JOE_STAND_OPENED, 4, arg0->position, 0x51);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10E0_DIALOG_SALTY_JOE_STAND_OPENED, 4, arg0->position, ZOOMBOX_SPRITE_51_SALTY_JOE);
             break;
 
         case EVENT_29_MODEL_LOADED:

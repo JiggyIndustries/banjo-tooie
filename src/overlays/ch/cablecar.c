@@ -392,7 +392,7 @@ s32 func_80800BD0_chcablecar(Actor* arg0)
         return FALSE;
     }
     if (!flag_getValue(FLAG2_67F_DIALOG_WW_GRUNTY_CABLE_CAR_INSTRUCTIONS)) {
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10BA_DIALOG_GRUNTY_WW_CABLE_CAR_INSTRUCTIONS, 0xE, NULL, 0x22);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10BA_DIALOG_GRUNTY_WW_CABLE_CAR_INSTRUCTIONS, 0xE, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
         func_80101FDC(arg0, 7);
         flag_setValueTrue(FLAG2_67F_DIALOG_WW_GRUNTY_CABLE_CAR_INSTRUCTIONS);
         return FALSE;
@@ -407,7 +407,7 @@ s32 func_80800BD0_chcablecar(Actor* arg0)
         return FALSE;
     }
     if (character_getTransform(player) != TRANSFORM_1_BK) {
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10B9_DIALOG_GRUNTY_WW_CABLE_CAR_NEED_TWO_RIDERS, 0xF, NULL, 0x22);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_10B9_DIALOG_GRUNTY_WW_CABLE_CAR_NEED_TWO_RIDERS, 0xF, NULL, ZOOMBOX_SPRITE_22_GRUNTY);
         func_80101FDC(arg0, 7);
         return FALSE;
     }

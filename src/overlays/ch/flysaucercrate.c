@@ -132,7 +132,7 @@ s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2)
 void func_8080028C_chflysaucercrate(Actor* arg0, s32 arg1, s32 arg2)
 {
     arg2 |= 4;
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x41);
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, ZOOMBOX_SPRITE_41_SAUCER);
     arg0->unk74_30 = TRUE;
 }
 

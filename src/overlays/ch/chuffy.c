@@ -407,7 +407,7 @@ void func_8080059C_chchuffy(Actor *actor)
 void func_80800818_chchuffy(Actor *state, s32 text_id, s32 flags)
 {
     flags |= 4;
-    _subaddiedialog_entrypoint_11(state->unk0, text_id, flags, state->position, 0x6f);
+    _subaddiedialog_entrypoint_11(state->unk0, text_id, flags, state->position, ZOOMBOX_SPRITE_6F_JAMJARS);
     state->unk74_30 = 1;
 }
 

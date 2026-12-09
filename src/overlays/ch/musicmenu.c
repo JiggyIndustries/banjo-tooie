@@ -104,11 +104,11 @@ ActorAnimation D_8080147C_chmusicmenu[15] = {
     {1.5f, ASSET_2FA_ANIM_SABREMAN_HIT, 1},
     {5.5f, ASSET_32C_ANIM_ALIEN_KID_IDLE, 1},
 };
-MusicMenuConfig D_808014F4_chmusicmenu[12] = {{D_80801300_chmusicmenu, 5, 0xF}, {D_80801314_chmusicmenu, 6, 0x31}, {D_8080132C_chmusicmenu,
-    7, 0x3F}, {D_80801348_chmusicmenu, 7, 0x50}, {D_80801364_chmusicmenu, 0xB, 0x6E},
-    {D_80801390_chmusicmenu, 4, 0xA6}, {D_808013A0_chmusicmenu, 4, 0xAD}, {D_808013B0_chmusicmenu,
-    6, 0xA8}, {D_808013C8_chmusicmenu, 8, 0x69}, {D_808013E8_chmusicmenu, 5, 0x22},
-    {D_808013FC_chmusicmenu, 0x17, 0x7E}, {D_80801458_chmusicmenu, 9, 0x6F}};
+MusicMenuConfig D_808014F4_chmusicmenu[12] = {{D_80801300_chmusicmenu, 5, ZOOMBOX_SPRITE_0F_BOTTLES}, {D_80801314_chmusicmenu, 6, ZOOMBOX_SPRITE_31_CHIEF_BLOATAZIN}, {D_8080132C_chmusicmenu,
+    7, ZOOMBOX_SPRITE_3F_BULLION_BILL}, {D_80801348_chmusicmenu, 7, ZOOMBOX_SPRITE_50_BIG_AL}, {D_80801364_chmusicmenu, 0xB, ZOOMBOX_SPRITE_6E_BLACKEYE},
+    {D_80801390_chmusicmenu, 4, ZOOMBOX_SPRITE_A6_ROCKNUT}, {D_808013A0_chmusicmenu, 4, ZOOMBOX_SPRITE_AD_LOGGO}, {D_808013B0_chmusicmenu,
+    6, ZOOMBOX_SPRITE_A8_BIGGAFOOT}, {D_808013C8_chmusicmenu, 8, ZOOMBOX_SPRITE_69_SUPERSTASH}, {D_808013E8_chmusicmenu, 5, ZOOMBOX_SPRITE_22_GRUNTY},
+    {D_808013FC_chmusicmenu, 0x17, ZOOMBOX_SPRITE_7E_BLOBBELDA}, {D_80801458_chmusicmenu, 9, ZOOMBOX_SPRITE_6F_JAMJARS}};
 
 void func_80800000_chmusicmenu(Actor* arg0)
 {
@@ -143,17 +143,17 @@ void func_808000D0_chmusicmenu(Actor* arg0, NewOptionMenu* arg1)
 
     switch (arg0->unk70_10) {
         case 1:
-            _gcnewoption_entrypoint_32(arg1, 0x6F);
+            _gcnewoption_entrypoint_32(arg1, ZOOMBOX_SPRITE_6F_JAMJARS);
             for (i = 0; i != 12; i++) {
-                if (D_808014F4_chmusicmenu[i].unk5 == 0x50 && rand_percentChance(0.5f)) {
-                    _gcnewoption_entrypoint_31(arg1, i, 0x51);
+                if (D_808014F4_chmusicmenu[i].unk5 == ZOOMBOX_SPRITE_50_BIG_AL && rand_percentChance(0.5f)) {
+                    _gcnewoption_entrypoint_31(arg1, i, ZOOMBOX_SPRITE_51_SALTY_JOE);
                 } else {
                     _gcnewoption_entrypoint_31(arg1, i, D_808014F4_chmusicmenu[i].unk5);
                 }
             }
             break;
         case 2:
-            _gcnewoption_entrypoint_32(arg1, 0x6F);
+            _gcnewoption_entrypoint_32(arg1, ZOOMBOX_SPRITE_6F_JAMJARS);
             _gcnewoption_entrypoint_33(arg1);
             for (i = 0; i < D_808014F4_chmusicmenu[MUSICMENU_DATA(arg0)->page].count; i++) {
                 _gcnewoption_entrypoint_31(arg1, i, D_808014F4_chmusicmenu[MUSICMENU_DATA(arg0)->page].unk5);
@@ -469,7 +469,7 @@ void func_80800DA4_chmusicmenu(Actor* arg0)
             break;
         case 7:
             if (func_8010C500(arg0)) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1048_DIALOG_JOLLY_ROGER_JUKEBOX_BROKEN, 0xF, arg0->position, 0x6F);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1048_DIALOG_JOLLY_ROGER_JUKEBOX_BROKEN, 0xF, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                 flag_setValueTrue(FLAG_344_DIALOG_JRL_JUKEBOX_IS_BROKEN);
                 func_80800930_chmusicmenu(arg0, 6);
             }

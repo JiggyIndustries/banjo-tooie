@@ -104,7 +104,7 @@ ActorAnimation D_80802FF0_chtrashcangame[20] = {
     {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {7.21f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {6.67f, ASSET_36A_ANIM_GUFFO_LOSE, 1},
     {6.67f, ASSET_36A_ANIM_GUFFO_LOSE, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1},
     {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {4.95f, ASSET_369_ANIM_GUFFO_IDLE, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}, {4.95f, ASSET_36B_ANIM_GUFFO_WIN, 1}};
-subaddiedialog_UnkStruct0 D_80803090_chtrashcangame = {FLAG_38E_DIALOG_CCL_GUFFO, 350, ASSET_13EE_DIALOG_GUFFO_FIRST_MEET, ASSET_13EF_DIALOG_GUFFO_REPEAT, 0x400, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, 106, 0, 78, 38, 60, 3};
+subaddiedialog_UnkStruct0 D_80803090_chtrashcangame = {FLAG_38E_DIALOG_CCL_GUFFO, 350, ASSET_13EE_DIALOG_GUFFO_FIRST_MEET, ASSET_13EF_DIALOG_GUFFO_REPEAT, 0x400, ASSET_1208_DIALOG_NPC_REFUSE_ONLY_BANJO, 0, ZOOMBOX_SPRITE_6A_GUFFO, 0, 78, 38, 60, 3};
 f32 D_808030AC_chtrashcangame[4] = {300.0f, 100.0f, 100.0f, 200.0f};
 
 // Clear all player scores.
@@ -197,10 +197,10 @@ void func_80800180_chtrashcangame(Actor *actor)
             if (_subaddiedialog_entrypoint_4(actor->position, 400, 0)) {
                 if (collectable_isSpawned(JIGGY_4E_CCL_TRASH_CAN, TYPE_1_JIGGY))
                     _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_1403_DIALOG_GUFFO_TALK_DURING_GAME_3, ASSET_1404_DIALOG_GUFFO_TALK_DURING_GAME_4 + 1), 7,
-                                                  actor->position, 0x6A);
+                                                  actor->position, ZOOMBOX_SPRITE_6A_GUFFO);
                 else
                     _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_1401_DIALOG_GUFFO_TALK_DURING_GAME_1, ASSET_1404_DIALOG_GUFFO_TALK_DURING_GAME_4 + 1), 7,
-                                                  actor->position, 0x6A);
+                                                  actor->position, ZOOMBOX_SPRITE_6A_GUFFO);
             }
             if (func_800CEAD0(0))
                 func_80800728_chtrashcangame(actor);
@@ -238,7 +238,7 @@ void func_808003D0_chtrashcangame(Actor *actor, s32 state)
             break;
         case 2:
             _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(ASSET_13FE_DIALOG_GUFFO_IDLE_1, ASSET_1400_DIALOG_GUFFO_IDLE_3 + 1), 4,
-                                          actor->position, 0x6A);
+                                          actor->position, ZOOMBOX_SPRITE_6A_GUFFO);
             break;
         case 3:
             actor->unk50s = 0;
@@ -680,7 +680,7 @@ void func_808017F0_chtrashcangame(Actor *actor, s32 dialog_id, s32 param_2)
     }
 
     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, param_2, actor->position,
-                                  0x6A);
+                                  ZOOMBOX_SPRITE_6A_GUFFO);
 }
 
 void func_8080189C_chtrashcangame(Actor *actor)
@@ -873,7 +873,7 @@ void func_80801EE8_chtrashcangame(Actor *actor, s32 state)
 
     switch (state) {
         case 2:
-            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13ED_DIALOG_GUFFO_MULTIPLAYER_START, 0xF, 0, 0x6A);
+            _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13ED_DIALOG_GUFFO_MULTIPLAYER_START, 0xF, 0, ZOOMBOX_SPRITE_6A_GUFFO);
             func_80800000_chtrashcangame(actor);
             break;
         case 3:
@@ -906,9 +906,9 @@ void func_80801EE8_chtrashcangame(Actor *actor, s32 state)
                 func_800AA20C(i, score);
             }
             if (is_tie) {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13DF_DIALOG_GUFFO_MULTIPLAYER_DRAW, 7, 0, 0x6A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13DF_DIALOG_GUFFO_MULTIPLAYER_DRAW, 7, 0, ZOOMBOX_SPRITE_6A_GUFFO);
             } else {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13DE_DIALOG_GUFFO_MULTIPLAYER_WINNER, 7, 0, 0x6A);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_13DE_DIALOG_GUFFO_MULTIPLAYER_WINNER, 7, 0, ZOOMBOX_SPRITE_6A_GUFFO);
             }
             _subaddiemulti_entrypoint_0(1);
     }

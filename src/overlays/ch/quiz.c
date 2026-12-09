@@ -419,7 +419,7 @@ NewOptionMenu *func_808000FC_chquiz(Actor *actor, s32 question)
     _gcnewoption_entrypoint_8(menu, 3);
     _gcnewoption_entrypoint_9(menu, 3);
     _gcnewoption_entrypoint_10(menu, 2);
-    _gcnewoption_entrypoint_32(menu, 0x4D);
+    _gcnewoption_entrypoint_32(menu, ZOOMBOX_SPRITE_4D_GRUNTY_QUIZ);
     _gcnewoption_entrypoint_14(menu, 0, 0, 0, 0.0f);
     _gcnewoption_entrypoint_28(menu);
     _gcnewoption_entrypoint_25(menu, 0);
@@ -2060,7 +2060,7 @@ int func_80803B54_chquiz(Actor *actor, s32 text_id, s32 unk_2)
     {
         Unk80132ED0 *speaker;
         speaker = actor->unk0;
-        return _subaddiedialog_entrypoint_11(speaker, text_id, unk_2, actor->position, 0x4d);
+        return _subaddiedialog_entrypoint_11(speaker, text_id, unk_2, actor->position, ZOOMBOX_SPRITE_4D_GRUNTY_QUIZ);
     }
 
 void func_80803B88_chquiz(f32 *pos)
@@ -2548,7 +2548,7 @@ void func_80804170_chquiz(Actor *actor, s32 state)
             func_80801058_chquiz(actor, unk_0, 1.5f, 0, 9, 1);
 
             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_14A0_DIALOG_BANJO_CK_TOWER_OF_TRAGEDY_WON, 0xC,
-                                          actor->position, 0xC);
+                                          actor->position, ZOOMBOX_SPRITE_0C_BANJO);
             break;
 
         case 35:

@@ -100,7 +100,7 @@ void func_80800128_chblackeye(Actor* arg0, s32 arg1)
     } else {
         textId = (s16)rand_iBounded(ASSET_100D_DIALOG_CAPTAIN_BLACKEYE_IDLE_1, ASSET_100F_DIALOG_CAPTAIN_BLACKEYE_IDLE_3 + 1);
     }
-    _subaddiedialog_entrypoint_11(arg0->unk0, textId, sp28, D_80800EAC_chblackeye, 0x6E);
+    _subaddiedialog_entrypoint_11(arg0->unk0, textId, sp28, D_80800EAC_chblackeye, ZOOMBOX_SPRITE_6E_BLACKEYE);
     arg0->unk74_30 = TRUE;
 }
 

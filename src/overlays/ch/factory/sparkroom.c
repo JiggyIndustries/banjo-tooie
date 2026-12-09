@@ -405,7 +405,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
                     return 1;
                 }
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1365_DIALOG_MR_TANNOY_ECONOMY_DETOX, 7, actor->position, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1365_DIALOG_MR_TANNOY_ECONOMY_DETOX, 7, actor->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
                 flag_setValueFalse(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
                 actor_queueSpawnCall(actor, 0);
                 return 1;
@@ -414,7 +414,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
             if (!flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED) && !actor->unk74_30) {
                 actor->unk74_30 = 1;
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_133C_DIALOG_MR_TANNOY_EXTRACTOR_FAN_NOT_REQUIRED, 7, actor->position, 0xA3);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_133C_DIALOG_MR_TANNOY_EXTRACTOR_FAN_NOT_REQUIRED, 7, actor->position, ZOOMBOX_SPRITE_A3_MR_TANNOY);
             }
 
             return 1;

@@ -1020,7 +1020,7 @@ void func_8080219C_chpotogoldgame(Actor *actor, s32 dialog_id, s32 unk_2)
     character_getCoords(character_getActiveIndex(), pos);
     ml_vec3f_getVecFromYaw(offset, character_getYaw(character_getActiveIndex()), 300.0f);
     ml_vec3f_add(pos, offset);
-    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, unk_2, pos, 0x22);
+    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, unk_2, pos, ZOOMBOX_SPRITE_22_GRUNTY);
 }
 
 void func_8080227C_chpotogoldgame(Actor *actor)

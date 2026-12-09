@@ -46,7 +46,7 @@ ActorData D_808009E4_chmrsicecube = {MARKER_0A8_BREAKABLE_UNKNOWN, PROP_3E2_HFP_
     actor_new, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
 s32 D_80800A3C_chmrsicecube[2] = {-1, -1};
-subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {FLAG_1C5_DIALOG_HFP_MILDRED_ICE_CUBE, 0, 600, 167, 0, 12, 0, 0, 3};
+subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {FLAG_1C5_DIALOG_HFP_MILDRED_ICE_CUBE, 0, 600, ZOOMBOX_SPRITE_A7_MILDRED, 0, 12, 0, 0, 3};
 s16 D_80800A54_chmrsicecube[8] = {19, SFX_498_GRUNTY_FALLING_OFF_1, 24, 10, 422, 32, 0, 0};
 s16 D_80800A64_chmrsicecube[8] = {19, SFX_48D_GLASS_BREAKING_7, 24, 13, 307, 332, 0, 0};
 s16 D_80800A74_chmrsicecube[34] = {
@@ -302,7 +302,7 @@ void func_808006C4_chmrsicecube(Actor* arg0)
     temp_v1 = arg0->actorData[4];
     if (!temp_v1)
     {
-        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12D3_DIALOG_MILDRED_ICE_CUBE_DEFEAT, 0x44U, NULL, 0xA7U);
+        _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_12D3_DIALOG_MILDRED_ICE_CUBE_DEFEAT, 0x44U, NULL, ZOOMBOX_SPRITE_A7_MILDRED);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800A54_chmrsicecube);
         flag_setValueTrue(FLAG_378_HFP_MILDRED_ICE_CUBE_DEFEATED);
     }

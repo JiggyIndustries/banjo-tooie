@@ -709,7 +709,7 @@ void func_8080105C_chflysaucer(Actor *param_0, s32 param_1, u32 param_2)
             func_80800388_chflysaucer(param_0, 2, 1);
     }
 
-    _subaddiedialog_entrypoint_11(param_0->unk0, param_1, param_2, param_0->position, 0x41);
+    _subaddiedialog_entrypoint_11(param_0->unk0, param_1, param_2, param_0->position, ZOOMBOX_SPRITE_41_SAUCER);
     param_0->unk74_30 = 1;
 }
 

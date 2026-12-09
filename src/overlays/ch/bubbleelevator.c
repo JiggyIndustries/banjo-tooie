@@ -120,7 +120,7 @@ void func_80800124_chbubbleelevator(Actor* arg0)
                 {
                     //Set the listened to flag and talk to player
                     flag_setValueTrue(FLAG2_6EA_BUBBLE_AS_BK_WARNING);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1229_DIALOG_JAMJARS_BUBBLE_AS_BK_WARNING, 3, arg0->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1229_DIALOG_JAMJARS_BUBBLE_AS_BK_WARNING, 3, arg0->position, ZOOMBOX_SPRITE_6F_JAMJARS);
                 }
                 sp44 = 1;
             }

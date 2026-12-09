@@ -350,7 +350,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                             if (!actor->unk74_30) {
                                 actor->unk74_30 = 1;
                                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11E9_DIALOG_MUMBO_GI_MAGIC_ONE_AT_A_TIME, 0xE,
-                                                              actor->position, 0x10);
+                                                              actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                             }
                         }
                         break;
@@ -363,7 +363,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                             if (!actor->unk74_30) {
                                 actor->unk74_30 = 1;
                                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11E9_DIALOG_MUMBO_GI_MAGIC_ONE_AT_A_TIME, 0xE,
-                                                              actor->position, 0x10);
+                                                              actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                             }
                         }
                         break;
@@ -386,7 +386,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         if (!actor->unk74_30) {
                             actor->unk74_30 = 1;
                             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11EC_DIALOG_MUMBO_HFP_NOTHING_TO_USE_MAGIC_ON, 0xE,
-                                                          actor->position, 0x10);
+                                                          actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                         }
                         break;
                     case 15:
@@ -397,7 +397,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         if (!actor->unk74_30) {
                             actor->unk74_30 = 1;
                             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_11EC_DIALOG_MUMBO_HFP_NOTHING_TO_USE_MAGIC_ON, 0xE,
-                                                          actor->position, 0x10);
+                                                          actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                         }
                         break;
                     case 16:
@@ -409,21 +409,21 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                                 }
                                 if (flag_getValue(FLAG2_6DB_DIALOG_IOH_MUMBO_HEAL_TRAIN_EMPTY)) {
                                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150E_DIALOG_MUMBO_IOH_HEAL_TRAIN_EMPTY_2, 0xE,
-                                                                  actor->position, 0x10);
+                                                                  actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                                     return;
                                 }
                                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150F_DIALOG_MUMBO_IOH_HEAL_TRAIN_EMPTY_1, 0xE,
-                                                              actor->position, 0x10);
+                                                              actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                                 flag_setValueTrue(FLAG2_6DB_DIALOG_IOH_MUMBO_HEAL_TRAIN_EMPTY);
                             }
                         } else if (!gcdialog_hasCurrentTextId()) {
                             if (flag_getValue(FLAG2_6DC_DIALOG_IOH_MUMBO_HEAL_NO_PATIENT)) {
                                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150D_DIALOG_MUMBO_IOH_HEAL_NO_PATIENT_2, 0xE,
-                                                              actor->position, 0x10);
+                                                              actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                                 return;
                             }
                             _subaddiedialog_entrypoint_11(actor->unk0, ASSET_150C_DIALOG_MUMBO_IOH_HEAL_NO_PATIENT_1, 0xE,
-                                                          actor->position, 0x10);
+                                                          actor->position, ZOOMBOX_SPRITE_10_MUMBO);
                             flag_setValueTrue(FLAG2_6DC_DIALOG_IOH_MUMBO_HEAL_NO_PATIENT);
                         }
                 }

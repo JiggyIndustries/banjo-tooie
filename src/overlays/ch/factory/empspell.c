@@ -537,7 +537,7 @@ void chfactoryempspell_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
 {
     if (!flag_getValue(FLAG_329_GI_WALL_CRUSHER_TURNED_OFF)) {
         _chmrtannoy_entrypoint_0();
-        gcdialog_showDialogConditional(ASSET_133A_DIALOG_MR_TANNOY_CRUSHER_REACTIVATED, 4, 0, 0, 0, 0, 0, 0xA3);
+        gcdialog_showDialogConditional(ASSET_133A_DIALOG_MR_TANNOY_CRUSHER_REACTIVATED, 4, 0, 0, 0, 0, 0, ZOOMBOX_SPRITE_A3_MR_TANNOY);
     }
     if (map_getCurrent() != MAP_10B_GI_FLOOR_4) {
         flag_setValueFalse(FLAG3_9DE_MUMBO_SPELL_CAST);

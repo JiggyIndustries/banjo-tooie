@@ -175,14 +175,14 @@ ActorData D_8080216C_chalienkids = {MARKER_158_GENERIC, PROP_458_ALIEN_KID_3, AS
 ActorData D_808021B4_chalienkids = {MARKER_0A8_BREAKABLE_UNKNOWN, PROP_459_ALIEN_KID_BILL_DRILL_BOULDER, ASSET_7F8_MODEL_HFP_ALIEN_KID_BILL_DRILL_BOULDER, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80801A50_chalienkids,
     actor_new, {{-32768, 10240}}, func_80801B40_chalienkids, NULL};
-subaddiedialog_UnkStruct2 D_808021FC_chalienkids = {FLAG_371_DIALOG_HFP_ALIEN_KID_3, 0, 250, 183, 0, 12, 6, 60, 10};
+subaddiedialog_UnkStruct2 D_808021FC_chalienkids = {FLAG_371_DIALOG_HFP_ALIEN_KID_3, 0, 250, ZOOMBOX_SPRITE_B7_ALIEN_KID_1, 0, 12, 6, 60, 10};
 Vec3f D_8080220C_chalienkids = {-6.3e+03f, -1.8e+02f, -4.8e+03f};
 Vec3f D_80802218_chalienkids = {-3.35e+03f, -3.4e+02f, -1.5e+02f};
 f32 D_80802224_chalienkids[4] = {115.0f, 115.0f, 115.0f, 57.5f};
 s16 D_80802234_chalienkids[4] = {19, SFX_4EE_DISAPPEAR, 2, 0};
 s16 D_8080223C_chalienkids[18] = {22, 4356, 34, 64, 89, 10, 15, 21, 0, 153, 43, 38, 51, 45, 50, 100, 282, 0};
 s16 D_80802260_chalienkids[6] = {19, SFX_5F1_ALIEN_LEAVE, 13, 243, 268, 0};
-subaddiedialog_UnkStruct2 D_8080226C_chalienkids = {0, 0, 350, 183, 0, 12, 6, 60, 17};
+subaddiedialog_UnkStruct2 D_8080226C_chalienkids = {0, 0, 350, ZOOMBOX_SPRITE_B7_ALIEN_KID_1, 0, 12, 6, 60, 17};
 s16 D_8080227C_chalienkids[4] = {19, SFX_4ED_APPEAR, 2, 0};
 s16 D_80802284_chalienkids[14] = {19, SFX_48D_GLASS_BREAKING_7, 24, 13, 307, 332, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -222,7 +222,7 @@ void func_80800058_chalienkids(Actor *actor)
             if (func_80101DDC(actor)) {
                 _subaddieskeleton_entrypoint_2(actor->unk0, 4, actor->position);
                 func_80102424(actor, 14);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1284_DIALOG_ALIEN_KID_1_SAVED, 6, actor->position, 0xB7);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1284_DIALOG_ALIEN_KID_1_SAVED, 6, actor->position, ZOOMBOX_SPRITE_B7_ALIEN_KID_1);
             }
             break;
         case 15:
@@ -271,7 +271,7 @@ void func_808001D0_chalienkids(Actor *actor)
             }
             if (func_80101DDC(actor)) {
                 _subaddieskeleton_entrypoint_2(actor->unk0, 4, actor->position);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1285_DIALOG_ALIEN_KID_2_SAVED, 4, actor->position, 0xB7);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1285_DIALOG_ALIEN_KID_2_SAVED, 4, actor->position, ZOOMBOX_SPRITE_B7_ALIEN_KID_1);
                 func_80102424(actor, 0xE);
             }
             break;
@@ -345,7 +345,7 @@ void func_80800454_chalienkids(Actor *actor)
             if (timer_reachedZero(&actor->unk58)) {
                 func_800F82D4(character_getActiveIndex(), 0);
                 func_80102424(actor, 0xE);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1286_DIALOG_ALIEN_KID_3_SAVED, 6, actor->position, 0xB7);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_1286_DIALOG_ALIEN_KID_3_SAVED, 6, actor->position, ZOOMBOX_SPRITE_B7_ALIEN_KID_1);
                 func_8010A624(actor);
             }
             break;
@@ -424,7 +424,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             } else if (actor_id == PROP_457_ALIEN_KID_2) {
                 pos_b = D_80802218_chalienkids;
                 func_800F77E8(character_getActiveIndex(), pos_b.f);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12CE_DIALOG_ALIEN_KID_2_FOUND_DEAD, 6, actor->position, 0xB7);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_12CE_DIALOG_ALIEN_KID_2_FOUND_DEAD, 6, actor->position, ZOOMBOX_SPRITE_B7_ALIEN_KID_1);
                 _capod_entrypoint_13(actor->unk0, 0, 0x5D, 0x30);
             }
             info->unk30 = NULL;

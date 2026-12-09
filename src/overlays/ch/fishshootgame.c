@@ -338,7 +338,7 @@ void func_808003B0_chfishshootgame(Actor *actor, s32 new_state)
     if (dialog_id != 0) {
         if (func_80090270() == 0) {
             _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xA,
-                                          actor->position, 0x63);
+                                          actor->position, ZOOMBOX_SPRITE_63_CHRIS_P_BACON);
         }
     }
 
@@ -429,14 +429,14 @@ void func_8080076C_chfishshootgame(Actor *param_0, s32 param_1, s32 param_2)
         func_808003B0_chfishshootgame(param_0, x);
     }
     if (s.b != 0) {
-        _subaddiedialog_entrypoint_11(param_0->unk0, s.b, local_a[0], param_0->position, 0x63);
+        _subaddiedialog_entrypoint_11(param_0->unk0, s.b, local_a[0], param_0->position, ZOOMBOX_SPRITE_63_CHRIS_P_BACON);
     }
 }
 
 void func_808009C0_chfishshootgame(Actor *param_0)
 {
     static subaddiedialog_UnkStruct0 D_8080198C_chfishshootgame = {
-        0x449, 0x258, 0xFEC, 0xFED, 0x1, 0x1060, 0x0, 0x63, 0x2, 0xA, 0xE, 0x28, 0x2};
+        0x449, 0x258, 0xFEC, 0xFED, 0x1, 0x1060, 0x0, ZOOMBOX_SPRITE_63_CHRIS_P_BACON, 0x2, 0xA, 0xE, 0x28, 0x2};
     if (flag_getValue(FLAG_449_DIALOG_JRL_CHRIS_P_BACON) != 0) {
         D_8080198C_chfishshootgame.unk14 = D_8080198C_chfishshootgame.unk14 | 0x42;
     } else {
@@ -682,7 +682,7 @@ s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (!arg) {
                 _susubgame_entrypoint_5(actor, &data->unkB0, 3, 1, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_FF0_DIALOG_CHRIS_P_BACON_LEAVE, 0xE, actor->position, 0x63);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_FF0_DIALOG_CHRIS_P_BACON_LEAVE, 0xE, actor->position, ZOOMBOX_SPRITE_63_CHRIS_P_BACON);
                 return 4;
             }
             return 3;

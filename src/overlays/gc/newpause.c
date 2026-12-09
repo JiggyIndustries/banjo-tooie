@@ -7,13 +7,13 @@ extern s16 D_808021C0_gcnewpause[6];
 extern u8 D_8012762D;
 
 Option D_80801FE0_gcnewpause[5] = {
-	{0xC, 0, 0, 0, 0}, {0, 1, 1, 0, 0}, {0x13, 2, 1, 1, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802000_gcnewpause[4] = {{0xC, 0, 0, 0, 0}, {0, 1, 1, 0, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802018_gcnewpause[4] = {{0xC, 0, 0, 0, 0}, {0x13, 2, 1, 1, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802030_gcnewpause[3] = {{0xC, 0, 0, 0, 0}, {1, 3, 1, 0xE, 0}, {0x9E, 4, 2, 0, 1}};
-Option D_80802044_gcnewpause[3] = {{0xC, 0, 0, 0, 0}, {0x10, 1, 3, 0, 1}, {0xD, 2, 4, 0, 1}};
-Option D_80802058_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
-Option D_80802064_gcnewpause[2] = {{0xC, 0, 0, 0, 0}, {0xD, 1, 4, 0, 1}};
+	{ZOOMBOX_SPRITE_0C_BANJO, 0, 0, 0, 0}, {ZOOMBOX_SPRITE_00_HUD_GLOWBO, 1, 1, 0, 0}, {ZOOMBOX_SPRITE_13_BLUE_JINJO, 2, 1, 1, 0}, {ZOOMBOX_SPRITE_01_HUD_JIGGY, 3, 1, 0xE, 0}, {ZOOMBOX_SPRITE_9E_ANGEL_BOTTLES, 4, 2, 0, 1}};
+Option D_80802000_gcnewpause[4] = {{ZOOMBOX_SPRITE_0C_BANJO, 0, 0, 0, 0}, {ZOOMBOX_SPRITE_00_HUD_GLOWBO, 1, 1, 0, 0}, {ZOOMBOX_SPRITE_01_HUD_JIGGY, 3, 1, 0xE, 0}, {ZOOMBOX_SPRITE_9E_ANGEL_BOTTLES, 4, 2, 0, 1}};
+Option D_80802018_gcnewpause[4] = {{ZOOMBOX_SPRITE_0C_BANJO, 0, 0, 0, 0}, {ZOOMBOX_SPRITE_13_BLUE_JINJO, 2, 1, 1, 0}, {ZOOMBOX_SPRITE_01_HUD_JIGGY, 3, 1, 0xE, 0}, {ZOOMBOX_SPRITE_9E_ANGEL_BOTTLES, 4, 2, 0, 1}};
+Option D_80802030_gcnewpause[3] = {{ZOOMBOX_SPRITE_0C_BANJO, 0, 0, 0, 0}, {ZOOMBOX_SPRITE_01_HUD_JIGGY, 3, 1, 0xE, 0}, {ZOOMBOX_SPRITE_9E_ANGEL_BOTTLES, 4, 2, 0, 1}};
+Option D_80802044_gcnewpause[3] = {{ZOOMBOX_SPRITE_0C_BANJO, 0, 0, 0, 0}, {ZOOMBOX_SPRITE_10_MUMBO, 1, 3, 0, 1}, {ZOOMBOX_SPRITE_0D_KAZOOIE, 2, 4, 0, 1}};
+Option D_80802058_gcnewpause[2] = {{ZOOMBOX_SPRITE_0C_BANJO, 0, 0, 0, 0}, {ZOOMBOX_SPRITE_0D_KAZOOIE, 1, 4, 0, 1}};
+Option D_80802064_gcnewpause[2] = {{ZOOMBOX_SPRITE_0C_BANJO, 0, 0, 0, 0}, {ZOOMBOX_SPRITE_0D_KAZOOIE, 1, 4, 0, 1}};
 PauseOption D_80802070_gcnewpause[7] = {
 	{ASSET_1863_DIALOG_PAUSE_MENU, 1, 3, D_80802030_gcnewpause}, {ASSET_1863_DIALOG_PAUSE_MENU, 1, 4, D_80802000_gcnewpause},
 	{ASSET_1863_DIALOG_PAUSE_MENU, 1, 4, D_80802018_gcnewpause}, {ASSET_1863_DIALOG_PAUSE_MENU, 1, 5, D_80801FE0_gcnewpause},

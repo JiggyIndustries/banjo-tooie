@@ -94,7 +94,7 @@ void func_8080009C_chnewmumbo(Actor* arg0) {
 void func_808000DC_chnewmumbo(Actor* arg0, u32 arg1, u32 arg2)
 {
 	arg0->unk74_30 = 1;
-	_subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x10U);
+	_subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, ZOOMBOX_SPRITE_10_MUMBO);
 }
 
 GameFlag func_8080011C_chnewmumbo(void) {

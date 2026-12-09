@@ -36,7 +36,7 @@ s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2)
 void func_80800090_chstoneballcoach(Actor* arg0, s32 textId, s32 arg2)
 {
     if (textId) {
-        gcdialog_showDialog(textId, arg2, arg0->position, arg0->unk0, 0, 0, 0x34);
+        gcdialog_showDialog(textId, arg2, arg0->position, arg0->unk0, 0, 0, ZOOMBOX_SPRITE_34_FRIENDLY_STONY_COACH);
         arg0->unk70_10 = 2;
         arg0->unk74_30 = 1;
     }

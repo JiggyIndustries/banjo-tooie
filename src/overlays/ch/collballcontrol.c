@@ -218,7 +218,7 @@ s32 D_80804F2C_chcollballcontrol[4] = {0, 2, 1, 3};
 // Match controller: difficulty tables, ball spawning, round flow, scores, end-of-round warp.
 void func_80800000_chcollballcontrol(Actor *actor, s32 text_id, s32 flags)
 {
-    _subaddiedialog_entrypoint_11(actor->unk0, text_id, flags | 0xE, actor->position, 0x33);
+    _subaddiedialog_entrypoint_11(actor->unk0, text_id, flags | 0xE, actor->position, ZOOMBOX_SPRITE_33_FRIENDLY_STONY_KICKBALL);
 }
 
 f32 func_80800040_chcollballcontrol(Actor *actor)

@@ -274,12 +274,12 @@ void func_80800850_chphlegm(Actor* arg0)
             status = func_800F55FC(character_getActiveIndex());
             if (!flag_getValue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS) && position_isWithinRangeOf(arg0->position, 1000.0f, PHLEGM_DATA(arg0)->unk0)) {
                 flag_setValueTrue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS);
-                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1800_DIALOG_TERRY_STAIRS, 4, NULL, 0x57);
+                _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1800_DIALOG_TERRY_STAIRS, 4, NULL, ZOOMBOX_SPRITE_57_TERRY);
             }
             if ((status & 0x08000000) && func_80090150()) {
                 if (!flag_getValue(FLAG_170_DIALOG_TDL_TERRY_SPIT)) {
                     flag_setValueTrue(FLAG_170_DIALOG_TDL_TERRY_SPIT);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17FF_DIALOG_TERRY_SPIT, 4, NULL, 0x57);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17FF_DIALOG_TERRY_SPIT, 4, NULL, ZOOMBOX_SPRITE_57_TERRY);
                     func_80101FDC(arg0, 4);
                 } else {
                     actor_queueSpawnCall(arg0, 0);

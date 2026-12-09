@@ -34,8 +34,8 @@ void func_80800268_chdumbwaiterlift(Actor* arg0);
 void func_8080000C_chdumbwaiterlift(Actor* arg0);
 s32 func_808002C0_chdumbwaiterlift(Actor* arg0, s32 arg1, s32 arg2);
 
-DumbwaiterLiftEntry D_80800BC0_chdumbwaiterlift[5] = {{257, 15, FLAG3_A09_GI_SERVICE_ELEVATOR_FROM_FLOOR_1, 0x1C, 0x8E}, {262, 15, FLAG3_A0A_GI_SERVICE_ELEVATOR_FROM_FLOOR_2, 5, 0x40}, {264, 9, FLAG3_A0B_GI_SERVICE_ELEVATOR_FROM_FLOOR_3, 2, 0x10},
-    {267, 9, FLAG3_A0C_GI_SERVICE_ELEVATOR_FROM_FLOOR_4, 3, 4}, {270, 9, FLAG3_A0D_GI_SERVICE_ELEVATOR_FROM_FLOOR_5, 1, 0xC}};
+DumbwaiterLiftEntry D_80800BC0_chdumbwaiterlift[5] = {{257, 15, FLAG3_A09_GI_SERVICE_ELEVATOR_FROM_FLOOR_1, 0x1C, ZOOMBOX_SPRITE_8E_SKIVVY_WASHED}, {262, 15, FLAG3_A0A_GI_SERVICE_ELEVATOR_FROM_FLOOR_2, 5, ZOOMBOX_SPRITE_40_WUMBA}, {264, 9, FLAG3_A0B_GI_SERVICE_ELEVATOR_FROM_FLOOR_3, 2, ZOOMBOX_SPRITE_10_MUMBO},
+    {267, 9, FLAG3_A0C_GI_SERVICE_ELEVATOR_FROM_FLOOR_4, 3, ZOOMBOX_SPRITE_04_WASHING_MACHINE_TRANSFORMATION}, {270, 9, FLAG3_A0D_GI_SERVICE_ELEVATOR_FROM_FLOOR_5, 1, ZOOMBOX_SPRITE_0C_BANJO}};
 ActorData D_80800BE8_chdumbwaiterlift = {MARKER_0A6_DUMBWAITER_LIFT, PROP_3E0_DUMBWAITER_LIFT, ASSET_7AB_MODEL_GI_SERVICE_ELEVATOR, 1, NULL, func_80800044_chdumbwaiterlift, func_80105834, func_8080035C_chdumbwaiterlift,
     0x1F4, 0, 0.0f, 0, 0, {{8192, 2052}}, func_80800268_chdumbwaiterlift, NULL, 0,
     0, func_8080000C_chdumbwaiterlift, actor_new, {{-32760, 1042}}, func_808002C0_chdumbwaiterlift,
@@ -180,7 +180,7 @@ void func_808004E8_chdumbwaiterlift(Actor* arg0, NewOptionMenu* arg1)
 {
     _gcnewoption_entrypoint_14(arg1, 0, 1, 4, 4.0f);
     _gcnewoption_entrypoint_40(arg1, 0x41, 0x22, 0x20, 0.8f, 1.0f);
-    _gcnewoption_entrypoint_32(arg1, 0xA3);
+    _gcnewoption_entrypoint_32(arg1, ZOOMBOX_SPRITE_A3_MR_TANNOY);
 }
 
 void func_80800560_chdumbwaiterlift(NewOptionMenu* arg0)
@@ -238,7 +238,7 @@ void func_80800770_chdumbwaiterlift(Actor* arg0)
         if (activePlayer_includedInTransformMask(ALLOW_WASHINGMACHINE) == 0) {
             _chmrtannoy_entrypoint_0();
             func_80800A8C_chdumbwaiterlift(arg0);
-            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_133F_DIALOG_MR_TANNOY_SERVICE_ELEVATOR_DENIED, 0xF, NULL, 0xA3);
+            _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_133F_DIALOG_MR_TANNOY_SERVICE_ELEVATOR_DENIED, 0xF, NULL, ZOOMBOX_SPRITE_A3_MR_TANNOY);
             func_80101FDC(arg0, 7);
         } else {
             func_80101FDC(arg0, 3);

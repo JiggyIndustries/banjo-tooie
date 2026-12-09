@@ -46,9 +46,9 @@ ActorAnimation D_80800918_chfriendlystonehead[7] = {
 s16 D_80800950_chfriendlystonehead[6] = {19, SFX_642_FRIENDLY_STONY_TALK, 13, 192, 217, 0};
 s16 D_8080095C_chfriendlystonehead[6] = {19, SFX_642_FRIENDLY_STONY_TALK, 13, 166, 192, 0};
 f32 D_80800968_chfriendlystonehead[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
-subaddiedialog_UnkStruct2 D_80800978_chfriendlystonehead = {FLAG_064_DIALOG_MT_MAYAN_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};
-subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {FLAG_36E_DIALOG_HFP_COLOSSEUM_KICKBALL_STONY, 0, 300, 53, 0, 14, 0, 0, 4};
-subaddiedialog_UnkStruct0 D_80800998_chfriendlystonehead = {0, 300, 0, 0, 0x80, 0, 0, 53, 0, 14, 0x40, 0, 4};
+subaddiedialog_UnkStruct2 D_80800978_chfriendlystonehead = {FLAG_064_DIALOG_MT_MAYAN_KICKBALL_STONY, 0, 300, ZOOMBOX_SPRITE_35_FRIENDLY_STONY, 0, 14, 0, 0, 4};
+subaddiedialog_UnkStruct2 D_80800988_chfriendlystonehead = {FLAG_36E_DIALOG_HFP_COLOSSEUM_KICKBALL_STONY, 0, 300, ZOOMBOX_SPRITE_35_FRIENDLY_STONY, 0, 14, 0, 0, 4};
+subaddiedialog_UnkStruct0 D_80800998_chfriendlystonehead = {0, 300, 0, 0, 0x80, 0, 0, ZOOMBOX_SPRITE_35_FRIENDLY_STONY, 0, 14, 0x40, 0, 4};
 ActorData D_808009B4_chfriendlystonehead = {MARKER_15C_FRIENDLY_STONY, PROP_114_FRIENDLY_STONY, ASSET_676_MODEL_FRIENDLY_STONY, 1, D_80800918_chfriendlystonehead, func_80800020_chfriendlystonehead,
     func_80105834, func_80800160_chfriendlystonehead, 0x3E8, 0, 1.2f, 0, 0, {{16384,
     0}}, NULL, NULL, 0, 0, func_80800000_chfriendlystonehead, actor_new, {{-32256,
@@ -285,7 +285,7 @@ void func_808006C4_chfriendlystonehead(Actor* this, s32 textId, s32 arg2)
 
 void func_80800830_chfriendlystonehead(Actor *actor, s16 text_id)
 {
-    _subaddiedialog_entrypoint_11(actor->unk0, text_id, 0xE, actor->position, 0x35);
+    _subaddiedialog_entrypoint_11(actor->unk0, text_id, 0xE, actor->position, ZOOMBOX_SPRITE_35_FRIENDLY_STONY);
     func_80102424(actor, 6);
     actor->unk0->unk28_13 = 1;
 }

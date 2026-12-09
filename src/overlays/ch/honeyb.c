@@ -65,7 +65,7 @@ ActorData* chhoneyb_entrypoint_1(void)
 
 void func_80800018_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x9B);
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, ZOOMBOX_SPRITE_9B_HONEY_B);
     func_80102424(arg0, 2);
 }
 

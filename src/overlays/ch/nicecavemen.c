@@ -164,7 +164,7 @@ ActorData D_80801B34_chnicecavemen = {
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80801604_chnicecavemen, actor_new,
     {{-0x8000, 25600}}, (s32 (*)(Actor *, s32, s32)) func_808016E8_chnicecavemen, NULL
 };
-subaddiedialog_UnkStruct2 D_80801B7C_chnicecavemen = {FLAG_16F_DIALOG_TDL_OOGLE_BOOGLES, 0, 300, 162, 0, 12, 6, 60, 0};
+subaddiedialog_UnkStruct2 D_80801B7C_chnicecavemen = {FLAG_16F_DIALOG_TDL_OOGLE_BOOGLES, 0, 300, ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE, 0, 12, 6, 60, 0};
 CavemenSnd D_80801B8C_chnicecavemen = {0.64f, 0.72f, 0.78f, 0.85f, 0.92f, 0.99f, -1.0f};
 s16 D_80801BA8_chnicecavemen[12] = {19, SFX_49A_FREEZING_SHIVER, 14, 307, 332, 38, 22, 20000, 1, 300, 1800, 0};
 s16 D_80801BC0_chnicecavemen[22] = {1040, 29, ASSET_9DD_SPRITE_SMOKE_1, 34, 51, 64, 76, 89, 21, 51, 179, 45, 30, 40, 42, 12, 51, 256, 384, 15, 0, 0};
@@ -282,7 +282,7 @@ void func_80800128_chnicecavemen(Actor *actor)
                         data->unk824 = 0;
                     }
                     _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D7_DIALOG_OOGLE_BOOGLE_FED, 14, actor->position,
-                                                  0xA2);
+                                                  ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE);
                     func_80800AB8_chnicecavemen(actor,
                                                 flag_getValue(actor->actorData[4]) ? 4 : 2);
                 }
@@ -342,7 +342,7 @@ s32 func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg)
                             dialog_id = ASSET_17D4_DIALOG_OOGLE_BOOGLE_WARM_NEED_FOOD_REMINDER;
                         func_80801464_chnicecavemen(actor, 3, 1);
                         _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE,
-                                                      actor->position, 0xA2);
+                                                      actor->position, ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE);
                     }
                     return 4;
                 case 1:
@@ -352,7 +352,7 @@ s32 func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg)
                         item_dialog_id = ASSET_17FD_DIALOG_OOGLE_BOOGLE_JIGGY_TEETH_MARKS;
                     func_80801464_chnicecavemen(actor, 3, 1);
                     _subaddiedialog_entrypoint_11(actor->unk0, item_dialog_id, 0xE, actor->position,
-                                                  0xA2);
+                                                  ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE);
                     return 4;
                 default:
                     return 3;
@@ -431,7 +431,7 @@ void func_8080077C_chnicecavemen(Actor *actor, s32 dialog_id, s32 choice)
                 _subaddieitem_entrypoint_0(&data->item, actor->actorData[6], -1, 1);
                 _subaddieitem_entrypoint_2(&data->item);
             } else {
-                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D6_DIALOG_OOGLE_BOOGLE_FOOD_REFUSED, 15, actor->position, 0xA2);
+                _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D6_DIALOG_OOGLE_BOOGLE_FOOD_REFUSED, 15, actor->position, ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE);
             }
             break;
         case ASSET_17D7_DIALOG_OOGLE_BOOGLE_FED:
@@ -462,7 +462,7 @@ void func_8080077C_chnicecavemen(Actor *actor, s32 dialog_id, s32 choice)
                 if (func_80801580_chnicecavemen(actor)) {
                     _subaddiedialog_entrypoint_11(actor->unk0,
                                                   func_8080126C_chnicecavemen(actor), 0x4E,
-                                                  actor->position, 0xA2);
+                                                  actor->position, ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE);
                 } else {
                     func_800C01A8(100, 0);
                     func_800C0850();
@@ -556,7 +556,7 @@ int func_80800C6C_chnicecavemen(Actor *actor)
 {
     if (func_80800BF8_chnicecavemen(actor)) {
         func_80102424(actor, 4);
-        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D8_DIALOG_OOGLE_BOOGLE_TRIBE_COMPLETE, 0xE, actor->position, 0xA2);
+        _subaddiedialog_entrypoint_11(actor->unk0, ASSET_17D8_DIALOG_OOGLE_BOOGLE_TRIBE_COMPLETE, 0xE, actor->position, ZOOMBOX_SPRITE_A2_OOGLE_BOOGLE);
         return 1;
     }
     return 0;

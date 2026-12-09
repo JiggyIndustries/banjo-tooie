@@ -1233,7 +1233,7 @@ void func_80802394_chhandcart(Actor* arg0)
 void func_808023B4_chhandcart(Actor* arg0, u32 arg1, u32 arg2)
 {
     arg2 = arg2 | 0x4;
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x36);
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, ZOOMBOX_SPRITE_36_CANARY_MARY);
     arg0->unk74_30 = 1;
 }
 

@@ -124,7 +124,7 @@ s32 func_80800364_chtimetable(Actor* this, s32 textId, s32 flags)
             textId = 0xCF3;
         }
     }
-    _subaddiedialog_entrypoint_11(this->unk0, textId, flags, this->position, 0x42);
+    _subaddiedialog_entrypoint_11(this->unk0, textId, flags, this->position, ZOOMBOX_SPRITE_42_OLD_KING_COAL);
     this->unk74_30 = TRUE;
     return TRUE;
 }

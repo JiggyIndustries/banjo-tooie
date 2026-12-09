@@ -397,7 +397,7 @@ void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 
     menu->unk1C_19 = 0;
     menu->silent = 0;
     menu->unk1C_18 = 0;
-    menu->title_portrait = 0xD;
+    menu->title_portrait = ZOOMBOX_SPRITE_0D_KAZOOIE;
     menu->language = _gldialog_entrypoint_0();
     menu->unk1C_17 = 0;
     gcnewoption_entrypoint_40(menu, 0x2C, 0x1C, 0x32, 1.0f, 1.0f);
@@ -409,7 +409,7 @@ void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 
         menu->colors[i][0] = 0xFF;
         menu->colors[i][1] = 0xFF;
         menu->colors[i][2] = 0xFF;
-        menu->portraits[i] = 0xC;
+        menu->portraits[i] = ZOOMBOX_SPRITE_0C_BANJO;
         menu->unk218[i] = 0;
     }
 }
