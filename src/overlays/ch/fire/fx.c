@@ -140,7 +140,12 @@ void chfirefx_entrypoint_3(Actor *actor)
     FireParticle *parts;
     // Matching: the u32 holder keeps 2 in s1; s32 or a literal is worse.
     u32 k0 = 2;
+    // BUG: pos is written as three floats, two past the end.
+#ifdef AVOID_UB
+    f32 pos[3];
+#else
     f32 pos[1]; // three floats: the last two lie over k0 and parts, which are only in registers
+#endif
     f32 push[3];
 
     data = actor_getAdditionalMem(actor, 0);

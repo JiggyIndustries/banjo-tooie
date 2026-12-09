@@ -182,7 +182,12 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
 {
   int new_var2;
   Actor *new_var;
+  // BUG: sp2C is written as three floats, two past the end.
+#ifdef AVOID_UB
+  f32 sp2C[3];
+#else
   f32 sp2C; // three floats: the last two lie over new_var and new_var2, which are only in registers
+#endif
   switch (arg1)
   {
     case 1:
@@ -190,8 +195,13 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         func_808008A8_chbubbleelevator(arg0);
         func_800F7B9C(character_getActiveIndex(), 0x7C);
         func_800F8294(character_getActiveIndex(), arg0->position);
+#ifdef AVOID_UB
+        ml_vec3f_assign_value(sp2C, 0.0f, func_800F1DF4(arg0->position, ELEVATOR_DATA(arg0)->unk0), 0.0f);
+        character_setRotation(character_getActiveIndex(), sp2C);
+#else
         ml_vec3f_assign_value(&sp2C, 0.0f, func_800F1DF4(arg0->position, ELEVATOR_DATA(arg0)->unk0), 0.0f);
         character_setRotation(character_getActiveIndex(), &sp2C);
+#endif
         func_800F80E4(character_getActiveIndex(), 0);
         _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk0, 0x2001);
         arg0->unk6C_0 = viMgr_getRetracesPerFrame();

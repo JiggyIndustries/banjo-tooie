@@ -16,8 +16,14 @@ void func_808003A8_chquizremotectrl(Actor* arg0);
 s32 func_808005E4_chquizremotectrl(Actor* arg0, s32 arg1, s32 arg2);
 
 f32 D_80800650_chquizremotectrl[3] = {0.0f, 562.5f, -1125.0f};
+// BUG: the sign's rotation is read as three angles, the third being D_80800664_chquizremotectrl after it.
+#ifdef AVOID_UB
+f32 D_8080065C_chquizremotectrl[3] = {0.0f, 0.0f, 0.0f};
+#define D_80800664_chquizremotectrl D_8080065C_chquizremotectrl[2]
+#else
 f32 D_8080065C_chquizremotectrl[2] = {0.0f, 0.0f};
 f32 D_80800664_chquizremotectrl = 0.0f;
+#endif
 ActorData D_80800668_chquizremotectrl = {MARKER_158_GENERIC, PROP_217_QUIZ_REMOTE_CTRL, ASSET_9A0_MODEL_TOWER_OF_TRAGEDY_UNKNOWN, 1, NULL, func_808002C8_chquizremotectrl, func_80105834, func_80800410_chquizremotectrl,
     0, 0, 0.0f, 0, 0, {{64, 1028}}, func_808003A0_chquizremotectrl, NULL, 0, 0, func_808003A8_chquizremotectrl,
     actor_new, {{-32768, 2}}, func_808005E4_chquizremotectrl, NULL};

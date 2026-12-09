@@ -427,7 +427,12 @@ s32 func_80800D88_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, s
 {
     f32 radius;
     f32 dist_sq;
+    // BUG: pos is written as three floats, two past the end.
+#ifdef AVOID_UB
+    f32 pos[3];
+#else
     f32 pos[1]; // three floats: the last two lie over dist_sq and radius, which are only in registers
+#endif
     Unk80132ED0_2 *record;
     Unk80132ED0_2 *end;
     RouteSphere sphere;

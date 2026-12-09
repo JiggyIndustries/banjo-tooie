@@ -61,8 +61,14 @@ CreditsEntry D_808012C0_chcredits[0x51] = {{184, 35, -1, 0, 0}, {196, 9, -1, 0, 
     8, 1}, {362, 0, -1, 8, 15}, {362, 1, -1, 8, 16}, {362, 2, -1, 8, 17}, {183, 1,
     -1, 8, 0}, {359, 0, 1, 8, 18}, {360, 0, -1, 8, 19}};
 f32 D_80801548_chcredits[3] = {0.0f, 562.5f, -1125.0f};
+// BUG: the sign's rotation is read as three angles, the third being D_8080155C_chcredits after it.
+#ifdef AVOID_UB
+f32 D_80801554_chcredits[3] = {0.0f, 0.0f, 0.0f};
+#define D_8080155C_chcredits D_80801554_chcredits[2]
+#else
 f32 D_80801554_chcredits[2] = {0.0f, 0.0f};
 f32 D_8080155C_chcredits = 0.0f;
+#endif
 f32 D_80801560_chcredits[2][3] = {{357.9f, 0.16f, 0.0f}, {0.15f, 0.16f, 0.0f}};
 f32 D_80801578_chcredits[2][3] = {{-9.29f, 635.68f, 224.39f}, {-3.29f, 568.34f, -99.52f}};
 s32 D_80801590_chcredits[3] = {0, 0, 0};
@@ -72,6 +78,12 @@ ActorData D_8080159C_chcredits = {MARKER_158_GENERIC, PROP_174_CREDITS, ASSET_9A
 
 s32 func_80800000_chcredits(s32 arg0)
 {
+    // BUG: index -1 reads the entry declared before each table.
+#ifdef AVOID_UB
+    if (arg0 < 0) {
+        return D_80127610.unk1 == 2 ? D_808012B8_chcredits.map : D_80801200_chcredits.map;
+    }
+#endif
     if (D_80127610.unk1 == 2) {
         return D_808012C0_chcredits[arg0].map;
     }
@@ -80,6 +92,12 @@ s32 func_80800000_chcredits(s32 arg0)
 
 s32 func_8080003C_chcredits(s32 arg0)
 {
+    // BUG: index 0 reads the entry declared before each table.
+#ifdef AVOID_UB
+    if (arg0 == 0) {
+        return D_80127610.unk1 == 2 ? D_808012B8_chcredits.unk2 : D_80801200_chcredits.unk2;
+    }
+#endif
     if (D_80127610.unk1 == 2) {
         return D_808012C0_chcredits[arg0 - 1].unk2;
     }
