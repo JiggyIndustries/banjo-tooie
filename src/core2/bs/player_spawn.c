@@ -535,7 +535,15 @@ void func_800A05DC(PlayerState* self)
     if (map != 0) {
         func_8009EB24(map, exit);
     }
+    // BUG: with no return point on the stack, sp2A and sp28 are never written.
+#ifdef AVOID_UB
+    if (!func_8009EC08(&sp2A, &sp28)) {
+        sp2A = map_getCurrent();
+        sp28 = map_getCurrentExit();
+    }
+#else
     func_8009EC08(&sp2A, &sp28);
+#endif
     if (map != 0) {
         func_8009EBD0();
     }
