@@ -408,7 +408,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
     _anseq_entrypoint_0(seq);
 
     switch (anim_id) {
-        case 0x39B: {
+        case ASSET_39B_ANIM_UNKNOWN: {
             s32 i;
             for (i = 0; i < 3; i++) {
                 _anseq_entrypoint_2(seq, D_80805270_chintrochar[i], _inantab_entrypoint_2,
@@ -424,27 +424,27 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
             }
             return;
 
-        case 0x39C:
+        case ASSET_39C_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.294200003f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 6, -1);
             _anseq_entrypoint_3(seq, 0.905300021f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 7, -1);
             return;
 
-        case 0x264:
+        case ASSET_264_ANIM_KLUNGO_WALK:
             _anseq_entrypoint_2(seq, 0.0295000002f, _inantab_entrypoint_2, *(s32 *) &model,
                                 0);
             _anseq_entrypoint_2(seq, 0.519900024f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x44C:
+        case ASSET_44C_ANIM_CS_KLUNGO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.542500019f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 10, -1);
             _anseq_entrypoint_3(seq, 0.625400007f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 10, -1);
             return;
 
-        case 0x455:
+        case ASSET_455_ANIM_CS_KLUNGO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.107799999f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 11, -1);
             _anseq_entrypoint_3(seq, 0.264299989f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -453,7 +453,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 -1);
             return;
 
-        case 0x4F2:
+        case ASSET_4F2_ANIM_CS_KLUNGO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0957000032f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 136, -1);
             _anseq_entrypoint_3(seq, 0.151299998f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -466,7 +466,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 137, -1);
             return;
 
-        case 0x4F4:
+        case ASSET_4F4_ANIM_CS_ENDING_KLUNGO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.126800001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 138, -1);
             _anseq_entrypoint_3(seq, 0.855000019f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -475,12 +475,12 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 140, -1);
             return;
 
-        case 0x422:
+        case ASSET_422_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.805100024f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 119, -1);
             return;
 
-        case 0x474: {
+        case ASSET_474_ANIM_UNKNOWN: {
             s32 i;
             for (i = 0; i < 7; i++) {
                 _anseq_entrypoint_3(seq, D_80805288_chintrochar[i],
@@ -489,14 +489,14 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
         }
             return;
 
-        case 0x40C:
+        case ASSET_40C_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.531599998f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 14, -1);
             _anseq_entrypoint_3(seq, 0.0199999996f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 15, -1);
             return;
 
-        case 0x40D: {
+        case ASSET_40D_ANIM_UNKNOWN: {
             s32 i;
             for (i = 0; i < 2; i++) {
                 _anseq_entrypoint_3(seq, D_808052A4_chintrochar[i],
@@ -514,12 +514,12 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 -1);
             return;
 
-        case 0x463:
+        case ASSET_463_ANIM_CS_BANJO_KAZOOIE_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.570800006f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 17, -1);
             return;
 
-        case 0x466:
+        case ASSET_466_ANIM_CS_BANJO_KAZOOIE_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.100000001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 19, -1);
             _anseq_entrypoint_3(seq, 0.536000013f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -530,7 +530,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 178, -1);
             return;
 
-        case 0x48C:
+        case ASSET_48C_ANIM_CS_BANJO_KAZOOIE_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.00999999978f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 120, -1);
             _anseq_entrypoint_3(seq, 0.579999983f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -543,7 +543,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 178, -2);
             return;
 
-        case 0x521:
+        case ASSET_521_ANIM_CS_BANJO_KAZOOIE_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.221799999f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 174, -1);
             _anseq_entrypoint_3(seq, 0.356400013f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -554,7 +554,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 126, -1);
             return;
 
-        case 0x536:
+        case ASSET_536_ANIM_CS_BANJO_KAZOOIE_KICK_GRUNTY_HEAD:
             _anseq_entrypoint_3(seq, 0.0469000004f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 159, -1);
             _anseq_entrypoint_3(seq, 0.103399999f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -587,17 +587,17 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 131, -1);
             return;
 
-        case 0xB4:
+        case ASSET_B4_ANIM_BSMUMMOVE_RUN:
             _anseq_entrypoint_2(seq, 0.226199999f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.716499984f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x462:
+        case ASSET_462_ANIM_CS_MUMBO_RUN:
             _anseq_entrypoint_2(seq, 0.226199999f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.716499984f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x465: {
+        case ASSET_465_ANIM_CS_MUMBO_UNKNOWN: {
             s32 i;
             for (i = 0; i < 3; i++) {
                 _anseq_entrypoint_3(seq, D_808052B4_chintrochar[i],
@@ -606,7 +606,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
         }
             return;
 
-        case 0x467:
+        case ASSET_467_ANIM_CS_MUMBO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0423000008f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 24, -1);
             _anseq_entrypoint_3(seq, 0.173999995f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -615,7 +615,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 25, -1);
             return;
 
-        case 0x468:
+        case ASSET_468_ANIM_CS_MUMBO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.67869997f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 26, -1);
             _anseq_entrypoint_3(seq, 0.961199999f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -626,7 +626,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 28, -1);
             return;
 
-        case 0x46A:
+        case ASSET_46A_ANIM_CS_MUMBO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.108999997f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 29, -1);
             _anseq_entrypoint_3(seq, 0.2597f, _indrv_audio_entrypoint_0, *(s32 *) &model, 25,
@@ -635,12 +635,12 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 25, -1);
             return;
 
-        case 0x470:
+        case ASSET_470_ANIM_CS_MUMBO_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.459199995f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 30, -1);
             return;
 
-        case 0x51F:
+        case ASSET_51F_ANIM_CS_MUMBO_KICK_GRUNTY_HEAD:
             _anseq_entrypoint_3(seq, 0.0588000007f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 144, -1);
             _anseq_entrypoint_3(seq, 0.063000001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -667,7 +667,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 131, -1);
             return;
 
-        case 0x46B: {
+        case ASSET_46B_ANIM_CS_BOTTLES_UNKNOWN: {
             s32 i;
             for (i = 0; i < 6; i++) {
                 _anseq_entrypoint_3(seq, D_808052C0_chintrochar[i],
@@ -676,24 +676,24 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
         }
             return;
 
-        case 0x46C:
+        case ASSET_46C_ANIM_CS_BOTTLES_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0384000018f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 32, -1);
             return;
 
-        case 0x46E:
+        case ASSET_46E_ANIM_CS_BOTTLES_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.803799987f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 33, -1);
             return;
 
-        case 0x513:
+        case ASSET_513_ANIM_CS_BOTTLES_SLEEP:
             _anseq_entrypoint_3(seq, 0.214699998f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 147, -1);
             _anseq_entrypoint_3(seq, 0.843299985f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 148, -1);
             return;
 
-        case 0x519:
+        case ASSET_519_ANIM_CS_CHARRED_BOTTLES_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.699999988f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 166, -1);
             _anseq_entrypoint_3(seq, 0.915199995f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -702,12 +702,12 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 170, -1);
             return;
 
-        case 0x511:
+        case ASSET_511_ANIM_CS_BOTTLES_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.668600023f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 152, -1);
             return;
 
-        case 0x512:
+        case ASSET_512_ANIM_CS_BOTTLES_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.816399992f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 153, -1);
             _anseq_entrypoint_3(seq, 0.905900002f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -720,13 +720,13 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 153, -1);
             return;
 
-        case 0x4B0:
+        case ASSET_4B0_ANIM_SPECCY_WALK:
             _anseq_entrypoint_2(seq, 0.0555999987f, _inantab_entrypoint_2, *(s32 *) &model,
                                 0);
             _anseq_entrypoint_2(seq, 0.559400022f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x3AB:
+        case ASSET_3AB_ANIM_CS_BREAKABLE_DIRT_BREAK:
             _anseq_entrypoint_3(seq, 0.131200001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 34, -1);
             _anseq_entrypoint_3(seq, 0.1602f, _indrv_audio_entrypoint_0, *(s32 *) &model, 34,
@@ -763,7 +763,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 34, -1);
             return;
 
-        case 0x410:
+        case ASSET_410_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.2456f, _indrv_audio_entrypoint_0, *(s32 *) &model, 34,
                                 -1);
             _anseq_entrypoint_3(seq, 0.261299998f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -788,7 +788,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 34, -1);
             return;
 
-        case 0x40F:
+        case ASSET_40F_ANIM_CS_DIGGER_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.633099973f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 39, -1);
             _anseq_entrypoint_3(seq, 0.681800008f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -799,14 +799,14 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 39, -1);
             return;
 
-        case 0x411:
+        case ASSET_411_ANIM_CS_DIGGER_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.69630003f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 41, -1);
             _anseq_entrypoint_3(seq, 0.99000001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 43, -1);
             return;
 
-        case 0x447:
+        case ASSET_447_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0f, _indrv_audio_entrypoint_0, *(s32 *) &model, 44,
                                 -1);
             _anseq_entrypoint_3(seq, 0.349999994f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -817,46 +817,46 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 48, -1);
             return;
 
-        case 0x414:
+        case ASSET_414_ANIM_CS_MINGELLA_WALK:
             _anseq_entrypoint_2(seq, 0.6171f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.0604000017f, _inantab_entrypoint_2, *(s32 *) &model,
                                 1);
             return;
 
-        case 0x415:
+        case ASSET_415_ANIM_CS_MINGELLA_WALK_2:
             _anseq_entrypoint_2(seq, 0.6171f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.0604000017f, _inantab_entrypoint_2, *(s32 *) &model,
                                 1);
             return;
 
-        case 0x417:
+        case ASSET_417_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.236300007f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 53, -1);
             _anseq_entrypoint_3(seq, 0.236300007f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 92, -1);
             return;
 
-        case 0x418:
+        case ASSET_418_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.734600008f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 54, -1);
             return;
 
-        case 0x41C:
+        case ASSET_41C_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.649999976f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 55, -1);
             return;
 
-        case 0x421:
+        case ASSET_421_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0f, _indrv_audio_entrypoint_0, *(s32 *) &model, 56,
                                 -1);
             return;
 
-        case 0x425:
+        case ASSET_425_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0975999981f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 57, -1);
             return;
 
-        case 0x457:
+        case ASSET_457_ANIM_CS_MINGELLA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.551800013f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 58, -1);
             _anseq_entrypoint_3(seq, 0.628799975f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -867,7 +867,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 60, -1);
             return;
 
-        case 0x45A:
+        case ASSET_45A_ANIM_CS_MINGELLA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.360700011f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 59, -1);
             _anseq_entrypoint_3(seq, 0.685299993f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -878,7 +878,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 61, -1);
             return;
 
-        case 0x45E:
+        case ASSET_45E_ANIM_CS_MINGELLA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.360700011f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 59, -1);
             _anseq_entrypoint_3(seq, 0.685299993f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -889,7 +889,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 61, -1);
             return;
 
-        case 0x50E:
+        case ASSET_50E_ANIM_CS_MINGELLA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.360700011f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 59, -1);
             _anseq_entrypoint_3(seq, 0.685299993f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -900,34 +900,34 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 61, -1);
             return;
 
-        case 0x4F1:
+        case ASSET_4F1_ANIM_CS_MINGELLA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.240400001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 130, -1);
             return;
 
-        case 0x41A:
+        case ASSET_41A_ANIM_UNKNOWN:
             _anseq_entrypoint_2(seq, 0.491699994f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.982299984f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x41E:
+        case ASSET_41E_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0434999987f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 64, -1);
             _anseq_entrypoint_3(seq, 0.374799997f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 65, -1);
             return;
 
-        case 0x420:
+        case ASSET_420_ANIM_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.111199997f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 66, -1);
             return;
 
-        case 0x45B:
+        case ASSET_45B_ANIM_CS_BLOBBELDA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0f, _indrv_audio_entrypoint_0, *(s32 *) &model, 69,
                                 -1);
             return;
 
-        case 0x45C:
+        case ASSET_45C_ANIM_CS_BLOBBELDA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.342299998f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 70, -1);
             _anseq_entrypoint_3(seq, 0.631600022f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -936,25 +936,25 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 71, -1);
             return;
 
-        case 0x501:
+        case ASSET_501_ANIM_CS_BLOBBELDA_UNKNOWN:
             _anseq_entrypoint_7(seq, 1);
             _anseq_entrypoint_3(seq, 0.747300029f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 128, -1);
             return;
 
-        case 0x446:
+        case ASSET_446_ANIM_CS_GRUNTY_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.320100009f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 72, -1);
             _anseq_entrypoint_3(seq, 0.661000013f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 72, -1);
             return;
 
-        case 0x44F:
+        case ASSET_44F_ANIM_CS_GRUNTY_WALK:
             _anseq_entrypoint_2(seq, 0.0f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.5f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x450:
+        case ASSET_450_ANIM_CS_GRUNTY_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.732400000f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 0x4C, -1);
             {
@@ -973,7 +973,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
             }
             return;
 
-        case 0x451:
+        case ASSET_451_ANIM_CS_GRUNTY_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0351999998f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 77, -1);
             _anseq_entrypoint_3(seq, 0.0623000003f, _indrv_audio_entrypoint_0,
@@ -984,7 +984,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 82, -1);
             return;
 
-        case 0x492:
+        case ASSET_492_ANIM_CS_GRUNTY_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.620599985f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 83, -1);
             _anseq_entrypoint_3(seq, 0.686100006f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -995,50 +995,50 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 85, -1);
             return;
 
-        case 0x4FC:
+        case ASSET_4FC_ANIM_CS_GRUNTY_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.306400001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 121, -1);
             return;
 
-        case 0x4FE:
+        case ASSET_4FE_ANIM_CS_GRUNTY_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.231900007f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 122, -1);
             return;
 
-        case 0x500:
+        case ASSET_500_ANIM_CS_GRUNTY_LAUGH:
             _anseq_entrypoint_7(seq, 1);
             _anseq_entrypoint_3(seq, 0.345600009f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 123, -1);
             return;
 
-        case 0x190:
+        case ASSET_190_ANIM_GRUNTYDACTYL_FLY:
             _anseq_entrypoint_3(seq, 0.550000012f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 102, -1);
             return;
 
-        case 0x1E6:
+        case ASSET_1E6_ANIM_DIGGER_GROUND_WALK:
             _anseq_entrypoint_2(seq, 0.0f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.5f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x1E9:
+        case ASSET_1E9_ANIM_DIGGER_GROUND_ALERT:
             _anseq_entrypoint_3(seq, 0.100000001f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 101, -1);
             return;
 
-        case 0x45F:
+        case ASSET_45F_ANIM_CS_CHARRED_BOTTLES_WALK:
             _anseq_entrypoint_2(seq, 0.400999993f, _inantab_entrypoint_2, *(s32 *) &model, 0);
             _anseq_entrypoint_2(seq, 0.897800028f, _inantab_entrypoint_2, *(s32 *) &model, 1);
             return;
 
-        case 0x460:
+        case ASSET_460_ANIM_CS_CHARRED_BOTTLES_IDLE:
             _anseq_entrypoint_3(seq, 0.783800006f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 89, -1);
             _anseq_entrypoint_3(seq, 0.862600029f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 90, -1);
             return;
 
-        case 0x538:
+        case ASSET_538_ANIM_CS_JAMJARS_KICK_GRUNTY_HEAD:
             _anseq_entrypoint_3(seq, 0.0566999987f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 167, -1);
             _anseq_entrypoint_3(seq, 0.0566999987f, _indrv_audio_entrypoint_0,
@@ -1081,19 +1081,19 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 162, -1);
             return;
 
-        case 0x523:
+        case ASSET_523_ANIM_CS_BANJOS_DOOR_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.5449f, _indrv_audio_entrypoint_0, *(s32 *) &model, 120,
                                 -1);
             return;
 
-        case 0x4DC:
+        case ASSET_4DC_ANIM_CS_GRUNTY_HEAD_KICKED:
             _anseq_entrypoint_3(seq, 0.00999999978f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 162, -1);
             _anseq_entrypoint_3(seq, 0.310000002f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 131, -2);
             return;
 
-        case 0x4EC:
+        case ASSET_4EC_ANIM_CS_KING_JINGALING_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.0458999984f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 132, -1);
             _anseq_entrypoint_3(seq, 0.81190002f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -1102,19 +1102,19 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 133, -1);
             return;
 
-        case 0x4ED:
+        case ASSET_4ED_ANIM_CS_KING_JINGALING_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.711399972f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 134, -1);
             return;
 
-        case 0x502:
+        case ASSET_502_ANIM_CS_WUMBA_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.216900006f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 141, -1);
             _anseq_entrypoint_3(seq, 0.554799974f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 143, -1);
             return;
 
-        case 0x533:
+        case ASSET_533_ANIM_CS_WUMBA_KICK_GRUNTY_HEAD:
             _anseq_entrypoint_3(seq, 0.0621000007f, _indrv_audio_entrypoint_0,
                                 *(s32 *) &model, 163, -1);
             _anseq_entrypoint_3(seq, 0.156900004f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -1127,14 +1127,14 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 171, -4);
             return;
 
-        case 0x535:
+        case ASSET_535_ANIM_CS_WUMBA_KICK_GRUNTY_HEAD_2:
             _anseq_entrypoint_3(seq, 0.649999976f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 165, -1);
             _anseq_entrypoint_3(seq, 0.649999976f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 171, -1);
             return;
 
-        case 0x50A:
+        case ASSET_50A_ANIM_CS_MRS_BOTTLES_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.104900002f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 155, -1);
             _anseq_entrypoint_3(seq, 0.276600003f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -1143,19 +1143,19 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
                                 155, -1);
             return;
 
-        case 0x53B:
+        case ASSET_53B_ANIM_CS_BLUBBER_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.174400002f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 172, -1);
             _anseq_entrypoint_3(seq, 0.610700011f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 172, -1);
             return;
 
-        case 0x540:
+        case ASSET_540_ANIM_CS_ENERGY_GAINED_BOB_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.660000026f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 179, -1);
             return;
 
-        case 0x541:
+        case ASSET_541_ANIM_CS_GRUNTYS_EYE_UNKNOWN:
             _anseq_entrypoint_3(seq, 0.127299994f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 180, -1);
             _anseq_entrypoint_3(seq, 0.200800002f, _indrv_audio_entrypoint_0, *(s32 *) &model,
@@ -1163,16 +1163,16 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
             _anseq_entrypoint_3(seq, 0.243799999f, _indrv_audio_entrypoint_0, *(s32 *) &model,
                                 180, -1);
 
-        case 0xB3:
+        case ASSET_B3_ANIM_BSMUMMOVE_WALK:
 
-        case 0x1E7:
+        case ASSET_1E7_ANIM_DIGGER_GROUND_IDLE:
 
-        case 0x39D:
-        case 0x39E:
-        case 0x4A0:
-        case 0x408:
-        case 0x445:
-        case 0x4DB:
+        case ASSET_39D_ANIM_FLOWER_BADDY_IDLE:
+        case ASSET_39E_ANIM_FLOWER_BADDY_ALERT:
+        case ASSET_4A0_ANIM_GOBI_HFP_WATER_SPRAY:
+        case ASSET_408_ANIM_UNKNOWN:
+        case ASSET_445_ANIM_MRS_BOTTLES_IDLE:
+        case ASSET_4DB_ANIM_CS_GRUNTY_HEAD_UNKNOWN:
             return;
     }
 }
