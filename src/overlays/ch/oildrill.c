@@ -141,7 +141,7 @@ void func_80800104_choildrill(Actor *drill)
             break;
         case 5:
             if (timer_reachedZero_dupe(&OILDRILL_DATA(drill)->unkC)) {
-                func_800C3F48(0x8CBB5800 + SFX_3E9_UNKNOWN);
+                func_800C3F48(0x8CBB5800 + SFX_3E9_DING);
                 OILDRILL_DATA(drill)->unkC = OILDRILL_DATA(drill)->unk14 = rand_fBounded(0.4f, 0.5f);
             }
             timer_reachedZero_dupe(&drill->unk58);

@@ -57,7 +57,7 @@ ActorData D_80801438_chstonepillar = {MARKER_1A0_MT_COLUMNS_VAULT_STONE_PILLAR, 
     0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0x3C, 0, func_808001FC_chstonepillar,
     actor_new, {{-32760, 8192}}, func_80800390_chstonepillar, NULL};
 s16 D_80801480_chstonepillar[6] = {4, 6, 8, 10, 0, 0};
-s16 D_8080148C_chstonepillar[6] = {19, SFX_3E9_UNKNOWN, 22, 18000, 2, 0};
+s16 D_8080148C_chstonepillar[6] = {19, SFX_3E9_DING, 22, 18000, 2, 0};
 s16 D_80801498_chstonepillar[16] = {
     29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 21, 38, 204, 24, 0, 0, 3584, 3584, 35, 256, 43, 256, 256, 0
 };

@@ -14,7 +14,7 @@ void func_80800000_chjadesnake(Actor* arg0);
 s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80800910_chjadesnake[8] = {19, SFX_4AA_UNKNOWN, 13, 243, 268, 22, 31000, 0};
-s16 D_80800920_chjadesnake[6] = {19, SFX_3E9_UNKNOWN, 22, 21000, 0, 0};
+s16 D_80800920_chjadesnake[6] = {19, SFX_3E9_DING, 22, 21000, 0, 0};
 s16 D_8080092C_chjadesnake[6] = {19, SFX_4A4_UNKNOWN, 22, 31000, 0, 0};
 s16 D_80800938_chjadesnake[8] = {19, SFX_430_UNKNOWN, 10, 307, 22, 31000, 0, 0};
 s16 D_80800948_chjadesnake[8] = {19, SFX_51F_SSSLUMBER_IDLE_LOOP, 22, 24000, 1, 500, 5000, 0};

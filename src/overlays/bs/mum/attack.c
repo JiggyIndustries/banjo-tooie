@@ -4,7 +4,7 @@ void func_808002E8_bsmumattack(PlayerState *self);
 void func_80800344_bsmumattack(PlayerState *self);
 void func_808003DC_bsmumattack(PlayerState *self);
 
-s16 D_808006F0_bsmumattack[8] = {774, 19, SFX_50C_UNKNOWN, 22, 30000, 17, 0, 0};
+s16 D_808006F0_bsmumattack[8] = {774, 19, SFX_50C_ZAP_LOOP, 22, 30000, 17, 0, 0};
 BsScript D_80800700_bsmumattack[4] = {
     func_808002E8_bsmumattack,
     func_80800344_bsmumattack,

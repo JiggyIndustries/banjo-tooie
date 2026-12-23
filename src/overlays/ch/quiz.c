@@ -989,7 +989,7 @@ s32 func_80801600_chquiz(QuizMem *actor)
 
         if (!expired) {
             if (ml_remainder_f(actor->unk88, 1.0f) < ml_remainder_f(actor->unk84, 1.0f)) {
-                gcsfx_playWithPitch(SFX_3E9_UNKNOWN, 1.2f, 32000);
+                gcsfx_playWithPitch(SFX_3E9_DING, 1.2f, 32000);
             }
         } else {
 

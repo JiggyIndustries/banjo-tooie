@@ -35,7 +35,7 @@ s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2);
 ActorAnimation D_808011E0_chmayafarmer[6] = {{0.0f, 0, 0}, {0.75f, ASSET_197_ANIM_BOVINA_IDLE, 1}, {0.75f, ASSET_197_ANIM_BOVINA_IDLE, 1}, {6.9f, ASSET_19D_ANIM_BOVINA_UNKNOWN, 2}, {0.9f, ASSET_198_ANIM_BOVINA_WIN, 1}, {0.9f, ASSET_198_ANIM_BOVINA_WIN, 1}};
 s16 D_80801210_chmayafarmer[8] = {19, SFX_3FF_CLAW_SWIPE, 13, 204, 358, 22, 22000, 0};
 s16 D_80801220_chmayafarmer[8] = {19, SFX_402_BANJO_LANDING_02, 10, 409, 22, 16000, 0, 0};
-s16 D_80801230_chmayafarmer[6] = {19, SFX_4B3_UNKNOWN, 22, 22000, 0, 0};
+s16 D_80801230_chmayafarmer[6] = {19, SFX_4B3_GLOBBLE_DIE, 22, 22000, 0, 0};
 s16 D_8080123C_chmayafarmer[8] = {19, SFX_41F_ORANGE_SPLAT, 10, 358, 22, 22000, 0, 0};
 f32 D_8080124C_chmayafarmer[4] = {625.0f, 375.0f, 2.5e+02f, 3.5e+02f};
 f32 D_8080125C_chmayafarmer[4] = {7.5e+02f, 375.0f, 2.5e+02f, 2.5e+02f};

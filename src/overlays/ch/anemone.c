@@ -15,7 +15,7 @@ ActorData D_808008D8_chanemone = {MARKER_2F2_ANEMONE, PROP_35F_ANEMONE, ASSET_6D
     actor_draw, 0x1194, 0, 0.0f, 0, 0, {{0, 40}}, NULL, func_80108ED0, 0, 0, func_80800260_chanemone,
     actor_new, {{-32720, 25680}}, func_808002E8_chanemone, NULL};
 s16 D_80800920_chanemone[10] = {19, SFX_636_ANEMONE_LOOP, 10, 230, 1, 800, 2000, 22, 18000, 0};
-s16 D_80800934_chanemone[8] = {19, SFX_5C0_UNKNOWN, 13, 128, 153, 24, 0, 0};
+s16 D_80800934_chanemone[8] = {19, SFX_5C0_UFO_ALIEN_TALK_2, 13, 128, 153, 24, 0, 0};
 s16 D_80800944_chanemone[8] = {19, SFX_637_ANEMONE_HIT_EXIT, 13, 128, 153, 24, 0, 0};
 s16 D_80800954_chanemone[8] = {19, SFX_4B7_UNKNOWN, 13, 179, 204, 22, 28000, 0};
 Unk800CD6B4 D_80800964_chanemone = {NULL, NULL, NULL, func_80800648_chanemone};

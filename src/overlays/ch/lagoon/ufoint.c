@@ -89,7 +89,7 @@ ActorData D_80801A90_chlagoonufoint = {MARKER_158_GENERIC, PROP_1C7_JRL_UFO_ALIE
     NULL};
 subaddiedialog_UnkStruct0 D_80801AD8_chlagoonufoint = {FLAG3_9ED_DIALOG_JRL_UFO_FIRST_MEET, 300, ASSET_FF1_DIALOG_UFO_FIRST_MEET, ASSET_FF2_DIALOG_UFO_REMINDER, 1, ASSET_106A_DIALOG_ALIEN_DAD_JRL_REFUSE, 0, ZOOMBOX_SPRITE_62_ALPH, 0, 8, 6, 40, 2};
 subaddiedialog_UnkStruct0 D_80801AF4_chlagoonufoint = {0, 300, 0, ASSET_1069_DIALOG_ALIEN_DAD_JRL_EXIT_SHIP, 0xFFFFFFFF, 0, 0, ZOOMBOX_SPRITE_62_ALPH, 0, 8, 6, 40, 2};
-s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, SFX_50C_UNKNOWN, 0xA, 0x14C, 0x0};
+s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, SFX_50C_ZAP_LOOP, 0xA, 0x14C, 0x0};
 f32 D_80801B1C_chlagoonufoint[4] = {0.09f, 0.43f, 0.56f, -1.0f};
 f32 D_80801B2C_chlagoonufoint[3] = {0.4f, 0.6f, -1.0f};
 f32 D_80801B38_chlagoonufoint[3] = {0.08f, 0.45f, -1.0f};
@@ -342,7 +342,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                     break;
                 default:
                     if (func_80101E4C(actor, D_80801B38_chlagoonufoint)) {
-                        func_80800878_chlagoonufoint(actor, SFX_5C0_UNKNOWN);
+                        func_80800878_chlagoonufoint(actor, SFX_5C0_UFO_ALIEN_TALK_2);
                     }
             }
             if (flag_getValue(FLAG3_9F0_JRL_UFO_COMPLETE)) {
