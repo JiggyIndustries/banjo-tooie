@@ -68,7 +68,7 @@ typedef struct {
     /* 0x50 */ s16 handles[15];
 } FactoryEmpspellMem;
 
-void _chfactoryempspell_entrypoint_0(s32, Unk80132ED0 *);
+void _chfactoryempspell_entrypoint_0(s32, ActorMarker *);
 extern void _sumumbofx_entrypoint_28(MumboFx *, f32 *, f32, f32);
 void func_80801F30_chfactoryempspell(Actor *actor);
 void func_80801E48_chfactoryempspell(Actor *actor);
@@ -533,7 +533,7 @@ void func_80801038_chfactoryempspell(Actor *actor)
     }
 }
 
-void chfactoryempspell_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
+void chfactoryempspell_entrypoint_0(s32 param_0, ActorMarker *param_1)
 {
     if (!flag_getValue(FLAG_329_GI_WALL_CRUSHER_TURNED_OFF)) {
         _chmrtannoy_entrypoint_0();

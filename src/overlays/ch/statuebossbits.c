@@ -3,7 +3,7 @@
 #define STATUEBOSSBITS_DATA(a) ((StatueBossBitsData*)(a)->actorData)
 
 void func_80800270_chstatuebossbits(Actor* this);
-void func_80800604_chstatuebossbits(Actor* this, Unk80132ED0* marker);
+void func_80800604_chstatuebossbits(Actor* this, ActorMarker* marker);
 
 extern void _chdoor_update(Actor *);
 extern s32 _chdoor_eventHandler(Actor *, s32, s32);
@@ -194,13 +194,13 @@ void func_8080040C_chstatuebossbits(Actor* this, GraphicsBuffers* gfx)
 
 s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
 {
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Actor* other;
 
     switch (msg)
     {
         case EVENT_40_ACTOR_KILLED:
-            marker = *(Unk80132ED0**)&arg2;
+            marker = *(ActorMarker**)&arg2;
             this->unk54s++;
             func_80800604_chstatuebossbits(this, marker);
             if (this->unk54s >= 3)
@@ -230,7 +230,7 @@ s32 func_808004D8_chstatuebossbits(Actor* this, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800604_chstatuebossbits(Actor* this, Unk80132ED0* marker)
+void func_80800604_chstatuebossbits(Actor* this, ActorMarker* marker)
 {
     f32 pos[3];
 

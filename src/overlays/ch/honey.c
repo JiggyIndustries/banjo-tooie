@@ -126,7 +126,7 @@ void func_80800244_chhoney(Actor* arg0)
     actor_setCollision(arg0, flag_getValue(FLAG2_64C_ANTI_TAMPER_HONEY));
 }
 
-void func_80800328_chhoney(Actor* arg0, Unk80132ED0* arg1)
+void func_80800328_chhoney(Actor* arg0, ActorMarker* arg1)
 {
     if (func_800F4B4C(arg1->unk18_5)) {
         switch (arg0->unk79_4) {
@@ -165,7 +165,7 @@ s32 func_8080046C_chhoney(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1) {
         case EVENT_3E_ACTOR_TOUCHED:
             arg0->unk79_0 = 0;
-            func_80800328_chhoney(arg0, (Unk80132ED0*)arg2);
+            func_80800328_chhoney(arg0, (ActorMarker*)arg2);
             break;
         case EVENT_2E_ACTOR_DIALOG_ENDED:
             switch (((s16*)&arg2)[0]) {
@@ -219,7 +219,7 @@ void func_80800688_chhoney(Actor *current)
 {
     Actor *found[14];
     Actor *target_ptr[2];
-    Unk80132ED0 *target;
+    ActorMarker *target;
     s32 oldest_time;
     s32 count;
     s32 i;

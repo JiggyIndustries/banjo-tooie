@@ -223,7 +223,7 @@ void func_80800680_chhellterskelter(Actor* arg0, PropId arg1)
 {
     f32 rotation[2];
     Actor* child;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Actor* spawned;
 
     switch (arg1) {

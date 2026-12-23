@@ -25,7 +25,7 @@ void func_8080000C_chidgoldhorde(Actor* arg0)
     arg0->unk64_16 = 0;
 }
 
-void chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, Unk80132ED0* arg2, s8 arg3[3])
+void chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, ActorMarker* arg2, s8 arg3[3])
 {
     GoldHordeMem* mem;
     s32 i;

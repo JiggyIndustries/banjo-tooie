@@ -386,7 +386,7 @@ void func_80800B00_chcheato(Actor* arg0)
     NewOptionMenu* temp_s0;
 
     sp2C = func_80800C0C_chcheato();
-    _gcnewoption_entrypoint_4(arg0, 0U, (void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, ASSET_1849_DIALOG_CHEATO_CODE_MENU);
+    _gcnewoption_entrypoint_4(arg0, 0U, (void (*)(ActorMarker *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, ASSET_1849_DIALOG_CHEATO_CODE_MENU);
     temp_s0 = actor_getAdditionalMem(arg0, 0U);
     _gcnewoption_entrypoint_8(temp_s0, ml_min_i(5, sp2C));
     _gcnewoption_entrypoint_9(temp_s0, sp2C);

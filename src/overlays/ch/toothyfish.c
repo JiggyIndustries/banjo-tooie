@@ -27,7 +27,7 @@ void func_80800188_chtoothyfish(f32 position[3], f32 arg1, f32 scale, f32 yaw);
 void func_808002DC_chtoothyfish(Actor* arg0);
 void func_80800350_chtoothyfish(Actor* arg0, ToothyFishMem* mem, s32 i);
 void func_808003D4_chtoothyfish(Actor* arg0, ToothyFishMem* mem);
-void func_8080096C_chtoothyfish(Actor* arg0, Unk80132ED0* marker);
+void func_8080096C_chtoothyfish(Actor* arg0, ActorMarker* marker);
 void func_80800EE4_chtoothyfish(Actor* arg0, s32 state);
 void func_80800F6C_chtoothyfish(f32 position[3], f32 arg1, f32 scale);
 void func_80801588_chtoothyfish(Actor* arg0, s32 i);
@@ -298,7 +298,7 @@ s32 func_80800908_chtoothyfish(s32 flags)
     }
 }
 
-void func_8080096C_chtoothyfish(Actor* arg0, Unk80132ED0* marker)
+void func_8080096C_chtoothyfish(Actor* arg0, ActorMarker* marker)
 {
     ToothyFishMem* mem;
     s32 valid;
@@ -406,7 +406,7 @@ s32 func_80800B68_chtoothyfish(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_3E_ACTOR_TOUCHED:
-            func_8080096C_chtoothyfish(arg0, (Unk80132ED0 *) arg2);
+            func_8080096C_chtoothyfish(arg0, (ActorMarker *) arg2);
             return TRUE;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:

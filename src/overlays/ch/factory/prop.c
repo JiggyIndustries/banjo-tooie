@@ -42,7 +42,7 @@ typedef struct {
     /* 0x00 */ u8 pad0[0x44];
     /* 0x44 */ f32 unk44;
 } ChFactoryProp;
-extern void _chfactoryprop_entrypoint_3(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+extern void _chfactoryprop_entrypoint_3(s32, Vtx *, Vtx *, s32, ActorMarker *);
 void func_80800988_chfactoryprop(Actor *param_0);
 void func_80800324_chfactoryprop(Actor *actor);
 void func_80800674_chfactoryprop(Actor *actor);
@@ -206,7 +206,7 @@ void func_80800324_chfactoryprop(Actor *actor)
 
 // Vertex callback: sets vertex alpha from the actor's value.
 void chfactoryprop_entrypoint_3(s32 param_0, Vtx *param_1, Vtx *verts, s32 count,
-                                Unk80132ED0 *ctx)
+                                ActorMarker *ctx)
 {
     f32 alpha_f;
     Vtx *end;

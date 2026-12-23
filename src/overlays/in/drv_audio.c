@@ -248,7 +248,7 @@ InDrvAudioEntry D_808014A4_indrv_audio[181] = {{1, D_8080142C_indrv_audio}, {2, 
     {0xB2, D_80800F50_indrv_audio}, {0xB3, D_80800F94_indrv_audio}, {0xB4, D_80800F68_indrv_audio},
     {0xB5, D_80800F80_indrv_audio}};
 
-void func_80800000_indrv_audio(Unk80132ED0* marker, s32 arg1, s16* sfx)
+void func_80800000_indrv_audio(ActorMarker* marker, s32 arg1, s16* sfx)
 {
     f32 pos[3];
     u8 id;
@@ -269,7 +269,7 @@ void func_80800000_indrv_audio(Unk80132ED0* marker, s32 arg1, s16* sfx)
     func_800C3BDC(id);
 }
 
-void func_808000BC_indrv_audio(Unk80132ED0* marker, s16* sfx)
+void func_808000BC_indrv_audio(ActorMarker* marker, s16* sfx)
 {
     u8 id;
 
@@ -278,7 +278,7 @@ void func_808000BC_indrv_audio(Unk80132ED0* marker, s16* sfx)
     func_800C3BDC(id);
 }
 
-void indrv_audio_entrypoint_0(Unk80132ED0* marker, s32 arg1, s32 arg2)
+void indrv_audio_entrypoint_0(ActorMarker* marker, s32 arg1, s32 arg2)
 {
     s32 i;
 

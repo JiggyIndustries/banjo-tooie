@@ -82,7 +82,7 @@ void subaddiemulti_entrypoint_4(s32 arg0)
     }
 }
 
-s32 subaddiemulti_entrypoint_5(Unk80132ED0* arg0)
+s32 subaddiemulti_entrypoint_5(ActorMarker* arg0)
 {
     if (_sueggmisc_entrypoint_0(arg0))
     {

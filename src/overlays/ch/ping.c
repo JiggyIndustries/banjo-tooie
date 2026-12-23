@@ -78,7 +78,7 @@ void func_808001B8_chping(Actor* arg0)
     }
 }
 
-Unk80132ED0* chping_entrypoint_0(s32 character)
+ActorMarker* chping_entrypoint_0(s32 character)
 {
     Actor* actor;
     f32 pos[3];

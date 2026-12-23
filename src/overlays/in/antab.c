@@ -23,9 +23,9 @@ typedef struct {
     /* 0x0 */ s16 anim_id;
     /* 0x2 */ s16 cue_set;
 } AntabCue;
-extern void _chanim_entrypoint_4(s16 *, f32, Unk80132ED0 *, s32, s32);
+extern void _chanim_entrypoint_4(s16 *, f32, ActorMarker *, s32, s32);
 extern void _anseq_entrypoint_4(s16 *, f32, void (*)(), s32, s32, s32, s32);
-extern void _chanim_entrypoint_5(s16 *, f32, Unk80132ED0 *, s32, s32);
+extern void _chanim_entrypoint_5(s16 *, f32, ActorMarker *, s32, s32);
 
 AntabCue D_80806A90_inantab[6] = {{0x4DD, 0x4C}, {0x4EC, 0x4D}, {0x4ED, 0x50}, {0x4EE, 0x4E}, {0x4EF, 0x4F}, {0x0, 0x0}};
 AntabCue D_80806AA8_inantab[2] = {{0x388, 0x4}, {0x0, 0x0}};
@@ -326,7 +326,7 @@ void inantab_entrypoint_0(s32 arg0, s32 arg1)
 }
 
 // Registers animation-timed events (lights, fx, sound, sky/map layers) for a cutscene cue set.
-s32 func_80800020_inantab(s32 param_0, s16 *param_1, Unk80132ED0 *param_2)
+s32 func_80800020_inantab(s32 param_0, s16 *param_1, ActorMarker *param_2)
 {
     extern f32 D_80806F80_inantab[];
     extern f32 D_80806F8C_inantab[];
@@ -388,8 +388,8 @@ s32 func_80800020_inantab(s32 param_0, s16 *param_1, Unk80132ED0 *param_2)
     extern f32 D_80807640_inantab[];
     extern f32 D_80807664_inantab[];
 
-    extern void _indrv_audio_entrypoint_0(Unk80132ED0 *, s32, s32);
-    extern void _indrv_fx_entrypoint_0(Unk80132ED0 *, s32, s32);
+    extern void _indrv_audio_entrypoint_0(ActorMarker *, s32, s32);
+    extern void _indrv_fx_entrypoint_0(ActorMarker *, s32, s32);
     extern void _indrv_lights_entrypoint_0(s32, s32, s32);
     extern void _inantab_entrypoint_0(s32, s32);
     extern void _inantab_entrypoint_3(s32, s32, s32);
@@ -1143,12 +1143,12 @@ s32 func_80800020_inantab(s32 param_0, s16 *param_1, Unk80132ED0 *param_2)
 }
 
 // Registers animation-timed events (lights, fx, audio, chanim) for a cue set.
-s32 func_808057BC_inantab(s32 cue_set, s16 *param_1, Unk80132ED0 *character)
+s32 func_808057BC_inantab(s32 cue_set, s16 *param_1, ActorMarker *character)
 {
-    extern void _indrv_fx_entrypoint_0(Unk80132ED0 *, s32, s32);
+    extern void _indrv_fx_entrypoint_0(ActorMarker *, s32, s32);
     extern void _indrv_lights_entrypoint_0(s32, s32, s32);
-    extern void _indrv_audio_entrypoint_0(Unk80132ED0 *, s32, s32);
-    extern void _inantab_entrypoint_1(Unk80132ED0 *, s32, s32, s32);
+    extern void _indrv_audio_entrypoint_0(ActorMarker *, s32, s32);
+    extern void _inantab_entrypoint_1(ActorMarker *, s32, s32, s32);
     extern f32 D_80807684_inantab[];
     extern f32 D_808076D8_inantab[];
     extern f32 D_8080771C_inantab[];
@@ -1350,14 +1350,14 @@ s32 func_808057BC_inantab(s32 cue_set, s16 *param_1, Unk80132ED0 *character)
 }
 
 // Tries the other cue table first, then falls back to this one.
-void func_808064DC_inantab(s32 item_id, s16 *anim_seq, Unk80132ED0 *character)
+void func_808064DC_inantab(s32 item_id, s16 *anim_seq, ActorMarker *character)
 {
     if (!func_80800020_inantab(item_id, anim_seq, character)) {
         func_808057BC_inantab(item_id, anim_seq, character);
     }
 }
 
-void inantab_entrypoint_1(Unk80132ED0 *actor_ref, s32 unk_0, s32 min_value, s32 max_value)
+void inantab_entrypoint_1(ActorMarker *actor_ref, s32 unk_0, s32 min_value, s32 max_value)
 {
     Actor *actor;
     actor = actorList_getFromMarker(actor_ref);
@@ -1366,7 +1366,7 @@ void inantab_entrypoint_1(Unk80132ED0 *actor_ref, s32 unk_0, s32 min_value, s32 
     }
 }
 
-void inantab_entrypoint_2(Unk80132ED0 *arg0,s32 arg1)
+void inantab_entrypoint_2(ActorMarker *arg0,s32 arg1)
 {
     event_sendToActorByMarker(arg0,EVENT_5A_FOOTSTEP,arg1);
 }
@@ -1396,7 +1396,7 @@ void inantab_entrypoint_3(s32 param_0, s32 preset, s32 param_2)
     }
 }
 
-void inantab_entrypoint_4(s32 char_id, Unk80132ED0 *character, s16 *anim_seq, s16 anim_id)
+void inantab_entrypoint_4(s32 char_id, ActorMarker *character, s16 *anim_seq, s16 anim_id)
 {
     s16 cue_set;
     AntabCue *entry;

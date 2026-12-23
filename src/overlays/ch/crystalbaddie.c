@@ -18,7 +18,7 @@ typedef struct {
 void func_808003C4_chcrystalbaddie(Actor* arg0, s32 state);
 s32 func_80800424_chcrystalbaddie(Actor* arg0);
 void func_808004B4_chcrystalbaddie(Actor* arg0);
-void func_808004D4_chcrystalbaddie(Actor* arg0, Unk80132ED0* model);
+void func_808004D4_chcrystalbaddie(Actor* arg0, ActorMarker* model);
 void func_8080052C_chcrystalbaddie(Actor* arg0);
 
 void func_80800054_chcrystalbaddie(Actor* arg0);
@@ -126,7 +126,7 @@ s32 func_808002E0_chcrystalbaddie(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_40_ACTOR_KILLED:
-            func_808004D4_chcrystalbaddie(arg0, *(Unk80132ED0**)&arg2);
+            func_808004D4_chcrystalbaddie(arg0, *(ActorMarker**)&arg2);
             break;
 
         case EVENT_02_EVIL_SPIRIT_RELEASE:
@@ -187,7 +187,7 @@ void func_808004B4_chcrystalbaddie(Actor* arg0)
     func_80105230(arg0, NULL);
 }
 
-void func_808004D4_chcrystalbaddie(Actor* arg0, Unk80132ED0* model)
+void func_808004D4_chcrystalbaddie(Actor* arg0, ActorMarker* model)
 {
     _subaddiejoy_entrypoint_10(arg0, 1.0f, 0.3f);
     _chexploder_entrypoint_4(arg0, &model->unk0->unk4, 4);

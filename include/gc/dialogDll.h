@@ -4,8 +4,8 @@
 #include "common.h"
 #include "core2/ml.h"
 
-typedef void (*DialogCallback)(Unk80132ED0 *, s32, s32);
-typedef s32 (*DialogValueCallback)(Unk80132ED0 *, s32, s32);
+typedef void (*DialogCallback)(ActorMarker *, s32, s32);
+typedef s32 (*DialogValueCallback)(ActorMarker *, s32, s32);
 
 typedef struct {
     /* 0x0 */ s16 command;
@@ -23,7 +23,7 @@ typedef struct {
     /* 0x00 */ s16 text_id;
     /* 0x02 */ u16 flags;
     /* 0x04 */ f32 position[3];
-    /* 0x10 */ Unk80132ED0 *caller;
+    /* 0x10 */ ActorMarker *caller;
     /* 0x14 */ s16 unk14;
     /* 0x16 */ u8 pad16[2];
     /* 0x18 */ s32 caller_id;
@@ -70,7 +70,7 @@ typedef struct {
     /* 0x164 */ s16 last_text_id;
     /* 0x166 */ s8 yPositionModifierIndex;
     /* 0x167 */ u8 unk167;
-    /* 0x168 */ Unk80132ED0 *caller;
+    /* 0x168 */ ActorMarker *caller;
     /* 0x16C */ s32 caller_id;
     /* 0x170 */ DialogCallback end_callback;
     /* 0x174 */ DialogCallback event_callback;

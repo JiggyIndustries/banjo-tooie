@@ -260,7 +260,7 @@ s32 func_80800658_chlagoonbits(Actor* arg0, s32 msg, s32 arg2)
 void func_80800730_chlagoonbits(Actor* arg0, s32 arg1)
 {
     if (arg0->unk6C_9 == PROP_369_JRL_DRILLABLE_UNKNOWN) {
-        if (_subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg1)) {
+        if (_subaddieDll_entrypoint_5(arg0, (ActorMarker *) arg1)) {
             func_80103110(arg0, 1);
             func_80101FDC(arg0, 2);
         } else {

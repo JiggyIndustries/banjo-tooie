@@ -419,7 +419,7 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
     Actor *rock;
     s32 player;
     s32 i;
-    Unk80132ED0 *hit;
+    ActorMarker *hit;
 
     switch (msg) {
         case EVENT_90_EXPLODER_CREATED:
@@ -428,7 +428,7 @@ s32 func_80800BA4_chfireicestorm(Actor *actor, s32 msg, s32 hit_info)
             _subaddiefade_entrypoint_3(rock);
             return 1;
         case EVENT_3E_ACTOR_TOUCHED:
-            hit = *(Unk80132ED0 **) &hit_info;
+            hit = *(ActorMarker **) &hit_info;
             func_80800D0C_chfireicestorm(actor);
             if (hit->unk24_22 == 0) {
                 player = hit->unk18_5;

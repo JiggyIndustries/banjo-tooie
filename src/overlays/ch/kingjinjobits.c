@@ -235,7 +235,7 @@ void func_80800744_chkingjinjobits(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     Actor* actor;
     Vtx* end;

@@ -25,16 +25,16 @@ typedef struct {
 } GlHittableEntry;
 
 typedef struct {
-    /* 0x00 */ s32 (*func)(Unk80132ED0*, Unk80132ED0*);
+    /* 0x00 */ s32 (*func)(ActorMarker*, ActorMarker*);
     /* 0x04 */ s32 value;
 } GlHittableTest;
 
 void _glhittableDll_entrypoint_0(void);
-s32 _glhittableDll_entrypoint_1(Unk80132ED0*, Unk80132ED0*);
+s32 _glhittableDll_entrypoint_1(ActorMarker*, ActorMarker*);
 int _glhittableDll_entrypoint_2(s32);
-s32 _glhittableDll_entrypoint_3(Unk80132ED0*, Unk80132ED0*, s32);
-s32 _glhittableDll_entrypoint_4(Unk80132ED0*, Unk80132ED0*);
-s32 glhittableDll_entrypoint_4(Unk80132ED0*, Unk80132ED0*);
+s32 _glhittableDll_entrypoint_3(ActorMarker*, ActorMarker*, s32);
+s32 _glhittableDll_entrypoint_4(ActorMarker*, ActorMarker*);
+s32 glhittableDll_entrypoint_4(ActorMarker*, ActorMarker*);
 s32 _glhittableDll_entrypoint_5(s32);
 s32 _glhittableDll_entrypoint_6(s32);
 s32 _glhittableDll_entrypoint_7(s32);

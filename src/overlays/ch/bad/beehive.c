@@ -219,7 +219,7 @@ s32 chbadbeehive_eventHandler(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_40_ACTOR_KILLED:
-            ml_vec3s_to_vec3f(pos, &((Unk80132ED0 *) arg2)->unk0->unk4);
+            ml_vec3s_to_vec3f(pos, &((ActorMarker *) arg2)->unk0->unk4);
             pos[1] = arg0->position[1];
             _chexploder_entrypoint_3(arg0, pos, 0x20);
             break;

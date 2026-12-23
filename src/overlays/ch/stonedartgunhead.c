@@ -253,7 +253,7 @@ void func_80800364_chstonedartgunhead(Actor* this)
     timer_reachedZero(&this->unk58);
 }
 
-void func_80800908_chstonedartgunhead(Actor* this, Unk80132ED0* arg1)
+void func_80800908_chstonedartgunhead(Actor* this, ActorMarker* arg1)
 {
     f32 pos[3];
     f32 sp70[3];
@@ -292,7 +292,7 @@ s32 func_80800AA4_chstonedartgunhead(Actor* this, s32 msg, s32 arg2)
             }
             break;
         case EVENT_40_ACTOR_KILLED:
-            func_80800908_chstonedartgunhead(this, *(Unk80132ED0**)&arg2);
+            func_80800908_chstonedartgunhead(this, *(ActorMarker**)&arg2);
             break;
         default:
             return FALSE;
@@ -344,7 +344,7 @@ s32 func_80800D50_chstonedartgunhead(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            if ((*(Unk80132ED0**)&arg2)->unk24_22 == 0) {
+            if ((*(ActorMarker**)&arg2)->unk24_22 == 0) {
                 func_80102424(this, 9);
             }
             break;

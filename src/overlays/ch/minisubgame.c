@@ -510,7 +510,7 @@ void func_80800EC8_chminisubgame(Actor* arg0)
 s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
 {
     Actor *host;
-    Unk80132ED0 *shooter;
+    ActorMarker *shooter;
     s32 unk_0;
     s32 points;
     s32 hit;
@@ -518,7 +518,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, s32 source)
     host = NULL;
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            shooter = (Unk80132ED0 *) source;
+            shooter = (ActorMarker *) source;
             // Matching: empty block steers IDO's code generation.
             if (&source) {
             }

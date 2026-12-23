@@ -132,7 +132,7 @@ void func_80800420_chstinger(Actor* this)
 {
     f32 timer;
     f32 dt;
-    Unk80132ED0* other;
+    ActorMarker* other;
     s32 hits;
     StingerMem* local;
     s32 hit;
@@ -185,7 +185,7 @@ void func_80800420_chstinger(Actor* this)
     ml_vec3f_copy(local->unk18, this->position);
 }
 
-Unk80132ED0* chstinger_entrypoint_0(f32 position[3], f32 arg1[3], f32 velocity[3], f32 arg3, s32 arg4)
+ActorMarker* chstinger_entrypoint_0(f32 position[3], f32 arg1[3], f32 velocity[3], f32 arg3, s32 arg4)
 {
     Actor* actor;
     f32 offset[3];

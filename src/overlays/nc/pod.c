@@ -22,11 +22,11 @@ s16 ncpod_entrypoint_0(s32 player);
 void ncpod_entrypoint_1(s16 handle);
 void ncpod_entrypoint_3(NcPod *pod, s32 kind);
 int ncpod_entrypoint_4(NcPod *pod);
-int func_808002E8_ncpod(Unk80132ED0 *target, s32 target_id);
+int func_808002E8_ncpod(ActorMarker *target, s32 target_id);
 s32 func_80800314_ncpod(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, PodDialog *unk_1);
 s32 ncpod_entrypoint_5(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, PodDialog *unk_1);
-s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, Unk80132ED0 *unk_1);
-void ncpod_entrypoint_7(NcPod *pod, Unk80132ED0 *target);
+s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, ActorMarker *unk_1);
+void ncpod_entrypoint_7(NcPod *pod, ActorMarker *target);
 void ncpod_entrypoint_8(NcPod *pod, f32 *pos, f32 *rot);
 void ncpod_entrypoint_9(NcPod *pod, f32 fov);
 f32 ncpod_entrypoint_10(NcPod *pod);
@@ -34,22 +34,22 @@ void ncpod_entrypoint_11(NcPod *pod, f32 value);
 int ncpod_entrypoint_13(NcPod *pod);
 void ncpod_entrypoint_14(s16 handle, Unk8010FB34 *controller);
 void func_808007D8_ncpod(NcPod *pod, s32 flags);
-int ncpod_entrypoint_16(Unk8010FB34 *controller, Unk80132ED0 *target, s32 kind, s32 flags);
+int ncpod_entrypoint_16(Unk8010FB34 *controller, ActorMarker *target, s32 kind, s32 flags);
 s16 ncpod_entrypoint_18(Unk8010FB34 *controller);
-s32 ncpod_entrypoint_20(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags);
+s32 ncpod_entrypoint_20(Unk8010FB34 *controller, ActorMarker *unk_0, s32 unk_1, s32 flags);
 void ncpod_entrypoint_21(Unk8010FB34 *unk_0, s32 unk_1, s32 unk_2);
 void ncpod_entrypoint_22(NcPod *pod, s32 unk_0, f32 *unk_1);
 void ncpod_entrypoint_23(NcPod *pod, s32 unk_0, f32 *unk_1);
 void ncpod_entrypoint_24(NcPod *pod, s32 unk_0, f32 *unk_1);
 void ncpod_entrypoint_25(NcPod *pod, s32 unk_0);
-s32 ncpod_entrypoint_26(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags);
+s32 ncpod_entrypoint_26(Unk8010FB34 *controller, ActorMarker *unk_0, ActorMarker *target, s32 unk_1, s32 flags);
 int ncpod_entrypoint_27(Unk8010FB34 *controller, s32 unk_0);
 int ncpod_entrypoint_28(Unk8010FB34 *controller, f32 unk_0);
 int ncpod_entrypoint_29(Unk8010FB34 *controller, f32 unk_0);
 f32 ncpod_entrypoint_30(Unk8010FB34 *controller);
 void ncpod_entrypoint_31(Unk8010FB34 *controller, f32 *unk_0);
-s32 ncpod_entrypoint_32(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags);
-s32 ncpod_entrypoint_33(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags);
+s32 ncpod_entrypoint_32(Unk8010FB34 *controller, ActorMarker *unk_0, s32 unk_1, s32 flags);
+s32 ncpod_entrypoint_33(Unk8010FB34 *controller, ActorMarker *unk_0, ActorMarker *target, s32 unk_1, s32 flags);
 
 // Freeze the player (once).
 void func_80800000_ncpod(NcPod *pod)
@@ -165,7 +165,7 @@ int ncpod_entrypoint_4(NcPod *pod)
 }
 
 // Whether target_id is the id of target; -1 never matches.
-int func_808002E8_ncpod(Unk80132ED0 *target, s32 target_id)
+int func_808002E8_ncpod(ActorMarker *target, s32 target_id)
 {
     s32 ret;
 
@@ -232,7 +232,7 @@ s32 ncpod_entrypoint_5(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0
     return -1;
 }
 
-s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, Unk80132ED0 *unk_1)
+s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0, ActorMarker *unk_1)
 {
     if ((func_808002E8_ncpod(pod->target, pod->target_id) != 0) &&
         pod->target->unk18_16) {
@@ -242,7 +242,7 @@ s32 ncpod_entrypoint_6(Unk8010FB34 *controller, NcPod *pod, s32 event, s32 unk_0
     return -1;
 }
 
-void ncpod_entrypoint_7(NcPod *pod, Unk80132ED0 *target)
+void ncpod_entrypoint_7(NcPod *pod, ActorMarker *target)
 {
     pod->target = target;
     pod->target_id = target->unk12_1;
@@ -411,7 +411,7 @@ void ncpod_entrypoint_15(NcPod *pod, s32 enable, s32 unk_0)
 }
 
 // Switch the controller to pod mode (8); returns 0 if it already is.
-int ncpod_entrypoint_16(Unk8010FB34 *controller, Unk80132ED0 *target, s32 kind, s32 flags)
+int ncpod_entrypoint_16(Unk8010FB34 *controller, ActorMarker *target, s32 kind, s32 flags)
 {
     NcPod *pod;
     if (func_8010FAE4(controller) == 8) {
@@ -490,7 +490,7 @@ void ncpod_entrypoint_19(NcPod *pod, s32 flags)
 }
 
 // Start the ucam camera on the current pod.
-s32 ncpod_entrypoint_20(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_20(Unk8010FB34 *controller, ActorMarker *unk_0, s32 unk_1, s32 flags)
 {
     NcPod *pod;
     PodUCam *ucam;
@@ -534,7 +534,7 @@ void ncpod_entrypoint_25(NcPod *pod, s32 unk_0)
 }
 
 // Enter pod mode with a ucam camera.
-s32 ncpod_entrypoint_26(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_26(Unk8010FB34 *controller, ActorMarker *unk_0, ActorMarker *target, s32 unk_1, s32 flags)
 {
     NcPod *pod;
     PodUCam *ucam;
@@ -596,7 +596,7 @@ void ncpod_entrypoint_31(Unk8010FB34 *controller, f32 *unk_0)
 }
 
 // Start the fixed-position camera on the current pod.
-s32 ncpod_entrypoint_32(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_32(Unk8010FB34 *controller, ActorMarker *unk_0, s32 unk_1, s32 flags)
 {
     NcPod *pod;
     NcPodFixpos *fixpos;
@@ -613,7 +613,7 @@ s32 ncpod_entrypoint_32(Unk8010FB34 *controller, Unk80132ED0 *unk_0, s32 unk_1, 
 }
 
 // Enter pod mode with a fixed-position camera.
-s32 ncpod_entrypoint_33(Unk8010FB34 *controller, Unk80132ED0 *unk_0, Unk80132ED0 *target, s32 unk_1, s32 flags)
+s32 ncpod_entrypoint_33(Unk8010FB34 *controller, ActorMarker *unk_0, ActorMarker *target, s32 unk_1, s32 flags)
 {
     NcPod *pod;
     NcPodFixpos *fixpos;

@@ -14,7 +14,7 @@ typedef struct {
 #define MAYAFARMER_DATA(a) ((MayaFarmerData*)(a)->actorData)
 
 void func_80800000_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2);
-void func_808000B0_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3);
+void func_808000B0_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3);
 void func_80800138_chmayafarmer(Actor* arg0);
 void func_80800180_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2);
 void func_808001CC_chmayafarmer(Actor* arg0, s32 arg1);
@@ -69,7 +69,7 @@ void func_80800000_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_808000B0_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
+void func_808000B0_chmayafarmer(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3)
 {
     switch (arg0->unk6C_0)
     {
@@ -291,7 +291,7 @@ s32 func_808008F8_chmayafarmer(Actor* arg0, s32 msg, s32 arg2)
     switch (msg)
     {
     case EVENT_40_ACTOR_KILLED:
-        func_800EC398((Unk80132ED0 *) arg2, pos);
+        func_800EC398((ActorMarker *) arg2, pos);
         func_800EFCD8(MAYAFARMER_DATA(arg0)->velocity, func_800F1DF4(pos, arg0->position), 25.0f);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801230_chmayafarmer);
         func_80102424(arg0, 3);

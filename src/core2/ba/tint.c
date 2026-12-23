@@ -24,7 +24,7 @@ void func_800A1968(PlayerState* self, f32 color[3])
     s32 icolor[3][3];
     f32 t;
     s32 min;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     f32 verts[3][3];
     f32 scale;
     s32 fade[3];

@@ -10,7 +10,7 @@ void func_8008F8D8(s32 arg0)
     func_800F49A8(character_getActiveIndex(),arg0);
 }
 
-void func_8008F904(s32 (*arg0)(),Unk80132ED0 *arg1)
+void func_8008F904(s32 (*arg0)(),ActorMarker *arg1)
 {
     func_800F49D4(character_getActiveIndex(),arg0,arg1);
 }
@@ -111,12 +111,12 @@ void func_8008FC9C(s32 arg0)
     func_800F521C(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FCC8(Unk80132ED0 *arg0)
+s32 func_8008FCC8(ActorMarker *arg0)
 {
     return func_800F52B8(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FCF4(Unk80132ED0 *arg0)
+s32 func_8008FCF4(ActorMarker *arg0)
 {
     return func_800F52E4(character_getActiveIndex(),arg0);
 }
@@ -149,7 +149,7 @@ s32 activePlayer_getFloorProperties(void)
 }
 
 // func_8008FDEC
-Unk80132ED0* activePlayer_getHeldMarker(void)
+ActorMarker* activePlayer_getHeldMarker(void)
 {
     return character_getHeldMarker(character_getActiveIndex());
 }
@@ -222,7 +222,7 @@ f32 activePlayer_getYaw(void)
     return character_getYaw(character_getActiveIndex());
 }
 
-void func_80090038(Prop *arg0, Unk80132ED0* arg1)
+void func_80090038(Prop *arg0, ActorMarker* arg1)
 {
     f32 sp1C[3];
 
@@ -317,7 +317,7 @@ void func_8009032C(s32 arg0)
     func_800F739C(character_getActiveIndex(),arg0);
 }
 
-void func_80090358(f32* arg0, f32 arg1, void* arg2, Unk80132ED0 *arg3)
+void func_80090358(f32* arg0, f32 arg1, void* arg2, ActorMarker *arg3)
 {
     func_8008F8B0();
     func_8008F904(arg2, arg3);
@@ -344,7 +344,7 @@ void func_80090434(s32 arg0)
     func_800F796C(character_getActiveIndex(),arg0);
 }
 
-void func_80090460(s32 arg0,Unk80132ED0 *arg1)
+void func_80090460(s32 arg0,ActorMarker *arg1)
 {
     func_800F79DC(character_getActiveIndex(),arg0,arg1);
 }
@@ -359,7 +359,7 @@ void func_800904C8(s32 arg0)
     func_800F7B9C(character_getActiveIndex(),arg0);
 }
 
-void func_800904F4(s32 arg0, Unk80132ED0* arg1)
+void func_800904F4(s32 arg0, ActorMarker* arg1)
 {
     func_800F7BC8(character_getActiveIndex(),arg0,arg1);
 }
@@ -379,7 +379,7 @@ void func_80090590(s32 arg0,f32* arg1)
     func_800F7CF4(character_getActiveIndex(),arg0,arg1);
 }
 
-s32 func_800905C4(Unk80132ED0 *arg0,s32 arg1)
+s32 func_800905C4(ActorMarker *arg0,s32 arg1)
 {
     return func_800F7DE8(character_getActiveIndex(),arg0,arg1);
 }

@@ -1,8 +1,8 @@
 #include "gl/hittabledll.h"
 
 
-s32 func_808004D8_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other);
-s32 func_80800444_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other);
+s32 func_808004D8_glhittableDll(ActorMarker* marker, ActorMarker* other);
+s32 func_80800444_glhittableDll(ActorMarker* marker, ActorMarker* other);
 
 GlHittableEntry D_80800530_glhittableDll[153] = {{0x2F6, {0}, {{0x804}, {0}, {0}, {0x804}, {0x804}, {0x804}, {0x804}, {0}, {0}, {4},
     {0x404}, {0x804}, {0x804}, {0x804}, {0}, {0x804}, {0x804}, {0x804}, {0x804},
@@ -453,7 +453,7 @@ void glhittableDll_entrypoint_0(void)
     }
 }
 
-s32 glhittableDll_entrypoint_1(Unk80132ED0* arg0, Unk80132ED0* arg1)
+s32 glhittableDll_entrypoint_1(ActorMarker* arg0, ActorMarker* arg1)
 {
     s32 hit = glhittableDll_entrypoint_4(arg0, arg1);
 
@@ -473,7 +473,7 @@ int glhittableDll_entrypoint_2(s32 hit)
     return hit != -1 && hit != -2;
 }
 
-s32 glhittableDll_entrypoint_3(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit)
+s32 glhittableDll_entrypoint_3(ActorMarker* arg0, ActorMarker* arg1, s32 hit)
 {
     if (hit == -1) {
         return FALSE;
@@ -486,7 +486,7 @@ s32 glhittableDll_entrypoint_3(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit)
     return TRUE;
 }
 
-s32 glhittableDll_entrypoint_4(Unk80132ED0* arg0, Unk80132ED0* arg1)
+s32 glhittableDll_entrypoint_4(ActorMarker* arg0, ActorMarker* arg1)
 {
     GlHittableEntry* entry;
     s32 index = func_800D8F40()[arg1->unk24_22];
@@ -550,7 +550,7 @@ s32 glhittableDll_entrypoint_10(s32 hit)
     return entry->hit[(u16)hit].unk0_0 | entry->flags.unk0_0;
 }
 
-s32 func_80800444_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other)
+s32 func_80800444_glhittableDll(ActorMarker* marker, ActorMarker* other)
 {
     s32 character;
 
@@ -569,7 +569,7 @@ s32 func_80800444_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other)
     return -1;
 }
 
-s32 func_808004D8_glhittableDll(Unk80132ED0* marker, Unk80132ED0* other)
+s32 func_808004D8_glhittableDll(ActorMarker* marker, ActorMarker* other)
 {
     if (marker == NULL) {
         return 6;

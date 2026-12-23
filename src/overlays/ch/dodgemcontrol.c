@@ -57,7 +57,7 @@ typedef struct {
 
 // The additional memory of actor 774.
 typedef struct {
-    /* 0x00 */ Unk80132ED0 *unk0[4];
+    /* 0x00 */ ActorMarker *unk0[4];
     /* 0x10 */ s32 unk10[4];
     /* 0x20 */ s32 unk20[4];
     /* 0x30 */ u8 unk30[4];
@@ -95,7 +95,7 @@ extern s32 _subaddiejoy_entrypoint_2(Actor *, s32, f32 *);
 void func_80801928_chdodgemcontrol(Actor *actor, s32 index);
 void func_808019C4_chdodgemcontrol(Actor *actor, s32 arg);
 void func_80801A3C_chdodgemcontrol(Actor *actor, s32 index, s32 arg);
-void func_808042A4_chdodgemcontrol(Unk80132ED0 *param_0, s32 param_1);
+void func_808042A4_chdodgemcontrol(ActorMarker *param_0, s32 param_1);
 void func_80803200_chdodgemcontrol(Actor *param_0);
 void func_8080349C_chdodgemcontrol(Actor *param_0);
 void func_808037C8_chdodgemcontrol(Actor *param_0);
@@ -861,7 +861,7 @@ Actor *func_80801844_chdodgemcontrol(Actor *actor)
 {
     u32 mode;
     s32 i;
-    Unk80132ED0 **car_ids;
+    ActorMarker **car_ids;
     s32 car_count;
     Actor *car;
     DodgemControlMem *data;
@@ -1832,7 +1832,7 @@ void func_8080422C_chdodgemcontrol(Actor *param_0, s32 param_1)
     anctrl_setPlaybackType(func_80104248(param_0), 1);
 }
 
-void func_808042A4_chdodgemcontrol(Unk80132ED0 *param_0, s32 param_1)
+void func_808042A4_chdodgemcontrol(ActorMarker *param_0, s32 param_1)
 {
     Actor *local_0;
 

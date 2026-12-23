@@ -150,7 +150,7 @@ Actor* func_80800190_chbounce(s32 type_idx, f32* pos, Actor* parent)
     f32 value;
     f32* vel;
     s32 i;
-    Unk80132ED0* first;
+    ActorMarker* first;
     BounceMem* bounce;
     Unk80105494* extra;
     f32 x_val;

@@ -1825,7 +1825,7 @@ void func_808030A4_chklungo(Actor *actor)
 // Starts dialog text_id for the actor.
 int func_80803158_chklungo(Actor *actor, s32 text_id, s32 unk_0)
 {
-    Unk80132ED0 *actor_id;
+    ActorMarker *actor_id;
     actor_id = actor->unk0;
     return _subaddiedialog_entrypoint_11(actor_id, text_id, unk_0, actor->position, ZOOMBOX_SPRITE_AB_KLUNGO);
 }

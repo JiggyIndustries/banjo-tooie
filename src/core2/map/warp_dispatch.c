@@ -8,18 +8,18 @@ typedef struct {
 
 Struct_8012B430 D_8012B430;
 
-extern void _gcgoto_entrypoint_9(Prop *, Unk80132ED0 *);
-extern void _gcgoto_entrypoint_10(Prop *, Unk80132ED0 *);
-extern void _gcgoto_entrypoint_11(Prop *, Unk80132ED0 *);
-extern void _chcoderoombits_entrypoint_1(Prop *, Unk80132ED0 *);
-extern void _chpotogoldgame_entrypoint_2(Prop *, Unk80132ED0 *);
-extern void _chprisonbits_entrypoint_5(Prop *, Unk80132ED0 *);
-extern void _gcgoto_entrypoint_7(Prop *, Unk80132ED0 *);
+extern void _gcgoto_entrypoint_9(Prop *, ActorMarker *);
+extern void _gcgoto_entrypoint_10(Prop *, ActorMarker *);
+extern void _gcgoto_entrypoint_11(Prop *, ActorMarker *);
+extern void _chcoderoombits_entrypoint_1(Prop *, ActorMarker *);
+extern void _chpotogoldgame_entrypoint_2(Prop *, ActorMarker *);
+extern void _chprisonbits_entrypoint_5(Prop *, ActorMarker *);
+extern void _gcgoto_entrypoint_7(Prop *, ActorMarker *);
 
-void func_800D5300(Prop *arg0, Unk80132ED0 *arg1);
-void func_800D530C(Prop *arg0, Unk80132ED0 *arg1);
+void func_800D5300(Prop *arg0, ActorMarker *arg1);
+void func_800D530C(Prop *arg0, ActorMarker *arg1);
 
-void (*D_8011B680[80])(Prop *, Unk80132ED0 *) = {func_800D5300, func_800D5300, _gcgoto_entrypoint_9, _gcgoto_entrypoint_10, _gcgoto_entrypoint_11,
+void (*D_8011B680[80])(Prop *, ActorMarker *) = {func_800D5300, func_800D5300, _gcgoto_entrypoint_9, _gcgoto_entrypoint_10, _gcgoto_entrypoint_11,
     func_800D5300, func_800D5300, func_800D5300, _chcoderoombits_entrypoint_1, func_800D5300,
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
@@ -34,7 +34,7 @@ void (*D_8011B680[80])(Prop *, Unk80132ED0 *) = {func_800D5300, func_800D5300, _
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
     func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
     func_800D5300};
-void (*D_8011B7C0[80])(Prop *, Unk80132ED0 *) = {func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+void (*D_8011B7C0[80])(Prop *, ActorMarker *) = {func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
     func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
     func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
     func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800A5598, func_800A5598,
@@ -93,12 +93,12 @@ s16 func_800D52F4(void)
     return D_8012B430.unk2;
 }
 
-void func_800D5300(Prop *arg0, Unk80132ED0 *arg1) {
+void func_800D5300(Prop *arg0, ActorMarker *arg1) {
 }
-void func_800D530C(Prop *arg0, Unk80132ED0 *arg1) {
+void func_800D530C(Prop *arg0, ActorMarker *arg1) {
 }
 
-void func_800D5318(Prop* prop, Unk80132ED0 *arg1)
+void func_800D5318(Prop* prop, ActorMarker *arg1)
 {
     s32 time;
 

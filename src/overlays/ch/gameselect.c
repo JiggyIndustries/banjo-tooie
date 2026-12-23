@@ -38,11 +38,11 @@ typedef struct {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ s32 unk8;
-    /* 0x0C */ Unk80132ED0 *unkC; // 0x4A9
-    /* 0x10 */ Unk80132ED0 *unk10; // 0x4AB
-    /* 0x14 */ Unk80132ED0 *unk14; // 0x4AA
-    /* 0x18 */ Unk80132ED0 *unk18; // 0x4AC
-    /* 0x1C */ Unk80132ED0 *unk1C; // 0x1E8
+    /* 0x0C */ ActorMarker *unkC; // 0x4A9
+    /* 0x10 */ ActorMarker *unk10; // 0x4AB
+    /* 0x14 */ ActorMarker *unk14; // 0x4AA
+    /* 0x18 */ ActorMarker *unk18; // 0x4AC
+    /* 0x1C */ ActorMarker *unk1C; // 0x1E8
 } GameSelectData;
 
 #define GAMESELECT_DATA(arg0) ((GameSelectData*)(arg0->actorData))
@@ -115,7 +115,7 @@ extern void _gczoombox_entrypoint_26(ZoomBox *, int, f32, f32, s32);
 extern s16 func_800AA16C(s32);
 extern s16 func_800AA180(s32);
 extern void func_800AA1A0(void);
-extern void timed_sendDelayElapsed(f32, Unk80132ED0 *, s32);
+extern void timed_sendDelayElapsed(f32, ActorMarker *, s32);
 extern void func_800F16AC(f32 *, f32 *, f32 *, f32);
 typedef struct {
     u16 unk0;
@@ -162,15 +162,15 @@ void func_80800478_chgameselect(Actor *actor, s32 new_state);
 void func_808005D4_chgameselect(Actor *actor, s32 slot);
 void func_808006A0_chgameselect(Actor *actor, s32 item);
 void func_8080145C_chgameselect(f32 *param_0, f32 param_1, f32 *param_2, f32 *param_3);
-void func_808015DC_chgameselect(Unk80132ED0 *handle, s32 color);
-void func_80801714_chgameselect(Unk80132ED0 *handle, s32 arg);
+void func_808015DC_chgameselect(ActorMarker *handle, s32 color);
+void func_80801714_chgameselect(ActorMarker *handle, s32 arg);
 void func_80801D74_chgameselect(Actor *actor, ModelBin *model);
 void func_80802070_chgameselect(Actor *actor, s32 active);
 void func_808020CC_chgameselect(Actor *actor, s32 flag);
 void func_8080218C_chgameselect(s32 slot, s32 flag);
-void func_80802640_chgameselect(Unk80132ED0 *handle, s32 string_id, s32 unk_2);
-void func_808026C8_chgameselect(Unk80132ED0 *handle, s32 text_index);
-void func_80802780_chgameselect(Unk80132ED0 *handle, s32 enable);
+void func_80802640_chgameselect(ActorMarker *handle, s32 string_id, s32 unk_2);
+void func_808026C8_chgameselect(ActorMarker *handle, s32 text_index);
+void func_80802780_chgameselect(ActorMarker *handle, s32 enable);
 void func_808030EC_chgameselect(Actor *actor, NewOptionMenu *menu, s32 index, s32 action);
 void func_80803604_chgameselect(NewOptionMenu *menu, s32 index, s32 unk_2, s32 play_sound);
 int func_80803738_chgameselect(s32 slot, s32 *out_time, s32 *out_count);
@@ -207,7 +207,7 @@ int func_80803D60_chgameselect(s32 index);
 void func_808051B4_chgameselect(Actor *actor, NewOptionMenu *param_1, s32 unused);
 void func_808075D0_chgameselect(Actor *actor, s32 state);
 void func_80807A10_chgameselect(Actor *param_0, s32 node, s32 mode);
-void func_808016E8_chgameselect(Unk80132ED0 *handle, s32 slot);
+void func_808016E8_chgameselect(ActorMarker *handle, s32 slot);
 void func_80806834_chgameselect(Actor *actor);
 void func_80806540_chgameselect(Actor *actor);
 void func_80806408_chgameselect(Actor *actor);
@@ -219,14 +219,14 @@ void func_80806370_chgameselect(Actor *actor, NewOptionMenu *menu);
 void func_808073AC_chgameselect(Actor *actor);
 void func_80807824_chgameselect(Actor *actor);
 
-s32 func_80800D3C_chgameselect(Unk80132ED0 *handle);
+s32 func_80800D3C_chgameselect(ActorMarker *handle);
 void func_80801338_chgameselect(Actor *actor, s32 step);
 void func_808013C8_chgameselect(Actor *actor, s32 slot);
 s32 func_808014F0_chgameselect(Actor *actor, f32 *target);
-void func_80801658_chgameselect(Unk80132ED0 *handle, s32 enable);
+void func_80801658_chgameselect(ActorMarker *handle, s32 enable);
 void func_808029D8_chgameselect(Actor *actor);
 void func_8080537C_chgameselect(Actor *actor, s32 layout, s32 selected);
-void func_80802BE8_chgameselect(Unk80132ED0 *arg0);
+void func_80802BE8_chgameselect(ActorMarker *arg0);
 void func_80803678_chgameselect(s32 slot);
 void func_808036B8_chgameselect(void);
 void func_80803C60_chgameselect(void);
@@ -241,13 +241,13 @@ void func_80800944_chgameselect(Actor *actor, NewOptionMenu *arg1, s32 arg2);
 void func_80800998_chgameselect(Actor *actor, NewOptionMenu *arg1, s32 arg2);
 void func_808009EC_chgameselect(Actor *actor, NewOptionMenu *arg1, s32 arg2);
 void func_80800A9C_chgameselect(Actor *actor, NewOptionMenu *arg1, s32 arg2, s32 arg3);
-void func_80800AEC_chgameselect(Unk80132ED0 *handle, NewOptionMenu *arg1, s32 arg2, s32 event);
-void func_80800CA0_chgameselect(Unk80132ED0 *handle);
+void func_80800AEC_chgameselect(ActorMarker *handle, NewOptionMenu *arg1, s32 arg2, s32 event);
+void func_80800CA0_chgameselect(ActorMarker *handle);
 void func_80800D74_chgameselect(Actor *actor);
 s32 func_808011B4_chgameselect(Actor *actor, s32 msg, s32 arg);
 void func_808012E4_chgameselect(Actor *obj, GraphicsBuffers *arg);
-void func_808016A0_chgameselect(Unk80132ED0 *handle, s32 enable);
-void func_80801758_chgameselect(Unk80132ED0 *handle, s32 blocked_slot);
+void func_808016A0_chgameselect(ActorMarker *handle, s32 enable);
+void func_80801758_chgameselect(ActorMarker *handle, s32 blocked_slot);
 void func_8080179C_chgameselect(Actor *actor);
 void func_80801AC4_chgameselect(Actor *actor);
 s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg);
@@ -258,25 +258,25 @@ void func_808024D4_chgameselect(Actor *actor);
 void func_80802530_chgameselect(Actor *actor);
 void func_80802588_chgameselect(Actor *actor);
 s32 func_808025EC_chgameselect(Actor *actor, s32 msg, s32 arg);
-void func_80802730_chgameselect(Unk80132ED0 *handle, char *text);
+void func_80802730_chgameselect(ActorMarker *handle, char *text);
 void func_808027DC_chgameselect(Actor *actor);
 void func_80802994_chgameselect(Actor *actor, GraphicsBuffers *unk_1);
 s32 func_80802A0C_chgameselect(Actor *actor, s32 msg, s32 event);
-void func_80802AD4_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 count, s32 unk_3, s32 max_rows);
-void func_80802C10_chgameselect(Unk80132ED0 *handle);
-void func_80802C48_chgameselect(Unk80132ED0 *handle);
-void func_80802C7C_chgameselect(Unk80132ED0 *handle);
-void func_80802CC0_chgameselect(Unk80132ED0 *handle);
-void func_80802D04_chgameselect(Unk80132ED0 *handle, s32 busy);
-void func_80802D40_chgameselect(Unk80132ED0 *handle, s32 count, s32 string_id);
-void func_80802DB4_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4, s32 unk_5);
-void func_80802E38_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 max_rows);
-s32 func_80802F8C_chgameselect(Unk80132ED0 *handle);
+void func_80802AD4_chgameselect(ActorMarker *handle, s32 unk_1, s32 count, s32 unk_3, s32 max_rows);
+void func_80802C10_chgameselect(ActorMarker *handle);
+void func_80802C48_chgameselect(ActorMarker *handle);
+void func_80802C7C_chgameselect(ActorMarker *handle);
+void func_80802CC0_chgameselect(ActorMarker *handle);
+void func_80802D04_chgameselect(ActorMarker *handle, s32 busy);
+void func_80802D40_chgameselect(ActorMarker *handle, s32 count, s32 string_id);
+void func_80802DB4_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4, s32 unk_5);
+void func_80802E38_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 max_rows);
+s32 func_80802F8C_chgameselect(ActorMarker *handle);
 void func_80802FE4_chgameselect(Actor *actor);
 void func_80803048_chgameselect(Actor *actor, NewOptionMenu *menu);
-void func_808031F4_chgameselect(Unk80132ED0 *handle, s32 count);
-void func_80803248_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4);
-void func_808032CC_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 max_rows);
+void func_808031F4_chgameselect(ActorMarker *handle, s32 count);
+void func_80803248_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4);
+void func_808032CC_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 max_rows);
 void func_80803420_chgameselect(Actor *actor, NewOptionMenu *menu);
 void func_80803888_chgameselect(Actor *actor, u32 unk_1, u32 unk_2);
 void func_808038EC_chgameselect(Actor *actor, s32 unk_1, s32 unk_2);
@@ -903,7 +903,7 @@ void func_80800A9C_chgameselect(Actor *actor, NewOptionMenu *arg1, s32 arg2, s32
 }
 
 // Dispatches an event for the controller actor to the matching per-state handler.
-void func_80800AEC_chgameselect(Unk80132ED0 *handle, NewOptionMenu *arg1, s32 arg2, s32 event)
+void func_80800AEC_chgameselect(ActorMarker *handle, NewOptionMenu *arg1, s32 arg2, s32 event)
 {
     Actor *actor = actorList_getFromMarker(handle);
     switch (event) {
@@ -939,7 +939,7 @@ void func_80800AEC_chgameselect(Unk80132ED0 *handle, NewOptionMenu *arg1, s32 ar
     }
 }
 
-void func_80800CA0_chgameselect(Unk80132ED0 *handle)
+void func_80800CA0_chgameselect(ActorMarker *handle)
 {
     s32 text_id;
     Actor *actor;
@@ -954,7 +954,7 @@ void func_80800CA0_chgameselect(Unk80132ED0 *handle)
     }
 }
 
-s32 func_80800D3C_chgameselect(Unk80132ED0 *handle)
+s32 func_80800D3C_chgameselect(ActorMarker *handle)
 {
     return actorList_getFromMarker(handle)->unk70_10 != 9;
 }
@@ -1171,7 +1171,7 @@ s32 func_808014F0_chgameselect(Actor *actor, f32 *target)
     return (dist == 0.0f || GAMESELECT2_DATA(actor)->unkC < 0.01f) ? 1 : 0;
 }
 
-void func_808015DC_chgameselect(Unk80132ED0 *handle, s32 color)
+void func_808015DC_chgameselect(ActorMarker *handle, s32 color)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1188,7 +1188,7 @@ void func_808015DC_chgameselect(Unk80132ED0 *handle, s32 color)
     }
 }
 
-void func_80801658_chgameselect(Unk80132ED0 *handle, s32 enable)
+void func_80801658_chgameselect(ActorMarker *handle, s32 enable)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1199,7 +1199,7 @@ void func_80801658_chgameselect(Unk80132ED0 *handle, s32 enable)
     }
 }
 
-void func_808016A0_chgameselect(Unk80132ED0 *handle, s32 enable)
+void func_808016A0_chgameselect(ActorMarker *handle, s32 enable)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1210,12 +1210,12 @@ void func_808016A0_chgameselect(Unk80132ED0 *handle, s32 enable)
     }
 }
 
-void func_808016E8_chgameselect(Unk80132ED0 *handle, s32 slot)
+void func_808016E8_chgameselect(ActorMarker *handle, s32 slot)
 {
     func_808013C8_chgameselect(actorList_getFromMarker(handle), slot);
 }
 
-void func_80801714_chgameselect(Unk80132ED0 *handle, s32 arg)
+void func_80801714_chgameselect(ActorMarker *handle, s32 arg)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1224,7 +1224,7 @@ void func_80801714_chgameselect(Unk80132ED0 *handle, s32 arg)
     func_80803C80_chgameselect();
 }
 
-void func_80801758_chgameselect(Unk80132ED0 *handle, s32 blocked_slot)
+void func_80801758_chgameselect(ActorMarker *handle, s32 blocked_slot)
 {
     Actor *actor = actorList_getFromMarker(handle);
     GAMESELECT2_DATA(actor)->unk0 = blocked_slot + 1;
@@ -1342,7 +1342,7 @@ s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg)
 void func_80801D74_chgameselect(Actor *actor, ModelBin *model)
 {
     AnimCtrl *anctrl;
-    Unk80132ED0 *handle;
+    ActorMarker *handle;
     DbSkeleton *unk_2;
     f32 pos[3];
     f32 unk_4;
@@ -1593,7 +1593,7 @@ void func_80802620_chgameselect(Actor* arg0)
     _gczoombox_entrypoint_0(GAMESELECTTEXT_DATA(arg0)->unk10);
 }
 
-void func_80802640_chgameselect(Unk80132ED0 *handle, s32 string_id, s32 unk_2)
+void func_80802640_chgameselect(ActorMarker *handle, s32 string_id, s32 unk_2)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1611,7 +1611,7 @@ void func_80802640_chgameselect(Unk80132ED0 *handle, s32 string_id, s32 unk_2)
     }
 }
 
-void func_808026C8_chgameselect(Unk80132ED0 *handle, s32 text_index)
+void func_808026C8_chgameselect(ActorMarker *handle, s32 text_index)
 {
     Actor *state;
     state = actorList_getFromMarker(handle);
@@ -1625,7 +1625,7 @@ void func_808026C8_chgameselect(Unk80132ED0 *handle, s32 text_index)
     }
 }
 
-void func_80802730_chgameselect(Unk80132ED0 *handle, char *text)
+void func_80802730_chgameselect(ActorMarker *handle, char *text)
 {
     Actor *state;
     state = actorList_getFromMarker(handle);
@@ -1635,7 +1635,7 @@ void func_80802730_chgameselect(Unk80132ED0 *handle, char *text)
     GAMESELECTTEXT_DATA(state)->unk8 = -1;
 }
 
-void func_80802780_chgameselect(Unk80132ED0 *handle, s32 enable)
+void func_80802780_chgameselect(ActorMarker *handle, s32 enable)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1731,7 +1731,7 @@ s32 func_80802A0C_chgameselect(Actor *actor, s32 msg, s32 event)
     return 1;
 }
 
-void func_80802AD4_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 count, s32 unk_3, s32 max_rows)
+void func_80802AD4_chgameselect(ActorMarker *handle, s32 unk_1, s32 count, s32 unk_3, s32 max_rows)
 {
     Actor *actor;
     NewOptionMenu *menu;
@@ -1750,26 +1750,26 @@ void func_80802AD4_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 count, s32 u
     func_80101FDC(actor, 1);
 }
 
-void func_80802BE8_chgameselect(Unk80132ED0 *arg0)
+void func_80802BE8_chgameselect(ActorMarker *arg0)
 {
     func_808029D8_chgameselect(actorList_getFromMarker(arg0));
 }
 
-void func_80802C10_chgameselect(Unk80132ED0 *handle)
+void func_80802C10_chgameselect(ActorMarker *handle)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
     _gcnewoption_entrypoint_38(actor_getAdditionalMem(actor, 0), 1);
 }
 
-void func_80802C48_chgameselect(Unk80132ED0 *handle)
+void func_80802C48_chgameselect(ActorMarker *handle)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
     _gcnewoption_entrypoint_39(actor_getAdditionalMem(actor, 0));
 }
 
-void func_80802C7C_chgameselect(Unk80132ED0 *handle)
+void func_80802C7C_chgameselect(ActorMarker *handle)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1777,7 +1777,7 @@ void func_80802C7C_chgameselect(Unk80132ED0 *handle)
     _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 0), 1);
 }
 
-void func_80802CC0_chgameselect(Unk80132ED0 *handle)
+void func_80802CC0_chgameselect(ActorMarker *handle)
 {
     Actor *actor;
 
@@ -1786,12 +1786,12 @@ void func_80802CC0_chgameselect(Unk80132ED0 *handle)
     _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 0), 0);
 }
 
-void func_80802D04_chgameselect(Unk80132ED0 *handle, s32 busy)
+void func_80802D04_chgameselect(ActorMarker *handle, s32 busy)
 {
     actorList_getFromMarker(handle)->unk64_20 = busy;
 }
 
-void func_80802D40_chgameselect(Unk80132ED0 *handle, s32 count, s32 string_id)
+void func_80802D40_chgameselect(ActorMarker *handle, s32 count, s32 string_id)
 {
     Actor *actor;
 
@@ -1804,7 +1804,7 @@ void func_80802D40_chgameselect(Unk80132ED0 *handle, s32 count, s32 string_id)
     func_80101FDC(actor, 2);
 }
 
-void func_80802DB4_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4,
+void func_80802DB4_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4,
                                 s32 unk_5)
 {
     Actor *actor;
@@ -1821,7 +1821,7 @@ void func_80802DB4_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 u
     GAMESELECTMENU_DATA(actor)->unk14++;
 }
 
-void func_80802E38_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 max_rows)
+void func_80802E38_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 max_rows)
 {
     Actor *actor;
     NewOptionMenu *menu;
@@ -1849,7 +1849,7 @@ void func_80802E38_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 m
     _gcnewoption_entrypoint_11(menu);
 }
 
-s32 func_80802F8C_chgameselect(Unk80132ED0 *handle)
+s32 func_80802F8C_chgameselect(ActorMarker *handle)
 {
     Actor *actor;
     s32 result;
@@ -1916,7 +1916,7 @@ void func_808030EC_chgameselect(Actor *actor, NewOptionMenu *menu, s32 index, s3
     }
 }
 
-void func_808031F4_chgameselect(Unk80132ED0 *handle, s32 count)
+void func_808031F4_chgameselect(ActorMarker *handle, s32 count)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -1926,7 +1926,7 @@ void func_808031F4_chgameselect(Unk80132ED0 *handle, s32 count)
     func_80101FDC(actor, 3);
 }
 
-void func_80803248_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4)
+void func_80803248_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4)
 {
     Actor *actor;
     GameSelectItem *item;
@@ -1942,7 +1942,7 @@ void func_80803248_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 u
     GAMESELECTMENU_DATA(actor)->unk14++;
 }
 
-void func_808032CC_chgameselect(Unk80132ED0 *handle, s32 unk_1, s32 unk_2, s32 max_rows)
+void func_808032CC_chgameselect(ActorMarker *handle, s32 unk_1, s32 unk_2, s32 max_rows)
 {
     Actor *actor;
     NewOptionMenu *menu;
@@ -2482,7 +2482,7 @@ void func_80804404_chgameselect(Actor *actor, s32 *unk_1)
 
 s32 func_8080444C_chgameselect(Actor *actor)
 {
-    Unk80132ED0 *child;
+    ActorMarker *child;
     child = GAMESELECT_DATA(actor)->unk10;
     func_808015DC_chgameselect(child, 1);
     func_808016A0_chgameselect(GAMESELECT_DATA(actor)->unk10, 1);
@@ -2787,7 +2787,7 @@ void func_80804D30_chgameselect(Actor *actor, s32 group)
 
 s32 func_80804E34_chgameselect(Actor *actor)
 {
-    Unk80132ED0 **menu = &GAMESELECT_DATA(actor)->unk10;
+    ActorMarker **menu = &GAMESELECT_DATA(actor)->unk10;
     func_80801658_chgameselect(*menu, 1);
     if (_gcstatusDll_entrypoint_18() == 0xA) {
         GAMESELECT_DATA(actor)->unk8 = 0;
@@ -2938,7 +2938,7 @@ void func_808051B4_chgameselect(Actor *actor, NewOptionMenu *param_1, s32 unused
 
 void func_80805310_chgameselect(Actor *actor)
 {
-    Unk80132ED0 *panel;
+    ActorMarker *panel;
     s16 sound;
     panel = GAMESELECT_DATA(actor)->unk18;
     sound = D_80807DB0_chgameselect[actor->unk79_4].string_id;
@@ -3541,7 +3541,7 @@ void func_80806834_chgameselect(Actor *actor)
 
 void func_808068AC_chgameselect(Actor *actor, NewOptionMenu *param_1)
 {
-    Unk80132ED0 *unk_0;
+    ActorMarker *unk_0;
     unk_0 = GAMESELECT_DATA(actor)->unk18;
     func_80802BE8_chgameselect(unk_0);
     func_80802640_chgameselect(GAMESELECT_DATA(actor)->unkC, 0, 0);
@@ -3829,7 +3829,7 @@ void func_8080714C_chgameselect(Actor *actor, s16 (*get_score)(s32), s32 param_2
 
 void func_808073AC_chgameselect(Actor *actor)
 {
-    Unk80132ED0 *unk_0;
+    ActorMarker *unk_0;
     GameSelectScores *data;
     s32 unk_1;
 
@@ -3852,7 +3852,7 @@ void func_808073AC_chgameselect(Actor *actor)
 
 void func_808074C8_chgameselect(Actor *actor)
 {
-    Unk80132ED0 *unk_0;
+    ActorMarker *unk_0;
     GameSelectScores *data;
 
     unk_0 = GAMESELECT_DATA(actorList_getFromMarker(actor->unk3C))->unk14;

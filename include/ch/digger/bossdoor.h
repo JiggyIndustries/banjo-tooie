@@ -18,7 +18,7 @@
 #include "gl/id.h"
 #include "su/baddieaudioloop.h"
 
-void chdiggerbossdoor_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chdiggerbossdoor_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
+void chdiggerbossdoor_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chdiggerbossdoor_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
 
 #endif

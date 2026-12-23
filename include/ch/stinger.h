@@ -38,6 +38,6 @@ typedef struct {
     /* 0x1C */ f32 unk1C;
 } StingerData;
 
-Unk80132ED0* _chstinger_entrypoint_0(f32[3], f32[3], f32[3], f32, s32);
+ActorMarker* _chstinger_entrypoint_0(f32[3], f32[3], f32[3], f32, s32);
 
 #endif // __Ch_STINGER_H__

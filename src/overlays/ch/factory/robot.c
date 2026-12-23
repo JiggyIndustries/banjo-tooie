@@ -30,7 +30,7 @@ typedef struct
 
 typedef struct
 {
-    Unk80132ED0* unk0[4];
+    ActorMarker* unk0[4];
     u8 unk10;
     u8 unk11;
     u8 unk12;

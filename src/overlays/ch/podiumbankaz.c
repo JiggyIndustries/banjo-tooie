@@ -1,8 +1,8 @@
 #include "ch/podiumbankaz.h"
 
 void func_80800044_chpodiumbankaz(Actor* arg0);
-void func_80800228_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1);
-void func_80800318_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1);
+void func_80800228_chpodiumbankaz(ActorMarker* arg0, s32 arg1);
+void func_80800318_chpodiumbankaz(ActorMarker* arg0, s32 arg1);
 void func_808003C4_chpodiumbankaz(Actor* arg0, s32 arg1);
 
 void func_808000B8_chpodiumbankaz(Actor* arg0);
@@ -78,7 +78,7 @@ void func_80800170_chpodiumbankaz(Actor* arg0)
     }
 }
 
-void func_80800228_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1)
+void func_80800228_chpodiumbankaz(ActorMarker* arg0, s32 arg1)
 {
     s32 pad;
     s32 transform;
@@ -103,7 +103,7 @@ void func_80800228_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1)
     }
 }
 
-void func_80800318_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1)
+void func_80800318_chpodiumbankaz(ActorMarker* arg0, s32 arg1)
 {
     Actor* actor;
     s32 transform;

@@ -53,7 +53,7 @@ s32 chlagoonbilldrillcover_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0 **)&arg2)) {
+            if (_subaddieDll_entrypoint_5(arg0, *(ActorMarker **)&arg2)) {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);
             } else {

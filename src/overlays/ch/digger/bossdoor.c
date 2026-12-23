@@ -127,7 +127,7 @@ void func_80800370_chdiggerbossdoor(Actor* arg0)
     }
 }
 
-void chdiggerbossdoor_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chdiggerbossdoor_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     Vtx* end;
     s16 offset;

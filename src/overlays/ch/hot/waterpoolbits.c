@@ -211,7 +211,7 @@ void func_80800528_chhotwaterpoolbits(Actor* arg0)
     }
 }
 
-void chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     Actor* actor;
     Vtx* end;

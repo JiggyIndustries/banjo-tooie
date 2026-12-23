@@ -373,7 +373,7 @@ void func_8080084C_chmineprospector(Actor *param_0, s32 param_1, s32 param_2)
 void func_808008A4_chmineprospector(Actor *param_0)
 {
     Actor *local_0;
-    Unk80132ED0 *local_1;
+    ActorMarker *local_1;
     MineProspectorMem *local_3;
     f32 local_2[2];
 

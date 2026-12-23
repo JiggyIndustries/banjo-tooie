@@ -17,9 +17,9 @@
 #include "gl/id.h"
 #include "id/worldmake.h"
 
-void chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
+void chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
 
 #endif

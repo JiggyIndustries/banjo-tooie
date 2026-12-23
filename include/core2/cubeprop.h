@@ -22,7 +22,7 @@ void func_800E97C0(void);
 struct PropPropRecord *func_800E98C0(struct Cube *);
 struct PropPropRecord* func_800E99E0(struct Cube *);
 Prop* func_800E9A24(struct Cube *);
-s32 func_800E9AC0(struct Cube *, Unk80132ED0_2*);
+s32 func_800E9AC0(struct Cube *, ActorMarker_2*);
 Prop* func_800E9BF4(struct Cube *, s32);
 void func_800E9C44(struct Cube *);
 void func_800E9CF4(struct Cube *);

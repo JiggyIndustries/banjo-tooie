@@ -602,7 +602,7 @@ void func_80800F98_chwaspnestgame(Actor *controller, s32 dialog_id, s32 answer)
 }
 
 // Zubba kill report: adds score to the controller and decrements its alive count.
-void func_80801260_chwaspnestgame(Unk80132ED0 *id, s32 amount)
+void func_80801260_chwaspnestgame(ActorMarker *id, s32 amount)
 {
     Actor *controller;
     controller = actorList_getFromMarker(id);
@@ -610,7 +610,7 @@ void func_80801260_chwaspnestgame(Unk80132ED0 *id, s32 amount)
     WASPNESTGAME2_DATA(controller)->unk1C--;
 }
 
-void func_8080129C_chwaspnestgame(Unk80132ED0 *id)
+void func_8080129C_chwaspnestgame(ActorMarker *id)
 {
     WASPNESTGAME2_DATA(actorList_getFromMarker(id))->unk1C--;
 }
@@ -847,7 +847,7 @@ s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg)
             sfx_playCommandList(actor->position, D_8080207C_chwaspnestgame);
             return 1;
         case EVENT_40_ACTOR_KILLED:
-            points = _subaddiemulti_entrypoint_5((Unk80132ED0 *) arg);
+            points = _subaddiemulti_entrypoint_5((ActorMarker *) arg);
             type = actor->unk6C_0;
             _chscorepoints_entrypoint_2(type, points, actor->position, 1);
             func_80801260_chwaspnestgame(actor->unk3C, type);

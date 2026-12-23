@@ -27,7 +27,7 @@ typedef struct ZoomBox {
     /* 0x090 */ char buf90[0x30];
     /* 0x0C0 */ char unkC0[0x30];
     /* 0x0F0 */ u8 mouth[0x40];
-    /* 0x130 */ Unk80132ED0 *marker;
+    /* 0x130 */ ActorMarker *marker;
     /* 0x134 */ s16 unk134[3];
     /* 0x13A */ s16 unk13A;
     /* 0x13C */ s32 unk13C;

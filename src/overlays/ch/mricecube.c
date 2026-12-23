@@ -178,7 +178,7 @@ s32 chmricecube_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     s32 id;
     f32 sp38[3];
-    Unk80132ED0* sp34;
+    ActorMarker* sp34;
 
     switch (arg1)
     {
@@ -194,7 +194,7 @@ s32 chmricecube_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
         }
         break;
     case EVENT_40_ACTOR_KILLED:
-        sp34 = *(Unk80132ED0**)&arg2;
+        sp34 = *(ActorMarker**)&arg2;
         func_8010A624(arg0);
         ml_vec3f_copy(sp38, arg0->position);
         ml_translateAngleDist(sp38, arg0->rotation[1], 300.0f);

@@ -137,7 +137,7 @@ s32 func_80800300_chklungodoors(Actor* arg0, s32 msg, s32 arg2)
 
         case EVENT_3F_ACTOR_HIT:
             sender[0] = arg2;
-            func_800EC75C((Unk80132ED0 *) sender[0], pos);
+            func_800EC75C((ActorMarker *) sender[0], pos);
             _chelectricfence_entrypoint_1(arg0, pos);
             KLUNGODOORS_DATA(arg0)->unk14 = 0.2f;
             actor_disableCollision(arg0);

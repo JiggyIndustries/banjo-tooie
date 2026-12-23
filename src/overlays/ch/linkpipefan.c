@@ -124,7 +124,7 @@ void func_808003B4_chlinkpipefan(Actor* this, s32 state)
     }
 }
 
-void chlinkpipefan_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chlinkpipefan_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     Vtx* end;
     u8 alpha;
@@ -153,7 +153,7 @@ s32 func_80800638_chlinkpipefan(Actor* this, s32 msg, s32 arg2)
             return TRUE;
 
         case EVENT_3F_ACTOR_HIT:
-            if (actorList_getFromMarker(*(Unk80132ED0**)&arg2)->unk6C_9 == PROP_15C_ICE_EGG) {
+            if (actorList_getFromMarker(*(ActorMarker**)&arg2)->unk6C_9 == PROP_15C_ICE_EGG) {
                 func_808003B4_chlinkpipefan(this, 4);
             } else if (this->unk0->unk18_17 == 1 && this->unk70_10 != 4) {
                 func_808003B4_chlinkpipefan(this, 3);

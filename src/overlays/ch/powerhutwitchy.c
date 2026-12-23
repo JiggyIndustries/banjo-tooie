@@ -133,7 +133,7 @@ void func_8080024C_chpowerhutwitchy(Actor* this)
     _glid_entrypoint_0(id, 6, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_4, this->unk0);
 }
 
-void chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chpowerhutwitchy_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     f32 fade;
     f32 alpha;
@@ -240,7 +240,7 @@ void func_80800890_chpowerhutwitchy(Actor* this)
     _glid_entrypoint_0(id, 5, (GlIdRunFunc) _chpowerhutwitchy_entrypoint_5, this->unk0);
 }
 
-void chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chpowerhutwitchy_entrypoint_5(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     f32 fade;
 

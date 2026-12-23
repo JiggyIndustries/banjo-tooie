@@ -36,7 +36,7 @@ typedef struct {
 } unkStruct800C99F0;
 
 typedef struct {
-    Unk80132ED0* unk0;
+    ActorMarker* unk0;
     u32 unk4;
     u32 unk8;
     f32 unkC[3];
@@ -51,12 +51,12 @@ void func_800C99B4(SfxId, s32, s32);
 void __timed_playSfxAtPosition(unkStruct800C99F0*);
 void func_800C9A38(unkStruct800C9A38*);
 void func_800C9AB0(s32);
-void func_800C9B30(Unk80132ED0*, s32, s32);
+void func_800C9B30(ActorMarker*, s32, s32);
 void func_800C9B84(void);
 void timed_playSfx(f32, SfxId, f32, s32);
 void func_800C9C04(f32, u32, u32);
 void timed_playSfxAtPosition(f32, u32, f32, u32, f32*, f32, f32);
-void func_800C9CD0(f32, Unk80132ED0*, u32, u32, f32*, s16);
+void func_800C9CD0(f32, ActorMarker*, u32, u32, f32*, s16);
 void timedFunc_set_0(f32, void (*)(void));
 void timedFunc_set_1(f32, void (*)(s32), s32);
 //Set a timer to execute the callback

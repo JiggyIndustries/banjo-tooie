@@ -781,7 +781,7 @@ void func_80801604_chtntmineshoot(Actor *actor)
 s32 func_80801658_chtntmineshoot(Actor **actor_ref)
 {
     Actor *actor;
-    Unk80132ED0 *unk_0;
+    ActorMarker *unk_0;
     Prop *found[20];
     s32 count;
     s32 i;

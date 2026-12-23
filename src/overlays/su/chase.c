@@ -2,11 +2,11 @@
 
 typedef struct {
     s32 frame;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
 } ChaseTarget;
 
 typedef struct {
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     s32 unk4;
     u32 unk8_1 : 31;
     u32 unk8_0 : 1;
@@ -16,7 +16,7 @@ void func_808000A8_suchase(ChaseTarget* target, f32 position[3]);
 
 ChaseTarget D_808001D0_suchase = {-1, NULL};
 
-Unk80132ED0* suchase_entrypoint_0(void)
+ActorMarker* suchase_entrypoint_0(void)
 {
     s32 frame;
     f32 position[3];
@@ -33,7 +33,7 @@ Unk80132ED0* suchase_entrypoint_0(void)
 
 int suchase_entrypoint_1(Actor* arg0)
 {
-    Unk80132ED0* marker;
+    ActorMarker* marker;
 
     marker = suchase_entrypoint_0();
     return marker == NULL || marker == arg0->unk0;
@@ -45,7 +45,7 @@ void func_808000A8_suchase(ChaseTarget* target, f32 position[3])
     Cube **cube;
     ChaseProp* prop;
     ChaseProp* end;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Actor* actor;
     f32 dist;
 

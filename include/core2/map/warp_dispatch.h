@@ -14,7 +14,7 @@ u8 func_800D52A4(void);
 void func_800D52B0(void);
 void func_800D52CC(s32);
 s16 func_800D52F4(void);
-void func_800D5318(Prop*, Unk80132ED0 *);
+void func_800D5318(Prop*, ActorMarker *);
 s32 func_800D5424(s32);
 s32 func_800D542C(s32);
 

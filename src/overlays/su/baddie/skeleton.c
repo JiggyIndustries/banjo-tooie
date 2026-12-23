@@ -27,7 +27,7 @@ void subaddieskeleton_entrypoint_1(Actor* arg0, s32 bone, f32 out[3])
     func_800DBEFC(arg0->unk0->unk4, bone, out);
 }
 
-s32 subaddieskeleton_entrypoint_2(Unk80132ED0* marker, s32 bone, f32 out[3])
+s32 subaddieskeleton_entrypoint_2(ActorMarker* marker, s32 bone, f32 out[3])
 {
     Actor* actor;
     UNKfunc_800DBEB0_ARG0 *bones;
@@ -43,7 +43,7 @@ s32 subaddieskeleton_entrypoint_2(Unk80132ED0* marker, s32 bone, f32 out[3])
     return FALSE;
 }
 
-s32 subaddieskeleton_entrypoint_3(Unk80132ED0* marker, s32 bone, f32 out[3])
+s32 subaddieskeleton_entrypoint_3(ActorMarker* marker, s32 bone, f32 out[3])
 {
     Actor* actor;
     UNKfunc_800DBEB0_ARG0 *bones;

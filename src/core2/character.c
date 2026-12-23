@@ -57,7 +57,7 @@ void character_affectCurrentHealth(s32 charIndex,s32 a1)
     player_affectCurrentHealth(D_80135490.unk0[charIndex],a1);
 }
 
-void func_800F4950(s32 arg0, Unk80132ED0 *arg1, void (*arg2)(Unk80132ED0 *, s32, u32, s32))
+void func_800F4950(s32 arg0, ActorMarker *arg1, void (*arg2)(ActorMarker *, s32, u32, s32))
 {
     _baattach_entrypoint_2(D_80135490.unk0[arg0], arg1, arg2);
 }
@@ -72,7 +72,7 @@ void func_800F49A8(s32 arg0,s32 arg1)
     _badrone_entrypoint_10(D_80135490.unk0[arg0], arg1);
 }
 
-void func_800F49D4(s32 arg0,s32 (*arg1)(),Unk80132ED0 *arg2)
+void func_800F49D4(s32 arg0,s32 (*arg1)(),ActorMarker *arg2)
 {
     _badrone_entrypoint_11(D_80135490.unk0[arg0],arg1,arg2);
 }
@@ -211,7 +211,7 @@ s32 func_800F4F34(s32 arg0, f32* arg1, f32 arg2, f32 arg3) {
     return func_8009FA20(sp24, arg1, arg2, arg3, player_getSpeedModifier(sp24) * 1000.0f);
 }
 
-void func_800F4F98(s32 arg0, Unk80132ED0 *arg1)
+void func_800F4F98(s32 arg0, ActorMarker *arg1)
 {
     _baattach_entrypoint_5(D_80135490.unk0[arg0], arg1);
 }
@@ -298,12 +298,12 @@ s32 func_800F5268(s32 arg0) {
     return 1;
 }
 
-s32 func_800F52B8(s32 arg0,Unk80132ED0 *arg1)
+s32 func_800F52B8(s32 arg0,ActorMarker *arg1)
 {
     return func_8008EF3C(D_80135490.unk0[arg0],arg1);
 }
 
-s32 func_800F52E4(s32 arg0, Unk80132ED0 *arg1)
+s32 func_800F52E4(s32 arg0, ActorMarker *arg1)
 {
     return func_8008F4F0(D_80135490.unk0[arg0], arg1);
 }
@@ -401,7 +401,7 @@ s32 character_getMaxHealth(s32 arg0)
 }
 
 // func_800F55D0
-Unk80132ED0* character_getFloorMarker(s32 arg0)
+ActorMarker* character_getFloorMarker(s32 arg0)
 {
     return player_getFloorMarker(D_80135490.unk0[arg0]);
 }
@@ -432,14 +432,14 @@ s32 func_800F56AC(s32 arg0)
 }
 
 // func_800F56D8
-Unk80132ED0* character_getHeldMarker(s32 arg0)
+ActorMarker* character_getHeldMarker(s32 arg0)
 {
     return _bahold_entrypoint_5(D_80135490.unk0[arg0]);
 }
 
 // func_800F5704
 u32 character_getHeldProp(s32 arg0) {
-    Unk80132ED0* temp;
+    ActorMarker* temp;
 
     temp = _bahold_entrypoint_5(D_80135490.unk0[arg0]);
     if (temp != NULL) {
@@ -449,7 +449,7 @@ u32 character_getHeldProp(s32 arg0) {
 }
 
 u32 func_800F5754(s32 arg0) {
-    Unk80132ED0* temp;
+    ActorMarker* temp;
 
     temp = _bahold_entrypoint_5(D_80135490.unk0[arg0]);
     if (temp != NULL) {
@@ -1327,7 +1327,7 @@ void func_800F7664(u32 arg0, s32 arg1, s32 arg2) {
     bs_checkInterrupt(sp1C, 0x7D);
 }
 
-s32 func_800F76B0(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
+s32 func_800F76B0(s32 arg0, s32 arg1, ActorMarker* arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
@@ -1373,7 +1373,7 @@ s32 func_800F7844(s32 arg0, f32 *arg1, f32 arg2, f32 arg3) {
     return func_800F7750(arg0, arg1, arg2, arg3, 0);
 }
 
-s32 func_800F7874(s32 arg0, Unk80132ED0* arg1, f32* arg2) {
+s32 func_800F7874(s32 arg0, ActorMarker* arg1, f32* arg2) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
     func_8009AD44(sp1C, arg2);
@@ -1410,7 +1410,7 @@ s32 func_800F798C(s32 arg0, s32 arg1, s32 arg2) {
     return bs_checkInterrupt(sp1C, 0x1F) == 2;
 }
 
-s32 func_800F79DC(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
+s32 func_800F79DC(s32 arg0, s32 arg1, ActorMarker* arg2) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
     func_8009AD20(sp1C, arg1);
@@ -1458,7 +1458,7 @@ s32 func_800F7B9C(s32 arg0,u32 a1)
     return bs_checkInterrupt(D_80135490.unk0[arg0],a1);
 }
 
-s32 func_800F7BC8(s32 arg0, s32 arg1, Unk80132ED0* arg2) {
+s32 func_800F7BC8(s32 arg0, s32 arg1, ActorMarker* arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
@@ -1518,7 +1518,7 @@ s32 func_800F7D90(s32 arg0, s32 arg1, f32* arg2, s32 arg3) {
     return bs_checkInterrupt(sp1C, arg1);
 }
 
-s32 func_800F7DE8(s32 arg0, Unk80132ED0* arg1, s32 arg2) {
+s32 func_800F7DE8(s32 arg0, ActorMarker* arg1, s32 arg2) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];

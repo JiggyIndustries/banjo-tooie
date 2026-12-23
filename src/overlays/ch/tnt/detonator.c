@@ -139,7 +139,7 @@ s32 func_80800400_chtntdetonator(Actor* this, s32 msg, s32 arg2)
     Actor* target;
     s16 cameraId;
     Actor* found;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     s32 idx;
 
     switch (msg)

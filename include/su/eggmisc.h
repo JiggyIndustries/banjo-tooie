@@ -10,7 +10,7 @@
 #include "fx/sparkle.h"
 #include "gc/egg.h"
 
-s32 _sueggmisc_entrypoint_0(Unk80132ED0*);
+s32 _sueggmisc_entrypoint_0(ActorMarker*);
 void _sueggmisc_entrypoint_1(Actor*);
 void _sueggmisc_entrypoint_2(f32 *, s32);
 void _sueggmisc_entrypoint_3(void);

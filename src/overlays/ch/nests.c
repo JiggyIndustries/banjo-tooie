@@ -36,7 +36,7 @@ void func_80800098_chnests(Actor*);
 void func_808002E0_chnests(Actor*);
 void chnests_nonCyclingUpdate(Actor*);
 s32 chnests_eventHandler(Actor*, s32, s32);
-void func_80800670_chnests(Actor* arg0, Unk80132ED0* arg1);
+void func_80800670_chnests(Actor* arg0, ActorMarker* arg1);
 void func_808006C4_chnests(Actor*);
 void chnests_noteUpdate(Actor*);
 void func_8080082C_chnests(Actor*, GraphicsBuffers *);
@@ -502,7 +502,7 @@ void func_808000E8_chnests(Actor* arg0)
     }
 }
 
-void func_80800144_chnests(Actor* arg0, Unk80132ED0* arg1)
+void func_80800144_chnests(Actor* arg0, ActorMarker* arg1)
 {
     D_80801118_chnestsUnk* var_v1;
     s32 temp;
@@ -525,9 +525,9 @@ void func_80800144_chnests(Actor* arg0, Unk80132ED0* arg1)
     }
 }
 
-void func_808001F0_chnests(Actor* arg0, Unk80132ED0* arg1)
+void func_808001F0_chnests(Actor* arg0, ActorMarker* arg1)
 {
-    Unk80132ED0* sp24;
+    ActorMarker* sp24;
     s32 temp_v1;
     s16* temp_v0;
 
@@ -565,7 +565,7 @@ void func_808002E0_chnests(Actor* arg0)
     func_80101FDC(arg0, 4U);
 }
 
-void func_80800324_chnests(Actor* arg0, Unk80132ED0* arg1)
+void func_80800324_chnests(Actor* arg0, ActorMarker* arg1)
 {
     func_80800144_chnests(arg0,arg1);
     func_808002E0_chnests(arg0);
@@ -596,7 +596,7 @@ s32 chnests_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
     {
         case EVENT_3E_ACTOR_TOUCHED:
         {
-            Unk80132ED0* temp2 = *(Unk80132ED0**)&arg2;
+            ActorMarker* temp2 = *(ActorMarker**)&arg2;
 
             if (func_800F4B4C(temp2->unk18_5) == 0)
             {
@@ -674,7 +674,7 @@ s32 chnests_eventHandler(Actor* arg0, s32 eventType, s32 arg2)
     return 1;
 }
 
-void func_80800670_chnests(Actor* arg0, Unk80132ED0* arg1)
+void func_80800670_chnests(Actor* arg0, ActorMarker* arg1)
 {
     func_80800144_chnests(arg0,arg1);
     func_808000E8_chnests(arg0);
@@ -851,7 +851,7 @@ void func_80800BA0_chnests(Actor* arg0, s32 arg1)
 
 void func_80800BD8_chnests(Actor* arg0, MarkerId arg1, f32 arg2, f32 arg3)
 {
-    Unk80132ED0* temp_v0;
+    ActorMarker* temp_v0;
 
     temp_v0 = arg0->unk0;
     temp_v0->unk24_22 = arg1;

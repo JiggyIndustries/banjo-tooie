@@ -69,9 +69,9 @@ u32 _subaddiedialog_entrypoint_7(Actor*, f32 *, subaddiedialog_UnkStruct0 *);
 s32 _subaddiedialog_entrypoint_8(Actor*, f32[3], subaddiedialog_UnkStruct2 *, subaddiedialog_UnkStruct1 *, s32);
 u8 _subaddiedialog_entrypoint_9(Actor*, s32, subaddiedialog_UnkStruct1*, s32);
 s32 _subaddiedialog_entrypoint_10(s32);
-u32 subaddiedialog_entrypoint_11(Unk80132ED0*, s32, u32, f32*, s16);
-u32 _subaddiedialog_entrypoint_11(Unk80132ED0*, s32, u32, f32*, s16);
-void _subaddiedialog_entrypoint_12(Unk80132ED0 *, s32, s32);
-void _subaddiedialog_entrypoint_13(Unk80132ED0 *, s32, s32);
+u32 subaddiedialog_entrypoint_11(ActorMarker*, s32, u32, f32*, s16);
+u32 _subaddiedialog_entrypoint_11(ActorMarker*, s32, u32, f32*, s16);
+void _subaddiedialog_entrypoint_12(ActorMarker *, s32, s32);
+void _subaddiedialog_entrypoint_13(ActorMarker *, s32, s32);
 s32 _subaddiedialog_entrypoint_16(void);
 #endif

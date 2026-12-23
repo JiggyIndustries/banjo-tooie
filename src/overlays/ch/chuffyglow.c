@@ -135,7 +135,7 @@ void chchuffyglow_entrypoint_0(s32 param_0)
 {
     Actor *caller;
     s32 pad[2];
-    caller = actorList_getFromMarker(*(Unk80132ED0 **) &param_0);
+    caller = actorList_getFromMarker(*(ActorMarker **) &param_0);
     spawn_child_actor(PROP_30E_CHUFFY_GLOW, &caller)->unk3C = caller->unk0;
 }
 

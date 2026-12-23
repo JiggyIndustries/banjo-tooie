@@ -44,7 +44,7 @@ typedef struct {
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
     /* 0x18 */ f32 unk18;
-    /* 0x1C */ Unk80132ED0 *unk1C;
+    /* 0x1C */ ActorMarker *unk1C;
 } FantasyEyeballData;
 
 #define FANTASYEYEBALL_DATA(a) ((FantasyEyeballData *) (a)->actorData)
@@ -382,7 +382,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
 // Enter a new state.
 void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
 {
-    Unk80132ED0 *partner_id;
+    ActorMarker *partner_id;
 
     switch (state) {
         case 2:
@@ -776,9 +776,9 @@ s32 func_80801A50_chfantasyeyeball(Actor *actor, s32 event, s32 param)
             func_80801BC4_chfantasyeyeball(actor, player_pos);
             return 1;
         case EVENT_3F_ACTOR_HIT:
-            if (((Unk80132ED0 *) param)->unk18_16)
+            if (((ActorMarker *) param)->unk18_16)
                 func_80801BC4_chfantasyeyeball(
-                    actor, actorList_getFromMarker((*(Unk80132ED0 **) &param))->position);
+                    actor, actorList_getFromMarker((*(ActorMarker **) &param))->position);
             else
                 func_80801BC4_chfantasyeyeball(actor, NULL);
             return 1;

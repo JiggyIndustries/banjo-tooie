@@ -27,7 +27,7 @@ void func_801015C8(void) {
 BAD_RETURN(s32) actor_predrawMethod(Actor* arg0)
 {
     u8 tmp;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     ExpressionState *expression;
     ModelBin *model;
     AnimCtrl* anctrl;

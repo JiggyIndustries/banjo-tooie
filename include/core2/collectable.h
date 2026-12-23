@@ -37,8 +37,8 @@ s32 collectable_isCollectedInSaveData(u8 *, s32, CollectableId);
 s32 collectable_getCollectedCountInSaveData(u8 *, CollectableId);
 void func_800D053C(u32, u32);
 void collectable_setMapForJiggy(s32, CollectableId, s16);
-void collectable_setMarkerForJiggy(s32, CollectableId, Unk80132ED0*);
-Unk80132ED0 *collectable_getMarkerForJiggy(s32, CollectableId);
+void collectable_setMarkerForJiggy(s32, CollectableId, ActorMarker*);
+ActorMarker *collectable_getMarkerForJiggy(s32, CollectableId);
 s16 func_800D0684(s32, CollectableId);
 //Get Associated Level Id of given item
 s32 func_800D06D4(s32 itemIndex, CollectableId itemType);
@@ -59,10 +59,10 @@ void collectable_collectItem(s32, CollectableId);
 void collectable_setJiggySpawnedAndCollected(s32, CollectableId, u32);
 //Set Item Collected Flag
 s32 collectable_getJinjoColor(s32);
-Unk80132ED0* collectable_itemSetup(s32, f32*, s32, Unk80132ED0*);
+ActorMarker* collectable_itemSetup(s32, f32*, s32, ActorMarker*);
 //Spawn Collectable
-void collectable_spawnItem(u32, CollectableId, f32*, u32, Unk80132ED0*);
-Unk80132ED0* func_800D10D4(s32, CollectableId, f32*, u32, Unk80132ED0*);
+void collectable_spawnItem(u32, CollectableId, f32*, u32, ActorMarker*);
+ActorMarker* func_800D10D4(s32, CollectableId, f32*, u32, ActorMarker*);
 //Despawn Collectable
 void func_800D119C(s32, CollectableId);
 void collectable_getJiggyMarkerPosition(s32, CollectableId, f32*);

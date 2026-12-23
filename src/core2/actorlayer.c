@@ -37,7 +37,7 @@ void func_8010A85C(Actor* arg0, s32 arg1) {
 void func_8010A874(GraphicsBuffers *arg0) {
     Actor* actor;
     s32 index;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     s32 mask;
     s16 position[3];
     s32 i;

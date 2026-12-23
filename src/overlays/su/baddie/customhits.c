@@ -1,6 +1,6 @@
 #include "su/baddiecustomhits.h"
 
-extern s32 _subaddiecustomhits_entrypoint_2(Unk80132ED0 *, f32 *, f32, f32 *, s32);
+extern s32 _subaddiecustomhits_entrypoint_2(ActorMarker *, f32 *, f32, f32 *, s32);
 
 Unk800CD6B4 D_80800350_subaddiecustomhits = {NULL, NULL, NULL, _subaddiecustomhits_entrypoint_2};
 
@@ -15,7 +15,7 @@ Unk800CD6B4 *subaddiecustomhits_entrypoint_1(void)
     return &D_80800350_subaddiecustomhits;
 }
 
-s32 subaddiecustomhits_entrypoint_2(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags)
+s32 subaddiecustomhits_entrypoint_2(ActorMarker* marker, f32* position, f32 radius, f32* normal, s32 flags)
 {
     Actor* actor;
     ModelBin *asset;
@@ -76,7 +76,7 @@ s32 subaddiecustomhits_entrypoint_4(Actor* arg0, f32* arg1, f32* arg2)
 
 f32 subaddiecustomhits_entrypoint_5(Actor* arg0, f32* arg1)
 {
-    Unk80132ED0* marker = arg0->unk0;
+    ActorMarker* marker = arg0->unk0;
 
     if (!marker->unk0->unkA_1) {
         return func_800EC75C(marker, arg1);

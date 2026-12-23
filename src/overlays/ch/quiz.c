@@ -202,7 +202,7 @@ int func_80801930_chquiz(QuizMem *param_0, s32 *param_1);
 s32 func_80801A54_chquiz(QuizMem *param_0, s32 *param_1);
 s32 func_80801B7C_chquiz(QuizMem *param_0);
 s32 func_80801C08_chquiz(QuizMem *param_0, s32 param_1);
-Unk80132ED0 *func_80801C7C_chquiz(s32 param_0);
+ActorMarker *func_80801C7C_chquiz(s32 param_0);
 void func_80801CC4_chquiz(Actor *param_0);
 void func_80802004_chquiz(Actor *param_0);
 void func_80802108_chquiz(Actor *param_0, s32 param_1);
@@ -214,7 +214,7 @@ void func_80802628_chquiz(Actor *param_0);
 void func_80802664_chquiz(Actor *param_0);
 void func_808029A4_chquiz(Actor *param_0);
 s32 func_80802A2C_chquiz(Actor *param_0, s32 param_1, s32 param_2);
-void func_80803320_chquiz(s32 param_0, Unk80132ED0 *param_1);
+void func_80803320_chquiz(s32 param_0, ActorMarker *param_1);
 void func_80803368_chquiz(s32 param_0, s32 param_1);
 s32 func_80803588_chquiz(Actor *param_0, s32 param_1, s32 param_2);
 void func_80803954_chquiz(Actor *param_0);
@@ -1194,7 +1194,7 @@ s32 func_80801C08_chquiz(QuizMem *scores, s32 threshold)
 }
 
 // Punishment prop: falls onto a losing contestant with shadow, particles, rumble and shake.
-Unk80132ED0 *func_80801C7C_chquiz(s32 index)
+ActorMarker *func_80801C7C_chquiz(s32 index)
 {
     Actor *found;
     found = _subaddiefind_entrypoint_11(PROP_52C_TOWER_OF_TRAGEDY_PUNISHMENT_PROP, index);
@@ -1382,7 +1382,7 @@ void func_80802250_chquiz(Actor *actor)
 // Switches a contestant to a new state and runs the entry actions.
 void func_80802434_chquiz(Actor *actor, s32 state)
 {
-    Unk80132ED0 *prop;
+    ActorMarker *prop;
 
     switch (state) {
         case 1:
@@ -1815,7 +1815,7 @@ ActorData* chquiz_entrypoint_1(void)
 {
     return &D_80807334_chquiz;
 }
-void func_80803320_chquiz(s32 index, Unk80132ED0 *prop)
+void func_80803320_chquiz(s32 index, ActorMarker *prop)
     {
         Actor *podium;
         // Matching: `index | index` is needed for the match.
@@ -2058,7 +2058,7 @@ ActorData* chquiz_entrypoint_3(void)
 }
 int func_80803B54_chquiz(Actor *actor, s32 text_id, s32 unk_2)
     {
-        Unk80132ED0 *speaker;
+        ActorMarker *speaker;
         speaker = actor->unk0;
         return _subaddiedialog_entrypoint_11(speaker, text_id, unk_2, actor->position, ZOOMBOX_SPRITE_4D_GRUNTY_QUIZ);
     }

@@ -13,12 +13,12 @@ ActorData D_80800148_chufoextdoor = {MARKER_37C_UFO_EXT_DOOR, PROP_49A_UFO_EXT_D
 
 s32 func_80800000_chufoextdoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    Unk80132ED0* other;
+    ActorMarker* other;
     f32 sp30[3];
 
     if (msg == EVENT_3E_ACTOR_TOUCHED)
     {
-        other = *(Unk80132ED0**)&arg2;
+        other = *(ActorMarker**)&arg2;
         if (other->unk24_22 != 0)
         {
             return FALSE;

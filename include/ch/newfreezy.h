@@ -11,6 +11,6 @@ typedef struct {
     /* 0x9 */ s8 parent;
 } FreezyConfig;
 
-Actor* _chnewfreezy_entrypoint_0(Unk80132ED0*, s32, s32, s32);
+Actor* _chnewfreezy_entrypoint_0(ActorMarker*, s32, s32, s32);
 
 #endif

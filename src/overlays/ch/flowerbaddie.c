@@ -152,7 +152,7 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
     s32 i;
     s16 ids[18];
     Actor* exploder;
-    Unk80132ED0* other;
+    ActorMarker* other;
     f32 pos[3];
 
     switch (msg) {
@@ -169,7 +169,7 @@ s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_40_ACTOR_KILLED:
-            other = *(Unk80132ED0**)&arg2;
+            other = *(ActorMarker**)&arg2;
             _chexploder_entrypoint_4(arg0, &other->unk0->unk4, 4);
             _subaddieaudioloop_entrypoint_2(arg0);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800CC0_chflowerbaddie);

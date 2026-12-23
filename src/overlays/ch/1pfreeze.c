@@ -127,7 +127,7 @@ void func_808002D0_ch1pfreeze(Actor* arg0, s32 state)
     func_80101FDC(arg0, state);
 }
 
-Unk80132ED0* ch1pfreeze_entrypoint_1(s32 playerId)
+ActorMarker* ch1pfreeze_entrypoint_1(s32 playerId)
 {
     Actor* actor;
     f32 pos[3];

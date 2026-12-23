@@ -193,7 +193,7 @@ s32 func_80800594_chflamer(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void chflamer_entrypoint_1(Actor* arg0, Unk80132ED0* arg1)
+void chflamer_entrypoint_1(Actor* arg0, ActorMarker* arg1)
 {
     if (!arg0->unk64_17 && !arg0->unk74_24) {
         if (arg1 != NULL && arg1->unk18_16) {
@@ -205,7 +205,7 @@ void chflamer_entrypoint_1(Actor* arg0, Unk80132ED0* arg1)
     }
 }
 
-void chflamer_entrypoint_2(Unk80132ED0* arg0, s32 arg1)
+void chflamer_entrypoint_2(ActorMarker* arg0, s32 arg1)
 {
     Actor* owner;
     Actor* flamer;

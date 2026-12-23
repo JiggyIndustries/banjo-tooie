@@ -56,7 +56,7 @@ typedef struct {
 
 void _chappearfx_entrypoint_1(Actor*, u32, u32, f32);
 void _chappearfx_entrypoint_2(Actor*, s32, s32, f32);
-void _chappearfx_entrypoint_3(Unk80132ED0*, s32, s32, s32);
-void chappearfx_entrypoint_3(Unk80132ED0*, s32, s32, s32);
+void _chappearfx_entrypoint_3(ActorMarker*, s32, s32, s32);
+void chappearfx_entrypoint_3(ActorMarker*, s32, s32, s32);
 
 #endif

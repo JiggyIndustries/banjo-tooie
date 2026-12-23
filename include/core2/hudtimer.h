@@ -10,7 +10,7 @@ void func_800CE7DC(void);
 void func_800CE864(s32);
 void func_800CE88C(s32, s32);
 void func_800CE8D8(s32, f32, s32);
-void func_800CE928(s32, void (*)(s32, Unk80132ED0 *), Unk80132ED0 *);
+void func_800CE928(s32, void (*)(s32, ActorMarker *), ActorMarker *);
 void* func_800CE95C(s32);
 void func_800CEA38(s32, s32);
 s32 func_800CEA84(s32);

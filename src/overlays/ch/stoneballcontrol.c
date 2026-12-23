@@ -67,7 +67,7 @@ typedef struct {
     /* 0x08 */ u8 pad8[2];
     /* 0x0A */ u8 unkA[4];
     /* 0x0E */ u8 padE[2];
-    /* 0x10 */ Unk80132ED0 *unk10[4];
+    /* 0x10 */ ActorMarker *unk10[4];
     /* 0x20 */ s32 local_0[4];
     /* 0x30 */ u8 local_1[4];
     /* 0x34 */ u8 local_2[4];
@@ -78,7 +78,7 @@ typedef struct {
     /* 0x3C */ u8 local_6;
     /* 0x3D */ u8 pad3D[3];
 } StoneballcontrolMem;
-extern Unk80132ED0 *_sukickball_entrypoint_8(Actor *, s32);
+extern ActorMarker *_sukickball_entrypoint_8(Actor *, s32);
 extern s32 _sukickball_entrypoint_6(Actor *, s32);
 extern f32 _sukickball_entrypoint_15(s32);
 typedef struct Mass45StoneCounts {
@@ -101,7 +101,7 @@ typedef struct {
     /* 0x20 */ u8 local_1;
     /* 0x21 */ u8 pad21[3];
 } StoneballMem;
-extern void _chstoneballcontrol_entrypoint_1(Unk80132ED0 *, s32, u32, s32);
+extern void _chstoneballcontrol_entrypoint_1(ActorMarker *, s32, u32, s32);
 typedef struct {
     /* 0x00 */ unkfunc_800BCE84 *local_0;
     /* 0x04 */ f32 local_1;
@@ -167,11 +167,11 @@ void func_8080120C_chstoneballcontrol(Actor *param_0);
 void func_808012E0_chstoneballcontrol(Actor *param_0, s32 param_1);
 int func_80801320_chstoneballcontrol(Actor *param_0);
 void func_8080145C_chstoneballcontrol(Actor *param_0);
-void func_808017AC_chstoneballcontrol(Unk80132ED0 *param_0, s32 param_1);
+void func_808017AC_chstoneballcontrol(ActorMarker *param_0, s32 param_1);
 void func_80801B00_chstoneballcontrol(Actor *param_0);
 void func_80801B44_chstoneballcontrol(Actor *param_0);
 void func_80801BE0_chstoneballcontrol(Actor *param_0);
-void chstoneballcontrol_entrypoint_1(Unk80132ED0 *actor_ref, s32 event, u32 value, s32 extra);
+void chstoneballcontrol_entrypoint_1(ActorMarker *actor_ref, s32 event, u32 value, s32 extra);
 s32 func_808036C0_chstoneballcontrol(Actor *kicker, s32 event, s32 data);
 void func_80803724_chstoneballcontrol(Actor *kicker);
 s32 func_80803FF4_chstoneballcontrol(s32 current, s32 stage);
@@ -195,7 +195,7 @@ s32 D_8080509C_chstoneballcontrol[5] = {4, 4, 4, 1, 4};
 // Match controller: round tables, ball spawning, team setup, intro text, scoring, round end.
 int func_80800000_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
 {
-    Unk80132ED0 *local_0;
+    ActorMarker *local_0;
     u32 local_1;
     local_0 = param_0->unk0;
     local_1 = param_2 | 0xE;
@@ -876,7 +876,7 @@ void func_80801734_chstoneballcontrol(Actor *param_0, s32 param_1)
     }
 }
 
-void func_808017AC_chstoneballcontrol(Unk80132ED0 *param_0, s32 param_1)
+void func_808017AC_chstoneballcontrol(ActorMarker *param_0, s32 param_1)
 {
     Actor *local_0;
     local_0 = actorList_getFromMarker(param_0);
@@ -1387,9 +1387,9 @@ void func_8080282C_chstoneballcontrol(Actor *ball, s32 side)
 void func_80802C30_chstoneballcontrol(Actor *ball)
 {
     Cube **cell_list;
-    Unk80132ED0_2 *entry;
-    Unk80132ED0_2 *entry_end;
-    Unk80132ED0 *other;
+    ActorMarker_2 *entry;
+    ActorMarker_2 *entry_end;
+    ActorMarker *other;
 
     cell_list = func_800BE3F8(ball->position);
     while (*cell_list) {
@@ -1495,7 +1495,7 @@ void func_80802FBC_chstoneballcontrol(Actor *ball, s32 side)
     _subaddiefade_entrypoint_3(ball);
 }
 
-void chstoneballcontrol_entrypoint_1(Unk80132ED0 *actor_ref, s32 event, u32 value, s32 extra)
+void chstoneballcontrol_entrypoint_1(ActorMarker *actor_ref, s32 event, u32 value, s32 extra)
 {
     Actor *ball;
     StoneballMem *data;

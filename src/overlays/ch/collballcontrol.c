@@ -66,7 +66,7 @@ typedef struct {
     /* 0x08 */ u8 pad8[2];
     /* 0x0A */ u8 unkA[4];
     /* 0x0E */ u8 padE[2];
-    /* 0x10 */ Unk80132ED0 *unk10[4];
+    /* 0x10 */ ActorMarker *unk10[4];
     /* 0x20 */ s32 unk20[4];
     /* 0x30 */ u8 unk30[4];
     /* 0x34 */ u8 unk34[4];
@@ -96,7 +96,7 @@ typedef struct {
     /* 0x14 */ u8 unk14;
     /* 0x15 */ u8 pad15[3];
 } CollballKickerMem;
-extern Unk80132ED0 *_sukickball_entrypoint_8(Actor *, s32);
+extern ActorMarker *_sukickball_entrypoint_8(Actor *, s32);
 extern s32 _sukickball_entrypoint_6(Actor *, s32);
 extern f32 _sukickball_entrypoint_15(s32);
 typedef struct {
@@ -106,7 +106,7 @@ extern void _sukickball_entrypoint_11(Actor *, s32);
 extern int _sukickball_entrypoint_13(f32 *, f32 *, f32);
 extern int func_800CEB54(s32, f32);
 extern f32 func_800EFBFC(f32 *, f32 *);
-extern void _chcollballcontrol_entrypoint_1(Unk80132ED0 *, s32, u32, s32);
+extern void _chcollballcontrol_entrypoint_1(ActorMarker *, s32, u32, s32);
 extern s32 _sukickball_entrypoint_5(Actor *, f32 *);
 extern void _sukickball_entrypoint_2(Actor *, f32, f32);
 void func_80801108_chcollballcontrol(Actor *actor, s32 player);
@@ -164,11 +164,11 @@ void func_80800DD8_chcollballcontrol(Actor *actor);
 void func_80801038_chcollballcontrol(Actor *actor);
 void func_808010B8_chcollballcontrol(Actor *actor, s32 player);
 int func_808010F8_chcollballcontrol(Actor *actor);
-void func_80801578_chcollballcontrol(Unk80132ED0 *info, s32 action);
+void func_80801578_chcollballcontrol(ActorMarker *info, s32 action);
 void func_80801920_chcollballcontrol(Actor *actor);
 void func_80801964_chcollballcontrol(Actor *actor);
 void func_80801A20_chcollballcontrol(Actor *actor);
-void chcollballcontrol_entrypoint_1(Unk80132ED0 *handle, s32 msg, u32 value, s32 unk_3);
+void chcollballcontrol_entrypoint_1(ActorMarker *handle, s32 msg, u32 value, s32 unk_3);
 void func_808032CC_chcollballcontrol(Actor *kicker, f32 *other_pos);
 s32 func_80803420_chcollballcontrol(Actor *actor, s32 msg, s32 data);
 void func_80803484_chcollballcontrol(Actor *kicker);
@@ -756,8 +756,8 @@ void func_80801350_chcollballcontrol(Actor *actor, CollballCountRecord *counts)
 {
     s32 i;
     Cube **cell;
-    Unk80132ED0_2 *entry;
-    Unk80132ED0_2 *end;
+    ActorMarker_2 *entry;
+    ActorMarker_2 *end;
 
     for (i = 0; i < 6; i++) {
         counts->local_0[i] = 0;
@@ -803,7 +803,7 @@ void func_80801500_chcollballcontrol(Actor *actor, s32 action)
     }
 }
 
-void func_80801578_chcollballcontrol(Unk80132ED0 *info, s32 action)
+void func_80801578_chcollballcontrol(ActorMarker *info, s32 action)
 {
     Actor *ball;
     ball = actorList_getFromMarker(info);
@@ -1195,9 +1195,9 @@ void func_808023FC_chcollballcontrol(Actor *ball, s32 side)
 void func_80802764_chcollballcontrol(Actor *ball)
 {
     Cube **cell;
-    Unk80132ED0_2 *entry;
-    Unk80132ED0_2 *entry_end;
-    Unk80132ED0 *other_info;
+    ActorMarker_2 *entry;
+    ActorMarker_2 *entry_end;
+    ActorMarker *other_info;
 
     cell = func_800BE3F8(ball->position);
     while (*cell) {
@@ -1312,7 +1312,7 @@ void func_80802AF8_chcollballcontrol(Actor *ball, s32 side)
     _subaddiefade_entrypoint_3(ball);
 }
 
-void chcollballcontrol_entrypoint_1(Unk80132ED0 *handle, s32 msg, u32 value, s32 unk_3)
+void chcollballcontrol_entrypoint_1(ActorMarker *handle, s32 msg, u32 value, s32 unk_3)
 {
     Actor *ball;
     CollballBallMem *state;

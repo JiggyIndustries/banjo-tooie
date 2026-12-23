@@ -50,10 +50,10 @@ typedef struct {
     /* 0x00 */ MarkerRecord unk0;
     /* 0x18 */ u8 pad18[4];
     /* 0x1C */ f32 angles[4];
-    /* 0x2C */ Unk80132ED0 *unk2C;
-    /* 0x30 */ Unk80132ED0 *unk30;
+    /* 0x2C */ ActorMarker *unk2C;
+    /* 0x30 */ ActorMarker *unk30;
 } AlienkidsMem;
-extern Unk80132ED0 *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
+extern ActorMarker *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
 void func_80800D58_chalienkids(Actor *actor, GraphicsBuffers *arg);
 void func_80800FA4_chalienkids(Actor *actor, s32 marker_id, s32 saved_flag, s32 default_state);
 void func_80801BC4_chalienkids(Actor *actor);
@@ -898,7 +898,7 @@ s32 func_80801B40_chalienkids(Actor *actor, s32 msg, s32 data)
 {
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            if (_subaddieDll_entrypoint_5(actor, *(Unk80132ED0 **) &data)) {
+            if (_subaddieDll_entrypoint_5(actor, *(ActorMarker **) &data)) {
                 func_80103110(actor, 1);
                 func_80101FDC(actor, 2);
             }

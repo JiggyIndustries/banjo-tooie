@@ -82,7 +82,7 @@ void func_80800108_chswappy(Actor* this)
     this->unk7C_14 = FALSE;
 }
 
-void func_80800234_chswappy(Actor* this, Unk80132ED0* other)
+void func_80800234_chswappy(Actor* this, ActorMarker* other)
 {
     s32 chr;
 
@@ -121,7 +121,7 @@ s32 func_80800300_chswappy(Actor* this, s32 msg, s32 arg2)
             break;
 
         case EVENT_3E_ACTOR_TOUCHED:
-            func_80800234_chswappy(this, *(Unk80132ED0**)&arg2);
+            func_80800234_chswappy(this, *(ActorMarker**)&arg2);
             break;
 
         default:

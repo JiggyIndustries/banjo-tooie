@@ -40,7 +40,7 @@ extern void _fxegg_entrypoint_0(s32, f32 *, f32);
 void suegg_entrypoint_18(Actor *actor, f32 *out);
 void suegg_entrypoint_22(Actor *actor);
 s32 func_80800DC0_suegg(Actor *actor, s32 player);
-extern void _suegg_entrypoint_10(Unk80132ED0 *, Unk80132ED0 *, s32);
+extern void _suegg_entrypoint_10(ActorMarker *, ActorMarker *, s32);
 
 void suegg_entrypoint_4(Actor *actor, s32 explode);
 int suegg_entrypoint_9(Actor *actor, s32 param_1);
@@ -52,10 +52,10 @@ void func_80800064_suegg(Actor *actor);
 void suegg_entrypoint_1(Actor *actor, f32 speed);
 void suegg_entrypoint_2(Actor *actor);
 void suegg_entrypoint_5(Actor *actor);
-s16 suegg_entrypoint_6(Unk80132ED0 *hitbox, f32 *out_delta, s32 *out_type);
-s16 suegg_entrypoint_7(Unk80132ED0 *hitbox);
+s16 suegg_entrypoint_6(ActorMarker *hitbox, f32 *out_delta, s32 *out_type);
+s16 suegg_entrypoint_7(ActorMarker *hitbox);
 s32 func_80800390_suegg(Actor *actor);
-void suegg_entrypoint_10(Unk80132ED0 *hitbox, Unk80132ED0 *hitter, s32 other);
+void suegg_entrypoint_10(ActorMarker *hitbox, ActorMarker *hitter, s32 other);
 Actor *suegg_entrypoint_11(PropId param_0, f32 *param_1, s32 owner);
 int suegg_entrypoint_12(Actor *actor);
 int suegg_entrypoint_13(Actor *actor);
@@ -153,7 +153,7 @@ void suegg_entrypoint_5(Actor *actor)
     }
 }
 
-s16 suegg_entrypoint_6(Unk80132ED0 *hitbox, f32 *out_delta, s32 *out_type)
+s16 suegg_entrypoint_6(ActorMarker *hitbox, f32 *out_delta, s32 *out_type)
 {
     Actor *actor_addr;
     EggMem *state;
@@ -168,7 +168,7 @@ s16 suegg_entrypoint_6(Unk80132ED0 *hitbox, f32 *out_delta, s32 *out_type)
     return state->owner;
 }
 
-s16 suegg_entrypoint_7(Unk80132ED0 *hitbox)
+s16 suegg_entrypoint_7(ActorMarker *hitbox)
 {
     return ((EggMem *) actor_getAdditionalMem(actorList_getFromMarker(hitbox), 0))->owner;
 }
@@ -229,8 +229,8 @@ s32 suegg_entrypoint_8(Actor *arg0)
 int suegg_entrypoint_9(Actor *actor, s32 param_1)
 {
     EggMem *state;
-    Unk80132ED0 *prop_hit;
-    Unk80132ED0 *hitbox;
+    ActorMarker *prop_hit;
+    ActorMarker *hitbox;
     f32 delta[3];
     s32 player;
     Actor *prop;
@@ -270,7 +270,7 @@ int suegg_entrypoint_9(Actor *actor, s32 param_1)
     return (state)->hit;
 }
 
-void suegg_entrypoint_10(Unk80132ED0 *hitbox, Unk80132ED0 *hitter, s32 other)
+void suegg_entrypoint_10(ActorMarker *hitbox, ActorMarker *hitter, s32 other)
 {
     Actor *actor;
     EggMem *state;

@@ -49,7 +49,7 @@ typedef struct {
     u8 unk18;
     u8 unk19;
     u8 pad1A[2];
-} unkStruct800C85A0;
+} lightStruct;
 
 typedef struct {
     /* 0x00 */ Vector* unk0;

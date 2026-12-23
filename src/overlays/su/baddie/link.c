@@ -6,7 +6,7 @@ void subaddielink_entrypoint_0(BaddieLink* link)
     link->marker = NULL;
 }
 
-void subaddielink_entrypoint_1(BaddieLink* link, Unk80132ED0* marker)
+void subaddielink_entrypoint_1(BaddieLink* link, ActorMarker* marker)
 {
     if (marker != NULL) {
         link->id = marker->unk12_1;

@@ -8,7 +8,7 @@ void func_808005A0_chanemone(Actor* this, s32 arg1);
 void func_8080000C_chanemone(Actor* this);
 void func_80800260_chanemone(Actor* this);
 s32 func_808002E8_chanemone(Actor* this, s32 msg, s32 arg2);
-s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags);
+s32 func_80800648_chanemone(ActorMarker* marker, f32* position, f32 radius, f32* normal, s32 flags);
 
 ActorAnimation D_808008B0_chanemone[5] = {{0.0f, 0, 0}, {0.8f, ASSET_14E_ANIM_ANEMONE_IDLE, 1}, {1.5f, ASSET_14F_ANIM_ANEMONE_HIT, 2}, {1.5f, ASSET_14F_ANIM_ANEMONE_HIT, 132}, {2.6f, ASSET_150_ANIM_ANEMONE_HIT_EXIT, 2}};
 ActorData D_808008D8_chanemone = {MARKER_2F2_ANEMONE, PROP_35F_ANEMONE, ASSET_6D2_MODEL_JRL_ANEMONE, 1, D_808008B0_chanemone, func_8080000C_chanemone, func_80105834,
@@ -160,7 +160,7 @@ void func_808005A0_chanemone(Actor* this, s32 arg1) {
     }
 }
 
-s32 func_80800648_chanemone(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags) {
+s32 func_80800648_chanemone(ActorMarker* marker, f32* position, f32 radius, f32* normal, s32 flags) {
     Actor* actor;
     s32 result;
     s32 sp64;

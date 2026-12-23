@@ -75,7 +75,7 @@ s32 func_80096544(PlayerState *);
 s32 func_80096568(PlayerState*, s32);
 s32 player_floorHasGivenProperty(PlayerState*, s32);
 s32 func_800965C8(PlayerState*);
-Unk80132ED0* player_getFloorMarker(PlayerState*);
+ActorMarker* player_getFloorMarker(PlayerState*);
 void func_800965E0(PlayerState*, void*);
 void player_getFloorVertices(PlayerState*, f32[3][3]);
 s32 player_getFloorProperties(PlayerState *);

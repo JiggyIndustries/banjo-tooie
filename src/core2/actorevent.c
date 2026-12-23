@@ -7,9 +7,9 @@ f32 sEventFloat;
 // D_80135A80
 void* sEventPointer;
 
-// Matching: the cube's entries (Unk80132ED0_2) read as words; bit 0 of the word at 0x8 is unkA_0, the actor flag.
+// Matching: the cube's entries (ActorMarker_2) read as words; bit 0 of the word at 0x8 is unkA_0, the actor flag.
 typedef struct {
-    Unk80132ED0 *prop;
+    ActorMarker *prop;
     s32 unk_4;
     u32 flags;
 } Entry1013;
@@ -75,7 +75,7 @@ s32 event_sendToActor(Actor* actor, ActorEventId msg, s32 arg)
 }
 
 // func_8010114C
-s32 event_sendToActorByMarker(Unk80132ED0* prop, ActorEventId msg, s32 arg)
+s32 event_sendToActorByMarker(ActorMarker* prop, ActorEventId msg, s32 arg)
 {
     return event_sendToActor(actorList_getFromMarker(prop), msg, arg);
 }
@@ -171,7 +171,7 @@ s32 event_sendToPropActorsNear(f32 *pos, s32 msg, s32 arg)
     Actor *actor;
     f32 dist_sq;
     Entry1013 *cube_end;
-    Unk80132ED0 *prop;
+    ActorMarker *prop;
     cubes = func_800BE3F8(*(f32 **) &pos);
     result = 0;
     // BUG: the second loop tests the reply without setting it, so it sees the first loop's last one.

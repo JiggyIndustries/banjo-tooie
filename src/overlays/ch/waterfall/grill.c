@@ -78,7 +78,7 @@ s32 chwaterfallgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2)
     return _chdoor_eventHandler(arg0, msg, arg2);
 }
 
-void chwaterfallgrill_entrypoint_0(s32 arg0, Unk80132ED0 *arg1)
+void chwaterfallgrill_entrypoint_0(s32 arg0, ActorMarker *arg1)
 {
     if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
         event_sendToActorsOfType(PROP_11B_WATERFALL_GRILL, EVENT_08_DEACTIVATE, 0);

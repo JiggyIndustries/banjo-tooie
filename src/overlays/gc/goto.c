@@ -187,10 +187,10 @@ void gcgoto_entrypoint_6(s32 map, s32 exit)
     func_8080011C_gcgoto(map, exit, 0, 1);
 }
 
-void gcgoto_entrypoint_7(Prop *arg0, Unk80132ED0 *arg1) {
+void gcgoto_entrypoint_7(Prop *arg0, ActorMarker *arg1) {
 }
 
-void gcgoto_entrypoint_8(Prop *arg0, Unk80132ED0 *arg1)
+void gcgoto_entrypoint_8(Prop *arg0, ActorMarker *arg1)
 {
     if (func_80015FA0(0) == 1)
     {
@@ -201,7 +201,7 @@ void gcgoto_entrypoint_8(Prop *arg0, Unk80132ED0 *arg1)
     }
 }
 
-void gcgoto_entrypoint_9(Prop *arg0, Unk80132ED0 *arg1)
+void gcgoto_entrypoint_9(Prop *arg0, ActorMarker *arg1)
 {
     if (activePlayer_getTransformation() == TRANSFORM_8_STONY)
     {
@@ -209,7 +209,7 @@ void gcgoto_entrypoint_9(Prop *arg0, Unk80132ED0 *arg1)
     }
 }
 
-void gcgoto_entrypoint_10(Prop *arg0, Unk80132ED0 *arg1)
+void gcgoto_entrypoint_10(Prop *arg0, ActorMarker *arg1)
 {
     if (activePlayer_getTransformation() == TRANSFORM_8_STONY)
     {
@@ -217,7 +217,7 @@ void gcgoto_entrypoint_10(Prop *arg0, Unk80132ED0 *arg1)
     }
 }
 
-void gcgoto_entrypoint_11(Prop *arg0, Unk80132ED0 *arg1)
+void gcgoto_entrypoint_11(Prop *arg0, ActorMarker *arg1)
 {
     s32 sp1C;
     s32 sp18;

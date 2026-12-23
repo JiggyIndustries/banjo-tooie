@@ -4,15 +4,15 @@ void chanim_entrypoint_0(s32 arg0, s32 arg1)
 {
     AnimData* data;
 
-    data = actor_getAdditionalMem(actorList_getFromMarker(*(Unk80132ED0**)&arg0), 0);
+    data = actor_getAdditionalMem(actorList_getFromMarker(*(ActorMarker**)&arg0), 0);
     data->unk4[arg1] = 0;
 }
 
-void chanim_entrypoint_1(Unk80132ED0 *arg0, s32 arg1, s32 arg2)
+void chanim_entrypoint_1(ActorMarker *arg0, s32 arg1, s32 arg2)
 {
     AnimData* data;
 
-    data = actor_getAdditionalMem(actorList_getFromMarker(*(Unk80132ED0**)&arg0), 0);
+    data = actor_getAdditionalMem(actorList_getFromMarker(*(ActorMarker**)&arg0), 0);
     data->unk4[arg1] = arg2;
 }
 
@@ -21,22 +21,22 @@ void chanim_entrypoint_2(s32 arg0, s32 arg1, s32 arg2)
     Actor* actor;
     AnimData* data;
 
-    actor = actorList_getFromMarker(*(Unk80132ED0**)&arg0);
+    actor = actorList_getFromMarker(*(ActorMarker**)&arg0);
     data = actor_getAdditionalMem(actor, 0);
     data->unk4[arg1] = rand_iBounded(0, arg2 + 1);
 }
 
-void chanim_entrypoint_3(s16* arg0, f32 arg1, Unk80132ED0* arg2, s32 arg3)
+void chanim_entrypoint_3(s16* arg0, f32 arg1, ActorMarker* arg2, s32 arg3)
 {
     _anseq_entrypoint_2(arg0, arg1, _chanim_entrypoint_0, *(s32*)&arg2, arg3);
 }
 
-void chanim_entrypoint_4(s16* arg0, f32 arg1, Unk80132ED0* arg2, s32 arg3, s32 arg4)
+void chanim_entrypoint_4(s16* arg0, f32 arg1, ActorMarker* arg2, s32 arg3, s32 arg4)
 {
     _anseq_entrypoint_3(arg0, arg1, _chanim_entrypoint_1, *(s32*)&arg2, arg3, arg4);
 }
 
-void chanim_entrypoint_5(s16* arg0, f32 arg1, Unk80132ED0* arg2, s32 arg3, s32 arg4)
+void chanim_entrypoint_5(s16* arg0, f32 arg1, ActorMarker* arg2, s32 arg3, s32 arg4)
 {
     _anseq_entrypoint_3(arg0, arg1, _chanim_entrypoint_2, *(s32*)&arg2, arg3, arg4);
 }

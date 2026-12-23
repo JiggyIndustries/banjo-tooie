@@ -39,12 +39,12 @@ void func_8080000C_chbonfirecavern(Actor* arg0)
 
 s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
 {
-    Unk80132ED0* sender;
+    ActorMarker* sender;
     s32 pad;
 
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            sender = *(Unk80132ED0**)&arg2;
+            sender = *(ActorMarker**)&arg2;
             if (sender->unk18_16) {
                 event_sendToActorByMarker(sender, EVENT_92_EGG_LIT_FIRE, 0);
             }
@@ -52,7 +52,7 @@ s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_3F_ACTOR_HIT:
-            sender = *(Unk80132ED0**)&arg2;
+            sender = *(ActorMarker**)&arg2;
             if (sender->unk18_16) {
                 event_sendToActorByMarker(sender, EVENT_92_EGG_LIT_FIRE, 0);
             }

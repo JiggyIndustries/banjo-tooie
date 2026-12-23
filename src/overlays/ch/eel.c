@@ -35,7 +35,7 @@ void func_80800D60_cheel(Actor* arg0);
 void func_80801120_cheel(Actor* arg0);
 void func_80801200_cheel(Actor* arg0, s32 state);
 
-extern void func_80090460(s32, Unk80132ED0 *);
+extern void func_80090460(s32, ActorMarker *);
 
 void func_8080031C_cheel(Actor *param_0);
 void func_80800128_cheel(Actor* arg0);
@@ -578,7 +578,7 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
             actor_predrawMethod(param_0);
             break;
         case EVENT_3F_ACTOR_HIT:
-            if (((Unk80132ED0 *) param_2)->unk24_22 == MARKER_26E_ICE_EGG) {
+            if (((ActorMarker *) param_2)->unk24_22 == MARKER_26E_ICE_EGG) {
                 func_80801200_cheel(param_0, 6);
                 param_0->unk58 = 10.0f;
             } else {
@@ -586,7 +586,7 @@ s32 func_80801330_cheel(Actor *param_0, s32 param_1, s32 param_2)
             }
             break;
         case EVENT_3E_ACTOR_TOUCHED:
-            if (((Unk80132ED0 *) param_2)->unk24_22 == 0) {
+            if (((ActorMarker *) param_2)->unk24_22 == 0) {
                 if (activePlayer_getTransformation() == TRANSFORM_C_SUB) {
                     func_800904C8(0x54);
                 } else {

@@ -108,7 +108,7 @@ void func_808003DC_chtorpedo(Actor* this)
 {
     f32 timer;
     f32 dt;
-    Unk80132ED0* other;
+    ActorMarker* other;
     s32 hits;
     s32 hit;
     TorpedoMem* mem;
@@ -150,7 +150,7 @@ void func_808003DC_chtorpedo(Actor* this)
 }
 
 // Spawns the torpedo (actor 0x168); callback is invoked with argument on message 0x78.
-Unk80132ED0 *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation, TorpedoCallback callback,
+ActorMarker *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation, TorpedoCallback callback,
                                     s32 argument, f32 water_level)
 {
     Actor *torpedo;

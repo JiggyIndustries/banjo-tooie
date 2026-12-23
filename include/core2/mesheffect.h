@@ -31,7 +31,7 @@ void func_80105DFC(Actor*);
 void func_801060E4(s16);
 void func_80106138(Actor*);
 void func_801061D8(Actor*);
-Unk80132ED0 *func_80106314(void);
+ActorMarker *func_80106314(void);
 MeshEffect* meshEffect_add(Actor*, s32, s32, s32, s32);
 Unk80136ED0Entry* func_801063C0(Actor*);
 void func_801063EC(s16, struct GlIdMake*);

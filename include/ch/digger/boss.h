@@ -73,6 +73,6 @@
 #include "core2/nc/camaim.h"
 
 
-extern void _chdiggerboss_entrypoint_3(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+extern void _chdiggerboss_entrypoint_3(s32, Vtx *, Vtx *, s32, ActorMarker *);
 
 #endif

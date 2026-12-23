@@ -111,7 +111,7 @@ u8 func_800A32EC(PlayerState* self)
     return self->unkA0->unk2B;
 }
 
-Unk80132ED0* func_800A32F8(PlayerState* self)
+ActorMarker* func_800A32F8(PlayerState* self)
 {
     return self->unkA0->unk44;
 }
@@ -199,7 +199,7 @@ void func_800A34CC(PlayerState* self, s32 arg1)
     self->unkA0->unk2B = arg1;
 }
 
-void func_800A34D8(PlayerState* self, Unk80132ED0 *arg1)
+void func_800A34D8(PlayerState* self, ActorMarker *arg1)
 {
     self->unkA0->unk44 = arg1;
 }

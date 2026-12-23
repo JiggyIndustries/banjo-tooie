@@ -24,8 +24,8 @@
 #include "su/baddieaudioquick.h"
 #include "su/baddiedialog.h"
 
-void chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
+void chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chhotwaterpoolbits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
 void chhotwaterpoolbits_entrypoint_5(Actor* arg0, f32 arg1);
 void _chhotwaterpoolbits_entrypoint_5(Actor* arg0, f32 arg1);
 

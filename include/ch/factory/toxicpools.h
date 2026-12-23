@@ -26,7 +26,7 @@
 #include "id/worldmake.h"
 #include "su/baddieaudioquick.h"
 
-void chfactorytoxicpools_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chfactorytoxicpools_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
+void chfactorytoxicpools_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chfactorytoxicpools_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
 
 #endif

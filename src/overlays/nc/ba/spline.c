@@ -167,14 +167,14 @@ void ncbaspline_entrypoint_4(DynCam* self)
     func_80110790(self, sp34);
 }
 
-void ncbaspline_entrypoint_5(DynCam* self, Prop *arg1, Unk80132ED0 *arg2)
+void ncbaspline_entrypoint_5(DynCam* self, Prop *arg1, ActorMarker *arg2)
 {
     if (self->spline->unk28 != 0) {
         self->spline->unk28 = -1;
     }
 }
 
-void ncbaspline_entrypoint_6(DynCam* self, Prop *arg1, Unk80132ED0 *arg2)
+void ncbaspline_entrypoint_6(DynCam* self, Prop *arg1, ActorMarker *arg2)
 {
     ncbaspline_entrypoint_7(self, func_800D5424(arg1->PropID));
 }

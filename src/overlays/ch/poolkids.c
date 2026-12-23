@@ -545,7 +545,7 @@ void func_80800D74_chpoolkids(Actor* arg0)
     _idworldmake_entrypoint_1(id, 0x8D, 2, 1);
 }
 
-void chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     PoolKidsMem* mem;
     Vtx* end;

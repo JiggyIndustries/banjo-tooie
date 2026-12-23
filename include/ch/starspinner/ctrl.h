@@ -27,8 +27,8 @@
 #include "su/baddiefade.h"
 #include "su/baddiefind.h"
 
-void chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
+void chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
 s32 chstarspinnerctrl_entrypoint_3(Actor* this, f32 position[3]);
 s32 _chstarspinnerctrl_entrypoint_3(Actor* this, f32 position[3]);
 s32 chstarspinnerctrl_entrypoint_4(Actor* this, f32 position[3], s32 light);

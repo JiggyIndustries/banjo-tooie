@@ -62,7 +62,7 @@ typedef struct {
 #define WELDARBOSS_DATA(a) ((WeldarbossData *) (a)->actorData)
 
 extern f32 ml_vec2f_magnitude_sq(f32 *);
-extern void _chweldarboss_entrypoint_2(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+extern void _chweldarboss_entrypoint_2(s32, Vtx *, Vtx *, s32, ActorMarker *);
 // The additional memory of actor 1125.
 typedef struct {
     /* 0x00 */ MarkerRecord unk0;
@@ -962,8 +962,8 @@ void func_8080030C_chweldarboss(Actor *actor)
 s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
 {
     WeldarMem *data;
-    Unk80132ED0 *hit_msg;
-    Unk80132ED0 *hit_obj;
+    ActorMarker *hit_msg;
+    ActorMarker *hit_obj;
     s32 unk_0; // Matching: unused local needed for the match.
     Actor *source;
     Actor *source_b;
@@ -984,7 +984,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
             func_8080227C_chweldarboss(actor, arg);
             return 1;
         case EVENT_3F_ACTOR_HIT:
-            hit_msg = *(Unk80132ED0 **) &arg;
+            hit_msg = *(ActorMarker **) &arg;
             if (hit_msg->unk24_22 != 0) {
                 break;
             }
@@ -1006,7 +1006,7 @@ s32 func_808014CC_chweldarboss(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case EVENT_40_ACTOR_KILLED:
-            hit_obj = *(Unk80132ED0 **) &arg;
+            hit_obj = *(ActorMarker **) &arg;
             if (func_80803DD8_chweldarboss(actor) && _sueggmisc_entrypoint_0(hit_obj)) {
                 event_sendToActorByMarker(hit_obj, EVENT_2C_REMOVE, 0);
             }
@@ -2002,7 +2002,7 @@ s32 func_80803B48_chweldarboss(s32 player)
 }
 
 void chweldarboss_entrypoint_2(s32 unk_0, Vtx *unk_1, Vtx *vtx, s32 count,
-                               Unk80132ED0 *actor)
+                               ActorMarker *actor)
 {
     u8 alpha;
     Vtx *end;

@@ -9,7 +9,7 @@
 #include "core2/actorlist.h"
 #include "core2/actorplayer.h"
 
-Unk80132ED0* _suchase_entrypoint_0(void);
+ActorMarker* _suchase_entrypoint_0(void);
 int _suchase_entrypoint_1(Actor*);
 
 #endif

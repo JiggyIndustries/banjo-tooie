@@ -1,6 +1,6 @@
 #include "in/drv_fx.h"
 
-void func_80800000_indrv_fx(Unk80132ED0 *actor, s32 bone, f32 scale, s32 count, s16 *descriptor);
+void func_80800000_indrv_fx(ActorMarker *actor, s32 bone, f32 scale, s32 count, s16 *descriptor);
 
 s16 D_808005B0_indrv_fx[44] = {
     29, ASSET_9B8_SPRITE_PROP_UNKNOWN, 25, 4, 9, 27, -5, -5, 45, 19, 33, 14, 0, 10, 22, 1040, 38, -568, -418, -417, 427, 405,
@@ -134,7 +134,7 @@ s16 D_80800EAC_indrv_fx[42] = {
 };
 
 // Spawns a particle emitter at the actor (or at one of its bones) when bone is -1 or the actor is active.
-void func_80800000_indrv_fx(Unk80132ED0 *actor, s32 bone, f32 scale, s32 count,
+void func_80800000_indrv_fx(ActorMarker *actor, s32 bone, f32 scale, s32 count,
                             s16 *descriptor)
 {
     f32 pos[3];
@@ -153,7 +153,7 @@ void func_80800000_indrv_fx(Unk80132ED0 *actor, s32 bone, f32 scale, s32 count,
     }
 }
 
-void indrv_fx_entrypoint_0(Unk80132ED0* marker, s32 arg1, s32 arg2)
+void indrv_fx_entrypoint_0(ActorMarker* marker, s32 arg1, s32 arg2)
 {
     switch (arg1) {
         case 0:

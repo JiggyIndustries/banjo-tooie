@@ -51,7 +51,7 @@ void subaddieDll_entrypoint_4(Actor* actor, u32 clear)
     }
 }
 
-s32 subaddieDll_entrypoint_5(Actor* actor, Unk80132ED0* marker)
+s32 subaddieDll_entrypoint_5(Actor* actor, ActorMarker* marker)
 {
     s32 index;
 
@@ -91,7 +91,7 @@ void subaddieDll_entrypoint_7(Actor* actor, s32 offset)
     func_80800260_subaddieDll(actor, offset);
 }
 
-Actor* subaddieDll_entrypoint_8(Unk80132ED0* marker)
+Actor* subaddieDll_entrypoint_8(ActorMarker* marker)
 {
     Actor* actor;
 
@@ -100,7 +100,7 @@ Actor* subaddieDll_entrypoint_8(Unk80132ED0* marker)
     return actor;
 }
 
-void subaddieDll_entrypoint_9(Unk80132ED0* marker, s32 flag)
+void subaddieDll_entrypoint_9(ActorMarker* marker, s32 flag)
 {
     flag_setValueTrue(flag);
     subaddieDll_entrypoint_8(marker);

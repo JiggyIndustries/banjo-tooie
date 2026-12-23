@@ -6,7 +6,7 @@ typedef struct {
 
 #define FOOT_DATA(a) ((DinoFootData*)(a)->actorData)
 
-void func_8080035C_chdinofoot(Actor* arg0, Unk80132ED0* arg1);
+void func_8080035C_chdinofoot(Actor* arg0, ActorMarker* arg1);
 s32 func_80800480_chdinofoot(Actor* arg0);
 s32 func_8080055C_chdinofoot(Actor* arg0);
 s32 func_808006BC_chdinofoot(Actor* arg0);
@@ -108,7 +108,7 @@ s32 func_808002A8_chdinofoot(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_3F_ACTOR_HIT:
-            func_8080035C_chdinofoot(arg0, *(Unk80132ED0**)&arg2);
+            func_8080035C_chdinofoot(arg0, *(ActorMarker**)&arg2);
             break;
         case EVENT_0B_CAMERA_PATH_ENDED:
             arg0->unk64_20 = 0;
@@ -130,7 +130,7 @@ void func_80800310_chdinofoot(Actor* arg0, GraphicsBuffers *arg1)
     _subaddiefade_entrypoint_1(arg0, alpha);
 }
 
-void func_8080035C_chdinofoot(Actor* arg0, Unk80132ED0* arg1)
+void func_8080035C_chdinofoot(Actor* arg0, ActorMarker* arg1)
 {
     if (arg1->unk24_22 == 0) {
         if ((arg0->unk70_10 == 4) && (func_80101F24(arg0) < 0.4f)) {

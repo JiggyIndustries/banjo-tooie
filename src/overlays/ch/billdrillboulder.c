@@ -148,7 +148,7 @@ s32 func_808003F0_chbilldrillboulder(Actor *actor, s32 msg, s32 msg_data)
         case EVENT_3F_ACTOR_HIT: // Bill Drill hit
             hit_data = *(s32 *) &msg_data;
             if (actor->unk70_10 != 2) {
-                if (_subaddieDll_entrypoint_5(actor, (Unk80132ED0 *) hit_data)) {
+                if (_subaddieDll_entrypoint_5(actor, (ActorMarker *) hit_data)) {
                     actor->unk64_20 = 1;
                     func_80103110(actor, 1);
                     func_80101FDC(actor, 2);

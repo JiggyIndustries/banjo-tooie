@@ -18,6 +18,6 @@
 #include "su/baddieskeleton.h"
 #include "su/mumbofx.h"
 
-s32 _chlifeforcespell_entrypoint_2(Actor *, Unk80132ED0 *, s32 *);
+s32 _chlifeforcespell_entrypoint_2(Actor *, ActorMarker *, s32 *);
 
 #endif

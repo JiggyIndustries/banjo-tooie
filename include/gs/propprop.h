@@ -5,7 +5,7 @@
 
 typedef struct PropPropRecord {
     union {
-        /* 0x00 */ Unk80132ED0* marker;
+        /* 0x00 */ ActorMarker* marker;
         struct {
             /* 0x00 */ u32 unk0_20 : 12;
             /* 0x00 */ u32 unk0_19 : 1;

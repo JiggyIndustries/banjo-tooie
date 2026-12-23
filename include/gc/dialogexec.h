@@ -4,7 +4,7 @@
 #include "common.h"
 #include "gc/dialogDll.h"
 
-s32 _gcdialogexec_entrypoint_0(DialogExec *, u32, u32, f32*, Unk80132ED0*, DialogCallback, DialogCallback, DialogValueCallback, s32);
+s32 _gcdialogexec_entrypoint_0(DialogExec *, u32, u32, f32*, ActorMarker*, DialogCallback, DialogCallback, DialogValueCallback, s32);
 void _gcdialogexec_entrypoint_1(DialogExec *);
 void _gcdialogexec_entrypoint_2(DialogExec *);
 s32 _gcdialogexec_entrypoint_3(DialogExec *, s32, s32, s32, s32, DialogValueCallback);

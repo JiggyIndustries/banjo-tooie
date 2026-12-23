@@ -23,7 +23,7 @@
 #include "su/baddiedialog.h"
 #include "su/baddiemarker.h"
 
-void chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
+void chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
 
 #endif

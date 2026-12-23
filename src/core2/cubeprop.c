@@ -118,7 +118,7 @@ Prop* func_800E9A24(Cube *cube)
     return prop;
 }
 
-s32 func_800E9AC0(Cube *cube, Unk80132ED0_2* obj)
+s32 func_800E9AC0(Cube *cube, ActorMarker_2* obj)
 {
     s32 flag;
     s32 index;
@@ -126,7 +126,7 @@ s32 func_800E9AC0(Cube *cube, Unk80132ED0_2* obj)
     s32 start;
 
     flag = obj->unkA_1;
-    index = obj - (Unk80132ED0_2*)func_800E9E88(cube);
+    index = obj - (ActorMarker_2*)func_800E9E88(cube);
     pool = D_80132DB4;
     start = cube->unk4;
     func_800B3FD0(&D_80132DB4, (Unk800B42FCEntry*)cube + 1, index);
@@ -159,8 +159,8 @@ Prop* func_800E9BF4(Cube *cube, s32 index)
 
 void func_800E9C44(Cube *cube)
 {
-    Unk80132ED0_2* obj;
-    Unk80132ED0_2* end;
+    ActorMarker_2* obj;
+    ActorMarker_2* end;
 
     if (func_800E9E88(cube) != NULL) {
         obj = func_800E9E88(cube);
@@ -178,8 +178,8 @@ void func_800E9C44(Cube *cube)
 
 void func_800E9CF4(Cube *cube)
 {
-    Unk80132ED0_2* obj;
-    Unk80132ED0_2* end;
+    ActorMarker_2* obj;
+    ActorMarker_2* end;
 
     if (cube->unk6 != 0) {
         obj = func_800E9E88(cube);
@@ -243,7 +243,7 @@ void*func_800E9E88(Cube *cube)
 
 void *func_800E9EB4(Cube *cube)
 {
-    return cube->unk6 + (Unk80132ED0_2*)func_800E9E88(cube);
+    return cube->unk6 + (ActorMarker_2*)func_800E9E88(cube);
 }
 
 void func_800E9EE8(s32 arg0)

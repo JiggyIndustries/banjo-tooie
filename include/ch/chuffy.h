@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-s32 _chchuffy_entrypoint_1(Unk80132ED0*, f32*, f32*);
+s32 _chchuffy_entrypoint_1(ActorMarker*, f32*, f32*);
 
 #endif

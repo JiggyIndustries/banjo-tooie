@@ -105,7 +105,7 @@ Emitter *func_80801FC0_chinflatableboss(Actor *actor, f32 *start, f32 *end);
 s32 func_80802590_chinflatableboss(Actor *actor, f32 *out_pos, s32 patch_id);
 void func_8080267C_chinflatableboss(Actor *actor);
 void func_80802A00_chinflatableboss(Actor *actor, s32 unk_0, s32 unk_1);
-void func_80802A2C_chinflatableboss(Actor *actor, Unk80132ED0 *unk_0, s32 unk_1, s32 unk_2);
+void func_80802A2C_chinflatableboss(Actor *actor, ActorMarker *unk_0, s32 unk_1, s32 unk_2);
 void func_80802A9C_chinflatableboss(Actor *boss);
 void func_80802AD8_chinflatableboss(Actor *boss, s32 index, s32 value);
 void func_808012EC_chinflatableboss(Actor *actor, f32 *pos, s32 radius);
@@ -951,8 +951,8 @@ void func_80801EA0_chinflatableboss(Actor *actor)
 void func_80801F4C_chinflatableboss(Actor *actor)
 {
     f32 spawn_pos[3];
-    Unk80132ED0 *jiggy;
-    Unk80132ED0 *marker;
+    ActorMarker *jiggy;
+    ActorMarker *marker;
 
     marker = actor->unk0;
     ml_vec3f_copy(spawn_pos, actor->position);
@@ -1204,7 +1204,7 @@ void func_80802A00_chinflatableboss(Actor *actor, s32 unk_0, s32 unk_1)
     func_80802A2C_chinflatableboss(actor, actor->unk0, unk_0, unk_1);
 }
 
-void func_80802A2C_chinflatableboss(Actor *actor, Unk80132ED0 *unk_0, s32 unk_1, s32 unk_2)
+void func_80802A2C_chinflatableboss(Actor *actor, ActorMarker *unk_0, s32 unk_1, s32 unk_2)
 {
     InflatablebossMem *data;
     data = actor_getAdditionalMem(actor, 0);

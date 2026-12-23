@@ -111,7 +111,7 @@ void func_80800338_chcanarymarycage(Actor* arg0, s32 arg1)
     CAGE_DATA(arg0)->unk0[1] = 180.0f;
     ml_vec3f_add(CAGE_DATA(arg0)->unk0, arg0->position);
     func_800BBCB8(CAGE_DATA(arg0)->unk0, NULL, 1.0f, 0xA, D_80800628_chcanarymarycage);
-    _chexploder_entrypoint_4(arg0, &((Unk80132ED0*)arg1)->unk0->unk4, 0x44);
+    _chexploder_entrypoint_4(arg0, &((ActorMarker*)arg1)->unk0->unk4, 0x44);
     arg0->unk64_16 = TRUE;
     flag_setValueTrue(GGM_CANARY_CAVE_SPECIFIC_FLAG_1_CAGE_BROKEN);
     func_80800000_chcanarymarycage(arg0, 2);

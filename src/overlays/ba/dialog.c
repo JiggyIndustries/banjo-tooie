@@ -1,6 +1,6 @@
 #include "ba/dialog.h"
 
-void badialog_entrypoint_0(Unk80132ED0 *arg0, s32 arg1, s32 arg2)
+void badialog_entrypoint_0(ActorMarker *arg0, s32 arg1, s32 arg2)
 {
     PlayerState* sp1C;
 
@@ -9,9 +9,9 @@ void badialog_entrypoint_0(Unk80132ED0 *arg0, s32 arg1, s32 arg2)
     func_8009AD2C(sp1C, arg2);
     bs_checkInterrupt(sp1C, 0x81);
 }
-void badialog_entrypoint_1(Unk80132ED0 *arg0, s32 arg1, s32 arg2) {}
+void badialog_entrypoint_1(ActorMarker *arg0, s32 arg1, s32 arg2) {}
 
-s32 badialog_entrypoint_2(Unk80132ED0 *arg0, s32 arg1, s32 arg2) 
+s32 badialog_entrypoint_2(ActorMarker *arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }

@@ -27,6 +27,6 @@
 #include "su/baddieDll.h"
 #include "su/baddiefind.h"
 
-void _chrainbow_entrypoint_0(s32, Vtx*, Vtx*, s32, Unk80132ED0*);
+void _chrainbow_entrypoint_0(s32, Vtx*, Vtx*, s32, ActorMarker*);
 
 #endif

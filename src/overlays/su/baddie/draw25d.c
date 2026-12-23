@@ -9,7 +9,7 @@ void subaddiedraw25d_entrypoint_1(Actor* arg0, GraphicsBuffers* arg1)
 {
     f32 scale[3];
     f32 rotation[3];
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     ImageStruct* sprite;
 
     marker = arg0->unk0;
@@ -35,7 +35,7 @@ void subaddiedraw25d_entrypoint_1(Actor* arg0, GraphicsBuffers* arg1)
 void subaddiedraw25d_entrypoint_2(Actor* arg0, GraphicsBuffers* arg1)
 {
     f32 scale[3];
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     ImageStruct* sprite;
 
     marker = arg0->unk0;

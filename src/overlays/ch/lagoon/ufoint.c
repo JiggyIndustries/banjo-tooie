@@ -52,8 +52,8 @@ typedef struct {
     /* 0x00 */ s32 unk0;
 } LagoonUfointMem2;
 
-extern void _chlagoonufoint_entrypoint_6(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
-extern void _chlagoonufoint_entrypoint_5(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+extern void _chlagoonufoint_entrypoint_6(s32, Vtx *, Vtx *, s32, ActorMarker *);
+extern void _chlagoonufoint_entrypoint_5(s32, Vtx *, Vtx *, s32, ActorMarker *);
 
 void func_80800294_chlagoonufoint(Actor *actor);
 void func_80800240_chlagoonufoint(Actor *actor);
@@ -210,7 +210,7 @@ void func_80800294_chlagoonufoint(Actor *actor)
 }
 
 // A generator was fully hit; counts it and starts the timer on the first.
-void func_808004D8_chlagoonufoint(Unk80132ED0 *ref, Unk80132ED0 *handle)
+void func_808004D8_chlagoonufoint(ActorMarker *ref, ActorMarker *handle)
 {
     Actor *controller;
     f32 steps = 4.0f;
@@ -285,7 +285,7 @@ void func_80800744_chlagoonufoint(Actor *actor)
     _subaddiedialog_entrypoint_7(actor, actor->position, script);
 }
 
-Unk80132ED0 *func_8080078C_chlagoonufoint(void)
+ActorMarker *func_8080078C_chlagoonufoint(void)
 {
     Actor *controller = _subaddiefind_entrypoint_2(PROP_1C5_JRL_UFO_CONTROLLER, 0);
     return controller->unk0;
@@ -396,7 +396,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
 // Draw: picks alien variant parts and brightness from the controller.
 void func_80800CD4_chlagoonufoint(Actor *actor, GraphicsBuffers *gfx)
 {
-    Unk80132ED0 *controller;
+    ActorMarker *controller;
     s32 brightness;
     func_800DF3E0();
     switch (actor->unk6C_9) {
@@ -566,7 +566,7 @@ s32 func_8080135C_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-void chlagoonufoint_entrypoint_5(s32 unk_0, Vtx *src, Vtx *dst, s32 count, Unk80132ED0 *ref)
+void chlagoonufoint_entrypoint_5(s32 unk_0, Vtx *src, Vtx *dst, s32 count, ActorMarker *ref)
 {
     Vtx *end;
     f32 scale;
@@ -579,7 +579,7 @@ void chlagoonufoint_entrypoint_5(s32 unk_0, Vtx *src, Vtx *dst, s32 count, Unk80
 }
 
 void chlagoonufoint_entrypoint_6(s32 index, Vtx *src, Vtx *dst, s32 count,
-                                 Unk80132ED0 *ref)
+                                 ActorMarker *ref)
 {
     Vtx *end;
     Actor *generator;

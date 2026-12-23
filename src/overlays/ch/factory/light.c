@@ -37,7 +37,7 @@ typedef struct {
     /* 0x10 */ s32 color[3];
 } FactoryLightMem;
 
-void _chfactorylight_entrypoint_1(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+void _chfactorylight_entrypoint_1(s32, Vtx *, Vtx *, s32, ActorMarker *);
 void func_80800830_chfactorylight(Actor *actor);
 void func_808008E4_chfactorylight(Actor *actor);
 
@@ -148,7 +148,7 @@ void func_80800408_chfactorylight(Actor *actor)
 
 // Vertex callback: scales vertex alpha by the lamp intensity.
 void chfactorylight_entrypoint_1(s32 param_0, Vtx *src,
-                                 Vtx *verts, s32 count, Unk80132ED0 *ctx)
+                                 Vtx *verts, s32 count, ActorMarker *ctx)
 {
     Actor *actor;
     Vtx *end;

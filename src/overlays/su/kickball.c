@@ -31,7 +31,7 @@ typedef struct {
     /* 0x08 */ u8 pad8[0x2];
     /* 0x0A */ u8 unkA[4];
     /* 0x0E */ u8 padE[0x2];
-    /* 0x10 */ Unk80132ED0 *unk10[4];
+    /* 0x10 */ ActorMarker *unk10[4];
     /* 0x20 */ s32 scores[4];
     /* 0x30 */ u8 unk30[4];
     /* 0x34 */ u8 unk34[4];
@@ -52,7 +52,7 @@ typedef struct {
 } KickBallVector;
 float sukickball_entrypoint_15(s32 slot);
 
-void func_80800000_sukickball(Unk80132ED0 *actor, GraphicsBuffers *unused, f32 *position, f32 scale)
+void func_80800000_sukickball(ActorMarker *actor, GraphicsBuffers *unused, f32 *position, f32 scale)
 {
     f32 rotation[3] = {0.0f, 0.0f, 0.0f};
     modelRender_setDepthMode(3);
@@ -272,7 +272,7 @@ s32 sukickball_entrypoint_7(Actor *actor, s32 slot)
     return ((KickballMem *) actor_getAdditionalMem(actor, 0))->unkA[slot] == 1;
 }
 
-Unk80132ED0 *sukickball_entrypoint_8(Actor *actor, s32 slot)
+ActorMarker *sukickball_entrypoint_8(Actor *actor, s32 slot)
 {
     KickballMem *data = actor_getAdditionalMem(actor, 0);
 

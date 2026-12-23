@@ -41,11 +41,11 @@ void indrv_lights_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
             func_800C8D4C((arg0 & 0xFFFF0000) >> 16, sp38);
             break;
         case 6:
-            actor = actorList_getFromMarker((Unk80132ED0*)arg1);
+            actor = actorList_getFromMarker((ActorMarker*)arg1);
             if (!actor->unk7C_12 || arg2 == -1) {
                 light_setPosition((arg0 & 0xFFFF0000) >> 16, actor->position);
             } else {
-                func_800DBEFC(((Unk80132ED0*)arg1)->unk4, arg2, pos);
+                func_800DBEFC(((ActorMarker*)arg1)->unk4, arg2, pos);
                 light_setPosition((arg0 & 0xFFFF0000) >> 16, pos);
             }
             break;

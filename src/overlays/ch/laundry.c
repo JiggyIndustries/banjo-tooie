@@ -51,7 +51,7 @@ f32 func_8080000C_chlaundry(Actor* arg0)
 void func_80800058_chlaundry(Actor* arg0, f32 arg1)
 {
     f32 frame;
-    Unk80132ED0* other;
+    ActorMarker* other;
     s32 hit;
     s32 move;
     LaundryMem* mem;

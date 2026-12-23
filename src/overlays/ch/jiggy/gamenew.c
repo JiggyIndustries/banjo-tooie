@@ -43,7 +43,7 @@ typedef struct {
     /* 0x10 */ s32 unk10;
     /* 0x14 */ u32 unk14;
     /* 0x18 */ f32 unk18;
-    /* 0x1C */ Unk80132ED0 *unk1C;
+    /* 0x1C */ ActorMarker *unk1C;
 } JiggyGamenewData;
 
 #define JIGGYGAMENEW_DATA(a) ((JiggyGamenewData *) (a)->actorData)
@@ -121,15 +121,15 @@ extern void func_800C3F14(SfxId, f32);
 extern void sfxsource_playHighPriority(SfxId);
 extern void depthbuffer_clearRegion(Gfx **, s32, s32, s32, s32);
 extern void func_800EDE54(void *, void *, void *, f32);
-void func_80803668_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx);
+void func_80803668_chjiggygamenew(ActorMarker *handle, GraphicsBuffers *gfx);
 void func_808007E4_chjiggygamenew(JiggyPiece *pieces, s32 half, s32 index);
 void func_80800B88_chjiggygamenew(Actor *param_0);
-void func_8080356C_chjiggygamenew(Unk80132ED0 *param_0);
-void func_80803598_chjiggygamenew(Unk80132ED0 *param_0);
-void func_808035C4_chjiggygamenew(Unk80132ED0 *handle, f32 *out);
-void func_808035FC_chjiggygamenew(Unk80132ED0 *param_0, f32 *param_1);
-int func_8080363C_chjiggygamenew(Unk80132ED0 *param_0);
-void func_80803928_chjiggygamenew(Unk80132ED0 *param_0, GraphicsBuffers *param_1);
+void func_8080356C_chjiggygamenew(ActorMarker *param_0);
+void func_80803598_chjiggygamenew(ActorMarker *param_0);
+void func_808035C4_chjiggygamenew(ActorMarker *handle, f32 *out);
+void func_808035FC_chjiggygamenew(ActorMarker *param_0, f32 *param_1);
+int func_8080363C_chjiggygamenew(ActorMarker *param_0);
+void func_80803928_chjiggygamenew(ActorMarker *param_0, GraphicsBuffers *param_1);
 
 void chJiggyGameNew_boardUpdate(Actor *param_0);
 void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx);
@@ -214,14 +214,14 @@ ActorData* chjiggygamenew_entrypoint_0(void)
 {
     return &D_80803D44_chjiggygamenew;
 }
-int func_8080000C_chjiggygamenew(Unk80132ED0 *param_0)
+int func_8080000C_chjiggygamenew(ActorMarker *param_0)
 {
     Actor *data;
     data = actorList_getFromMarker(param_0);
     return JIGGYGAMENEW_DATA(data)->unk8;
 }
 
-s32 func_80800030_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
+s32 func_80800030_chjiggygamenew(ActorMarker *param_0, s32 index)
 {
     Actor *actor;
     JiggyGamenewMem *data;
@@ -250,7 +250,7 @@ s32 func_80800030_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
     return 0;
 }
 
-void func_80800158_chjiggygamenew(Unk80132ED0 *param_0)
+void func_80800158_chjiggygamenew(ActorMarker *param_0)
 {
     Actor *actor;
     JiggyGamenewMem *data;
@@ -265,7 +265,7 @@ void func_80800158_chjiggygamenew(Unk80132ED0 *param_0)
     JIGGYGAMENEW_DATA(actor)->unkC = -1;
 }
 
-s32 func_8080020C_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
+s32 func_8080020C_chjiggygamenew(ActorMarker *param_0, s32 index)
 {
     Actor *actor;
     JiggyGamenewMem *data;
@@ -294,7 +294,7 @@ s32 func_8080020C_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
     return -1;
 }
 
-void func_80800368_chjiggygamenew(Unk80132ED0 *param_0)
+void func_80800368_chjiggygamenew(ActorMarker *param_0)
 {
     Actor *actor;
     JiggyPiece *pieces;
@@ -320,7 +320,7 @@ void func_80800368_chjiggygamenew(Unk80132ED0 *param_0)
     func_808007E4_chjiggygamenew(pieces, ROM_HIDDEN(0x55C, 0x1FFF), index);
 }
 
-void func_80800424_chjiggygamenew(Unk80132ED0 *param_0)
+void func_80800424_chjiggygamenew(ActorMarker *param_0)
 {
     Actor *actor;
     JiggyPiece *pieces;
@@ -348,7 +348,7 @@ void func_80800424_chjiggygamenew(Unk80132ED0 *param_0)
 
 // Stops the timer and says the result, against the record for the super special challenge.
 // func_808004E0_chjiggygamenew
-void __chJiggyGameNew_onSolved(Unk80132ED0 *param_0)
+void __chJiggyGameNew_onSolved(ActorMarker *param_0)
 {
     Actor *actor;
     s32 dialog_id;
@@ -393,7 +393,7 @@ void __chJiggyGameNew_onSolved(Unk80132ED0 *param_0)
 
 // Stops the timer and asks whether to try again.
 // func_808006E0_chjiggygamenew
-void __chJiggyGameNew_onTimeUp(Unk80132ED0 *param_0, s32 param_1, s32 dialog_id)
+void __chJiggyGameNew_onTimeUp(ActorMarker *param_0, s32 param_1, s32 dialog_id)
 {
     Actor *actor;
     actor = actorList_getFromMarker(param_0);
@@ -411,7 +411,7 @@ void __chJiggyGameNew_onTimeUp(Unk80132ED0 *param_0, s32 param_1, s32 dialog_id)
     func_80800B88_chjiggygamenew(actor);
 }
 
-int func_808007BC_chjiggygamenew(Unk80132ED0 *param_0)
+int func_808007BC_chjiggygamenew(ActorMarker *param_0)
 {
     Actor *data = actorList_getFromMarker(param_0);
     return JIGGYGAMENEW_DATA(data)->unk10 == 5;
@@ -1515,25 +1515,25 @@ void func_80802F3C_chjiggygamenew(Actor *actor)
 void func_80803564_chjiggygamenew(Actor *arg0) 
 {
 }
-void func_8080356C_chjiggygamenew(Unk80132ED0 *handle)
+void func_8080356C_chjiggygamenew(ActorMarker *handle)
     {
         Actor *actor = actorList_getFromMarker(handle);
 
         func_80102424(actor, 8);
     }
 
-void func_80803598_chjiggygamenew(Unk80132ED0 *handle)
+void func_80803598_chjiggygamenew(ActorMarker *handle)
     {
         Actor *actor = actorList_getFromMarker(handle);
         func_80102424(actor, 7);
     }
 
-void func_808035C4_chjiggygamenew(Unk80132ED0 *handle, f32 *out)
+void func_808035C4_chjiggygamenew(ActorMarker *handle, f32 *out)
 {
         ml_vec3f_copy(out, ((JiggyCursorMem *) actor_getAdditionalMem(actorList_getFromMarker(handle), 0))->unkC);
     }
 
-void func_808035FC_chjiggygamenew(Unk80132ED0 *handle, f32 *out)
+void func_808035FC_chjiggygamenew(ActorMarker *handle, f32 *out)
     {
         Actor *actor;
         JiggyCursorMem *data;
@@ -1543,13 +1543,13 @@ void func_808035FC_chjiggygamenew(Unk80132ED0 *handle, f32 *out)
         out[1] = data->unk18[1];
     }
 
-int func_8080363C_chjiggygamenew(Unk80132ED0 *handle)
+int func_8080363C_chjiggygamenew(ActorMarker *handle)
     {
         Actor *actor = actorList_getFromMarker(handle);
         return actor->unk70_10 == 1;
     }
 
-void func_80803668_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx)
+void func_80803668_chjiggygamenew(ActorMarker *handle, GraphicsBuffers *gfx)
 {
         Actor *actor;
         f32 size;
@@ -1616,7 +1616,7 @@ void func_8080377C_chjiggygamenew(Actor *actor)
         }
     }
 
-void func_80803928_chjiggygamenew(Unk80132ED0 *handle, GraphicsBuffers *gfx)
+void func_80803928_chjiggygamenew(ActorMarker *handle, GraphicsBuffers *gfx)
     {
         u16 *offscreen_buf;
         Gfx *cmd;

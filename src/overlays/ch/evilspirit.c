@@ -74,7 +74,7 @@ typedef struct {
     /* 0x00 */ BaddieLink unk0;
     /* 0x08 */ s16 count;
     /* 0x0A */ s16 cur;
-    /* 0x0C */ Unk80132ED0 *targets[12];
+    /* 0x0C */ ActorMarker *targets[12];
     /* 0x3C */ s16 unk3C;
     /* 0x3E */ u8 pad3E[2];
     /* 0x40 */ SubGame unk40;
@@ -89,7 +89,7 @@ s32 func_80800F8C_chevilspirit(Actor *actor);
 void func_80801344_chevilspirit(Actor *actor);
 void __chevilspirit_updateAttachPoint(Actor *actor);
 s32 func_808015E0_chevilspirit(Actor *param_0, f32 param_1);
-s32 func_80801988_chevilspirit(Actor *actor, Unk80132ED0 *target_link, s32 skip_sound);
+s32 func_80801988_chevilspirit(Actor *actor, ActorMarker *target_link, s32 skip_sound);
 int func_80801A6C_chevilspirit(Actor *actor, s32 arg);
 void func_80801B00_chevilspirit(Actor *actor, Actor *target, s32 arg);
 void func_80801C04_chevilspirit(Actor *actor);
@@ -373,7 +373,7 @@ void func_808007B4_chevilspirit(Actor *actor, GraphicsBuffers *gfx)
     s32 player;
     EvilspiritMem *state;
     Actor *selected;
-    Unk80132ED0 *selected_link;
+    ActorMarker *selected_link;
     Actor *target;
     state = actor_getAdditionalMem(actor, 0);
     if (!func_800DB9B0()) {
@@ -509,13 +509,13 @@ s32 func_80800FF8_chevilspirit(Actor *actor)
 }
 
 // Returns the link of the nearest enemy; if fill_list is set, also builds the sorted target list.
-Unk80132ED0 *func_8080104C_chevilspirit(Actor *actor, s32 fill_list)
+ActorMarker *func_8080104C_chevilspirit(Actor *actor, s32 fill_list)
 {
     Cube **cube_ids;
     EvilspiritMem *list;
-    Unk80132ED0_2 *cube_entry;
-    Unk80132ED0_2 *cube_end;
-    Unk80132ED0 *link;
+    ActorMarker_2 *cube_entry;
+    ActorMarker_2 *cube_end;
+    ActorMarker *link;
     Actor *enemy;
     f32 player_pos[3];
     Actor *nearest;
@@ -523,7 +523,7 @@ Unk80132ED0 *func_8080104C_chevilspirit(Actor *actor, s32 fill_list)
     f32 nearest_dist_sq;
     s32 i;
     s32 j;
-    Unk80132ED0 *swap;
+    ActorMarker *swap;
     list = actor_getAdditionalMem(actor, 0);
     func_8010D254(player_pos);
     nearest = NULL;
@@ -577,7 +577,7 @@ Unk80132ED0 *func_8080104C_chevilspirit(Actor *actor, s32 fill_list)
 void func_808012CC_chevilspirit(Actor *actor)
 {
     if (!globalTimer_getTimeMasked(3) && !func_800C954C() && func_80801EC4_chevilspirit(actor)) {
-        Unk80132ED0 *target = func_8080104C_chevilspirit(actor, 0);
+        ActorMarker *target = func_8080104C_chevilspirit(actor, 0);
         if (target != NULL && func_80801988_chevilspirit(actor, target, 0) != 0) {
             func_80102424(actor, 5);
         }
@@ -662,7 +662,7 @@ s32 func_80801684_chevilspirit(Actor *actor)
 {
     EvilspiritMem *list;
     Actor *link;
-    Unk80132ED0 *link_id;
+    ActorMarker *link_id;
     s32 idx;
     s32 i;
 
@@ -740,7 +740,7 @@ int func_808018DC_chevilspirit(Actor *actor)
 }
 
 // Takes over the enemy behind target_link: stores the link and sets its joystick bit.
-s32 func_80801988_chevilspirit(Actor *actor, Unk80132ED0 *target_link, s32 skip_sound)
+s32 func_80801988_chevilspirit(Actor *actor, ActorMarker *target_link, s32 skip_sound)
 {
     Actor *target;
 

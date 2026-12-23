@@ -363,7 +363,7 @@ void func_80102424(Actor *actor, s32 index)
     }
 }
 
-Unkfunc_800E0960_1 *func_8010262C(Unk80132ED0 *desc, u32 param_1)
+Unkfunc_800E0960_1 *func_8010262C(ActorMarker *desc, u32 param_1)
 {
     Unkfunc_800E0960_1 *result;
     AnimMtxList *unk_0;

@@ -355,7 +355,7 @@ void func_80800998_chcoderoombits(Actor* this)
     }
 }
 
-void chcoderoombits_entrypoint_1(Prop *arg0, Unk80132ED0* marker)
+void chcoderoombits_entrypoint_1(Prop *arg0, ActorMarker* marker)
 {
     f32 origin[3];
     f32 pos[3];
@@ -420,7 +420,7 @@ s32 func_80800B40_chcoderoombits(Actor* this, CodeRoomBitsEntry* entry)
 void func_80800BF4_chcoderoombits(Actor* this)
 {
     CodeRoomBitsMem* mem;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     GlIdMake *model;
     s32 i;
 
@@ -509,7 +509,7 @@ void func_80800E28_chcoderoombits(Actor* this)
     }
 }
 
-void chcoderoombits_entrypoint_2(s32 index, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* marker)
+void chcoderoombits_entrypoint_2(s32 index, Vtx* src, Vtx* dst, s32 count, ActorMarker* marker)
 {
     Actor* actor;
     CodeRoomBitsMem* mem;

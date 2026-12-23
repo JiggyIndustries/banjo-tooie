@@ -11,7 +11,7 @@ void func_80800054_choctopus(Actor* arg0);
 void func_80800210_choctopus(Actor* arg0);
 void func_8080000C_choctopus(Actor* arg0);
 s32 func_80800348_choctopus(Actor* arg0, s32 msg, s32 arg2);
-s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags);
+s32 func_80800540_choctopus(ActorMarker* marker, f32* position, f32 radius, f32* normal, s32 flags);
 
 s16 D_808008C0_choctopus[6] = {19, SFX_52B_FREEZE, 2, 24, 0, 0};
 ActorAnimation D_808008CC_choctopus[5] = {{0.0f, 0, 0}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 32}, {1.0f, ASSET_172_ANIM_OCTOPUS_IDLE, 1}};
@@ -193,7 +193,7 @@ void func_80800428_choctopus(Actor* arg0, s32 arg1)
 }
 
 // Matching: radius is read as *(f32*)&radius; a plain read changes the register order.
-s32 func_80800540_choctopus(Unk80132ED0* marker, f32* position, f32 radius, f32* normal, s32 flags)
+s32 func_80800540_choctopus(ActorMarker* marker, f32* position, f32 radius, f32* normal, s32 flags)
 {
     Actor* actor;
     s32 sp78;

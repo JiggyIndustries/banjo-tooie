@@ -1,6 +1,6 @@
 #include "ch/cheatopage.h"
 
-void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1);
+void func_80800194_chcheatopage(Actor* arg0, ActorMarker* arg1);
 s32 func_808002F0_chcheatopage(Actor* arg0);
 
 void func_80800070_chcheatopage(Actor* arg0);
@@ -50,7 +50,7 @@ s32 func_80800124_chcheatopage(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_3E_ACTOR_TOUCHED:
-            func_80800194_chcheatopage(arg0, (Unk80132ED0*)arg2);
+            func_80800194_chcheatopage(arg0, (ActorMarker*)arg2);
             return TRUE;
 
         case EVENT_13_SET_ITEM_FLAG:
@@ -67,7 +67,7 @@ s32 func_80800124_chcheatopage(Actor* arg0, s32 msg, s32 arg2)
     return TRUE;
 }
 
-void func_80800194_chcheatopage(Actor* arg0, Unk80132ED0* arg1)
+void func_80800194_chcheatopage(Actor* arg0, ActorMarker* arg1)
 {
     if (func_8010A6B0(arg0, arg1->unk18_5)) {
         _fxsparkle_entrypoint_1(arg0->position, 0x14);

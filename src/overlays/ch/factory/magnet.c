@@ -43,7 +43,7 @@
 #include "su/baddiefind.h"
 #include "su/mumbofx.h"
 
-void _chfactorymagnet_entrypoint_0(s32, Unk80132ED0 *);
+void _chfactorymagnet_entrypoint_0(s32, ActorMarker *);
 extern void _sumumbofx_entrypoint_28(MumboFx *, f32 *, f32, f32);
 extern void func_800BAA9C(Emitter *, f32);
 // Actor 1013.
@@ -612,7 +612,7 @@ void func_80801368_chfactorymagnet(Actor *actor)
 }
 
 // Timer-expiry callback of the Mumbo EMP spell.
-void chfactorymagnet_entrypoint_0(s32 param_0, Unk80132ED0 *param_1)
+void chfactorymagnet_entrypoint_0(s32 param_0, ActorMarker *param_1)
 {
     flag_setValueFalse(FLAG3_A06_MUMBO_MAGIC_EMP_ELECTROMAGNET_ACTIVE);
     if (map_getCurrent() != MAP_107_GI_FLOOR_2_ELECTROMAGNET_CHAMBER) {

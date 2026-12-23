@@ -78,7 +78,7 @@ void ncpoducam_entrypoint_2(PodUCam *cam, Unk8010FB34 *pod, s32 node_id)
     func_8080145C_ncpoducam(cam, pod, 1);
 }
 
-void ncpoducam_entrypoint_3(PodUCam *cam, Unk80132ED0 *actor)
+void ncpoducam_entrypoint_3(PodUCam *cam, ActorMarker *actor)
 {
     cam->unk1C = actor;
     cam->unk20 = actor->unk12_1;
@@ -118,7 +118,7 @@ void ncpoducam_entrypoint_6(s16 handle)
     handle_free(handle);
 }
 
-int func_808001F0_ncpoducam(Unk80132ED0 *actor, u32 actor_id)
+int func_808001F0_ncpoducam(ActorMarker *actor, u32 actor_id)
 {
     s32 ret;
 

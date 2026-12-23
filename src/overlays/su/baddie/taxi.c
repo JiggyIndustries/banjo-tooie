@@ -38,7 +38,7 @@ typedef struct {
 
 #define BADDIETAXI_DATA(a) ((BaddieTaxiData *) (a)->actorData)
 
-extern s32 func_800905C4(Unk80132ED0 *, s32);
+extern s32 func_800905C4(ActorMarker *, s32);
 
 typedef union {
     f32 as_f32;
@@ -227,7 +227,7 @@ void subaddietaxi_entrypoint_6(BoneTransformList *actor, TaxiCallbackFloatWord10
     boneTransformList_setBoneScale(actor, 0x12, vec);
 }
 
-void subaddietaxi_entrypoint_7(Unk80132ED0 *ref)
+void subaddietaxi_entrypoint_7(ActorMarker *ref)
 {
     Actor *actor;
     TaxiFlight *flight;
@@ -244,7 +244,7 @@ void subaddietaxi_entrypoint_7(Unk80132ED0 *ref)
     _subaddiefade_entrypoint_1(actor, 0xFF);
 }
 
-void subaddietaxi_entrypoint_8(Unk80132ED0 *ref, f32 *target, f32 t, f32 progress,
+void subaddietaxi_entrypoint_8(ActorMarker *ref, f32 *target, f32 t, f32 progress,
                                s32 slot)
 {
     Actor *actor;

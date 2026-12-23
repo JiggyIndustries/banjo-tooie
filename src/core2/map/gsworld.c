@@ -4,13 +4,13 @@
 
 typedef struct {
     /* 0x00 */ f32 position[3];
-    /* 0x0C */ Unk80132ED0* marker;
+    /* 0x0C */ ActorMarker* marker;
     /* 0x10 */ u16* unk10;
 } Unk80132DD0Entry;
 
 typedef struct {
-    /* 0x00 */ void (*unk0)(Unk80132ED0*, Unk80132ED0*);
-    /* 0x04 */ Unk80132ED0* unk4;
+    /* 0x00 */ void (*unk0)(ActorMarker*, ActorMarker*);
+    /* 0x04 */ ActorMarker* unk4;
     /* 0x08 */ Unk80132DD0Entry entries[8];
 } Unk80132DD0;
 
@@ -219,7 +219,7 @@ void func_800EA3A0(void)
     }
 }
 
-void func_800EA400(s32 index, Unk80132ED0* marker, f32 position[3], u16* arg3)
+void func_800EA400(s32 index, ActorMarker* marker, f32 position[3], u16* arg3)
 {
     ml_vec3f_copy(D_80132DD0.entries[index].position, position);
     D_80132DD0.entries[index].marker = marker;
@@ -265,7 +265,7 @@ void func_800EA51C(void)
     }
 }
 
-void func_800EA600(void (*arg0)(Unk80132ED0*, Unk80132ED0*), Unk80132ED0* arg1)
+void func_800EA600(void (*arg0)(ActorMarker*, ActorMarker*), ActorMarker* arg1)
 {
     D_80132DD0.unk0 = arg0;
     D_80132DD0.unk4 = arg1;
@@ -289,7 +289,7 @@ CollisionTri *func_800EA628(Cube *cube, f32* arg1, f32* arg2, f32* arg3, s32 arg
     f32 position[3];
     f32 rotation[3];
     CollisionTri *hit;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Unk800CD6B4* table;
     Actor* actor;
     s32 pad;
@@ -406,7 +406,7 @@ CollisionTri *func_800EAA2C(Cube *cube, f32* arg1, f32* arg2, f32 arg3, f32 *arg
     CollisionTri *hit;
     f32 position[3];
     f32 rotation[3];
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Unk800CD6B4* table;
     Actor* actor;
     s32 pad[2];
@@ -508,7 +508,7 @@ CollisionTri *func_800EADFC(Cube *cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4
     CollisionTri *hit;
     f32 position[3];
     f32 rotation[3];
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Unk800CD6B4* table;
     Actor* actor;
 
@@ -589,7 +589,7 @@ CollisionTri *func_800EADFC(Cube *cube, f32* arg1, f32 arg2, f32* arg3, s32 arg4
     return result;
 }
 
-int func_800EB15C(Unk80132ED0* arg0)
+int func_800EB15C(ActorMarker* arg0)
 {
 	if (arg0->unk18_0)
 	{
@@ -614,7 +614,7 @@ int func_800EB15C(Unk80132ED0* arg0)
 }
 
 // func_800EB210
-void marker_callCollisionFunc(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
+void marker_callCollisionFunc(ActorMarker* arg0, ActorMarker* arg1, s32 arg2)
 {
 	CallbackTable* temp_v0;
 
@@ -647,7 +647,7 @@ void marker_callCollisionFunc(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
 	}
 }
 
-void func_800EB2DC(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2)
+void func_800EB2DC(ActorMarker* arg0, ActorMarker* arg1, s32 arg2)
 {
 	CallbackTable* table;
 

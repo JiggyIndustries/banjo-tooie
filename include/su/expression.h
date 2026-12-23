@@ -23,7 +23,7 @@ void _suexpression_entrypoint_4(ExpressionState *, s16);
 ExpressionState *_suexpression_entrypoint_7(Actor*, s32, s16);
 void _suexpression_entrypoint_8(Actor*, s32);
 void _suexpression_entrypoint_9(ExpressionState *);
-void _suexpression_entrypoint_10(ExpressionState *, Unk80132ED0*, f32 *);
+void _suexpression_entrypoint_10(ExpressionState *, ActorMarker*, f32 *);
 void _suexpression_entrypoint_11(ExpressionState *, Actor*);
 void _suexpression_entrypoint_12(ExpressionState *, f32, f32);
 void _suexpression_entrypoint_13(ExpressionState *, f32*, f32*);

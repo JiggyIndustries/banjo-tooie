@@ -20,6 +20,6 @@
 #include "su/baddieDll.h"
 #include "su/baddiedialog.h"
 
-void _chwaspstatue_entrypoint_0(s32, Unk80132ED0*);
+void _chwaspstatue_entrypoint_0(s32, ActorMarker*);
 
 #endif

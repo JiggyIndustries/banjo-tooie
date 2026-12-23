@@ -19,7 +19,7 @@ typedef struct {
     /* 0x08 */ f32 chance;
 } GoldHordeMem;
 
-void chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, Unk80132ED0* arg2, s8 arg3[3]);
-void _chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, Unk80132ED0* arg2, s8 arg3[3]);
+void chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, ActorMarker* arg2, s8 arg3[3]);
+void _chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, ActorMarker* arg2, s8 arg3[3]);
 
 #endif

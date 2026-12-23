@@ -1,7 +1,7 @@
 #include "core2/cubecollision.h"
 
 typedef struct {
-    /* 0x00 */ Unk80132ED0* unk0[0x20];
+    /* 0x00 */ ActorMarker* unk0[0x20];
     /* 0x80 */ u8 unk80[0x20];
 } Struct_8012AF70;
 
@@ -98,7 +98,7 @@ CollisionTri *func_800CD544(f32* arg0, f32 arg1, f32* arg2, s32 arg3)
     return result;
 }
 
-s32 func_800CD6B4(Unk80132ED0* marker, f32 pos[3], f32 radius, f32 step[3], s32 count)
+s32 func_800CD6B4(ActorMarker* marker, f32 pos[3], f32 radius, f32 step[3], s32 count)
 {
     Unk800CD6B4* funcs;
     f32 cur[3];
@@ -132,16 +132,16 @@ s32 func_800CD6B4(Unk80132ED0* marker, f32 pos[3], f32 radius, f32 step[3], s32 
     return FALSE;
 }
 
-Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3)
+ActorMarker* func_800CD820(ActorMarker* arg0, f32 arg1[3], f32 arg2[3], f32 arg3)
 {
-    Unk80132ED0_2* obj;
-    Unk80132ED0_2* end;
-    Unk80132ED0* marker;
+    ActorMarker_2* obj;
+    ActorMarker_2* end;
+    ActorMarker* marker;
     f32 diff[3];
     f32 dir[3];
     f32 spE8[3];
     f32 spDC[3];
-    Unk80132ED0* best;
+    ActorMarker* best;
     f32 spCC[3];
     f32 spC0[3];
     Cube **cubes;
@@ -223,7 +223,7 @@ Unk80132ED0* func_800CD820(Unk80132ED0* arg0, f32 arg1[3], f32 arg2[3], f32 arg3
 
 // Tests count spheres against nearby actors. Records hits in D_8012AF70 and returns
 // their number (at most 32).
-s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
+s32 func_800CDBA8(ActorMarker* self, f32 centers[][3], f32* radii, s32 count)
 {
     f32 sphere_radius;
     Cube **cube_list;
@@ -234,11 +234,11 @@ s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
     s32 i;
     u32 attack_mask;
     CallbackTable *other_callbacks;
-    Unk80132ED0 *other;
+    ActorMarker *other;
     Actor *other_actor;
     // Matching: one-element array needed for the match.
-    Unk80132ED0_2 *entry[1];
-    Unk80132ED0_2 *entry_end;
+    ActorMarker_2 *entry[1];
+    ActorMarker_2 *entry_end;
     s32 hit;
     Unk800CD6B4 *hit_callbacks;
     f32 unk_0[3];
@@ -307,7 +307,7 @@ s32 func_800CDBA8(Unk80132ED0* self, f32 centers[][3], f32* radii, s32 count)
     return num_hits;
 }
 
-Unk80132ED0* func_800CDFA8(s32 arg0, s32* arg1)
+ActorMarker* func_800CDFA8(s32 arg0, s32* arg1)
 {
     *arg1 = D_8012AF70.unk80[arg0];
     return D_8012AF70.unk0[arg0];

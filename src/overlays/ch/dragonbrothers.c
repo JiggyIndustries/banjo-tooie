@@ -97,7 +97,7 @@ typedef struct {
     /* 0x10 */ f32 unk10;
 } DragonEggMem;
 extern void _fxegg_entrypoint_0(s32, f32 *, f32);
-extern s32 _subaddiecustomhits_entrypoint_2(Unk80132ED0 *, f32 *, f32, f32 *, s32);
+extern s32 _subaddiecustomhits_entrypoint_2(ActorMarker *, f32 *, f32, f32 *, s32);
 void func_808012B4_chdragonbrothers(Actor *actor, s32 state);
 void func_808049D4_chdragonbrothers(Actor *param_0);
 
@@ -534,7 +534,7 @@ void func_8080098C_chdragonbrothers(Actor *actor, s32 unk_1, s32 unk_2)
     }
 }
 
-void func_80800A80_chdragonbrothers(Actor *actor, s32 unk_1, s32 unk_2, Unk80132ED0 *unk_3)
+void func_80800A80_chdragonbrothers(Actor *actor, s32 unk_1, s32 unk_2, ActorMarker *unk_3)
 {
     DragonbrothersMem *data;
 
@@ -1066,7 +1066,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             break;
         }
         case EVENT_54_DRAGON_HIT_BY_EGG: {
-            projectile = actorList_getFromMarker((Unk80132ED0 *) msg_data);
+            projectile = actorList_getFromMarker((ActorMarker *) msg_data);
             if (dragon_data->unkC <= 0) {
                 return 1;
             }
@@ -1097,7 +1097,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             if (!actor->unk64_16) {
                 break;
             }
-            if ((*(Unk80132ED0 **) &msg_data)->unk24_22) {
+            if ((*(ActorMarker **) &msg_data)->unk24_22) {
                 break;
             }
             switch (actor->unk70_10) {
@@ -1862,7 +1862,7 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
 {
     Actor *egg;
     Vec3f spawn_offset;
-    Unk80132ED0 *player_egg;
+    ActorMarker *player_egg;
 
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
@@ -1876,7 +1876,7 @@ s32 func_80803DC4_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
             ml_vec3f_sum(egg->position, actor->position, spawn_offset.f);
             return 1;
         case EVENT_3E_ACTOR_TOUCHED:
-            player_egg = (Unk80132ED0 *) *(s32 *) &msg_data;
+            player_egg = (ActorMarker *) *(s32 *) &msg_data;
             if (_sueggmisc_entrypoint_0(player_egg)) {
                 event_sendToActorByMarker(player_egg, EVENT_2C_REMOVE, 0);
                 func_808037B0_chdragonbrothers(actor, player_egg->unk24_22);
@@ -2014,7 +2014,7 @@ s32 func_80804350_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
                               D_80805870_chdragonbrothers);
             break;
         case EVENT_3E_ACTOR_TOUCHED:
-            if ((*(Unk80132ED0 **) &msg_data)->unk24_22 == 0)
+            if ((*(ActorMarker **) &msg_data)->unk24_22 == 0)
                 func_800F7B9C(character_getActiveIndex(), 0x51);
             break;
         default:

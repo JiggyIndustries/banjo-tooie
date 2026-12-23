@@ -161,7 +161,7 @@ void chappearfx_entrypoint_2(Actor* actor, s32 flags, s32 type, f32 scale) {
     chappearfx_entrypoint_3(actor->unk0, flags, type, *(s32*)&scale);
 }
 
-void chappearfx_entrypoint_3(Unk80132ED0* marker, s32 flags, s32 type, s32 arg3) {
+void chappearfx_entrypoint_3(ActorMarker* marker, s32 flags, s32 type, s32 arg3) {
     Actor* actor;
     Actor* spawned;
     s32 height;

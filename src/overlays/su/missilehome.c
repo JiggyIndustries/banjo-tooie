@@ -43,7 +43,7 @@ void sumissilehome_entrypoint_4(Actor* arg0, MissileHome* arg1, s32 arg2)
 void sumissilehome_entrypoint_5(Actor* arg0, MissileHome* arg1, f32 arg2, f32 arg3)
 {
     s32 player = -1;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
 
     if (arg1->unk8 || arg1->unk9) {
         if (arg1->unk8) {

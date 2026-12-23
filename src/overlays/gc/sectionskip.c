@@ -117,7 +117,7 @@ void gcsectionskip_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 
-s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUse, u32 arg3, Unk80132ED0 *arg4)
+s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUse, u32 arg3, ActorMarker *arg4)
 {
     s32 sp2C;
     s32 temp_v0;

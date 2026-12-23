@@ -5,7 +5,7 @@ s32 bawandglow_entrypoint_0(void) {
     return sizeof(BaWandGlow);
 }
 
-void bawandglow_entrypoint_1(Unk80132ED0 *arg0, s32 arg1) {
+void bawandglow_entrypoint_1(ActorMarker *arg0, s32 arg1) {
     PlayerState *self = character_getPlayerStateBounded(arg1);
     if (self != NULL) {
         self->wandglow->unkC = NULL;
@@ -21,7 +21,7 @@ void bawandglow_entrypoint_2(s32 arg0) {
 }
 
 void bawandglow_entrypoint_3(PlayerState *self, f32 arg1) {
-    Unk80132ED0 *obj = self->wandglow->unkC;
+    ActorMarker *obj = self->wandglow->unkC;
 
     if (obj != NULL) {
         func_8008F880(obj, self->wandglow->unk0);

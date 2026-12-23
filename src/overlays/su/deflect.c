@@ -179,10 +179,10 @@ int func_80800630_sudeflect(s32 player)
 
 int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
 {
-    Unk80132ED0_2 *item;
+    ActorMarker_2 *item;
     f32 sphere[5];
-    Unk80132ED0_2 *item_end;
-    Unk80132ED0 *marker;
+    ActorMarker_2 *item_end;
+    ActorMarker *marker;
     Actor *actor;
     s32 count;
     Cube **cube;
@@ -215,11 +215,11 @@ int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
 int func_808007F4_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
 {
     Cube **cube;
-    Unk80132ED0_2 *item;
-    Unk80132ED0_2 *item_end;
+    ActorMarker_2 *item;
+    ActorMarker_2 *item_end;
     Actor *actor;
     s32 count;
-    Unk80132ED0 *marker;
+    ActorMarker *marker;
 
     cube = B_80801020_sudeflect.cubes;
     count = 0;
@@ -250,10 +250,10 @@ int func_808007F4_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
 
 int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
 {
-    Unk80132ED0_2 *item;
+    ActorMarker_2 *item;
     f32 sphere[5];
-    Unk80132ED0_2 *item_end;
-    Unk80132ED0 *marker;
+    ActorMarker_2 *item_end;
+    ActorMarker *marker;
     Actor *actor;
     s32 count;
     Cube **cube;
@@ -291,11 +291,11 @@ int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
 int func_80800A98_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
 {
     Cube **cube;
-    Unk80132ED0_2 *item;
-    Unk80132ED0_2 *item_end;
+    ActorMarker_2 *item;
+    ActorMarker_2 *item_end;
     Actor *actor;
     s32 count;
-    Unk80132ED0 *marker;
+    ActorMarker *marker;
 
     cube = B_80801020_sudeflect.cubes;
     count = 0;
@@ -324,11 +324,11 @@ int func_80800A98_sudeflect(f32 *center, f32 y_max, f32 y_min, f32 radius)
 s32 func_80800BEC_sudeflect(f32 *box_min, f32 *box_max)
 {
     Cube **cube;
-    Unk80132ED0_2 *item;
-    Unk80132ED0_2 *item_end;
+    ActorMarker_2 *item;
+    ActorMarker_2 *item_end;
     Actor *actor;
     s32 count;
-    Unk80132ED0 *marker;
+    ActorMarker *marker;
 
     cube = B_80801020_sudeflect.cubes;
     count = 0;
@@ -356,8 +356,8 @@ s32 func_80800BEC_sudeflect(f32 *box_min, f32 *box_max)
 s32 func_80800D14_sudeflect(f32 *box_min, f32 *box_max)
 {
     Cube **cube;
-    Unk80132ED0_2 *item;
-    Unk80132ED0_2 *item_end;
+    ActorMarker_2 *item;
+    ActorMarker_2 *item_end;
     s32 count;
     Actor *actor;
 

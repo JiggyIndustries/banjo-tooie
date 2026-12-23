@@ -22,8 +22,8 @@ typedef struct {
 // Per-actor expression block. Offsets are relative to the block start.
 extern f32 func_800F0E7C(f32, f32);
 ExpressionModel *func_80800CF4_suexpression(s32 model_id);
-void suexpression_entrypoint_15(ExpressionState *block, Unk80132ED0 *handle, f32 *target);
-void suexpression_entrypoint_16(ExpressionState *block, Unk80132ED0 *handle);
+void suexpression_entrypoint_15(ExpressionState *block, ActorMarker *handle, f32 *target);
+void suexpression_entrypoint_16(ExpressionState *block, ActorMarker *handle);
 
 ExpressionModel D_80800D60_suexpression[200] = {
     {0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x78, 0x0, 0x0}, {0x5A, 0x9, 0x8}, {0x41, 0x0, 0x2},
@@ -85,7 +85,7 @@ int suexpression_entrypoint_1(u8 model_id)
 
 // Writes the head position of the actor: bone position if the model table names one, else the
 // actor position plus the scaled y offset.
-void suexpression_entrypoint_2(u8 model_id, Unk80132ED0 *handle, f32 *out_pos)
+void suexpression_entrypoint_2(u8 model_id, ActorMarker *handle, f32 *out_pos)
 {
     Actor *actor;
     ExpressionModel *offsets;
@@ -205,7 +205,7 @@ void suexpression_entrypoint_9(ExpressionState *block)
 
 // Per-frame update: looks at the player if within range, otherwise decays the look-at.
 // target_pos overrides the player position when given.
-void suexpression_entrypoint_10(ExpressionState *block, Unk80132ED0 *handle, f32 *target_pos)
+void suexpression_entrypoint_10(ExpressionState *block, ActorMarker *handle, f32 *target_pos)
 {
     f32 player_pos[3];
     Actor *actor;
@@ -263,7 +263,7 @@ void suexpression_entrypoint_14(ExpressionState *block, f32 split_a, f32 split_b
 
 // Eases the look-at offsets at +4/+8 toward the direction to the target (head position from
 // the model table), clamped by the limits at +6/+A; decays them when the target is outside.
-void suexpression_entrypoint_15(ExpressionState *block, Unk80132ED0 *handle, f32 *target)
+void suexpression_entrypoint_15(ExpressionState *block, ActorMarker *handle, f32 *target)
 {
     f32 angle_a;
     f32 angle_b;
@@ -318,7 +318,7 @@ void suexpression_entrypoint_15(ExpressionState *block, Unk80132ED0 *handle, f32
 }
 
 // Decays the look-at offsets.
-void suexpression_entrypoint_16(ExpressionState *block, Unk80132ED0 *handle)
+void suexpression_entrypoint_16(ExpressionState *block, ActorMarker *handle)
 {
     block->unk4 = (s16) (s32) ((f32) block->unk4 * 0.97f);
     block->unk8 = (s16) (s32) ((f32) block->unk8 * 0.97f);

@@ -1,6 +1,6 @@
 #include "nc/pod/fixpos.h"
 
-s32 func_80800000_ncpodfixpos(Unk80132ED0* arg0, s32 arg1)
+s32 func_80800000_ncpodfixpos(ActorMarker* arg0, s32 arg1)
 {
     s32 ret;
 
@@ -63,7 +63,7 @@ void ncpodfixpos_entrypoint_3(NcPodFixpos* self, Unk8010FB34 *arg1, s32 arg2)
     func_80800118_ncpodfixpos(self, arg1, 1);
 }
 
-void ncpodfixpos_entrypoint_4(NcPodFixpos* self, Unk80132ED0* arg1)
+void ncpodfixpos_entrypoint_4(NcPodFixpos* self, ActorMarker* arg1)
 {
     self->unk18 = arg1;
     self->unk1C = arg1->unk12_1;

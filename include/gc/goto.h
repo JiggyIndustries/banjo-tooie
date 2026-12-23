@@ -33,7 +33,7 @@ void _gcgoto_entrypoint_2(MapId, s32, s32);
 void _gcgoto_entrypoint_3(Prop *, MapId, s32);
 void gcgoto_entrypoint_4(s32, s32, f32, f32, s32);
 void _gcgoto_entrypoint_5(s32, s32, f32);
-void _gcgoto_entrypoint_8(Prop *, Unk80132ED0 *);
+void _gcgoto_entrypoint_8(Prop *, ActorMarker *);
 void _gcgoto_entrypoint_12(void);
 void _gcgoto_entrypoint_13(void);
 void _gcgoto_entrypoint_14(s32);

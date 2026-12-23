@@ -97,8 +97,8 @@ typedef struct {
     s16 pitch_step;
 } ExpE;
 
-void _chexploder_entrypoint_1(Unk80132ED0 *, f32, f32, f32, s32);
-void _chexploder_entrypoint_2(Unk80132ED0 *, ExploderSpawn);
+void _chexploder_entrypoint_1(ActorMarker *, f32, f32, f32, s32);
+void _chexploder_entrypoint_2(ActorMarker *, ExploderSpawn);
 extern CollisionTri *func_800BF340(f32 *, f32 *, f32 *, s32, f32);
 void func_80800154_chexploder(Actor *actor, ModelBin *model_id);
 void chexploder_entrypoint_9(Actor *actor, s32 idx, s32 value);
@@ -531,7 +531,7 @@ void func_80801188_chexploder(Actor *actor, ModelBin *model_id, Actor *source)
     }
 }
 
-void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 options)
+void chexploder_entrypoint_1(ActorMarker *marker, f32 x, f32 y, f32 z, s32 options)
 {
     s32 unk_0;
     Actor *source;
@@ -575,7 +575,7 @@ void chexploder_entrypoint_1(Unk80132ED0 *marker, f32 x, f32 y, f32 z, s32 optio
     func_808010E0_chexploder(actor, source, options);
 }
 
-void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
+void chexploder_entrypoint_2(ActorMarker *marker, ExploderSpawn args)
 {
     f32 pos[3];
     Actor *actor;
@@ -600,7 +600,7 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     }
     head = actor_getAdditionalMem(actor, 0);
     if (source) {
-        source = actorList_getFromMarker((Unk80132ED0 *) source);
+        source = actorList_getFromMarker((ActorMarker *) source);
     } else {
         source = NULL;
     }
@@ -665,7 +665,7 @@ void chexploder_entrypoint_5(Actor *source, s32 id, f32 *pos, f32 yaw, f32 scale
 {
     s16 id_x[2];
     s16 y_z[2];
-    Unk80132ED0 *marker[1];
+    ActorMarker *marker[1];
 
     marker[0] = (source != NULL) ? source->unk0 : NULL;
     id_x[0] = id;

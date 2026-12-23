@@ -182,7 +182,7 @@ void func_80800690_chtransparentfish(Actor* arg0, GraphicsBuffers* arg1)
 s32 func_8080078C_chtransparentfish(Actor* arg0, s32 msg, s32 arg2)
 {
     Actor* item;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
 
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:

@@ -538,12 +538,12 @@ s32 func_80801208_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
     return func_800F4BB8(character_getActiveIndex(), -1U, arg2);
 }
 
-u32 subaddiedialog_entrypoint_11(Unk80132ED0* arg0, s32 DialogId, u32 arg2, f32* CameraTarget, s16 arg4)
+u32 subaddiedialog_entrypoint_11(ActorMarker* arg0, s32 DialogId, u32 arg2, f32* CameraTarget, s16 arg4)
 {
     return gcdialog_showDialogConditional(DialogId, arg2, CameraTarget, arg0, 0, 0, 0, arg4);
 }
 
-void subaddiedialog_entrypoint_12(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
+void subaddiedialog_entrypoint_12(ActorMarker *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;
@@ -551,7 +551,7 @@ void subaddiedialog_entrypoint_12(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     event_sendToActorByMarker(arg1, EVENT_2E_ACTOR_DIALOG_ENDED, ((s32*)combined)[0]);
 }
 
-void subaddiedialog_entrypoint_13(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
+void subaddiedialog_entrypoint_13(ActorMarker *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;
@@ -559,7 +559,7 @@ void subaddiedialog_entrypoint_13(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     event_sendToActorByMarker(arg1, EVENT_2F_ACTOR_DIALOG_EVENT, ((s32*)combined)[0]);
 }
 
-s32 subaddiedialog_entrypoint_14(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
+s32 subaddiedialog_entrypoint_14(ActorMarker *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;
@@ -567,7 +567,7 @@ s32 subaddiedialog_entrypoint_14(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
     return event_sendToActorByMarker(arg1, EVENT_30_ACTOR_DIALOG_GET_VALUE, ((s32*)combined)[0]);
 }
 
-s32 subaddiedialog_entrypoint_15(Unk80132ED0 *arg1, s32 arg2, s32 arg3)
+s32 subaddiedialog_entrypoint_15(ActorMarker *arg1, s32 arg2, s32 arg3)
 {
     s16 combined[2];
     combined[0] = arg2;

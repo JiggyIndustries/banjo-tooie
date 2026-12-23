@@ -40,7 +40,7 @@ typedef struct ba_sub_s {
     /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
     /* 0x28 */ s32 unk28;
-    /* 0x2C */ Unk80132ED0 *unk2C[10];
+    /* 0x2C */ ActorMarker *unk2C[10];
     /* 0x54 */ f32 unk54;
     /* 0x58 */ f32 unk58;
     /* 0x5C */ u8 unk5C;
@@ -65,7 +65,7 @@ f32 _basub_entrypoint_2(PlayerState*);
 void _basub_entrypoint_3(PlayerState*, f32, f32);
 void _basub_entrypoint_4(s32);
 void _basub_entrypoint_5(PlayerState*);
-void _basub_entrypoint_6(Unk80132ED0*, s32, s32);
+void _basub_entrypoint_6(ActorMarker*, s32, s32);
 void _basub_entrypoint_7(s32, s32);
 void _basub_entrypoint_8(PlayerState*, f32);
 void _basub_entrypoint_9(PlayerState*);

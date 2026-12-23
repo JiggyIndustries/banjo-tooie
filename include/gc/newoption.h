@@ -62,9 +62,9 @@ typedef struct NewOptionMenu {
     /* 0x23C */ u8 *strings;
     /* 0x240 */ s16 strings_id;
     /* 0x242 */ u8 pad242[2];
-    /* 0x244 */ void (*callback)(Unk80132ED0 *, struct NewOptionMenu *, s32, s32);
-    /* 0x248 */ void (*callback2)(Unk80132ED0 *, struct NewOptionMenu *, s32, s32);
-    /* 0x24C */ Unk80132ED0 *marker;
+    /* 0x244 */ void (*callback)(ActorMarker *, struct NewOptionMenu *, s32, s32);
+    /* 0x248 */ void (*callback2)(ActorMarker *, struct NewOptionMenu *, s32, s32);
+    /* 0x24C */ ActorMarker *marker;
     /* 0x250 */ s8 controller;
     /* 0x251 */ u8 pad251[3];
     /* 0x254 */ s16 x;
@@ -91,8 +91,8 @@ int gcnewoption_entrypoint_2(void);
 int _gcnewoption_entrypoint_2(void);
 int _gcnewoption_entrypoint_3(NewOptionMenu *);
 
-void _gcnewoption_entrypoint_4(Actor*, s16, void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32);
-void _gcnewoption_entrypoint_5(NewOptionMenu*, void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32, Unk80132ED0 *);
+void _gcnewoption_entrypoint_4(Actor*, s16, void (*)(ActorMarker *, NewOptionMenu *, s32, s32), void (*)(ActorMarker *, NewOptionMenu *, s32, s32), s32);
+void _gcnewoption_entrypoint_5(NewOptionMenu*, void (*)(ActorMarker *, NewOptionMenu *, s32, s32), void (*)(ActorMarker *, NewOptionMenu *, s32, s32), s32, ActorMarker *);
 void _gcnewoption_entrypoint_6(Actor *, s16);
 void gcnewoption_entrypoint_7(NewOptionMenu* a0);
 void _gcnewoption_entrypoint_7(NewOptionMenu* a0);
@@ -113,7 +113,7 @@ void _gcnewoption_entrypoint_12(NewOptionMenu* a0, u32 optionIndex, s16 textInde
 void _gcnewoption_entrypoint_13(NewOptionMenu*, s32, s16 *);
 void _gcnewoption_entrypoint_14(NewOptionMenu*, s16, s16, s16, f32);
 
-void _gcnewoption_entrypoint_15(Unk80132ED0 *, NewOptionMenu*, s32, s32);
+void _gcnewoption_entrypoint_15(ActorMarker *, NewOptionMenu*, s32, s32);
 s32 _gcnewoption_entrypoint_17(NewOptionMenu *, unsigned int);
 s32 _gcnewoption_entrypoint_18(NewOptionMenu*, s32);
 
@@ -130,7 +130,7 @@ void _gcnewoption_entrypoint_31(NewOptionMenu*, s32, s16);
 void _gcnewoption_entrypoint_32(NewOptionMenu*, s16);
 void _gcnewoption_entrypoint_33(NewOptionMenu*);
 void _gcnewoption_entrypoint_34(NewOptionMenu*, u32); 
-void _gcnewoption_entrypoint_35(Unk80132ED0 *, NewOptionMenu *, s32, s32);
+void _gcnewoption_entrypoint_35(ActorMarker *, NewOptionMenu *, s32, s32);
 void _gcnewoption_entrypoint_36(NewOptionMenu*);
 
 //Hide Options

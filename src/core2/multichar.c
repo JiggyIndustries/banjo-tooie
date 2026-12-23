@@ -13,9 +13,9 @@ s32 func_800F6204(s32 arg0);
 void func_800F8358(s32 arg0, s32 arg1);
 
 // func_800F88A0
-unkStruct800F88A0* transform_getMultiChar(s32 arg0) {
-    unkStruct800F88A0* sp1C;
-    unkStruct800F88A0* temp_v0;
+MultiCharData* transform_getMultiChar(s32 arg0) {
+    MultiCharData* sp1C;
+    MultiCharData* temp_v0;
 
     sp1C = vector_begin(D_801354F0);
     temp_v0 = vector_end(D_801354F0);
@@ -33,7 +33,7 @@ unkStruct800F88A0* transform_getMultiChar(s32 arg0) {
 }
 
 // func_800F8914
-s32 bs_multiCharSetData(unkStruct800F88A0* arg0, s32 arg1)
+s32 bs_multiCharSetData(MultiCharData* arg0, s32 arg1)
 {
     s32 temp;
     character_getCoords(arg1, arg0->unk24);
@@ -90,9 +90,9 @@ u8 func_800F8A80(s32 arg0) {
 }
 
 u8 func_800F8AA4(void) {
-    unkStruct800F88A0* sp1C;
-    unkStruct800F88A0* var_v1;
-    unkStruct800F88A0* temp_v0;
+    MultiCharData* sp1C;
+    MultiCharData* var_v1;
+    MultiCharData* temp_v0;
 
     sp1C = vector_begin(D_801354F0);
     temp_v0 = vector_end(D_801354F0);
@@ -106,7 +106,7 @@ u8 func_800F8AA4(void) {
 
 // func_800F8B0C
 void transform_multiCharGetPosition(s32 arg0, f32* arg1) {
-    unkStruct800F88A0* v0;
+    MultiCharData* v0;
 
     v0 = transform_getMultiChar(arg0);
     ml_vec3f_copy(arg1, v0->unk24);
@@ -114,7 +114,7 @@ void transform_multiCharGetPosition(s32 arg0, f32* arg1) {
 
 // func_800F8B38
 void transform_multiCharGetRotation(s32 arg0, f32* arg1) {
-    unkStruct800F88A0* v0;
+    MultiCharData* v0;
 
     v0 = transform_getMultiChar(arg0);
     ml_vec3f_copy(arg1, v0->unk30);
@@ -137,9 +137,9 @@ SPLITUP_STATUS bs_getSplitStatus(void) {
 }
 
 void func_800F8B94(void) {
-    unkStruct800F88A0* begin;
-    unkStruct800F88A0* end;
-    unkStruct800F88A0* entry;
+    MultiCharData* begin;
+    MultiCharData* end;
+    MultiCharData* entry;
     s32 player;
 
     begin = vector_begin(D_801354F0);
@@ -179,7 +179,7 @@ void func_800F8D50(s32 arg0, s32 arg1) {
     func_800F8D80(arg0, transform_getMultiChar(arg1));
 }
 
-void func_800F8D80(s32 arg0, unkStruct800F88A0* arg1) {
+void func_800F8D80(s32 arg0, MultiCharData* arg1) {
     _plcamera_entrypoint_12(arg0, arg1->unk4, arg1->unk10);
 }
 
@@ -216,7 +216,7 @@ void bs_multiCharSetup(void) {
 
 // func_800F8E78
 void bs_multiCharErase(s32 arg0) {
-    unkStruct800F88A0 *temp_v0;
+    MultiCharData *temp_v0;
 
     temp_v0 = transform_getMultiChar(arg0);
     if (temp_v0 != NULL) {
@@ -231,7 +231,7 @@ void func_800F8EBC(s32 a0)
 
 // func_800F8EE4
 void bs_multiCharCreate(s32 arg0) {
-    unkStruct800F88A0 *temp_v0;
+    MultiCharData *temp_v0;
 
     temp_v0 = transform_getMultiChar(character_getTransform(arg0));
     if (temp_v0 != NULL) {
@@ -242,9 +242,9 @@ void bs_multiCharCreate(s32 arg0) {
 }
 
 void func_800F8F3C(void) {
-    unkStruct800F88A0* temp_v0;
-    unkStruct800F88A0* temp_s2;
-    unkStruct800F88A0* s0;
+    MultiCharData* temp_v0;
+    MultiCharData* temp_s2;
+    MultiCharData* s0;
 
     if (D_801354F8.splitStatus == 2 && D_801354F0 != 0) {
         temp_s2 = vector_begin(D_801354F0);
@@ -264,7 +264,7 @@ void func_800F8F3C(void) {
 }
 
 void func_800F9070(s32 arg0, s32 arg1) {
-    unkStruct800F88A0* result = transform_getMultiChar(arg0);
+    MultiCharData* result = transform_getMultiChar(arg0);
     result->unk1 = arg1;
 }
 

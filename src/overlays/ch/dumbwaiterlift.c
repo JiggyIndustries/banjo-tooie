@@ -250,7 +250,7 @@ void func_80800804_chdumbwaiterlift(Actor* arg0)
 {
     NewOptionMenu* option;
 
-    _gcnewoption_entrypoint_4(arg0, 0, (void (*)(Unk80132ED0 *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, ASSET_184E_DIALOG_GI_ELEVATOR_FLOOR_MENU);
+    _gcnewoption_entrypoint_4(arg0, 0, (void (*)(ActorMarker *, NewOptionMenu *, s32, s32)) &_gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35, ASSET_184E_DIALOG_GI_ELEVATOR_FLOOR_MENU);
     option = actor_getAdditionalMem(arg0, 0);
     _gcnewoption_entrypoint_8(option, 4);
     _gcnewoption_entrypoint_9(option, 4);

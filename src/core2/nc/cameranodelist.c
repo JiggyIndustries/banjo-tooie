@@ -4,11 +4,11 @@ f32 D_80119510[4] = {1.6f, 1.0f, 1.3f, 1.3f};
 s32 D_80119520[8] = {44, 24, 52, 24, 44, 52, 4, 48};
 D_80119540_Data* D_80119540 = NULL;
 
-void func_800A5550(Prop *arg0, Unk80132ED0* arg1) {
+void func_800A5550(Prop *arg0, ActorMarker* arg1) {
     _ncbaspline_entrypoint_5(func_80110014(func_800A93E4(arg1->unk18_5)), arg0, arg1);
 }
 
-void func_800A5598(Prop *arg0, Unk80132ED0* arg1) {
+void func_800A5598(Prop *arg0, ActorMarker* arg1) {
     _ncbaspline_entrypoint_6(func_80110014(func_800A93E4(arg1->unk18_5)), arg0, arg1);
 }
 

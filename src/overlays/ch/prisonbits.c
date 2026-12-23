@@ -457,7 +457,7 @@ int func_80800DFC_chprisonbits(Actor* arg0)
     return !flag_getValue(FLAG_05B_DIALOG_MT_DILBERTA) && func_80090128() != 0 && func_8010C500(arg0) != 0;
 }
 
-void chprisonbits_entrypoint_5(Prop *arg0, Unk80132ED0 *arg1)
+void chprisonbits_entrypoint_5(Prop *arg0, ActorMarker *arg1)
 {
     Actor* actor;
 

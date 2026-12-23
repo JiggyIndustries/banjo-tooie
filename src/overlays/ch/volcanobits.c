@@ -396,7 +396,7 @@ void func_80800D6C_chvolcanobits(Actor* this)
     }
 }
 
-void chvolcanobits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* marker)
+void chvolcanobits_entrypoint_4(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* marker)
 {
     Actor* actor;
     Vtx* end;

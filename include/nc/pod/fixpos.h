@@ -17,7 +17,7 @@
 typedef struct nc_pod_fixpos_s {
     /* 0x00 */ f32 position[3];
     /* 0x0C */ f32 rotation[3];
-    /* 0x18 */ Unk80132ED0* unk18;
+    /* 0x18 */ ActorMarker* unk18;
     /* 0x1C */ s32 unk1C;
     /* 0x20 */ f32 target[3];
     /* 0x2C */ s16 unk2C;
@@ -34,7 +34,7 @@ s16 _ncpodfixpos_entrypoint_0(void);
 void _ncpodfixpos_entrypoint_1(s16);
 NcPodFixpos *_ncpodfixpos_entrypoint_2(s16);
 void _ncpodfixpos_entrypoint_3(NcPodFixpos *, Unk8010FB34 *, s32);
-void _ncpodfixpos_entrypoint_4(NcPodFixpos *, Unk80132ED0 *);
+void _ncpodfixpos_entrypoint_4(NcPodFixpos *, ActorMarker *);
 void _ncpodfixpos_entrypoint_5(NcPodFixpos *, s32);
 s32 _ncpodfixpos_entrypoint_6(s16, Unk8010FB34 *);
 NcPodFixpos* ncpodfixpos_entrypoint_2(s16);

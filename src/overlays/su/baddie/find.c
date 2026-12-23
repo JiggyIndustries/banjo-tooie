@@ -289,8 +289,8 @@ Actor** subaddiefind_entrypoint_13(f32* arg0)
     Actor** list;
     s32 count;
     Cube **cube;
-    Unk80132ED0_2* prop;
-    Unk80132ED0_2* end;
+    ActorMarker_2* prop;
+    ActorMarker_2* end;
     Actor* actor;
 
     list = func_8010413C();

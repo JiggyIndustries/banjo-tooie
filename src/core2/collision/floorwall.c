@@ -226,7 +226,7 @@ void func_800D4584(ba_unknown_94_s* arg0, f32 arg1[3], f32 arg2[3], f32 arg3[3])
 
 void func_800D4D5C(f32* arg0, ba_unknown_94_s* arg1)
 {
-    func_800EA600((void (*)(Unk80132ED0*, Unk80132ED0*))arg1->unkC, (Unk80132ED0*)arg1);
+    func_800EA600((void (*)(ActorMarker*, ActorMarker*))arg1->unkC, (ActorMarker*)arg1);
     arg1->unk10(arg1);
     func_800C68AC(arg1->unk0, arg0);
     func_800C68CC(arg1->unk0, arg1->unk14);

@@ -15,6 +15,6 @@
 #include "core2/actorspawn.h"
 #include "su/freezy.h"
 
-Unk80132ED0 *_ch1pfreeze_entrypoint_1(s32);
+ActorMarker *_ch1pfreeze_entrypoint_1(s32);
 
 #endif

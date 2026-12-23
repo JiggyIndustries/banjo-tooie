@@ -26,18 +26,18 @@ void func_80800000_sueggmove(Actor* arg0, f32* position, f32* next)
     ml_vec3f_sum(next, position, delta);
 }
 
-void sueggmove_entrypoint_0(Unk80132ED0* arg0, Unk80132ED0* marker)
+void sueggmove_entrypoint_0(ActorMarker* arg0, ActorMarker* marker)
 {
     actorList_getFromMarker(marker)->unk3C = arg0;
     if (marker) {}
 }
 
-Unk80132ED0* sueggmove_entrypoint_1(Unk80132ED0* marker)
+ActorMarker* sueggmove_entrypoint_1(ActorMarker* marker)
 {
     return actorList_getFromMarker(marker)->unk3C;
 }
 
-s32 sueggmove_entrypoint_2(Unk80132ED0* marker)
+s32 sueggmove_entrypoint_2(ActorMarker* marker)
 {
     EggMem* move;
 

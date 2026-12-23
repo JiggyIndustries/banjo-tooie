@@ -151,10 +151,10 @@ void func_808003C4_chfactoryroofbits(Actor* arg0)
 s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
     Emitter *temp;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
 
     if (msg == EVENT_40_ACTOR_KILLED) {
-        marker = *(Unk80132ED0**)&arg2;
+        marker = *(ActorMarker**)&arg2;
         if (marker->unk18_16) {
             if (actorList_getFromMarker(marker)->unk6C_9 == PROP_15D_GRENADE_EGG) {
                 temp = func_800B53A4(0x20);

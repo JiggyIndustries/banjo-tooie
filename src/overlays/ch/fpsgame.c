@@ -42,7 +42,7 @@ typedef struct {
 extern s32 func_80016BBC(s32, u16);
 extern void _sumultiscore_entrypoint_11(MultiScoreBoard *, s32, s32, f32);
 typedef struct {
-    /* 0x0 */ Unk80132ED0 *egg;
+    /* 0x0 */ ActorMarker *egg;
     /* 0x4 */ u32 time;
 } FpsEgg;
 typedef struct {
@@ -89,7 +89,7 @@ void func_808013DC_chfpsgame(Actor *actor, s32 player, s32 state);
 // Sets up the round clock from the time limit.
 void func_80801814_chfpsgame(Actor *actor);
 void func_808018E0_chfpsgame(Actor *actor);
-void func_80801DF0_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id);
+void func_80801DF0_chfpsgame(Actor *actor, s32 player, ActorMarker *egg_id);
 void func_808003D0_chfpsgame(Actor *param_0, s32 param_1);
 void func_808004E0_chfpsgame(Actor *param_0);
 void func_808005B0_chfpsgame(Actor *param_0);
@@ -108,9 +108,9 @@ void func_80801C5C_chfpsgame(Actor *param_0);
 // Removes all placed eggs of every player.
 void func_80801C9C_chfpsgame(Actor *param_0);
 // Registers a placed egg for `player` (max 10), dropping the oldest if full.
-void func_80801D40_chfpsgame(Actor *param_0, s32 param_1, Unk80132ED0 *param_2);
+void func_80801D40_chfpsgame(Actor *param_0, s32 param_1, ActorMarker *param_2);
 // Unregisters egg `egg_id` of `player`.
-void func_80802020_chfpsgame(Actor *param_0, s32 param_1, Unk80132ED0 *param_2);
+void func_80802020_chfpsgame(Actor *param_0, s32 param_1, ActorMarker *param_2);
 
 void func_8080000C_chfpsgame(Actor *actor, s32 bit, s32 set);
 int func_80800074_chfpsgame(Actor *actor, s32 bit);
@@ -181,7 +181,7 @@ void func_80800138_chfpsgame(s32 value)
 // Spawns actors from the map cubes depending on the first-person state.
 void func_8080019C_chfpsgame(Actor **actor_slot)
 {
-    Unk80132ED0 *saved_id;
+    ActorMarker *saved_id;
     Actor *actor;
     Prop *cubes[28];
     s32 cube_count;
@@ -407,9 +407,9 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
     s32 other;
     s32 unk_0;
     s32 unk_1;
-    Unk80132ED0 *egg_id;
+    ActorMarker *egg_id;
     s32 pad;
-    Unk80132ED0 *egg_id_2;
+    ActorMarker *egg_id_2;
 
     ctrl = actor_getAdditionalMem(actor, 0);
     switch (event) {
@@ -457,12 +457,12 @@ s32 func_80800914_chfpsgame(Actor *actor, s32 event, s32 data)
                                        (data >> 4) & 0xF);
             return 1;
         case EVENT_73_PROXIMITY_EGG_PLACED:
-            egg_id = (Unk80132ED0 *) data;
+            egg_id = (ActorMarker *) data;
             unk_0 = _suegg_entrypoint_7(egg_id);
             func_80801D40_chfpsgame(actor, unk_0, egg_id);
             return 1;
         case EVENT_74_PROXIMITY_EGG_REMOVED:
-            egg_id_2 = (Unk80132ED0 *) data;
+            egg_id_2 = (ActorMarker *) data;
             unk_1 = _suegg_entrypoint_7(egg_id_2);
             func_80802020_chfpsgame(actor, unk_1, egg_id_2);
             return 1;
@@ -939,7 +939,7 @@ void func_80801C9C_chfpsgame(Actor *actor)
     }
 }
 
-void func_80801D40_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
+void func_80801D40_chfpsgame(Actor *actor, s32 player, ActorMarker *egg_id)
 {
     s32 pad[2];
     FpsEgg *entry;
@@ -955,7 +955,7 @@ void func_80801D40_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
     list->count++;
 }
 
-void func_80801DF0_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
+void func_80801DF0_chfpsgame(Actor *actor, s32 player, ActorMarker *egg_id)
 {
     FpsgameMem *base;
     Actor *new_egg;
@@ -1006,7 +1006,7 @@ void func_80801F34_chfpsgame(Actor *actor, s32 player)
     list->eggs[oldest].time = list->eggs[list->count].time;
 }
 
-void func_80802020_chfpsgame(Actor *actor, s32 player, Unk80132ED0 *egg_id)
+void func_80802020_chfpsgame(Actor *actor, s32 player, ActorMarker *egg_id)
 {
     FpsEggList *list;
     s32 i;

@@ -15,9 +15,9 @@
 
 struct CollisionTri;
 
-void _sueggmove_entrypoint_0(Unk80132ED0*, Unk80132ED0*);
-Unk80132ED0* _sueggmove_entrypoint_1(Unk80132ED0*);
-s32 _sueggmove_entrypoint_2(Unk80132ED0*);
+void _sueggmove_entrypoint_0(ActorMarker*, ActorMarker*);
+ActorMarker* _sueggmove_entrypoint_1(ActorMarker*);
+s32 _sueggmove_entrypoint_2(ActorMarker*);
 void _sueggmove_entrypoint_4(Actor *);
 void _sueggmove_entrypoint_5(Actor*, s32);
 void _sueggmove_entrypoint_6(Actor*, f32, f32);

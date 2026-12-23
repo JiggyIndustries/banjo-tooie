@@ -112,10 +112,10 @@ s32 func_808001B8_chloggo(Actor* this, s32 msg, s32 arg2)
             break;
 
         case EVENT_3E_ACTOR_TOUCHED:
-            if ((*(Unk80132ED0**)&arg2)->unk18_16) {
+            if ((*(ActorMarker**)&arg2)->unk18_16) {
                 return FALSE;
             }
-            if (func_800F52B8((*(Unk80132ED0**)&arg2)->unk18_5, this->unk0) == 0xB && this->unk70_10 != 3) {
+            if (func_800F52B8((*(ActorMarker**)&arg2)->unk18_5, this->unk0) == 0xB && this->unk70_10 != 3) {
                 func_80102424(this, 3);
             }
             break;

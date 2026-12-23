@@ -19,11 +19,11 @@
 extern void _gldialog_entrypoint_5(s32);
 extern u8 *_gldialog_entrypoint_4(s32);
 extern void func_800C01D8(s32, s32);
-extern s32 _subaddiedialog_entrypoint_14(Unk80132ED0 *, s32, s32);
-extern s32 _subaddiedialog_entrypoint_15(Unk80132ED0 *, s32, s32);
+extern s32 _subaddiedialog_entrypoint_14(ActorMarker *, s32, s32);
+extern s32 _subaddiedialog_entrypoint_15(ActorMarker *, s32, s32);
 extern void _gczoombox_entrypoint_24(ZoomBox *, s32);
 extern void _gczoombox_entrypoint_25(ZoomBox *, s32);
-extern void _gczoombox_entrypoint_35(ZoomBox *, Unk80132ED0 *, s16, s32);
+extern void _gczoombox_entrypoint_35(ZoomBox *, ActorMarker *, s16, s32);
 extern void func_800C0890(s32, s32);
 extern void _gczoombox_entrypoint_26(ZoomBox *, int, f32, f32, s32);
 extern void _gczoombox_entrypoint_20(ZoomBox *, f32, s32, s32, f32, s32, s32);
@@ -33,7 +33,7 @@ extern s32 _gczoombox_entrypoint_37(ZoomBox *, s16);
 f32 D_80802EA0_gcdialogexec[4] = {0.54f, 0.6f, 0.55f, 0.0f};
 
 // Returns 1 if obj's id equals id; -1 never matches.
-int func_80800000_gcdialogexec(Unk80132ED0 *obj, u32 id)
+int func_80800000_gcdialogexec(ActorMarker *obj, u32 id)
 {
     s32 ret;
     if (id == -1) {
@@ -180,9 +180,9 @@ void func_80800350_gcdialogexec(char *out, char *src, char *replacements, s32 us
 void func_80800478_gcdialogexec(DialogExec *dialog, s32 value)
 {
     DialogCallback callback;
-    Unk80132ED0 *caller;
-    Unk80132ED0 *caller_2;
-    Unk80132ED0 *caller_3;
+    ActorMarker *caller;
+    ActorMarker *caller_2;
+    ActorMarker *caller_3;
 
     callback = dialog->event_callback;
     if (callback != NULL) {
@@ -499,7 +499,7 @@ void func_808011A4_gcdialogexec(DialogExec *dialog, s32 param_1, s32 param_2, s3
 
 // Starts a dialog: loads the lines, creates the zoom boxes, sets the initial state.
 void func_80801268_gcdialogexec(DialogExec *dialog, s32 text_id, s32 flags,
-                                Unk80132ED0 *caller, DialogCallback param_4, DialogCallback event_callback,
+                                ActorMarker *caller, DialogCallback param_4, DialogCallback event_callback,
                                 DialogValueCallback value_callback, s16 param_7)
 {
     s32 i;
@@ -586,7 +586,7 @@ void func_80801268_gcdialogexec(DialogExec *dialog, s32 text_id, s32 flags,
 
 // Starts the dialog, or queues it when one is already running.
 s32 gcdialogexec_entrypoint_0(DialogExec *dialog, u32 text_id, s32 flags, f32 *pos,
-                              Unk80132ED0 *caller, DialogCallback param_5, DialogCallback event_callback,
+                              ActorMarker *caller, DialogCallback param_5, DialogCallback event_callback,
                               DialogValueCallback value_callback, s16 param_8)
 {
     s32 slot;

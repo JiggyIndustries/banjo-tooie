@@ -87,7 +87,7 @@ void glid_entrypoint_2(GlIdMake* make, s32 id, GlIdVtxFunc func, void *arg)
     }
 }
 
-void glid_entrypoint_3(GlIdMake* make, s32 id, GlIdNormalFunc func, Unk80132ED0 *arg)
+void glid_entrypoint_3(GlIdMake* make, s32 id, GlIdNormalFunc func, ActorMarker *arg)
 {
     Vtx* vtx;
     void* normals;

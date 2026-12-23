@@ -217,7 +217,7 @@ void func_808004A4_chfactorytoxicpools(Actor* this)
     }
 }
 
-void chfactorytoxicpools_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chfactorytoxicpools_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     Vtx* end;
     s16 offset;

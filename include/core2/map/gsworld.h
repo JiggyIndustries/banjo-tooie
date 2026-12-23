@@ -26,10 +26,10 @@ struct CollisionTri;
 struct Cube;
 
 typedef struct Unk800CD6B4 {
-    /* 0x00 */ struct CollisionTri *(*unk0)(Unk80132ED0*, f32*, f32*, f32*, s32);
-    /* 0x04 */ struct CollisionTri *(*unk4)(Unk80132ED0*, f32*, f32*, f32, f32 *, s32, s32);
-    /* 0x08 */ struct CollisionTri *(*unk8)(Unk80132ED0*, f32*, f32, f32*, s32);
-    /* 0x0C */ s32 (*unkC)(Unk80132ED0*, f32*, f32, f32*, s32);
+    /* 0x00 */ struct CollisionTri *(*unk0)(ActorMarker*, f32*, f32*, f32*, s32);
+    /* 0x04 */ struct CollisionTri *(*unk4)(ActorMarker*, f32*, f32*, f32, f32 *, s32, s32);
+    /* 0x08 */ struct CollisionTri *(*unk8)(ActorMarker*, f32*, f32, f32*, s32);
+    /* 0x0C */ s32 (*unkC)(ActorMarker*, f32*, f32, f32*, s32);
 } Unk800CD6B4;
 
 void func_800E9F20(s32, s32);
@@ -52,13 +52,13 @@ void func_800EA398(void);
 void func_800EA3A0(void);
 void func_800EA45C(void);
 void func_800EA51C(void);
-void func_800EA600(void (*)(Unk80132ED0*, Unk80132ED0*), Unk80132ED0*);
+void func_800EA600(void (*)(ActorMarker*, ActorMarker*), ActorMarker*);
 void func_800EA614(void);
 struct CollisionTri *func_800EA628(struct Cube *, f32*, f32*, f32*, s32);
 struct CollisionTri *func_800EAA2C(struct Cube *, f32*, f32*, f32, f32 *, s32, s32);
 struct CollisionTri *func_800EADFC(struct Cube *, f32*, f32, f32*, s32);
-int func_800EB15C(Unk80132ED0* arg0);
-void marker_callCollisionFunc(Unk80132ED0*, Unk80132ED0*, s32);
-void func_800EB2DC(Unk80132ED0*, Unk80132ED0*, s32);
+int func_800EB15C(ActorMarker* arg0);
+void marker_callCollisionFunc(ActorMarker*, ActorMarker*, s32);
+void func_800EB2DC(ActorMarker*, ActorMarker*, s32);
 s32 func_800EB350(Actor*, f32[3], f32[3]);
 #endif

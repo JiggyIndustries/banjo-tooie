@@ -55,7 +55,7 @@ typedef struct {
 #define FIREGEN3_DATA(a) ((FireGenData3 *) (a)->actorData)
 
 extern f32 func_80101D0C(Actor *);
-void func_80800978_chfiregen(Actor *actor, Unk80132ED0 *attacker);
+void func_80800978_chfiregen(Actor *actor, ActorMarker *attacker);
 void func_80800B4C_chfiregen(Actor *actor, s32 param_1);
 void func_808008F4_chfiregen(Actor *actor, s32 state);
 
@@ -145,7 +145,7 @@ s32 func_80800000_chfiregen(Actor *actor, s32 message, s32 data)
                 func_800DBE60(unk_0, 0, actor->unk79_4);
             break;
         case EVENT_40_ACTOR_KILLED:
-            func_80800978_chfiregen(actor, *(Unk80132ED0 **) &data);
+            func_80800978_chfiregen(actor, *(ActorMarker **) &data);
             break;
         default:
             return 0;
@@ -428,7 +428,7 @@ void func_808008F4_chfiregen(Actor *actor, s32 state)
 }
 
 // Hit: lights the torch if the attacker is class 0x26D; burn time is (id - 50) s, 1.5x when relit quickly.
-void func_80800978_chfiregen(Actor *actor, Unk80132ED0 *attacker)
+void func_80800978_chfiregen(Actor *actor, ActorMarker *attacker)
 {
     if (attacker->unk24_22 == MARKER_26D_FIRE_EGG) {
         if ((s32) FIREGEN_DATA(actor)->unk14 == 0) {

@@ -19,7 +19,7 @@ typedef struct {
 } AnimData;
 
 void _chanim_entrypoint_0(s32, s32);
-void _chanim_entrypoint_1(Unk80132ED0 *, s32, s32);
+void _chanim_entrypoint_1(ActorMarker *, s32, s32);
 void _chanim_entrypoint_2(s32, s32, s32);
 void _chanim_entrypoint_7(Actor *, s32);
 void _chanim_entrypoint_8(Actor *);

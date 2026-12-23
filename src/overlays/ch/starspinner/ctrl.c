@@ -117,7 +117,7 @@ void func_808002B4_chstarspinnerctrl(Actor* this)
     _glid_entrypoint_0(func_800BEA88(0), 1, (GlIdRunFunc) _chstarspinnerctrl_entrypoint_2, this->unk0);
 }
 
-void chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chstarspinnerctrl_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     f32 fade;
 

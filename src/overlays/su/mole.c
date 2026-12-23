@@ -12,7 +12,7 @@ extern s32 D_808025B4_sumole[];
 
 extern s32 _sumole_entrypoint_21;
 s32 sumole_entrypoint_17(Actor* arg0, s16 arg1, s32 arg2, s32 arg3);
-Unk80132ED0* func_80802178_sumole(Actor* arg0);
+ActorMarker* func_80802178_sumole(Actor* arg0);
 
 f32 D_80802510_sumole[4] = {2e+02f, 2e+02f, 2e+02f, 0.0f};
 f32 D_80802520_sumole[4] = {1.2e+02f, 9e+01f, 1e+02f, 8e+01f};
@@ -117,7 +117,7 @@ void func_808002E0_sumole(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     }
 }
 
-void func_8080037C_sumole(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0 *arg3)
+void func_8080037C_sumole(Actor* arg0, s32 arg1, s32 arg2, ActorMarker *arg3)
 {
 
     switch (arg0->unk7A_9)
@@ -833,7 +833,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
 
 s32 sumole_entrypoint_17(Actor* arg0, s16 message, s32 arg2, s32 arg3)
 {
-    Unk80132ED0* temp_v0;
+    ActorMarker* temp_v0;
 
     temp_v0 = func_80802178_sumole(arg0);
     switch ((s32)arg0->unk58)
@@ -1020,7 +1020,7 @@ s32 sumole_entrypoint_20(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-Unk80132ED0* func_80802178_sumole(Actor* arg0)
+ActorMarker* func_80802178_sumole(Actor* arg0)
 {
     Actor* temp_v0;
 
@@ -1032,7 +1032,7 @@ Unk80132ED0* func_80802178_sumole(Actor* arg0)
     return 0;
 }
 
-void sumole_entrypoint_21(Unk80132ED0* arg0, s32 arg1)
+void sumole_entrypoint_21(ActorMarker* arg0, s32 arg1)
 {
     Actor* sp24;
     Actor* sp20;

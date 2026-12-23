@@ -28,7 +28,7 @@ typedef struct {
 
 #define EGGPROXIMITY_DATA(a) ((EggProximityData *) (a)->actorData)
 
-extern void _cheggproximity_entrypoint_2(Unk80132ED0 *);
+extern void _cheggproximity_entrypoint_2(ActorMarker *);
 typedef struct {
     /* 0x00 */ f32 dy[8];
     /* 0x20 */ f32 dist[8];
@@ -133,7 +133,7 @@ void func_808001CC_cheggproximity(Actor *actor)
 }
 
 // Deferred explosion: spawns the blast through cheggsplode.
-void cheggproximity_entrypoint_2(Unk80132ED0 *param_0)
+void cheggproximity_entrypoint_2(ActorMarker *param_0)
 {
     Actor *egg_ref;
     Actor *egg;

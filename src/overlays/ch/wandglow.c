@@ -4,7 +4,7 @@ typedef struct {
     /* 0x00 */ u8 pad0[0x10];
     /* 0x10 */ f32 timer;
     /* 0x14 */ f32 alpha;
-    /* 0x18 */ void (*callback)(Unk80132ED0*, s32);
+    /* 0x18 */ void (*callback)(ActorMarker*, s32);
 } WandGlowData;
 
 #define WANDGLOW_DATA(a) ((WandGlowData*)(a)->actorData)
@@ -94,7 +94,7 @@ void func_80800218_chwandglow(Actor* arg0)
     }
 }
 
-Unk80132ED0* chwandglow_entrypoint_0(s32 arg0, void (*arg1)(Unk80132ED0*, s32))
+ActorMarker* chwandglow_entrypoint_0(s32 arg0, void (*arg1)(ActorMarker*, s32))
 {
     Actor* actor;
     f32 position[3];
@@ -107,12 +107,12 @@ Unk80132ED0* chwandglow_entrypoint_0(s32 arg0, void (*arg1)(Unk80132ED0*, s32))
     return actor->unk0;
 }
 
-void chwandglow_entrypoint_1(Unk80132ED0* arg0)
+void chwandglow_entrypoint_1(ActorMarker* arg0)
 {
     actorMarker_mark_delete(arg0);
 }
 
-void chwandglow_entrypoint_2(Unk80132ED0* arg0)
+void chwandglow_entrypoint_2(ActorMarker* arg0)
 {
     func_8080011C_chwandglow(actorList_getFromMarker(arg0), 4);
 }

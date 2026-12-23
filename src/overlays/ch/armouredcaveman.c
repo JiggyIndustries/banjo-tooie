@@ -136,17 +136,17 @@ void func_808000EC_charmouredcaveman(Actor* arg0)
 
 s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
 {
-    Unk80132ED0* other;
+    ActorMarker* other;
     f32 otherPos[3];
     s16 id;
     s32 pos[3];
     s32 first;
     s32 textId;
-    Unk80132ED0* sender;
+    ActorMarker* sender;
 
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            other = *(Unk80132ED0**)&arg2;
+            other = *(ActorMarker**)&arg2;
             if (other->unk24_22 == MARKER_270_CLOCKWORK_EGG && !_sueggmisc_entrypoint_0(other) && arg0->unk0->unk18_17 == 1) {
                 func_800EC398(other, otherPos);
                 if (func_800F2094(func_800F1DF4(arg0->position, otherPos), arg0->rotation[1]) > 100.0f) {
@@ -176,12 +176,12 @@ s32 func_80800370_charmouredcaveman(Actor* arg0, s32 msg, s32 arg2)
             /* fallthrough */
         case EVENT_3E_ACTOR_TOUCHED:
         case EVENT_3F_ACTOR_HIT:
-            sender = *(Unk80132ED0**)&arg2;
+            sender = *(ActorMarker**)&arg2;
             if (sender->unk24_22 == 0 && character_includedInTransformMask(sender->unk18_5, ALLOW_CLOCKWORK)) {
                 return FALSE;
             }
             func_808009D4_charmouredcaveman(arg0);
-            func_80109600(arg0, *(Unk80132ED0**)&arg2);
+            func_80109600(arg0, *(ActorMarker**)&arg2);
             break;
 
         case EVENT_30_ACTOR_DIALOG_GET_VALUE:

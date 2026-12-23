@@ -2,7 +2,7 @@
 #include "ba/playerstate.h"
 
 extern void func_800A06E8(PlayerState *);
-extern void func_800A7130(Unk80132ED0 *, s32);
+extern void func_800A7130(ActorMarker *, s32);
 extern s32 _glzone_entrypoint_6(u8 *, u8 *, s32);
 extern void _bsfirstp_entrypoint_1(PlayerState *, s32);
 typedef struct {
@@ -345,7 +345,7 @@ void func_80092898(PlayerState* arg0)
 
 void func_80092A1C(PlayerState *player)
 {
-    Unk80132ED0 *local_0;
+    ActorMarker *local_0;
 
     func_80092EC8(player, 0);
     func_8009359C(player, 0);

@@ -3,7 +3,7 @@
 f32 D_80126CE0[3][3];
 f32 D_80126D08[6];
 
-void func_8008E9E4(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit);
+void func_8008E9E4(ActorMarker* arg0, ActorMarker* arg1, s32 hit);
 
 s32 D_80117CA0[3] = {0, 0, 0};
 CallbackTable D_80117CAC = {NULL, NULL, NULL, func_8008E9E4, NULL};
@@ -20,7 +20,7 @@ s32 *func_8008E4B8(PlayerState *self) {
     return self->unkC->unkC;
 }
 
-void func_8008E530(PlayerState* self, Unk80132ED0* arg1)
+void func_8008E530(PlayerState* self, ActorMarker* arg1)
 {
 	Actor* temp_v0;
 	s32 sp18;
@@ -60,7 +60,7 @@ void func_8008E6F0(PlayerState* self)
 {
 	f32 sp4C[3];
 	f32 temp_f0;
-	Unk80132ED0 *temp_a1;
+	ActorMarker *temp_a1;
 	s32 temp_s0;
 	s32 sp3C;
 	s32 temp_v0_3;
@@ -159,7 +159,7 @@ void func_8008E6F0(PlayerState* self)
 s32 func_8008E92C(PlayerState* arg0) {
 	return arg0->unkC->unk18;
 }
-Unk80132ED0* func_8008E938(PlayerState* arg0)
+ActorMarker* func_8008E938(PlayerState* arg0)
 {
 	return arg0->unkC->unk0;
 }
@@ -194,7 +194,7 @@ s32 func_8008E9B8(PlayerState* self, s32** arg1)
 	return 3;
 }
 
-void func_8008E9E4(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 hit)
+void func_8008E9E4(ActorMarker* arg0, ActorMarker* arg1, s32 hit)
 {
 	s32 sp34;
 	s32 damage;

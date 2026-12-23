@@ -63,8 +63,8 @@ typedef struct {
     f32 ranges[4][2];
 } PotGoldHeightRanges;
 extern void _chpotogoldgame_entrypoint_1(s32, Vtx *, Vtx *, s32, s32);
-extern void _chpotogoldgame_entrypoint_3(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
-extern void _chpotogoldgame_entrypoint_0(s32, Unk80132ED0 *);
+extern void _chpotogoldgame_entrypoint_3(s32, Vtx *, Vtx *, s32, ActorMarker *);
+extern void _chpotogoldgame_entrypoint_0(s32, ActorMarker *);
 typedef struct {
     s32 value[3];
 } PotGoldVector;
@@ -653,7 +653,7 @@ s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
     }
 }
 
-void chpotogoldgame_entrypoint_0(s32 unk_0, Unk80132ED0 *unk_1)
+void chpotogoldgame_entrypoint_0(s32 unk_0, ActorMarker *unk_1)
 {
     if (game_isReplayMinigame()) {
         func_80800434_chpotogoldgame(actorList_getFromMarker(unk_1), 0xE);
@@ -874,7 +874,7 @@ int func_80801998_chpotogoldgame(Vtx *vtx)
     return angle / 72.0f;
 }
 
-void chpotogoldgame_entrypoint_2(Prop *unk_0, Unk80132ED0 *unk_1)
+void chpotogoldgame_entrypoint_2(Prop *unk_0, ActorMarker *unk_1)
 {
     s32 flag;
     Actor *actor;
@@ -931,7 +931,7 @@ s32 func_80801A7C_chpotogoldgame(Actor *actor)
 }
 
 void chpotogoldgame_entrypoint_3(s32 light_id, Vtx *unk_1, Vtx *vtx, s32 count,
-                                 Unk80132ED0 *link)
+                                 ActorMarker *link)
 {
     Actor *actor;
     Vtx *end;

@@ -45,6 +45,6 @@
 #include "su/baddiefade.h"
 #include "su/baddiefind.h"
 
-void _chvolcanobits_entrypoint_4(s32, Vtx*, Vtx*, s32, Unk80132ED0*);
+void _chvolcanobits_entrypoint_4(s32, Vtx*, Vtx*, s32, ActorMarker*);
 
 #endif

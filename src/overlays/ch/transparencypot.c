@@ -57,7 +57,7 @@ s32 func_80800104_chtransparencypot(Actor* arg0, s32 msg, s32 arg2)
     switch (msg)
     {
     case EVENT_3E_ACTOR_TOUCHED:
-        func_80800148_chtransparencypot(arg0, (*(Unk80132ED0**)&arg2)->unk18_5);
+        func_80800148_chtransparencypot(arg0, (*(ActorMarker**)&arg2)->unk18_5);
         break;
     default:
         return FALSE;

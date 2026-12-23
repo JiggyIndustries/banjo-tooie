@@ -56,7 +56,7 @@ s32 character_soloCharactersExist(void)
 }
 
 // plsu_entrypoint_3
-s32 marker_getCharacterOnTop(Unk80132ED0* arg0)
+s32 marker_getCharacterOnTop(ActorMarker* arg0)
 {
     s32 charIndex;
     for (charIndex = 0; charIndex < character_getMaxCharacters(); charIndex++)

@@ -16,6 +16,6 @@ typedef struct {
     /* 0x04 */ s16* sfx;
 } InDrvAudioEntry;
 
-void _indrv_audio_entrypoint_0(Unk80132ED0*, s32, s32);
+void _indrv_audio_entrypoint_0(ActorMarker*, s32, s32);
 
 #endif

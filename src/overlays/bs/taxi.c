@@ -40,7 +40,7 @@
 
 extern void _bapackctrl_entrypoint_4(PlayerState *, s32);
 extern void func_8009DC98(PlayerState *, s32, f32, f32);
-extern void _subaddietaxi_entrypoint_8(Unk80132ED0 *, f32 *, f32, f32, s32);
+extern void _subaddietaxi_entrypoint_8(ActorMarker *, f32 *, f32, f32, s32);
 extern void _bstaxi_entrypoint_2(PlayerState *);
 extern void _bstaxi_entrypoint_3(PlayerState *);
 extern void _bstaxi_entrypoint_4(PlayerState *);
@@ -730,7 +730,7 @@ BsScript bstaxi_entrypoint_26(s32 player)
 void func_80801600_bstaxi(PlayerState *player, u32 sub_state)
 {
     f32 pos[3];
-    Unk80132ED0 *passenger;
+    ActorMarker *passenger;
 
     switch (sub_state) {
         case 0:

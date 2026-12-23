@@ -5,10 +5,10 @@ s32 func_8080093C_chswitch(Actor*);
 
 void func_80800694_chswitch(Actor* this);
 s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg);
-void func_80800024_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1);
-void func_808000B8_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1);
-void func_808002B4_chswitch(Unk80132ED0* marker, Unk80132ED0* other);
-void func_8080012C_chswitch(Unk80132ED0* marker, Unk80132ED0* other);
+void func_80800024_chswitch(ActorMarker *marker, ActorMarker *arg1);
+void func_808000B8_chswitch(ActorMarker *marker, ActorMarker *arg1);
+void func_808002B4_chswitch(ActorMarker* marker, ActorMarker* other);
+void func_8080012C_chswitch(ActorMarker* marker, ActorMarker* other);
 
 CallbackTable D_80800DB0_chswitch = {func_80800024_chswitch, NULL, func_808000B8_chswitch, actorCollision_applyDamage, NULL};
 CallbackTable D_80800DC4_chswitch = {func_808002B4_chswitch, NULL, NULL, NULL, NULL};
@@ -29,7 +29,7 @@ CallbackTable *chswitch_entrypoint_2(void)
     return &D_80800DD8_chswitch;
 }
 
-void func_80800024_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
+void func_80800024_chswitch(ActorMarker *marker, ActorMarker *arg1)
 {
     Actor* actor;
 
@@ -42,7 +42,7 @@ void func_80800024_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
     }
 }
 
-void func_808000B8_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
+void func_808000B8_chswitch(ActorMarker *marker, ActorMarker *arg1)
 {
     Actor* actor;
 
@@ -55,7 +55,7 @@ void func_808000B8_chswitch(Unk80132ED0 *marker, Unk80132ED0 *arg1)
     }
 }
 
-void func_8080012C_chswitch(Unk80132ED0* marker, Unk80132ED0* other)
+void func_8080012C_chswitch(ActorMarker* marker, ActorMarker* other)
 {
     Actor* actor;
 
@@ -94,7 +94,7 @@ void chswitch_entrypoint_4(Actor* arg0)
     }
 }
 
-void func_808002B4_chswitch(Unk80132ED0* marker, Unk80132ED0* other)
+void func_808002B4_chswitch(ActorMarker* marker, ActorMarker* other)
 {
     Actor* actor;
 

@@ -7,7 +7,7 @@ void func_8080082C_chbadshad(Actor* arg0);
 s32 func_8080086C_chbadshad(Actor* arg0, Actor* owner, f32* dist, f32* pos);
 
 Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale);
-void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z);
+void chbadshad_entrypoint_4(ActorMarker *id, s32 scale_in, f32 x, f32 y, f32 z);
 f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos);
 void chbadshad_update(Actor* arg0);
 void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1);
@@ -17,7 +17,7 @@ void func_8080000C_chbadshad(Actor* arg0);
     _chbaddiesetup_entrypoint_5(func, (intptr_t) (marker), *(s32 *) &(scale), a, b, c)
 #else
 // Passes the marker and the scale unconverted; the deferred call keeps its arguments as words.
-void _chbaddiesetup_entrypoint_5_raw(void (*)(), Unk80132ED0 *, f32, s32, s32, s32);
+void _chbaddiesetup_entrypoint_5_raw(void (*)(), ActorMarker *, f32, s32, s32, s32);
 #endif
 
 ActorData D_80800A10_chbadshad = {MARKER_09B_BAD_SHAD, PROP_243_BAD_SHAD, ASSET_637_MODEL_SHADOW_1, 1, NULL, chbadshad_update, func_80105834, func_808000E0_chbadshad,
@@ -177,10 +177,10 @@ void chbadshad_entrypoint_3(Actor* arg0, f32* pos, s32 arg2, f32 scale, s16* sta
 }
 
 // Spawns a shadow actor for an owner at a position.
-void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z)
+void chbadshad_entrypoint_4(ActorMarker *id, s32 scale_in, f32 x, f32 y, f32 z)
 {
     f32 pos[3];
-    Unk80132ED0 *owner_id;
+    ActorMarker *owner_id;
     Actor *owner;
     f32 scale;
     Actor *shadow;
@@ -213,7 +213,7 @@ void chbadshad_entrypoint_4(Unk80132ED0 *id, s32 scale_in, f32 x, f32 y, f32 z)
 Actor *func_80800664_chbadshad(Actor *owner, f32 *pos, f32 scale)
 {
     Actor *shadow;
-    Unk80132ED0 *shadow_id;
+    ActorMarker *shadow_id;
 
     if ((owner)->unk64_17) {
         shadow_id = owner->unk40;

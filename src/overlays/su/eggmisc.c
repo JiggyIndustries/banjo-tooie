@@ -1,6 +1,6 @@
 #include "su/eggmisc.h"
 
-s32 sueggmisc_entrypoint_0(Unk80132ED0* marker)
+s32 sueggmisc_entrypoint_0(ActorMarker* marker)
 {
     if (!marker->unk18_16) {
         return FALSE;

@@ -34,7 +34,7 @@ typedef struct {
 // The freelist of per-actor mesh effect records (unk0), indexed by actor->unk90: the model's GlIdMake and a vector
 // of effects.
 Unk80136ED0 D_80136ED0;
-Unk80132ED0 *D_80136ED8;
+ActorMarker *D_80136ED8;
 
 
 // D_80124440
@@ -204,7 +204,7 @@ void func_801061D8(Actor* actor)
     }
 }
 
-Unk80132ED0 *func_80106314(void)
+ActorMarker *func_80106314(void)
 {
     return D_80136ED8;
 }

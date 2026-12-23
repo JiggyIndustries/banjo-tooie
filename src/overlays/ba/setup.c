@@ -338,7 +338,7 @@ void basetup_entrypoint_2(PlayerState *self)
         func_800F452C(self, sp2C);
         func_808002D4_basetup(self);
         func_800F497C(self->unk184);
-        func_800F49D4(self->unk184, (s32 (*)()) _basetup_entrypoint_1, (Unk80132ED0 *) self->unk184);
+        func_800F49D4(self->unk184, (s32 (*)()) _basetup_entrypoint_1, (ActorMarker *) self->unk184);
         func_800F4A8C(self->unk184, sp50, sp28);
     } else {
         func_800F452C(self, sp50);

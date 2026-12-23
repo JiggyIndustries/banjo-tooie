@@ -31,7 +31,7 @@ void bsthrow_entrypoint_1(PlayerState* self) {
     f32 sp3C[3];
     f32 sp30[3];
     f32 sp2C;
-    Unk80132ED0 *temp_v0;
+    ActorMarker *temp_v0;
     Actor* temp_v0_2;
 
     nextState = BS_STATE_0_INVALID;

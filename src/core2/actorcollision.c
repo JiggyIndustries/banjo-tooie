@@ -48,7 +48,7 @@ s32 func_80108EF4(Prop* arg0, Actor *arg1)
 
 // Applies a hit to one of three health counters at actor+0x5C; knockback, reactions, drop on death.
 // func_80108F08
-void actorCollision_applyDamage(Unk80132ED0 *victim, Unk80132ED0 *attacker, s32 hit)
+void actorCollision_applyDamage(ActorMarker *victim, ActorMarker *attacker, s32 hit)
 {
     Actor *actor;
     s32 drop_type;
@@ -185,7 +185,7 @@ s16 func_80109524(s32 arg0)
     return D_801245A0[arg0].unk0;
 }
 
-void func_80109538(Actor* arg0, f32* arg1, Unk80132ED0* arg2, s32 arg3)
+void func_80109538(Actor* arg0, f32* arg1, ActorMarker* arg2, s32 arg3)
 {
     f32 pos[3];
     s32 asset;
@@ -220,7 +220,7 @@ void func_80109538(Actor* arg0, f32* arg1, Unk80132ED0* arg2, s32 arg3)
     func_801094E0(pos, 1.0f);
 }
 
-void func_80109600(Actor* arg0, Unk80132ED0* arg1)
+void func_80109600(Actor* arg0, ActorMarker* arg1)
 {
     f32 pos[3];
 
@@ -228,7 +228,7 @@ void func_80109600(Actor* arg0, Unk80132ED0* arg1)
     func_80109538(arg0, pos, arg1, 1);
 }
 
-void func_8010963C(Actor* arg0, f32* arg1, Unk80132ED0* arg2)
+void func_8010963C(Actor* arg0, f32* arg1, ActorMarker* arg2)
 {
     func_80109538(arg0, arg1, arg2, 1);
 }
@@ -246,7 +246,7 @@ void func_8010965C(Actor* arg0)
     }
 }
 
-void func_801096C8(Actor* arg0, Unk80132ED0* arg1)
+void func_801096C8(Actor* arg0, ActorMarker* arg1)
 {
     f32 pos[3];
 
@@ -277,7 +277,7 @@ void func_80109748(f32 arg0[3], s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5
     }
 }
 
-s32 func_801098D0(f32 arg0[3], f32 arg1, Unk80132ED0* arg2)
+s32 func_801098D0(f32 arg0[3], f32 arg1, ActorMarker* arg2)
 {
     f32 diff[3];
     f32 r;
@@ -300,13 +300,13 @@ s32 func_801098D0(f32 arg0[3], f32 arg1, Unk80132ED0* arg2)
     return (ml_vec3f_magnitude_sq(diff) < r * r) ? TRUE : FALSE;
 }
 
-s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5)
+s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, ActorMarker* arg5)
 {
     s32 found;
     Cube **cubes;
-    Unk80132ED0_2* obj;
-    Unk80132ED0_2* end;
-    Unk80132ED0* marker;
+    ActorMarker_2* obj;
+    ActorMarker_2* end;
+    ActorMarker* marker;
     Actor* actor;
     CallbackTable* callbacks;
     s32 mask;
@@ -352,7 +352,7 @@ s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32
     return found;
 }
 
-void func_80109BEC(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5)
+void func_80109BEC(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, ActorMarker* arg5)
 {
     func_801099D0(arg0, arg1, arg2, arg3, arg4, arg5);
 }
@@ -362,7 +362,7 @@ void func_80109C20(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32))
     func_801099D0(arg0, arg1, arg2, arg3, 0, NULL);
 }
 
-void func_80109C4C(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5, MarkerId arg6)
+void func_80109C4C(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, ActorMarker* arg5, MarkerId arg6)
 {
     s32 pad;
     s32 id;
@@ -373,13 +373,13 @@ void func_80109C4C(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s3
     arg5->unk24_22 = id;
 }
 
-s32 func_80109CC4(f32* arg0, f32 arg1, Unk80132ED0* arg2)
+s32 func_80109CC4(f32* arg0, f32 arg1, ActorMarker* arg2)
 {
     s32 found;
     Cube **cubes;
-    Unk80132ED0_2* obj;
-    Unk80132ED0_2* end;
-    Unk80132ED0* marker;
+    ActorMarker_2* obj;
+    ActorMarker_2* end;
+    ActorMarker* marker;
     Actor* actor;
     CallbackTable* callbacks;
     s32 mask;
@@ -447,31 +447,31 @@ void func_80109F08(Actor* arg0, s32 arg1)
 }
 
 // func_80109F18
-void actorCollision_sendTouched(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+void actorCollision_sendTouched(ActorMarker *arg0, ActorMarker *arg1)
 {
     event_sendToActorByMarker(arg0, EVENT_3E_ACTOR_TOUCHED, (s32) arg1);
     if (arg1) {}
 }
 
 // func_80109F40
-void actorCollision_sendHit(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+void actorCollision_sendHit(ActorMarker *arg0, ActorMarker *arg1)
 {
     event_sendToActorByMarker(arg0, EVENT_3F_ACTOR_HIT, *(s32 *) &arg1);
 }
 
 // func_80109F68
-void actorCollision_sendKilled(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+void actorCollision_sendKilled(ActorMarker *arg0, ActorMarker *arg1)
 {
     event_sendToActorByMarker(arg0, EVENT_40_ACTOR_KILLED, *(s32 *) &arg1);
 }
 
 // func_80109F90
-s32 actorCollision_sendHitCheck(Unk80132ED0 *arg0, Unk80132ED0 *arg1)
+s32 actorCollision_sendHitCheck(ActorMarker *arg0, ActorMarker *arg1)
 {
     return event_sendToActorByMarker(arg0, EVENT_41_ACTOR_HIT_CHECK, *(s32 *) &arg1);
 }
 
-void func_80109FB8(Unk80132ED0* arg0, Unk80132ED0* arg1)
+void func_80109FB8(ActorMarker* arg0, ActorMarker* arg1)
 {
     actorList_getFromMarker(arg1)->unk3C = arg0;
     if (arg1) {}
@@ -490,7 +490,7 @@ void func_80109FE8(Actor* arg0, s32 arg1)
 }
 
 // Nearest marker of the given kind (-1 = any) whose target point lies inside the cone.
-Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, MarkerId kind)
+ActorMarker* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, MarkerId kind)
 {
     Cube **cubes;
     s32 mask;
@@ -499,12 +499,12 @@ Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, MarkerId
     f32 dir_copy[3];
     s32 count;
     Actor *actor;
-    Unk80132ED0_2 *entry;
-    Unk80132ED0_2 *end;
+    ActorMarker_2 *entry;
+    ActorMarker_2 *end;
     f32 *point;
     f32 dist_sq;
-    Unk80132ED0 *marker;
-    Unk80132ED0 *best;
+    ActorMarker *marker;
+    ActorMarker *best;
     f32 actor_pos[3];
     f32 point_pos[3];
     f32 offset[3];

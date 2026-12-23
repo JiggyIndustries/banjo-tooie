@@ -4,7 +4,7 @@ typedef struct Unk80100094 {
     Vec3f unk0[5];
     Vec3f unk3C;
     s32 unk48[5];
-    Unk80132ED0 *unk5C[2];
+    ActorMarker *unk5C[2];
     f32 unk64[3];
     f32 unk70[3];
 } Unk80100094;
@@ -180,7 +180,7 @@ void func_8080015C_chheggy(Actor* arg0)
     }
 }
 
-void func_808006C4_chheggy(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3)
+void func_808006C4_chheggy(Actor* arg0, ActorMarker* arg1, s32 arg2, s32 arg3)
 {
 
     switch (arg0->actorData[4])
@@ -197,7 +197,7 @@ void func_808006C4_chheggy(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3)
     }
 }
 
-void func_80800750_chheggy(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3)
+void func_80800750_chheggy(Actor* arg0, ActorMarker* arg1, s32 arg2, s32 arg3)
 {
     switch (arg0->actorData[4])
     {
@@ -750,7 +750,7 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         if (arg1 == EVENT_40_ACTOR_KILLED)
         {
             func_80103110(arg0, 1U);
-            _subaddieDll_entrypoint_5(arg0, (Unk80132ED0 *) arg2);
+            _subaddieDll_entrypoint_5(arg0, (ActorMarker *) arg2);
             func_80101FDC(arg0, 2U);
             return 1;
         }

@@ -160,7 +160,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
 {
     ExpressionState *expression;
     ExpressionState *handle;
-    Unk80132ED0* other;
+    ActorMarker* other;
     f32 pos[3];
 
     switch (msg) {
@@ -177,7 +177,7 @@ s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_40_ACTOR_KILLED:
-            other = *(Unk80132ED0**)&arg2;
+            other = *(ActorMarker**)&arg2;
             _chskeletonexplode_entrypoint_8(arg0, &other->unk0->unk4);
             actor_disableCollision(arg0);
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800FFC_chnewshovel);

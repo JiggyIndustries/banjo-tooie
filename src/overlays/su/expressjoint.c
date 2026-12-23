@@ -235,7 +235,7 @@ void suexpressjoint_entrypoint_2(ExpressJoint* joint, s16 id)
     }
 }
 
-void suexpressjoint_entrypoint_3(Unk80132ED0 *actor, ExpressJoint* joint, s32 arg2)
+void suexpressjoint_entrypoint_3(ActorMarker *actor, ExpressJoint* joint, s32 arg2)
 {
     f32 target[4];
     s32 preset;

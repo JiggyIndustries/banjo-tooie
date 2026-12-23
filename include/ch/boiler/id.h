@@ -23,10 +23,10 @@
 #include "su/baddiefind.h"
 #include "su/baddielink.h"
 
-void _chboilerid_entrypoint_1(s32, Vtx*, Vtx*, s32, Unk80132ED0*);
-void _chboilerid_entrypoint_2(s32, Vtx*, Vtx*, s32, Unk80132ED0*);
-void _chboilerid_entrypoint_3(s32, Vtx*, Vtx*, s32, Unk80132ED0*);
-void _chboilerid_entrypoint_4(s32, Vtx*, Vtx*, s32, Unk80132ED0*);
+void _chboilerid_entrypoint_1(s32, Vtx*, Vtx*, s32, ActorMarker*);
+void _chboilerid_entrypoint_2(s32, Vtx*, Vtx*, s32, ActorMarker*);
+void _chboilerid_entrypoint_3(s32, Vtx*, Vtx*, s32, ActorMarker*);
+void _chboilerid_entrypoint_4(s32, Vtx*, Vtx*, s32, ActorMarker*);
 void chboilerid_entrypoint_5(Actor*);
 void _chboilerid_entrypoint_5(Actor*);
 void _chboilerid_entrypoint_6(Actor*, f32);

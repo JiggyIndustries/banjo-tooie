@@ -11,7 +11,7 @@ s32 func_8008ED80(void)
 	return 0x1;
 }
 
-void func_8008ED88(PlayerState* self, f32 *arg1, Unk80132ED0* arg2)
+void func_8008ED88(PlayerState* self, f32 *arg1, ActorMarker* arg2)
 {
 	Actor* actor = actorList_getFromMarker(arg2);
 
@@ -58,7 +58,7 @@ void func_8008EEC4(PlayerState* self, f32* pos, f32 arg2, MarkerId arg3)
 }
 
 // Returns the current attack type of the player, 0 if none.
-s32 func_8008EF3C(PlayerState* player, Unk80132ED0 *target)
+s32 func_8008EF3C(PlayerState* player, ActorMarker *target)
 {
     struct {
         s32 predicate, flag, state, result;

@@ -73,9 +73,9 @@ extern s32 func_80801AB0_sucoasterfly(Actor *);
 extern void func_80801A80_sucoasterfly(Actor *);
 extern void func_808019A0_sucoasterfly(Actor *);
 
-void func_80800F44_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter);
-void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter);
-void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hit);
+void func_80800F44_sucoasterfly(ActorMarker *handle, ActorMarker *hitter);
+void func_80800FA8_sucoasterfly(ActorMarker *handle, ActorMarker *hitter);
+void func_80801108_sucoasterfly(ActorMarker *handle, ActorMarker *hitter, s32 hit);
 
 CallbackTable D_80802280_sucoasterfly = {NULL, func_80800F44_sucoasterfly, func_80800FA8_sucoasterfly,
                                          func_80801108_sucoasterfly, NULL};
@@ -599,7 +599,7 @@ s32 sucoasterfly_eventHandler(Actor *actor, s32 msg, s32 arg)
 }
 
 // Hit handlers 800EF0/800F44/800FA8 are called from func_80801108 by hit type 0/1/2.
-void func_80800EF0_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
+void func_80800EF0_sucoasterfly(ActorMarker *handle, ActorMarker *hitter)
 {
     Actor *actor = actorList_getFromMarker(handle);
     if (hitter->unk24_22 == 0 && actor->unk70_10 == 6) {
@@ -607,7 +607,7 @@ void func_80800EF0_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
     }
 }
 
-void func_80800F44_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
+void func_80800F44_sucoasterfly(ActorMarker *handle, ActorMarker *hitter)
 {
     Actor *actor;
     actor = actorList_getFromMarker(handle);
@@ -621,7 +621,7 @@ void func_80800F44_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
 }
 
 // Knock-down: sets the knock-back velocity from the hit, then enters state 11.
-void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
+void func_80800FA8_sucoasterfly(ActorMarker *handle, ActorMarker *hitter)
 {
     Actor *actor = actorList_getFromMarker(handle);
     f32 velocity[3];
@@ -649,7 +649,7 @@ void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
     ml_vec3f_add(COASTERFLY_DATA(actor)->unk10, velocity);
 }
 
-void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hit)
+void func_80801108_sucoasterfly(ActorMarker *handle, ActorMarker *hitter, s32 hit)
 {
     Actor *actor;
     s32 unk_0;
@@ -693,14 +693,14 @@ void func_80801108_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter, s32 hi
                 func_80109600(actor, hitter);
                 if (hitter->unk24_22 == MARKER_26D_FIRE_EGG) {
                     // Matching: ^ 0 makes the argument a fresh value for uopt.
-                    _chflamer_entrypoint_1(actor, (Unk80132ED0 *) ((intptr_t) hitter ^ 0));
+                    _chflamer_entrypoint_1(actor, (ActorMarker *) ((intptr_t) hitter ^ 0));
                 }
                 break;
             case 1:
                 func_80109600(actor, hitter);
                 if (hitter->unk24_22 == MARKER_26E_ICE_EGG) {
                     // Matching: ^ 0 makes the argument a fresh value for uopt.
-                    func_800EC370((Unk80132ED0 *) ((intptr_t) hitter ^ 0), freeze_data);
+                    func_800EC370((ActorMarker *) ((intptr_t) hitter ^ 0), freeze_data);
                     _chfreezy_entrypoint_1(actor, freeze_data);
                 }
                 break;

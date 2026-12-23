@@ -76,7 +76,7 @@ typedef struct {
     /* 0x0D8 */ f32 unkD8[2];
     /* 0x0E0 */ s16 unkE0[2];
     /* 0x0E4 */ IntroCharPose unkE4[2];
-    /* 0x104 */ Unk80132ED0 *unk104[2];
+    /* 0x104 */ ActorMarker *unk104[2];
 } IntroCharMem;
 
 extern void _suexpression_entrypoint_3(s16, s32 *, s32 *, s32 *);
@@ -84,7 +84,7 @@ extern void _suexpression_entrypoint_6(ExpressionState *, s16, s32, s32, s32);
 extern void _suexpression_entrypoint_5(ExpressionState *, s32);
 extern void _chanim_entrypoint_6(Actor *);
 extern void graphics_drawStringHorizCentered(GraphicsBuffers *, s32, char *);
-extern void _chintrochar_entrypoint_1(s32, Vtx *, Vtx *, s32, Unk80132ED0 *);
+extern void _chintrochar_entrypoint_1(s32, Vtx *, Vtx *, s32, ActorMarker *);
 void func_80803E98_chintrochar(Actor *actor);
 void func_80803F24_chintrochar(Actor *owner, Actor *out, s32 index);
 void func_80803F7C_chintrochar(Actor *actor);
@@ -395,12 +395,12 @@ void func_80800648_chintrochar(Actor *actor)
 // Attaches sound (drv_audio) and animation-table (antab) cues at normalised times per animation id.
 void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
 {
-    extern void _inantab_entrypoint_2(Unk80132ED0 *, s32);
-    extern void _indrv_audio_entrypoint_0(Unk80132ED0 *, s32, s32);
+    extern void _inantab_entrypoint_2(ActorMarker *, s32);
+    extern void _indrv_audio_entrypoint_0(ActorMarker *, s32, s32);
 
     IntroCharMem *state;
     s16 *seq;
-    Unk80132ED0 *model;
+    ActorMarker *model;
 
     state = actor_getAdditionalMem(actor, 2);
     seq = _anseq_entrypoint_9(state->unkC0);
@@ -1552,7 +1552,7 @@ void func_80804238_chintrochar(Actor *actor)
     }
 }
 
-void chintrochar_entrypoint_1(s32 which, Vtx *src, Vtx *dst, s32 count, Unk80132ED0 *owner)
+void chintrochar_entrypoint_1(s32 which, Vtx *src, Vtx *dst, s32 count, ActorMarker *owner)
 {
     IntroCharMem *state;
     s32 offset;

@@ -9,8 +9,8 @@
 #include "ca/dbmgrDll.h"
 #include "nc/ba/spline.h"
 
-void func_800A5550(Prop *, Unk80132ED0*);
-void func_800A5598(Prop *, Unk80132ED0*);
+void func_800A5550(Prop *, ActorMarker*);
+void func_800A5598(Prop *, ActorMarker*);
 void func_800A55E0(void);
 void func_800A5608(s32);
 void func_800A5630(void);

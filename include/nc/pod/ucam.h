@@ -10,7 +10,7 @@ typedef struct {
     /* 0x02 */ s16 splinet_handle;
     /* 0x04 */ f32 cam_pos[3];
     /* 0x10 */ f32 cam_rot[3];
-    /* 0x1C */ Unk80132ED0 *unk1C;
+    /* 0x1C */ ActorMarker *unk1C;
     /* 0x20 */ s32 unk20;
     /* 0x24 */ f32 unk24[3];
     /* 0x30 */ f32 unk30[3];
@@ -31,7 +31,7 @@ typedef struct {
 
 s16 _ncpoducam_entrypoint_0(void);
 PodUCam *_ncpoducam_entrypoint_1(s16);
-void _ncpoducam_entrypoint_3(PodUCam *, Unk80132ED0 *);
+void _ncpoducam_entrypoint_3(PodUCam *, ActorMarker *);
 void _ncpoducam_entrypoint_4(PodUCam *, int);
 int _ncpoducam_entrypoint_5(PodUCam *);
 void _ncpoducam_entrypoint_6(s16);

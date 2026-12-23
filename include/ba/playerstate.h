@@ -13,7 +13,7 @@ struct View;
 struct player_state_s;
 
 typedef struct ba_unknown_c_s {
-    Unk80132ED0* unk0;
+    ActorMarker* unk0;
 	PropId unk4;
     s32 unk8;
 	s32 unkC[3];
@@ -97,7 +97,7 @@ typedef struct {
     /* 0x8 */ u8 unk8;
     /* 0x9 */ u8 unk9;
     /* 0xA */ u8 padA[0x2];
-    /* 0xC */ Unk80132ED0 *unkC;
+    /* 0xC */ ActorMarker *unkC;
 } BaUnknown50Action;
 
 // The player model component (size 0x118, see func_80092010).
@@ -161,7 +161,7 @@ typedef struct ba_unk54_s {
 	f32 unkC;
 	f32 unk10[3];
 	s32 (*unk1C)();
-	Unk80132ED0 *unk20;
+	ActorMarker *unk20;
 	f32 unk24[3];
     u8 unk30;
     u8 unk31;
@@ -170,7 +170,7 @@ typedef struct ba_unk54_s {
     f32 unk34[3];
 	f32 unk40;
 	f32 unk44;
-	Unk80132ED0 *unk48;
+	ActorMarker *unk48;
 } BaUnknown54;
 typedef struct {
     struct ModelBin *unk0;
@@ -206,14 +206,14 @@ typedef struct ba_unknown_94_s {
     UNKfunc_800C68A0_ARG0* unk0;
     f32 unk4;
     f32 unk8;
-    void (*unkC)(Unk80132ED0 *arg0, struct ba_unknown_94_s *arg1);
+    void (*unkC)(ActorMarker *arg0, struct ba_unknown_94_s *arg1);
     void (*unk10)(struct ba_unknown_94_s *arg0);
     s32 unk14;
     u8 unk18[4];
     CollisionTri *unk1C; // the collision triangle last touched; func_80095C94 points it at unk6C
     f32 unk20[3][3];
     f32 unk44[3];
-	Unk80132ED0* unk50; //Object being stood on
+	ActorMarker* unk50; //Object being stood on
 	u8 unk54;
 	u8 unk55;
 	u8 unk56;
@@ -322,7 +322,7 @@ typedef struct ba_unknown_8C_s {
 typedef struct ba_hold_s {
     f32 unk0;
     f32 unk4;
-    Unk80132ED0 *unk8;
+    ActorMarker *unk8;
     u8 unkC;
     s8 unkD;
     s8 unkE;
@@ -351,7 +351,7 @@ typedef struct ba_unkA0_s {
     u8 unk3E;
     u8 unk3F;
     f32 unk40;
-    Unk80132ED0* unk44;
+    ActorMarker* unk44;
     f32 unk48;
     f32 unk4C;
     u8 unk50;
@@ -690,7 +690,7 @@ typedef struct {
     /* 0x108 */ s32 unk108;
     /* 0x10C */ f32 unk10C;
     /* 0x110 */ f32 unk110;
-    /* 0x114 */ Unk80132ED0 *unk114;
+    /* 0x114 */ ActorMarker *unk114;
     /* 0x118 */ s32 unk118;
     /* 0x11C */ f32 unk11C[2];
     /* 0x124 */ f32 unk124[2];
@@ -723,7 +723,7 @@ typedef struct {
     /* 0x254 */ FirstPersonSlope unk254;
 } BsFirstP;
 typedef struct bs_van_s {
-    Unk80132ED0* unk0;
+    ActorMarker* unk0;
     f32 unk4[3];
     s32 unk10;
 } BsVan;
@@ -843,17 +843,17 @@ typedef struct player_state_s {
     /* 0x154 */ struct ba_wobble_s *wobble;
     /* 0x158 */ BaDeathmatch* deathmatch;
     union {
-        Unk80132ED0* object;
+        ActorMarker* object;
         s32 word;
         u8 bytes[4];
     } unk15C; // Some sort of state
     union {
-        Unk80132ED0* object; //Unk80132ED0 is an object reference of some kind
+        ActorMarker* object; //ActorMarker is an object reference of some kind
         s32 word;
         u8 bytes[4];
     } unk160;
     union {
-        Unk80132ED0* object;
+        ActorMarker* object;
         s32 word;
         u8 bytes[4];
     } unk164;

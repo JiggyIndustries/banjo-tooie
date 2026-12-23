@@ -61,7 +61,7 @@ s32 func_80800190_chfreezy(Actor* this, s32 msg, s32 arg2)
     switch (msg) {
         case EVENT_3E_ACTOR_TOUCHED:
             func_8080003C_chfreezy(this);
-            _sufreezy_entrypoint_5(this->unk0, *(Unk80132ED0**)&arg2);
+            _sufreezy_entrypoint_5(this->unk0, *(ActorMarker**)&arg2);
             _sufreezy_entrypoint_4(this->unk0, 0x10);
             func_808006C0_chfreezy(this);
             break;
@@ -113,7 +113,7 @@ void chfreezy_entrypoint_1(Actor* this, s16 pos[3])
     }
 }
 
-void chfreezy_entrypoint_2(Unk80132ED0* marker, s32 setScale, s32 x, s32 y, s32 z)
+void chfreezy_entrypoint_2(ActorMarker* marker, s32 setScale, s32 x, s32 y, s32 z)
 {
     Actor* owner;
     Actor* freezy;

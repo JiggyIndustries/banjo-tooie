@@ -89,7 +89,7 @@ typedef struct {
     /* 0x05E */ u8 unk5E;
     /* 0x05F */ u8 unk5F;
     /* 0x060 */ f32 unk60;
-    /* 0x064 */ Unk80132ED0 *unk64;
+    /* 0x064 */ ActorMarker *unk64;
     /* 0x068 */ DiggerBossSpellAttack unk68;
     /* 0x078 */ u8 unk78;
     /* 0x079 */ u8 unk79;
@@ -114,20 +114,20 @@ typedef struct {
     /* 0x0B4 */ f32 unkB4[3];
     /* 0x0C0 */ f32 unkC0;
     /* 0x0C4 */ f32 unkC4;
-    /* 0x0C8 */ Unk80132ED0 *unkC8;
+    /* 0x0C8 */ ActorMarker *unkC8;
     /* 0x0CC */ u8 unkCC;
     /* 0x0CD */ u8 unkCD;
     /* 0x0CE */ u8 unkCE;
     /* 0x0CF */ u8 unkCF;
     /* 0x0D0 */ f32 unkD0;
-    /* 0x0D4 */ Unk80132ED0* unkD4;
+    /* 0x0D4 */ ActorMarker* unkD4;
     /* 0x0D8 */ u8 unkD8;
     /* 0x0D9 */ u8 unkD9;
     /* 0x0DA */ u8 unkDA;
     /* 0x0DB */ u8 unkDB;
     /* 0x0DC */ s32 unkDC;
     /* 0x0E0 */ f32 unkE0;
-    /* 0x0E4 */ Unk80132ED0* unkE4;
+    /* 0x0E4 */ ActorMarker* unkE4;
     /* 0x0E8 */ Emitter *unkE8;
     /* 0x0EC */ Emitter *unkEC;
     /* 0x0F0 */ Emitter *unkF0;
@@ -150,7 +150,7 @@ struct unk30Struct {
 };
 
 typedef struct {
-	Unk80132ED0 *unk0;
+	ActorMarker *unk0;
 	u8 unk4;
 	u8 unk5;
 	u8 unk6;
@@ -184,9 +184,9 @@ typedef struct {
 	s16 unkA4;
 	u8 unkA6;
 	u8 unkA7;
-	Unk80132ED0 *unkA8;
+	ActorMarker *unkA8;
 	s32 unkAC;
-	Unk80132ED0* unkB0[4];
+	ActorMarker* unkB0[4];
 	f32 unkC0[2];
 	f32 unkC8[2];
 	s16 unkD0[2];
@@ -213,7 +213,7 @@ s32 func_80802718_chdiggerboss(Actor*, s32, u32);
 s32 func_808027F4_chdiggerboss(Actor*);
 void func_80802878_chdiggerboss(Actor*, s32, s32);
 void func_8080290C_chdiggerboss(Actor*, s32, s32);
-void func_80802938_chdiggerboss(Actor*, Unk80132ED0*, s32, s32);
+void func_80802938_chdiggerboss(Actor*, ActorMarker*, s32, s32);
 void func_808029C8_chdiggerboss(Actor*);
 s32 func_80802AB8_chdiggerboss(Actor*, s32);
 void func_80802BE0_chdiggerboss(Actor*, f32);
@@ -305,7 +305,7 @@ s32 func_808091E4_chdiggerboss(Actor*);
 s32 func_80809234_chdiggerboss(Actor*);
 void func_80809310_chdiggerboss(Actor*);
 
-extern void _chdiggerboss_entrypoint_2(s32, Unk80132ED0 *);
+extern void _chdiggerboss_entrypoint_2(s32, ActorMarker *);
 extern void event_setFloat(f32);
 void func_80807304_chdiggerboss(Actor *actor, s32 side);
 void func_80807E3C_chdiggerboss(Actor *actor, s32 event);
@@ -316,15 +316,15 @@ void func_80803078_chdiggerboss(Actor *actor, NewOptionMenu *menu, s32 correct_i
 void func_80803338_chdiggerboss(NewOptionMenu *arg0);
 void func_80803610_chdiggerboss(Actor *arg0);
 void func_80805C1C_chdiggerboss(Actor *param_0, s32 param_1, f32 *param_2, f32 param_3);
-void func_808058B0_chdiggerboss(Actor *arg0, Unk80132ED0 *arg1);
-void func_80806DC4_chdiggerboss(Actor *param_0, Unk80132ED0 *param_1);
+void func_808058B0_chdiggerboss(Actor *arg0, ActorMarker *arg1);
+void func_80806DC4_chdiggerboss(Actor *param_0, ActorMarker *param_1);
 u8 func_80806F10_chdiggerboss(Actor *arg0, u8 arg1);
 void func_80806F8C_chdiggerboss(Actor *param_0);
 s16 func_8080761C_chdiggerboss(Actor *arg0);
 void func_8080815C_chdiggerboss(Actor *arg0, s32 arg1);
-void func_808086E8_chdiggerboss(Actor *param_0, Unk80132ED0 *param_1);
+void func_808086E8_chdiggerboss(Actor *param_0, ActorMarker *param_1);
 void chdiggerboss_entrypoint_3(s32 param_0, Vtx *param_1, Vtx *param_2,
-                               s32 param_3, Unk80132ED0 *param_4);
+                               s32 param_3, ActorMarker *param_4);
 
 void func_80804D44_chdiggerboss(Actor *actor);
 void func_80804FE4_chdiggerboss(Actor *actor, s32 lamp, GraphicsBuffers *param_2);
@@ -1305,9 +1305,9 @@ s32 func_80801A04_chdiggerboss(Actor *actor, s32 msg, s32 arg)
             return 1;
         case EVENT_40_ACTOR_KILLED:
             if (((DiggerBossAdditionalMem0 *) actor_getAdditionalMem(actor, 0))->unk3 != 0) {
-                func_808086E8_chdiggerboss(actor, *(Unk80132ED0 **) &arg);
+                func_808086E8_chdiggerboss(actor, *(ActorMarker **) &arg);
             } else {
-                func_80806DC4_chdiggerboss(actor, *(Unk80132ED0 **) &arg);
+                func_80806DC4_chdiggerboss(actor, *(ActorMarker **) &arg);
             }
             return 1;
         case EVENT_3D_SPAWN_QUEUE_CALL:
@@ -1574,7 +1574,7 @@ void func_808023D8_chdiggerboss(Actor* arg0)
 	Hag1AdditionalMem0* sp3C;
 	Actor* temp_v0;
 	Actor* temp_v0_2;
-	Unk80132ED0* temp_a0;
+	ActorMarker* temp_a0;
 	u32 var_s0;
 
 	sp3C = actor_getAdditionalMem(arg0, 0U);
@@ -1662,7 +1662,7 @@ s32 func_808025D4_chdiggerboss(Actor *actor, s32 msg, s32 msg_arg)
 
             break;
         case EVENT_3F_ACTOR_HIT:
-            func_808058B0_chdiggerboss(actor, (Unk80132ED0 *) msg_arg);
+            func_808058B0_chdiggerboss(actor, (ActorMarker *) msg_arg);
         case EVENT_95_ACTOR_SPAWNED:
             break;
         default:
@@ -1753,7 +1753,7 @@ void func_8080290C_chdiggerboss(Actor* arg0, s32 arg1, s32 arg2) {
     func_80802938_chdiggerboss(arg0, arg0->unk0, arg1, arg2);
 }
 
-void func_80802938_chdiggerboss(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3) {
+void func_80802938_chdiggerboss(Actor* arg0, ActorMarker* arg1, s32 arg2, s32 arg3) {
 	DiggerBossAdditionalMem0* sp1C;
 	sp1C = actor_getAdditionalMem(arg0, 0U);
 	switch (sp1C->unk8)
@@ -2134,7 +2134,7 @@ void func_80803558_chdiggerboss(u8* arg0, s32 arg1, s32 arg2) {
 	*temp_v0_2 &= ~(1 << (arg1 & 7));
 }
 
-void chdiggerboss_entrypoint_2(s32 arg0, Unk80132ED0* arg1)
+void chdiggerboss_entrypoint_2(s32 arg0, ActorMarker* arg1)
 {
 	Actor* sp1C;
 	DiggerBossAdditionalMem0* sp18;
@@ -2941,19 +2941,19 @@ void func_80805448_chdiggerboss(Actor *actor, s32 lamp, s32 state)
             case 0:
                 func_80805960_chdiggerboss(actor, lamp, 0);
                 actor->unk0->unk18_1 =
-                    D_8080A068_chdiggerboss[lamp] | (*(Unk80132ED0 **) actor)->unk18_1;
+                    D_8080A068_chdiggerboss[lamp] | (*(ActorMarker **) actor)->unk18_1;
                 data->unk30[lamp].unk1A = 0;
                 data->unk30[lamp].unk19 = 0;
                 break;
             case 1:
                 func_80805960_chdiggerboss(actor, lamp, rand_iBounded(1, 5));
                 actor->unk0->unk18_1 =
-                    (~D_8080A068_chdiggerboss[lamp]) & (*(Unk80132ED0 **) actor)->unk18_1;
+                    (~D_8080A068_chdiggerboss[lamp]) & (*(ActorMarker **) actor)->unk18_1;
                 break;
             case 2:
                 func_80805960_chdiggerboss(actor, lamp, rand_iBounded(1, 5));
                 actor->unk0->unk18_1 =
-                    D_8080A068_chdiggerboss[lamp] | (*(Unk80132ED0 **) actor)->unk18_1;
+                    D_8080A068_chdiggerboss[lamp] | (*(ActorMarker **) actor)->unk18_1;
                 data->unk30[lamp].unk8 = rand_fBounded(0.8f, 1.2f);
         }
         for (i = 0; i < 4; i++) {
@@ -3039,7 +3039,7 @@ void func_808057D0_chdiggerboss(Actor* arg0) {
 	}
 }
 
-void func_808058B0_chdiggerboss(Actor* arg0, Unk80132ED0* arg1)
+void func_808058B0_chdiggerboss(Actor* arg0, ActorMarker* arg1)
 {
 	Hag1AdditionalMem0* sp24;
 	f32 sp18[3];
@@ -3661,7 +3661,7 @@ Actor* func_80806D84_chdiggerboss(Actor* arg0) {
 }
 
 //Grunty
-void func_80806DC4_chdiggerboss(Actor *actor, Unk80132ED0 *hit)
+void func_80806DC4_chdiggerboss(Actor *actor, ActorMarker *hit)
     {
         s32 damage;
         DiggerBossAdditionalMem0 *data;
@@ -4383,7 +4383,7 @@ Actor* func_808086A8_chdiggerboss(Actor* arg0) {
 }
 
 //Grunty
-void func_808086E8_chdiggerboss(Actor *boss, Unk80132ED0 *other)
+void func_808086E8_chdiggerboss(Actor *boss, ActorMarker *other)
 {
     u32 type_id;
     DiggerBossAdditionalMem0 *data;
@@ -4501,7 +4501,7 @@ void func_808089BC_chdiggerboss(Actor *actor, s32 event)
 
 void func_80808B40_chdiggerboss(Actor* arg0, s32 arg1)
 {
-	Unk80132ED0* temp_a0;
+	ActorMarker* temp_a0;
 	s32 var_s1;
 	Hag1AdditionalMem0* temp_v0;
 
@@ -4615,7 +4615,7 @@ void func_80808F44_chdiggerboss(Actor* arg0) {
 }
 
 void chdiggerboss_entrypoint_3(s32 mode, Vtx *src, Vtx *dst, // Vertex callback: shifts a texture coordinate by the animated offset.
-                               s32 count, Unk80132ED0 *owner)
+                               s32 count, ActorMarker *owner)
 {
     Hag1AdditionalMem0 *data;
     s32 shift;
@@ -4711,7 +4711,7 @@ void func_80809310_chdiggerboss(Actor* arg0)
 	Actor* temp_s0;
 	DiggerBossAdditionalMem0* sp20;
 	Actor* temp_v0_2;
-	Unk80132ED0* temp_a0;
+	ActorMarker* temp_a0;
 
 	temp_s0 = actorList_getFromMarker(event_getPointer());
 	sp20 = actor_getAdditionalMem(arg0, 0U);

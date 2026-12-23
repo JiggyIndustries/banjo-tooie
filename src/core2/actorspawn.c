@@ -248,7 +248,7 @@ Actor* actor_spawnWithYaw_f32(PropId arg0, f32* arg1, s32 arg2)
 Actor* spawn_child_actor(PropId arg0, Actor** arg1)
 {
     Actor* actor;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     s32 coords[3];
 
     marker = (*arg1)->unk0;
@@ -261,7 +261,7 @@ Actor* spawn_child_actor(PropId arg0, Actor** arg1)
 // actor_spawnWithYaw_f32, then re-reads *self through its marker, since the spawn can move the actor array.
 Actor* func_80108528(PropId arg0, f32 arg1[3], s32 arg2, Actor** arg3)
 {
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Actor* actor;
 
     marker = (*arg3)->unk0;
@@ -430,7 +430,7 @@ void actor_queueSpawnCall(Actor* arg0, u32 arg1)
 }
 
 // func_80108B44
-void __actor_spawnCallCallback(Unk80132ED0* arg0, s32 arg1, s32 arg2)
+void __actor_spawnCallCallback(ActorMarker* arg0, s32 arg1, s32 arg2)
 {
     if (arg2 == arg0->unk12_1)
     {
@@ -441,7 +441,7 @@ void __actor_spawnCallCallback(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_80108B8C(Unk80132ED0* arg0, s32 arg1, s32 arg2)
+void func_80108B8C(ActorMarker* arg0, s32 arg1, s32 arg2)
 {
     if (arg2 == arg0->unk12_1)
     {

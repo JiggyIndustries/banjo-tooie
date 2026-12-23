@@ -25,7 +25,7 @@
 #include "su/baddielink.h"
 #include "su/baddievolume.h"
 
-void _chflamer_entrypoint_1(Actor*, Unk80132ED0*);
-void _chflamer_entrypoint_2(Unk80132ED0*, s32);
+void _chflamer_entrypoint_1(Actor*, ActorMarker*);
+void _chflamer_entrypoint_2(ActorMarker*, s32);
 
 #endif

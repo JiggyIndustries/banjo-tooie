@@ -16,6 +16,6 @@
 #include "su/baddiesect.h"
 #include "ch/exploder.h"
 
-void _chshockjump_entrypoint_2(Unk80132ED0*);
+void _chshockjump_entrypoint_2(ActorMarker*);
 
 #endif

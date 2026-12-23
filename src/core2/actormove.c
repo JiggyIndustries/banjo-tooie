@@ -17,7 +17,7 @@ typedef struct {
     /* 0x1C */ void *unk1C;
     /* 0x20 */ f32 unk20[3][3];
     /* 0x44 */ f32 unk44[3];
-    /* 0x50 */ Unk80132ED0 *unk50;
+    /* 0x50 */ ActorMarker *unk50;
     /* 0x54 */ u8 unk54;
     /* 0x55 */ u8 unk55;
     /* 0x56 */ u8 unk56;
@@ -607,9 +607,9 @@ s32 func_8010BCC8(Actor *actor, f32 *pos, Actor *other)
 s32 func_8010BDB0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     Cube **cube;
-    Unk80132ED0_2 *entry;
-    Unk80132ED0_2 *entry_end;
-    Unk80132ED0 *other_marker;
+    ActorMarker_2 *entry;
+    ActorMarker_2 *entry_end;
+    ActorMarker *other_marker;
     Actor *other;
     f32 *pos;
     pos = actor->position;
@@ -684,8 +684,8 @@ s32 func_8010C100(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
 {
     f32 center[3];
     f32 radius;
-    Unk80132ED0_2 *entry, *entry_end;
-    Unk80132ED0 *other_marker;
+    ActorMarker_2 *entry, *entry_end;
+    ActorMarker *other_marker;
     Actor *other;
     Cube **cube;
     f32 base_radius;

@@ -853,7 +853,7 @@ void func_80801D8C_chhoopswoop(Actor *param_0)
 void func_80801DCC_chhoopswoop(Actor *param_0)
 {
     Actor *local_0;
-    Unk80132ED0 **local_1 = &param_0->unk3C;
+    ActorMarker **local_1 = &param_0->unk3C;
     local_0 = actorList_getFromMarker(*local_1);
     if (param_0->actorData[5] != -1) {
         HoopswoopMem *local_2 = actor_getAdditionalMem(local_0, 0);

@@ -49,7 +49,7 @@ ActorData D_80800AF0_chfantasylakebits = {MARKER_10B_TALON_TORPEDO_BOULDER, PROP
     {{-32768, 11264}}, func_8080073C_chfantasylakebits, NULL};
 
 // Vertex callback: tints the lake mesh yellow and offsets its height.
-void chfantasylakebits_entrypoint_0(s32 unk_0, Vtx* src_vtx, Vtx* dst_vtx, s32 count, Unk80132ED0* handle)
+void chfantasylakebits_entrypoint_0(s32 unk_0, Vtx* src_vtx, Vtx* dst_vtx, s32 count, ActorMarker* handle)
 {
     Actor *lake;
     Vtx *end;

@@ -93,7 +93,7 @@ void func_8080028C_chlifeforcespell(Actor* arg0, GraphicsBuffers* arg1)
     _sumumbofx_entrypoint_8(actor_getAdditionalMem(arg0, 1), arg1);
 }
 
-Unk80132ED0 *chlifeforcespell_entrypoint_1(Actor** arg0, f32* position, s32 arg2, f32 arg3, s32 arg4)
+ActorMarker *chlifeforcespell_entrypoint_1(Actor** arg0, f32* position, s32 arg2, f32 arg3, s32 arg4)
 {
     Actor* spell;
 
@@ -106,7 +106,7 @@ Unk80132ED0 *chlifeforcespell_entrypoint_1(Actor** arg0, f32* position, s32 arg2
     return spell->unk0;
 }
 
-s32 chlifeforcespell_entrypoint_2(Actor* arg0, Unk80132ED0* arg1, s32* arg2)
+s32 chlifeforcespell_entrypoint_2(Actor* arg0, ActorMarker* arg1, s32* arg2)
 {
     Actor* spell;
     MumboFx *fx;

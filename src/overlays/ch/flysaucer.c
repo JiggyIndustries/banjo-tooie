@@ -308,7 +308,7 @@ void func_80800388_chflysaucer(Actor *param_0, s32 param_1, s32 param_2)
     }
 }
 
-void func_80800424_chflysaucer(Actor *param_0, s32 param_1, s32 param_2, Unk80132ED0 *param_3)
+void func_80800424_chflysaucer(Actor *param_0, s32 param_1, s32 param_2, ActorMarker *param_3)
 {
     FlysaucerMem *local_0;
 
@@ -830,7 +830,7 @@ void func_8080149C_chflysaucer(Actor *param_0)
     }
 }
 
-void chflysaucer_entrypoint_0(Unk80132ED0 *param_0, f32 param_1)
+void chflysaucer_entrypoint_0(ActorMarker *param_0, f32 param_1)
 {
     s32 pad0;
     FlysaucerMem *local_0;
@@ -1806,7 +1806,7 @@ s32 func_80803844_chflysaucer(void)
 }
 
     // Spawns a single target (actor 0x2A4) in front of the saucer.
-    void func_808038C4_chflysaucer(Unk80132ED0 *owner, f32 *origin, f32 *rot, s32 offset,
+    void func_808038C4_chflysaucer(ActorMarker *owner, f32 *origin, f32 *rot, s32 offset,
                                    s32 tier, f32 timer)
     {
         f32 dir[3];
@@ -1826,7 +1826,7 @@ s32 func_80803844_chflysaucer(void)
     }
 
     // Spawns one target per offset along the course.
-    void func_808039B8_chflysaucer(Unk80132ED0 *owner, f32 *origin, f32 *rot, s32 *offsets,
+    void func_808039B8_chflysaucer(ActorMarker *owner, f32 *origin, f32 *rot, s32 *offsets,
                                    s32 mode, f32 timer)
     {
         s32 *unk_0;
@@ -1862,7 +1862,7 @@ void func_80803AF0_chflysaucer(Actor *actor, s32 mode, s32 flags, f32 timer)
         f32 pos[3];
         f32 rot[3];
         f32 dist;
-        Unk80132ED0 *owner;
+        ActorMarker *owner;
 
         owner = actor->unk0;
         dist = 1000.0f;
@@ -1922,12 +1922,12 @@ void func_80803CC4_chflysaucer(Actor *actor, s32 effect_id)
 // Handles a hit on a target: awards points and fades it out.
 s32 func_80803D30_chflysaucer(Actor *actor, s32 msg, s32 data)
 {
-    Unk80132ED0 *sender;
+    ActorMarker *sender;
 
     switch (msg) {
         case EVENT_40_ACTOR_KILLED: {
             s16 *score;
-            sender = *(Unk80132ED0 **) &data;
+            sender = *(ActorMarker **) &data;
             if (_subaddiefade_entrypoint_0(actor) >= 0x61) {
                 func_80803CC4_chflysaucer(actor, D_80804704_chflysaucer[actor->unk79_4]);
                 _chscorepoints_entrypoint_2(actor->unk79_4 + 1, 0, actor->position, 1);

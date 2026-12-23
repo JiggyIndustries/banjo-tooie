@@ -12,7 +12,7 @@ void func_80800000_gclightsDll(Vector** arg0)
 
 void gclightsDll_entrypoint_0(Vector** arg0)
 {
-    *arg0 = vector_new(sizeof(unkStruct800C85A0), 1);
+    *arg0 = vector_new(sizeof(lightStruct), 1);
     func_800C8C90(D_80800560_gclightsDll);
     gclightsDll_entrypoint_5(D_8080056C_gclightsDll);
     func_800C8F08(D_8080056C_gclightsDll, D_80800578_gclightsDll);
@@ -77,10 +77,10 @@ void gclightsDll_entrypoint_2(Vector** arg0, File* file)
 
 s32 gclightsDll_entrypoint_3(Vector** arg0, f32 arg1[3])
 {
-    unkStruct800C85A0* begin;
-    unkStruct800C85A0* end;
-    unkStruct800C85A0* it;
-    unkStruct800C85A0* closest;
+    lightStruct* begin;
+    lightStruct* end;
+    lightStruct* it;
+    lightStruct* closest;
     f32 dist;
     f32 minDist;
     f32 position[3];
@@ -105,10 +105,10 @@ s32 gclightsDll_entrypoint_3(Vector** arg0, f32 arg1[3])
 s32 gclightsDll_entrypoint_4(void)
 {
     Vector** lights;
-    unkStruct800C85A0* begin;
-    unkStruct800C85A0* end;
+    lightStruct* begin;
+    lightStruct* end;
     s32 id;
-    unkStruct800C85A0* it;
+    lightStruct* it;
 
     lights = func_800C911C();
     begin = vector_begin(*lights);

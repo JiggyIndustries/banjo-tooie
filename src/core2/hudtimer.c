@@ -27,8 +27,8 @@ typedef struct {
     /* 0x15 */ u8 unk15;
     /* 0x16 */ u8 sfx_active;
     /* 0x17 */ u8 pad17[0x1];
-    /* 0x18 */ void (*callback)(s32, Unk80132ED0 *);
-    /* 0x1C */ Unk80132ED0 *callback_arg;
+    /* 0x18 */ void (*callback)(s32, ActorMarker *);
+    /* 0x1C */ ActorMarker *callback_arg;
 } Timer;
 
 typedef struct {
@@ -72,7 +72,7 @@ void func_800CEC94(Timer *timer, s32 slot, s32 allowed);
 s32 hudtimer_shouldDrainAir(void);
 // Water type on top of the air stack, 0 if none.
 s32 hudtimer_getWaterType(void);
-void hudtimer_onAirRunOut(s32, Unk80132ED0 *);
+void hudtimer_onAirRunOut(s32, ActorMarker *);
 
 Timer *func_800CE3E0(s32 slot);
 void func_800CE3F4(Timer *timer, s32 slot);
@@ -197,8 +197,8 @@ void func_800CE628(void)
     s32 cond_8;
     s32 slot;
     s32 allowed;
-    void (*callback)(s32, Unk80132ED0 *);
-    Unk80132ED0 *callback_arg;
+    void (*callback)(s32, ActorMarker *);
+    ActorMarker *callback_arg;
     if (func_800EA09C() == 2) {
         player = character_getActiveIndex();
         delta = func_800D9004();
@@ -282,7 +282,7 @@ void func_800CE8D8(s32 slot, f32 time, s32 display)
     timer->time = timer->prev_time = timer->max_time = time;
 }
 
-void func_800CE928(s32 slot, void (*callback)(s32, Unk80132ED0 *), Unk80132ED0 *callback_arg)
+void func_800CE928(s32 slot, void (*callback)(s32, ActorMarker *), ActorMarker *callback_arg)
 {
     Timer *timer;
     timer = func_800CE3E0(slot);
@@ -731,7 +731,7 @@ void hudtimer_increaseAirMaxCount(void)
 
 // Air expiry callback: starts drowning damage, pops all water types and re-arms itself.
 // func_800CF734
-void hudtimer_onAirRunOut(s32 slot, Unk80132ED0 *arg)
+void hudtimer_onAirRunOut(s32 slot, ActorMarker *arg)
 {
     s32 water_type;
     s32 count;

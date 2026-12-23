@@ -644,7 +644,7 @@ s32 func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
     FishshootgameMem *data;
     f32 local_1[3];
     FishshootgameMem *local_2;
-    Unk80132ED0 *local_3;
+    ActorMarker *local_3;
     data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case EVENT_95_ACTOR_SPAWNED:

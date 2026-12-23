@@ -7,7 +7,7 @@ typedef struct {
     /* 0x5 */ s8 unk5;
     /* 0x6 */ u8 pad6[2];
 } MoleTrainingEntry;
-extern void _chmole_training_entrypoint_0(Unk80132ED0 *, NewOptionMenu *, s32, s32);
+extern void _chmole_training_entrypoint_0(ActorMarker *, NewOptionMenu *, s32, s32);
 extern s32 _sumole_entrypoint_6(Actor *, s32, f32);
 void func_80800270_chmole_training(Actor *actor);
 void func_808003D4_chmole_training(Actor *actor);
@@ -19,7 +19,7 @@ void func_80800C28_chmole_training(Actor *actor);
 void func_80800034_chmole_training(Actor *actor, GraphicsBuffers *unk_1);
 void func_80800088_chmole_training(Actor *actor);
 void func_808004D0_chmole_training(Actor *actor, NewOptionMenu *menu);
-void chmole_training_entrypoint_0(Unk80132ED0 *menu, NewOptionMenu *unk_1, s32 index, s32 event);
+void chmole_training_entrypoint_0(ActorMarker *menu, NewOptionMenu *unk_1, s32 index, s32 event);
 void func_808008E4_chmole_training(Actor *actor, NewOptionMenu *menu, s32 count);
 void func_80800988_chmole_training(Actor *actor, s32 unk_1, s32 count);
 void func_80800C70_chmole_training(Actor *actor);
@@ -224,7 +224,7 @@ void func_808004D0_chmole_training(Actor *actor, NewOptionMenu *menu)
     }
 }
 
-void chmole_training_entrypoint_0(Unk80132ED0 *menu, NewOptionMenu *unk_1, s32 index, s32 event)
+void chmole_training_entrypoint_0(ActorMarker *menu, NewOptionMenu *unk_1, s32 index, s32 event)
 {
     Actor *actor;
 

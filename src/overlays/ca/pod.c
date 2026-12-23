@@ -1,6 +1,6 @@
 #include "ca/pod.h"
 
-s32 capod_entrypoint_0(s32 arg0, s32 arg1, Unk80132ED0* arg2)
+s32 capod_entrypoint_0(s32 arg0, s32 arg1, ActorMarker* arg2)
 {
     NcPod *pod;
 
@@ -21,7 +21,7 @@ void capod_entrypoint_1(f32* arg0, f32* arg1)
     }
 }
 
-s32 capod_entrypoint_2(Unk80132ED0* arg0, u32 arg1, s32 arg2)
+s32 capod_entrypoint_2(ActorMarker* arg0, u32 arg1, s32 arg2)
 {
     Unk8010FB34 *id;
 
@@ -64,7 +64,7 @@ void capod_entrypoint_5(s32 arg0)
     }
 }
 
-s32 capod_entrypoint_6(Unk80132ED0* arg0, s32 arg1, s32 arg2)
+s32 capod_entrypoint_6(ActorMarker* arg0, s32 arg1, s32 arg2)
 {
     Unk8010FB34 *id;
 
@@ -135,7 +135,7 @@ void capod_entrypoint_12(s32 arg0)
     }
 }
 
-s32 capod_entrypoint_13(Unk80132ED0* arg0, Unk80132ED0* arg1, s32 arg2, u32 arg3)
+s32 capod_entrypoint_13(ActorMarker* arg0, ActorMarker* arg1, s32 arg2, u32 arg3)
 {
     Unk8010FB34 *id;
 
@@ -213,7 +213,7 @@ void capod_entrypoint_19(f32 arg0[3])
     }
 }
 
-s32 capod_entrypoint_20(Unk80132ED0* arg0, s32 arg1, s32 arg2)
+s32 capod_entrypoint_20(ActorMarker* arg0, s32 arg1, s32 arg2)
 {
     Unk8010FB34 *id;
 
@@ -224,7 +224,7 @@ s32 capod_entrypoint_20(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-s32 capod_entrypoint_21(Unk80132ED0* arg0, Unk80132ED0 *arg1, s32 arg2, s32 arg3)
+s32 capod_entrypoint_21(ActorMarker* arg0, ActorMarker *arg1, s32 arg2, s32 arg3)
 {
     Unk8010FB34 *id;
 

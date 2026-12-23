@@ -44,7 +44,7 @@ void func_80800078_chbeehive(Actor* arg0)
     }
 }
 
-void func_808000CC_chbeehive(Actor* arg0, Unk80132ED0* arg1)
+void func_808000CC_chbeehive(Actor* arg0, ActorMarker* arg1)
 {
     f32 pos[3];
 
@@ -83,7 +83,7 @@ s32 func_80800268_chbeehive(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_40_ACTOR_KILLED:
-            func_808000CC_chbeehive(arg0, (Unk80132ED0 *) arg2);
+            func_808000CC_chbeehive(arg0, (ActorMarker *) arg2);
             break;
 
         case EVENT_1F_ACTOR_PRE_DRAW:

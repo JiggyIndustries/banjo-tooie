@@ -146,7 +146,7 @@ s32 func_80800240_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
     switch (msg)
     {
         case EVENT_3F_ACTOR_HIT:
-            if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0**)&arg2))
+            if (_subaddieDll_entrypoint_5(arg0, *(ActorMarker**)&arg2))
             {
                 func_80103110(arg0, 1);
                 func_80101FDC(arg0, 2);

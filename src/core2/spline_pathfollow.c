@@ -438,7 +438,7 @@ void func_800D87D4(Actor* actor, s32 slot)
     D_8012BE70.actors[slot] = actor->unk0;
 }
 
-Unk80132ED0* func_800D87EC(s32 slot)
+ActorMarker* func_800D87EC(s32 slot)
 {
     return D_8012BE70.actors[slot];
 }

@@ -19,9 +19,9 @@ void _sufreezy_entrypoint_0(Actor*);
 void _sufreezy_entrypoint_1(Actor*);
 void _sufreezy_entrypoint_2(Actor*);
 void _sufreezy_entrypoint_3(Actor*);
-void _sufreezy_entrypoint_4(Unk80132ED0*, s32);
-void _sufreezy_entrypoint_5(Unk80132ED0*, Unk80132ED0*);
-void _sufreezy_entrypoint_6(Unk80132ED0*, s32);
-void _sufreezy_entrypoint_7(Unk80132ED0*, s32);
+void _sufreezy_entrypoint_4(ActorMarker*, s32);
+void _sufreezy_entrypoint_5(ActorMarker*, ActorMarker*);
+void _sufreezy_entrypoint_6(ActorMarker*, s32);
+void _sufreezy_entrypoint_7(ActorMarker*, s32);
 
 #endif

@@ -28,9 +28,9 @@
 #include "su/baddiepallette.h"
 #include "su/baddieskeleton.h"
 
-s32 _capod_entrypoint_2(Unk80132ED0 *, u32, s32);
+s32 _capod_entrypoint_2(ActorMarker *, u32, s32);
 s32 _capod_entrypoint_3(u32);
-s32 _capod_entrypoint_6(Unk80132ED0 *, s32, s32);
+s32 _capod_entrypoint_6(ActorMarker *, s32, s32);
 
 typedef struct {
     /* 0x000 */ BaddieItem item;
@@ -39,7 +39,7 @@ typedef struct {
 } NicecavemenMem;
 extern void modelRender_setAppendageVisibility(s32, s32);
 typedef union {
-    Unk80132ED0 *local_0;
+    ActorMarker *local_0;
     s32 local_1;
 } CaveEvent60;
 typedef struct {

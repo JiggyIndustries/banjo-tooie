@@ -73,7 +73,7 @@ typedef struct {
     /* 0x086 */ s16 unk86;
     /* 0x088 */ s16 unk88;
     /* 0x08A */ s16 unk8A;
-    /* 0x08C */ Unk80132ED0 *unk8C;
+    /* 0x08C */ ActorMarker *unk8C;
     /* 0x090 */ f32 position[3];
     /* 0x09C */ f32 angle;
     /* 0x0A0 */ StatueJoint joints[6];
@@ -111,7 +111,7 @@ void func_808011B4_chstatueboss(Actor *actor);
 void func_80802268_chstatueboss(Actor *actor);
 void func_808020EC_chstatueboss(Actor *actor);
 void func_80801F74_chstatueboss(Actor *actor);
-void func_80801518_chstatueboss(Actor *actor, Unk80132ED0 *hit_arg);
+void func_80801518_chstatueboss(Actor *actor, ActorMarker *hit_arg);
 void func_80801320_chstatueboss(Actor *actor);
 void func_80801E90_chstatueboss(Actor *actor);
 void func_80801E24_chstatueboss(Actor *actor, s32 param_1, s32 flags);
@@ -120,7 +120,7 @@ void func_80800298_chstatueboss(Actor *actor);
 void func_80800B74_chstatueboss(Actor *actor, GraphicsBuffers *arg);
 void func_8080000C_chstatueboss(Actor *actor);
 s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg);
-s32 func_80801724_chstatueboss(Unk80132ED0 *obj, f32 *param_1, f32 param_2, f32 *param_3, s32 param_4);
+s32 func_80801724_chstatueboss(ActorMarker *obj, f32 *param_1, f32 param_2, f32 *param_3, s32 param_4);
 
 s16 D_808025C0_chstatueboss[5][6] = {0x8,  0x9, 0xA,  0xB,  0xC,  -0x1, 0xD, 0xE, 0xF,  0x10,
                                      -0x1, 0x0, 0x11, 0x12, 0x13, -0x1, 0x0, 0x0, 0x14, 0x15,
@@ -506,7 +506,7 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, s32 arg)
             func_808010A0_chstatueboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
             break;
         case EVENT_40_ACTOR_KILLED:
-            func_80801518_chstatueboss(actor, *(Unk80132ED0 **) &arg);
+            func_80801518_chstatueboss(actor, *(ActorMarker **) &arg);
             break;
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg == 0x10) {
@@ -808,7 +808,7 @@ void func_80801448_chstatueboss(Actor *actor)
     }
 }
 
-void func_80801518_chstatueboss(Actor *actor, Unk80132ED0 *hit_arg)
+void func_80801518_chstatueboss(Actor *actor, ActorMarker *hit_arg)
 {
     StatuebossMem *data;
     s32 i;
@@ -873,7 +873,7 @@ s32 func_80801694_chstatueboss(Actor *actor)
     return 0xFFFFFFFF ^ mask;
 }
 
-s32 func_80801724_chstatueboss(Unk80132ED0 *obj, f32 *param_1, f32 param_2, f32 *param_3, s32 param_4)
+s32 func_80801724_chstatueboss(ActorMarker *obj, f32 *param_1, f32 param_2, f32 *param_3, s32 param_4)
 {
     s32 unk_0;
     StatuebossMem *data;
@@ -996,7 +996,7 @@ void func_80801CA0_chstatueboss(Actor *actor)
     Actor *explosion;
     y_offset = 0;
     data = actor_getAdditionalMem(actor, 0);
-    explosion = actorList_getFromMarker((Unk80132ED0 *) event_getPointer());
+    explosion = actorList_getFromMarker((ActorMarker *) event_getPointer());
     _chexploder_entrypoint_12(explosion, 40);
     _chexploder_entrypoint_6(explosion, 1200.0f, 1600.0f);
     _chexploder_entrypoint_15(explosion, 1, 1.25f);

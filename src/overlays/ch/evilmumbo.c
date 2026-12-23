@@ -58,7 +58,7 @@ void func_8080362C_chevilmumbo(Actor*, s32);
 
 void func_80800000_chevilmumbo(Actor* actor);
 void func_80800144_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2);
-void func_808001F4_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3);
+void func_808001F4_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3);
 void func_80800290_chevilmumbo(Actor* arg0);
 void func_808003DC_chevilmumbo(Actor* arg0, s32 arg1);
 void func_80800774_chevilmumbo(Actor* actor);
@@ -252,7 +252,7 @@ void func_80800144_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2)
     }
 
 }
-void func_808001F4_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
+void func_808001F4_chevilmumbo(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3)
 {
     EvilmumboMem* sp1C;
 

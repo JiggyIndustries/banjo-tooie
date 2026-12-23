@@ -6,7 +6,7 @@
 typedef struct {
     /* 0x0 */ s16 position[3];
     /* 0x6 */ u16 flags;
-    /* 0x8 */ Unk80132ED0 *marker;
+    /* 0x8 */ ActorMarker *marker;
 } RouteResult;
 
 void _subaddierouteDll_entrypoint_0(void);

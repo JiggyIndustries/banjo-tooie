@@ -41,10 +41,10 @@ extern s32 ml_max_i_raw(s32, s32, s32);
 #endif
 s32 func_80800AEC_sucoasterhit(Actor *actor, CoasterMem *state);
 
-void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);
-void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);
-void func_808001C8_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);
-void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 hit);
+void func_8080000C_sucoasterhit(ActorMarker *collider, ActorMarker *other);
+void func_80800114_sucoasterhit(ActorMarker *collider, ActorMarker *other);
+void func_808001C8_sucoasterhit(ActorMarker *collider, ActorMarker *other);
+void func_80800294_sucoasterhit(ActorMarker *collider, ActorMarker *other, s32 hit);
 
 CallbackTable D_80800CB0_sucoasterhit = {
     func_8080000C_sucoasterhit, func_80800114_sucoasterhit,
@@ -59,7 +59,7 @@ CallbackTable *sucoasterhit_entrypoint_0(void)
     return &D_80800CB0_sucoasterhit;
 }
 
-void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
+void func_8080000C_sucoasterhit(ActorMarker *collider, ActorMarker *other)
 {
     Actor *actor;
     CoasterMem *state;
@@ -78,7 +78,7 @@ void func_8080000C_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
     }
 }
 
-void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
+void func_80800114_sucoasterhit(ActorMarker *collider, ActorMarker *other)
 {
     Actor *actor;
     CoasterMem *state;
@@ -96,7 +96,7 @@ void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
     }
 }
 
-void func_808001C8_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
+void func_808001C8_sucoasterhit(ActorMarker *collider, ActorMarker *other)
 {
     Actor *actor = actorList_getFromMarker(collider);
     if (!actor->unk78_2) {
@@ -105,7 +105,7 @@ void func_808001C8_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 }
 
 // Returns 7 and doubles the damage for actor 0x27D.
-s32 func_80800208_sucoasterhit(Actor *actor, Unk80132ED0 *other, s32 *unk_2, s32 *damage,
+s32 func_80800208_sucoasterhit(Actor *actor, ActorMarker *other, s32 *unk_2, s32 *damage,
                                s32 *unk_4)
 {
     s32 normal = other->unk24_22 != MARKER_27D_PLAYER_WAND_GLOW;
@@ -125,7 +125,7 @@ s32 func_80800208_sucoasterhit(Actor *actor, Unk80132ED0 *other, s32 *unk_2, s32
     return 0;
 }
 
-void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 hit)
+void func_80800294_sucoasterhit(ActorMarker *collider, ActorMarker *other, s32 hit)
 {
     Actor *actor;
     s32 unk_1;

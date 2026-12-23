@@ -109,7 +109,7 @@ void func_808000C4_chphlegm(Actor* arg0)
 s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 pad;
-    Unk80132ED0* other;
+    ActorMarker* other;
 
     switch (msg) {
         case EVENT_3D_SPAWN_QUEUE_CALL:
@@ -117,7 +117,7 @@ s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_40_ACTOR_KILLED:
-            other = *(Unk80132ED0**)&arg2;
+            other = *(ActorMarker**)&arg2;
             actor_disableCollision(arg0);
             func_80800748_chphlegm(arg0, 0.0f, ASSET_95D_SPRITE_PURPLE_BALL);
             if (other->unk24_22) {
@@ -208,7 +208,7 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
                 _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
             }
             func_80800748_chphlegm(arg0, -10.0f, ASSET_95C_SPRITE_GREEN_BALL);
-            _chexploder_entrypoint_4(arg0, &((Unk80132ED0 *) arg2)->unk0->unk4, 0x1C);
+            _chexploder_entrypoint_4(arg0, &((ActorMarker *) arg2)->unk0->unk4, 0x1C);
             break;
 
         case EVENT_90_EXPLODER_CREATED:

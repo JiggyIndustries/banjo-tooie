@@ -155,13 +155,13 @@ void func_808002CC_chfaircoinbox(Actor *param_0)
     }
 }
 
-s32 chfaircoinbox_entrypoint_0(Unk80132ED0* arg0, f32* arg1)
+s32 chfaircoinbox_entrypoint_0(ActorMarker* arg0, f32* arg1)
 {
     ml_vec3f_copy(arg1, actorList_getFromMarker(arg0)->position);
     return TRUE;
 }
 
-void chfaircoinbox_entrypoint_1(Unk80132ED0* arg0)
+void chfaircoinbox_entrypoint_1(ActorMarker* arg0)
 {
     Actor* actor;
 

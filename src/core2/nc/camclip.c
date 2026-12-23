@@ -152,10 +152,10 @@ s32 func_8011458C(View *cam, f32 *pos, f32 *min_dist)
 {
     s32 found;
     f32 radius, radius_scale;
-    Unk80132ED0 *mark;
+    ActorMarker *mark;
     Actor *actor;
     f32 center[3];
-    Unk80132ED0_2 *entry, *entries_end;
+    ActorMarker_2 *entry, *entries_end;
     Cube **cells;
     cells = func_800BE444(pos);
     found = 0;

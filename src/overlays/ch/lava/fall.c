@@ -20,11 +20,11 @@ void func_8080000C_chlavafall(Actor* arg0)
 // func_80800020_chlavafall
 s32 chlavafall_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
-    Unk80132ED0* other;
+    ActorMarker* other;
 
     switch (msg) {
         case EVENT_3E_ACTOR_TOUCHED:
-            other = *(Unk80132ED0**)&arg2;
+            other = *(ActorMarker**)&arg2;
             if (other->unk24_22 == 0 && !func_800F6AA4(other->unk18_5)) {
                 func_800F79DC(other->unk18_5, 4, arg0->unk0);
             }

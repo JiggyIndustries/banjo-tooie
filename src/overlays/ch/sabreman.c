@@ -58,7 +58,7 @@ typedef struct {
 } SabremanMem;
 
 
-extern Unk80132ED0 *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
+extern ActorMarker *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
 f32 func_8080112C_chsabreman(Actor *actor);
 void func_80801724_chsabreman(Actor *actor, s32 unk_0, s32 unk_1);
 void func_80800D30_chsabreman(Actor *actor, ModelBin *arg);

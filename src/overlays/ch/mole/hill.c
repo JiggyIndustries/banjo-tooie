@@ -197,7 +197,7 @@ ActorData D_80800B70_chmolehill = {MARKER_0B8_MOLEHILL, PROP_247_MOLEHILL, ASSET
     actor_drawWithPreDrawEvent, 0x1F4, 0, 0.0f, 0, 0, {{0, 2132}}, NULL, NULL, 4, 0, NULL, actor_new,
     {{-32768, 8194}}, func_808009A0_chmolehill, NULL};
 
-void chmolehill_entrypoint_0(Unk80132ED0* arg0)
+void chmolehill_entrypoint_0(ActorMarker* arg0)
 {
     Actor* sp24;
     Actor* temp_v0;
@@ -310,14 +310,14 @@ s32 chmolehill_entrypoint_3(Actor* arg0)
     }
 }
 typedef struct {
-    Unk80132ED0 *unk0;
+    ActorMarker *unk0;
 }MoleHillMem;
-void chmolehill_entrypoint_4(Actor* arg0, Unk80132ED0 *arg1)
+void chmolehill_entrypoint_4(Actor* arg0, ActorMarker *arg1)
 {
     ((MoleHillMem*)actor_getAdditionalMem(arg0, 0U))->unk0 = arg1;
 }
 
-Unk80132ED0* chmolehill_entrypoint_5(Actor* arg0)
+ActorMarker* chmolehill_entrypoint_5(Actor* arg0)
 {
     return ((MoleHillMem*)actor_getAdditionalMem(arg0, 0U))->unk0;
 }

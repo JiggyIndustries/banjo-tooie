@@ -411,22 +411,22 @@ void func_800A7088(Actor* actor)
     func_800F7364(actor->unk74_7);
 }
 
-void func_800A70B0(Unk80132ED0 *arg0)
+void func_800A70B0(ActorMarker *arg0)
 {
     actorMarker_mark_delete(arg0);
 }
 
-void func_800A70D0(Unk80132ED0 *arg0, s32 arg1)
+void func_800A70D0(ActorMarker *arg0, s32 arg1)
 {
     actorList_getFromMarker(arg0)->unk74_7 = arg1;
 }
 
-void func_800A7108(Unk80132ED0 *arg0, f32 arg1)
+void func_800A7108(ActorMarker *arg0, f32 arg1)
 {
     actorList_getFromMarker(arg0)->unk58 = arg1;
 }
 
-void func_800A7130(Unk80132ED0 *arg0, s32 arg1)
+void func_800A7130(ActorMarker *arg0, s32 arg1)
 {
     actorList_getFromMarker(arg0)->unk64_16 = arg1;
 }

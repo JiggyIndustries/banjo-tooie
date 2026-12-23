@@ -276,7 +276,7 @@ void func_80800838_chrainbow(Actor *actor)
     }
 }
 
-void chrainbow_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* marker)
+void chrainbow_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* marker)
 {
     Actor* actor;
     f32 start;

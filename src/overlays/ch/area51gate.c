@@ -39,14 +39,14 @@ void func_80800054_charea51gate(Actor* arg0)
 
 s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2)
 {
-    Unk80132ED0* other;
+    ActorMarker* other;
     f32 pos[3];
     s32 zap;
     s32 cond;
 
     switch (msg) {
         case EVENT_3E_ACTOR_TOUCHED:
-            other = *(Unk80132ED0**)&arg2;
+            other = *(ActorMarker**)&arg2;
             zap = TRUE;
             func_800EC398(other, pos);
             if (other->unk24_22 == 0) {
@@ -61,7 +61,7 @@ s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2)
             }
             return TRUE;
         case EVENT_40_ACTOR_KILLED:
-            _chexploder_entrypoint_4(arg0, &((Unk80132ED0*)arg2)->unk0->unk4, 2);
+            _chexploder_entrypoint_4(arg0, &((ActorMarker*)arg2)->unk0->unk4, 2);
             break;
         case EVENT_90_EXPLODER_CREATED:
             func_80800228_charea51gate(arg0);

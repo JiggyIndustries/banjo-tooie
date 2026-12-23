@@ -52,7 +52,7 @@ s32 func_8080160C_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, f
                                    s32 flags, Cube **cubes);
 s32 func_80800D88_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, s32 flags,
                                    Cube **cubes);
-s32 func_80801784_subaddierouteDll(Actor *owner, Unk80132ED0 *other, s32 flags, RouteSphere *sphere);
+s32 func_80801784_subaddierouteDll(Actor *owner, ActorMarker *other, s32 flags, RouteSphere *sphere);
 f32 func_8080183C_subaddierouteDll(Actor *actor, f32 dist);
 
 // TU-NOTE: the .bss of this file is defined here in C, ahead of its first use: IDO places .bss objects used before
@@ -433,10 +433,10 @@ s32 func_80800D88_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, s
 #else
     f32 pos[1]; // three floats: the last two lie over dist_sq and radius, which are only in registers
 #endif
-    Unk80132ED0_2 *record;
-    Unk80132ED0_2 *end;
+    ActorMarker_2 *record;
+    ActorMarker_2 *end;
     RouteSphere sphere;
-    Unk80132ED0 *marker;
+    ActorMarker *marker;
     Cube **cube;
 
     radius = func_800EC708(actor->unk0) * 0.7f;
@@ -629,7 +629,7 @@ s32 func_8080160C_subaddierouteDll(Actor *actor, RouteResult *result, f32 yaw, f
     return 1;
 }
 
-s32 func_808016F0_subaddierouteDll(Actor *owner, Unk80132ED0 *other,
+s32 func_808016F0_subaddierouteDll(Actor *owner, ActorMarker *other,
                                    s32 flags)
 {
     if (owner->unk0 == other)
@@ -643,7 +643,7 @@ s32 func_808016F0_subaddierouteDll(Actor *owner, Unk80132ED0 *other,
 }
 
 // Build the bounding sphere of another marker (center, radius at index 3); returns 0 to ignore it.
-s32 func_80801784_subaddierouteDll(Actor *owner, Unk80132ED0 *other, s32 flags, RouteSphere *sphere)
+s32 func_80801784_subaddierouteDll(Actor *owner, ActorMarker *other, s32 flags, RouteSphere *sphere)
 {
     f32 radius;
     Actor *other_actor;

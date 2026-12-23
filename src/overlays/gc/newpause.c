@@ -299,7 +299,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 	}
 }
 //Callback Function for interfacing with option menu
-void gcnewpause_entrypoint_4(Unk80132ED0 *arg0, NewOptionMenu *arg1, s32 arg2, s32 arg3)
+void gcnewpause_entrypoint_4(ActorMarker *arg0, NewOptionMenu *arg1, s32 arg2, s32 arg3)
 {
 	PauseState* pauseMenu;
 

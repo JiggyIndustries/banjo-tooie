@@ -24,7 +24,7 @@
 #include "fx/dlsmoke.h"
 #include "su/missilehome.h"
 
-typedef void (*TorpedoCallback)(Unk80132ED0* marker, s32 msg, s32 arg);
+typedef void (*TorpedoCallback)(ActorMarker* marker, s32 msg, s32 arg);
 
 typedef struct {
     /* 0x00 */ MissileHome missile;
@@ -42,6 +42,6 @@ typedef struct {
     /* 0x1C */ f32 unk1C;
 } TorpedoData;
 
-Unk80132ED0* _chtorpedo_entrypoint_0(f32 position[3], f32 arg1[3], f32 velocity[3], TorpedoCallback callback, s32 arg4, f32 waterY);
+ActorMarker* _chtorpedo_entrypoint_0(f32 position[3], f32 arg1[3], f32 velocity[3], TorpedoCallback callback, s32 arg4, f32 waterY);
 
 #endif

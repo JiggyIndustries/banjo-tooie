@@ -37,9 +37,9 @@ s32 chfactoryworkerdirty_eventHandler(Actor *actor, s32 msg, s32 payload);
 void func_80800994_chfactoryworkerdirty(Actor *actor);
 s32 func_80800A04_chfactoryworkerdirty(Actor *actor);
 void func_80800AF8_chfactoryworkerdirty(Actor *);
-void chfactoryworkerdirty_entrypoint_1(Unk80132ED0 *handle, s32 cmd);
-void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, f32 *param_1, f32 param_2);
-void chfactoryworkerdirty_entrypoint_3(Unk80132ED0 *handle, f32 param_1);
+void chfactoryworkerdirty_entrypoint_1(ActorMarker *handle, s32 cmd);
+void chfactoryworkerdirty_entrypoint_2(ActorMarker *handle, f32 *param_1, f32 param_2);
+void chfactoryworkerdirty_entrypoint_3(ActorMarker *handle, f32 param_1);
 void func_80800340_chfactoryworkerdirty(Actor* arg0);
 
 ActorAnimation D_80800ED0_chfactoryworkerdirty[5] = {{0.0f, 0, 0}, {5.9f, ASSET_35D_ANIM_SKIVVY_IDLE, 1}, {1.9f, ASSET_123_ANIM_SKIVVY_UNDRESSED, 10}, {0.12f, ASSET_14B_ANIM_SKIVVY_NAKED_IDLE, 1}, {2.7f, ASSET_35E_ANIM_SKIVVY_WASHED_IDLE, 1}};
@@ -417,7 +417,7 @@ void func_80800B40_chfactoryworkerdirty(Actor *actor)
     flag_setMultipleValue(FLAG_42D_GI_SKIVVY_WASHED_OUTSIDE, index + 1, 6);
 }
 
-void chfactoryworkerdirty_entrypoint_1(Unk80132ED0 *handle, s32 cmd)
+void chfactoryworkerdirty_entrypoint_1(ActorMarker *handle, s32 cmd)
 {
     Actor *actor;
 
@@ -438,7 +438,7 @@ void chfactoryworkerdirty_entrypoint_1(Unk80132ED0 *handle, s32 cmd)
     }
 }
 
-void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, f32 *param_1, f32 param_2)
+void chfactoryworkerdirty_entrypoint_2(ActorMarker *handle, f32 *param_1, f32 param_2)
 {
     Actor *actor = actorList_getFromMarker(handle);
     FactoryWorkerdirtyMem *state = actor_getAdditionalMem(actor, 0);
@@ -447,7 +447,7 @@ void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, f32 *param_1, f32 pa
     func_80800068_chfactoryworkerdirty(state, 3, 0);
 }
 
-void chfactoryworkerdirty_entrypoint_3(Unk80132ED0 *handle, f32 param_1)
+void chfactoryworkerdirty_entrypoint_3(ActorMarker *handle, f32 param_1)
 {
     Actor *actor = actorList_getFromMarker(handle);
     FactoryWorkerdirtyMem *state = actor_getAdditionalMem(actor, 0);

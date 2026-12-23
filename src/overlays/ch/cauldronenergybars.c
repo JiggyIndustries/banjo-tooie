@@ -92,7 +92,7 @@ s32 func_808001C4_chcauldronenergybars(Actor* arg0, s32 arg1, s32 arg2)
 
     case EVENT_3F_ACTOR_HIT:
         new_var[0] = *(s32*)&arg2;
-        func_800EC75C((Unk80132ED0 *) new_var[0], sp30);
+        func_800EC75C((ActorMarker *) new_var[0], sp30);
         _chelectricfence_entrypoint_1(arg0, sp30);
         CAULDRONENERGYBARS_DATA(arg0)->unk10 = 0.2f;
         actor_disableCollision(arg0);

@@ -83,7 +83,7 @@ typedef struct {
 } ChuffyMem;
 extern void _chchuffyglow_entrypoint_0(s32);
 void func_808013E8_chchuffy(Actor *actor, f32 *pos, f32 *angles);
-void func_80802060_chchuffy(Actor *actor, Unk80132ED0 *info);
+void func_80802060_chchuffy(Actor *actor, ActorMarker *info);
 void func_80800FBC_chchuffy(Actor *actor);
 void func_8080115C_chchuffy(Actor *actor);
 void func_808017D4_chchuffy(Actor *actor, s32 state);
@@ -99,7 +99,7 @@ s32 func_8080000C_chchuffy(s32 station_idx);
 int func_80800110_chchuffy(s32 mode);
 void func_808001DC_chchuffy(void);
 int func_80800264_chchuffy(void);
-s32 chchuffy_entrypoint_1(Unk80132ED0 *actor_id, f32 *pos, f32 *angles);
+s32 chchuffy_entrypoint_1(ActorMarker *actor_id, f32 *pos, f32 *angles);
 void func_80800398_chchuffy(Actor *actor);
 void func_80800410_chchuffy(Actor *actor, s32 idx);
 void func_80800524_chchuffy(Actor *actor);
@@ -303,7 +303,7 @@ int func_80800264_chchuffy(void)
     return 0;
 }
 
-s32 chchuffy_entrypoint_1(Unk80132ED0 *actor_id, f32 *pos, f32 *angles)
+s32 chchuffy_entrypoint_1(ActorMarker *actor_id, f32 *pos, f32 *angles)
 {
     Actor *actor;
     ChuffyMem *data;
@@ -425,7 +425,7 @@ s32 func_80800864_chchuffy(Actor *actor, s32 event, s32 info)
         case EVENT_3E_ACTOR_TOUCHED:
             if (actor->unk3C) {
                 door = actorList_getFromMarker(actor->unk3C);
-                if (((Unk80132ED0 *) info)->unk24_22 == 0) {
+                if (((ActorMarker *) info)->unk24_22 == 0) {
                     switch (actor->unk0->unk18_17) {
                         case 1:
                             door->unk64_20 = 1;
@@ -972,7 +972,7 @@ s32 func_80801FA4_chchuffy(Actor *actor, s32 event, s32 info)
             break;
         case EVENT_3E_ACTOR_TOUCHED:
             // Matching: taking the address of the parameter is needed for the match.
-            func_80802060_chchuffy(actor, (*(Unk80132ED0 **) &info));
+            func_80802060_chchuffy(actor, (*(ActorMarker **) &info));
             break;
         default:
             return 0;
@@ -980,7 +980,7 @@ s32 func_80801FA4_chchuffy(Actor *actor, s32 event, s32 info)
     return 1;
 }
 
-void func_80802060_chchuffy(Actor *actor, Unk80132ED0 *info)
+void func_80802060_chchuffy(Actor *actor, ActorMarker *info)
 {
     Prop *prop;
     f32 pos[3];

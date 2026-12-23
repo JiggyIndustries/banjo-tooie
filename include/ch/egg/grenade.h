@@ -20,7 +20,7 @@
 #include "core2/actor_array.h"
 #include "core2/actorspline.h"
 
-void _chegggrenade_entrypoint_0(Unk80132ED0* arg0);
+void _chegggrenade_entrypoint_0(ActorMarker* arg0);
 Actor* _chegggrenade_entrypoint_2(f32[3], f32[3], f32[3], s32);
 Actor* _chegggrenade_entrypoint_3(f32[3], f32[3], f32[3], s32);
 

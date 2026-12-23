@@ -136,8 +136,8 @@ u32 gcnewpause_entrypoint_2(PauseState* a0);
 u32 _gcnewpause_entrypoint_2(PauseState* a0);
 void gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
 void _gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
-void gcnewpause_entrypoint_4(Unk80132ED0 *arg0, NewOptionMenu *arg1, s32 arg2, s32 arg3);
-void _gcnewpause_entrypoint_4(Unk80132ED0 *arg0, NewOptionMenu *arg1, s32 arg2, s32 arg3);
+void gcnewpause_entrypoint_4(ActorMarker *arg0, NewOptionMenu *arg1, s32 arg2, s32 arg3);
+void _gcnewpause_entrypoint_4(ActorMarker *arg0, NewOptionMenu *arg1, s32 arg2, s32 arg3);
 
 void func_80800534_gcnewpause(PauseState* a0, u32 a1);
 void func_80800A08_gcnewpause(PauseState*);

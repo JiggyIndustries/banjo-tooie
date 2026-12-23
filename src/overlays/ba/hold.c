@@ -7,7 +7,7 @@ s32 bahold_entrypoint_0(void)
     return 0x10;
 }
 
-void func_80800008_bahold(PlayerState* self, Unk80132ED0 *arg1) {
+void func_80800008_bahold(PlayerState* self, ActorMarker *arg1) {
     s32 var_a2;
 
     self->hold->unk8 = arg1;
@@ -31,7 +31,7 @@ void bahold_entrypoint_1(PlayerState* self)
 void bahold_entrypoint_2(PlayerState* self)
 {
 }
-void func_80800088_bahold(Unk80132ED0* arg0, f32* arg1, f32* arg2)
+void func_80800088_bahold(ActorMarker* arg0, f32* arg1, f32* arg2)
 {
     Actor* temp_v0;
 
@@ -75,11 +75,11 @@ void bahold_entrypoint_4(PlayerState* self)
     func_80800008_bahold(self,NULL);
 }
 
-Unk80132ED0 *bahold_entrypoint_5(PlayerState* self) {
+ActorMarker *bahold_entrypoint_5(PlayerState* self) {
     return self->hold->unk8;
 }
 
-void bahold_entrypoint_6(PlayerState* self, Unk80132ED0 *arg1) {
+void bahold_entrypoint_6(PlayerState* self, ActorMarker *arg1) {
     func_80800008_bahold(self, arg1);
     func_808000E0_bahold(self);
     self->hold->unkC = 1;

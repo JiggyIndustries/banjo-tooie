@@ -30,7 +30,7 @@ void func_80800000_gcdialogcamera(s32 arg0, s32* arg1, s32* arg2)
     *arg1 = id;
 }
 
-s32 func_8080003C_gcdialogcamera(Unk80132ED0* arg0, s32 arg1)
+s32 func_8080003C_gcdialogcamera(ActorMarker* arg0, s32 arg1)
 {
     s32 ret;
 
@@ -78,7 +78,7 @@ void gcdialogcamera_entrypoint_2(DialogExec* arg0)
     }
 }
 
-void func_8080015C_gcdialogcamera(Unk80132ED0* arg0)
+void func_8080015C_gcdialogcamera(ActorMarker* arg0)
 {
     Actor* actor;
     f32 size;
@@ -115,14 +115,14 @@ void gcdialogcamera_entrypoint_5(f32* arg0)
 }
 
 // func_8080026C_gcdialogcamera
-void __gcdialogcamera_getFraming(Unk80132ED0* arg0)
+void __gcdialogcamera_getFraming(ActorMarker* arg0)
 {
     if (event_sendToActorByMarker(arg0, EVENT_52_DIALOG_CAMERA_FRAMING, 0) <= 0) {
         func_8080015C_gcdialogcamera(arg0);
     }
 }
 
-void func_808002A4_gcdialogcamera(Unk80132ED0* arg0)
+void func_808002A4_gcdialogcamera(ActorMarker* arg0)
 {
     Actor* actor;
 
@@ -131,7 +131,7 @@ void func_808002A4_gcdialogcamera(Unk80132ED0* arg0)
     _capod_entrypoint_11(0, actor->rotation);
 }
 
-void gcdialogcamera_entrypoint_6(Unk80132ED0* arg0)
+void gcdialogcamera_entrypoint_6(ActorMarker* arg0)
 {
     func_808002A4_gcdialogcamera(arg0);
     __gcdialogcamera_getFraming(arg0);
@@ -261,7 +261,7 @@ s32 func_80800620_gcdialogcamera(s32 arg0)
     return FALSE;
 }
 
-void gcdialogcamera_entrypoint_9(Unk80132ED0* arg0, s32 arg1, s32 arg2)
+void gcdialogcamera_entrypoint_9(ActorMarker* arg0, s32 arg1, s32 arg2)
 {
     gcdialogcamera_entrypoint_6(arg0);
     gcdialogcamera_entrypoint_8();

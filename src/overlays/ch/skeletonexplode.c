@@ -272,7 +272,7 @@ void func_80800894_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
 
 void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32 arg5)
 {
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     Actor* other;
     Actor* actor;
     SkeletonExplodeMem* mem;
@@ -280,7 +280,7 @@ void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32
     f32 pos[3];
     u32 i;
 
-    marker = *(Unk80132ED0**)&arg0;
+    marker = *(ActorMarker**)&arg0;
     pos[0] = x;
     pos[1] = y;
     pos[2] = z;

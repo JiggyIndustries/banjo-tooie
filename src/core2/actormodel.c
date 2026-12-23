@@ -85,7 +85,7 @@ void func_80103328(Actor* arg0)
     }
 }
 
-ModelBin *func_8010347C(Unk80132ED0* arg0)
+ModelBin *func_8010347C(ActorMarker* arg0)
 {
     Actor* actor;
 
@@ -99,7 +99,7 @@ ModelBin *func_8010347C(Unk80132ED0* arg0)
 void actor_setupModel(Actor* arg0)
 {
     ActorData* data;
-    Unk80132ED0* marker;
+    ActorMarker* marker;
     u32 *palette;
     ModelBin* model;
     s32 var_a3;
@@ -161,7 +161,7 @@ void actor_setupModel(Actor* arg0)
 // func_8010381C
 void actor_freeModel(Actor* arg0)
 {
-    Unk80132ED0* marker = arg0->unk0;
+    ActorMarker* marker = arg0->unk0;
 
     if (!arg0->unk70_3) {
         return;
@@ -206,7 +206,7 @@ void func_80103938(Actor* arg0)
     }
 }
 
-ModelBin *func_80103964(Unk80132ED0* arg0)
+ModelBin *func_80103964(ActorMarker* arg0)
 {
     if ((arg0->unk14 == 0) || (arg0->unk14 == 0xFFFF)) {
         return NULL;
@@ -214,7 +214,7 @@ ModelBin *func_80103964(Unk80132ED0* arg0)
     return asset_load(arg0->unk14);
 }
 
-ModelBin *func_801039A4(Unk80132ED0* arg0)
+ModelBin *func_801039A4(ActorMarker* arg0)
 {
     if ((arg0->unk14 == 0) || (arg0->unk14 == 0xFFFF)) {
         return NULL;
@@ -223,7 +223,7 @@ ModelBin *func_801039A4(Unk80132ED0* arg0)
 }
 
 // func_801039E4
-ModelBin *actor_getModel(Unk80132ED0* arg0)
+ModelBin *actor_getModel(ActorMarker* arg0)
 {
     ModelBin* model;
     Actor* actor;
@@ -245,7 +245,7 @@ ModelBin *actor_getModel(Unk80132ED0* arg0)
     return model;
 }
 
-ModelBin *func_80103AA0(Unk80132ED0* arg0)
+ModelBin *func_80103AA0(ActorMarker* arg0)
 {
     return func_801039A4(arg0);
 }
@@ -255,7 +255,7 @@ s32 func_80103AC0(Actor* arg0)
     return func_800D6C34(arg0->unk0->unk14);
 }
 
-ImageStruct *func_80103AE4(Unk80132ED0* arg0)
+ImageStruct *func_80103AE4(ActorMarker* arg0)
 {
     if ((arg0->unk14 == 0) || (arg0->unk14 == 0xFFFF)) {
         return NULL;
@@ -335,7 +335,7 @@ s32 func_80103D70(Actor* arg0)
     return func_800D70F8(arg0->unk0->unk14, 0);
 }
 
-VolumeSet *func_80103D98(Unk80132ED0* arg0)
+VolumeSet *func_80103D98(ActorMarker* arg0)
 {
     ModelBin* model;
 

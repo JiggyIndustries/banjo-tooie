@@ -514,7 +514,7 @@ f32 func_808012F8_chnewfreezy(Actor *actor)
 }
 
 // Spawns the skeleton ice for a frozen actor; returns NULL if it has no freeze config.
-Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
+Actor *chnewfreezy_entrypoint_0(ActorMarker *frozen_handle, s32 x, s32 y, s32 z)
 {
     Actor *frozen;
     Actor *ice;
@@ -598,7 +598,7 @@ s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, s32 arg)
         case EVENT_3E_ACTOR_TOUCHED:
             if (actor->unk50 > 0.75f) {
                 func_80800068_chnewfreezy(actor);
-                _sufreezy_entrypoint_5(actor->unk0, *(Unk80132ED0 **) &arg);
+                _sufreezy_entrypoint_5(actor->unk0, *(ActorMarker **) &arg);
                 func_808000D4_chnewfreezy(actor);
                 func_808000AC_chnewfreezy(actor);
             }

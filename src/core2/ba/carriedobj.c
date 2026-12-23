@@ -1,6 +1,6 @@
 #include "ba/carriedobj.h"
 
-s32 func_8008F4F0(PlayerState* self, Unk80132ED0 *arg1)
+s32 func_8008F4F0(PlayerState* self, ActorMarker *arg1)
 {
 	s32 ret = func_8008EF3C(self, arg1);
 
@@ -17,8 +17,8 @@ s32 func_8008F4F0(PlayerState* self, Unk80132ED0 *arg1)
 
 s32 func_8008F568(PlayerState* self, PropId arg1, Actor** arg2)
 {
-	Unk80132ED0* marker = (*arg2)->unk0;
-	Unk80132ED0 *held;
+	ActorMarker* marker = (*arg2)->unk0;
+	ActorMarker *held;
 	Actor* actor;
 
 	held = _bahold_entrypoint_5(self);
@@ -62,7 +62,7 @@ void func_8008F62C(s32 arg0, PropId arg1)
 
 void func_8008F6B8(PlayerState* self, PropId arg1)
 {
-	Unk80132ED0 *held;
+	ActorMarker *held;
 	Actor* actor;
 
 	held = _bahold_entrypoint_5(self);
@@ -95,7 +95,7 @@ void inventory_incrementByProp(PlayerState *arg0, PropId arg1) {
 
 void func_8008F7B4(PlayerState* self, PropId arg1)
 {
-	Unk80132ED0 *held;
+	ActorMarker *held;
 	Actor* actor;
 
 	held = _bahold_entrypoint_5(self);
@@ -121,7 +121,7 @@ void inventory_showValueByProp(PlayerState *arg0, PropId arg1)
 	inventory_showValue(inventory_getInventIdFromPropId(arg1));
 }
 
-void func_8008F880(Unk80132ED0* arg0, f32* arg1)
+void func_8008F880(ActorMarker* arg0, f32* arg1)
 {
 	ml_vec3f_copy(arg1, actorList_getFromMarker(arg0)->position);
 }

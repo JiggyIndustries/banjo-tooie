@@ -84,7 +84,7 @@ void func_80801EE8_chtrashcangame(Actor *actor, s32 state);
 void func_808018E4_chtrashcangame(Actor *actor);
 void func_80801740_chtrashcangame(Actor *actor, s32 param_1, s32 param_2);
 void func_8080189C_chtrashcangame(Actor *actor);
-void func_808016B4_chtrashcangame(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3);
+void func_808016B4_chtrashcangame(Actor *actor, ActorMarker *param_1, s32 param_2, s32 param_3);
 extern void _chdoor_update(Actor *);
 extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
@@ -629,7 +629,7 @@ s32 func_80801558_chtrashcangame(Actor *actor, s32 dialog_id, s32 answer)
     }
 }
 
-void func_808016B4_chtrashcangame(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3)
+void func_808016B4_chtrashcangame(Actor *actor, ActorMarker *param_1, s32 param_2, s32 param_3)
 {
     switch (actor->unk74_7) {
         case 0:
@@ -1074,7 +1074,7 @@ s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2)
             unk_1 =
                 func_800BABB8(0, actor->position, actor->position, 1.0f, D_80803364_chtrashcangame);
         } else {
-            player = _subaddiemulti_entrypoint_5((Unk80132ED0 *) param_2);
+            player = _subaddiemulti_entrypoint_5((ActorMarker *) param_2);
         }
         switch (actor->unk0->unk14) {
             case ASSET_805_MODEL_GARBAGE_CREATURE_1:

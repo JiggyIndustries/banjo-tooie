@@ -44,7 +44,7 @@ static u32 D_8011AA10_rest[1] = {0x0};
 
 // Group: actor-in-trigger-prop detection and per-map trigger-type presence bitset.
 // Dispatches to func_800D5318 for each trigger prop whose area contains the actor.
-void func_800CDFD0(Unk80132ED0* actor)
+void func_800CDFD0(ActorMarker* actor)
 {
     s32 unused;
     s32 actor_pos[3];

@@ -1,7 +1,7 @@
 #include "ch/clinker.h"
 
 typedef struct {
-    /* 0x00 */ Unk80132ED0* ctrl;
+    /* 0x00 */ ActorMarker* ctrl;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ s32 unk8;
 } ClinkerMem;
@@ -9,7 +9,7 @@ typedef struct {
 typedef struct {
     /* 0x00 */ s32 count;
     /* 0x04 */ f32 time;
-    /* 0x08 */ Unk80132ED0* marker[2];
+    /* 0x08 */ ActorMarker* marker[2];
     /* 0x10 */ f32 unk10[2];
     /* 0x18 */ s32 unk18;
 } ClinkerCtrlMem;
@@ -19,7 +19,7 @@ void func_80800304_chclinker(Actor* arg0, s32 state);
 void func_808003A8_chclinker(Actor* arg0);
 s32 func_8080045C_chclinker(Actor** arg0);
 void func_80800598_chclinker(Actor* arg0);
-void func_808005BC_chclinker(Unk80132ED0* ctrl, Actor* clinker);
+void func_808005BC_chclinker(ActorMarker* ctrl, Actor* clinker);
 void func_808006A4_chclinker(Actor* arg0);
 void func_808008E0_chclinker(Actor* arg0, s32 state);
 s32 func_80800BDC_chclinker(Actor* arg0, s32 textId);
@@ -198,7 +198,7 @@ ActorData* chclinker_entrypoint_0(void)
 s32 func_8080045C_chclinker(Actor** arg0)
 {
     Actor* actor;
-    Unk80132ED0* ctrl;
+    ActorMarker* ctrl;
     Prop* props[0x28];
     ClinkerMem* mem;
     ClinkerCtrlMem* ctrlMem;
@@ -231,7 +231,7 @@ void func_80800598_chclinker(Actor* arg0)
     ((ClinkerCtrlMem*)actor_getAdditionalMem(arg0, 0))->unk18 = 0;
 }
 
-void func_808005BC_chclinker(Unk80132ED0* ctrl, Actor* clinker)
+void func_808005BC_chclinker(ActorMarker* ctrl, Actor* clinker)
 {
     s32 dist;
     ClinkerCtrlMem* mem;

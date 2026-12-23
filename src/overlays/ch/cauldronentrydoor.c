@@ -80,7 +80,7 @@ s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
         return _chdoor_eventHandler(arg0, arg1, arg2);
     case EVENT_3F_ACTOR_HIT:
         /* arg2 is the message payload, a float or an int */
-        func_800EC75C(*(Unk80132ED0 **)&arg2, sp20);
+        func_800EC75C(*(ActorMarker **)&arg2, sp20);
         _chelectricfence_entrypoint_1(arg0, sp20);
         actor_disableCollision(arg0);
         DOOR_DATA(arg0)->unk10 = 0.2f;

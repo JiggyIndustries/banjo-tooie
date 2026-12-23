@@ -80,7 +80,7 @@ void func_80801718_chfantasyathlete(Actor *actor);
 s32 func_80801114_chfantasyathlete(Actor *param_0, f32 *param_1, f32 *param_2, f32 *param_3,
                                    f32 param_4, f32 *param_5, f32 *param_6);
 void func_80802C94_chfantasyathlete(Actor *actor, s32 param_1, s32 param_2);
-void func_80802C18_chfantasyathlete(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3);
+void func_80802C18_chfantasyathlete(Actor *actor, ActorMarker *param_1, s32 param_2, s32 param_3);
 void func_808018B8_chfantasyathlete(Actor *param_0, FantasyAthleteMem *param_1, s32 param_2,
                                     u8 param_3);
 
@@ -1148,7 +1148,7 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
     return 0;
 }
 
-void func_80802C18_chfantasyathlete(Actor *actor, Unk80132ED0 *param_1, s32 param_2, s32 param_3)
+void func_80802C18_chfantasyathlete(Actor *actor, ActorMarker *param_1, s32 param_2, s32 param_3)
 {
     volatile s32 *state_ptr;
 

@@ -69,8 +69,8 @@ typedef struct {
     /* 0x094 */ s16 local_1;
     /* 0x096 */ s16 unk96;
     /* 0x098 */ f32 local_2;
-    /* 0x09C */ Unk80132ED0 *local_3;
-    /* 0x0A0 */ Unk80132ED0 *unkA0;
+    /* 0x09C */ ActorMarker *local_3;
+    /* 0x0A0 */ ActorMarker *unkA0;
     /* 0x0A4 */ MarkerRecord local_4[2];
     /* 0x0D4 */ MarkerRecord unkD4;
     /* 0x0EC */ MarkerRecord unkEC;
@@ -87,7 +87,7 @@ typedef struct {
 void func_808015F4_changlerboss(Actor *actor, s32 boil, s32 state);
 s32 func_80801C50_changlerboss(Actor *actor);
 void func_808021E4_changlerboss(Actor *actor, s32 unk_1, s32 flags);
-void func_80802210_changlerboss(Actor *actor, Unk80132ED0 *target, u32 unk_2, u32 flags);
+void func_80802210_changlerboss(Actor *actor, ActorMarker *target, u32 unk_2, u32 flags);
 void func_808027F8_changlerboss(Actor *actor);
 void func_808012E0_changlerboss(Actor *actor, s32 state);
 void func_8080170C_changlerboss(Actor *actor, s32 dialog_id, s32 choice);
@@ -708,7 +708,7 @@ s32 func_80800B7C_changlerboss(Actor *actor, s32 message, s32 arg)
 
 void func_80800F14_changlerboss(Actor *actor, s32 param_1)
     {
-        Unk80132ED0 *handle;
+        ActorMarker *handle;
         AnglerbossMem *data;
         s32 value;
         s32 i;
@@ -733,7 +733,7 @@ void func_80800F14_changlerboss(Actor *actor, s32 param_1)
 void func_80800FEC_changlerboss(Actor *actor, GraphicsBuffers *param_1)
 {
         AnglerbossMem *local_0;
-        Unk80132ED0 *local_1;
+        ActorMarker *local_1;
         AnglerbossMem *local_2;
         local_2 = actor_getAdditionalMem(actor, 0);
         local_0 = local_2;
@@ -1180,8 +1180,8 @@ void func_80801F54_changlerboss(Actor *actor)
 void func_80802108_changlerboss(Actor *actor)
 {
     AnglerbossMem *state;
-    Unk80132ED0 *spawned_ref;
-    Unk80132ED0 *boss_ref;
+    ActorMarker *spawned_ref;
+    ActorMarker *boss_ref;
     f32 bone_pos[3];
     f32 *pos_ptr;
     Actor *spawned;
@@ -1210,7 +1210,7 @@ void func_808021E4_changlerboss(Actor *actor, s32 unk_1, s32 flags)
     func_80802210_changlerboss(actor, actor->unk0, unk_1, flags);
 }
 
-void func_80802210_changlerboss(Actor *actor, Unk80132ED0 *target, u32 unk_2, u32 flags)
+void func_80802210_changlerboss(Actor *actor, ActorMarker *target, u32 unk_2, u32 flags)
 {
     AnglerbossMem *state;
 

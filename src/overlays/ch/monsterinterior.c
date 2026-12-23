@@ -77,7 +77,7 @@ extern void _sumultiscore_entrypoint_11(MultiScoreBoard *, s32, s32, f32);
 void func_80800BC8_chmonsterinterior(Actor *actor, s32 size);
 void func_80801114_chmonsterinterior(Actor *actor, s32 dialog_id, s32 arg);
 s32 func_80801180_chmonsterinterior(Actor *actor, s32 dialog_id, s32 arg);
-void func_80801930_chmonsterinterior(Actor *target, Unk80132ED0 *shooter);
+void func_80801930_chmonsterinterior(Actor *target, ActorMarker *shooter);
 void func_8080068C_chmonsterinterior(Actor *actor);
 void func_8080078C_chmonsterinterior(Actor *actor, s32 dialog_id, s32 answer);
 s32 func_80800C38_chmonsterinterior(Actor *actor, s32 *out_arg);
@@ -759,7 +759,7 @@ s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, s32 arg)
 
     switch (event) {
         case EVENT_40_ACTOR_KILLED:
-            func_80801930_chmonsterinterior(actor, (Unk80132ED0 *) arg);
+            func_80801930_chmonsterinterior(actor, (ActorMarker *) arg);
             break;
         case EVENT_99_GET_ANIMATIONS:
             event_setPointer(actor->unk64_20 ? 0 : D_80801E58_chmonsterinterior);
@@ -786,7 +786,7 @@ s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, s32 arg)
 }
 
 // Hit handler of a target: plays effects, adds points, removes the target.
-void func_80801930_chmonsterinterior(Actor *target, Unk80132ED0 *shooter)
+void func_80801930_chmonsterinterior(Actor *target, ActorMarker *shooter)
 {
     Actor *controller;
     MonsterinteriorMem *score;

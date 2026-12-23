@@ -22,7 +22,7 @@ void func_80800000_gczoombox(ZoomBox* arg0);
 void func_808000C4_gczoombox(ZoomBox* arg0);
 void func_808000DC_gczoombox(ZoomBox* arg0);
 void func_808001D4_gczoombox(char* arg0, s32 arg1);
-s32 func_808006B4_gczoombox(Unk80132ED0* arg0, s32 arg1);
+s32 func_808006B4_gczoombox(ActorMarker* arg0, s32 arg1);
 void func_80800E44_gczoombox(ZoomBox* arg0, char* dst, char* arg2);
 void func_80801B90_gczoombox(ZoomBox* arg0);
 void func_80801BD0_gczoombox(ZoomBox* arg0, s32 arg1);
@@ -267,7 +267,7 @@ s32 gczoombox_entrypoint_1(char* arg0)
     return string_length(arg0);
 }
 
-s32 func_808006B4_gczoombox(Unk80132ED0* arg0, s32 arg1)
+s32 func_808006B4_gczoombox(ActorMarker* arg0, s32 arg1)
 {
     s32 temp = 0;
     if (arg1 == -1)
@@ -1479,7 +1479,7 @@ int gczoombox_entrypoint_34(ZoomBox *box)
     return 1;
 }
 
-void gczoombox_entrypoint_35(ZoomBox* arg0, Unk80132ED0* arg1, s16 arg2, s32 arg3) {
+void gczoombox_entrypoint_35(ZoomBox* arg0, ActorMarker* arg1, s16 arg2, s32 arg3) {
     arg0->marker = arg1;
     arg0->unk13A = arg2;
     arg0->unk13C = arg3;

@@ -616,7 +616,7 @@ void func_808010E4_chmasterjiggy(Actor* arg0)
     }
 }
 
-void chmasterjiggy_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
+void chmasterjiggy_entrypoint_2(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4)
 {
     Actor* actor;
     Vtx* end;

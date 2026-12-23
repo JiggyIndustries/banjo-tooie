@@ -731,13 +731,13 @@ void func_808015D4_chballoonburst(Actor *actor)
 s32 func_808017A4_chballoonburst(Actor *actor, s32 event, s32 arg)
 {
     BalloonburstMem *state;
-    Unk80132ED0 *egg;
+    ActorMarker *egg;
     s32 player;
     s32 points;
     switch (event) {
         case EVENT_40_ACTOR_KILLED:
             if ((s32) actor->unk70_10 >= 2 && (s32) actor->unk70_10 < 6) {
-                egg = (*(Unk80132ED0 **) &arg);
+                egg = (*(ActorMarker **) &arg);
                 player = _subaddiemulti_entrypoint_5(egg);
                 points = actor->actorData[4] + 1;
                 state = actor_getAdditionalMem(actorList_getFromMarker(actor->unk3C), 0);

@@ -216,7 +216,7 @@ void func_80807F5C_bsfirstp(PlayerState *player);
 void func_80808100_bsfirstp(PlayerState *player, s16 *color);
 void func_808084AC_bsfirstp(f32 *param_0, f32 param_1);
 void func_8080853C_bsfirstp(f32 *param_0, f32 param_1);
-void func_80808678_bsfirstp(PlayerState *param_0, Unk80132ED0 *param_1);
+void func_80808678_bsfirstp(PlayerState *param_0, ActorMarker *param_1);
 void func_80809900_bsfirstp(PlayerState *player);
 void func_8080995C_bsfirstp(PlayerState *player);
 void func_80809A7C_bsfirstp(PlayerState *player);
@@ -4864,7 +4864,7 @@ int func_80808630_bsfirstp(PlayerState *player)
     return 0;
 }
 
-void func_80808678_bsfirstp(PlayerState *player, Unk80132ED0 *unk_0)
+void func_80808678_bsfirstp(PlayerState *player, ActorMarker *unk_0)
 {
     func_808086B0_bsfirstp(player, 3);
     func_8080633C_bsfirstp(player, 0.150000006f);

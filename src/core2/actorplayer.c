@@ -442,7 +442,7 @@ s32 func_8010D490(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1, s32 skip_player)
 }
 
 // func_8010D5DC
-s32 actor_sendGotoDone(Unk80132ED0 *arg0,s32 arg1)
+s32 actor_sendGotoDone(ActorMarker *arg0,s32 arg1)
 {
     return event_sendToActorByMarker(arg0,EVENT_32_PLAYER_GOTO_DONE,arg1);
 }

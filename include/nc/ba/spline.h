@@ -34,8 +34,8 @@ typedef struct nc_ba_spline_s {
     /* 0x2F */ u8 unk2F;
 } NcBaSpline;
 
-void _ncbaspline_entrypoint_5(DynCam*, Prop *, Unk80132ED0 *);
-void _ncbaspline_entrypoint_6(DynCam*, Prop *, Unk80132ED0 *);
+void _ncbaspline_entrypoint_5(DynCam*, Prop *, ActorMarker *);
+void _ncbaspline_entrypoint_6(DynCam*, Prop *, ActorMarker *);
 void ncbaspline_entrypoint_7(DynCam*, s32);
 s32 _ncbaspline_entrypoint_8(DynCam*);
 

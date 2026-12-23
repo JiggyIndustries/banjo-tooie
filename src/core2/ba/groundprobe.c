@@ -114,7 +114,7 @@ void func_80095A64(ba_unknown_94_s* arg0) {
     arg0->unk50 = NULL;
 }
 
-void func_80095A6C(Unk80132ED0 *arg0, ba_unknown_94_s* arg1) {
+void func_80095A6C(ActorMarker *arg0, ba_unknown_94_s* arg1) {
     arg1->unk50 = arg0;
 }
 
@@ -474,7 +474,7 @@ s32 func_800965C8(PlayerState* arg0) {
 }
 
 // func_800965D4
-Unk80132ED0* player_getFloorMarker(PlayerState* arg0) {
+ActorMarker* player_getFloorMarker(PlayerState* arg0) {
     return arg0->unk94->unk50;
 }
 

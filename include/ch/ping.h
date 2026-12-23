@@ -17,6 +17,6 @@
 #include "core2/actorspawn.h"
 #include "core2/actorcollision.h"
 
-Unk80132ED0* _chping_entrypoint_0(s32);
+ActorMarker* _chping_entrypoint_0(s32);
 
 #endif

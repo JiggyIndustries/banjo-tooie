@@ -11,9 +11,9 @@ extern void _gczoombox_entrypoint_20(ZoomBox *, f32, s32, s32, f32, s32, s32);
 extern void _gczoombox_entrypoint_26(ZoomBox *, int, f32, f32, s32);
 extern void _gczoombox_entrypoint_36(ZoomBox *, s16);
 extern s32 _gczoombox_entrypoint_37(ZoomBox *, s16);
-void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
-                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id,
-                              Unk80132ED0 *marker);
+void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(ActorMarker *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(ActorMarker *, NewOptionMenu *, s32, s32), s32 strings_id,
+                              ActorMarker *marker);
 void func_8080103C_gcnewoption(NewOptionMenu *menu);
 void func_808027DC_gcnewoption(NewOptionMenu *menu, s32 index);
 void func_80800D28_gcnewoption(NewOptionMenu *menu);
@@ -41,14 +41,14 @@ void gcnewoption_entrypoint_0(NewOptionMenu *menu);
 void gcnewoption_entrypoint_1(NewOptionMenu *menu, GraphicsBuffers *gfx);
 int gcnewoption_entrypoint_3(NewOptionMenu *menu);
 void gcnewoption_entrypoint_4(Actor *owner, s16 storage_slot,
-                              void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
-                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id);
+                              void (*callback)(ActorMarker *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(ActorMarker *, NewOptionMenu *, s32, s32), s32 strings_id);
 void gcnewoption_entrypoint_6(Actor *owner, s16 storage_slot);
 void func_808010E0_gcnewoption(NewOptionMenu *menu, s32 item);
 void gcnewoption_entrypoint_13(NewOptionMenu *menu, s32 item, s16 *color);
 void func_808012C8_gcnewoption(s32 value);
-void gcnewoption_entrypoint_15(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event);
-void gcnewoption_entrypoint_16(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event);
+void gcnewoption_entrypoint_15(ActorMarker *marker, NewOptionMenu *menu, s32 item, s32 event);
+void gcnewoption_entrypoint_16(ActorMarker *marker, NewOptionMenu *menu, s32 item, s32 event);
 s32 gcnewoption_entrypoint_17(NewOptionMenu *menu, unsigned int item);
 int gcnewoption_entrypoint_18(NewOptionMenu *menu, int item);
 int gcnewoption_entrypoint_19(NewOptionMenu *menu, int item);
@@ -65,7 +65,7 @@ void gcnewoption_entrypoint_30(NewOptionMenu *menu, s16 *exclude);
 void gcnewoption_entrypoint_32(NewOptionMenu *menu, s16 title_portrait);
 void gcnewoption_entrypoint_33(NewOptionMenu *menu);
 void gcnewoption_entrypoint_34(NewOptionMenu *menu, u32 text_id);
-void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32 param_2, s32 param_3);
+void gcnewoption_entrypoint_35(ActorMarker *param_0, NewOptionMenu *param_1, s32 param_2, s32 param_3);
 s32 gcnewoption_entrypoint_38(NewOptionMenu *menu, s32 param_1);
 s32 gcnewoption_entrypoint_39(NewOptionMenu *menu);
 s32 gcnewoption_entrypoint_43(NewOptionMenu *menu, s32 param_1, s32 param_2);
@@ -367,8 +367,8 @@ int gcnewoption_entrypoint_3(NewOptionMenu *menu)
 
 // Allocates the state in actor local storage and initialises it.
 void gcnewoption_entrypoint_4(Actor *owner, s16 storage_slot,
-                              void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
-                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id)
+                              void (*callback)(ActorMarker *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(ActorMarker *, NewOptionMenu *, s32, s32), s32 strings_id)
 {
     actor_reallocAdditionalMem(owner, storage_slot, sizeof(NewOptionMenu));
     gcnewoption_entrypoint_5(actor_getAdditionalMem(owner, storage_slot), callback, callback2, strings_id,
@@ -376,9 +376,9 @@ void gcnewoption_entrypoint_4(Actor *owner, s16 storage_slot,
 }
 
 // Sets the state to its defaults: 30 empty entries (white, font 0xC) and the title string.
-void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(Unk80132ED0 *, NewOptionMenu *, s32, s32),
-                              void (*callback2)(Unk80132ED0 *, NewOptionMenu *, s32, s32), s32 strings_id,
-                              Unk80132ED0 *marker)
+void gcnewoption_entrypoint_5(NewOptionMenu *menu, void (*callback)(ActorMarker *, NewOptionMenu *, s32, s32),
+                              void (*callback2)(ActorMarker *, NewOptionMenu *, s32, s32), s32 strings_id,
+                              ActorMarker *marker)
 {
     s32 i;
 
@@ -614,7 +614,7 @@ void func_808012C8_gcnewoption(s32 value)
 }
 
 // Default menu callback: event 1 toggles the item's value.
-void gcnewoption_entrypoint_15(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event)
+void gcnewoption_entrypoint_15(ActorMarker *marker, NewOptionMenu *menu, s32 item, s32 event)
 {
     if (event == 1) {
         switch (menu->values[item]) {
@@ -638,7 +638,7 @@ void gcnewoption_entrypoint_15(Unk80132ED0 *marker, NewOptionMenu *menu, s32 ite
     menu->callback2(menu->marker, menu, item, event);
 }
 
-void gcnewoption_entrypoint_16(Unk80132ED0 *marker, NewOptionMenu *menu, s32 item, s32 event)
+void gcnewoption_entrypoint_16(ActorMarker *marker, NewOptionMenu *menu, s32 item, s32 event)
 {
     if (event != 1) {
         menu->callback2(menu->marker, menu, item, event);
@@ -1298,7 +1298,7 @@ void func_80802A9C_gcnewoption(NewOptionMenu *menu)
     menu->title_state = 0xFF;
 }
 
-void gcnewoption_entrypoint_35(Unk80132ED0 *param_0, NewOptionMenu *param_1, s32 param_2, s32 param_3)
+void gcnewoption_entrypoint_35(ActorMarker *param_0, NewOptionMenu *param_1, s32 param_2, s32 param_3)
     {
         union {
             struct {

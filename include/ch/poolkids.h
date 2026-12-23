@@ -38,7 +38,7 @@
 #include "core2/actorlist.h"
 #include "core2/actorplayer.h"
 
-void chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
-void _chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4);
+void chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
+void _chpoolkids_entrypoint_3(s32 arg0, Vtx* src, Vtx* dst, s32 count, ActorMarker* arg4);
 
 #endif

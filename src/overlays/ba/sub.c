@@ -77,7 +77,7 @@ void func_80800110_basub(PlayerState *self)
     }
 }
 
-void func_80800254_basub(PlayerState *self, Unk80132ED0 *torpedo)
+void func_80800254_basub(PlayerState *self, ActorMarker *torpedo)
 {
     s32 i;
 
@@ -90,7 +90,7 @@ void func_80800254_basub(PlayerState *self, Unk80132ED0 *torpedo)
     }
 }
 
-void func_80800358_basub(PlayerState *self, Unk80132ED0 *torpedo)
+void func_80800358_basub(PlayerState *self, ActorMarker *torpedo)
 {
     s32 i;
 
@@ -161,7 +161,7 @@ void basub_entrypoint_5(PlayerState *self)
     }
 }
 
-void basub_entrypoint_6(Unk80132ED0 *marker, s32 msg, s32 arg2)
+void basub_entrypoint_6(ActorMarker *marker, s32 msg, s32 arg2)
 {
     f32 pos[3];
     PlayerState *self;

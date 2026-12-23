@@ -35,7 +35,7 @@ typedef struct {
     /* 0x08 */ f32 unk8;
 } AliendadUfoMem;
 
-extern Unk80132ED0 *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
+extern ActorMarker *_chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
 typedef struct {
     /* 0x00 */ s16 unk0[3];
     /* 0x06 */ s16 unk6;
@@ -47,14 +47,14 @@ typedef struct {
     /* 0x1C */ f32 local_0;
     /* 0x20 */ f32 local_1;
     /* 0x24 */ f32 local_2;
-    /* 0x28 */ Unk80132ED0 *unk28[3];
-    /* 0x34 */ Unk80132ED0 *unk34;
+    /* 0x28 */ ActorMarker *unk28[3];
+    /* 0x34 */ ActorMarker *unk34;
     /* 0x38 */ u8 unk38;
     /* 0x39 */ u8 unk39;
     /* 0x3A */ u8 pad3A[2];
 } AliendadMem;
 void func_80801C9C_chaliendad(Actor *actor, s32 param_1, s32 param_2);
-void func_80801D40_chaliendad(Actor *actor, s32 param_1, s32 param_2, Unk80132ED0 *speaker);
+void func_80801D40_chaliendad(Actor *actor, s32 param_1, s32 param_2, ActorMarker *speaker);
 int func_80801DD0_chaliendad(void);
 void func_80802218_chaliendad(Actor *actor);
 void func_80802284_chaliendad(Actor *alien);
@@ -940,7 +940,7 @@ void func_80801C9C_chaliendad(Actor *actor, s32 param_1, s32 param_2)
     }
 }
 
-void func_80801D40_chaliendad(Actor *actor, s32 param_1, s32 param_2, Unk80132ED0 *speaker)
+void func_80801D40_chaliendad(Actor *actor, s32 param_1, s32 param_2, ActorMarker *speaker)
 {
     if (speaker == NULL) {
         speaker = actor->unk0;

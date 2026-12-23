@@ -163,7 +163,7 @@ s32 func_80800350_chwaspstatue(Actor* this, s32 msg, s32 arg2)
     return FALSE;
 }
 
-void chwaspstatue_entrypoint_0(s32 arg0, Unk80132ED0* marker)
+void chwaspstatue_entrypoint_0(s32 arg0, ActorMarker* marker)
 {
     func_80800134_chwaspstatue(actorList_getFromMarker(marker), 4);
 }

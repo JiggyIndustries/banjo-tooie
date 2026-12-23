@@ -58,7 +58,7 @@ void func_800FF44C(void)
 
 void func_800FF4A4(Actor* actor)
 {
-	Unk80132ED0* marker;
+	ActorMarker* marker;
 	s32 i;
 
 	marker = actor->unk0;
@@ -116,7 +116,7 @@ void func_800FF62C(void)
 	s32 actorIterator;
 	f32 sp40[3];
 	s32 pad;
-	Unk80132ED0* temp_s1;
+	ActorMarker* temp_s1;
 	s32 var_s3;
 
 	if (func_800BEC1C() != 0)
@@ -219,7 +219,7 @@ void func_800FF62C(void)
 
 void func_800FFA3C(Actor* actor)
 {
-	Unk80132ED0* sp1C;
+	ActorMarker* sp1C;
 
 	sp1C = actor->unk0;
 	func_800FF3EC(actor);
@@ -230,7 +230,7 @@ void func_800FFA3C(Actor* actor)
 
 
 // func_800FFA88
-void actorMarker_mark_delete(Unk80132ED0* a0)
+void actorMarker_mark_delete(ActorMarker* a0)
 {
     actor_mark_delete(actorList_getFromMarker(a0));
 }
@@ -238,7 +238,7 @@ void actorMarker_mark_delete(Unk80132ED0* a0)
 void actor_mark_delete(Actor* actor)
 {
 	Actor* temp_v0;
-	Unk80132ED0* temp_a2;
+	ActorMarker* temp_a2;
 	actor->unk64_17 = 1;
 	D_80135A50++;
 	temp_a2 = actor->unk40;
@@ -361,7 +361,7 @@ void func_800FFE08(void)
 {
 	s32 i;
 	Actor* actor;
-	Unk80132ED0* marker;
+	ActorMarker* marker;
 
 	i = 0;
 	actor = func_801068A8(&D_80124394);

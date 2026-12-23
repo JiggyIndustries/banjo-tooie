@@ -79,7 +79,7 @@ s32 func_80800194_changlerbossbubble(s32 chr) {
 
 // func_80800200_changlerbossbubble
 s32 changlerbossbubble_eventHandler(Actor* this, s32 msg, s32 arg2) {
-    Unk80132ED0* other;
+    ActorMarker* other;
 
     switch (msg) {
         case EVENT_2C_REMOVE:
@@ -87,7 +87,7 @@ s32 changlerbossbubble_eventHandler(Actor* this, s32 msg, s32 arg2) {
             break;
 
         case EVENT_3E_ACTOR_TOUCHED:
-            other = *(Unk80132ED0**)&arg2;
+            other = *(ActorMarker**)&arg2;
             if (other->unk24_22 == 0 && func_80800194_changlerbossbubble(other->unk18_5) && func_800F7BC8(other->unk18_5, 0x6F, this->unk0) == 2) {
                 actor_disableCollision(this);
                 func_80101FDC(this, 2);

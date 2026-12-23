@@ -179,7 +179,7 @@ void func_80800468_chboilerid(Actor* arg0)
     _mlwave_entrypoint_1(&mem->wave2);
 }
 
-void chboilerid_entrypoint_1(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* marker)
+void chboilerid_entrypoint_1(s32 id, Vtx* src, Vtx* dst, s32 count, ActorMarker* marker)
 {
     BoilerIdMem* mem;
     Vtx* end;
@@ -190,7 +190,7 @@ void chboilerid_entrypoint_1(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0*
     }
 }
 
-void chboilerid_entrypoint_2(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* marker)
+void chboilerid_entrypoint_2(s32 id, Vtx* src, Vtx* dst, s32 count, ActorMarker* marker)
 {
     BoilerIdMem* mem;
     Vtx* end;
@@ -202,7 +202,7 @@ void chboilerid_entrypoint_2(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0*
     }
 }
 
-void chboilerid_entrypoint_3(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* marker)
+void chboilerid_entrypoint_3(s32 id, Vtx* src, Vtx* dst, s32 count, ActorMarker* marker)
 {
     BoilerIdMem* mem;
     Vtx* end;
@@ -213,7 +213,7 @@ void chboilerid_entrypoint_3(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0*
     }
 }
 
-void chboilerid_entrypoint_4(s32 id, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* marker)
+void chboilerid_entrypoint_4(s32 id, Vtx* src, Vtx* dst, s32 count, ActorMarker* marker)
 {
     BoilerIdMem* mem;
     Vtx* end;

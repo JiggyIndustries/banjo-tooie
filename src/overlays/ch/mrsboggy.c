@@ -16,7 +16,7 @@ s32 func_8080070C_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
 s32 func_80800738_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
 void func_80800790_chmrsboggy(Actor* arg0);
 void func_808007CC_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
-void func_80800878_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3);
+void func_80800878_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3);
 void func_80800910_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
 s32 func_80800990_chmrsboggy(void);
 
@@ -293,7 +293,7 @@ void func_808007CC_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_80800878_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
+void func_80800878_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3)
 {
     if (arg3 == NULL) {
         arg3 = arg0->unk0;

@@ -10,7 +10,7 @@ u8 D_80128AE8[0x8];
 s8 Y_POSITION_MODIFIERS[16] = {1, 30, 20, 15, 11, 8, 6, 4, 3, 2, -1, -1, 0, 0, 0, 0};
 
 // Returns TRUE when the marker is the stored caller.
-s32 func_800C0090(Unk80132ED0* marker, s32 arg1) {
+s32 func_800C0090(ActorMarker* marker, s32 arg1) {
     return (arg1 == -1) ? 0 : arg1 == marker->unk12_1;
 }
 
@@ -51,7 +51,7 @@ void func_800C01A8(s16 arg0, s32 arg1) {
 // Matching: the line breaks in this function are needed for the match.
 void func_800C01D8(s32 arg0, s32 arg1) { _gcdialogexec_entrypoint_5(&g_Dialog, arg0, arg1); }
 
-Unk80132ED0* func_800C0208(void) {
+ActorMarker* func_800C0208(void) {
     if (g_Dialog.caller == NULL) {
         return NULL;
     }
@@ -144,7 +144,7 @@ s32 func_800C04C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32,
 }
 
 // func_800C0534
-u32 gcdialog_showDialogConditional(u32 arg0, u32 arg1, f32* arg2, Unk80132ED0* arg3, DialogCallback arg4, DialogCallback arg5, DialogValueCallback arg6, s32 arg7) {
+u32 gcdialog_showDialogConditional(u32 arg0, u32 arg1, f32* arg2, ActorMarker* arg3, DialogCallback arg4, DialogCallback arg5, DialogValueCallback arg6, s32 arg7) {
     u32 ret;
 
     if (g_Dialog.unk180) {
@@ -156,7 +156,7 @@ u32 gcdialog_showDialogConditional(u32 arg0, u32 arg1, f32* arg2, Unk80132ED0* a
 }
 
 // func_800C05B8
-s32 gcdialog_showDialog(s32 arg0, s32 arg1, f32* arg2, Unk80132ED0* arg3, DialogCallback arg4, DialogCallback arg5, s32 arg6) {
+s32 gcdialog_showDialog(s32 arg0, s32 arg1, f32* arg2, ActorMarker* arg3, DialogCallback arg4, DialogCallback arg5, s32 arg6) {
     s32 ret;
 
     if (g_Dialog.unk180) {

@@ -918,7 +918,7 @@ s32 func_80801D94_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
     switch (event) {
         case EVENT_3E_ACTOR_TOUCHED:
             func_80801DD8_chfactorytwinklies(actor,
-                                             (*(Unk80132ED0 **) &arg)->unk18_5);
+                                             (*(ActorMarker **) &arg)->unk18_5);
             break;
         default:
             return 0;

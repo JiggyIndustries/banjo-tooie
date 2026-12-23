@@ -7,6 +7,6 @@
 #include "core2/ml.h"
 #include "core2/actorlist.h"
 
-void _indrv_fx_entrypoint_0(Unk80132ED0*, s32, s32);
+void _indrv_fx_entrypoint_0(ActorMarker*, s32, s32);
 
 #endif

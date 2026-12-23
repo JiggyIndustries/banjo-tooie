@@ -215,7 +215,7 @@ s32 func_80800520_chonearmbandit(Actor* arg0, s32 msg, s32 arg2)
             break;
 
         case EVENT_40_ACTOR_KILLED:
-            _chexploder_entrypoint_4(arg0, &(*(Unk80132ED0**)&arg2)->unk0->unk4, 4);
+            _chexploder_entrypoint_4(arg0, &(*(ActorMarker**)&arg2)->unk0->unk4, 4);
             break;
 
         case EVENT_3D_SPAWN_QUEUE_CALL:

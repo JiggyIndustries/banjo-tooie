@@ -22,7 +22,7 @@ ActorData D_80800770_chjigsaw = {MARKER_052_JIGGY, PROP_21F_JIGGY_REAL, ASSET_61
 ActorData D_808007B8_chjigsaw = {MARKER_158_GENERIC, PROP_524_JIGGY_COLLECT_ALL_DIALOG, 0, 1, NULL, func_808006CC_chjigsaw, NULL, func_8010A730, 0, 0, 0.9f,
     0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{0, 0}}, NULL, NULL};
 
-void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
+void func_80800000_chjigsaw(Actor* arg0, ActorMarker* arg1)
 {
     if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_ANTI_TAMPER_JIGGY) == 0))
     {
@@ -161,7 +161,7 @@ s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
     switch (eventId)
     {
         case EVENT_3E_ACTOR_TOUCHED:
-            func_80800000_chjigsaw(arg0, (Unk80132ED0*)arg2);
+            func_80800000_chjigsaw(arg0, (ActorMarker*)arg2);
             break;
         case EVENT_12_STICK_TO_FLOOR:
             arg0->unk64_19 = arg2;

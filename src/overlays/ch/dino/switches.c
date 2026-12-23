@@ -121,7 +121,7 @@ void func_80800270_chdinoswitches(Actor *actor)
 s32 func_808002B0_chdinoswitches(Actor *actor, s32 msg, s32 arg)
 {
     s32 pad[2];
-    Unk80132ED0 *linked;
+    ActorMarker *linked;
     s32 row;
 
     switch (msg) {
@@ -207,7 +207,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-void chdinoswitches_entrypoint_4(s32 arg0, Unk80132ED0 *arg1)
+void chdinoswitches_entrypoint_4(s32 arg0, ActorMarker *arg1)
 {
     Actor* door;
     Actor* button;

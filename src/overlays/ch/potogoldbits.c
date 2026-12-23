@@ -214,7 +214,7 @@ s32 func_80800618_chpotogoldbits(Actor* arg0, s32 msg, s32 arg2)
     return FALSE;
 }
 
-void chpotogoldbits_entrypoint_1(s32 arg0, Unk80132ED0 *arg1)
+void chpotogoldbits_entrypoint_1(s32 arg0, ActorMarker *arg1)
 {
     event_sendToActorsOfType(PROP_408_CCL_POT_O_GOLD_PLATFORM, EVENT_08_DEACTIVATE, 0);
 }

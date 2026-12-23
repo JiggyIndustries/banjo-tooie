@@ -103,7 +103,7 @@ void susubgame_entrypoint_5(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, s32 
     }
 }
 
-void susubgame_entrypoint_6(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, Unk80132ED0* arg4)
+void susubgame_entrypoint_6(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, ActorMarker* arg4)
 {
     if (arg4 == NULL) {
         arg4 = arg0->unk0;
@@ -120,7 +120,7 @@ void susubgame_entrypoint_6(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, Unk8
     }
 }
 
-void susubgame_entrypoint_7(Actor* arg0, SubGame* arg1, s32* arg2, s32 arg3, Unk80132ED0* arg4)
+void susubgame_entrypoint_7(Actor* arg0, SubGame* arg1, s32* arg2, s32 arg3, ActorMarker* arg4)
 {
     s32 i;
 
@@ -143,7 +143,7 @@ void susubgame_entrypoint_7(Actor* arg0, SubGame* arg1, s32* arg2, s32 arg3, Unk
     }
 }
 
-void susubgame_entrypoint_8(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, Unk80132ED0* arg4)
+void susubgame_entrypoint_8(Actor* arg0, SubGame* arg1, s32 arg2, s32 arg3, ActorMarker* arg4)
 {
     s32 i;
 

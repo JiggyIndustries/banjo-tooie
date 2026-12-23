@@ -10,7 +10,7 @@
 #include "zoomboxsprites.h"
 
 struct UNKfunc_800DBEB0_ARG0;
-struct Unk80132ED0;
+struct ActorMarker;
 
 // This hacky structure allows coords to be accessed using
 // coord->x, coord->y and coord->z, but also as
@@ -32,7 +32,7 @@ typedef struct {
 
 // size: 0xC
 typedef struct {
-    /* 0x00 */ struct Unk80132ED0 *unk0;
+    /* 0x00 */ struct ActorMarker *unk0;
     /* 0x04 */ s16 unk4;
     /* 0x06 */ s16 unk6;
     /* 0x08 */ s16 unk8;
@@ -44,21 +44,21 @@ typedef struct {
     /* 0x0A */ u16 unkA_2 : 1;
     /* 0x0A */ u16 unkA_1 : 1;
     /* 0x0A */ u16 unkA_0 : 1;
-} Unk80132ED0_2;
+} ActorMarker_2;
 
 typedef struct {
-    void (*collisionFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *);
-    void (*collision2Func)(struct Unk80132ED0 *, struct Unk80132ED0 *);
-    void (*dieFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *);
-    void (*damageFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *, s32);
-    s32 (*hitCheckFunc)(struct Unk80132ED0 *, struct Unk80132ED0 *); // a zero return skips the hit
+    void (*collisionFunc)(struct ActorMarker *, struct ActorMarker *);
+    void (*collision2Func)(struct ActorMarker *, struct ActorMarker *);
+    void (*dieFunc)(struct ActorMarker *, struct ActorMarker *);
+    void (*damageFunc)(struct ActorMarker *, struct ActorMarker *, s32);
+    s32 (*hitCheckFunc)(struct ActorMarker *, struct ActorMarker *); // a zero return skips the hit
 } CallbackTable;
 
 struct Unk800CD6B4;
 
 // size: unknown
-typedef struct Unk80132ED0 {
-    /* 0x00 */ Unk80132ED0_2* unk0;
+typedef struct ActorMarker {
+    /* 0x00 */ ActorMarker_2* unk0;
     /* 0x04 */ struct UNKfunc_800DBEB0_ARG0 *unk4;
     /* 0x08 */ CallbackTable* (*unk8)(void);
     /* 0x0C */ struct Unk800CD6B4 *(*unkC)(void);
@@ -96,18 +96,18 @@ typedef struct Unk80132ED0 {
     /* 0x28 */ u32 unk28_1 : 8;
     /* 0x28 */ u32 unk28_0 : 1;
     /* 0x2C */ u32 unk2C;
-} Unk80132ED0;
+} ActorMarker;
 
 // size: unknown
 typedef struct Actor {
-    /* 0x00 */ Unk80132ED0* unk0;
+    /* 0x00 */ ActorMarker* unk0;
     /* 0x04 */ f32 position[3];
     /* 0x10 */ struct ActorData *(*pointerToSyscallEntry)(void);
     /* 0x14 */ u32 unk14;
     /* 0x18 */ u32 actorData[8]; //Cast this array to struct in actor
     /* 0x38 */ f32 scale;
-    /* 0x3C */ Unk80132ED0* unk3C; //Child Object?
-    /* 0x40 */ Unk80132ED0* unk40; //Shadow Reference?
+    /* 0x3C */ ActorMarker* unk3C; //Child Object?
+    /* 0x40 */ ActorMarker* unk40; //Shadow Reference?
     /* 0x44 */ f32 rotation[3];
     union {
         /* 0x50 */ f32 unk50;

@@ -357,14 +357,14 @@ void chjinjo_update(Actor* arg0)
     }
 }
 
-void chjinjo_entrypoint_4(Unk80132ED0 *arg0, s32 arg1, s32 arg2)
+void chjinjo_entrypoint_4(ActorMarker *arg0, s32 arg1, s32 arg2)
 {
     _glcutDll_entrypoint_6(0x142U, 0x84U);
 }
 
 s32 chjinjo_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
 {
-    Unk80132ED0* pad;
+    ActorMarker* pad;
     s32 sp40;
     s32 var_v0;
 
@@ -397,7 +397,7 @@ s32 chjinjo_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
         _suexpression_entrypoint_8(arg0, 1U);
         break;
     case EVENT_3E_ACTOR_TOUCHED:
-        pad = (Unk80132ED0 *) arg2;
+        pad = (ActorMarker *) arg2;
         if ((s32)arg0->unk70_10 < 5)
         {
             if (func_8010A6B0(arg0, pad->unk18_5))
