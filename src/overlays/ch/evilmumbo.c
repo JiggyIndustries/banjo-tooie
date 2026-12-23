@@ -182,7 +182,7 @@ ActorData D_808044F0_chevilmumbo = {MARKER_05C_MINGY_JONGO_SPELL, PROP_37D_MINGY
     func_80803388_chevilmumbo, actor_new, {{0, 0}}, func_808034C8_chevilmumbo,
     NULL};
 f32 D_80804538_chevilmumbo[3] = {661.0f, 0.0f, 310.0f};
-ActorData D_80804544_chevilmumbo = {MARKER_05D_MINGY_JONGO_UNKNOWN, PROP_37E_MINGY_JONGO_UNKNOWN, ASSET_823_MODEL_CCL_UNKNOWN, 1, NULL, func_80803700_chevilmumbo, func_80105834, actor_draw,
+ActorData D_80804544_chevilmumbo = {MARKER_05D_MINGY_JONGO_FLOOR_SLAB, PROP_37E_MINGY_JONGO_FLOOR_SLAB, ASSET_823_MODEL_CCL_UNKNOWN, 1, NULL, func_80803700_chevilmumbo, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 3076}}, func_80803918_chevilmumbo, NULL, 0, 0, func_80803920_chevilmumbo,
     actor_new, {{-32768, 2}}, func_8080395C_chevilmumbo, NULL};
 ActorData D_8080458C_chevilmumbo = {MARKER_158_GENERIC, PROP_380_MINGY_JONGO_WAND_GLOW, ASSET_6B6_MODEL_WAND_GLOW, 1, NULL, func_80803B50_chevilmumbo, func_80105834, func_8080398C_chevilmumbo,
@@ -1463,7 +1463,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
 
                 case 0: {
                     Actor *spawned;
-                    spawned = func_80108528(PROP_37E_MINGY_JONGO_UNKNOWN, D_80804400_chevilmumbo, 0, &actor);
+                    spawned = func_80108528(PROP_37E_MINGY_JONGO_FLOOR_SLAB, D_80804400_chevilmumbo, 0, &actor);
                     spawned->unk3C = actor->unk0;
                 }
             }

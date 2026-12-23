@@ -41,7 +41,7 @@ ActorData D_8080099C_chmrsicecube = {MARKER_0A7_MILDRED_ICE_CUBE, PROP_3E1_MILDR
     func_808003BC_chmrsicecube, 0x3E8, 0, 0.0f, 0, 0, {{0, 2336}}, NULL, func_80108ED0,
     0xC, 0, func_80800018_chmrsicecube, actor_new, {{-32640, 25602}}, func_80800260_chmrsicecube,
     NULL};
-ActorData D_808009E4_chmrsicecube = {MARKER_0A8_BREAKABLE_UNKNOWN, PROP_3E2_HFP_ICE_CUBE, ASSET_7AC_MODEL_HFP_ICE_CUBE, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
+ActorData D_808009E4_chmrsicecube = {MARKER_0A8_HFP_BREAKABLE, PROP_3E2_HFP_ICE_CUBE, ASSET_7AC_MODEL_HFP_ICE_CUBE, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
     0, 0, 0.0f, 0, 0, {{0, 2176}}, NULL, func_80108ED0, 0xC, 0, func_80800018_chmrsicecube,
     actor_new, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};

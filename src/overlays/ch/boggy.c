@@ -56,7 +56,7 @@ s16 D_80800830_chboggy[8] = {774, 19, SFX_666_BOGGY_UNKNOWN, 23, 8000, 9000, 15,
 ActorData D_80800840_chboggy = {MARKER_379_BOGGY, PROP_4A5_BOGGY, ASSET_8F1_MODEL_BOGGY, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
     0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, actor_new,
     {{-32768, 13318}}, func_808000EC_chboggy, NULL};
-ActorData D_80800888_chboggy = {MARKER_158_GENERIC, PROP_530_BOGGYS_IGLOO_UNKNOWN, ASSET_5EE_MODEL_HFP_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80800888_chboggy = {MARKER_158_GENERIC, PROP_530_BOGGYS_IGLOO_SLED, ASSET_5EE_MODEL_HFP_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_80800634_chboggy, actor_new, {{-32760,
     11266}}, NULL, NULL};
 

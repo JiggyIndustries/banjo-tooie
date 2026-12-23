@@ -337,7 +337,7 @@ void idbounce_entrypoint_4(IdBounceData *data, s32 mesh_id, GlIdMake *param_2, s
             case PROP_4C7_CCL_BOUNCE_2:
             case PROP_50B_CRASH_MAT:
             case PROP_50C_JELLY_CASTLE:
-            case PROP_531_JRL_JUKEBOX_UNKNOWN:
+            case PROP_531_JRL_JOLLYS_BED:
                 data->mode = 3;
                 break;
             default:

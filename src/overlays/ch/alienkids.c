@@ -172,7 +172,7 @@ ActorData D_8080216C_chalienkids = {MARKER_158_GENERIC, PROP_458_ALIEN_KID_3, AS
     func_80800D58_chalienkids, 0x7D0, 0, 1.4f, 0, 0, {{16388, 288}}, func_80801138_chalienkids,
     NULL, 0x34, 0, func_80800408_chalienkids, actor_new, {{-32768, 29714}}, func_80800648_chalienkids,
     NULL};
-ActorData D_808021B4_chalienkids = {MARKER_0A8_BREAKABLE_UNKNOWN, PROP_459_ALIEN_KID_BILL_DRILL_BOULDER, ASSET_7F8_MODEL_HFP_ALIEN_KID_BILL_DRILL_BOULDER, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
+ActorData D_808021B4_chalienkids = {MARKER_0A8_HFP_BREAKABLE, PROP_459_ALIEN_KID_BILL_DRILL_BOULDER, ASSET_7F8_MODEL_HFP_ALIEN_KID_BILL_DRILL_BOULDER, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
     0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80801A50_chalienkids,
     actor_new, {{-32768, 10240}}, func_80801B40_chalienkids, NULL};
 subaddiedialog_UnkStruct2 D_808021FC_chalienkids = {FLAG_371_DIALOG_HFP_ALIEN_KID_3, 0, 250, ZOOMBOX_SPRITE_B7_ALIEN_KID_1, 0, 12, 6, 60, 10};

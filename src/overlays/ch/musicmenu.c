@@ -202,7 +202,7 @@ static f32 D_8080155C_chmusicmenu_rest[6] = {-500.0f, 0.0f, -2000.0f, -320.0f, 2
 ActorData D_8080157C_chmusicmenu = {MARKER_158_GENERIC, PROP_1A5_JRL_JUKEBOX, ASSET_99C_MODEL_JRL_JUKEBOX, 6, NULL, func_80800DA4_chmusicmenu, func_80105834, func_80800F98_chmusicmenu,
     0, 0, 0.0f, 0, 0, {{0, 3073}}, func_80800F50_chmusicmenu, NULL, 0, 0, func_80800CBC_chmusicmenu,
     actor_new, {{-32768, 9218}}, func_80801040_chmusicmenu, NULL};
-ActorData D_808015C4_chmusicmenu = {MARKER_158_GENERIC, PROP_531_JRL_JUKEBOX_UNKNOWN, ASSET_9A3_MODEL_JRL_JUKEBOX_UNKNOWN, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+ActorData D_808015C4_chmusicmenu = {MARKER_158_GENERIC, PROP_531_JRL_JOLLYS_BED, ASSET_9A3_MODEL_JRL_JUKEBOX_UNKNOWN, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{0, 6152}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768, 11266}}, NULL,
     NULL};
 ActorData D_8080160C_chmusicmenu = {MARKER_158_GENERIC, PROP_534_JOLLY_ROGER_DANCING, ASSET_6D6_MODEL_JOLLY_ROGER, 1, D_8080147C_chmusicmenu, NULL, func_80105834, actor_draw,

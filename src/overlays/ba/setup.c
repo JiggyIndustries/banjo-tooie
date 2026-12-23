@@ -220,7 +220,7 @@ Prop *func_808006F0_basetup(s32 arg0)
 
 Prop *func_8080071C_basetup(s32 arg0)
 {
-    s32 id = PROP_052_EXIT_SETUP_UNKNOWN;
+    s32 id = PROP_052_ENTRY_WALK_START;
 
     if (demo_isActive()) {
         return NULL;
