@@ -259,12 +259,12 @@ s32 chchuffycont_entrypoint_0(MapId* arg0, s32* arg1)
         }
         *arg0 = D_80800B20_chchuffycont[i].map;
         *arg1 = 2;
-        if (flag_getValue(FLAG2_66B_UNKNOWN)) {
+        if (flag_getValue(FLAG2_66B_TRAIN_DEPARTED)) {
             func_800A7A5C();
         } else if (_gcsectionDll_entrypoint_4(*arg0) != _gcsectionDll_entrypoint_4(MAP_D0_GGM_CHUFFYS_CAB)) {
             func_800A8230();
         }
-        flag_setValue(FLAG2_66B_UNKNOWN, FALSE);
+        flag_setValue(FLAG2_66B_TRAIN_DEPARTED, FALSE);
         return TRUE;
     }
     map = map_getCurrent();

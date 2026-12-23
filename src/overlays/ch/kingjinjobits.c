@@ -49,7 +49,7 @@ void func_80800014_chkingjinjobits(Actor* arg0)
             break;
 
         case 4:
-            if (flag_getValue(FLAG2_67A_UNKNOWN)) {
+            if (flag_getValue(FLAG2_67A_CS_JINGALING_PALACE_DRAIN_STARTED)) {
                 func_800BF744(3, 1);
                 flag_setValueTrue(FLAG_360_JINGALING_LIFE_SAPPED);
                 func_80101FDC(arg0, 5);
@@ -66,7 +66,7 @@ void func_80800014_chkingjinjobits(Actor* arg0)
             break;
 
         case 6:
-            if (flag_getValue(FLAG2_67B_UNKNOWN)) {
+            if (flag_getValue(FLAG2_67B_CS_JINGALING_PALACE_FIX_STARTED)) {
                 func_80101FDC(arg0, 7);
                 func_800BF744(3, 1);
             }

@@ -212,7 +212,7 @@ void func_80800104_chevilspirit(Actor *actor)
                 _subaddiefade_entrypoint_3(actor);
                 func_8010A828(actor, 0xC);
                 func_80102424(actor, 4);
-                flag_setValueFalse(FLAG2_6A7_UNKNOWN);
+                flag_setValueFalse(FLAG2_6A7_EVIL_SPIRIT_ACTIVE);
             }
             break;
         case 4:

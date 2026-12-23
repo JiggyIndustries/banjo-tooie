@@ -113,8 +113,8 @@ void func_80800204_chtransparentfish(Actor* arg0)
 
 void func_808002B8_chtransparentfish(Actor* arg0)
 {
-    if (!flag_getValue(FLAG3_9F4_UNKNOWN)) {
-        flag_setValueTrue(FLAG3_9F4_UNKNOWN);
+    if (!flag_getValue(FLAG3_9F4_JRL_SEEMEE_PATTERN_APPLIED)) {
+        flag_setValueTrue(FLAG3_9F4_JRL_SEEMEE_PATTERN_APPLIED);
         func_80800B60_chtransparentfish();
     }
     arg0->unk6C_0 = func_80800EE0_chtransparentfish(arg0->unk6C_21);
@@ -256,7 +256,7 @@ void func_80800AC4_chtransparentfish(Actor* arg0, f32* arg1, s32 arg2)
 
 void func_80800B30_chtransparentfish(Actor *arg0)
 {
-    flag_setValueFalse(FLAG3_9F4_UNKNOWN);
+    flag_setValueFalse(FLAG3_9F4_JRL_SEEMEE_PATTERN_APPLIED);
 }
 
 ActorData* chtransparentfish_entrypoint_0(void)

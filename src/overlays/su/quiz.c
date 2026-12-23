@@ -196,9 +196,9 @@ int suquiz_entrypoint_3(void)
     if (flag_getValue(FLAG_441_CK_TOWER_OF_TRAGEDY_WON)) {
         return 4;
     }
-    if (flag_getValue(FLAG2_6E3_UNKNOWN)) {
-        flag_setValueFalse(FLAG2_6E3_UNKNOWN);
-        flag_setValueFalse(FLAG2_6EB_UNKNOWN);
+    if (flag_getValue(FLAG2_6E3_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ACTIVE)) {
+        flag_setValueFalse(FLAG2_6E3_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ACTIVE);
+        flag_setValueFalse(FLAG2_6EB_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ENDED);
         return 5;
     }
     switch (flag_getMultipleValue(FLAG_442_CK_TOWER_OF_TRAGEDY_STAGE, 3)) {
@@ -331,7 +331,7 @@ s32 suquiz_entrypoint_16(void)
 
 s32 suquiz_entrypoint_17(void)
 {
-    return flag_getValue(FLAG2_6E3_UNKNOWN);
+    return flag_getValue(FLAG2_6E3_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ACTIVE);
 }
 
 // Sets the round flags 0x441/0x442.
@@ -473,16 +473,16 @@ void suquiz_entrypoint_23(void)
 void suquiz_entrypoint_24(s32 param_0, unsigned int param_1)
 {
     D_80127614->unk34 = param_1;
-    flag_setValueTrue(FLAG2_6E3_UNKNOWN);
-    flag_setValueFalse(FLAG2_6EB_UNKNOWN);
+    flag_setValueTrue(FLAG2_6E3_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ACTIVE);
+    flag_setValueFalse(FLAG2_6EB_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ENDED);
     _glcutDll_entrypoint_6(param_0, 0x8A);
 }
 
 void suquiz_entrypoint_25(void)
 {
-    if (!flag_getValue(FLAG2_6EB_UNKNOWN)) {
+    if (!flag_getValue(FLAG2_6EB_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ENDED)) {
         _glcutDll_entrypoint_17();
-        flag_setValueTrue(FLAG2_6EB_UNKNOWN);
+        flag_setValueTrue(FLAG2_6EB_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ENDED);
     }
 }
 

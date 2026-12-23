@@ -248,7 +248,7 @@ void func_80800030_chboilerboss(Actor *actor)
     s32 marker_count;
     s32 player;
     boss = actor_getAdditionalMem(actor, 0);
-    flag_setValueFalse(FLAG2_670_UNKNOWN);
+    flag_setValueFalse(FLAG2_670_GGM_OLD_KING_COAL_MAXIMUM_TEMPERATURE);
     if (flag_getValue(FLAG_086_GGM_OLD_KING_COAL_DEFEATED) && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
         actor_mark_delete(actor);
@@ -369,7 +369,7 @@ void func_80800324_chboilerboss(Actor *actor)
                 parts_left = 3 - actor->unk0->unk28_11 -
                           actor->unk0->unk28_12 - actor->unk0->unk28_13;
                 if (func_800CEAD0(0)) {
-                    flag_setValueTrue(FLAG2_670_UNKNOWN);
+                    flag_setValueTrue(FLAG2_670_GGM_OLD_KING_COAL_MAXIMUM_TEMPERATURE);
                     func_8080221C_chboilerboss(actor, 1, 1e10f);
                 } else {
                     func_8080221C_chboilerboss(actor, 1, 5.0f);
@@ -1125,7 +1125,7 @@ void func_808022BC_chboilerboss(Actor *actor)
     }
 
     flag_setValueTrue(FLAG_086_GGM_OLD_KING_COAL_DEFEATED);
-    flag_setValueFalse(FLAG2_670_UNKNOWN);
+    flag_setValueFalse(FLAG2_670_GGM_OLD_KING_COAL_MAXIMUM_TEMPERATURE);
 }
 
 void func_8080238C_chboilerboss(Actor *actor, s32 text_id, s32 flags)

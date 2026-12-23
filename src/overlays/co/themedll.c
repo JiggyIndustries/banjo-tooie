@@ -136,11 +136,11 @@ void cothemedll_entrypoint_2(ThemeState* arg0, s32 map)
             musicTrack_release(id);
         }
     }
-    if (flag_getAndSetValue(FLAG2_674_UNKNOWN, 0) == 0)
+    if (flag_getAndSetValue(FLAG2_674_THEME_KEEP_MUSIC_OVERRIDE, 0) == 0)
     {
         func_800FDC28(0);
     }
-    if (flag_getAndSetValue(FLAG2_675_UNKNOWN, 0) == 0)
+    if (flag_getAndSetValue(FLAG2_675_THEME_KEEP_AMBIENT_SOUNDS, 0) == 0)
     {
         for (i = 0; i < 2; i++)
         {
@@ -241,7 +241,7 @@ void cothemedll_entrypoint_4(ThemeState* arg0, s32 prevMap)
     s32 id;
 
     arg0->unk12 = 1;
-    if (flag_getValue(FLAG2_674_UNKNOWN) == 0)
+    if (flag_getValue(FLAG2_674_THEME_KEEP_MUSIC_OVERRIDE) == 0)
     {
         func_800FDC28(0);
     }

@@ -81,7 +81,7 @@ void func_8080000C_chboilerid(Actor* arg0)
     mem->unk58 = D_80800D00_chboilerid[i].unk1A;
     mem->unk5A = D_80800D00_chboilerid[i].unk18;
     mem->unk5C = D_80800D00_chboilerid[i].unk1C;
-    flag_setValueFalse(FLAG2_66F_UNKNOWN);
+    flag_setValueFalse(FLAG2_66F_GGM_CHUFFY_BOILER_STOKED);
 }
 
 void func_80800128_chboilerid(Actor* arg0)
@@ -125,7 +125,7 @@ void func_80800128_chboilerid(Actor* arg0)
             if (timer_reachedZero(&mem->unk1C)) {
                 mem->unk1C = 0.0f;
                 func_80101FDC(arg0, 1);
-                flag_setValue(FLAG2_66F_UNKNOWN, FALSE);
+                flag_setValue(FLAG2_66F_GGM_CHUFFY_BOILER_STOKED, FALSE);
                 hudtimer_popWaterType();
             }
             break;
@@ -151,7 +151,7 @@ s32 func_808003AC_chboilerid(Actor* arg0, s32 msg, s32 arg2)
 
 void func_808003EC_chboilerid(Actor* arg0)
 {
-    flag_setValueFalse(FLAG2_66F_UNKNOWN);
+    flag_setValueFalse(FLAG2_66F_GGM_CHUFFY_BOILER_STOKED);
     hudtimer_popWaterType();
 }
 
@@ -319,7 +319,7 @@ void chboilerid_entrypoint_6(Actor* arg0, f32 time)
     mem->unk5A = D_80800D00_chboilerid[i].unk18;
     mem->unk5C = D_80800D00_chboilerid[i].unk1C;
     func_80101FDC(arg0, 2);
-    flag_setValue(FLAG2_66F_UNKNOWN, TRUE);
+    flag_setValue(FLAG2_66F_GGM_CHUFFY_BOILER_STOKED, TRUE);
     hudtimer_pushWaterType(3);
 }
 

@@ -212,7 +212,7 @@ void func_800991B0(PlayerState* self)
     s32 sp20;
 
     sp24 = func_800EA068(8) == 0;
-    sp20 = flag_getValue(FLAG2_6B5_UNKNOWN);
+    sp20 = flag_getValue(FLAG2_6B5_MAP_HAS_WATER);
     if (baenablemask_isEnabled(self, 0x20) != 0)
     {
         func_80092AB0(self);

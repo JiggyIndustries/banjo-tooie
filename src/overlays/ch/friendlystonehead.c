@@ -164,7 +164,7 @@ void func_80800328_chfriendlystonehead(Actor* this)
     if (done && !collectable_isSpawned(JIGGY_3_MT_MAYAN_KICKBALL, TYPE_1_JIGGY)) {
         func_80800830_chfriendlystonehead(this, ASSET_F20_DIALOG_STONY_MT_MAYAN_KICKBALL_FINAL_WIN);
         _capod_entrypoint_13(this->unk0, NULL, 1, 0x2010);
-    } else if (flag_getAndSetValue(FLAG3_9CA_UNKNOWN, 0)) {
+    } else if (flag_getAndSetValue(FLAG3_9CA_MT_MAYAN_KICKBALL_ROUND_LOST_LAST, 0)) {
         func_80800830_chfriendlystonehead(this, ASSET_F22_DIALOG_STONY_MT_MAYAN_KICKBALL_LOSE_LAST);
     } else if (flag_getAndSetValue(FLAG3_9CB_MT_MAYAN_KICKBALL_ROUND_WON, 0)) {
         func_808002F8_chfriendlystonehead();
@@ -185,7 +185,7 @@ void func_80800444_chfriendlystonehead(Actor* this)
     done = flag_getValue(FLAG3_A17_HFP_COLOSSEUM_KICKBALL_ROUND_WON) && flag_getValue(FLAG_369_HFP_COLOSSEUM_KICKBALL_SEMIFINAL_WON);
     if (done && !collectable_isSpawned(JIGGY_44_HFP_COLOSSEUM_KICKBALL, TYPE_1_JIGGY)) {
         func_80800830_chfriendlystonehead(this, ASSET_127E_DIALOG_KICKBALL_STONY_HFP_CHAMPION);
-    } else if (flag_getAndSetValue(FLAG3_A16_UNKNOWN, 0)) {
+    } else if (flag_getAndSetValue(FLAG3_A16_HFP_COLOSSEUM_KICKBALL_ROUND_LOST_LAST, 0)) {
         func_80800830_chfriendlystonehead(this, ASSET_1280_DIALOG_KICKBALL_STONY_HFP_LOSE_LAST);
     } else if (flag_getAndSetValue(FLAG3_A17_HFP_COLOSSEUM_KICKBALL_ROUND_WON, 0)) {
         if (!flag_getValue(FLAG_368_HFP_COLOSSEUM_KICKBALL_QUARTERFINAL_WON)) {

@@ -122,7 +122,7 @@ void func_80800018_chfireicestorm(Actor *actor)
     s32 defeated_flag;
     s32 intro_flag;
 
-    flag_setValueFalse(FLAG3_9FB_UNKNOWN);
+    flag_setValueFalse(FLAG3_9FB_HFP_DRAGON_BROTHERS_STORM_ACTIVE);
     if (actor->unk74_7 != 0x32) {
         actor->unk64_20 = 1;
     } else {
@@ -199,7 +199,7 @@ void func_808001CC_chfireicestorm(Actor *actor)
 
 void func_80800360_chfireicestorm(Actor *arg0)
 {
-    flag_setValueFalse(FLAG3_9FB_UNKNOWN);
+    flag_setValueFalse(FLAG3_9FB_HFP_DRAGON_BROTHERS_STORM_ACTIVE);
 }
 
 s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
@@ -286,7 +286,7 @@ void func_80800558_chfireicestorm(Actor *actor, s32 state)
             actor->unk58 = 15.0f;
             FIREICESTORM_DATA(actor)->unkC = rand_fBounded(3.0f, 4.0f);
     }
-    flag_setValue(FLAG3_9FB_UNKNOWN, flag_value);
+    flag_setValue(FLAG3_9FB_HFP_DRAGON_BROTHERS_STORM_ACTIVE, flag_value);
 }
 
 // Spawns a rock 2500 units above the player.
@@ -366,7 +366,7 @@ int func_808009C8_chfireicestorm(Actor *actor)
 {
     if (actor->unk64_19)
         return 0;
-    if (flag_getValue(FLAG3_A24_UNKNOWN)) {
+    if (flag_getValue(FLAG3_A24_HFP_PLAYER_NEAR_STONE_BUILDING)) {
         func_80101FDC(actor, 5);
         actor_queueSpawnCall(actor, 1);
         actor->unk64_19 = 1;

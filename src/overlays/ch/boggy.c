@@ -187,15 +187,15 @@ void func_80800554_chboggy(Actor* arg0)
         frame = _idglowa_entrypoint_1(glow) * 32.0f;
         if (frame == 0x13)
         {
-            flag_setValueTrue(FLAG3_A2E_UNKNOWN);
+            flag_setValueTrue(FLAG3_A2E_HFP_BOGGY_SFX_PENDING);
         }
-        if ((frame == 0x12) && flag_getValue(FLAG3_A2E_UNKNOWN))
+        if ((frame == 0x12) && flag_getValue(FLAG3_A2E_HFP_BOGGY_SFX_PENDING))
         {
             id = sfxsource_runCommandList(0, NULL, D_80800830_chboggy);
             func_800C36F4(id, 1);
             func_800C3A40(id, 1.0f, 1.4f, 1.0f);
             func_800C3BDC(id);
-            flag_setValueFalse(FLAG3_A2E_UNKNOWN);
+            flag_setValueFalse(FLAG3_A2E_HFP_BOGGY_SFX_PENDING);
         }
     }
 }

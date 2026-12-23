@@ -132,7 +132,7 @@ void sujiggy_entrypoint_8(void)
     }
     flag_setValue(FLAG5_D74_TEMPCOPY_DIALOG_JIGGYWIGGY_TIMER_REMOVED, flag_getValue(FLAG_57B_DIALOG_JIGGYWIGGY_TIMER_REMOVED));
     flag_setMultipleValue(FLAG5_D50_JIGGYWIGGY_CHALLENGE, sp24, 4);
-    flag_setValueFalse(FLAG5_D73_UNKNOWN);
+    flag_setValueFalse(FLAG5_D73_JIGGYWIGGY_SPECIAL_TIME_RECORD_PENDING);
     func_800FE844(2);
     func_800FE734(1);
     comusic_playTrack(0x2E);
@@ -228,10 +228,10 @@ s32 sujiggy_entrypoint_14(void)
     }
     flag_setValueFalse(FLAG5_D4F_JIGGYWIGGY_RETURNING);
     flag_setValueFalse(FLAG5_D4E_JIGGYWIGGY_CHALLENGE_ON);
-    if (flag_getValue(FLAG5_D73_UNKNOWN) != 0)
+    if (flag_getValue(FLAG5_D73_JIGGYWIGGY_SPECIAL_TIME_RECORD_PENDING) != 0)
     {
         minigameRecords_submit(1, RECORD_96_JIGGYWIGGY_SPECIAL_TIME, sujiggy_entrypoint_24());
-        flag_setValueFalse(FLAG5_D73_UNKNOWN);
+        flag_setValueFalse(FLAG5_D73_JIGGYWIGGY_SPECIAL_TIME_RECORD_PENDING);
     }
     return sp1C;
 }

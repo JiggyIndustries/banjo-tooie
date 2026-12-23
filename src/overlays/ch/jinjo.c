@@ -56,7 +56,7 @@ void func_80800000_chjinjo(Actor* arg0)
     u32 var_v0;
 
     arg0->unk79_4 = 1;
-    if (flag_getValue(FLAG2_653_UNKNOWN) != 0)
+    if (flag_getValue(FLAG2_653_JINJOS_HIDDEN) != 0)
     {
         actor_mark_delete(arg0);
     }

@@ -926,8 +926,8 @@ void func_80801DE0_chinflatableboss(Actor *actor)
     _chappearfx_entrypoint_1(
         func_80108528(PROP_13E_BOXING_GLOVE, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor), 0x22, 0, 1.0f);
     func_80108528(PROP_36E_BOXING_GLOVE_MOLEHILL, anchor->unk254[0].position, (s32) anchor->unk254[0].rotation, &actor);
-    if (!flag_getValue(FLAG2_6AC_UNKNOWN)) {
-        flag_setValueTrue(FLAG2_6AC_UNKNOWN);
+    if (!flag_getValue(FLAG2_6AC_WW_MR_PATCH_BOXING_GLOVE_CUTSCENE)) {
+        flag_setValueTrue(FLAG2_6AC_WW_MR_PATCH_BOXING_GLOVE_CUTSCENE);
         func_80802A00_chinflatableboss(actor, 8, 0x30);
     } else {
         func_80802A9C_chinflatableboss(actor);

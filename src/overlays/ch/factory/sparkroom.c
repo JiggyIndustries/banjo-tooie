@@ -400,7 +400,7 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
         case EVENT_07_ACTIVATE:
             if (flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                 if (!flag_getValue(FLAG_1BC_GI_QUALITY_CONTROL_FAN_CUTSCENE)) {
-                    flag_setValueTrue(FLAG3_A04_UNKNOWN);
+                    flag_setValueTrue(FLAG3_A04_GI_QUALITY_CONTROL_FAN_CUTSCENE_ACTIVE);
                     _glcutDll_entrypoint_6(0x10D, 0x41);
                     return 1;
                 }

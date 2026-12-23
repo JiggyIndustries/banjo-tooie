@@ -2398,7 +2398,7 @@ s32 func_8080413C_chgameselect(Actor *actor)
     func_8080218C_chgameselect(actor->unk79_4, 1);
     func_80801658_chgameselect(GAMESELECT_DATA(actor)->unk10, 1);
     func_80803D00_chgameselect(actor->unk79_4 + 8, 1);
-    flag_setValue(FLAG5_D69_UNKNOWN, func_80803718_chgameselect());
+    flag_setValue(FLAG5_D69_ANY_SAVE_FILE_EXISTS, func_80803718_chgameselect());
     func_80803888_chgameselect(
         actor, func_808037C0_chgameselect(actor->unk79_4), 0);
     return -1;

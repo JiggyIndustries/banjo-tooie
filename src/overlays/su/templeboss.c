@@ -17,7 +17,7 @@ void sutempleboss_entrypoint_0(Prop* arg0, s32* map, s32* exit)
     switch (map_getCurrent()) {
         case MAP_177_MT_SLIGHTLY_SACRED_CHAMBER:
             *map = MAP_178_MT_INSIDE_TARGITZAN_TEMPLE;
-            if (flag_getValue(FLAG3_9D2_UNKNOWN)) {
+            if (flag_getValue(FLAG3_9D2_MT_SLIGHTLY_SACRED_CHAMBER_VIA_EXIT_2)) {
                 *exit = 2;
             } else {
                 *exit = 1;
@@ -25,7 +25,7 @@ void sutempleboss_entrypoint_0(Prop* arg0, s32* map, s32* exit)
             break;
         case MAP_17A_MT_TARGITZAN_BOSS:
             *map = MAP_178_MT_INSIDE_TARGITZAN_TEMPLE;
-            if (flag_getValue(FLAG3_9D2_UNKNOWN)) {
+            if (flag_getValue(FLAG3_9D2_MT_SLIGHTLY_SACRED_CHAMBER_VIA_EXIT_2)) {
                 *exit = 1;
             } else {
                 *exit = 2;
@@ -38,14 +38,14 @@ void sutempleboss_entrypoint_0(Prop* arg0, s32* map, s32* exit)
             ml_vec3s_to_vec3f(other, _gccubesearch_entrypoint_15(PROP_002_EXIT_2, 0, pos)->position);
             side = (dist < ml_vec3f_distance_sq(pos, other)) ? 0 : 1;
             if (collectable_isCollected(JIGGY_2_MT_TARGITZAN_SLIGHTLY_SACRED_CHAMBER, TYPE_1_JIGGY)) {
-                if (flag_getValue(FLAG3_9D2_UNKNOWN)) {
+                if (flag_getValue(FLAG3_9D2_MT_SLIGHTLY_SACRED_CHAMBER_VIA_EXIT_2)) {
                     boss = side ^ 1;
                 } else {
                     boss = side;
                 }
             } else {
                 boss = 0;
-                flag_setValue(FLAG3_9D2_UNKNOWN, side);
+                flag_setValue(FLAG3_9D2_MT_SLIGHTLY_SACRED_CHAMBER_VIA_EXIT_2, side);
             }
             if (boss) {
                 *map = MAP_17A_MT_TARGITZAN_BOSS;

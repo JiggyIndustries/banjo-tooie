@@ -27,12 +27,12 @@ void func_80800000_chlavaexplodbuild(Actor* arg0)
 // func_80800048_chlavaexplodbuild
 void chlavaexplodbuild_update(Actor* arg0)
 {
-    flag_setValue(FLAG3_A24_UNKNOWN, func_8010CB0C(arg0->position, 0x708, 0x7D0, -0x1F4));
+    flag_setValue(FLAG3_A24_HFP_PLAYER_NEAR_STONE_BUILDING, func_8010CB0C(arg0->position, 0x708, 0x7D0, -0x1F4));
 }
 
 void func_80800084_chlavaexplodbuild(Actor* arg0)
 {
-    flag_setValueFalse(FLAG3_A24_UNKNOWN);
+    flag_setValueFalse(FLAG3_A24_HFP_PLAYER_NEAR_STONE_BUILDING);
 }
 
 // func_808000A8_chlavaexplodbuild

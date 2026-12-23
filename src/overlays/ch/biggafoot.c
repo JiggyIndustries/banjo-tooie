@@ -331,7 +331,7 @@ s32 func_808009EC_chbiggafoot(Actor* arg0)
     if (!func_800F6478(character_getActiveIndex())) {
         return FALSE;
     }
-    if (flag_getValue(FLAG3_9FB_UNKNOWN) && flag_getValue(FLAG_1C7_DIALOG_HFP_BIGGAFOOT)) {
+    if (flag_getValue(FLAG3_9FB_HFP_DRAGON_BROTHERS_STORM_ACTIVE) && flag_getValue(FLAG_1C7_DIALOG_HFP_BIGGAFOOT)) {
         return timer_reachedZero(&BIGGAFOOT_DATA(arg0)->unk1C);
     }
     return FALSE;

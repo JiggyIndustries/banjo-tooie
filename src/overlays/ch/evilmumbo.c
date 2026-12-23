@@ -357,7 +357,7 @@ void func_808003DC_chevilmumbo(Actor* arg0, s32 arg1)
             func_80800354_chevilmumbo(arg0, ASSET_11E0_DIALOG_MINGY_JONGO_REVEAL, 0);
             return;
         case 6:
-            flag_setValueTrue(FLAG3_A33_UNKNOWN);
+            flag_setValueTrue(FLAG3_A33_CCL_MINGY_JONGO_FIGHT_STARTED);
             if (sp3C->unk96 == 0)
             {
                 func_808001F4_chevilmumbo(arg0, 1, 0x20, NULL);
@@ -396,7 +396,7 @@ void func_808003DC_chevilmumbo(Actor* arg0, s32 arg1)
             actor_mark_delete(arg0);
             return;
         case 7:
-            flag_setValueTrue(FLAG3_A32_UNKNOWN);
+            flag_setValueTrue(FLAG3_A32_CCL_MINGY_JONGO_FIGHT_ENDED);
             func_808001F4_chevilmumbo(arg0, 3, 0x20, NULL);
             break;
     }
@@ -929,7 +929,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
 
                     func_80800354_chevilmumbo(actor, ASSET_11E2_DIALOG_MINGY_JONGO_RETURN, 0);
 
-                    flag_setValueTrue(FLAG3_A33_UNKNOWN);
+                    flag_setValueTrue(FLAG3_A33_CCL_MINGY_JONGO_FIGHT_STARTED);
                 }
             }
             break;
@@ -1019,7 +1019,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
                     break;
 
                 case 6:
-                    if (flag_getValue(FLAG3_A33_UNKNOWN)) {
+                    if (flag_getValue(FLAG3_A33_CCL_MINGY_JONGO_FIGHT_STARTED)) {
                         func_808003DC_chevilmumbo(actor, 8);
                     }
             }
@@ -1180,7 +1180,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
                     break;
 
                 case 7:
-                    if (!flag_getValue(FLAG3_A32_UNKNOWN)) {
+                    if (!flag_getValue(FLAG3_A32_CCL_MINGY_JONGO_FIGHT_ENDED)) {
                         func_808003DC_chevilmumbo(actor, 5);
                     }
             }
@@ -1264,8 +1264,8 @@ void func_8080241C_chevilmumbo(Actor *actor)
     if (!unk_2) {
         actor_queueSpawnCall(actor, 0);
     }
-    flag_setValueFalse(FLAG3_A32_UNKNOWN);
-    flag_setValueFalse(FLAG3_A33_UNKNOWN);
+    flag_setValueFalse(FLAG3_A32_CCL_MINGY_JONGO_FIGHT_ENDED);
+    flag_setValueFalse(FLAG3_A33_CCL_MINGY_JONGO_FIGHT_STARTED);
     state->unk93 = 8;
     state->unk92 = 0;
     actor->unk64_19 = flag_getValue(FLAG_408_HAS_ENTERED_MINGY_JONGO_FIGHT);
@@ -1785,12 +1785,12 @@ void func_8080362C_chevilmumbo(Actor* arg0, s32 arg1)
             arg0->unk64_19 = 1;
             break;
         case 3:
-            flag_setValueFalse(FLAG3_A33_UNKNOWN);
+            flag_setValueFalse(FLAG3_A33_CCL_MINGY_JONGO_FIGHT_STARTED);
             ml_vec3f_assign_value(arg0->position, 0.0f, 0.0f, 0.0f);
             break;
 
         case 1:
-            flag_setValueFalse(FLAG3_A32_UNKNOWN);
+            flag_setValueFalse(FLAG3_A32_CCL_MINGY_JONGO_FIGHT_ENDED);
             ml_vec3f_copy(arg0->position, EVILMUMBO_DATA(arg0)->unk0);
             arg0->unk64_16 = 0;
             break;
@@ -1809,7 +1809,7 @@ void func_80803700_chevilmumbo(Actor* arg0)
     switch (arg0->unk70_10)
     {
     case 1:
-        if (flag_getValue(FLAG3_A33_UNKNOWN) != 0)
+        if (flag_getValue(FLAG3_A33_CCL_MINGY_JONGO_FIGHT_STARTED) != 0)
         {
             func_8080362C_chevilmumbo(arg0, 2);
             return;
@@ -1832,7 +1832,7 @@ void func_80803700_chevilmumbo(Actor* arg0)
         func_8080362C_chevilmumbo(arg0, 3);
         return;
     case 3:
-        if (flag_getValue(FLAG3_A32_UNKNOWN) != 0) {
+        if (flag_getValue(FLAG3_A32_CCL_MINGY_JONGO_FIGHT_ENDED) != 0) {
             func_8080362C_chevilmumbo(arg0, 4);
             return;
         }

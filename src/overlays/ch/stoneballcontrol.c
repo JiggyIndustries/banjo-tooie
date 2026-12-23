@@ -780,12 +780,12 @@ void func_8080145C_chstoneballcontrol(Actor *param_0)
     local_2 = -1;
     func_80801638_chstoneballcontrol(param_0, &local_1);
     if (local_0->local_3 == 3) {
-        if (flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON) || flag_getValue(FLAG3_9EA_UNKNOWN)) {
+        if (flag_getValue(FLAG_05F_MT_MAYAN_KICKBALL_SEMIFINAL_WON) || flag_getValue(FLAG3_9EA_MT_MAYAN_KICKBALL_UNKNOWN)) {
             if (local_1.local_0[0] <= 0) {
                 local_2 = 3;
             }
 
-        } else if (flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON) || flag_getValue(FLAG3_9E9_UNKNOWN)) {
+        } else if (flag_getValue(FLAG_05E_MT_MAYAN_KICKBALL_QUARTERFINAL_WON) || flag_getValue(FLAG3_9E9_MT_MAYAN_KICKBALL_UNKNOWN)) {
             if (local_1.local_0[0] <= 0) {
                 local_2 = 2;
             }

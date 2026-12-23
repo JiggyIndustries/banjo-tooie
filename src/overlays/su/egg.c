@@ -302,7 +302,7 @@ Actor *suegg_entrypoint_11(PropId param_0, f32 *param_1, s32 owner)
     state->mode = 1;
     state->unk28 = 0.0f;
     state->timer = 0.0f;
-    if (cheat_isActive(0xC) && !flag_getValue(FLAG3_A31_UNKNOWN)) {
+    if (cheat_isActive(0xC) && !flag_getValue(FLAG3_A31_HOMING_EGGS_DISABLED)) {
         homing = &state->homing;
         _sumissilehome_entrypoint_0(actor, homing);
         _sumissilehome_entrypoint_3(actor, homing, state->owner);

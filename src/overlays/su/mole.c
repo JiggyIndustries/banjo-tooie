@@ -152,7 +152,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 7:
             case 22:
-                flag_setValueTrue(FLAG3_9F1_UNKNOWN);
+                flag_setValueTrue(FLAG3_9F1_JAMJARS_LESSON_ENDED);
                 func_808002E0_sumole(actor, 2, 1, 2);
                 break;
             case 3:
@@ -221,7 +221,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 1:
                 func_800C78CC(0);
-                flag_setValueFalse(FLAG3_9F1_UNKNOWN);
+                flag_setValueFalse(FLAG3_9F1_JAMJARS_LESSON_ENDED);
                 func_80800408_sumole(actor);
                 sumole_entrypoint_19(actor, 0);
                 actor->unk54 = (s32) actor->unk74_7;

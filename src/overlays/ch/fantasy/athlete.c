@@ -139,11 +139,11 @@ ActorData D_808031B4_chfantasyathlete = {MARKER_158_GENERIC, PROP_477_MR_FIT, AS
 void func_80800000_chfantasyathlete(Actor *unk_0, s32 enable)
 {
     if (enable != 0) {
-        if (!flag_getAndSetValue(FLAG3_A51_UNKNOWN, 1)) {
+        if (!flag_getAndSetValue(FLAG3_A51_CCL_MR_FIT_MUSIC_STATE_SUSPENDED, 1)) {
             func_800C78CC(1);
         }
     } else {
-        if (flag_getAndSetValue(FLAG3_A51_UNKNOWN, 0) != 0) {
+        if (flag_getAndSetValue(FLAG3_A51_CCL_MR_FIT_MUSIC_STATE_SUSPENDED, 0) != 0) {
             func_800C78CC(0);
         }
     }

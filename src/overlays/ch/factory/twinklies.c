@@ -342,7 +342,7 @@ void func_808006C0_chfactorytwinklies(Actor *actor)
     func_800CE8D8(0, duration, (s32) duration);
     func_800CE88C(0, 1);
     actor->unk58 = 0.01f;
-    if (flag_getValue(FLAG2_6A7_UNKNOWN))
+    if (flag_getValue(FLAG2_6A7_EVIL_SPIRIT_ACTIVE))
         _subaddiemulti_entrypoint_4(0x17);
     func_800FDC28(12);
 }

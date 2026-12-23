@@ -76,7 +76,7 @@ void func_80800000_chpiranha(Actor *actor)
 {
     actor_reallocAdditionalMem(actor, 0, 0);
     actor->unk3C = 0;
-    flag_setValue(FLAG2_6A8_UNKNOWN, 0);
+    flag_setValue(FLAG2_6A8_PIRANHA_UNKNOWN, 0);
 }
 
 // Draws every fish; the first 10 also get a shadow model.
@@ -150,7 +150,7 @@ void func_808002A0_chpiranha(Actor *actor)
         if (actor->unk5F != 0) {
             sfxsource_freeSfxsourceByIndex(actor->unk5F);
             actor->unk5F = 0;
-            flag_setValue(FLAG2_6A8_UNKNOWN, 0);
+            flag_setValue(FLAG2_6A8_PIRANHA_UNKNOWN, 0);
         }
     }
 

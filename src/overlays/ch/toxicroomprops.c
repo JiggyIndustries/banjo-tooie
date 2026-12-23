@@ -89,7 +89,7 @@ s32 func_8080030C_chtoxicroomprops(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_0B_CAMERA_PATH_ENDED:
-            flag_setValueFalse(FLAG3_A04_UNKNOWN);
+            flag_setValueFalse(FLAG3_A04_GI_QUALITY_CONTROL_FAN_CUTSCENE_ACTIVE);
             flag_setValueFalse(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED);
             _subaddieaudioloop_entrypoint_2(this);
             _glcutDll_entrypoint_17();
@@ -169,7 +169,7 @@ void func_80800758_chtoxicroomprops(Actor* this)
 
     switch (this->unk70_10) {
         case 1:
-            if (flag_getValue(FLAG3_A04_UNKNOWN) || !flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
+            if (flag_getValue(FLAG3_A04_GI_QUALITY_CONTROL_FAN_CUTSCENE_ACTIVE) || !flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
                 func_80101FDC(this, 2);
                 PROPS_DATA(this)->timer = 8.0f;
             }
@@ -184,7 +184,7 @@ void func_80800758_chtoxicroomprops(Actor* this)
             break;
 
         case 3:
-            if (flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED) && !flag_getValue(FLAG3_A04_UNKNOWN)) {
+            if (flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED) && !flag_getValue(FLAG3_A04_GI_QUALITY_CONTROL_FAN_CUTSCENE_ACTIVE)) {
                 func_80101FDC(this, 4);
                 PROPS_DATA(this)->timer = 0.5f;
                 _subaddieaudioquick_entrypoint_2(this, this->position, D_80800A78_chtoxicroomprops);

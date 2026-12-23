@@ -395,7 +395,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                     info->unk30 = helper->unk0;
                     helper->unk3C = actor->unk0;
                     helper->rotation[1] = 0.0f;
-                    helper->unk50s = msg_arg == 1 ? FLAG2_6B4_UNKNOWN : 0;
+                    helper->unk50s = msg_arg == 1 ? FLAG2_6B4_HFP_ALIEN_KID_2_BOULDER_BROKEN : 0;
                     if (!flag_getValue(FLAG_376_MUMBO_MAGIC_LIFE_FORCE_ALIEN_ALIVE)) {
                         actor_disableCollision(helper);
                     } else {
@@ -522,7 +522,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                     }
                     break;
                 case PROP_457_ALIEN_KID_2:
-                    if (!flag_getValue(FLAG_373_HFP_ALIEN_KID_2_SAVED) && !flag_getValue(FLAG2_6B4_UNKNOWN) &&
+                    if (!flag_getValue(FLAG_373_HFP_ALIEN_KID_2_SAVED) && !flag_getValue(FLAG2_6B4_HFP_ALIEN_KID_2_BOULDER_BROKEN) &&
                         !_glcutDll_entrypoint_20()) {
                         actor_queueSpawnCall(actor, 1);
                     }

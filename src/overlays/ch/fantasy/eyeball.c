@@ -186,7 +186,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
                 func_80800950_chfantasyeyeball(actor, 3);
             }
 
-            if (!flag_getValue(FLAG2_6EC_UNKNOWN)) {
+            if (!flag_getValue(FLAG2_6EC_CCL_EYEBALLUS_JIGGIUM_PLANT_ALERT_CUTSCENE)) {
                 timer_reachedZero_dupe(&actor->unk58);
 
                 blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
@@ -204,7 +204,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
             break;
 
         case 3:
-            if (!flag_getValue(FLAG2_6EC_UNKNOWN)) {
+            if (!flag_getValue(FLAG2_6EC_CCL_EYEBALLUS_JIGGIUM_PLANT_ALERT_CUTSCENE)) {
                 if (!timer_reachedZero_dupe(&actor->unk58) || actor->unk64_19) {
                     blend = ml_map_f(actor->unk58, 2.707999945f, 0.0f,
                                             1.0f, 0.0f);
@@ -213,7 +213,7 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
                                                    FANTASYEYEBALL_DATA(actor)->unk10, blend);
                 } else {
                     func_80801314_chfantasyeyeball(actor);
-                    flag_setValueTrue(FLAG2_6EC_UNKNOWN);
+                    flag_setValueTrue(FLAG2_6EC_CCL_EYEBALLUS_JIGGIUM_PLANT_ALERT_CUTSCENE);
                 }
             } else if (func_8010C9B0(actor->position, 0x1388)) {
                 if (!func_800F6720(character_getActiveIndex())) {
@@ -386,7 +386,7 @@ void func_80800950_chfantasyeyeball(Actor *actor, s32 state)
 
     switch (state) {
         case 2:
-            if (!flag_getValue(FLAG2_6EC_UNKNOWN)) {
+            if (!flag_getValue(FLAG2_6EC_CCL_EYEBALLUS_JIGGIUM_PLANT_ALERT_CUTSCENE)) {
                 func_80801290_chfantasyeyeball(actor, 4.0f, 0);
             }
             if (!flag_getValue(FLAG2_6D4_DIALOG_CCL_EYEBALLUS_JIGGIUM_PLANT_PLAYER_IN_AIR)) {

@@ -56,12 +56,12 @@ void func_80800194_suautobaddies(void)
     {
         if (game_isBottlesRevenge() || map == MAP_AF_SM_SPIRAL_MOUNTAIN)
         {
-            flag_setValueTrue(FLAG2_6A7_UNKNOWN);
+            flag_setValueTrue(FLAG2_6A7_EVIL_SPIRIT_ACTIVE);
             _chbaddiesetup_entrypoint_4((void (*)()) _chbaddiesetup_entrypoint_8, PROP_153_EVIL_SPIRIT, 0, 0, 0);
         }
         else
         {
-            flag_setValueFalse(FLAG2_6A7_UNKNOWN);
+            flag_setValueFalse(FLAG2_6A7_EVIL_SPIRIT_ACTIVE);
         }
     }
 }

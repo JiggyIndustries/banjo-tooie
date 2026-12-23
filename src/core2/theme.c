@@ -764,12 +764,12 @@ void func_800FE844(u32 param_0)
 
 void func_800FE850(void)
 {
-    flag_setValueTrue(FLAG2_674_UNKNOWN);
+    flag_setValueTrue(FLAG2_674_THEME_KEEP_MUSIC_OVERRIDE);
 }
 
 void func_800FE870(void)
 {
-    flag_setValueTrue(FLAG2_675_UNKNOWN);
+    flag_setValueTrue(FLAG2_675_THEME_KEEP_AMBIENT_SOUNDS);
 }
 
 u8 func_800FE890(void)

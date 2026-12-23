@@ -337,7 +337,7 @@ void glsplinecs_entrypoint_1(GlSplines *ctx, Actor *actor)
                 }
                 break;
             case 30:
-                flag_setValueTrue(FLAG2_644_UNKNOWN);
+                flag_setValueTrue(FLAG2_644_SPLINE_HOLD_RELEASED);
                 break;
             // Start script script_id on an actor (0 = this actor).
             case 42: {

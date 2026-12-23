@@ -130,7 +130,7 @@ void func_8080000C_chlagoonufoint(Actor *actor, s32 state)
             flag_setValueTrue(JRL_UFO_SPECIFIC_FLAG_0_CRYSTAL_POWER_UP_FAILED);
             LAGOONUFOINT_DATA(actor)->unk10 = 0.0f;
             LAGOONUFOINT_DATA(actor)->unk14 = -0.33333334f;
-            if (!flag_getValue(FLAG3_9EF_UNKNOWN)) {
+            if (!flag_getValue(FLAG3_9EF_DIALOG_JRL_UFO_LOSE)) {
                 _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 4, 0x30, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, ASSET_FF4_DIALOG_UFO_LOSE, 8, actor->position, ZOOMBOX_SPRITE_62_ALPH);
             }
@@ -235,7 +235,7 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
         case EVENT_0B_CAMERA_PATH_ENDED:
             if (arg) {
                 if (arg == 4)
-                    flag_setValue(FLAG3_9EF_UNKNOWN, 1);
+                    flag_setValue(FLAG3_9EF_DIALOG_JRL_UFO_LOSE, 1);
                 _susubgame_entrypoint_5(*(Actor **) &actor, actor_getAdditionalMem(actor, 0), 5, 1, 0);
                 return 4;
             }

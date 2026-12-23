@@ -99,7 +99,7 @@ s32 func_800C0A34(void) {
         count = _gcstatusDll_entrypoint_11();
         var_s1 = flag_getValue(FLAG2_6B6_TOWER_OF_TRAGEDY_QUIZ_ACTIVE) != 0;
         if (var_s1) {
-            var_s1 = flag_getValue(FLAG2_6E3_UNKNOWN) == 0;
+            var_s1 = flag_getValue(FLAG2_6E3_TOWER_OF_TRAGEDY_QUIZ_LOCATION_VIEW_ACTIVE) == 0;
         }
         for (i = 0; i < count; i++) {
             if (func_80015FA0(i) == 1 && (var_s1 || (func_800F6438(i) && func_800F6774(i)))) {

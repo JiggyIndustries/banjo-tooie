@@ -147,13 +147,13 @@ f32 func_80800458_chtoxicroombits(void)
 
 void func_808004C8_chtoxicroombits(s32 arg0)
 {
-    flag_setMultipleValue(FLAG2_6DF_UNKNOWN, arg0, 3);
+    flag_setMultipleValue(FLAG2_6DF_GI_QUALITY_CONTROL_TARGETS_LEFT, arg0, 3);
 }
 
 s32 func_808004F0_chtoxicroombits(void)
 {
     if (!collectable_isSpawned(JIGGY_38_GI_QUALITY_CONTROL, TYPE_1_JIGGY) && !_glcutDll_entrypoint_19(0x41)) {
-        return flag_getMultipleValue(FLAG2_6DF_UNKNOWN, 3);
+        return flag_getMultipleValue(FLAG2_6DF_GI_QUALITY_CONTROL_TARGETS_LEFT, 3);
     }
     return 6;
 }
@@ -162,9 +162,9 @@ void func_80800540_chtoxicroombits(Actor* this)
 {
     s32 i;
 
-    if (!flag_getValue(FLAG2_6E2_UNKNOWN)) {
+    if (!flag_getValue(FLAG2_6E2_GI_QUALITY_CONTROL_TARGETS_LEFT_SET)) {
         func_808004C8_chtoxicroombits(6);
-        flag_setValueTrue(FLAG2_6E2_UNKNOWN);
+        flag_setValueTrue(FLAG2_6E2_GI_QUALITY_CONTROL_TARGETS_LEFT_SET);
     }
     TOXICROOMBITS_DATA(this)->unk1C = func_80800458_chtoxicroombits();
     this->unk79_4 = func_80800410_chtoxicroombits();
@@ -201,7 +201,7 @@ void func_80800630_chtoxicroombits(Actor* this)
     }
     _subaddieaudioloop_entrypoint_0(this, ml_map_f(func_808004F0_chtoxicroombits(), 6.0f, 1.0f, 0.45f, 0.7f));
     viewport_getPosition_vec3f(pos);
-    if (pos[0] > -200.0f && !flag_getValue(FLAG3_A04_UNKNOWN) && flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
+    if (pos[0] > -200.0f && !flag_getValue(FLAG3_A04_GI_QUALITY_CONTROL_FAN_CUTSCENE_ACTIVE) && flag_getValue(FLAG_1BD_GI_QUALITY_CONTROL_TOXIC_GAS_RELEASED)) {
         _subaddieaudioloop_entrypoint_1(this, 8000);
     } else {
         _subaddieaudioloop_entrypoint_1(this, 22000);

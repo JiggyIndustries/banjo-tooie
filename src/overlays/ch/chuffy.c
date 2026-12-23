@@ -519,7 +519,7 @@ void func_808009CC_chchuffy(Actor *actor)
                 data->unk4 = data->unk4 - 250.0f;
             }
             if (func_80101DDC(actor)) {
-                flag_setValue(FLAG2_66B_UNKNOWN, 1);
+                flag_setValue(FLAG2_66B_TRAIN_DEPARTED, 1);
                 if (flag_getValue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE)) {
                     _glcutDll_entrypoint_17();
                     _capod_entrypoint_14();
@@ -775,7 +775,7 @@ void func_808017D4_chchuffy(Actor *actor, s32 state)
             data->unk38 = 1.2f;
             break;
         case 8:
-            flag_setValue(FLAG2_6E4_UNKNOWN, flag_getValue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE));
+            flag_setValue(FLAG2_6E4_TRAIN_ARRIVAL_CALLED_FROM_TIMETABLE, flag_getValue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE));
             if (flag_getAndSetValue(FLAG2_6B7_TRAIN_CALLED_FROM_TIMETABLE, 0)) {
                 _glcutDll_entrypoint_6(map_getCurrent(), 0x72);
             }

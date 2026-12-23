@@ -1349,7 +1349,7 @@ int func_80802100_chweldarboss(Actor *actor, s32 pod_id)
                 actor_mark_delete(_subaddielink_entrypoint_4(&data->unk30));
                 actor_mark_delete(actor);
                 func_80803D64_chweldarboss(actor);
-                flag_setValueTrue(FLAG3_9C9_UNKNOWN);
+                flag_setValueTrue(FLAG3_9C9_GI_WELDAR_JUST_DEFEATED);
                 _glcutDll_entrypoint_6(0x10F, 0x45);
             }
             result = 4;

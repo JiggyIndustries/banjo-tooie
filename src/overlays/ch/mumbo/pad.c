@@ -390,7 +390,7 @@ void func_808008CC_chmumbopad(Actor *actor, s32 player)
                         }
                         break;
                     case 15:
-                        if (!flag_getValue(FLAG_373_HFP_ALIEN_KID_2_SAVED) && flag_getValue(FLAG2_6B4_UNKNOWN)) {
+                        if (!flag_getValue(FLAG_373_HFP_ALIEN_KID_2_SAVED) && flag_getValue(FLAG2_6B4_HFP_ALIEN_KID_2_BOULDER_BROKEN)) {
                             func_8080063C_chmumbopad(actor, player);
                             return;
                         }

@@ -56,7 +56,7 @@ ActorData* chmadamegrunty_entrypoint_1(void)
 }
 void func_80800018_chmadamegrunty(Actor* this)
 {
-    if (flag_getValue(FLAG3_A02_UNKNOWN)) {
+    if (flag_getValue(FLAG3_A02_WW_MADAME_GRUNTY_TENT_CLOSED)) {
         func_80101FDC(this, 7);
         this->unk58 = 20.0f;
     }
@@ -320,7 +320,7 @@ void func_808009AC_chmadamegrunty(Actor* this, SfxId sfx, f32 pitch)
 
 void func_80800A30_chmadamegrunty(Actor* this)
 {
-    if (_chdoormake_entrypoint_3(this, 0.0f, 90.0f, this->scale * 200.0f, 0x2812, FLAG3_A02_UNKNOWN)) {
+    if (_chdoormake_entrypoint_3(this, 0.0f, 90.0f, this->scale * 200.0f, 0x2812, FLAG3_A02_WW_MADAME_GRUNTY_TENT_CLOSED)) {
         _chdoormake_entrypoint_5(this, 1.0f);
         _chdoormake_entrypoint_7(this, 1.0f);
     }

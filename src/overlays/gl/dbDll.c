@@ -95,7 +95,7 @@ void gldbDll_entrypoint_2(void)
         flag_setValue(FLAG2_658_UNKNOWN + i, ((1 << i) & bits) >> i);
     }
     for (i = 16; i < 24; i++) {
-        flag_setValue(FLAG2_670_UNKNOWN + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_670_GGM_OLD_KING_COAL_MAXIMUM_TEMPERATURE + i, ((1 << i) & bits) >> i);
     }
     for (i = 24; i < 32; i++) {
         flag_setValue(FLAG2_680_ANTI_TAMPER_JADE_TOTEM + i, ((1 << i) & bits) >> i);

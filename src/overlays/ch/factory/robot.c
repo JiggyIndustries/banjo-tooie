@@ -1256,9 +1256,9 @@ void func_808025D4_chfactoryrobot(Actor* arg0)
     {
         temp_v0->unk0[index] = NULL;
     }
-    if ((temp_v0->unk12 != 0) && (flag_getValue(FLAG2_6A3_UNKNOWN) == 0) && (map_getCurrentExit() == 3))
+    if ((temp_v0->unk12 != 0) && (flag_getValue(FLAG2_6A3_GI_FLOOR_1_GUARDED_JIGGY_CUTSCENE) == 0) && (map_getCurrentExit() == 3))
     {
         _capod_entrypoint_13(arg0->unk0, NULL, 8U, 0x10U);
-        flag_setValueTrue(FLAG2_6A3_UNKNOWN);
+        flag_setValueTrue(FLAG2_6A3_GI_FLOOR_1_GUARDED_JIGGY_CUTSCENE);
     }
 }
