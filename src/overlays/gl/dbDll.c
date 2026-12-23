@@ -92,12 +92,12 @@ void gldbDll_entrypoint_2(void)
         flag_setValue(FLAG2_648_ANTI_TAMPER_ROYSTEN_1 + i, ((1 << i) & bits) >> i);
     }
     for (i = 8; i < 16; i++) {
-        flag_setValue(FLAG2_658_UNKNOWN + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_660_ANTI_TAMPER_JAMJARS + (i - 8), ((1 << i) & bits) >> i);
     }
     for (i = 16; i < 24; i++) {
-        flag_setValue(FLAG2_670_GGM_OLD_KING_COAL_MAXIMUM_TEMPERATURE + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_680_ANTI_TAMPER_JADE_TOTEM + (i - 16), ((1 << i) & bits) >> i);
     }
     for (i = 24; i < 32; i++) {
-        flag_setValue(FLAG2_680_ANTI_TAMPER_JADE_TOTEM + i, ((1 << i) & bits) >> i);
+        flag_setValue(FLAG2_698_ANTI_TAMPER_UNUSED_24 + (i - 24), ((1 << i) & bits) >> i);
     }
 }
