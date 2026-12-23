@@ -155,7 +155,7 @@ void func_80800200_bsbwhirl(PlayerState* self)
     ml_vec3f_add(sp3C, sp60);
     sp38 = func_800B5BE4(0xE);
     func_800BABB8(sp38, sp3C, NULL, 1.0f, D_80800F5C_bsbwhirl);
-    func_8009BB24(self, sp60);
+    baphysics_get_velocity_vec3f(self, sp60);
     func_800EFCD8(sp54, self->unk170, 250.0f);
     func_800EFCD8(sp48, self->unk170 + 45.0f, 250.0f);
     sp54[1] = 0.0f;
@@ -273,7 +273,7 @@ void bsbwhirl_entrypoint_5(PlayerState* self) {
     nextState = func_808003A8_bsbwhirl(self, nextState);
     func_80800430_bsbwhirl(self, &nextState);
     func_80800008_bsbwhirl(self);
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (player_inWater(self) != 0) {
@@ -319,7 +319,7 @@ void bsbwhirl_entrypoint_9(PlayerState* self) {
     }
     func_80800430_bsbwhirl(self, &nextState);
     func_80800008_bsbwhirl(self);
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         nextState = _badrone_entrypoint_25(self);
     }
     bs_setState(self, nextState);
@@ -371,7 +371,7 @@ void bsbwhirl_entrypoint_13(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_80800200_bsbwhirl(self);
     func_80800114_bsbwhirl(self);
-    func_8009BB24(self, BanjoStateId);
+    baphysics_get_velocity_vec3f(self, BanjoStateId);
     if ((bakey_released(self, BUTTON_A) != 0) && (BanjoStateId[1] > 0.0f))
     {
         baphysics_reset_gravity(self);

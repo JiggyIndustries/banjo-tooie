@@ -254,7 +254,7 @@ s32 func_8008DAE8(PlayerState* self, f32* arg1, f32 arg2)
     player_getCoords(self, sp24);
     func_800F1E6C(arg1, sp24, &sp20);
     sp1E = sp20 * 182.04445f;
-    yaw = func_80090010();
+    yaw = activePlayer_getYaw();
     sp1E -= (u16)(yaw * 182.04445f);
     return mlAbsF(0x8000 - sp1E) < arg2 * 182.04445f;
 }
@@ -295,7 +295,7 @@ s32 func_8008DD90(PlayerState* self) {
 }
 
 // Whether the player is within arg2 of arg1, ignoring height.
-s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
+s32 player_within_horiz_dist(PlayerState* arg0, f32* arg1, f32 arg2)
 {
     f32 sp1C[3];
 
@@ -303,7 +303,7 @@ s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
     return ml_vec3f_within_horizontal_distance(arg1, arg2, sp1C);
 }
 
-s32 func_8008DE24(PlayerState* arg0)
+s32 player_should_wade(PlayerState* arg0)
 {
     return func_80096568(arg0,0xE00);
 }
@@ -329,9 +329,9 @@ int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
 
 }
 
-int func_8008DF18(PlayerState* self)
+int player_shouldSlideTrot(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_UNKNOWN) || func_800A3378(self) == 1.0f && func_8009659C(self, 0x40);
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_UNKNOWN) || bs_get_slope_timer(self) == 1.0f && player_floorHasGivenProperty(self, 0x40);
 }
 
 int func_8008DF8C(PlayerState* arg0, s32 arg1)
@@ -365,13 +365,13 @@ int func_8008E0E8(PlayerState* self)
 	return (player_isSplitUp(self) && !func_8008E0C8(self));
 }
 
-s32 func_8008E124(PlayerState* self) {
-	return func_8009CC68(self) != 0;
+s32 bs_isUncontrolled(PlayerState* self) {
+	return bs_getControlState(self) != 0;
 }
 
-int func_8008E148(PlayerState* self)
+int player_isSliding(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_UNKNOWN) != 0 || func_800A3378(self) == 1.0f;
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_UNKNOWN) != 0 || bs_get_slope_timer(self) == 1.0f;
 }
 
 s32 func_8008E1A0(PlayerState* self) {
@@ -383,8 +383,8 @@ int func_8008E1C4(PlayerState* self)
 	s32 var_a2;
 	s32 var_v0_2;
 
-	var_a2 = func_8009659C(self, 0x10) && baflag_isFalse(self, BA_FLAG_3);
-	var_v0_2 = func_8009659C(self, 0x40) && baflag_isFalse(self, BA_FLAG_4);
+	var_a2 = player_floorHasGivenProperty(self, 0x10) && baflag_isFalse(self, BA_FLAG_3);
+	var_v0_2 = player_floorHasGivenProperty(self, 0x40) && baflag_isFalse(self, BA_FLAG_4);
 	if ((var_a2) || (var_v0_2))
 	{
 		return 1;

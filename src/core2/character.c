@@ -226,7 +226,7 @@ void func_800F4FC4(void) {
     event_sendToActorsOfType(PROP_15E_CLOCKWORK_EGG, EVENT_2C_REMOVE, 0);
 }
 
-void func_800F5008(GraphicsBuffers *arg0) 
+void character_drawAll(GraphicsBuffers *arg0) 
 {
     PlayerState* playerState;
     s32 count;
@@ -354,12 +354,12 @@ s32 character_getTransformBit(s32 arg0)
     return 1 << (player_getTransformation(D_80135490.unk0[arg0]) + 0x1F);
 }
 
-void func_800F5470(s32 arg0,f32* arg1)
+void character_getPoleBottom(s32 arg0,f32* arg1)
 {
-    func_80098590(D_80135490.unk0[arg0],arg1);
+    player_getPoleBottom(D_80135490.unk0[arg0],arg1);
 }
 
-f32 func_800F549C(s32 arg0, s32 arg1) {
+f32 character_statetimer_get(s32 arg0, s32 arg1) {
     PlayerState* temp_a2;
 
     temp_a2 = D_80135490.unk0[arg0];
@@ -406,9 +406,9 @@ Unk80132ED0* character_getFloorMarker(s32 arg0)
     return player_getFloorMarker(D_80135490.unk0[arg0]);
 }
 
-s32 func_800F55FC(s32 arg0)
+s32 character_getFloorProperties(s32 arg0)
 {
-    return func_80096628(D_80135490.unk0[arg0]);
+    return player_getFloorProperties(D_80135490.unk0[arg0]);
 }
 
 f32 character_getGroundHeight(s32 arg0)
@@ -563,7 +563,7 @@ f32 func_800F5AE0(s32 arg0)
 
 s32 func_800F5B0C(s32 arg0)
 {
-    return func_8009CC68(D_80135490.unk0[arg0]);
+    return bs_getControlState(D_80135490.unk0[arg0]);
 }
 
 // func_800F5B38
@@ -638,9 +638,9 @@ void func_800F5D44(s32 arg0, f32* arg1)
     func_800A33CC(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F5D70(s32 arg0, f32* arg1)
+void character_get_velocity_vec3f(s32 arg0, f32* arg1)
 {
-    func_8009BB24(D_80135490.unk0[arg0],arg1);
+    baphysics_get_velocity_vec3f(D_80135490.unk0[arg0],arg1);
 }
 
 void func_800F5D9C(s32 arg0, f32* arg1)
@@ -994,7 +994,7 @@ int func_800F69E8(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return (player_isStable(sp1C) != 0) && (func_8009659C(sp1C, 0x2000) != 0);
+    return (player_isStable(sp1C) != 0) && (player_floorHasGivenProperty(sp1C, 0x2000) != 0);
 }
 
 s32 func_800F6A38(s32 arg0) {
@@ -1077,14 +1077,14 @@ s32 func_800F6CC8(u32 arg0) {
 
 s32 func_800F6D24(s32 arg0)
 {
-    return func_8008E124(D_80135490.unk0[arg0]);
+    return bs_isUncontrolled(D_80135490.unk0[arg0]);
 }
 
 int func_800F6D50(s32 arg0) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    return (func_8008E124(sp1C) != 0) && (bs_currentStateHasFlag(sp1C, 0x10) != 0);
+    return (bs_isUncontrolled(sp1C) != 0) && (bs_currentStateHasFlag(sp1C, 0x10) != 0);
 }
 
 // func_800F6DA0
@@ -1148,8 +1148,8 @@ s32 func_800F6F00(s32 arg0) {
     if (character_isStable(arg0) == 0) {
         return 0;
     }
-    func_800F5D70(arg0, sp20);
-    if (func_800F55FC(arg0) & 0x8000) {
+    character_get_velocity_vec3f(arg0, sp20);
+    if (character_getFloorProperties(arg0) & 0x8000) {
         if (sp20[1] < 0.0f && sp20[1] >= -1.0f) {
             return 1;
         }
@@ -1191,7 +1191,7 @@ s32 func_800F711C(s32 arg0) {
 }
 
 s32 func_800F7150(s32 arg0) {
-    return func_80094510(D_80135490.unk0[arg0]) == 7;
+    return player_getCurrentEggType(D_80135490.unk0[arg0]) == 7;
 }
 
 s32 func_800F7180(s32 arg0) {
@@ -1211,7 +1211,7 @@ s32 func_800F71D4(u32 arg0)
 s32 func_800F7200(s32 arg0, f32 *arg1, f32 arg2, PropId arg3, Actor **arg4) {
     PlayerState* sp1C;
     sp1C = D_80135490.unk0[arg0];
-    if ((arg2 < 0.0f) || (func_8008DDEC(sp1C, arg1, arg2) != 0)) {
+    if ((arg2 < 0.0f) || (player_within_horiz_dist(sp1C, arg1, arg2) != 0)) {
         return func_8008F568(sp1C, arg3, arg4);
     }
     return 0;
@@ -1545,22 +1545,22 @@ void func_800F7E9C(s32 arg0, s32 arg1) {
     }
 }
 
-void func_800F7ECC(s32 arg0, s32 arg1, f32 arg2) {
+void character_statetimer_set(s32 arg0, s32 arg1, f32 arg2) {
     bastatetimer_set(D_80135490.unk0[arg0], arg1, arg2);
 }
 
-void func_800F7F00(s32 arg0, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5, f32 arg6) {
+void character_startLadderClimb(s32 arg0, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5, f32 arg6) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    func_80098778(sp1C, arg1, arg2, arg3, arg4, arg5, arg6);
+    player_startLadderClimb(sp1C, arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
-void func_800F7F50(u32 arg0, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5) {
+void character_startPoleClimb(u32 arg0, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5) {
     PlayerState* sp1C;
 
     sp1C = D_80135490.unk0[arg0];
-    func_80098730(sp1C, arg1, arg2, arg3, arg4, arg5);
+    player_startPoleClimb(sp1C, arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_800F7F98(u32 arg0, s32 arg1) {
@@ -1694,7 +1694,7 @@ void func_800F83B8(s32 arg0, f32* arg1)
     func_800A3514(D_80135490.unk0[arg0], arg1);
 }
 
-void func_800F83E4(s32 arg0, f32 arg1) {
+void character_set_vertical_velocity(s32 arg0, f32 arg1) {
     baphysics_set_vertical_velocity(D_80135490.unk0[arg0], arg1);
 }
 
@@ -1703,7 +1703,7 @@ void func_800F8418(s32 arg0, f32* arg1)
     func_800F4648(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F8444(s32 arg0, f32* arg1) {
+void character_setIdealRotation(s32 arg0, f32* arg1) {
     PlayerState* temp = D_80135490.unk0[arg0];
     bapitch_setIdeal(temp, arg1[0]);
     yaw_setIdeal(temp, arg1[1]);
@@ -1716,7 +1716,7 @@ void func_800F849C(s32 arg0, f32 arg1) {
 
 void func_800F84D0(s32 arg0,s32 arg1)
 {
-    func_8009659C(D_80135490.unk0[arg0],arg1);
+    player_floorHasGivenProperty(D_80135490.unk0[arg0],arg1);
 }
 
 void func_800F84FC(void) {
@@ -1760,7 +1760,7 @@ void func_800F84FC(void) {
     {
         if (D_80135490.unk0[k] != NULL) 
         {
-            func_800F468C(D_80135490.unk0[k]);
+            player_update(D_80135490.unk0[k]);
         }
     }
 
@@ -1795,7 +1795,7 @@ void func_800F86D8(void) {
 
     for (i = 0; i < 8; i++) {
         if (D_80135490.unk0[i] != NULL) {
-            D_80135490.unk0[i] = func_800F46D8(D_80135490.unk0[i]);
+            D_80135490.unk0[i] = player_defrag(D_80135490.unk0[i]);
         }
     }
 }

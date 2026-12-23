@@ -264,7 +264,7 @@ void func_80800718_chhotwaterpoolbits(Actor* arg0)
             } else {
                 character_getCoords(character, pos);
                 pos[1] = character_getGroundHeight(character);
-                if (func_800F55FC(character) & 0x08000000) {
+                if (character_getFloorProperties(character) & 0x08000000) {
                     ml_vec3f_copy(HOTWATERPOOLBITS_DATA(arg0)->unk0, pos);
                 }
                 arg0->unk58 = 0.04f;

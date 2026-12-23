@@ -324,7 +324,7 @@ void func_80800864_bsbabykaz(PlayerState* self)
     } else {
         func_80800134_bsbabykaz(self);
     }
-    func_8009BB24(self, velocity);
+    baphysics_get_velocity_vec3f(self, velocity);
     switch (self->unk15C.word) {
         case 0:
             if (func_8008DF8C(self, 0x5A)) {
@@ -406,7 +406,7 @@ void func_80800B54_bsbabykaz(PlayerState* self)
     } else {
         func_80800134_bsbabykaz(self);
     }
-    func_8009BB24(self, velocity);
+    baphysics_get_velocity_vec3f(self, velocity);
     if ((bakey_released(self, BUTTON_A) && (velocity[1] > 0.0f)) || !player_canFullJump(self)) {
         baphysics_reset_gravity(self);
     }
@@ -515,7 +515,7 @@ void func_80800EC8_bsbabykaz(PlayerState* self)
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && func_8009BCD4(self, 3.0f)) {
         next_state = 0x136;
     }
-    if (func_8008E148(self)) {
+    if (player_isSliding(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self)) {
@@ -557,7 +557,7 @@ void func_808010AC_bsbabykaz(PlayerState* self)
 
     next_state = BS_STATE_0_INVALID;
     bsbabykaz_entrypoint_5(self);
-    if (func_8008E148(self)) {
+    if (player_isSliding(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self)) {
@@ -646,7 +646,7 @@ void func_80801384_bsbabykaz(PlayerState* self)
     }
     _batimer_decrement(self, 0);
     done = _batimer_isZero(self, 0);
-    if (func_8009CC68(self)) {
+    if (bs_getControlState(self)) {
         return;
     }
     if (func_800DB9B0()) {

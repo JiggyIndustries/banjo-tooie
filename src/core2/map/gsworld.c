@@ -38,7 +38,7 @@ void func_800E9F20(s32 arg0, s32 arg1)
     func_800BD594(gfx);
     func_800EB51C(1, gfx);
     func_800EB51C(5, gfx);
-    func_800F5008(gfx);
+    character_drawAll(gfx);
     func_800EB51C(0, gfx);
     func_800B525C(gfx);
     if (func_800BF3E4())

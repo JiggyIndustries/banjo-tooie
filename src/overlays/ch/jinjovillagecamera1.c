@@ -61,7 +61,7 @@ s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
             _capod_entrypoint_13(arg0->unk0, NULL, D_8080047C_chjinjovillagecamera1[index], 0x2830);
             if (!flag_getAndSetValue(FLAG_43C_DIALOG_JINJO_RESCUED, 1)) {
                 collected = collectable_getNumJinjoCollectedColor(index);
-                if (collected == func_800D129C(index)) {
+                if (collected == collectable_getNumJinjoOfColor(index)) {
                     flag_setValueTrue(FLAG_43D_DIALOG_COMPLETE_JINJO_FAMILY);
                     _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1524_DIALOG_JINJO_JV_RESCUED_FAMILY_COMPLETE, 4, NULL, _chjinjo_entrypoint_0(index));
                     return TRUE;
@@ -108,7 +108,7 @@ void func_80800310_chjinjovillagecamera1(Actor* arg0)
     if (map_getCurrent() != MAP_142_JV_JINJO_VILLAGE) {
         color = _chjinjo_entrypoint_2(-1);
         collected = collectable_getNumJinjoCollectedColor(color);
-        total = func_800D129C(color);
+        total = collectable_getNumJinjoOfColor(color);
         complete = (collected == total);
         if (_glcutDll_entrypoint_19(0x84)) {
             if (!complete || total == 1) {

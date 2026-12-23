@@ -125,7 +125,7 @@ void func_80800330_chbottlesparty(Actor* arg0)
     f32 t;
 
     if (arg0->actorData[4] != 0) {
-        t = func_800F3780(func_800F0F9C(arg0->unk58, BOTTLESPARTY_DATA(arg0)->unk14), D_80800508_chbottlesparty, 3);
+        t = func_800F3780(ml_quotient_fractional_f(arg0->unk58, BOTTLESPARTY_DATA(arg0)->unk14), D_80800508_chbottlesparty, 3);
         func_80103DFC(arg0, pos);
         func_800F3214(color, D_808004FC_chbottlesparty, D_808004CC_chbottlesparty[arg0->unk6C_0], t);
         light_setColors(arg0->actorData[4], color);

@@ -76,7 +76,7 @@ void chdiggerbossdoor_update(Actor* arg0)
             break;
 
         case 3:
-            if ((func_800F55FC(player) & 0x10000000) && (controller_getHeldFrames(0, 1) == 1) && func_800F4BB8(player, -1, 0)) {
+            if ((character_getFloorProperties(player) & 0x10000000) && (controller_getHeldFrames(0, 1) == 1) && func_800F4BB8(player, -1, 0)) {
                 _capod_entrypoint_21(arg0->unk0, NULL, 0x54, 0x10);
                 func_80101FDC(arg0, 4);
                 arg0->unk6C_0 = 1;

@@ -85,7 +85,7 @@ void bashoessuck_entrypoint_4(PlayerState* self)
     func_800932CC(self, 0);
     if (!_bamovespline_entrypoint_4(self))
     {
-        ml_vec3f_assign_value(sp2C, 0.0f, func_8009BB18(self), 0.0f);
+        ml_vec3f_assign_value(sp2C, 0.0f, baphysics_get_target_yaw(self), 0.0f);
         yaw_setIdeal(self, sp2C[1]);
         return;
     }
@@ -120,7 +120,7 @@ void bashoessuck_entrypoint_4(PlayerState* self)
                 yaw = 360.0f - yaw;
             }
         }
-        if (sp38 && (180.0f < func_8009BB18(self)))
+        if (sp38 && (180.0f < baphysics_get_target_yaw(self)))
         {
             yaw += 180.0f;
         }
@@ -155,7 +155,7 @@ s32 bashoessuck_entrypoint_5(PlayerState* self, f32 arg1[3])
     {
         return FALSE;
     }
-    func_8009BB24(self, sp58);
+    baphysics_get_velocity_vec3f(self, sp58);
     sp58[1] = 0.0f;
     if (ml_vec3f_magnitude_sq(sp58) < 1.0f)
     {

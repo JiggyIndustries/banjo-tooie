@@ -11,7 +11,7 @@
 #include "gl/idmake.h"
 
 extern u8 D_80135480[];
-extern void func_800F83E4(s32, f32);
+extern void character_set_vertical_velocity(s32, f32);
 typedef struct {
     /* 0x00 */ s32 mesh_id;
     /* 0x04 */ f32 unk4;
@@ -113,7 +113,7 @@ void idbounce_entrypoint_0(s32 param_0, Vtx *rest_pt, Vtx *pt, s32 count,
                             acc = 2000.0f;
                         } else {
                         }
-                        func_800F83E4(character_getActiveIndex(), acc);
+                        character_set_vertical_velocity(character_getActiveIndex(), acc);
                         D_80135480[2] = 1;
                     }
                 }
@@ -179,7 +179,7 @@ void idbounce_entrypoint_1(s32 param_0, Vtx *rest_vtx, Vtx *vtx, s32 count,
                     if (acc > 2000.0f) {
                         acc = 2000.0f;
                     }
-                    func_800F83E4(character_getActiveIndex(), acc);
+                    character_set_vertical_velocity(character_getActiveIndex(), acc);
                     D_80135480[2] = 1;
                 }
             }
@@ -248,7 +248,7 @@ void idbounce_entrypoint_2(Vtx *rest_vtx, Vtx *out_vtx, Vtx *src_vtx, s32 count,
                     if (acc > 2000.0f) {
                         acc = 2000.0f;
                     }
-                    func_800F83E4(character_getActiveIndex(), acc);
+                    character_set_vertical_velocity(character_getActiveIndex(), acc);
                     D_80135480[2] = 1;
                 }
             }
@@ -284,7 +284,7 @@ int func_808008B4_idbounce(void)
     if (unk_1 == 0) {
         return 0;
     }
-    if ((func_800F55FC(player) & 0x8000) == 0) {
+    if ((character_getFloorProperties(player) & 0x8000) == 0) {
         return 0;
     }
     return 1;
@@ -383,7 +383,7 @@ void idbounce_entrypoint_5(IdBounceData *data, GlIdMake *param_1, s32 param_2)
         ml_vec3f_apply_scale(data->player_pos, data->inv_scale);
     data->sag = -data->strength * func_80800000_idbounce() * -2700.0f;
     if (D_80135480[0]) {
-        func_800F5D70(character_getActiveIndex(), player_vel);
+        character_get_velocity_vec3f(character_getActiveIndex(), player_vel);
         data->sag -= data->strength * func_80800000_idbounce() *
                                   player_vel[1] / data->dt;
     }
@@ -416,6 +416,6 @@ void idbounce_entrypoint_6(void)
 void idbounce_entrypoint_7(void)
 {
     if (D_80135480[1] != 0 && D_80135480[2] == 0) {
-        func_800F83E4(character_getActiveIndex(), -1.0f);
+        character_set_vertical_velocity(character_getActiveIndex(), -1.0f);
     }
 }

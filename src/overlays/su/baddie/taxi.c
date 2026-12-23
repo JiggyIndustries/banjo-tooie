@@ -126,7 +126,7 @@ s32 func_80800220_subaddietaxi(Actor *actor, f32 max_angle)
 
     func_8010D254(player_pos);
     angle_to_actor = func_800F1DF4(player_pos, actor->position);
-    facing = func_80090010();
+    facing = activePlayer_getYaw();
     return mlAbsF(mlDiffDegF(facing, angle_to_actor)) < max_angle;
 }
 

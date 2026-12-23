@@ -43,7 +43,7 @@ s32 func_800944E0(PlayerState *, s32);
 s32 func_800944F8(PlayerState*, s32);
 //Get Current Egg Type
 
-s32 func_80094510(PlayerState *);
+s32 player_getCurrentEggType(PlayerState *);
 void func_80094538(PlayerState*);
 void func_80094574(PlayerState *, s32);
 void func_80094644(PlayerState*);
@@ -64,6 +64,6 @@ void func_80094C0C(PlayerState*, s32);
 s32 func_80094C64(PlayerState*, s32);
 void func_80094C88(PlayerState*);
 s32 func_80094DA8(PlayerState*);
-void func_80094E40(s32);
+void egg_playSwapSound(s32);
 
 #endif // __BA_EGGAMMO_H__

@@ -394,7 +394,7 @@ void func_80800B80_chwaspnestgame(Actor *actor)
     f32 offset[3];
     Actor *zubba;
     activePlayer_getCoords(player_pos);
-    ml_vec3f_getVecFromYaw(offset, func_80090010(), 300.0f);
+    ml_vec3f_getVecFromYaw(offset, activePlayer_getYaw(), 300.0f);
     offset[1] = 100.0f;
     ml_vec3f_add(player_pos, offset);
     zubba = func_80800AF8_chwaspnestgame(actor, actor->position, actor->position, 0);

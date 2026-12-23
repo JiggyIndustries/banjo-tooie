@@ -84,7 +84,7 @@ void bskazjump_entrypoint_1(PlayerState *self) {
     } else {
         _bskazmove_entrypoint_0(self);
     }
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if (((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f) && (self->unk164.word == 0)) || (player_canFullJump(self) == 0)) {
         baphysics_reset_gravity(self);
     }
@@ -204,7 +204,7 @@ void bskazjump_entrypoint_6(PlayerState *self) {
     } else {
         _bskazmove_entrypoint_0(self);
     }
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     switch (self->unk15C.word) {
     case 2:
         break;
@@ -284,7 +284,7 @@ void bskazjump_entrypoint_9(PlayerState *self) {
 
     next_state = BS_STATE_0_INVALID;
     animCtrl = baanim_getAnimCtrlPtr(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word) {
     case 2:
         break;

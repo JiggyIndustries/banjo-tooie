@@ -14,7 +14,7 @@ f32 ml_clamp_abs_f(f32, f32);
 f32 ml_max_f(f32, f32);
 s32 ml_max_i(s32, s32);
 void func_800F0EF0(s32, f32*);
-f32 func_800F0F9C(f32, f32);
+f32 ml_quotient_fractional_f(f32, f32);
 f32 func_800F101C(f32, f32);
 f32 func_800F1074(f32 arg0, f32 arg1);
 f32 ml_map_f(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max);

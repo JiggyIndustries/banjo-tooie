@@ -106,7 +106,7 @@ void func_8009D2F0(PlayerState* self, s32 arg1, f32 arg2)
     f32 sp34[3];
     f32 sp28[3];
 
-    if (func_80096628(self) & 2)
+    if (player_getFloorProperties(self) & 2)
     {
         return;
     }

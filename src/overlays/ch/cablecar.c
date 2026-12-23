@@ -341,7 +341,7 @@ void func_80800914_chcablecar(Actor* arg0)
                 ml_vec3f_add(sp54, arg0->position);
                 func_800F8294(player, sp54);
                 ml_vec3f_assign_value(sp48, 0.0f, 270.0f, 0.0f);
-                func_800F8444(player, sp48);
+                character_setIdealRotation(player, sp48);
             }
             break;
 
@@ -354,7 +354,7 @@ void func_80800914_chcablecar(Actor* arg0)
                 ml_vec3f_add(sp3C, arg0->position);
                 func_800F8294(player, sp3C);
                 ml_vec3f_assign_value(sp30, 0.0f, 90.0f, 0.0f);
-                func_800F8444(player, sp30);
+                character_setIdealRotation(player, sp30);
             }
             break;
     }

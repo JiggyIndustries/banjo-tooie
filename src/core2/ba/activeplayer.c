@@ -138,14 +138,14 @@ s32 activePlayer_getTransformationBit(void)
     return character_getTransformBit(character_getActiveIndex());
 }
 
-void func_8008FD98(s32 arg0)
+void activePlayer_statetimer_get(s32 arg0)
 {
-    func_800F549C(character_getActiveIndex(),arg0);
+    character_statetimer_get(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FDC4(void)
+s32 activePlayer_getFloorProperties(void)
 {
-    return func_800F55FC(character_getActiveIndex());
+    return character_getFloorProperties(character_getActiveIndex());
 }
 
 // func_8008FDEC
@@ -207,9 +207,9 @@ s32 func_8008FF94(void)
     return func_800F5D18(character_getActiveIndex());
 }
 
-void func_8008FFBC(f32* arg0)
+void activePlayer_get_velocity_vec3f(f32* arg0)
 {
-    func_800F5D70(character_getActiveIndex(),arg0);
+    character_get_velocity_vec3f(character_getActiveIndex(),arg0);
 }
 
 Unk8010FB34 *func_8008FFE8(void)
@@ -217,7 +217,7 @@ Unk8010FB34 *func_8008FFE8(void)
     return character_getCamera(character_getActiveIndex());
 }
 
-f32 func_80090010(void)
+f32 activePlayer_getYaw(void)
 {
     return character_getYaw(character_getActiveIndex());
 }
@@ -287,7 +287,7 @@ void func_80090220(void)
     func_800F6C1C(character_getActiveIndex());
 }
 
-s32 func_80090248(void)
+s32 activePlayer_isStable(void)
 {
     return character_isStable(character_getActiveIndex());
 }
@@ -389,9 +389,9 @@ void func_800905F8(TransformationId arg0)
     func_800F7E64(character_getActiveIndex(),arg0);
 }
 
-void func_80090624(s32 arg0, f32 arg1)
+void activePlayer_statetimer_set(s32 arg0, f32 arg1)
 {
-    func_800F7ECC(character_getActiveIndex(),arg0,arg1);
+    character_statetimer_set(character_getActiveIndex(),arg0,arg1);
 }
 
 void func_80090658(s32 arg0)

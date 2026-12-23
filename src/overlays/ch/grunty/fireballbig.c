@@ -14,13 +14,13 @@ void func_8080034C_chgruntyfireballbig(Actor* actor);
 void func_808004C4_chgruntyfireballbig(Actor* actor);
 void func_80800590_chgruntyfireballbig(Actor* actor);
 
-void func_80800030_chgruntyfireballbig(Actor* actor);
+void chgruntyfireballbig_update(Actor* actor);
 void func_8080000C_chgruntyfireballbig(Actor* actor);
-s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2);
+s32 chgruntyfireballbig_eventHandler(Actor* actor, s32 arg1, s32 arg2);
 
-ActorData D_80800680_chgruntyfireballbig = {MARKER_2B0_GRUNTY_FIREBALL_BIG, PROP_4F6_GRUNTY_FIREBALL_BIG, ASSET_6FB_MODEL_DUMMY, 1, NULL, func_80800030_chgruntyfireballbig, func_80102EC0, func_8010A73C,
+ActorData D_80800680_chgruntyfireballbig = {MARKER_2B0_GRUNTY_FIREBALL_BIG, PROP_4F6_GRUNTY_FIREBALL_BIG, ASSET_6FB_MODEL_DUMMY, 1, NULL, chgruntyfireballbig_update, func_80102EC0, func_8010A73C,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireballbig,
-    actor_new, {{-32768, 2}}, func_808001B4_chgruntyfireballbig, NULL};
+    actor_new, {{-32768, 2}}, chgruntyfireballbig_eventHandler, NULL};
 s16 D_808006C8_chgruntyfireballbig[12] = {19, SFX_52E_SPARK_LOOP, 24, 1, 1000, 8000, 14, 217, 243, 358, 0, 0};
 s32 D_808006E0_chgruntyfireballbig[2][3] = {{255, 96, 255}, {255, 255, 255}};
 s16 D_808006F8_chgruntyfireballbig[10] = {19, SFX_490_GRUNTY_SPELL_ATTACK_2, 13, 243, 268, 24, 1, 1000, 8000, 0};
@@ -50,7 +50,7 @@ void func_8080000C_chgruntyfireballbig(Actor* actor)
     func_80109EEC(actor, 0x40);
 }
 
-void func_80800030_chgruntyfireballbig(Actor* actor)
+void chgruntyfireballbig_update(Actor* actor)
 {
     f32 sp2C;
 
@@ -91,7 +91,7 @@ void func_80800030_chgruntyfireballbig(Actor* actor)
     }
 }
 
-s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
+s32 chgruntyfireballbig_eventHandler(Actor* actor, s32 arg1, s32 arg2)
 {
     f32 sp34[3];
     u32* temp_a0;

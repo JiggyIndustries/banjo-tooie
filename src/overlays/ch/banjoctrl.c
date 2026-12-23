@@ -308,7 +308,7 @@ void func_80800824_chbanjoctrl(Actor* arg0, s32 player)
 {
     f32 velocity[3];
 
-    func_800F5D70(player, velocity);
+    character_get_velocity_vec3f(player, velocity);
     if (velocity[1] <= 0.0f && BANJOCTRL_DATA(arg0)->playerPos[1] <= arg0->position[1] + 200.0f) {
         if (BANJOCTRL_DATA(arg0)->playerPos[1] <= arg0->position[1]) {
             func_8080025C_chbanjoctrl(arg0);

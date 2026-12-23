@@ -179,7 +179,7 @@ void func_80800104_bsbswim(PlayerState* self)
     {
         bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
-        func_8009BC34(self);
+        baphysics_reset_terminal_and_grav(self);
         func_800A0CF4(self, 0);
         func_800961AC(self, 1);
         func_80093360(self, 0.0f);
@@ -821,7 +821,7 @@ void func_808014A0_bsbswim(PlayerState* self) {
     if (player_inWater(self) == 0) {
         sp1C = 0x74;
     }
-    if (func_8009CC68(self) == 0) {
+    if (bs_getControlState(self) == 0) {
         sp1C = BS_STATE_2B_SWIM_UNDERWATER_KICK;
     }
     bs_setState(self, sp1C);

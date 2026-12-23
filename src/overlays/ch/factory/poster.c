@@ -1,9 +1,9 @@
 #include "ch/factory/poster.h"
 
-void func_8080005C_chfactoryposter(Actor* arg0);
+void chfactoryposter_update(Actor* arg0);
 void func_8080000C_chfactoryposter(Actor* arg0);
 
-ActorData D_80800110_chfactoryposter = {MARKER_158_GENERIC, PROP_4ED_GI_POSTER, 0, 1, NULL, func_8080005C_chfactoryposter, func_80105834, actor_draw,
+ActorData D_80800110_chfactoryposter = {MARKER_158_GENERIC, PROP_4ED_GI_POSTER, 0, 1, NULL, chfactoryposter_update, func_80105834, actor_draw,
     0x12C, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chfactoryposter,
     actor_new, {{-32768, 1026}}, NULL, NULL};
 s16 D_80800158_chfactoryposter[4] = {19, SFX_484_SWOOSH, 0, 0};
@@ -24,7 +24,7 @@ void func_8080000C_chfactoryposter(Actor* arg0)
     func_800BF744(2, 1);
 }
 
-void func_8080005C_chfactoryposter(Actor* arg0)
+void chfactoryposter_update(Actor* arg0)
 {
     f32 sp24[3];
 

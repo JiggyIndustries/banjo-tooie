@@ -9,13 +9,13 @@ typedef struct {
 
 void func_808001F8_chwaterfallfx(Actor*);
 
-void func_80800148_chwaterfallfx(Actor* arg0);
+void chwaterfallfx_update(Actor* arg0);
 void func_8080000C_chwaterfallfx(Actor* arg0);
-s32 func_808001E4_chwaterfallfx(Actor *arg0, s32 arg1, s32 arg2);
+s32 chwaterfallfx_eventHandler(Actor *arg0, s32 arg1, s32 arg2);
 
-ActorData D_80800410_chwaterfallfx = {MARKER_158_GENERIC, PROP_1BB_WATERFALL_FX, 0, 1, NULL, func_80800148_chwaterfallfx, func_80102EC0, func_8010A730,
+ActorData D_80800410_chwaterfallfx = {MARKER_158_GENERIC, PROP_1BB_WATERFALL_FX, 0, 1, NULL, chwaterfallfx_update, func_80102EC0, func_8010A730,
     0x1770, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chwaterfallfx,
-    actor_new, {{-32768, 1538}}, func_808001E4_chwaterfallfx, NULL};
+    actor_new, {{-32768, 1538}}, chwaterfallfx_eventHandler, NULL};
 s16 D_80800458_chwaterfallfx[16] = {19, SFX_3EC_CCW_DOOR_OPENING, 1, 400, 3200, 26, 256, 128, 14, 192, 217, 38, 22, 11000, 0, 0};
 s16 D_80800478_chwaterfallfx[36] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 27, 450, 550, 45, 200, 250, 14, 15, 20, 22, 1536, 50, 0, 51, 2, 39, -100, -100, 100, 100,
@@ -52,7 +52,7 @@ void func_8080000C_chwaterfallfx(Actor* arg0)
     arg0->unk50 = (s32)temp_f0 * 1.5f;
 }
 
-void func_80800148_chwaterfallfx(Actor* arg0)
+void chwaterfallfx_update(Actor* arg0)
 {
     _subaddieaudioloop_entrypoint_5(arg0, arg0->position, 1, 0xC80, D_80800458_chwaterfallfx);
     if (arg0->unk5F != 0)
@@ -73,7 +73,7 @@ void func_80800148_chwaterfallfx(Actor* arg0)
     }
 }
 
-s32 func_808001E4_chwaterfallfx(Actor *arg0, s32 arg1, s32 arg2) 
+s32 chwaterfallfx_eventHandler(Actor *arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }

@@ -20,9 +20,9 @@
 #include "core2/mlscalar.h"
 #include "bs.h"
 
-extern void _bskazegghead_entrypoint_0(PlayerState *self);
-extern void _bskazegghead_entrypoint_1(PlayerState *self);
-extern void _bskazegghead_entrypoint_2(PlayerState *self);
+extern void _bskazegghead_init(PlayerState *self);
+extern void _bskazegghead_update(PlayerState *self);
+extern void _bskazegghead_end(PlayerState *self);
 extern BsScript _bskazegghead_entrypoint_3(s32 idx);
 
 #endif // __BS_KAZ_EGGHEAD_H__

@@ -188,7 +188,7 @@ void bskazstilt_entrypoint_5(PlayerState *self) {
     {
         next_state = BS_STATE_49;
     }
-    if (func_8008DF18(self) != 0)
+    if (player_shouldSlideTrot(self) != 0)
     {
         next_state = BS_STATE_4D;
     }
@@ -248,7 +248,7 @@ void bskazstilt_entrypoint_9(PlayerState *self) {
     {
         next_state = BS_STATE_48;
     }
-    if (func_8008DF18(self) != 0)
+    if (player_shouldSlideTrot(self) != 0)
     {
         next_state = BS_STATE_4D;
     }
@@ -364,7 +364,7 @@ void bskazstilt_entrypoint_17(PlayerState *self) {
     sp48 = baanim_getAnimCtrlPtr(self);
     func_808000C8_bskazstilt(self);
     func_80800064_bskazstilt(self);
-    func_8009BB24(self, sp3C);
+    baphysics_get_velocity_vec3f(self, sp3C);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp3C[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
@@ -470,7 +470,7 @@ void bskazstilt_entrypoint_21(PlayerState *self) {
     func_808000C8_bskazstilt(self);
     func_8009D658(self);
     _batimer_decrement(self, 0);
-    if (func_8008DF18(self) != 0)
+    if (player_shouldSlideTrot(self) != 0)
     {
         player_getFloorNormal(self, sp38);
         func_800F1EA4(sp38, &sp34);

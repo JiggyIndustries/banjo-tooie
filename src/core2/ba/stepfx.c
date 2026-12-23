@@ -173,7 +173,7 @@ void func_800A2C84(PlayerState* self)
 
     player_getCoords(self, position);
     _fxstep_entrypoint_6(self->unk124->step, position);
-    _fxstep_entrypoint_5(self->unk124->step, func_80096628(self), player_getWaterHeight(self));
+    _fxstep_entrypoint_5(self->unk124->step, player_getFloorProperties(self), player_getWaterHeight(self));
 }
 
 void func_800A2CE8(PlayerState* self, f32 arg1, s32 arg2)

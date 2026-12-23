@@ -201,7 +201,7 @@ void func_80800508_bskaztorpedo(PlayerState *self) {
         func_800A0DC4(self, 0);
         func_8008C984(self, 3);
         func_800961AC(self, 1);
-        func_8009BC34(self);
+        baphysics_reset_terminal_and_grav(self);
         bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
         bapitch_resetAngularVelocity(self);
@@ -598,7 +598,7 @@ void func_80801400_bskaztorpedo(PlayerState *self) {
     next_state = BS_STATE_0_INVALID;
     func_80091290(self, 80.0f, 1, 0xD);
     if (_baspin_entrypoint_3(self) == 2) {
-        if (func_8008E124(self) != 0) {
+        if (bs_isUncontrolled(self) != 0) {
             next_state = BS_STATE_155;
         } else {
             next_state = BS_STATE_154;

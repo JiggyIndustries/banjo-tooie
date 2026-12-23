@@ -66,7 +66,7 @@ void func_80800174_bstntswim(PlayerState* self) {
 }
 
 void func_808001CC_bstntswim(PlayerState* self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_800961AC(self, 1);
     _bstnt_entrypoint_2(self);
 }

@@ -376,7 +376,7 @@ void bashoes_entrypoint_20(PlayerState* self)
     player_getCoords(self, pos);
     speed = baphysics_get_horizontal_velocity(self);
     scale = ml_map_f(speed, 0.0f, 1000.0f, 10.0f, 50.0f);
-    yaw = func_80090010();
+    yaw = activePlayer_getYaw();
     func_800EFCD8(offset, yaw, scale);
     offset[1] = 0.0f;
     pos[0] += offset[0];

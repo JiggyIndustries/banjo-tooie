@@ -3,10 +3,10 @@
 extern void _chdoor_update(Actor *);
 extern s32 _chdoor_eventHandler(Actor *, s32, s32);
 
-void func_8080000C_chboilerbossdoor(Actor* arg0);
+void chboilerbossdoor_init(Actor* arg0);
 
 ActorData D_808000F0_chboilerbossdoor = {MARKER_0AC_DOOR, PROP_46D_OLD_KING_COAL_DOOR, ASSET_77B_MODEL_GGM_OLD_KING_COAL_DOOR, 4, NULL, _chdoor_update, func_80105834, actor_draw, 0,
-    0, 0.0f, FLAG_086_GGM_OLD_KING_COAL_DEFEATED, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chboilerbossdoor,
+    0, 0.0f, FLAG_086_GGM_OLD_KING_COAL_DEFEATED, 0, {{0, 1024}}, NULL, NULL, 0, 0, chboilerbossdoor_init,
     actor_new, {{-32760, 11266}}, _chdoor_eventHandler, NULL};
 
 ActorData* chboilerbossdoor_entrypoint_0(void)
@@ -14,7 +14,7 @@ ActorData* chboilerbossdoor_entrypoint_0(void)
     return &D_808000F0_chboilerbossdoor;
 }
 
-void func_8080000C_chboilerbossdoor(Actor* arg0)
+void chboilerbossdoor_init(Actor* arg0)
 {
     s32 pad;
     s32 var_v1;

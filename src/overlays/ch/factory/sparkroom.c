@@ -152,7 +152,7 @@ void func_8080013C_chfactorysparkroom(Actor *actor)
     }
     if (actor->unk54 == 0.0f) {
         if ((func_800F581C(character_getActiveIndex()) & 0x8000000) ||
-            (func_800F55FC(character_getActiveIndex()) & 0x8000000)) {
+            (character_getFloorProperties(character_getActiveIndex()) & 0x8000000)) {
             if (character_isStable(character_getActiveIndex())) {
                 character_getCoords(character_getActiveIndex(), actor->position);
                 func_800F796C(character_getActiveIndex(), 3);

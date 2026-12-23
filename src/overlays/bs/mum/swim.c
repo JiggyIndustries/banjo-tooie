@@ -93,7 +93,7 @@ void func_80800198_bsmumswim(PlayerState *self) {
 }
 
 void bsmumswim_entrypoint_0(PlayerState *self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_800961AC(self, 1);
     _bsmum_entrypoint_1(self);
 }

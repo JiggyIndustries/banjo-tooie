@@ -288,7 +288,7 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
             func_800F7F98(arg, 1);
             break;
         case EVENT_91_ACTOR_STOOD_ON:
-            unk_1 = func_800F55FC(arg) & 0x08000000;
+            unk_1 = character_getFloorProperties(arg) & 0x08000000;
             actor->unk6C_0 = flag_getValue(FLAG3_9D4_ANTI_TAMPER_SWITCHES);
             actor->unk50s = character_getTransform(arg);
             if (!unk_1 && actor->unk70_10 == 1 &&

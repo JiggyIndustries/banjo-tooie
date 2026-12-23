@@ -72,7 +72,7 @@ s32 sujiggy_entrypoint_1(void)
 }
 
 // Challenge arg0's cost in Jiggies.
-s32 sujiggy_entrypoint_2(s32 arg0)
+s32 world_getJiggyRequirement(s32 arg0)
 {
     return sJiggywiggyChallenges[arg0].WorldCost;
 }
@@ -267,7 +267,7 @@ s32 sujiggy_entrypoint_16(void)
     {
         return 0;
     }
-    sp1C = sujiggy_entrypoint_2(sp24);
+    sp1C = world_getJiggyRequirement(sp24);
     temp_v1 = sp1C - collectable_getCollectedTotal(TYPE_1_JIGGY);
     if (temp_v1 > 0)
     {
@@ -294,7 +294,7 @@ s32 sujiggy_entrypoint_17(void)
         return -1;
     }
     sp1C = collectable_getCollectedTotal(TYPE_1_JIGGY);
-    if (sp1C >= sujiggy_entrypoint_2(sp24))
+    if (sp1C >= world_getJiggyRequirement(sp24))
     {
         var_v1 = 1;
     }

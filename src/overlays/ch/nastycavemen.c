@@ -244,7 +244,7 @@ void func_8080067C_chnastycavemen(Actor *actor)
     cutscene = _glcutDll_entrypoint_19(0x34);
     if (actor->unk70_10 != 6) {
         func_8008FB10(actor->position, 150.0f, 0.0f, 100.0f);
-        if (func_800F55FC(character_getActiveIndex()) & 0x08000000) {
+        if (character_getFloorProperties(character_getActiveIndex()) & 0x08000000) {
             func_800902E4(actor->position, -1.0f, PROP_1D9_PICKUP_GOLD_RELIC, &actor);
         }
     }

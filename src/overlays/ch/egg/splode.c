@@ -27,7 +27,7 @@ void func_8080000C_cheggsplode(Actor *actor, MarkerId unk_0);
 s32 func_808007D4_cheggsplode(Actor *arg0, s32 arg1);
 void cheggsplode_update(Actor* arg0);
 void func_8080041C_cheggsplode(Actor* arg0);
-s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2);
+s32 cheggsplode_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80800820_cheggsplode[36] = {
     1808, 29, ASSET_9D6_SPRITE_EXPLOSION, 21, 2, 153, 22, 4096, 30, 50, 50, 14, 110, 120, 38, 0, 0, -100, 0, 0, 100, 25,
@@ -50,7 +50,7 @@ s16 D_808008E0_cheggsplode[80] = {
 s16 D_80800980_cheggsplode[10] = {19, SFX_413_EXPLOSION_1, 24, 13, 243, 268, 1, 1000, 5000, 0};
 ActorData D_80800994_cheggsplode = {MARKER_16A_EGGSPLODE, PROP_2B2_EGGSPLODE, 0, 1, NULL, cheggsplode_update, func_80105834, func_8010A730, 0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x14, 0, func_8080041C_cheggsplode, actor_new,
-    {{-32768, 1538}}, func_808002A8_cheggsplode, NULL};
+    {{-32768, 1538}}, cheggsplode_eventHandler, NULL};
 s32 D_808009DC_cheggsplode[3] = {0xFF, 0xC0, 0x40};
 s16 D_808009E8_cheggsplode[36] = {
     275, 22, 5120, 21, 0, 204, 4, 204, 7, 1, 43, 153, 204, 34, 256, 256, 102, 153, 14, 10, 20, 45,
@@ -112,7 +112,7 @@ void func_8080000C_cheggsplode(Actor *actor, MarkerId unk_0)
     }
 }
 
-s32 func_808002A8_cheggsplode(Actor* arg0, s32 arg1, s32 arg2)
+s32 cheggsplode_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     EggSplodeData* sp1C;
     s32 temp_v0;

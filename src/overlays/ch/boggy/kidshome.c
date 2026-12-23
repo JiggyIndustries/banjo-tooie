@@ -4,10 +4,10 @@ void func_80800214_chboggykidshome(Actor* arg0);
 s32 func_808002C0_chboggykidshome(Actor* arg0);
 void func_80800300_chboggykidshome(Actor* arg0);
 
-void func_80800068_chboggykidshome(Actor* arg0);
+void chboggykidshome_update(Actor* arg0);
 void func_808000DC_chboggykidshome(Actor* arg0);
 void func_80800024_chboggykidshome(Actor* arg0);
-s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2);
+s32 chboggykidshome_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808003C0_chboggykidshome[5] = {
     {0x601, ASSET_12B5_DIALOG_MOGGY_HFP_MEET, 1, 0},
@@ -21,17 +21,17 @@ subaddiedialog_UnkStruct1 D_80800408_chboggykidshome[3] = {{0x601, ASSET_12B9_DI
 ActorAnimation D_80800420_chboggykidshome[3] = {{0.0f, 0, 0}, {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 0}, {4.3f, ASSET_242_ANIM_MOGGY_IDLE, 0}};
 ActorAnimation D_80800438_chboggykidshome[3] = {{0.0f, 0, 0}, {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 0}, {2.3f, ASSET_244_ANIM_SOGGY_IDLE, 0}};
 ActorAnimation D_80800450_chboggykidshome[3] = {{0.0f, 0, 0}, {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 0}, {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 0}};
-ActorData D_80800468_chboggykidshome = {MARKER_158_GENERIC, PROP_41D_MOGGY_HOME, ASSET_759_MODEL_MOGGY, 1, D_80800420_chboggykidshome, func_80800068_chboggykidshome,
+ActorData D_80800468_chboggykidshome = {MARKER_158_GENERIC, PROP_41D_MOGGY_HOME, ASSET_759_MODEL_MOGGY, 1, D_80800420_chboggykidshome, chboggykidshome_update,
     func_80105834, actor_draw, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome,
-    NULL, 0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    NULL, 0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, chboggykidshome_eventHandler,
     NULL};
-ActorData D_808004B0_chboggykidshome = {MARKER_158_GENERIC, PROP_3E4_SOGGY_HOME, ASSET_75A_MODEL_SOGGY, 1, D_80800438_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
+ActorData D_808004B0_chboggykidshome = {MARKER_158_GENERIC, PROP_3E4_SOGGY_HOME, ASSET_75A_MODEL_SOGGY, 1, D_80800438_chboggykidshome, chboggykidshome_update, func_80105834,
     actor_draw, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_808000DC_chboggykidshome, NULL,
-    0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, chboggykidshome_eventHandler,
     NULL};
-ActorData D_808004F8_chboggykidshome = {MARKER_158_GENERIC, PROP_34E_GROGGY_HOME, ASSET_75B_MODEL_GROGGY, 1, D_80800450_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
+ActorData D_808004F8_chboggykidshome = {MARKER_158_GENERIC, PROP_34E_GROGGY_HOME, ASSET_75B_MODEL_GROGGY, 1, D_80800450_chboggykidshome, chboggykidshome_update, func_80105834,
     actor_draw, 0, 0, 2.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome, NULL,
-    0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    0, 0, func_80800024_chboggykidshome, actor_new, {{-32768, 1026}}, chboggykidshome_eventHandler,
     NULL};
 f32 D_80800540_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
 f32 D_80800550_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
@@ -64,7 +64,7 @@ void func_80800024_chboggykidshome(Actor* arg0)
     }
 }
 
-void func_80800068_chboggykidshome(Actor* arg0)
+void chboggykidshome_update(Actor* arg0)
 {
     if (arg0->unk70_10 == 1) {
         func_80800214_chboggykidshome(arg0);
@@ -78,7 +78,7 @@ void func_808000DC_chboggykidshome(Actor* arg0)
 {
     _suexpression_entrypoint_8(arg0, 1);
 }
-s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2)
+s32 chboggykidshome_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     ExpressionState *expression;
 

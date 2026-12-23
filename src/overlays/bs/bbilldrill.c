@@ -3,9 +3,9 @@
 
 /* .code */
 
-extern void _bsbbilldrill_entrypoint_0(PlayerState *);
-extern void _bsbbilldrill_entrypoint_1(PlayerState *);
-extern void _bsbbilldrill_entrypoint_2(PlayerState *);
+extern void _bsbbilldrill_end(PlayerState *);
+extern void _bsbbilldrill_init(PlayerState *);
+extern void _bsbbilldrill_update(PlayerState *);
 
 s32 D_80800AB0_bsbbilldrill[2][3] = {{0xE0, 0xE0, 0xAA}, {0xE0, 0xE0, 0xE0}};
 s16 D_80800AC8_bsbbilldrill[36] = {
@@ -20,9 +20,9 @@ s16 D_80800B30_bsbbilldrill[16] = {
 };
 s16 D_80800B50_bsbbilldrill[12] = {774, 19, SFX_4C9_BANJO_BILL_DRILL_LOOP, 21, 0, 204, 51, 22, 22000, 17, 0, 0};
 BsScript D_80800B68_bsbbilldrill[6] = {
-    _bsbbilldrill_entrypoint_0,
-    _bsbbilldrill_entrypoint_1,
-    _bsbbilldrill_entrypoint_2,
+    _bsbbilldrill_end,
+    _bsbbilldrill_init,
+    _bsbbilldrill_update,
     func_80099B94,
     NULL,
     NULL
@@ -159,7 +159,7 @@ void func_808005C0_bsbbilldrill(PlayerState* self) {
     player_setModelYaw(self, self->unk16C);
 }
 
-void bsbbilldrill_entrypoint_0(PlayerState* self) {
+void bsbbilldrill_end(PlayerState* self) {
     func_800931AC(self, 1);
     func_80093300(self, 0);
     func_80098520(self, 1.0f);
@@ -172,7 +172,7 @@ void bsbbilldrill_entrypoint_0(PlayerState* self) {
     func_808000C0_bsbbilldrill(self);
 }
 
-void bsbbilldrill_entrypoint_1(PlayerState* arg0) {
+void bsbbilldrill_init(PlayerState* arg0) {
     AnimCtrl* temp_v0;
 
     temp_v0 = baanim_getAnimCtrlPtr(arg0);
@@ -199,7 +199,7 @@ void bsbbilldrill_entrypoint_1(PlayerState* arg0) {
     func_80800000_bsbbilldrill(arg0);
 }
 
-void bsbbilldrill_entrypoint_2(PlayerState* self) {
+void bsbbilldrill_update(PlayerState* self) {
     BanjoStateId sp44;
     f32 sp40;
     f32 sp34[3];

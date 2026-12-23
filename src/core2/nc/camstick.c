@@ -28,7 +28,7 @@ int func_801125F4(s32 player_id)
 
     player = character_getPlayerState(player_id);
     unk_0 = func_8009D2E4(player);
-    unk_1 = func_8009BAF4(player);
+    unk_1 = baphysics_get_physics_type(player);
     return unk_0 == 1 && unk_1 == 2;
 }
 
@@ -44,7 +44,7 @@ void func_80112648(DynCam* self) {
         self->ncUnk4C->unk0 = -180.0f - self->ncUnk4C->unk0;
     }
     self->ncUnk4C->unk4 = character_bastickGetDistance(character);
-    func_800F5D70(character, sp30);
+    character_get_velocity_vec3f(character, sp30);
     if (ml_vec2f_magnitude(sp30) < 0.01f || func_800F5B0C(character) || !func_801125F4(character)) {
         self->ncUnk4C->unk4 = 0.0f;
     }

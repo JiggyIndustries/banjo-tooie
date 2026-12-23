@@ -30,7 +30,7 @@ void func_80112204(DynCam* self, f32 arg1[3]) {
     f32 sp1C[3];
 
     func_80112168(self, arg1);
-    func_800F5470(func_80110840(self), sp1C);
+    character_getPoleBottom(func_80110840(self), sp1C);
     arg1[0] = sp1C[0];
     arg1[2] = sp1C[2];
 }

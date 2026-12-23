@@ -1,13 +1,13 @@
 #include "ch/temple/lobbydoor.h"
 
 void func_808000E4_chtemplelobbydoor(Actor *actor);
-void func_808000BC_chtemplelobbydoor(Actor* arg0);
+void chtemplelobbydoor_update(Actor* arg0);
 void func_808000B4_chtemplelobbydoor(Actor *arg0);
 void func_8080000C_chtemplelobbydoor(Actor* arg0);
 s32 chtemplelobbydoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808003A0_chtemplelobbydoor = {
-    MARKER_0AC_DOOR, PROP_2B5_MT_TEMPLE_LOBBY_DOOR, ASSET_849_MODEL_MT_TARGITZAN_TEMPLE_LOBBY_DOOR, 4, NULL, func_808000BC_chtemplelobbydoor, func_80105834, actor_draw, 0, 0,
+    MARKER_0AC_DOOR, PROP_2B5_MT_TEMPLE_LOBBY_DOOR, ASSET_849_MODEL_MT_TARGITZAN_TEMPLE_LOBBY_DOOR, 4, NULL, chtemplelobbydoor_update, func_80105834, actor_draw, 0, 0,
     0.0f, 0, 0, {{2, 2048}}, func_808000B4_chtemplelobbydoor, NULL, 0, 0,
     func_8080000C_chtemplelobbydoor, actor_new, {{-0x8000, 9218}},
     chtemplelobbydoor_eventHandler, NULL
@@ -41,7 +41,7 @@ void func_8080000C_chtemplelobbydoor(Actor* arg0)
 void func_808000B4_chtemplelobbydoor(Actor *arg0) 
 {
 }
-void func_808000BC_chtemplelobbydoor(Actor* arg0)
+void chtemplelobbydoor_update(Actor* arg0)
 {
     func_808000E4_chtemplelobbydoor(arg0);
     _chdoor_update(arg0);

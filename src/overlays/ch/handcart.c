@@ -5,16 +5,16 @@
 
 extern unk80804D84* (D_80804D84_chhandcart[4]);
 
-void func_80801D50_chhandcart(Actor* arg0);
+void chhandcart_cart_update(Actor* arg0);
 void func_8080256C_chhandcart(Actor* arg0, GraphicsBuffers *arg1);
 void func_80801FF4_chhandcart(Actor *arg0);
 void func_80802120_chhandcart(Actor* arg0);
-s32 func_80802468_chhandcart(Actor* arg0, s32 arg1, s32 arg2);
-void func_80803794_chhandcart(Actor* arg0);
+s32 chhandcart_cart_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
+void chhandcart_canary_update(Actor* arg0);
 void func_8080436C_chhandcart(Actor* arg0, GraphicsBuffers *arg1);
 void func_80802B74_chhandcart(Actor* arg0);
 void func_808028F0_chhandcart(Actor* arg0);
-s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2);
+s32 chhandcart_canary_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_808046C0_chhandcart[10] = {19, SFX_3FF_CLAW_SWIPE, 13, 204, 230, 25, 16000, 18000, 0, 0};
 s16 D_808046D4_chhandcart[10] = {19, SFX_660_CANARY_MARY_MOVE, 13, 230, 281, 25, 16000, 18000, 0, 0};
@@ -1000,7 +1000,7 @@ void func_80801CBC_chhandcart(Actor* arg0)
     sp1C->unk934[2] += (mlDiffDegF(0, sp1C->unk934[2]) * 0.05f);
 }
 
-void func_80801D50_chhandcart(Actor* arg0)
+void chhandcart_cart_update(Actor* arg0)
 {
     Actor* sp3C;
     f32 gameSpeed;
@@ -1039,7 +1039,7 @@ void func_80801D50_chhandcart(Actor* arg0)
         f32 sp28[3] = {0.0f, 0.0f, 0.0f};
         f32 temp_f0;
         func_800907C0(arg0->position);
-        sp28[1] = func_80090010();
+        sp28[1] = activePlayer_getYaw();
         temp_f0 = mlDiffDegF(arg0->rotation[1], sp28[1]);
         if ((temp_f0 < -35.0f) || (temp_f0 > 35.0f))
         {
@@ -1093,9 +1093,9 @@ void func_80801D50_chhandcart(Actor* arg0)
 }
 
 ActorData D_80804DC4_chhandcart = {
-    MARKER_158_GENERIC, PROP_38A_HANDCART, ASSET_67C_MODEL_GGM_HANDCART_1, 2, D_80804808_chhandcart, func_80801D50_chhandcart, func_80801D50_chhandcart,
+    MARKER_158_GENERIC, PROP_38A_HANDCART, ASSET_67C_MODEL_GGM_HANDCART_1, 2, D_80804808_chhandcart, chhandcart_cart_update, chhandcart_cart_update,
     func_8080256C_chhandcart, 0x5DC, 0, 0.0f, 0, 0, {{8, 100}}, func_80801FF4_chhandcart, NULL,
-    0x940, 0, func_80802120_chhandcart, actor_new, {{-0x8000, 2}}, func_80802468_chhandcart,
+    0x940, 0, func_80802120_chhandcart, actor_new, {{-0x8000, 2}}, chhandcart_cart_eventHandler,
     NULL
 };
 f32 D_80804E0C_chhandcart[3] = {0.14f, 0.65f, -1.0f};
@@ -1105,9 +1105,9 @@ f32 D_80804E38_chhandcart[5] = {0.65f, 0.75f, 0.8f, 0.85f, -1.0f};
 f32 D_80804E4C_chhandcart[4] = {1.4e+02f, 217.0f, 217.0f, 0.0f};
 f32 D_80804E5C_chhandcart[4] = {217.0f, 217.0f, 217.0f, 108.5f};
 ActorData D_80804E6C_chhandcart = {
-    MARKER_158_GENERIC, PROP_51E_GGM_CANARY_MARY, ASSET_67B_MODEL_CANARY_MARY, 2, D_80804730_chhandcart, func_80803794_chhandcart, func_80803794_chhandcart,
+    MARKER_158_GENERIC, PROP_51E_GGM_CANARY_MARY, ASSET_67B_MODEL_CANARY_MARY, 2, D_80804730_chhandcart, chhandcart_canary_update, chhandcart_canary_update,
     func_8080436C_chhandcart, 0x9C4, 0x2710, 0.0f, 0, 0, {{136, 1380}}, func_80802B74_chhandcart,
-    NULL, 16, 0, func_808028F0_chhandcart, actor_new, {{-31744, 2}}, func_80803FC4_chhandcart,
+    NULL, 16, 0, func_808028F0_chhandcart, actor_new, {{-31744, 2}}, chhandcart_canary_eventHandler,
     NULL
 };
 
@@ -1249,7 +1249,7 @@ void func_80802400_chhandcart(Actor* arg0, s32 arg1)
     }
 }
 
-s32 func_80802468_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
+s32 chhandcart_cart_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     Actor* temp_a1;
     s32 var_v1;
@@ -1850,7 +1850,7 @@ void func_80803730_chhandcart(Actor* arg0, Actor* arg1)
     }
 }
 
-void func_80803794_chhandcart(Actor* arg0)
+void chhandcart_canary_update(Actor* arg0)
 {
     f32 sp44;
     Actor* sp40;
@@ -2001,7 +2001,7 @@ void func_80803794_chhandcart(Actor* arg0)
         func_80803218_chhandcart(arg0, sp40);
         func_80802BC8_chhandcart(arg0);
         func_80803730_chhandcart(arg0, sp40);
-        if (func_80090248() != 0)
+        if (activePlayer_isStable() != 0)
         {
             func_808031D0_chhandcart(arg0, 8);
         }
@@ -2118,7 +2118,7 @@ void func_80803794_chhandcart(Actor* arg0)
 }
 
 //Update Function
-s32 func_80803FC4_chhandcart(Actor* arg0, s32 arg1, s32 arg2)
+s32 chhandcart_canary_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     HandcartMemory* temp_t0;
     u32 temp_a0;

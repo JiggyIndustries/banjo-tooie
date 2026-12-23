@@ -141,7 +141,7 @@ u8 func_800A336C(PlayerState* self)
     return self->unkA0->unk3C;
 }
 
-f32 func_800A3378(PlayerState* self)
+f32 bs_get_slope_timer(PlayerState* self)
 {
     return self->unkA0->unk38 * 1;
 }
@@ -267,8 +267,8 @@ void func_800A3644(PlayerState* self)
     s32 sp2C;
 
     sp34 = time_getDelta();
-    sp38 = func_800963E4(self);
-    sp30 = func_80096628(self);
+    sp38 = player_getSlopeAngle(self);
+    sp30 = player_getFloorProperties(self);
     if (self->unkA0->unk3D != 0)
     {
         self->unkA0->unk38 = sp38 > 35.0f ? 1.0f : 0.0f;

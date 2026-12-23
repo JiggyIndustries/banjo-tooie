@@ -91,7 +91,7 @@ BanjoStateId func_80800038_bsstand(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = _badrone_entrypoint_24(self);
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         arg1 = _badrone_entrypoint_25(self);
     }

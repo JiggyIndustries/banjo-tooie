@@ -8,7 +8,7 @@ typedef struct {
 
 #define EGGNORMAL_ACTORDATA(a) ((EggNormalActorData *) (a)->actorData)
 
-void func_80800194_cheggnormal(Actor* arg0);
+void cheggNormal_update(Actor* arg0);
 ActorData D_808004D0_cheggnormal =
 {
     /*0x0*/ MARKER_26C_NORMAL_EGG,
@@ -16,7 +16,7 @@ ActorData D_808004D0_cheggnormal =
     /*0x4*/ ASSET_9D7_SPRITE_NORMAL_EGG,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
-    /*0xC*/ func_80800194_cheggnormal,
+    /*0xC*/ cheggNormal_update,
     /*0x10*/ func_80105834,
     /*0x14*/ _subaddiedraw25d_entrypoint_2,
     /*0x18*/ 0x0000,
@@ -77,7 +77,7 @@ void func_80800000_cheggnormal(Actor* arg0)
 
 }
 
-void func_80800194_cheggnormal(Actor* arg0)
+void cheggNormal_update(Actor* arg0)
 {
     EggMem* sp2C;
 

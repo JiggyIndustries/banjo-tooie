@@ -19,7 +19,7 @@ void func_80800924_chgoldfish(Actor *actor);
 void func_808005F0_chgoldfish(Actor *actor, s32 state);
 void func_80800000_chgoldfish(Actor *actor);
 void chgoldfish_update(Actor *actor);
-s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2);
+s32 chgoldfish_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
 ActorAnimation D_80800CC0_chgoldfish[12] = {
     {0.0f, 0, 0},
@@ -43,7 +43,7 @@ s16 D_80800D4C_chgoldfish[36] = {
 };
 ActorData D_80800D94_chgoldfish = {MARKER_10C_GOLDFISH, PROP_3EF_GOLDFISH, ASSET_6FA_MODEL_ROYSTEN, 1, D_80800CC0_chgoldfish, chgoldfish_update, func_80105834,
     actor_draw, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
-    actor_new, {{-32768, 1024}}, func_808004AC_chgoldfish, NULL};
+    actor_new, {{-32768, 1024}}, chgoldfish_eventHandler, NULL};
 
 void func_80800000_chgoldfish(Actor *actor)
 {
@@ -176,7 +176,7 @@ void chgoldfish_update(Actor *actor)
     }
 }
 
-s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
+s32 chgoldfish_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
 	s16 split0 = ((s16*)&arg2)[0];
 	s16 split2 = ((s16*)&arg2)[1];
@@ -246,7 +246,7 @@ void func_808005F0_chgoldfish(Actor *actor, s32 state)
             func_8008FE94(1, GOLDFISH_DATA(actor)->unk0);
             ml_vec3f_copy(GOLDFISH_DATA(actor)->unk10, actor->position);
             actor->unk58 = 1.0f;
-            actor->unk54 = func_80090010();
+            actor->unk54 = activePlayer_getYaw();
             actor->unk50 = 0;
             func_80090708(1);
             func_80102424(actor, 5);
@@ -259,7 +259,7 @@ void func_808005F0_chgoldfish(Actor *actor, s32 state)
         case 7:
             actor->unk58 = 1.0f;
             func_8008FE94(1, GOLDFISH_DATA(actor)->unk10);
-            actor->unk54 = func_80090010();
+            actor->unk54 = activePlayer_getYaw();
             for (attempt = 0; attempt != 4; attempt++) {
                 func_800EFCD8(GOLDFISH_DATA(actor)->unk0, actor->unk54, 300.0f);
                 ml_vec3f_add(GOLDFISH_DATA(actor)->unk0, GOLDFISH_DATA(actor)->unk10);

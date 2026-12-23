@@ -43,7 +43,7 @@ void bsdroneslide_entrypoint_0(PlayerState *self) {
 
     self->unk190.bytes[0] = 0;
     mode = 1;
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         func_80800110_bsdroneslide(self, &sp30, &yaw);
         angle = ml_normalizeAngle_f(yaw_get(self) - yaw);
         if ((angle < 90.0f) || (270.0f < angle)) {
@@ -65,7 +65,7 @@ void func_808001F4_bsdroneslide(PlayerState *player, f32 slope_yaw)
         stick_angle = bastick_getAngleRelativeToBanjo(player);
         slope_yaw += ml_clamp_abs_f(mlDiffDegF(stick_angle, slope_yaw), 60.0f);
     }
-    target_yaw = func_8009BB18(player);
+    target_yaw = baphysics_get_target_yaw(player);
     steer = mlDiffDegF(slope_yaw, target_yaw);
     steer *= time_getDelta();
     target_yaw += steer;
@@ -86,7 +86,7 @@ void bsdroneslide_entrypoint_1(PlayerState *self) {
     next_state = BS_STATE_0_INVALID;
     func_8009D658(self);
     _batimer_decrement(self, 0xA);
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         if (func_80800110_bsdroneslide(self, &sp2C, &yaw) != 0) {
             if (self->unk190.bytes[0] == 1) {
                 yaw_setIdeal(self, yaw + 180.0f);

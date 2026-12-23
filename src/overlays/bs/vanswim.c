@@ -68,7 +68,7 @@ void func_80800174_bsvanswim(PlayerState* self) {
 }
 
 void func_808001CC_bsvanswim(PlayerState* self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_800961AC(self, 1);
     _bsvan_entrypoint_0(self);
 }

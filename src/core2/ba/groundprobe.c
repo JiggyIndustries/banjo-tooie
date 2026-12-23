@@ -28,7 +28,7 @@ void func_80095798(PlayerState* arg0) {
     if (var_f2 < sp38) {
         arg0->unk94->unk78[1] = sp38;
     }
-    func_80098590(arg0, sp3C);
+    player_getPoleBottom(arg0, sp3C);
     func_800F1E6C(arg0->unk94->unk78, sp3C, &sp30);
     if (mlAbsF(mlDiffDegF(sp30, yaw_get(arg0))) > 1.0f) {
         yaw_setIdeal(arg0, sp30);
@@ -282,7 +282,7 @@ void func_80095C94(PlayerState *player)
         func_80096260(player);
 
         if (baphysics_get_vertical_velocity(player) < 0.0f) {
-            if (!(func_80096628(player) & 0x8000))
+            if (!(player_getFloorProperties(player) & 0x8000))
                 baphysics_set_vertical_velocity(player, -1.0f);
         }
 
@@ -340,7 +340,7 @@ void func_80096254(PlayerState* arg0, s32 arg1) {
 }
 
 void func_80096260(PlayerState* arg0) {
-    if (func_800C84B0(func_80096628(arg0)) == 0x18) {
+    if (func_800C84B0(player_getFloorProperties(arg0)) == 0x18) {
         func_80096254(arg0, 4);
     } else {
         func_80096254(arg0, 2);
@@ -387,7 +387,7 @@ void player_getFloorNormal(PlayerState* arg0, f32 arg1[3]) {
     func_800C675C(arg0->unk94->unk0, arg1);
 }
 
-f32 func_800963E4(PlayerState* arg0) {
+f32 player_getSlopeAngle(PlayerState* arg0) {
     f32 sp1C[3];
 
     player_getFloorNormal(arg0, sp1C);
@@ -462,11 +462,11 @@ s32 func_80096544(PlayerState* arg0) {
 }
 
 s32 func_80096568(PlayerState* arg0, s32 arg1) {
-    return arg1 == (func_800C6744(arg0->unk94->unk0) & 0x1F00);
+    return arg1 == (collisions_getFloorProperties(arg0->unk94->unk0) & 0x1F00);
 }
 
-s32 func_8009659C(PlayerState* arg0, s32 arg1) {
-    return func_800C6744(arg0->unk94->unk0) & arg1;
+s32 player_floorHasGivenProperty(PlayerState* arg0, s32 arg1) {
+    return collisions_getFloorProperties(arg0->unk94->unk0) & arg1;
 }
 
 s32 func_800965C8(PlayerState* arg0) {
@@ -487,8 +487,8 @@ void player_getFloorVertices(PlayerState* arg0, f32 arg1[3][3]) {
     func_800C6840(arg0->unk94->unk0, arg1);
 }
 
-s32 func_80096628(PlayerState* arg0) {
-    return func_800C6744(arg0->unk94->unk0);
+s32 player_getFloorProperties(PlayerState* arg0) {
+    return collisions_getFloorProperties(arg0->unk94->unk0);
 }
 
 s32 func_8009664C(PlayerState* arg0) {
@@ -501,7 +501,7 @@ struct ModelBin *func_80096670(PlayerState* arg0) {
 
 s32 func_80096694(PlayerState* a0)
 {
-    return func_800C84B0(func_80096628(a0));
+    return func_800C84B0(player_getFloorProperties(a0));
 }
 
 s32 func_800966BC(PlayerState* arg0) {

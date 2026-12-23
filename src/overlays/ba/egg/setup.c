@@ -204,7 +204,7 @@ void baeggsetup_entrypoint_9(PlayerState* self)
 
     sfx = 0;
     volume = 1.4f;
-    switch (func_80094510(self))
+    switch (player_getCurrentEggType(self))
     {
     case 1:
         sfx = SFX_42B_POOP_NOISE;

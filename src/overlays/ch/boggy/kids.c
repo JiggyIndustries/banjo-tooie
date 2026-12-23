@@ -2,7 +2,7 @@
 
 u16 D_808000E0_chboggykids[8] = {FLAG_59D_WW_MOGGY_PATTERN, FLAG_59F_WW_SOGGY_PATTERN, FLAG_5A1_WW_GROGGY_PATTERN, 0, 0, 0, 0, 0};
 
-s32 chboggykids_entrypoint_0(Actor* arg0)
+s32 chboggykids_shouldAppear(Actor* arg0)
 {
     s32 sp1C;
     s32 temp;

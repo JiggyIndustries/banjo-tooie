@@ -81,7 +81,7 @@ void bakaztorpedo_entrypoint_8(PlayerState *player)
             break;
     }
     prev_time = player->kaztorpedo->unk10;
-    unk_1 = func_8008E124(player);
+    unk_1 = bs_isUncontrolled(player);
     unk_2 = func_800C954C();
     unk_0 = func_800F8004(player->unk184);
     drain = !unk_1 && !unk_2 && !unk_0;

@@ -24,23 +24,23 @@ typedef struct {
 #define UFO_DATA(arg0) ((UFOActorData*)(arg0->actorData))
 void func_808002A4_chlagoonufoext(Actor*);
 
-void func_8080032C_chlagoonufoext(Actor* arg0);
+void chlagoonufoext_update(Actor* arg0);
 void func_8080047C_chlagoonufoext(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800168_chlagoonufoext(Actor* arg0);
 void func_808001D8_chlagoonufoext(Actor* arg0);
-s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2);
+s32 chlagoonufoext_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_80800500_chlagoonufoext[8] = {19, SFX_5F0_UNKNOWN, 22, 18000, 1, 10000, 15000, 0};
 s16 D_80800510_chlagoonufoext[10] = {19, SFX_4DF_UNKNOWN, 22, 12000, 27, 258, 1, 10000, 15000, 0};
 s16 D_80800524_chlagoonufoext[10] = {19, SFX_4B5_MOTOR_RUCKUS, 10, 217, 22, 25000, 1, 10000, 15000, 0};
 ActorAnimation D_80800538_chlagoonufoext[4] = {{0.0f, 0, 0}, {0.0f, 0, 0}, {0.0f, 0, 0}, {30.0f, ASSET_1CD_ANIM_UFO_TAKEOFF, 0}};
-ActorData D_80800558_chlagoonufoext = {MARKER_158_GENERIC, PROP_1C2_JRL_UFO_EXT, ASSET_6FC_MODEL_UFO, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
+ActorData D_80800558_chlagoonufoext = {MARKER_158_GENERIC, PROP_1C2_JRL_UFO_EXT, ASSET_6FC_MODEL_UFO, 1, D_80800538_chlagoonufoext, chlagoonufoext_update, func_80102EC0,
     func_8080047C_chlagoonufoext, 0, 0, 0.0f, 0, 0, {{0, 5126}}, func_80800168_chlagoonufoext,
     NULL, 0x18, 0, func_808001D8_chlagoonufoext, actor_new, {{-32768, 1026}},
-    func_80800000_chlagoonufoext, NULL};
+    chlagoonufoext_eventHandler, NULL};
 f32 D_808005A0_chlagoonufoext[5] = {0.53f, 0.7f, 0.78f, 0.87f, -1.0f};
 
-s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
+s32 chlagoonufoext_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     u32 temp_v0;
 
@@ -128,7 +128,7 @@ void func_808002A4_chlagoonufoext(Actor* arg0)
     _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1047_DIALOG_ALIEN_DAD_JRL_UFO_TAKEOFF, 0x40U, arg0->position, 0U);
 }
 
-void func_8080032C_chlagoonufoext(Actor* arg0)
+void chlagoonufoext_update(Actor* arg0)
 {
     s32 sp34;
 

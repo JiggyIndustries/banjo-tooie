@@ -159,7 +159,7 @@ void func_808003D8_chbeanstalkseed(Actor *param_0)
                                             100.0f, 75.0f) *
                               param_0->scale;
                     i = character_getActiveIndex();
-                    func_800F7F50(i, param_0->position, BEANSTALKSEED_DATA(param_0)->unk10, push, 1,
+                    character_startPoleClimb(i, param_0->position, BEANSTALKSEED_DATA(param_0)->unk10, push, 1,
                                   1);
                     break;
                 }

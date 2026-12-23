@@ -789,7 +789,7 @@ void collectable_collectItem(s32 arg0, CollectableId itemType)
     }
 }
 
-void func_800D0C78(s32 arg0, CollectableId itemType, u32 arg2)
+void collectable_setJiggySpawnedAndCollected(s32 arg0, CollectableId itemType, u32 arg2)
 {
     if (itemType == TYPE_1_JIGGY)
     {
@@ -802,7 +802,7 @@ void func_800D0C78(s32 arg0, CollectableId itemType, u32 arg2)
     }
 }
 
-s32 func_800D0CC8(s32 arg0)
+s32 collectable_getJinjoColor(s32 arg0)
 {
     return sJinjoData[arg0 - 1].color;
 }
@@ -988,7 +988,7 @@ void func_800D1254(s32 arg0, CollectableId arg1, f32* arg2)
     }
 }
 
-s32 func_800D129C(u32 JinjoColor)
+s32 collectable_getNumJinjoOfColor(u32 JinjoColor)
 {
     s32 idx;
     s32 count;

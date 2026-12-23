@@ -1,13 +1,13 @@
 #include "bs/kaz/eggass.h"
 
 BsScript D_808002C0_bskazeggass[4] = {
-    _bskazeggass_entrypoint_2,
-    _bskazeggass_entrypoint_0,
-    _bskazeggass_entrypoint_1,
+    _bskazeggass_end,
+    _bskazeggass_init,
+    _bskazeggass_update,
     func_80099B94
 };
 
-void bskazeggass_entrypoint_0(PlayerState *self) {
+void bskazeggass_init(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_once(self, ASSET_28E_ANIM_BSKAZEGGASS, 0.75);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_3_LOCKED_ROTATION);
@@ -16,11 +16,11 @@ void bskazeggass_entrypoint_0(PlayerState *self) {
     func_800A0CDC(self, 1);
     self->unk160.word = 1;
     self->unk15C.word = 1;
-    self->unk164.word = func_80094510(self);
+    self->unk164.word = player_getCurrentEggType(self);
     bainput_enable(self, BA_INPUT_5_EXIT_FIRST_PERSON, 0);
 }
 
-void bskazeggass_entrypoint_1(PlayerState *self) {
+void bskazeggass_update(PlayerState *self) {
     BanjoStateId next_state;
     AnimCtrl *sp28;
     s32 sp24;
@@ -60,7 +60,7 @@ void bskazeggass_entrypoint_1(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-void bskazeggass_entrypoint_2(PlayerState *self) {
+void bskazeggass_end(PlayerState *self) {
     bainput_enable(self, BA_INPUT_5_EXIT_FIRST_PERSON, 1);
     baphysics_reset_gravity(self);
     func_800A0CDC(self, 0);

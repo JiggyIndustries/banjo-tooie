@@ -271,7 +271,7 @@ void func_80800850_chphlegm(Actor* arg0)
             break;
 
         case 2:
-            status = func_800F55FC(character_getActiveIndex());
+            status = character_getFloorProperties(character_getActiveIndex());
             if (!flag_getValue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS) && position_isWithinRangeOf(arg0->position, 1000.0f, PHLEGM_DATA(arg0)->unk0)) {
                 flag_setValueTrue(FLAG_1A6_DIALOG_TDL_TERRY_STAIRS);
                 _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_1800_DIALOG_TERRY_STAIRS, 4, NULL, ZOOMBOX_SPRITE_57_TERRY);

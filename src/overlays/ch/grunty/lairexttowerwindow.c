@@ -3,7 +3,7 @@
 void func_80800070_chgruntylairexttowerwindow(Actor* arg0);
 
 void func_80800000_chgruntylairexttowerwindow(Actor *arg0);
-s32 func_80800008_chgruntylairexttowerwindow(Actor* arg0, s32 arg1, s32 arg2);
+s32 chgruntylairexttowerwindow_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
 s16 D_808000D0_chgruntylairexttowerwindow[54] = {
     1552, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
@@ -13,13 +13,13 @@ s16 D_808000D0_chgruntylairexttowerwindow[54] = {
 s16 D_8080013C_chgruntylairexttowerwindow[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 1250, 2500, 0};
 ActorData D_80800150_chgruntylairexttowerwindow = {MARKER_0AC_DOOR, PROP_38B_GRUNTY_LAIR_EXT_TOWER_WINDOW, ASSET_682_MODEL_BILL_DRILL_BOULDER_1, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chgruntylairexttowerwindow,
-    actor_new, {{-32768, 10240}}, func_80800008_chgruntylairexttowerwindow, NULL};
+    actor_new, {{-32768, 10240}}, chgruntylairexttowerwindow_eventHandler, NULL};
 
 void func_80800000_chgruntylairexttowerwindow(Actor *arg0) 
 {
 }
 
-s32 func_80800008_chgruntylairexttowerwindow(Actor* arg0, s32 arg1, s32 arg2)
+s32 chgruntylairexttowerwindow_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     switch (arg1)
     {

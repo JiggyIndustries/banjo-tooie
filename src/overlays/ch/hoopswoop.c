@@ -178,7 +178,7 @@ void func_8080016C_chhoopswoop(Actor *param_0)
                 actor_queueSpawnCall(param_0, -1);
             if (func_800CEAD0(param_0->unk6C_0)) {
                 local_0->unkC = func_808007A4_chhoopswoop(param_0, &local_0->unk10);
-                func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+                character_statetimer_set(character_getActiveIndex(), 3, 0.0f);
                 func_800F8300(character_getActiveIndex(), 2, 0);
                 local_0->unk9F8 = 3.0f;
                 func_80101FDC(param_0, 4);

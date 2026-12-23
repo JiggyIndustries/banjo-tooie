@@ -39,7 +39,7 @@ void func_800A1968(PlayerState* self, f32 color[3])
     if (pos[1] - player_getGroundHeight(self) > 1000.0f) {
         return;
     }
-    flags = func_80096628(self);
+    flags = player_getFloorProperties(self);
     if (flags & 0x200000) {
         return;
     }

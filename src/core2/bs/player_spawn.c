@@ -329,7 +329,7 @@ void func_800A0024(PlayerState* self)
 {
     f32 sp1C[3];
 
-    if (func_8009CC68(self) && func_8009CC18(self, sp1C)) {
+    if (bs_getControlState(self) && func_8009CC18(self, sp1C)) {
         func_800A0064(self, sp1C);
     }
 }
@@ -405,7 +405,7 @@ BanjoStateId func_800A01F8(PlayerState* self, BanjoStateId next_state)
     if (bainput_should_enter_first_person(self)) {
         next_state = _badrone_entrypoint_24(self);
     }
-    if (func_8008E148(self)) {
+    if (player_isSliding(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
     return next_state;

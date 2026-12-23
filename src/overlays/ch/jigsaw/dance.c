@@ -50,7 +50,7 @@ void chjigsawdance_update(Actor* arg0)
 
         case 2:
             func_8010D254(arg0->position);
-            arg0->rotation[1] = func_80090010();
+            arg0->rotation[1] = activePlayer_getYaw();
             playerAnctrl = func_8008FD20();
             anctrl = func_80104248(arg0);
             anctrl_setSmoothTransition(anctrl, 0);
@@ -71,7 +71,7 @@ void chjigsawdance_update(Actor* arg0)
 
         case 4:
             func_8010D254(arg0->position);
-            arg0->rotation[1] = func_80090010();
+            arg0->rotation[1] = activePlayer_getYaw();
             playerAnctrl = func_8008FD20();
             anctrl = func_80104248(arg0);
             anctrl_setSmoothTransition(anctrl, 0);
@@ -109,7 +109,7 @@ void chjigsawdance_entrypoint_1(Actor* arg0, s32 arg1)
 
         case 4:
             func_8010D254(arg0->position);
-            arg0->rotation[1] = func_80090010();
+            arg0->rotation[1] = activePlayer_getYaw();
             anctrl = func_80104248(arg0);
             anctrl_setSmoothTransition(anctrl, 0);
             anctrl_setStart(anctrl, anctrl_getAnimTimer(func_8008FD20()));

@@ -1402,7 +1402,7 @@ void func_80801DE0_chdiggerboss(Actor* arg0)
 				func_8080290C_chdiggerboss(arg0, 0x1C, 0x20);
 				func_80803660_chdiggerboss(arg0, ASSET_171C_DIALOG_HAG_1_ENTER_CAULDRON_KEEP, 0x144);
 				func_800F82D4(character_getActiveIndex(), 1);
-				func_800F8444(character_getActiveIndex(), arg0->rotation);
+				character_setIdealRotation(character_getActiveIndex(), arg0->rotation);
 				event_sendToActorsOfType(PROP_4F1_HAG_1_BOSS_DOOR, EVENT_07_ACTIVATE, 0);
 				return;
 			}
@@ -1413,7 +1413,7 @@ void func_80801DE0_chdiggerboss(Actor* arg0)
 			if (flag_getValue(FLAG_044_HAS_ENTERED_HAG_1_FIGHT) == 0)
 			{
 				func_800F82D4(character_getActiveIndex(), 1);
-				func_800F8444(character_getActiveIndex(), arg0->rotation);
+				character_setIdealRotation(character_getActiveIndex(), arg0->rotation);
 				func_8080290C_chdiggerboss(arg0, 0xD, 0x2020);
 				_chintrotext_entrypoint_1(ASSET_18B9_DIALOG_BOSS_NAMES, 0xF, 1, 0);
 				func_800FDC28(1U);
@@ -3591,7 +3591,7 @@ void func_80806B38_chdiggerboss(Actor* arg0) {
 	sp3C->unk60 = 1.75f;
 	character_getCoords(sp20, sp30);
 	ml_vec3f_assign_value(sp24, 0.0f, func_800F1DF4(sp30, arg0->position), 0.0f);
-	func_800F8444(sp20, sp24);
+	character_setIdealRotation(sp20, sp24);
 	func_800F7C58(sp20, 0x61, 1);
 }
 
@@ -4320,7 +4320,7 @@ void func_80808470_chdiggerboss(Actor* arg0, s32 arg1) {
 	func_80803BE8_chdiggerboss(arg0, arg1, 8);
 	character_getCoords(sp40, sp34);
 	ml_vec3f_assign_value(sp28, 0.0f, func_800F1DF4(sp34, arg0->position), 0.0f);
-	func_800F8444(sp40, sp28);
+	character_setIdealRotation(sp40, sp28);
 	if (func_808021E8_chdiggerboss(arg0, 0xB) == 0)
 	{
 		func_80802878_chdiggerboss(arg0, 3, 1);

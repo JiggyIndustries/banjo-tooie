@@ -151,7 +151,7 @@ void func_808005FC_bafpctrl(PlayerState *self, f32 arg1[3])
 
 void func_8080064C_bafpctrl(PlayerState *self)
 {
-    if (!func_8009CC68(self)) {
+    if (!bs_getControlState(self)) {
         func_8010D930(0xC, bs_currentStateHasFlag(self, 2), NULL, D_808010B0_bafpctrl);
     }
     func_80110C2C(func_800A4CA8(self));

@@ -635,7 +635,7 @@ void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
         if (ml_vec3f_magnitude(velocity) > 400.0f)
             ml_vec3f_set_length(velocity, 400.0f);
     } else if (!hitter->unk24_22) {
-        func_800F5D70(hitter->unk18_5, velocity);
+        character_get_velocity_vec3f(hitter->unk18_5, velocity);
         if (ml_vec3f_magnitude_sq(velocity) < 100.0f) {
             character_getCoords(hitter->unk18_5, source_pos);
             ml_getdiff_vec3f(velocity, actor->position, source_pos);

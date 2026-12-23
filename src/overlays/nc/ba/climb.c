@@ -38,7 +38,7 @@ void ncbaclimb_entrypoint_3(DynCam* self)
     f32 yaw;
     s32 sp34;
 
-    sp34 = func_8009861C(character_getPlayerState(func_80110840(self))) == 2;
+    sp34 = player_getClimbType(character_getPlayerState(func_80110840(self))) == 2;
     if (!sp34) {
         func_80113978(self, 1, 0);
     }

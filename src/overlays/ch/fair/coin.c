@@ -8,14 +8,14 @@ typedef struct {
 
 #define FAIRCOIN_DATA(a) ((FairCoinData *) (a)->actorData)
 
-void func_80800000_chfaircoin(Actor* arg0);
+void chfaircoin_update(Actor* arg0);
 
 s16 D_80800150_chfaircoin[6] = {19, SFX_3F0_BOING, 22, 28000, 0, 0};
-ActorData D_8080015C_chfaircoin = {MARKER_278_WW_COIN, PROP_166_WW_COIN, ASSET_7D2_MODEL_WW_COIN, 1, NULL, func_80800000_chfaircoin, func_80105834, actor_draw,
+ActorData D_8080015C_chfaircoin = {MARKER_278_WW_COIN, PROP_166_WW_COIN, ASSET_7D2_MODEL_WW_COIN, 1, NULL, chfaircoin_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{-32768,
     2}}, NULL, NULL};
 
-void func_80800000_chfaircoin(Actor* arg0)
+void chfaircoin_update(Actor* arg0)
 {
     f32 temp_f0;
 

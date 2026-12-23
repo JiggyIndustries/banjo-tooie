@@ -115,7 +115,7 @@ void func_80800128_chboilerid(Actor* arg0)
             }
             if (character_isStable(character) && func_800F6478(character)
                 && character_includedInTransformMask(character, ALLOW_KAZOOIE | ALLOW_BANJO | ALLOW_BK)
-                && (func_800F55FC(character) & 0x08000000) && func_800F7B9C(character, 0x51) == 2) {
+                && (character_getFloorProperties(character) & 0x08000000) && func_800F7B9C(character, 0x51) == 2) {
                 func_800BBCB8(pos, NULL, 1.0f, 1, D_80800DB0_chboilerid);
                 sfx_playCommandList(pos, D_80800DE8_chboilerid);
             }

@@ -957,7 +957,7 @@ void func_8080056C_bsfirstp(PlayerState* arg0)
 
 	temp_s0 = arg0->stateMem;
 	sp3C = func_800D9004();
-	func_8009B4D0(arg0, sp40);
+	baphysics_get_position_change(arg0, sp40);
 	ml_vec3f_subtract(sp40, temp_s0->unk2C);
 	func_808004F8_bsfirstp(arg0);
 	ml_vec3f_add(sp40, temp_s0->unk2C);
@@ -1986,7 +1986,7 @@ void func_80802BE8_bsfirstp(PlayerState *player, f32 unk_0)
 s32 func_80802C30_bsfirstp(PlayerState *player)
     {
         if (!player->deathmatch) {
-            return func_80094510(player);
+            return player_getCurrentEggType(player);
         } else {
             return _badeathmatch_entrypoint_6(player);
         }
@@ -3640,7 +3640,7 @@ void func_80805F48_bsfirstp(PlayerState* self)
 
 void func_80805F68_bsfirstp(PlayerState* self)
 {
-    func_8009B4FC(self);
+    baphysics_init(self);
 }
 
 void bsfirstp_entrypoint_27(PlayerState *player)
@@ -3686,7 +3686,7 @@ void func_80806000_bsfirstp(PlayerState *player)
     vec->unk0[0] = state_mem->unk1CC.unk8;
     vec->unk0[1] = 0.0f;
     vec->unk0[2] = baphysics_get_target_horizontal_velocity(player);
-    yaw_err = -ml_absNormalizeAngle_f(func_8009BB18(player) - yaw_get(player));
+    yaw_err = -ml_absNormalizeAngle_f(baphysics_get_target_yaw(player) - yaw_get(player));
     ml_vec3f_yaw_rotate_copy(vec->unk0, vec->unk0, yaw_err);
     length = ml_vec2f_magnitude(vec->unk0);
     denom = ml_max_f(config->unk2C, length);
@@ -3833,9 +3833,9 @@ void func_8080649C_bsfirstp(PlayerState *player)
     yaw = yaw_get(player) - 90.0f;
     func_800EFCD8(offset, yaw, unk_0 + unk_1);
     offset[1] = 0.0f;
-    func_8009BC08(player, pos);
+    baphysics_get_target_coords(player, pos);
     ml_vec3f_add(pos, offset);
-    func_8009B98C(player, pos);
+    baphysics_set_target_coords(player, pos);
 }
 
 void func_80806588_bsfirstp(PlayerState *player)
@@ -4453,7 +4453,7 @@ void func_80807864_bsfirstp(PlayerState *player)
 {
     s32 mode;
 
-    if (func_8009CC68(player) == 0) {
+    if (bs_getControlState(player) == 0) {
         player->unk15C.word = 1;
     }
     mode = player->unk15C.word;
@@ -4632,7 +4632,7 @@ void func_80807DD4_bsfirstp(PlayerState *player)
         func_808078F4_bsfirstp(player);
         func_80807D70_bsfirstp(player);
         func_8080053C_bsfirstp(player);
-        func_8009B4FC(player);
+        baphysics_init(player);
         func_800936E8(player, 1);
         func_8009337C(player, 0);
         func_80093370(player, 1);
@@ -4754,7 +4754,7 @@ void func_80808148_bsfirstp(PlayerState *player, f32 *color)
     color[1] = 255.0f;
     color[0] = 255.0f;
     player_getCoords(player, pos);
-    if (!(func_80096628(player) & 0x200000)) {
+    if (!(player_getFloorProperties(player) & 0x200000)) {
         player_getFloorVertices(player, (f32 (*)[3]) verts);
         func_800965E0(player, vert_rgba);
         for (i = 0; i < 3; i++) {
@@ -5709,7 +5709,7 @@ void func_80809F74_bsfirstp(PlayerState *player)
     s32 pad_x[2];
 
     state[0] = player->stateMem;
-    unk_2 = func_80096628(player);
+    unk_2 = player_getFloorProperties(player);
     yaw = yaw_get(player);
     player_getFloorNormal(player, unk_0);
     if (func_800F1B78(unk_1, unk_0, yaw, 1.0f) && !(unk_2 & 0x8000000)) {

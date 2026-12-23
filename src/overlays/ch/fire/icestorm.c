@@ -160,7 +160,7 @@ void func_808001CC_chfireicestorm(Actor *actor)
     s32 player;
     s32 dialog_id;
     player = character_getActiveIndex();
-    if (func_800F6478(player) && !((func_800F55FC(player) << 2) < 0)) {
+    if (func_800F6478(player) && !((character_getFloorProperties(player) << 2) < 0)) {
         switch (actor->unk70_10) {
             case 1:
                 if (timer_reachedZero_dupe(&actor->unk58) && _subaddiedialog_entrypoint_16()) {

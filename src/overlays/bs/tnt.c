@@ -351,7 +351,7 @@ void func_808007EC_bstnt(PlayerState* self, s32 arg1) {
 		yaw_applyIdeal(self);
 		func_800931AC(self, 1);
 		func_808000D4_bstnt(self, 0.1f);
-		func_8009BC34(self);
+		baphysics_reset_terminal_and_grav(self);
 		bapitch_setIdeal(self, 0.0f);
 		baroll_setIdeal(self, 0.0f);
 		return;
@@ -629,7 +629,7 @@ void func_808012F8_bstnt(PlayerState* self) {
 	sp30 = baanim_getAnimCtrlPtr(self);
 	func_8009D3A8(self, 0);
 	func_80800164_bstnt(self);
-	func_8009BB24(self, sp24);
+	baphysics_get_velocity_vec3f(self, sp24);
 	switch (self->unk15C.word) {
 	case 2:
 		break;
@@ -875,7 +875,7 @@ void func_80801C3C_bstnt(PlayerState* self) {
 	nextState = BS_STATE_0_INVALID;
 	sp30 = baanim_getAnimCtrlPtr(self);
 	func_80800164_bstnt(self);
-	func_8009BB24(self, sp24);
+	baphysics_get_velocity_vec3f(self, sp24);
 	switch (self->unk15C.word)
 	{
 	case 1:

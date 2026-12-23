@@ -306,7 +306,7 @@ void func_8080084C_bsstatue(PlayerState* self)
 
     next_state = BS_STATE_0_INVALID;
     bsstatue_entrypoint_0(self);
-    func_8009BB24(self, velocity);
+    baphysics_get_velocity_vec3f(self, velocity);
     if ((bakey_released(self, BUTTON_A) && (velocity[1] > 0.0f)) || !player_canFullJump(self)) {
         baphysics_reset_gravity(self);
     }

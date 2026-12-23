@@ -138,7 +138,7 @@ void suegg_entrypoint_4(Actor *actor, s32 explode)
             func_8010D930(0, actor->unk70_0, actor->position,
                           D_80800E54_suegg);
             if (explode) {
-                _fxegg_entrypoint_0(_gcegg_entrypoint_1(actor->unk6C_9), actor->position,
+                _fxegg_entrypoint_0(_egg_getTypeFromPropId(actor->unk6C_9), actor->position,
                                     actor->scale);
             }
         }

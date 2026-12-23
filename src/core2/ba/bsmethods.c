@@ -65,7 +65,7 @@ void func_80098C48(PlayerState* self)
     _baattach_entrypoint_4(self);
     func_80098898(self);
     func_8009AC6C(self);
-    func_8009B4FC(self);
+    baphysics_init(self);
     func_8009BD50(self);
     bapitch_init(self);
     func_80098538(self);
@@ -206,7 +206,7 @@ void func_8009919C(PlayerState* self, void (*arg1)(s32), s32 arg2) {
     self->unkB8->unk4 = arg2;
 }
 
-void func_800991B0(PlayerState* self)
+void player_updateComponents(PlayerState* self)
 {
     s32 sp24;
     s32 sp20;
@@ -230,7 +230,7 @@ void func_800991B0(PlayerState* self)
         bs_stateUpdate(self);
         if ((baenablemask_isEnabled(self, 2) != 0) && (func_8008E454(self) != 0))
         {
-            func_8009B590(self);
+            baphysics_update(self);
         }
         if (func_8009AD78(self, 6) != 0)
         {
@@ -317,7 +317,7 @@ void func_800991B0(PlayerState* self)
         }
         func_80093448(self);
         func_800A2534(self);
-        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (func_8008DAA8(self) != 0) && (func_8008E124(self) == 0))
+        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (func_8008DAA8(self) != 0) && (bs_isUncontrolled(self) == 0))
         {
             func_800A18E8(self);
         }

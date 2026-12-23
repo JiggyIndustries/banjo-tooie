@@ -472,7 +472,7 @@ void func_80800C88_chlakemonster(Actor *actor)
             s32 is_ready;
             s32 has_ability;
             if (func_8010CAC0(D_808020D4_chlakemonster, 0xBE)) {
-                if (func_80090248()) {
+                if (activePlayer_isStable()) {
                     next_state = 6;
 
                     is_ready = activePlayer_getTransformationBit() == 1;

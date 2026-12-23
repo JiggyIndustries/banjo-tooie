@@ -86,7 +86,7 @@ void func_80800920_chfactoryrobot(Actor* arg0);
 void func_80800FFC_chfactoryrobot(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800DC4_chfactoryrobot(Actor* arg0);
 void func_808007C4_chfactoryrobot(Actor* arg0);
-s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2);
+s32 chfactoryrobot_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 void func_80801D7C_chfactoryrobot(Actor* arg0);
 #ifdef AVOID_UB
 #define func_800CD1E0_4arg(group_idx, pos, min_y, actor) func_800CD1E0(group_idx, pos, min_y)
@@ -123,7 +123,7 @@ ActorData D_80802970_chfactoryrobot = {
     MARKER_322_TINTOP, PROP_3BE_TINTOP, ASSET_7D1_MODEL_TINTOP, 1, D_808028D0_chfactoryrobot, func_80800920_chfactoryrobot, func_80105834,
     func_80800FFC_chfactoryrobot, 0xDAC, 0, 1.5f, 0, 0, {{17317, 800}},
     func_80800DC4_chfactoryrobot, func_80108ED0, 64, 0, func_808007C4_chfactoryrobot, actor_new,
-    {{-32734, 21535}}, func_80800E40_chfactoryrobot, D_808028BC_chfactoryrobot
+    {{-32734, 21535}}, chfactoryrobot_eventHandler, D_808028BC_chfactoryrobot
 };
 ActorData D_808029B8_chfactoryrobot = {MARKER_323_GI_TINTOP_TUBE, PROP_3BF_GI_TINTOP_TUBE, ASSET_874_MODEL_GI_TINTOP_TUBE, 1, NULL, func_80801D7C_chfactoryrobot, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{16384, 2049}}, func_8080219C_chfactoryrobot, NULL, 0x18,
@@ -534,7 +534,7 @@ void func_80800DC4_chfactoryrobot(Actor* arg0)
 }
 
 //Robot Event Handler
-s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
+s32 chfactoryrobot_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     FactoryRobotStruct* temp_v0;
     Actor* temp_v0_2;
@@ -1016,7 +1016,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
         }
         break;
     case 4:
-        if ((func_8010D23C() != 0) && (func_8010C500(arg0) != 0) && (func_8008FDC4() & 0x08000000))
+        if ((func_8010D23C() != 0) && (func_8010C500(arg0) != 0) && (activePlayer_getFloorProperties() & 0x08000000))
         {
             _capod_entrypoint_13(arg0->unk0, NULL, 0xCU, 0x30U);
             func_80101FDC(arg0, 6U);

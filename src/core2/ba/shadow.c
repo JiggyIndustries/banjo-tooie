@@ -364,7 +364,7 @@ void playerShadow_drawFromLights(Actor* shadow)
 void playerShadow_draw(Actor* actor, GraphicsBuffers* gfx)
 {
     if (func_800F6438(actor->unk74_7) && func_800F6640(actor->unk74_7) && func_800F6E80(actor->unk74_7)
-        && !(func_800F55FC(actor->unk74_7) & 0x80000000)
+        && !(character_getFloorProperties(actor->unk74_7) & 0x80000000)
         && (func_800F65D0(actor->unk74_7) || (actor->unk74_30 && (bs_getSplitStatus() < SPLIT_STATE_SPLIT
             || (character_getTransform(actor->unk74_7) == TRANSFORM_B_KAZOOIE && _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK) != -1))))) {
         character_getCoords(actor->unk74_7, actor->position);

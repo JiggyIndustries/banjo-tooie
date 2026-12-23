@@ -172,7 +172,7 @@ void chlagoonfish_update(Actor *actor)
     unk_0 = time_getDelta();
     parity = globalTimer_getTimeMasked(1);
     fish = actor_getAdditionalMem(actor, 0);
-    func_8008FFBC(player_vec);
+    activePlayer_get_velocity_vec3f(player_vec);
     player_speed = mlAbsF(player_vec[0]) + mlAbsF(player_vec[1]) + mlAbsF(player_vec[2]);
     activePlayer_getCoords(player_vec);
     for (i = 0; i < actor->unk6C_0; i++) {

@@ -224,7 +224,7 @@ void func_80800608_chdumbwaiterlift(Actor* arg0, NewOptionMenu* arg1, s32 arg2, 
             arg0->unk58 = 3.0f;
             func_80101FDC(arg0, 6);
             func_800F8418(character_getActiveIndex(), arg0->position);
-            func_800F8444(character_getActiveIndex(), arg0->rotation);
+            character_setIdealRotation(character_getActiveIndex(), arg0->rotation);
             func_80800B40_chdumbwaiterlift(arg0);
             _capod_entrypoint_21(arg0->unk0, NULL, D_80800BC0_chdumbwaiterlift[index].unk6, 0x2010);
             _subaddieDll_entrypoint_4(arg0, 1);
@@ -314,7 +314,7 @@ void func_80800A8C_chdumbwaiterlift(Actor* arg0)
 
     if (!arg0->unk64_20) {
         ml_vec3f_assign_value(rotation, 0.0f, arg0->rotation[1], 0.0f);
-        func_800F8444(character_getActiveIndex(), rotation);
+        character_setIdealRotation(character_getActiveIndex(), rotation);
         _capod_entrypoint_2(arg0->unk0, 0x1B, 0x10);
         _capod_entrypoint_8(1);
         _gcdialogcamera_entrypoint_8();

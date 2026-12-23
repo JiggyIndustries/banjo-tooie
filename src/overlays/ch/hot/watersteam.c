@@ -6,11 +6,11 @@ s32 func_808001E8_chhotwatersteam(Actor* arg0);
 
 void chhotwatersteam_update(Actor* arg0);
 void func_8080000C_chhotwatersteam(Actor* arg0);
-s32 func_808000C4_chhotwatersteam(Actor *arg0, s32 arg1, s32 arg2);
+s32 chhotwatersteam_eventHandler(Actor *arg0, s32 arg1, s32 arg2);
 
 ActorData D_80800240_chhotwatersteam = {MARKER_158_GENERIC, PROP_46F_HFP_HOT_WATER_STEAM, 0, 1, NULL, chhotwatersteam_update, func_80105834, func_8010A730,
     0x9C4, 0, 0.0f, 0, 0, {{0, 5}}, NULL, NULL, 0, 0, func_8080000C_chhotwatersteam,
-    actor_new, {{-32768, 1538}}, func_808000C4_chhotwatersteam, NULL};
+    actor_new, {{-32768, 1538}}, chhotwatersteam_eventHandler, NULL};
 s16 D_80800288_chhotwatersteam[28] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 22, 4608, 45, 20, 40, 27, 250, 350, 24578, 34, 153, 256, 768, 896, 21, 0, 153, 43,
     256, 384, 0, 0, 0, 0, 0, 0
@@ -48,7 +48,7 @@ void chhotwatersteam_update(Actor* arg0)
     }
 }
 
-s32 func_808000C4_chhotwatersteam(Actor *arg0, s32 arg1, s32 arg2) 
+s32 chhotwatersteam_eventHandler(Actor *arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }

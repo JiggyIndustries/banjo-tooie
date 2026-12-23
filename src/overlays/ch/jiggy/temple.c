@@ -51,7 +51,7 @@ void func_80800034_chjiggytemple(Actor* this)
     func_8080000C_chjiggytemple(this);
     if (!func_800DB9B0()) {
         func_800D2498(0x10E, collectable_getCollectedTotal(TYPE_1_JIGGY), 0);
-        func_800D2498(0x106, _sujiggy_entrypoint_2(_sujiggy_entrypoint_0()), 0);
+        func_800D2498(0x106, _world_getJiggyRequirement(_sujiggy_entrypoint_0()), 0);
     }
 }
 

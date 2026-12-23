@@ -144,7 +144,7 @@ void func_808000B8_chfootwear(Actor* this)
             break;
 
         case 3:
-            if (func_800F549C(this->unk79_4, D_808006E0_chfootwear[FOOTWEAR_DATA(this)->type].unk4) == 0.0f) {
+            if (character_statetimer_get(this->unk79_4, D_808006E0_chfootwear[FOOTWEAR_DATA(this)->type].unk4) == 0.0f) {
                 func_80800424_chfootwear(this, 4);
             }
             break;

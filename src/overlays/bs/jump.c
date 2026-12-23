@@ -132,7 +132,7 @@ void bsjump_entrypoint_1(PlayerState* self)
 	{
 		_bswalk_entrypoint_1(self);
 	}
-	func_8009BB24(self, playerVelocity);
+	baphysics_get_velocity_vec3f(self, playerVelocity);
 	if (((bakey_released(self, BUTTON_A) != 0) && (playerVelocity[1] > 0.0f) && (self->unk164.word == 0)) || (player_canFullJump(self) == 0))
 	{
 		baphysics_reset_gravity(self);
@@ -288,7 +288,7 @@ void bsjump_entrypoint_5(PlayerState* self)
 	{
 		_bswalk_entrypoint_1(self);
 	}
-	func_8009BB24(self, sp24);
+	baphysics_get_velocity_vec3f(self, sp24);
 	switch (self->unk15C.word)
 	{
 	case 1:
@@ -401,7 +401,7 @@ void bsjump_entrypoint_9(PlayerState* self)
 
 	nextState = BS_STATE_0_INVALID;
 	temp_s0 = baanim_getAnimCtrlPtr(self);
-	func_8009BB24(self, sp24);
+	baphysics_get_velocity_vec3f(self, sp24);
 	if (sp24[1] < 0.0f)
 	{
 		func_800961AC(self, 1);
@@ -496,7 +496,7 @@ void bsjump_entrypoint_13(PlayerState* arg0)
 
 	nextState = BS_STATE_0_INVALID;
 	sp30 = baanim_getAnimCtrlPtr(arg0);
-	func_8009BB24(arg0, sp24);
+	baphysics_get_velocity_vec3f(arg0, sp24);
 	switch (arg0->unk15C.word)
 	{
 	case 1:

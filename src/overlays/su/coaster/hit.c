@@ -186,7 +186,7 @@ void func_80800294_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other, s32 h
                     _suegg_entrypoint_19(other_actor, src_vel);
                 } else if (unk_9 != 0) {
                     func_800F57F0(other->unk18_5, src_pos);
-                    func_800F5D70(other->unk18_5, src_vel);
+                    character_get_velocity_vec3f(other->unk18_5, src_vel);
                     if (ml_vec3f_magnitude_sq(src_vel) < 100.0f) {
                         ml_vec3f_getVecFromYaw(src_vel, character_getYaw(other->unk18_5),
                                       200.0f);

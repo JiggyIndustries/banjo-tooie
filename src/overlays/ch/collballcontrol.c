@@ -963,7 +963,7 @@ void func_80801A20_chcollballcontrol(Actor *actor)
                 actor->position[1] = 0.0f;
                 func_800EFCD8(actor->position, actor->unk54, 60.0f);
                 ml_vec3f_add(actor->position, player_pos);
-                func_800F5D70(data->unk20, unk_0);
+                character_get_velocity_vec3f(data->unk20, unk_0);
                 actor->unk50 = unk_0[0] * unk_0[0] + unk_0[2] * unk_0[2];
                 ml_vec3f_copy(COLLBALLCONTROL2_DATA(actor)->unk0, player_pos);
             } else {
@@ -1918,7 +1918,7 @@ void func_8080405C_chcollballcontrol(Actor *kicker)
                 own_speed = ml_vec3f_magnitude(COLLBALLCONTROL_DATA(kicker)->unk10);
 
                 if (_sukickball_entrypoint_6(controller, i) != 0) {
-                    func_800F5D70(i, other_vel);
+                    character_get_velocity_vec3f(i, other_vel);
                     other_speed = ml_vec3f_magnitude(other_vel);
                     other_dist = time_getDelta() * other_speed;
                 } else {

@@ -22,9 +22,9 @@
 #include "ba/modelappendages.h"
 #include "core2/mlscalar.h"
 
-void bsbegghead_entrypoint_0(PlayerState* player);
-void bsbegghead_entrypoint_1(PlayerState* player);
-void bsbegghead_entrypoint_2(PlayerState* player);
+void bsbegghead_init(PlayerState* player);
+void bsbegghead_update(PlayerState* player);
+void bsbegghead_end(PlayerState* player);
 void (*bsbegghead_entrypoint_3(s32 arg0))(PlayerState *);
 
 #endif // __BS_BEGGHEAD__

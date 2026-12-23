@@ -581,7 +581,7 @@ void bstaxi_entrypoint_16(PlayerState *player)
     next_state = 0;
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     func_80800000_bstaxi(player);
-    func_8009BB24(player, velocity);
+    baphysics_get_velocity_vec3f(player, velocity);
     if (bakey_released(player, BUTTON_A) && 0.0f < velocity[1]) {
         baphysics_reset_gravity(player);
     }
@@ -628,7 +628,7 @@ void bstaxi_entrypoint_16(PlayerState *player)
     if (player_isStable(player) && bakey_pressed(player, BUTTON_A)) {
         next_state = 0x126;
     }
-    if (func_8008E148(player)) {
+    if (player_isSliding(player)) {
         next_state = 1;
     }
     if (func_8008E260(player)) {
@@ -677,7 +677,7 @@ void bstaxi_entrypoint_21(PlayerState *player)
     if (!bastick_getZone(player))
         next_state = 0x125;
     next_state = func_80800064_bstaxi(player, next_state);
-    if (func_8008E148(player))
+    if (player_isSliding(player))
         next_state = 1;
     if (func_8008E260(player))
         next_state = 0x3D;
@@ -954,7 +954,7 @@ void bstaxi_entrypoint_34(PlayerState *player)
 
     next_state = func_80800064_bstaxi(player, next_state);
 
-    if (func_8008E148(player)) {
+    if (player_isSliding(player)) {
         next_state = 1;
     }
 

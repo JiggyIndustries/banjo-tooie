@@ -2,7 +2,7 @@
 
 void func_80800090_chmole_maya(Actor* a0);
 void func_80800024_chmole_maya(Actor* a0);
-s32 func_80800000_chmole_maya(Actor* a0, s32 a1, s32 a2);
+s32 chmole_maya_eventHandler(Actor* a0, s32 a1, s32 a2);
 void func_808000C0_chmole_maya(Actor* actor);
 void func_80800144_chmole_maya(Actor *arg0);
 void func_8080014C_chmole_maya(Actor* actor);
@@ -12,12 +12,12 @@ MoveData D_808001E0_chmole_maya[3] = {{1, ASSET_D44_DIALOG_JAMJARS_GRIP_GRAB_NOT
     0x1E, 0xF, 0}, {1, ASSET_D4A_DIALOG_JAMJARS_EGG_AIM_NOT_ENOUGH_NOTES, ASSET_D48_DIALOG_JAMJARS_EGG_AIM_LEARN, ASSET_D49_DIALOG_JAMJARS_EGG_AIM_REFRESHER, 22, 0xFF, 0x19, 0x10, 0}};
 ActorData D_80800210_chmole_maya = {MARKER_2EA_MOLE, PROP_1A7_MT_JAMJARS, 0, 1, NULL, func_80800090_chmole_maya, NULL, func_8010A730, 0x1F4, 0,
     0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_80800024_chmole_maya, actor_new,
-    {{-32768, 8706}}, func_80800000_chmole_maya, NULL};
+    {{-32768, 8706}}, chmole_maya_eventHandler, NULL};
 ActorData D_80800258_chmole_maya = {MARKER_158_GENERIC, PROP_30B_MT_JAMJARS_CALL_OVER_TRIGGER, 0, 1, NULL, func_808000C0_chmole_maya, func_80105834, func_8010A730, 0x1388,
     0, 0.0f, 0, 0, {{8, 5}}, func_80800144_chmole_maya, NULL, 0, 0, func_8080014C_chmole_maya,
     actor_new, {{-32768, 2}}, func_80800180_chmole_maya, NULL};
 
-s32 func_80800000_chmole_maya(Actor* a0, s32 a1, s32 a2)
+s32 chmole_maya_eventHandler(Actor* a0, s32 a1, s32 a2)
 {
 	return _sumole_eventHandler(a0, a1, a2, D_808001E0_chmole_maya);
 }

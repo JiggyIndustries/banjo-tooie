@@ -256,7 +256,7 @@ void func_8080065C_bsmum(PlayerState *self) {
     } else {
         bsmum_entrypoint_13(self);
     }
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     switch (self->unk15C.word) {
         case 1:
             break;
@@ -355,7 +355,7 @@ void func_808009F8_bsmum(PlayerState *self) {
     } else {
         bsmum_entrypoint_13(self);
     }
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if (((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f)) || (player_canFullJump(self) == 0)) {
         baphysics_reset_gravity(self);
     }
@@ -488,7 +488,7 @@ void bsmum_entrypoint_13(PlayerState *self) {
 
     zone_position = bastick_getZonePosition(self);
     stick_zone = bastick_getZone(self);
-    if ((func_8008DE24(self) != 0) && (player_isStable(self) != 0)) {
+    if ((player_should_wade(self) != 0) && (player_isStable(self) != 0)) {
         if (stick_zone == BS_STICK_ZONE_ID_0) {
             baphysics_set_target_horizontal_velocity(self, 0.0f);
             return;

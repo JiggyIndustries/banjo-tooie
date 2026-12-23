@@ -30,7 +30,7 @@ void func_800995B8(PlayerState *self, s32 arg1) {
             break;
         case 2:
             activePlayer_getCoords(sp34);
-            func_800EFCD8(sp28, func_80090010(), 100.0f);
+            func_800EFCD8(sp28, activePlayer_getYaw(), 100.0f);
             sp28[1] = 0.0f;
             sp34[0] += sp28[0];
             sp34[1] += sp28[1];
@@ -299,7 +299,7 @@ void func_80099B94(PlayerState *player)
             _bafpctrl_entrypoint_13(player, 1);
             if (func_800A3404(player))
                 func_8009337C(player, 0);
-            if (func_8008E124(player) == 0 && bs_currentStateHasFlag(player, 16) == 0 &&
+            if (bs_isUncontrolled(player) == 0 && bs_currentStateHasFlag(player, 16) == 0 &&
                 bs_currentStateHasFlag(player, 8) == 0 && _bafpctrl_entrypoint_4(player) == 3)
                 _bafpctrl_entrypoint_19(player);
             result = 2;
@@ -596,7 +596,7 @@ void func_80099B94(PlayerState *player)
             unk_6 = !(unk_0 == 1);
             if (unk_6)
                 unk_6 = !(unk_0 == 10);
-            if (func_8009CC68(player) == 0 && unk_6 == 0 && baflag_isTrue(player, BA_FLAG_F) == 0 &&
+            if (bs_getControlState(player) == 0 && unk_6 == 0 && baflag_isTrue(player, BA_FLAG_F) == 0 &&
                 player_isStable(player) == 0) {
                 state = 79;
                 result = 2;

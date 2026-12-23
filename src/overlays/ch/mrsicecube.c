@@ -12,10 +12,10 @@ void func_808006C4_chmrsicecube(Actor*);
 void func_80800818_chmrsicecube(Actor*);
 void func_80800898_chmrsicecube(Actor*);
 
-void func_808000BC_chmrsicecube(Actor* arg0);
-void func_808003BC_chmrsicecube(Actor* arg0, GraphicsBuffers *arg1);
+void chmrsicecube_update(Actor* arg0);
+void chmrsicecube_draw(Actor* arg0, GraphicsBuffers *arg1);
 void func_80800018_chmrsicecube(Actor* arg0);
-s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2);
+s32 chmrsicecube_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808008F0_chmrsicecube[4] = {
     {0x401, ASSET_126C_DIALOG_MILDRED_ICE_CUBE_MEET, 1, 0},
@@ -37,13 +37,13 @@ ActorAnimation D_80800954_chmrsicecube[9] = {
     {1.3f, ASSET_4A8_ANIM_GEORGE_ICE_CUBE_IDLE, 2},
     {1.3f, ASSET_4A9_ANIM_ICE_CUBE_TALK, 1},
 };
-ActorData D_8080099C_chmrsicecube = {MARKER_0A7_MILDRED_ICE_CUBE, PROP_3E1_MILDRED_ICE_CUBE, ASSET_916_MODEL_MILDRED_ICE_CUBE, 2, D_80800954_chmrsicecube, func_808000BC_chmrsicecube, func_80105834,
-    func_808003BC_chmrsicecube, 0x3E8, 0, 0.0f, 0, 0, {{0, 2336}}, NULL, func_80108ED0,
-    0xC, 0, func_80800018_chmrsicecube, actor_new, {{-32640, 25602}}, func_80800260_chmrsicecube,
+ActorData D_8080099C_chmrsicecube = {MARKER_0A7_MILDRED_ICE_CUBE, PROP_3E1_MILDRED_ICE_CUBE, ASSET_916_MODEL_MILDRED_ICE_CUBE, 2, D_80800954_chmrsicecube, chmrsicecube_update, func_80105834,
+    chmrsicecube_draw, 0x3E8, 0, 0.0f, 0, 0, {{0, 2336}}, NULL, func_80108ED0,
+    0xC, 0, func_80800018_chmrsicecube, actor_new, {{-32640, 25602}}, chmrsicecube_eventHandler,
     NULL};
-ActorData D_808009E4_chmrsicecube = {MARKER_0A8_HFP_BREAKABLE, PROP_3E2_HFP_ICE_CUBE, ASSET_7AC_MODEL_HFP_ICE_CUBE, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
+ActorData D_808009E4_chmrsicecube = {MARKER_0A8_HFP_BREAKABLE, PROP_3E2_HFP_ICE_CUBE, ASSET_7AC_MODEL_HFP_ICE_CUBE, 1, NULL, chmrsicecube_update, func_80105834, chmrsicecube_draw,
     0, 0, 0.0f, 0, 0, {{0, 2176}}, NULL, func_80108ED0, 0xC, 0, func_80800018_chmrsicecube,
-    actor_new, {{-32640, 10240}}, func_80800260_chmrsicecube, NULL};
+    actor_new, {{-32640, 10240}}, chmrsicecube_eventHandler, NULL};
 f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
 s32 D_80800A3C_chmrsicecube[2] = {-1, -1};
 subaddiedialog_UnkStruct2 D_80800A44_chmrsicecube = {FLAG_1C5_DIALOG_HFP_MILDRED_ICE_CUBE, 0, 600, ZOOMBOX_SPRITE_A7_MILDRED, 0, 12, 0, 0, 3};
@@ -87,7 +87,7 @@ void func_80800018_chmrsicecube(Actor* arg0)
     }
 }
 
-void func_808000BC_chmrsicecube(Actor* arg0)
+void chmrsicecube_update(Actor* arg0)
 {
     BaddieLink *sp44;
     Actor* temp_v0;
@@ -147,7 +147,7 @@ void func_808000BC_chmrsicecube(Actor* arg0)
     }
 }
 
-s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2)
+s32 chmrsicecube_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     s32 temp_v0;
     BaddieLink *sp20;
@@ -196,7 +196,7 @@ s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2)
     return 1;
 }
 
-void func_808003BC_chmrsicecube(Actor* arg0, GraphicsBuffers *arg1)
+void chmrsicecube_draw(Actor* arg0, GraphicsBuffers *arg1)
 {
     Actor* temp_v0;
 

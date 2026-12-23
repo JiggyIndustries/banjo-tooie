@@ -116,7 +116,7 @@ void bsmumcast_entrypoint_3(PlayerState *self) {
                 flag_setValueTrue(FLAG3_9F3_MUMBO_CAST_ENDING);
             }
             if (baanim_isStopped(self) != 0) {
-                if (func_8008E124(self) != 0) {
+                if (bs_isUncontrolled(self) != 0) {
                     next_state = _badata_entrypoint_32(self);
                 } else {
                     next_state = BS_STATE_E5;

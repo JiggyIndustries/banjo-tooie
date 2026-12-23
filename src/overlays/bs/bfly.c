@@ -441,7 +441,7 @@ s32 func_80800D80_bsbfly(PlayerState* self, s32 arg1)
         {
             default:
                 player_getFloorNormal(self, sp38);
-                var_v0 = func_80096628(self);
+                var_v0 = player_getFloorProperties(self);
                 break;
             case 0:
                 player_getWallTouchNormal(self, sp38);
@@ -602,7 +602,7 @@ void func_80801334_bsbfly(PlayerState* self)
     f32 sp28[3];
 
     sp34 = BS_STATE_0_INVALID;
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     switch (self->unk160.word) {
         case 1:
             break;
@@ -830,7 +830,7 @@ void func_80801AEC_bsbfly(PlayerState* self)
     if (anctrl_isAt(baanim_getAnimCtrlPtr(self), 0.1358f) != 0) {
         func_8009DEC0(self, SFX_3FF_CLAW_SWIPE, 0.6f, 0.7f, 0x2710, 0x2EE0);
     }
-    if (func_8009CC68(self) == 0) {
+    if (bs_getControlState(self) == 0) {
         sp2C = BS_STATE_24_FLYING;
     }
     func_800A0024(self);

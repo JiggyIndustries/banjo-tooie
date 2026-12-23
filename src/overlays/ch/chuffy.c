@@ -1018,7 +1018,7 @@ void func_80802164_chchuffy(Actor *actor)
         func_8010D254(player_pos);
         if (ml_vec3f_within_horizontal_distance(player_pos, 130.0f, D_808026AC_chchuffy) &&
             D_808026AC_chchuffy[1] < player_pos[1] && player_pos[1] <= D_808026B8_chchuffy[1]) {
-            func_800F7F00(character_getActiveIndex(), D_808026AC_chchuffy, D_808026B8_chchuffy, 80.0f, 2, 2,
+            character_startLadderClimb(character_getActiveIndex(), D_808026AC_chchuffy, D_808026B8_chchuffy, 80.0f, 2, 2,
                           0.0f);
         }
         if (actor->unk64_20 && !activePlayer_includedInTransformMask(1)) {

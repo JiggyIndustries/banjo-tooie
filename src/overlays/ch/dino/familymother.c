@@ -273,7 +273,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         }
         else
         {
-            func_800D0C78(0x2BU, TYPE_1_JIGGY, 0U);
+            collectable_setJiggySpawnedAndCollected(0x2BU, TYPE_1_JIGGY, 0U);
             _subaddiedialog_entrypoint_11(arg0->unk0, ASSET_17C2_DIALOG_SCROTTY_REFUSE_SECOND_JIGGY, 0xCU, DINOFAMILYMOTHER_DATA(arg0)->unk0, ZOOMBOX_SPRITE_65_SCROTTY);
         }
         break;

@@ -264,7 +264,7 @@ void bsblongleg_entrypoint_5(PlayerState* self)
     {
         next_state = 0x27;
     }
-    if (func_8008DF18(self))
+    if (player_shouldSlideTrot(self))
     {
         next_state = 0x55;
     }
@@ -332,7 +332,7 @@ void bsblongleg_entrypoint_9(PlayerState* self) {
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && func_8009BCD4(self, 1.0f)) {
         next_state = 0x26;
     }
-    if (func_8008DF18(self)) {
+    if (player_shouldSlideTrot(self)) {
         next_state = 0x55;
     }
     if (bakey_pressed(self, BUTTON_A) && player_isStable(self))
@@ -480,7 +480,7 @@ void bsblongleg_entrypoint_17(PlayerState* self) {
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     func_808000C8_bsblongleg(self);
     func_80800064_bsblongleg(self);
-    func_8009BB24(self, sp34);
+    baphysics_get_velocity_vec3f(self, sp34);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp34[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }
@@ -581,7 +581,7 @@ void bsblongleg_entrypoint_21(PlayerState* self)
     func_808000C8_bsblongleg(self);
     func_8009D658(self);
     _batimer_decrement(self, 0);
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         player_getFloorNormal(self, sp34);
         func_800F1EA4(sp34, &sp44);
         func_8009D2F0(self, 1, 0.5f);

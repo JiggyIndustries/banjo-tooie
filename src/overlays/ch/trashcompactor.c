@@ -99,7 +99,7 @@ void func_808000BC_chtrashcompactor(Actor* this)
     switch (this->unk70_10) {
         case 1:
             deflect = TRUE;
-            if (!skip && func_80090248() && (func_8008FDC4() & *(s32*)&this->unk50) && func_80090150()) {
+            if (!skip && activePlayer_isStable() && (activePlayer_getFloorProperties() & *(s32*)&this->unk50) && func_80090150()) {
                 func_80090708(2);
                 this->unk64_19 = TRUE;
                 _capod_entrypoint_13(this->unk0, NULL, (this->unk74_7 == 0x32) ? 2 : 4, 0x20);

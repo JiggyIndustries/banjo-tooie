@@ -1,6 +1,6 @@
 #include "ch/mole.h"
 
-s32 func_80800000_chmole_mine(Actor*, s32, s32);
+s32 chmole_mine_eventHandler(Actor*, s32, s32);
 void func_80800024_chmole_mine(Actor*);
 void func_80800090_chmole_mine(Actor*);
 
@@ -35,11 +35,11 @@ ActorData D_808000E0_chmole_mine =
 	/*0x38*/ actor_new,
 	/*0x3C*/ 0x8000,
 	/*0x3E*/ 0x2202,
-	/*0x40*/ func_80800000_chmole_mine,
+	/*0x40*/ chmole_mine_eventHandler,
 	/*0x44*/ NULL
 };
 
-s32 func_80800000_chmole_mine(Actor* a0, s32 a1, s32 a2)
+s32 chmole_mine_eventHandler(Actor* a0, s32 a1, s32 a2)
 {
 	return _sumole_eventHandler(a0, a1, a2, D_808000C0_chmole_mine);
 }

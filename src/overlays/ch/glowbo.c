@@ -543,7 +543,7 @@ void func_80800E28_chglowbo(Actor* arg0)
     {
         arg0->scale = 0.25f;
     }
-    arg0->rotation[1] = (func_80090010() + rand_fBounded(-110.0f, 110.0f));
+    arg0->rotation[1] = (activePlayer_getYaw() + rand_fBounded(-110.0f, 110.0f));
     func_8010D254(sp3C);
     ml_vec3f_getVecFromYaw(GLOWBO_DATA(arg0)->unk0, arg0->rotation[1], 400.0f);
     ml_vec3f_add(GLOWBO_DATA(arg0)->unk0, arg0->position);

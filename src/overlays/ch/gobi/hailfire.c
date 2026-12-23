@@ -3,8 +3,8 @@
 s32 func_80800538_chgobihailfire(Actor* arg0, s32 arg1);
 
 void func_808000C8_chgobihailfire(Actor* arg0);
-void func_80800018_chgobihailfire(Actor* arg0);
-s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2);
+void chgobihailfire_init(Actor* arg0);
+s32 chgobihailfire_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorAnimation D_80800730_chgobihailfire[9] = {
     {0.0f, 0, 0},
@@ -20,7 +20,7 @@ ActorAnimation D_80800730_chgobihailfire[9] = {
 ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, ASSET_4A0_ANIM_GOBI_HFP_WATER_SPRAY, 2}};
 ActorData D_80800788_chgobihailfire = {MARKER_188_GOBI, PROP_3E3_HFP_GOBI, ASSET_788_MODEL_GOBI, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
     actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
-    func_80800018_chgobihailfire, actor_new, {{-32768, 1040}}, func_8080032C_chgobihailfire,
+    chgobihailfire_init, actor_new, {{-32768, 1040}}, chgobihailfire_eventHandler,
     NULL};
 ActorData D_808007D0_chgobihailfire = {MARKER_158_GENERIC, PROP_500_GOBI_HFP_WATER_SPRAY, ASSET_912_MODEL_GOBI_HFP_WATER_SPRAY, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
@@ -35,7 +35,7 @@ ActorData* chgobihailfire_entrypoint_1(void)
 {
     return &D_808007D0_chgobihailfire;
 }
-void func_80800018_chgobihailfire(Actor* arg0)
+void chgobihailfire_init(Actor* arg0)
 {
     if (_glcutDll_entrypoint_20()) {
         if (map_getCurrent() != MAP_129_HFP_LAVA_TRAIN_STATION) {
@@ -120,7 +120,7 @@ void func_808000C8_chgobihailfire(Actor* arg0)
     arg0->unk64_19 = FALSE;
 }
 
-s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
+s32 chgobihailfire_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     Actor* child;
 

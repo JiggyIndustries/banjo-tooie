@@ -77,7 +77,7 @@ void bsbshock_entrypoint_1(PlayerState* self)
         func_8009FC80(self);
     }
     _bswalk_entrypoint_1(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
@@ -212,7 +212,7 @@ void bsbshock_entrypoint_5(PlayerState* self)
     nextState = BS_STATE_0_INVALID;
     sp24 = baanim_getAnimCtrlPtr(self);
     _bswalk_entrypoint_1(self);
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if (anctrl_isAt(sp24, 0.7618f) != 0)
     {
         anctrl_setDuration(sp24, 3.0f);

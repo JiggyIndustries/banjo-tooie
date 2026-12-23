@@ -79,7 +79,7 @@ void func_8080026C_bsdronegoto(PlayerState* self) {
     f32 sp28[3];
     BanjoStateId next;
 
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if (func_800F1EA4(sp28, &yaw)) {
         yaw_setIdeal(self, yaw);
     }
@@ -87,7 +87,7 @@ void func_8080026C_bsdronegoto(PlayerState* self) {
     if (_bamovegoto_entrypoint_4(self) && self->unk194.count == 0) {
         self->unk194.count++;
         if (_badrone_entrypoint_9(self) == 1) {
-            if (func_8008E124(self)) {
+            if (bs_isUncontrolled(self)) {
                 next = _badata_entrypoint_32(self);
             } else {
                 next = _badata_entrypoint_34(self);

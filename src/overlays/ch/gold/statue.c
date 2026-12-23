@@ -1,6 +1,6 @@
 #include "ch/gold/statue.h"
 
-void func_80800528_chgoldstatue(Actor* arg0);
+void chgoldstatue_update(Actor* arg0);
 void func_808000B4_chgoldstatue(Actor* arg0, GraphicsBuffers* arg1);
 void func_808002C8_chgoldstatue(Actor* arg0);
 
@@ -139,11 +139,11 @@ f32 D_80800940_chgoldstatue[5] = {0.43f, 0.56f, 0.77f, 0.9f, -1.0f};
 f32 D_80800954_chgoldstatue[5] = {0.5f, 0.66f, 0.84f, 0.97f, -1.0f};
 s16 D_80800968_chgoldstatue[10] = {19, SFX_4AD_MOVE_LOOP, 22, 25000, 10, 153, 1, 2500, 5000, 0};
 s16 D_8080097C_chgoldstatue[10] = {19, SFX_4A9_UNKNOWN, 22, 25000, 10, 256, 1, 2500, 5000, 0};
-ActorData D_80800990_chgoldstatue = {MARKER_275_GOLD_STATUE, PROP_163_GOLD_STATUE, ASSET_83E_MODEL_GOLDEN_IDOL_INGROUND, 1, D_808008D0_chgoldstatue, func_80800528_chgoldstatue, func_80105834,
+ActorData D_80800990_chgoldstatue = {MARKER_275_GOLD_STATUE, PROP_163_GOLD_STATUE, ASSET_83E_MODEL_GOLDEN_IDOL_INGROUND, 1, D_808008D0_chgoldstatue, chgoldstatue_update, func_80105834,
     func_808000B4_chgoldstatue, 0x3E8, 0, 0.0f, 0, 0, {{8, 321}}, NULL, NULL, 0,
     0, func_808002C8_chgoldstatue, actor_new, {{-32768, 1026}}, NULL, NULL};
 
-void func_80800528_chgoldstatue(Actor* arg0)
+void chgoldstatue_update(Actor* arg0)
 {
     s32 loop = FALSE;
     MumboFx *fx;

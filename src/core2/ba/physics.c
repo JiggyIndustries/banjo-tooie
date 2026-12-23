@@ -3,12 +3,12 @@
 f32 D_80117EF0 = -2.7e+03f;
 f32 D_80117EF4 = -4e+03f;
 
-s32 func_8009AE00(void) 
+s32 baphysics_getStructSize(void) 
 {
     return sizeof(ba_unknown_C8_s);
 }
 
-void func_8009AE08(PlayerState* self) {
+void baphysics_regular_movement(PlayerState* self) {
 	f32 sp7C[3];
 	f32 sp70[3];
 	f32 sp64[3];
@@ -29,7 +29,7 @@ void func_8009AE08(PlayerState* self) {
 		player_getFloorNormal(self, sp4C);
 		ml_vec3f_getNormalized(sp40, sp58);
 		sp3C = ml_vec3f_dot_product(sp40, sp4C);
-		sp38 = func_800A3378(self);
+		sp38 = bs_get_slope_timer(self);
 		if (sp3C != 0.0f)
 		{
 			if (sp3C < 0.0f)
@@ -84,7 +84,7 @@ void func_8009B08C(PlayerState* self) {
 	ml_vec3f_add(self->unkC8->unk4, self->unkC8->unk28);
 }
 
-void func_8009B170(PlayerState* self)
+void baphysics_frictionless_movement(PlayerState* self)
 {
     f32 temp_f0;
     f32 temp_f2;
@@ -121,16 +121,16 @@ void func_8009B1FC(PlayerState* self) {
     self->unkC8->unk4[1] += self->unkC8->unk28[1];
 }
 
-void func_8009B27C(PlayerState* self)
+void baphysics_climbing_movement(PlayerState* self)
 {
 	f32 sp3C[3];
 	f32 sp30[3];
-	func_80098590(self, sp30);
+	player_getPoleBottom(self, sp30);
 	self->unkC8->unk4[0] = sp30[0];
 	self->unkC8->unk4[2] = sp30[2];
-	if (func_8009861C(self) == 2)
+	if (player_getClimbType(self) == 2)
 	{
-		ml_vec3f_getVecFromYaw(sp3C, ml_normalizeAngle_f(func_80098610(self) + 180.0f), -player_getPoleThickness(self));
+		ml_vec3f_getVecFromYaw(sp3C, ml_normalizeAngle_f(player_getLadderAngle(self) + 180.0f), -player_getPoleThickness(self));
 	}
 	else
 	{
@@ -145,7 +145,7 @@ void func_8009B27C(PlayerState* self)
 	func_8009B08C(self);
 }
 
-void func_8009B3B8(PlayerState* self)
+void baphysics_simple_velocity_movement(PlayerState* self)
 {
     ml_vec3f_copy(self->unkC8->unk28, self->unkC8->unk10);
     ml_vec3f_apply_scale(self->unkC8->unk28, time_getDelta());
@@ -163,15 +163,15 @@ void func_8009B414(PlayerState* self)
 void func_8009B450(PlayerState* self)
 {
     self->unkC8->unk4C[0] += time_getDelta();
-    self->unkC8->unk4[1] = self->unkC8->unk40[2] + (ml_sin_deg(func_800F0F9C(self->unkC8->unk4C[0], 1.2f) * 360.0f) * 5.0f);
+    self->unkC8->unk4[1] = self->unkC8->unk40[2] + (ml_sin_deg(ml_quotient_fractional_f(self->unkC8->unk4C[0], 1.2f) * 360.0f) * 5.0f);
 }
 
-void func_8009B4D0(PlayerState* self, f32 arg1[3]) 
+void baphysics_get_position_change(PlayerState* self, f32 arg1[3]) 
 {
     ml_vec3f_copy(arg1, self->unkC8->unk28);
 }
 
-void func_8009B4FC(PlayerState* self)
+void baphysics_init(PlayerState* self)
 {
     self->unkC8->currentPhysicsType = 0;
     self->unkC8->unk4C[1] = 1.0f;
@@ -180,10 +180,10 @@ void func_8009B4FC(PlayerState* self)
     ml_vec3f_clear(self->unkC8->unk28);
     ml_vec3f_clear(self->unkC8->unk4);
     self->unkC8->unk40[1] = 2.0f;
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
 }
 
-void func_8009B590(PlayerState* self)
+void baphysics_update(PlayerState* self)
 {
 	player_getCoords(self, self->unkC8->unk4);
 	self->unkC8->unk4C[1] *= player_getSpeedModifier(self);
@@ -198,24 +198,24 @@ void func_8009B590(PlayerState* self)
 			func_8009B450(self);
 			break;
 		case 8:
-			func_8009B3B8(self);
+			baphysics_simple_velocity_movement(self);
 			break;
 		case 1:
-			func_8009B170(self);
+			baphysics_frictionless_movement(self);
 			break;
 		case 9:
 			func_8009B08C(self);
 			break;
 		case 2:
 			baphysics_set_target_yaw(self, yaw_getIdeal(self));
-			func_8009AE08(self);
+			baphysics_regular_movement(self);
 			break;
 		case 5:
 			baphysics_set_target_yaw(self, ml_normalizeAngle_f(yaw_getIdeal(self) + 180.0f));
-			func_8009AE08(self);
+			baphysics_regular_movement(self);
 			break;
 		case 3:
-			func_8009AE08(self);
+			baphysics_regular_movement(self);
 			break;
 		case 13:
 			_bamoveledge_entrypoint_3(self);
@@ -225,14 +225,14 @@ void func_8009B590(PlayerState* self)
 			{
 				baphysics_set_target_yaw(self, bastick_getAngleRelativeToBanjo(self));
 			}
-			func_8009AE08(self);
+			baphysics_regular_movement(self);
 			break;
 		case 10:
-			func_8009B27C(self);
+			baphysics_climbing_movement(self);
 			break;
 		case 16:
 			_bsfirstp_entrypoint_27(self);
-			func_8009AE08(self);
+			baphysics_regular_movement(self);
 			func_8009B414(self);
 			break;
 		case 17:
@@ -241,7 +241,7 @@ void func_8009B590(PlayerState* self)
 			break;
 		case 14:
 			baphysics_set_target_yaw(self, yaw_get(self));
-			func_8009AE08(self);
+			baphysics_regular_movement(self);
 			break;
 		case 15:
 			_bamovethrust_entrypoint_5(self);
@@ -334,7 +334,7 @@ void func_8009B94C(PlayerState* self, f32* arg1)
     ml_vec3f_clear(self->unkC8->unk1C);
 }
 
-void func_8009B98C(PlayerState* self, f32* arg1) {
+void baphysics_set_target_coords(PlayerState* self, f32* arg1) {
     ml_vec3f_copy(self->unkC8->unk4, arg1);
 }
 
@@ -373,15 +373,15 @@ void func_8009BA9C(PlayerState* self, f32* arg1)
     ml_vec3f_clear(self->unkC8->unk10);
 }
 
-f32 func_8009BADC(PlayerState* self) {
+f32 baphysics_get_gravity(PlayerState* self) {
     return self->unkC8->unk34[0];
 }
 
-f32 func_8009BAE8(PlayerState* self) {
+f32 baphysics_get_terminal_velocity(PlayerState* self) {
     return self->unkC8->unk34[1];
 }
 
-BaPhysicsType func_8009BAF4(PlayerState* self) {
+BaPhysicsType baphysics_get_physics_type(PlayerState* self) {
     return self->unkC8->currentPhysicsType;
 }
 
@@ -393,11 +393,11 @@ f32 func_8009BB0C(PlayerState* self) {
     return self->unkC8->unk1C[1];
 }
 
-f32 func_8009BB18(PlayerState* self) {
+f32 baphysics_get_target_yaw(PlayerState* self) {
     return self->unkC8->unk40[0];
 }
 
-void func_8009BB24(PlayerState* self, f32* arg1) { ml_vec3f_copy(arg1, self->unkC8->unk10); }
+void baphysics_get_velocity_vec3f(PlayerState* self, f32* arg1) { ml_vec3f_copy(arg1, self->unkC8->unk10); }
 
 f32 baphysics_get_vertical_velocity(PlayerState* self) {
     return self->unkC8->unk10[1];
@@ -432,11 +432,11 @@ f32 func_8009BBB8(PlayerState* self) {
     return var_f12;
 }
 
-void func_8009BC08(PlayerState* self, f32* arg1) {
+void baphysics_get_target_coords(PlayerState* self, f32* arg1) {
     ml_vec3f_copy(arg1, self->unkC8->unk4);
 }
 
-void func_8009BC34(PlayerState* self)
+void baphysics_reset_terminal_and_grav(PlayerState* self)
 {
     baphysics_reset_gravity(self);
     baphysics_reset_terminal_velocity(self);

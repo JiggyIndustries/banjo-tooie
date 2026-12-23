@@ -2,12 +2,12 @@
 
 #include "bs/kaz/crouch.h"
 
-extern void _bskazcrouch_entrypoint_2(PlayerState *);
+extern void _bskazcrouch_update(PlayerState *);
 
 BsScript D_808007C0_bskazcrouch[4] = {
-    _bskazcrouch_entrypoint_3,
-    _bskazcrouch_entrypoint_1,
-    _bskazcrouch_entrypoint_2,
+    _bskazcrouch_end,
+    _bskazcrouch_init,
+    _bskazcrouch_update,
     func_80099B94
 };
 
@@ -60,7 +60,7 @@ BanjoStateId bskazcrouch_entrypoint_0(PlayerState* self, BanjoStateId arg1) {
     return arg1;
 }
 
-void bskazcrouch_entrypoint_1(PlayerState *self) {
+void bskazcrouch_init(PlayerState *self) {
     AnimCtrl* animCtrl;
     Vec3f unk1;
     f32 animStart;
@@ -90,7 +90,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
     baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
     _batimer_set(self, 0, 0.7f);
     _batimer_set(self, 1, 0.2f);
-    func_8009BB24(self, unk1.f);
+    baphysics_get_velocity_vec3f(self, unk1.f);
     unk3 = sqrtf((unk1.pos.z * unk1.pos.z) + (unk1.pos.x * unk1.pos.x));
     self->unk16C = unk3;
     if (unk3 > 140.0f) {
@@ -103,7 +103,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
 }
 
 
-void bskazcrouch_entrypoint_2(PlayerState* self)
+void bskazcrouch_update(PlayerState* self)
 {
 	BanjoStateId nextState;
 	f32 sp38;
@@ -197,7 +197,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 		}
 		break;
 	}
-	if (func_8008DF18(self) != 0)
+	if (player_shouldSlideTrot(self) != 0)
 	{
 		nextState = _badrone_entrypoint_25(self);
 	}
@@ -213,7 +213,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-void bskazcrouch_entrypoint_3(PlayerState *self) {
+void bskazcrouch_end(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 

@@ -64,8 +64,8 @@ void babounce_entrypoint_4(PlayerState *self, s32 arg1) {
     f32 sp38;
     s32 sp34;
 
-    self->bounce->unk14 = func_8009BADC(self);
-    self->bounce->unk18 = func_8009BAE8(self);
+    self->bounce->unk14 = baphysics_get_gravity(self);
+    self->bounce->unk18 = baphysics_get_terminal_velocity(self);
     self->bounce->unk10 = 0;
     self->bounce->unkD = arg1;
     switch (arg1) {
@@ -149,7 +149,7 @@ s32 babounce_entrypoint_8(PlayerState *self) {
     switch (self->bounce->unkC) {
         case 3:
             if (_batimer_decrement(self, 6)){
-                func_8009BB24(self, sp24);
+                baphysics_get_velocity_vec3f(self, sp24);
                 sp24[0] = 0.0f;
                 sp24[2] = 0.0f;
                 func_8009BA9C(self, sp24);

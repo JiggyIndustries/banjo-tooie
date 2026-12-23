@@ -92,7 +92,7 @@ ActorData* chboggyfatboy_entrypoint_1(void)
 }
 s32 func_80800018_chboggyfatboy(Actor* arg0)
 {
-    if (!_chboggykids_entrypoint_0(arg0)) {
+    if (!_chboggykids_shouldAppear(arg0)) {
         actor_mark_delete(arg0);
         return FALSE;
     }

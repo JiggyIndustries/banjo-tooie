@@ -37,7 +37,7 @@ s32 gcegg_entrypoint_0(MarkerId arg0)
     return 0;
 }
 
-s32 gcegg_entrypoint_1(PropId arg0)
+s32 egg_getTypeFromPropId(PropId arg0)
 {
     s32 eggType;
     for (eggType = 0; eggType < 8; eggType++)
@@ -50,7 +50,7 @@ s32 gcegg_entrypoint_1(PropId arg0)
     return 0;
 }
 
-s32 gcegg_entrypoint_2(s32 eggType)
+s32 egg_getSwapSound(s32 eggType)
 {
     return D_80800200_gcegg[eggType].unk2;
 }
@@ -65,12 +65,12 @@ s32 gcegg_entrypoint_4(s32 eggType)
     return D_80800200_gcegg[eggType].unkC;
 }
 
-s32 gcegg_entrypoint_5(s32 eggType)
+s32 egg_getInventoryId(s32 eggType)
 {
     return D_80800200_gcegg[eggType].inventoryId;
 }
 
-int gcegg_entrypoint_6(s32 eggType)
+int egg_hasAbility(s32 eggType)
 {
     s32 returnValue;
     returnValue = D_80800200_gcegg[eggType].abilityId;

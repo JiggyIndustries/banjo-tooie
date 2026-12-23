@@ -5,12 +5,12 @@ void func_808000AC_chpumproomgrill(Actor* arg0);
 extern void _bsbtrot_entrypoint_10(PlayerState *);
 
 void func_8080000C_chpumproomgrill(Actor *arg0);
-s32 func_80800014_chpumproomgrill(Actor* arg0, s32 msg, s32 arg2);
+s32 chpumproomgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000E0_chpumproomgrill = {
     MARKER_19B_PUMP_ROOM_GRILL, PROP_34A_PUMP_ROOM_GRILL, ASSET_881_MODEL_GRILL_2, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f, FLAG_162_WW_PUMP_ROOM_GRILL_BLOWN_UP, 0,
     {{16386, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chpumproomgrill, actor_new,
-    {{-32760, 11280}}, func_80800014_chpumproomgrill, NULL
+    {{-32760, 11280}}, chpumproomgrill_eventHandler, NULL
 };
 s16 D_80800128_chpumproomgrill[12] = {19, SFX_4A0_METAL_BREAK, 10, 230, 24, 0, 0, 0, 0, 0, 0, 0};
 
@@ -22,7 +22,7 @@ void func_8080000C_chpumproomgrill(Actor *arg0)
 {
 }
 
-s32 func_80800014_chpumproomgrill(Actor* arg0, s32 msg, s32 arg2)
+s32 chpumproomgrill_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
 

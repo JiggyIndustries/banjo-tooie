@@ -80,7 +80,7 @@ BaModuleEntry D_801235D0[86] = {{-1, _baalarm_get_size}, {-1, baanim_get_size}, 
     _bahold_entrypoint_0}, {-1, func_800A3040}, {-1, bainput_getStructSize}, {-1,
     _bainvisible_entrypoint_0}, {-1, func_80098210}, {-1, _bakaztorpedo_entrypoint_0},
     {-1, func_800A21C0}, {-1, func_80098BA0}, {-1, func_80098890}, {-1, func_800995B0},
-    {-1, func_8009AD70}, {-1, func_8009AE00}, {-1, _bamoveledge_entrypoint_0}, {-1,
+    {-1, func_8009AD70}, {-1, baphysics_getStructSize}, {-1, _bamoveledge_entrypoint_0}, {-1,
     _bamum_entrypoint_0}, {-1, func_8009BD30}, {-1, _bapackctrl_entrypoint_0}, {-1,
     bapitch_getStructSize}, {-1, func_80098530}, {-1, func_8009C030}, {-1, _bapulse_entrypoint_0},
     {-1, _bareact_entrypoint_0}, {-1, func_8009CC10}, {-1, baroll_getStructSize},
@@ -454,7 +454,7 @@ s32 func_800F424C(PlayerState* self)
     {
         return 0;
     }
-    if (func_8008E124(self) != 0)
+    if (bs_isUncontrolled(self) != 0)
     {
         return 0;
     }
@@ -583,15 +583,15 @@ void func_800F4648(PlayerState* self, f32 arg1[3])
     func_8009C1F8(self, diff);
 }
 
-void func_800F468C(PlayerState* self)
+void player_update(PlayerState* self)
 {
     if ((self->unk17C != 0) && (self->unk180 == 0) && (func_800EA09C() == 2))
     {
-        func_800991B0(self);
+        player_updateComponents(self);
     }
 }
 
-PlayerState* func_800F46D8(PlayerState* self)
+PlayerState* player_defrag(PlayerState* self)
 {
     s32 i;
     s32 diff;

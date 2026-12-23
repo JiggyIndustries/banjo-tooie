@@ -415,7 +415,7 @@ BanjoStateId func_80800D24_bskazfly(PlayerState *self, BanjoStateId nextState) {
 
     if (is_player_stable != 0) {
         player_getFloorNormal(self, sp38);
-        sp28 = func_80096628(self);
+        sp28 = player_getFloorProperties(self);
     } else {
         player_getWallTouchNormal(self, sp38);
         sp28 = func_80096434(self);
@@ -543,7 +543,7 @@ void func_80801248_bskazfly(PlayerState *self) {
     f32 sp28[3];
 
     next_state = BS_STATE_0_INVALID;
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if (func_8008DF8C(self, 0x5A) != 0) {
         next_state = BS_STATE_DF;
     }
@@ -774,7 +774,7 @@ void func_80801A38_bskazfly(PlayerState *self) {
         func_8009DEC0(self, SFX_3FF_CLAW_SWIPE, 0.6, 0.7, 10000, 12000);
     }
 
-    if (func_8008E124(self) == 0) {
+    if (bs_isUncontrolled(self) == 0) {
         next_state = BS_STATE_162;
     }
 

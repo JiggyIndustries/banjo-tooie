@@ -429,7 +429,7 @@ f32 func_8080063C_chdragonbrothers(Actor *actor)
 
     yaw = ((DragonbrothersMem *) actor_getAdditionalMem(actor, 0))->unk18;
     offset = mlDiffDegF(yaw, DRAGONBROTHERS2_DATA(actor)->unk0) * 20.0f;
-    func_8008FFBC(vec);
+    activePlayer_get_velocity_vec3f(vec);
     len = ml_vec2f_magnitude_sq(vec);
     vec[1] = len;
     offset *= ml_map_f(vec[1], 0.0f, 5000.0f, 0.0f, 1.0f);
@@ -1256,7 +1256,7 @@ s32 func_80801D40_chdragonbrothers(Actor *actor, s32 msg, s32 msg_data)
 
 int func_80802534_chdragonbrothers(Actor *actor)
 {
-    return func_80090248() && func_8008FA2C(-1, 0);
+    return activePlayer_isStable() && func_8008FA2C(-1, 0);
 }
 
 void func_80802574_chdragonbrothers(Actor *actor)

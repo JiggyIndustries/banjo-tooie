@@ -51,7 +51,7 @@ u8 func_800A32EC(PlayerState*);
 Unk80132ED0* func_800A32F8(PlayerState*);
 s32 bs_isBKTogether(PlayerState*);
 u8 func_800A336C(PlayerState*);
-f32 func_800A3378(PlayerState*);
+f32 bs_get_slope_timer(PlayerState*);
 f32 func_800A3394(PlayerState *);
 void func_800A33A0(PlayerState*, f32*);
 void func_800A33CC(PlayerState*, f32*);

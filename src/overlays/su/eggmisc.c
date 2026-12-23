@@ -22,9 +22,9 @@ void sueggmisc_entrypoint_1(Actor* arg0)
 {
     s32 egg;
 
-    egg = _gcegg_entrypoint_1(arg0->unk6C_9);
+    egg = _egg_getTypeFromPropId(arg0->unk6C_9);
     sueggmisc_entrypoint_2(arg0->position, egg);
-    func_800F7664(character_getActiveIndex(), _gcegg_entrypoint_5(egg), 1);
+    func_800F7664(character_getActiveIndex(), _egg_getInventoryId(egg), 1);
     actor_mark_delete(arg0);
 }
 

@@ -35,7 +35,7 @@ typedef struct
 s32 _sujiggy_entrypoint_0(void);
 
 //Get the required amount of jiggies for the given world
-s32 _sujiggy_entrypoint_2(s32);
+s32 _world_getJiggyRequirement(s32);
 u8 _sujiggy_entrypoint_6(s32);
 u8 _sujiggy_entrypoint_7(s32);
 s32 sujiggy_entrypoint_4(s32);

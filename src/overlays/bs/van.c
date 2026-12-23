@@ -357,7 +357,7 @@ void func_808008D4_bsvan(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8009D3A8(self, 0);
     func_80800000_bsvan(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word)
     {
     case 2:
@@ -444,7 +444,7 @@ void func_80800BDC_bsvan(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8080032C_bsvan(self);
     func_80800000_bsvan(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
@@ -568,7 +568,7 @@ void func_80801034_bsvan(PlayerState* self) {
     if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {
         nextState = 0x11A;
     }
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self) != 0) {
@@ -723,7 +723,7 @@ void func_8080145C_bsvan(PlayerState* self) {
     {
         nextState = 0x116;
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -851,7 +851,7 @@ void func_80801890_bsvan(PlayerState* self)
         sp20 = yaw_get(self);
         if (yaw_getIdeal(self) == sp20)
         {
-            if (func_8008E124(self) != 0)
+            if (bs_isUncontrolled(self) != 0)
             {
                 nextState = 0x119;
             }

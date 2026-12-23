@@ -129,7 +129,7 @@ void func_808000CC_bsstonehead(PlayerState* self)
     zone_position = bastick_getZonePosition(self);
     if (_baattach_entrypoint_1(self) != 0) {
         max_velocity = 250.0f;
-    } else if ((func_8008DE24(self) != 0) && (player_isStable(self) != 0)) {
+    } else if ((player_should_wade(self) != 0) && (player_isStable(self) != 0)) {
         max_velocity = 80.0f;
     } else {
         max_velocity = 400.0f;
@@ -152,7 +152,7 @@ void func_80800194_bsstonehead(PlayerState* self, s32 arg1)
     self->unk15C.word = arg1;
     switch (arg1) {
         case 1:
-            if ((func_8008DE24(self) != 0) && (player_isStable(self) != 0)) {
+            if ((player_should_wade(self) != 0) && (player_isStable(self) != 0)) {
                 self->unk16C = 150.0f;
             } else {
                 self->unk16C = 600.0f;
@@ -545,7 +545,7 @@ void bsstonehead_entrypoint_21(PlayerState* self)
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && (func_8009BCD4(self, 1.0f) != 0)) {
         next_state = BS_STATE_B3_STONY_IDLE;
     }
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         next_state = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self) != 0) {
@@ -718,7 +718,7 @@ void bsstonehead_entrypoint_42(PlayerState* self)
         next_state = 0xAD;
     }
     next_state = func_808003F4_bsstonehead(self, next_state);
-    if (func_8008E148(self) != 0) {
+    if (player_isSliding(self) != 0) {
         next_state = _badrone_entrypoint_25(self);
     }
     if (bakey_pressed(self, BUTTON_B) != 0) {

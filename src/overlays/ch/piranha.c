@@ -269,7 +269,7 @@ void func_808002A0_chpiranha(Actor *actor)
                 if (dist_sq > 2500.0f) {
                     f32 offset[3];
                     offset[1] = 0.0f;
-                    func_800EFCD8(offset, func_80090010(), 100.0f);
+                    func_800EFCD8(offset, activePlayer_getYaw(), 100.0f);
                     ml_vec3f_add(PIRANHA_DATA(actor)->unk0, offset);
 
                     if (PIRANHA_DATA(actor)->unkC < 250.0f) {
@@ -390,7 +390,7 @@ f32 func_80800CAC_chpiranha(void)
 
     f32 speed_sq;
 
-    func_8008FFBC(velocity);
+    activePlayer_get_velocity_vec3f(velocity);
     // Matching: y goes through the result local so it lands in f2.
     speed_sq = velocity[1];
     speed_sq = velocity[0] * velocity[0] + speed_sq * speed_sq + velocity[2] * velocity[2];

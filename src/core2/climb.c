@@ -15,7 +15,7 @@ void func_80098538(PlayerState* self) {
     self->unkE0->unk2F = 0;
 }
 
-void func_80098590(PlayerState* self, f32* arg1) {
+void player_getPoleBottom(PlayerState* self, f32* arg1) {
     ml_vec3f_copy(arg1, &self->unkE0->unk0);
 }
 
@@ -36,11 +36,11 @@ s32 func_800985C4(PlayerState* self, f32 arg1[3]) {
     return TRUE;
 }
 
-f32 func_80098610(PlayerState* self) {
+f32 player_getLadderAngle(PlayerState* self) {
     return self->unkE0->unk30;
 }
 
-s32 func_8009861C(PlayerState* self) {
+s32 player_getClimbType(PlayerState* self) {
     return self->unkE0->unk2E;
 }
 
@@ -74,12 +74,12 @@ void func_80098658(PlayerState* self, f32* arg1, f32* arg2, f32 arg3, s32 arg4, 
     self->unkE0->unk2C = 1;
 }
 
-void func_80098730(PlayerState* self, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5) {
+void player_startPoleClimb(PlayerState* self, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5) {
     func_80098658(self, arg1, arg2, arg3, arg4, arg5);
     self->unkE0->unk2E = 1;
 }
 
-void func_80098778(PlayerState* self, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5, f32 arg6) {
+void player_startLadderClimb(PlayerState* self, f32* arg1, f32* arg2, f32 arg3, s32 arg4, s32 arg5, f32 arg6) {
     func_80098658(self, arg1, arg2, arg3, arg4, arg5);
     self->unkE0->unk2E = 2;
     self->unkE0->unk30 = arg6;

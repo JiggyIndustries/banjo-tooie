@@ -1,49 +1,49 @@
 #include "bs/walk.h"
 
-extern void _bswalk_entrypoint_2(PlayerState *);
-extern void _bswalk_entrypoint_3(PlayerState *);
-extern void _bswalk_entrypoint_4(PlayerState *);
-extern void _bswalk_entrypoint_8(PlayerState *);
-extern void _bswalk_entrypoint_6(PlayerState *);
-extern void _bswalk_entrypoint_7(PlayerState *);
-extern void _bswalk_entrypoint_12(PlayerState *);
-extern void _bswalk_entrypoint_10(PlayerState *);
-extern void _bswalk_entrypoint_11(PlayerState *);
-extern void _bswalk_entrypoint_16(PlayerState *);
-extern void _bswalk_entrypoint_14(PlayerState *);
-extern void _bswalk_entrypoint_15(PlayerState *);
-extern void _bswalk_entrypoint_18(PlayerState *);
-extern void _bswalk_entrypoint_19(PlayerState *);
-extern void _bswalk_entrypoint_20(PlayerState *);
+extern void _bswalk_tiptoe_end(PlayerState *);
+extern void _bswalk_tiptoe_init(PlayerState *);
+extern void _bswalk_tiptoe_update(PlayerState *);
+extern void _bswalk_slowWalk_end(PlayerState *);
+extern void _bswalk_slowWalk_init(PlayerState *);
+extern void _bswalk_slowWalk_update(PlayerState *);
+extern void _bswalk_walk_end(PlayerState *);
+extern void _bswalk_walk_init(PlayerState *);
+extern void _bswalk_walk_update(PlayerState *);
+extern void _bswalk_run_end(PlayerState *);
+extern void _bswalk_run_init(PlayerState *);
+extern void _bswalk_run_update(PlayerState *);
+extern void _bswalk_wading_end(PlayerState *);
+extern void _bswalk_wading_init(PlayerState *);
+extern void _bswalk_wading_update(PlayerState *);
 
 BsScript D_80801520_bswalk[4] = {
-    _bswalk_entrypoint_2,
-    _bswalk_entrypoint_3,
-    _bswalk_entrypoint_4,
+    _bswalk_tiptoe_end,
+    _bswalk_tiptoe_init,
+    _bswalk_tiptoe_update,
     func_8009AB78
 };
 BsScript D_80801530_bswalk[4] = {
-    _bswalk_entrypoint_8,
-    _bswalk_entrypoint_6,
-    _bswalk_entrypoint_7,
+    _bswalk_slowWalk_end,
+    _bswalk_slowWalk_init,
+    _bswalk_slowWalk_update,
     func_8009AB78
 };
 BsScript D_80801540_bswalk[4] = {
-    _bswalk_entrypoint_12,
-    _bswalk_entrypoint_10,
-    _bswalk_entrypoint_11,
+    _bswalk_walk_end,
+    _bswalk_walk_init,
+    _bswalk_walk_update,
     func_8009AB78
 };
 BsScript D_80801550_bswalk[4] = {
-    _bswalk_entrypoint_16,
-    _bswalk_entrypoint_14,
-    _bswalk_entrypoint_15,
+    _bswalk_run_end,
+    _bswalk_run_init,
+    _bswalk_run_update,
     func_8009AB78
 };
 BsScript D_80801560_bswalk[4] = {
-    _bswalk_entrypoint_18,
-    _bswalk_entrypoint_19,
-    _bswalk_entrypoint_20,
+    _bswalk_wading_end,
+    _bswalk_wading_init,
+    _bswalk_wading_update,
     func_80099B94
 };
 
@@ -54,7 +54,7 @@ void func_80800000_bswalk(PlayerState* self)
 
     sp24 = bastick_getZonePosition(self);
     sp20 = bastick_getZone(self);
-    if ((func_8008DE24(self) != 0) && (player_isStable(self) != 0))
+    if ((player_should_wade(self) != 0) && (player_isStable(self) != 0))
     {
         if (sp20 == BS_STICK_ZONE_ID_0)
         {
@@ -136,7 +136,7 @@ void bswalk_entrypoint_1(PlayerState* self)
     func_80800000_bswalk(self);
 }
 
-void bswalk_entrypoint_2(PlayerState* self)
+void bswalk_tiptoe_end(PlayerState* self)
 {
     func_800A2EDC(self, 1.0f);
     if (func_8008E0E8(self) != 0)
@@ -145,7 +145,7 @@ void bswalk_entrypoint_2(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_3(PlayerState* self)
+void bswalk_tiptoe_init(PlayerState* self)
 {
     AnimCtrl* temp_s0;
     f32 sp28;
@@ -176,7 +176,7 @@ void bswalk_entrypoint_3(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_4(PlayerState* self)
+void bswalk_tiptoe_update(PlayerState* self)
 {
     BanjoStateId nextState;
 
@@ -207,7 +207,7 @@ void bswalk_entrypoint_4(PlayerState* self)
             nextState = BS_STATE_4_RUN;
             break;
     }
-    if (func_8008DE24(self) != 0)
+    if (player_should_wade(self) != 0)
     {
         nextState = 0x7A;
     }
@@ -240,7 +240,7 @@ void bswalk_entrypoint_4(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -256,7 +256,7 @@ BsScript bswalk_entrypoint_5(s32 arg0)
     return D_80801520_bswalk[arg0];
 }
 
-void bswalk_entrypoint_6(PlayerState* self)
+void bswalk_slowWalk_init(PlayerState* self)
 {
     AnimCtrl* temp_s0;
     f32 sp28;
@@ -286,7 +286,7 @@ void bswalk_entrypoint_6(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_7(PlayerState* self)
+void bswalk_slowWalk_update(PlayerState* self)
 {
     BanjoStateId var_s1;
     var_s1 = BS_STATE_0_INVALID;
@@ -316,7 +316,7 @@ void bswalk_entrypoint_7(PlayerState* self)
         var_s1 = BS_STATE_4_RUN;
         break;
     }
-    if (func_8008DE24(self) != 0)
+    if (player_should_wade(self) != 0)
     {
         var_s1 = 0x7A;
     }
@@ -348,7 +348,7 @@ void bswalk_entrypoint_7(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         var_s1 = _badrone_entrypoint_25(self);
     }
@@ -359,7 +359,7 @@ void bswalk_entrypoint_7(PlayerState* self)
     bs_setState(self, func_800A02DC(self, var_s1));
 }
 
-void bswalk_entrypoint_8(PlayerState* self)
+void bswalk_slowWalk_end(PlayerState* self)
 {
     if (func_8008E0E8(self) != 0)
     {
@@ -372,7 +372,7 @@ BsScript bswalk_entrypoint_9(s32 arg0)
     return D_80801530_bswalk[arg0];
 }
 
-void bswalk_entrypoint_10(PlayerState* self)
+void bswalk_walk_init(PlayerState* self)
 {
     AnimCtrl* temp_s0;
     f32 sp28;
@@ -406,7 +406,7 @@ void bswalk_entrypoint_10(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_11(PlayerState* self)
+void bswalk_walk_update(PlayerState* self)
 {
     BanjoStateId nextState;
 
@@ -430,7 +430,7 @@ void bswalk_entrypoint_11(PlayerState* self)
             nextState = BS_STATE_4_RUN;
             break;
     }
-    if (func_8008DE24(self) != 0)
+    if (player_should_wade(self) != 0)
     {
         nextState = 0x7A;
     }
@@ -467,7 +467,7 @@ void bswalk_entrypoint_11(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -478,7 +478,7 @@ void bswalk_entrypoint_11(PlayerState* self)
     bs_setState(self, func_800A02DC(self, nextState));
 }
 
-void bswalk_entrypoint_12(PlayerState* self)
+void bswalk_walk_end(PlayerState* self)
 {
     if (func_8008E0E8(self) != 0)
     {
@@ -491,7 +491,7 @@ BsScript bswalk_entrypoint_13(s32 arg0)
     return D_80801540_bswalk[arg0];
 }
 
-void bswalk_entrypoint_14(PlayerState* self)
+void bswalk_run_init(PlayerState* self)
 {
     AnimCtrl* sp34;
     f32 sp30;
@@ -537,7 +537,7 @@ void bswalk_entrypoint_14(PlayerState* self)
     }
 }
 
-void bswalk_entrypoint_15(PlayerState* self)
+void bswalk_run_update(PlayerState* self)
 {
     BanjoStateId nextState;
 
@@ -582,7 +582,7 @@ void bswalk_entrypoint_15(PlayerState* self)
             }
             break;
     }
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         nextState = 0x7A;
     }
     if ((func_8008E300(self) != 0) && (baphysics_get_horizontal_velocity(self) > 125.0f)) {
@@ -613,7 +613,7 @@ void bswalk_entrypoint_15(PlayerState* self)
             }
         }
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -624,7 +624,7 @@ void bswalk_entrypoint_15(PlayerState* self)
     bs_setState(self, func_800A02DC(self, nextState));
 }
 
-void bswalk_entrypoint_16(PlayerState* self)
+void bswalk_run_end(PlayerState* self)
 {
     bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
@@ -639,11 +639,11 @@ BsScript bswalk_entrypoint_17(s32 arg0)
     return D_80801550_bswalk[arg0];
 }
 
-void bswalk_entrypoint_18(PlayerState *arg0) 
+void bswalk_wading_end(PlayerState *arg0) 
 {
 }
 
-void bswalk_entrypoint_19(PlayerState* self)
+void bswalk_wading_init(PlayerState* self)
 {
     baanim_playForDuration_loopSmooth(self, ASSET_B_ANIM_BSWALK_MUD, 0.43f);
     func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
@@ -651,7 +651,7 @@ void bswalk_entrypoint_19(PlayerState* self)
     func_8008C9F0(self, 30.0f, 150.0f, 1.2f, 0.9f);
 }
 
-void bswalk_entrypoint_20(PlayerState* self)
+void bswalk_wading_update(PlayerState* self)
 {
     BanjoStateId var_s1;
 
@@ -660,7 +660,7 @@ void bswalk_entrypoint_20(PlayerState* self)
     func_800A2CE8(self, 0.4f, 4);
     func_800A2CE8(self, 0.9f, 3);
     func_80800000_bswalk(self);
-    if (func_8008DE24(self) == 0)
+    if (player_should_wade(self) == 0)
     {
         var_s1 = BS_STATE_2_SLOW_WALK;
     }
@@ -685,7 +685,7 @@ void bswalk_entrypoint_20(PlayerState* self)
     {
         var_s1 = bs_getTypeOfJump(self);
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         var_s1 = _badrone_entrypoint_25(self);
     }

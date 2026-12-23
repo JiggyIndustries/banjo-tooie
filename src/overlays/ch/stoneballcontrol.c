@@ -1068,7 +1068,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
 
                 ml_vec3f_add(param_0->position, local_4);
 
-                func_800F5D70(local_0->local_1, local_5);
+                character_get_velocity_vec3f(local_0->local_1, local_5);
 
                 param_0->unk50 =
                     (local_5[0] * local_5[0]) + (local_5[2] * local_5[2]);
@@ -2058,7 +2058,7 @@ void func_80804304_chstoneballcontrol(Actor *kicker)
                 own_speed = ml_vec3f_magnitude(STONEBALLCONTROL_DATA(kicker)->unk10);
 
                 if (_sukickball_entrypoint_6(unk_0, i) != 0) {
-                    func_800F5D70(i, other_vel);
+                    character_get_velocity_vec3f(i, other_vel);
                     other_speed = ml_vec3f_magnitude(other_vel);
                     other_step = time_getDelta() * other_speed;
                 } else {

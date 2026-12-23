@@ -568,7 +568,7 @@ void func_80800EF0_bstrexsmall(PlayerState* self) {
 
     nextState = BS_STATE_0_INVALID;
     bstrexsmall_entrypoint_3(self);
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp28[1] > 0.0f))
     {
         baphysics_reset_gravity(self);

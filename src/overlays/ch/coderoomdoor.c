@@ -1,10 +1,10 @@
 #include "ch/coderoomdoor.h"
 
-s32 func_8080000C_chcoderoomdoor(Actor* arg0, s32 msg, s32 arg2);
+s32 chcoderoomdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_808000E0_chcoderoomdoor = {MARKER_199_CODE_ROOM_DOOR, PROP_110_CODE_ROOM_DOOR, ASSET_651_MODEL_MT_CODE_CHAMBER_DOOR, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     FLAG_366_MT_CODE_CHAMBER_DOOR_BROKEN, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
-    10240}}, func_8080000C_chcoderoomdoor, NULL};
+    10240}}, chcoderoomdoor_eventHandler, NULL};
 s16 D_80800128_chcoderoomdoor[36] = {
     1296, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 768, 1024, 34, 512, 640, 1536, 2048, 21, 0, 153, 25, 0, 7, 44, -20, 20, -20,
     20, 40, 20, 32, -19276, -19296, 10, -200, 25, -200, 200, 75, 200, 1306, 0
@@ -16,7 +16,7 @@ ActorData* chcoderoomdoor_entrypoint_0(void)
     return &D_808000E0_chcoderoomdoor;
 }
 
-s32 func_8080000C_chcoderoomdoor(Actor* arg0, s32 msg, s32 arg2)
+s32 chcoderoomdoor_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
 

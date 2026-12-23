@@ -921,7 +921,7 @@ void func_8080129C_chevilmumbo(Actor *actor)
             if (!actor->unk74_30) {
                 func_8010D254(player_pos);
 
-                if (player_pos[1] >= -70.0f && func_8008FA60(1, 0) && func_80090248()) {
+                if (player_pos[1] >= -70.0f && func_8008FA60(1, 0) && activePlayer_isStable()) {
                     func_800FDC28(1);
                     func_80090734(1, actor->position);
 

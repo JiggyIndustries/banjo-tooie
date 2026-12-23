@@ -14,10 +14,10 @@ void func_80800778_chmricecube(Actor* arg0);
 void func_808007B0_chmricecube(Actor* arg0);
 void func_80800850_chmricecube(Actor* arg0);
 
-void func_808000AC_chmricecube(Actor* arg0);
+void chmricecube_update(Actor* arg0);
 void func_80800734_chmricecube(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080000C_chmricecube(Actor* arg0);
-s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2);
+s32 chmricecube_eventHandler(Actor* arg0, s32 arg1, s32 arg2);
 
 subaddiedialog_UnkStruct1 D_808008B0_chmricecube[5] = {
     {1, ASSET_13CA_DIALOG_GEORGE_ICE_CUBE_FIRST_MEET, 1, 0},
@@ -38,9 +38,9 @@ ActorAnimation D_808008D8_chmricecube[10] = {
     {1.3f, ASSET_4A9_ANIM_ICE_CUBE_TALK, 1},
     {1.3f, ASSET_4A9_ANIM_ICE_CUBE_TALK, 1},
 };
-ActorData D_80800928_chmricecube = {MARKER_0AE_GEORGE_ICE_CUBE, PROP_3E7_GEORGE_ICE_CUBE, ASSET_915_MODEL_GEORGE_ICE_CUBE, 1, D_808008D8_chmricecube, func_808000AC_chmricecube, func_80105834,
+ActorData D_80800928_chmricecube = {MARKER_0AE_GEORGE_ICE_CUBE, PROP_3E7_GEORGE_ICE_CUBE, ASSET_915_MODEL_GEORGE_ICE_CUBE, 1, D_808008D8_chmricecube, chmricecube_update, func_80105834,
     func_80800734_chmricecube, 0x7D0, 0, 0.0f, 0, 0, {{2, 2308}}, NULL, func_80108ED0,
-    0, 0, func_8080000C_chmricecube, actor_new, {{-32768, 1026}}, func_8080050C_chmricecube,
+    0, 0, func_8080000C_chmricecube, actor_new, {{-32768, 1026}}, chmricecube_eventHandler,
     NULL};
 s16 D_80800970_chmricecube[8] = {19, SFX_446_BANJO_UWAAAAOOH, 10, 409, 2, 24, 0, 0};
 s16 D_80800980_chmricecube[8] = {19, SFX_410_BIGBUTT_SLIDE, 10, 307, 2, 24, 0, 0};
@@ -76,7 +76,7 @@ void func_8080000C_chmricecube(Actor* arg0)
     }
 }
 
-void func_808000AC_chmricecube(Actor* arg0)
+void chmricecube_update(Actor* arg0)
 {
     f32 sp3C;
     f32 sp38;
@@ -174,7 +174,7 @@ void func_808000AC_chmricecube(Actor* arg0)
     }
 }
 
-s32 func_8080050C_chmricecube(Actor* arg0, s32 arg1, s32 arg2)
+s32 chmricecube_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     s32 id;
     f32 sp38[3];

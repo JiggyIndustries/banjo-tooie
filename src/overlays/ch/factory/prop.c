@@ -233,7 +233,7 @@ void func_80800674_chfactoryprop(Actor *actor)
     s32 flags;
 
     if (!func_800DB9B0()) {
-        flags = func_800F55FC(character_getActiveIndex());
+        flags = character_getFloorProperties(character_getActiveIndex());
         activePlayer_getCoords(player_pos.f);
         if (flags & 0x08000000) {
             FACTORYPROP_DATA(actor)->unk1C = 0.3f;

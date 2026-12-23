@@ -320,7 +320,7 @@ void func_808008FC_chcrusher(Actor* arg0)
                 arg0->unk74_27 = FALSE;
             }
             func_8010D254(pos);
-            if (func_80090248() && pos[0] < 2000.0f && -2300.0f < pos[0] && pos[2] < 0.0f) {
+            if (activePlayer_isStable() && pos[0] < 2000.0f && -2300.0f < pos[0] && pos[2] < 0.0f) {
                 if (flag_getValue(GGM_CRUSHING_SHED_SPECIFIC_FLAG_0_BELT_CARRYING_BOULDER)) {
                     pos[0] -= 144.0f * time_getDelta();
                 } else {

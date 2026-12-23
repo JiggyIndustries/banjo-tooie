@@ -234,7 +234,7 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
             if (func_800CEAD0(0)) {
                 state->unkA4 =
                     func_80800B80_chfactorytwinklies(actor, &state->unkA8);
-                func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+                character_statetimer_set(character_getActiveIndex(), 3, 0.0f);
                 func_800F8300(character_getActiveIndex(), 2, 0);
                 func_80101FDC(actor, 4);
                 return;
@@ -707,7 +707,7 @@ void func_808014B0_chfactorytwinklies(Actor *actor)
 
     if (func_800CEAA8(0) && !func_800CEAD0(0)) {
         for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
-            if (character_isStable(i) && (func_800F55FC(i) & actor->actorData[4])) {
+            if (character_isStable(i) && (character_getFloorProperties(i) & actor->actorData[4])) {
                 n = data->count[i][FACTORYTWINKLIESBOX_DATA(actor)->unk14];
                 if (n > 0) {
                     pts = (3 - FACTORYTWINKLIESBOX_DATA(actor)->unk14) * n;

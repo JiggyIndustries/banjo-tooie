@@ -669,7 +669,7 @@ void func_8080144C_chhumba(f32 arg0)
         ml_getdiff_vec3f(sp70, sp98, sp8C);
         if ((((sp70[0] * sp70[0]) + (sp70[2] * sp70[2])) < ((var_f20 + 25.0f) * (var_f20 + 25.0f))) && (sp98[1] < sp8C[1]) && (sp8C[1] <= sp80[1]))
         {
-            func_800F7F50(character_getActiveIndex(), sp98, sp80, var_f20, 2, 1);
+            character_startPoleClimb(character_getActiveIndex(), sp98, sp80, var_f20, 2, 1);
         }
     }
 }

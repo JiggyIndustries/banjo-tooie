@@ -7,17 +7,17 @@ typedef struct {
 
 #define JIGSAW_DATA(a) ((JigsawData *) (a)->actorData)
 
-void func_808001F8_chjigsaw(Actor* arg0);
+void chjigsaw_update(Actor* arg0);
 void func_808001D0_chjigsaw(Actor* arg0);
 void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers *arg1);
 void func_8080017C_chjigsaw(Actor* arg0);
 void func_80800070_chjigsaw(Actor* arg0);
-s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2);
+s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2);
 void func_808006CC_chjigsaw(Actor* arg0);
 
-ActorData D_80800770_chjigsaw = {MARKER_052_JIGGY, PROP_21F_JIGGY_REAL, ASSET_610_MODEL_JIGGY, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
+ActorData D_80800770_chjigsaw = {MARKER_052_JIGGY, PROP_21F_JIGGY_REAL, ASSET_610_MODEL_JIGGY, 1, NULL, chjigsaw_update, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
     0xDAC, 0, 0.9f, 0, 0, {{32, 4}}, func_8080017C_chjigsaw, func_80108ED0, 0, 0,
-    func_80800070_chjigsaw, actor_new, {{-30720, 28676}}, func_80800518_chjigsaw,
+    func_80800070_chjigsaw, actor_new, {{-30720, 28676}}, chjigsaw_eventHandler,
     NULL};
 ActorData D_808007B8_chjigsaw = {MARKER_158_GENERIC, PROP_524_JIGGY_COLLECT_ALL_DIALOG, 0, 1, NULL, func_808006CC_chjigsaw, NULL, func_8010A730, 0, 0, 0.9f,
     0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, actor_new, {{0, 0}}, NULL, NULL};
@@ -73,7 +73,7 @@ void func_808001D0_chjigsaw(Actor* arg0)
     func_80105834(arg0);
     func_8080011C_chjigsaw(arg0);
 }
-void func_808001F8_chjigsaw(Actor* arg0)
+void chjigsaw_update(Actor* arg0)
 {
     Emitter *temp_s1;
     f32 spA0;
@@ -152,7 +152,7 @@ void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers *arg1)
     func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 
-s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
+s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
 {
     f32 sp1C[3];
 

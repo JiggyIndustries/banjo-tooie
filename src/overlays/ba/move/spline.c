@@ -178,7 +178,7 @@ void func_8080057C_bamovespline(PlayerState *self)
     spline = func_800D7520(self->unkC8->unk94);
     func_800C7A68(spline, self->unkC8->unk98, pos);
     speed = ml_vec2f_magnitude(self->unkC8->unk10);
-    if (func_8009BB18(self) > 180.0f)
+    if (baphysics_get_target_yaw(self) > 180.0f)
     {
         speed = -speed;
     }

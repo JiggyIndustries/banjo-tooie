@@ -183,7 +183,7 @@ void func_80800120_bsbtrot(PlayerState* self) {
 }
 
 f32 func_80800164_bsbtrot(PlayerState* self) {
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         return 300.0f;
     }
     return func_80800070_bsbtrot(self, 700.0f, 1000.0f, 700.0f, 700.0f);
@@ -194,14 +194,14 @@ f32 func_808001B8_bsbtrot(PlayerState* self) {
 }
 
 f32 func_808001EC_bsbtrot(PlayerState* self) {
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         return 0.7f;
     }
     return func_80800070_bsbtrot(self, 0.34f, 0.29f, 0.7f, 0.53f);
 }
 
 f32 func_80800248_bsbtrot(PlayerState* self) {
-    if (func_8008DE24(self) != 0) {
+    if (player_should_wade(self) != 0) {
         return 0.8f;
     }
     return func_80800070_bsbtrot(self, 0.56f, 0.51f, 1.2f, 1.4f);
@@ -388,7 +388,7 @@ BanjoStateId func_808007E0_bsbtrot(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = func_8080075C_bsbtrot(self, arg1);
     }
-    if ((self->unk160.word == 0) && (func_8008DF18(self) != 0))
+    if ((self->unk160.word == 0) && (player_shouldSlideTrot(self) != 0))
     {
         arg1 = 0x45;
     }
@@ -584,7 +584,7 @@ void bsbtrot_entrypoint_9(PlayerState* self) {
     if (bakey_pressed(self, BUTTON_A) != 0) {
         var_s1 = func_8080075C_bsbtrot(self, var_s1);
     }
-    if (func_8008DF18(self) != 0) {
+    if (player_shouldSlideTrot(self) != 0) {
         var_s1 = 0x45;
     }
     if (player_inWater(self) != 0) {
@@ -652,7 +652,7 @@ void bsbtrot_entrypoint_13(PlayerState *player)
     } else {
         func_80800438_bsbtrot(player);
     }
-    func_8009BB24(player, velocity);
+    baphysics_get_velocity_vec3f(player, velocity);
     if (bakey_released(player, BUTTON_A) && velocity[1] > 0.0f) {
         baphysics_reset_gravity(player);
     }
@@ -760,7 +760,7 @@ void bsbtrot_entrypoint_13(PlayerState *player)
             next_state = func_8080075C_bsbtrot(player, next_state);
         }
 
-        if (func_8008DF18(player)) {
+        if (player_shouldSlideTrot(player)) {
             next_state = 0x45;
         }
     }
@@ -816,9 +816,9 @@ void bsbtrot_entrypoint_17(PlayerState* self)
     {
         var_s1 = BS_STATE_2F_FALL;
     }
-    if (func_8008E124(self) != 0)
+    if (bs_isUncontrolled(self) != 0)
     {
-        var_s1 = _badata_entrypoint_30(self, func_8009CC68(self));
+        var_s1 = _badata_entrypoint_30(self, bs_getControlState(self));
     }
     bs_setState(self, var_s1);
 }
@@ -876,7 +876,7 @@ void bsbtrot_entrypoint_21(PlayerState* self) {
     }
     func_8009D658(self);
     self->unk16C = ml_max_f(self->unk16C - time_getDelta(), 0.0f);
-    if (func_8008DF18(self) != 0)
+    if (player_shouldSlideTrot(self) != 0)
     {
         player_getFloorNormal(self, sp38);
         func_800F1EA4(sp38, &sp34);
@@ -947,7 +947,7 @@ void bsbtrot_entrypoint_25(PlayerState* self) {
     else {
         func_80800438_bsbtrot(self);
     }
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word) {
     case 0:
         if (func_8008DF8C(self, 0x8C) != 0) {
@@ -1015,7 +1015,7 @@ void bsbtrot_entrypoint_25(PlayerState* self) {
         if (bakey_pressed(self, BUTTON_A) != 0) {
             nextState = func_8080075C_bsbtrot(self, nextState);
         }
-        if (func_8008DF18(self) != 0) {
+        if (player_shouldSlideTrot(self) != 0) {
             nextState = 0x45;
         }
     }
@@ -1295,7 +1295,7 @@ void bsbtrot_entrypoint_46(PlayerState* self) {
     else {
         func_80800438_bsbtrot(self);
     }
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }

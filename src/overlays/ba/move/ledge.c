@@ -13,9 +13,9 @@ void bamoveledge_entrypoint_3(PlayerState *self) {
     f32 velocity[3];
     f32 position[3];
 
-    func_8009BC08(self, position);
-    func_8009BB24(self, velocity);
+    baphysics_get_target_coords(self, position);
+    baphysics_get_velocity_vec3f(self, velocity);
     ml_vec3f_apply_scale(velocity, time_getDelta());
     ml_vec3f_add(position, velocity);
-    func_8009B98C(self, position);
+    baphysics_set_target_coords(self, position);
 }

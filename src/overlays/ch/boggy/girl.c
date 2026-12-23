@@ -74,7 +74,7 @@ void func_8080000C_chboggygirl(Actor* arg0)
     BoggyGirlMem* mem;
 
     mem = actor_getAdditionalMem(arg0, 0);
-    if (!_chboggykids_entrypoint_0(arg0)) {
+    if (!_chboggykids_shouldAppear(arg0)) {
         actor_mark_delete(arg0);
         return;
     }

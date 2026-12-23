@@ -354,7 +354,7 @@ void func_80800314_chfantasyathlete(Actor *actor)
             break;
 
         case 22:
-            if (func_800F549C(character_getActiveIndex(), 3) > 0.0f) {
+            if (character_statetimer_get(character_getActiveIndex(), 3) > 0.0f) {
                 func_80802730_chfantasyathlete(actor, FLAG_448_DIALOG_CCL_MR_FIT_SPRINT_RACE_OFFER, 0x1F4, ASSET_1437_DIALOG_MR_FIT_SPRINT_RACE_OFFER, ASSET_1437_DIALOG_MR_FIT_SPRINT_RACE_OFFER, 1);
             } else {
                 func_80802730_chfantasyathlete(actor, FLAG_3DB_DIALOG_CCL_MR_FIT_SPRINT_RACE, 0x1F4, ASSET_13E8_DIALOG_MR_FIT_SPRINT_RACE_INTRO, ASSET_13E9_DIALOG_MR_FIT_SPRINT_RACE_REPEAT, 1);
@@ -1104,7 +1104,7 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
 
     if (!actor->unk64_19) {
         if (player_pos[1] < param_2[1] - 150.0f && !character_isStable(character_getActiveIndex())) {
-            func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+            character_statetimer_set(character_getActiveIndex(), 3, 0.0f);
             func_800FDC28(0);
             if (!actor->unk64_20) {
                 comusic_playTrack(0x17);
@@ -1122,7 +1122,7 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
 
     if (!actor->unk64_20) {
         if (player_pos[1] < param_2[1] - 150.0f && !character_isStable(character_getActiveIndex())) {
-            func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+            character_statetimer_set(character_getActiveIndex(), 3, 0.0f);
             func_800FDC28(0);
             comusic_playTrack(0x17);
             actor->unk64_19 = 1;
@@ -1137,7 +1137,7 @@ s32 func_8080298C_chfantasyathlete(Actor *actor, f32 *param_1, f32 *param_2, f32
     }
 
     if (actor->unk64_20 || actor->unk64_19) {
-        func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+        character_statetimer_set(character_getActiveIndex(), 3, 0.0f);
         FANTASYATHLETE_DATA(actor)->unkC *= 0.9f;
         if (!comusic_isTrackQueued(0x16) && !comusic_isTrackQueued(0x17)) {
             return 1;

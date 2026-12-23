@@ -623,7 +623,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
                 return;
             }
 
-            if (!func_80090248()) {
+            if (!activePlayer_isStable()) {
                 return;
             }
 
@@ -642,7 +642,7 @@ void func_8080092C_chnewmumbo(Actor *actor)
             return;
         }
         case 16:
-            actor->rotation[1] = ml_absNormalizeAngle_f(func_80090010());
+            actor->rotation[1] = ml_absNormalizeAngle_f(activePlayer_getYaw());
 
             actor->rotation[0] = func_8008FEF0();
 

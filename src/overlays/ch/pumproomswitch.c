@@ -4,17 +4,17 @@
 s32 func_8080016C_chpumproomswitch(Actor* arg0);
 
 void func_80800018_chpumproomswitch(Actor* arg0);
-s32 func_808000BC_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2);
+s32 chpumproomswitch_inside_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 void func_808001E4_chpumproomswitch(Actor* arg0);
 void func_80800194_chpumproomswitch(Actor* arg0);
-s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2);
+s32 chpumproomswitch_outside_eventHandler(Actor* arg0, s32 msg, s32 arg2);
 
 ActorData D_80800380_chpumproomswitch = {MARKER_343_SWITCH, PROP_34B_WW_PUMP_ROOM_SWITCH, ASSET_7B8_MODEL_BANJO_SWITCH, 1, D_8011A220, _chswitch_update, func_80105834, actor_draw,
     0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800018_chpumproomswitch,
-    actor_new, {{-32760, 11282}}, func_808000BC_chpumproomswitch, NULL};
+    actor_new, {{-32760, 11282}}, chpumproomswitch_inside_eventHandler, NULL};
 ActorData D_808003C8_chpumproomswitch = {MARKER_330_WW_CRAZY_CASTLE_PUMP_CONTROLLER, PROP_3D2_WW_CRAZY_CASTLE_PUMP_CONTROLLER, 0, 1, NULL, func_808001E4_chpumproomswitch, func_80105834, func_8010A730,
     0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800194_chpumproomswitch,
-    actor_new, {{-32768, 1538}}, func_808002A0_chpumproomswitch, NULL};
+    actor_new, {{-32768, 1538}}, chpumproomswitch_outside_eventHandler, NULL};
 s16 D_80800410_chpumproomswitch[10] = {518, 19, SFX_4B4_GENERATOR_RUNNING, 22, 12000, 1, 500, 3500, 0, 0};
 s16 D_80800424_chpumproomswitch[14] = {518, 19, SFX_4B4_GENERATOR_RUNNING, 22, 8000, 1, 800, 4500, 0, 0, 0, 0, 0, 0};
 
@@ -41,7 +41,7 @@ void func_80800018_chpumproomswitch(Actor* arg0)
     }
 }
 
-s32 func_808000BC_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
+s32 chpumproomswitch_inside_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_95_ACTOR_SPAWNED:
@@ -83,7 +83,7 @@ void func_808001E4_chpumproomswitch(Actor* arg0)
     }
 }
 
-s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
+s32 chpumproomswitch_outside_eventHandler(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case EVENT_0A_TRIGGER:

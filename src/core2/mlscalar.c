@@ -91,7 +91,7 @@ void func_800F0EF0(s32 arg0, f32* arg1)
 }
 
 // Returns the fraction of the period elapsed.
-f32 func_800F0F9C(f32 val1, f32 val2)
+f32 ml_quotient_fractional_f(f32 val1, f32 val2)
 {
     return ml_remainder_f(val1, val2) / val2;
 }

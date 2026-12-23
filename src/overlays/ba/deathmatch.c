@@ -38,7 +38,7 @@ s32 badeathmatch_entrypoint_0(PlayerState *player)
         type = func_80800028_badeathmatch(type);
     }
     player->deathmatch->unk20 = type;
-    comusic_playTrack(_gcegg_entrypoint_2(type));
+    comusic_playTrack(_egg_getSwapSound(type));
     return type;
 }
 

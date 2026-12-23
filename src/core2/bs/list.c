@@ -406,14 +406,14 @@ s32 bs_stateHasFlag(PlayerState* self, BanjoStateId state, s32 mask) {
     return (D_80117F30[state].flags & mask) ? TRUE : FALSE;
 }
 
-void (*func_8009CAAC(PlayerState* self, BanjoStateId state))(PlayerState*) {
+void (*bs_getStateEndFunc(PlayerState* self, BanjoStateId state))(PlayerState*) {
     if (D_80117F30[state].getHandler != NULL) {
         return D_80117F30[state].getHandler(0);
     }
     return NULL;
 }
 
-void (*func_8009CAF8(PlayerState* self, BanjoStateId state))(PlayerState*) {
+void (*bs_getStateInitFunc(PlayerState* self, BanjoStateId state))(PlayerState*) {
     if (D_80117F30[state].getHandler != NULL) {
         return D_80117F30[state].getHandler(1);
     }

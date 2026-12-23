@@ -588,7 +588,7 @@ void func_80801344_chevilspirit(Actor *actor)
 {
     func_8008FE94(5, EVILSPIRIT_DATA(actor)->unk0);
     EVILSPIRIT_DATA(actor)->unk0[1] += 100.0f;
-    actor->unk54 = func_80090010();
+    actor->unk54 = activePlayer_getYaw();
     func_808013DC_chevilspirit(actor);
 }
 
@@ -857,7 +857,7 @@ void func_80801E18_chevilspirit(Actor *actor)
     f32 blend;
 
     if (EVILSPIRIT_DATA(actor)->unkC) {
-        phase = func_800F0F9C(EVILSPIRIT_DATA(actor)->unk1C, 0.5f);
+        phase = ml_quotient_fractional_f(EVILSPIRIT_DATA(actor)->unk1C, 0.5f);
         blend = func_800F3780(phase, D_80802338_chevilspirit, 3);
         func_80103DFC(actor, pos);
         func_800F3214(color, D_80802320_chevilspirit, D_8080232C_chevilspirit, blend);

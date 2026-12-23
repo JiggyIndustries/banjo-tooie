@@ -3,9 +3,9 @@
 BanjoStateId bscrouch_entrypoint_4(PlayerState* self, BanjoStateId arg1);
 
 BsScript D_80800990_bscrouch[4] = {
-    _bscrouch_entrypoint_2,
-    _bscrouch_entrypoint_0,
-    _bscrouch_entrypoint_1,
+    _bscrouch_end,
+    _bscrouch_init,
+    _bscrouch_update,
     func_8009AB78
 };
 
@@ -34,7 +34,7 @@ void func_808000FC_bscrouch(PlayerState* self, AnimCtrl* arg1) {
     func_800A2CE8(self, 0.91f, 3);
 }
 
-void bscrouch_entrypoint_0(PlayerState* self) {
+void bscrouch_init(PlayerState* self) {
     AnimCtrl* sp3C;
     f32 sp30[3];
     f32 sp2C;
@@ -66,7 +66,7 @@ void bscrouch_entrypoint_0(PlayerState* self) {
     baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
     _batimer_set(self, 0, 0.7f);
     _batimer_set(self, 1, 0.2f);
-    func_8009BB24(self, sp30);
+    baphysics_get_velocity_vec3f(self, sp30);
     self->unk16C = sqrtf((sp30[0] * sp30[0] + (sp30[2] * sp30[2])));
     if (self->unk16C > 140.0f)
     {
@@ -79,7 +79,7 @@ void bscrouch_entrypoint_0(PlayerState* self) {
     self->unk15C.word = 0;
 }
 
-void bscrouch_entrypoint_1(PlayerState* self)
+void bscrouch_update(PlayerState* self)
 {
     BanjoStateId nextState;
     f32 temp_f0;
@@ -169,7 +169,7 @@ void bscrouch_entrypoint_1(PlayerState* self)
         }
         break;
     }
-    if (func_8008E148(self) != 0)
+    if (player_isSliding(self) != 0)
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -189,7 +189,7 @@ void bscrouch_entrypoint_1(PlayerState* self)
     bs_setState(self, nextState);
 }
 
-void bscrouch_entrypoint_2(PlayerState* self)
+void bscrouch_end(PlayerState* self)
 {
 }
 BsScript bscrouch_entrypoint_3(s32 arg0) {

@@ -16,13 +16,13 @@ typedef struct {
 
 void func_8080051C_chintrotext(Actor*, u32);
 
-void func_80800154_chintrotext(Actor* arg0);
+void chintrotext_update(Actor* arg0);
 void func_808003EC_chintrotext(Actor* arg0, GraphicsBuffers* arg1);
 void func_80800130_chintrotext(Actor *arg0);
 void func_8080000C_chintrotext(Actor* arg0);
 
 UNK_D_808007A0 D_808007A0_chintrotext[3] = {{{0.4f, 2.4f, 0.6f}, 0x19}, {{0.4f, 2.4f, 0.6f}, 0x19}, {{2.5f, 3.5f, 2.5f}, 0x14}};
-ActorData D_808007D0_chintrotext = {MARKER_315_INTRO_TEXT, PROP_3B0_INTRO_TEXT, 0xFFFF, 1, NULL, func_80800154_chintrotext, func_80105834, func_808003EC_chintrotext,
+ActorData D_808007D0_chintrotext = {MARKER_315_INTRO_TEXT, PROP_3B0_INTRO_TEXT, 0xFFFF, 1, NULL, chintrotext_update, func_80105834, func_808003EC_chintrotext,
     0, 0, 0.0f, 0, 0, {{2112, 1028}}, func_80800130_chintrotext, NULL, 0, 0x40, func_8080000C_chintrotext,
     actor_new, {{-32768, 2}}, NULL, NULL};
 
@@ -76,7 +76,7 @@ void func_80800130_chintrotext(Actor *arg0)
     flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTRO_TEXT);
 }
 
-void func_80800154_chintrotext(Actor* arg0)
+void chintrotext_update(Actor* arg0)
 {
     introTextMemory* sp3C;
     s32 sp38;
