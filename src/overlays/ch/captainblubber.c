@@ -35,13 +35,13 @@ ActorAnimation D_80801650_chcaptainblubber[14] = {
     {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
     {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
     {9.5f, ASSET_159_ANIM_CAPTAIN_BLUBBER_IDLE, 1},
-    {1.2f, ASSET_1C0_ANIM_CAPTAIN_BLUBBER_UNKNOWN, 0x42},
+    {1.2f, ASSET_1C0_ANIM_CAPTAIN_BLUBBER_JUMP, 0x42},
     {1.2f, ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED, 0x241},
     {0.7f, ASSET_1BF_ANIM_CAPTAIN_BLUBBER_WALK, 0x41},
     {1.2f, ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED, 0x42},
     {0.7f, ASSET_1BF_ANIM_CAPTAIN_BLUBBER_WALK, 0x41},
     {1.2f, ASSET_15A_ANIM_CAPTAIN_BLUBBER_UNKNOWN_SHARED, 0x41},
-    {3.5f, ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED, 0x142},
+    {3.5f, ASSET_17B_ANIM_UFO_ALIEN_1_HAPPY_SHARED, 0x142},
     {2.0f, ASSET_16D_ANIM_CHRIS_P_BACON_HIT_SHARED, 0x142},
 };
 f32 D_808016C0_chcaptainblubber[3] = {352.0f, 0.0f, -425.0f};
@@ -53,7 +53,7 @@ CaptainBlubberF32x3 D_80801704_chcaptainblubber = {{0.43f, 0.98f, -1.0f}};
 CaptainBlubberF32x3 D_80801710_chcaptainblubber = {{0.42f, 0.92f, -1.0f}};
 CaptainBlubberF32x7 D_8080171C_chcaptainblubber = {{0.06f, 0.15f, 0.24f, 0.33f, 0.42f, 0.51f, -1.0f}};
 CaptainBlubberF32x3 D_80801738_chcaptainblubber = {{0.66f, 0.77f, -1.0f}};
-s16 D_80801744_chcaptainblubber[20] = {29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, 25700, 20600, 0};
+s16 D_80801744_chcaptainblubber[20] = {29, ASSET_9C9_SPRITE_DUST, 43, 256, 384, 34, 128, 256, 512, 512, 21, 51, 51, 25, 0, 7, 32, 25700, 20600, 0};
 ActorData D_8080176C_chcaptainblubber = {MARKER_12C_CAPTAIN_BLUBBER, PROP_294_CAPTAIN_BLUBBER, ASSET_6DB_MODEL_BLUBBER, 1, D_80801650_chcaptainblubber, NULL, func_808001F0_chcaptainblubber,
     actor_draw, 0, 0, 0.0f, 0, 0, {{16, 288}}, func_808014C8_chcaptainblubber,
     NULL, 0, 0, func_808000CC_chcaptainblubber, actor_new, {{-32256, 1154}},
@@ -375,7 +375,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             }
             break;
 
-        case ASSET_1C0_ANIM_CAPTAIN_BLUBBER_UNKNOWN:
+        case ASSET_1C0_ANIM_CAPTAIN_BLUBBER_JUMP:
             if (func_80101E14(arg0, 0.14f)) {
                 sfx_playFadeShorthand(0x7FF19000 + SFX_612_UNKNOWN, arg0->position, 0x4B000FA);
             } else if (func_80101E14(arg0, 0.55f)) {
@@ -412,7 +412,7 @@ void func_80800A1C_chcaptainblubber(Actor* arg0)
             }
             break;
 
-        case ASSET_17B_ANIM_UFO_ALIEN_UNKNOWN_SHARED:
+        case ASSET_17B_ANIM_UFO_ALIEN_1_HAPPY_SHARED:
             frames5 = D_8080171C_chcaptainblubber;
             frames6 = D_80801738_chcaptainblubber;
             if (func_80101E4C(arg0, frames5.unk0)) {
@@ -442,7 +442,7 @@ void func_8080143C_chcaptainblubber(Actor* arg0)
 {
     f32 pos[3];
 
-    if (D_80801650_chcaptainblubber[arg0->unk70_10].anim_index == ASSET_1C0_ANIM_CAPTAIN_BLUBBER_UNKNOWN) {
+    if (D_80801650_chcaptainblubber[arg0->unk70_10].anim_index == ASSET_1C0_ANIM_CAPTAIN_BLUBBER_JUMP) {
         _subaddieskeleton_entrypoint_0(arg0, 3, pos);
         pos[1] = 0.0f;
     } else {

@@ -141,7 +141,7 @@ void func_80800344_chfantasylakebits(Actor* arg0, s32 state)
             arg0->unk58 = 0.0f;
             _subaddieDll_entrypoint_0(arg0);
             arg0->unk54 = 1.0f;
-            func_80103140(arg0, ASSET_8DE_MODEL_CCL_LAKE_DRAIN_UNKNOWN, arg0->unk0->unk16);
+            func_80103140(arg0, ASSET_8DE_MODEL_CCL_LAKE_DRAIN, arg0->unk0->unk16);
             break;
 
         case 3:

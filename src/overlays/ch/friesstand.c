@@ -63,7 +63,7 @@ s16 D_80801038_chfriesstand[6] = {19, SFX_502_BIG_AL_SERVE_3, 13, 294, 320, 0};
 s16 D_80801044_chfriesstand[6] = {19, SFX_503_BIG_AL_SERVE_4, 13, 294, 320, 0};
 s16 D_80801050_chfriesstand[6] = {19, SFX_501_BIG_AL_SERVE_2, 13, 294, 320, 0};
 f32 D_8080105C_chfriesstand[4] = {0.81f, 0.84f, 0.865f, -1.0f};
-s16 D_8080106C_chfriesstand[14] = {29, ASSET_95C_SPRITE_PARTICLE_UNKNOWN, 34, 2, 5, 7, 12, 21, 0, 153, 43, 128, 204, 0};
+s16 D_8080106C_chfriesstand[14] = {29, ASSET_95C_SPRITE_GREEN_BALL, 34, 2, 5, 7, 12, 21, 0, 153, 43, 128, 204, 0};
 subaddiedialog_UnkStruct2 D_80801088_chfriesstand = {FLAG_09E_DIALOG_WW_SALTY_JOE, 0, 300, ZOOMBOX_SPRITE_51_SALTY_JOE, 0, 6, 7, 50, 3};
 
 ActorData* chfriesstand_entrypoint_0(void)

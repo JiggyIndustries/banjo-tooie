@@ -21,7 +21,7 @@ void func_80800700_chtoxicroomprops(Actor* this);
 
 Vec3f D_808009A0_chtoxicroomprops = {{1.22e+03f, 4e+02f, 0.0f}};
 s16 D_808009AC_chtoxicroomprops[26] = {
-    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 24, 0, 12, 0, 43, 14, 10, 100, 31, 255, 1024, 6402, 34, 256, 307, 0, 0, 21, 76, 76,
+    29, ASSET_9C9_SPRITE_DUST, 24, 0, 12, 0, 43, 14, 10, 100, 31, 255, 1024, 6402, 34, 256, 307, 0, 0, 21, 76, 76,
     43, 128, 128, 0
 };
 s16 D_808009E0_chtoxicroomprops[4] = {19, SFX_4B4_GENERATOR_RUNNING, 0, 0};

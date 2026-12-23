@@ -141,10 +141,10 @@ s16 D_80802D8C_chinflatableboss[6] = {0x1, 0x1, 0x2, 0x2, 0x3, 0x3};
 f32 D_80802D98_chinflatableboss[6] = {3.0f, 2.8f, 2.6f, 2.4f, 2.2f, 2.0f};
 ActorAnimation D_80802DB0_chinflatableboss[20] = {
     {0.0f, 0, 0},
-    {9.0f, ASSET_204_ANIM_MR_PATCH_UNKNOWN, 68},
-    {9.0f, ASSET_204_ANIM_MR_PATCH_UNKNOWN, 2},
+    {9.0f, ASSET_204_ANIM_MR_PATCH_INFLATE, 68},
+    {9.0f, ASSET_204_ANIM_MR_PATCH_INFLATE, 2},
     {4.5f, ASSET_208_ANIM_MR_PATCH_TALK, 1},
-    {7.5f, ASSET_205_ANIM_MR_PATCH_UNKNOWN, 2},
+    {7.5f, ASSET_205_ANIM_MR_PATCH_INFLATE_2, 2},
     {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
     {5.0f, ASSET_203_ANIM_MR_PATCH_MOVE, 1},
     {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
@@ -158,7 +158,7 @@ ActorAnimation D_80802DB0_chinflatableboss[20] = {
     {6.4f, ASSET_20A_ANIM_MR_PATCH_DIE, 2},
     {0.0f, 0, 0},
     {0.0f, 0, 0},
-    {7.5f, ASSET_205_ANIM_MR_PATCH_UNKNOWN, 2},
+    {7.5f, ASSET_205_ANIM_MR_PATCH_INFLATE_2, 2},
     {4.5f, ASSET_202_ANIM_MR_PATCH_IDLE, 1},
 };
 ActorData D_80802E50_chinflatableboss = {MARKER_18E_MR_PATCH, PROP_13C_MR_PATCH, ASSET_794_MODEL_MR_PATCH, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,

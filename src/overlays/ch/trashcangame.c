@@ -720,7 +720,7 @@ ActorData D_808031FC_chtrashcangame = {MARKER_158_GENERIC, PROP_51C_TRASH_CAN_MP
     actor_new, {{-32768, 9730}}, func_808020D8_chtrashcangame, NULL};
 ActorAnimation D_80803244_chtrashcangame[5] = {{0.0f, 0, 0}, {0.5f, ASSET_361_ANIM_GERM_APPEAR, 74}, {1.0f, ASSET_361_ANIM_GERM_APPEAR, 9}, {3.0f, ASSET_362_ANIM_GERM_MOVE, 74}, {0.5f, ASSET_361_ANIM_GERM_APPEAR, 146}};
 s16 D_8080326C_chtrashcangame[42] = {
-    29, ASSET_9C8_SPRITE_PARTICLE_UNKNOWN, 25, 0, 3, 27, -400, -300, 45, 200, 400, 14, 0, 50, 22, 5120, 39, 0, 150, 0, 450, 35,
+    29, ASSET_9C8_SPRITE_TRASH, 25, 0, 3, 27, -400, -300, 45, 200, 400, 14, 0, 50, 22, 5120, 39, 0, 150, 0, 450, 35,
     38, 21, 12, 217, 43, 256, 512, 49, -10, 0, 47, 256, 256, 0, 51, 76, 0, 102, 0, 0
 };
 s16 D_808032C0_chtrashcangame[32] = {

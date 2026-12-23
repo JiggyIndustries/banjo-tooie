@@ -8,7 +8,7 @@ void func_8080012C_chmumboskullfakearchpanellava(Actor* arg0);
 
 s16 D_80800160_chmumboskullfakearchpanellava[54] = {
     1552, 29, ASSET_9DD_SPRITE_SMOKE_1, 43, 512, 768, 34, 384, 512, 1152, 1536, 21, 0, 38, 25, 0, 7, 45, 50, 100, 32,
-    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, ASSET_6A0_MODEL_UNKNOWN, 20, 45, 400, 600, 27,
+    -8537, 29120, 10, -100, 25, -100, 100, 75, 100, 1562, 6416, 29, ASSET_6A0_MODEL_BOULDER_PIECE, 20, 45, 400, 600, 27,
     -800, -600, 34, 179, 204, 179, 179, 30, 50, 50, 13, 75, 6426, 0, 0
 };
 s16 D_808001CC_chmumboskullfakearchpanellava[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 22, 28000, 1, 6500, 6500, 0};

@@ -20,7 +20,7 @@ ActorData D_808006A8_chtntdetonator = {MARKER_158_GENERIC, PROP_149_TNT_DETONATO
     NULL};
 s16 D_808006F0_chtntdetonator[10] = {19, SFX_413_EXPLOSION_1, 10, 230, 24, 1, 1250, 2500, 0, 0};
 s16 D_80800704_chtntdetonator[40] = {
-    29, ASSET_6A3_MODEL_UNKNOWN, 44, -1000, 400, -1000, 1000, 650, 1000, 10, -20, 0, -20, 20, 75, 20, 27, -800, -1000,
+    29, ASSET_6A3_MODEL_CRATE_PIECE, 44, -1000, 400, -1000, 1000, 650, 1000, 10, -20, 0, -20, 20, 75, 20, 27, -800, -1000,
     4, 153, 7, 2, 43, 384, 512, 21, 38, 204, 39, 200, 200, 400, 400, 34, 153, 179, 102, 128, 0
 };
 s16 D_80800754_chtntdetonator[30] = {
@@ -82,7 +82,7 @@ void func_80800148_chtntdetonator(Actor* this, GraphicsBuffers* gfx)
         func_800DBEFC(func_80104130(), 4, TNTDETONATOR_DATA(this)->unk0);
         if (this->unk70_10 == 2)
         {
-            image = asset_load(ASSET_9C6_SPRITE_GI_UNKNOWN);
+            image = asset_load(ASSET_9C6_SPRITE_FUSE_SPARK);
             ml_vec3f_assign_value(scale, 0.4f, 0.4f, 0.4f);
             func_800E2588(1);
             func_800E24D8(1);

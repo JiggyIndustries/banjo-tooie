@@ -619,7 +619,7 @@ f32 D_8080272C_chhumba[3] = {0.0f, 0.0f, 0.0f};
 ActorData D_80802738_chhumba = {MARKER_201_WUMBA, PROP_2A1_WUMBA, ASSET_675_MODEL_WUMBA, 1, D_808025A4_chhumba, func_808015DC_chhumba, func_80105834, actor_drawWithPreDrawEvent,
     0, 0, 0.0f, 0, 0, {{8, 1388}}, func_808021F4_chhumba, NULL, 0, 0, NULL, actor_new,
     {{-32768, 2}}, func_80800450_chhumba, NULL};
-ActorData D_80802780_chhumba = {MARKER_158_GENERIC, PROP_381_WUMBAS_WIGWAM_WALL_PANEL, ASSET_824_MODEL_WUMBAS_WIGWAM_UNKNOWN, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
+ActorData D_80802780_chhumba = {MARKER_158_GENERIC, PROP_381_WUMBAS_WIGWAM_WALL_PANEL, ASSET_824_MODEL_WUMBAS_WIGWAM_WALL_PANEL, 1, NULL, NULL, func_80105834, actor_draw, 0, 0, 0.0f, 0, 0,
     {{0, 7180}}, NULL, NULL, 0, 0, func_80802234_chhumba, actor_new, {{-32768,
     2050}}, NULL, NULL};
 

@@ -16,7 +16,7 @@ void func_80800070_chchompaslunch(Actor* arg0);
 void func_8080000C_chchompaslunch(Actor* arg0);
 s32 func_80800118_chchompaslunch(Actor* arg0, s32 msg, s32 arg2);
 
-ActorAnimation D_808003C0_chchompaslunch[4] = {{0.0f, 0, 0}, {4.0f, ASSET_2EE_ANIM_UNGA_BUNGA_UNKNOWN, 1}, {1.4f, ASSET_2EF_ANIM_UNGA_BUNGA_SCARED, 2}, {0.66f, ASSET_2F0_ANIM_UNGA_BUNGA_RUN, 1}};
+ActorAnimation D_808003C0_chchompaslunch[4] = {{0.0f, 0, 0}, {4.0f, ASSET_2EE_ANIM_UNGA_BUNGA_TAUNT, 1}, {1.4f, ASSET_2EF_ANIM_UNGA_BUNGA_SCARED, 2}, {0.66f, ASSET_2F0_ANIM_UNGA_BUNGA_RUN, 1}};
 ActorData D_808003E0_chchompaslunch = {MARKER_158_GENERIC, PROP_501_CHOMPAS_LUNCH, ASSET_7EE_MODEL_UNGA_BUNGA, 1, D_808003C0_chchompaslunch, func_80800070_chchompaslunch, func_80102EC0,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{0, 296}}, NULL, NULL, 0, 0, func_8080000C_chchompaslunch,
     actor_new, {{-32768, 1026}}, func_80800118_chchompaslunch, NULL};

@@ -87,7 +87,7 @@ void chpowerhut_entrypoint_2(Actor* arg0, GraphicsBuffers* gfx)
             modelRender_setAppendageVisibility(i + 1, (sel == i) ? TRUE : FALSE);
         }
         modelRender_setDepthMode(2);
-        func_800DE448(POWERHUT_DATA(arg0)->unk0, D_80800988_chpowerhut, 2.5f, NULL, asset_load(ASSET_742_MODEL_WW_POWER_HUT_UNKNOWN));
+        func_800DE448(POWERHUT_DATA(arg0)->unk0, D_80800988_chpowerhut, 2.5f, NULL, asset_load(ASSET_742_MODEL_WW_POWER_HUT_SPARK));
     }
 }
 

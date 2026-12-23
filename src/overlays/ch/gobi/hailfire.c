@@ -10,19 +10,19 @@ ActorAnimation D_80800730_chgobihailfire[9] = {
     {0.0f, 0, 0},
     {0.53f, ASSET_223_ANIM_GOBI_WALK, 1},
     {0.53f, ASSET_223_ANIM_GOBI_WALK, 1},
-    {4.5f, ASSET_222_ANIM_GOBI_UNKNOWN, 1},
-    {4.5f, ASSET_222_ANIM_GOBI_UNKNOWN, 1},
+    {4.5f, ASSET_222_ANIM_GOBI_CRY, 1},
+    {4.5f, ASSET_222_ANIM_GOBI_CRY, 1},
     {5.12f, ASSET_49A_ANIM_HFP_GOBI_IDLE, 1},
     {0.6f, ASSET_49C_ANIM_GOBI_STOOD_ON, 2},
     {3.37f, ASSET_49D_ANIM_GOBI_COOL_ENGINE, 2},
     {0.6f, ASSET_49C_ANIM_GOBI_STOOD_ON, 2},
 };
-ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, ASSET_4A0_ANIM_GOBI_UNKNOWN, 2}};
+ActorAnimation D_80800778_chgobihailfire[2] = {{0.0f, 0, 0}, {3.37f, ASSET_4A0_ANIM_GOBI_HFP_WATER_SPRAY, 2}};
 ActorData D_80800788_chgobihailfire = {MARKER_188_GOBI, PROP_3E3_HFP_GOBI, ASSET_788_MODEL_GOBI, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
     actor_draw, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
     func_80800018_chgobihailfire, actor_new, {{-32768, 1040}}, func_8080032C_chgobihailfire,
     NULL};
-ActorData D_808007D0_chgobihailfire = {MARKER_158_GENERIC, PROP_500_GOBI_HFP_WATER_SPRAY, ASSET_912_MODEL_GOBI_HFP_UNKNOWN, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
+ActorData D_808007D0_chgobihailfire = {MARKER_158_GENERIC, PROP_500_GOBI_HFP_WATER_SPRAY, ASSET_912_MODEL_GOBI_HFP_WATER_SPRAY, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, actor_draw,
     0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, actor_new,
     {{-32768, 2050}}, NULL, NULL};
 s16 D_80800818_chgobihailfire[12] = {19, SFX_4CA_GOBI_CRYING, 13, 217, 243, 0, 0, 0, 0, 0, 0, 0};

@@ -31,12 +31,12 @@ TransitionInfo D_80800CB0_gctransitionDll[25] = {
     {0x02, 4, 2, 0, 0.7f, 0, 0, 0.0f},
     {0x03, 5, 1, 0, 0.5f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
     {0x04, 6, 2, 0, 0.5f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
-    {0x05, 5, 1, 0, 2.0f, ASSET_B43_MODEL_TRANSITION_UNKNOWN_2, 0, 3.5f},
-    {0x06, 6, 2, 0, 0.9f, ASSET_B43_MODEL_TRANSITION_UNKNOWN_2, 0, 3.5f},
+    {0x05, 5, 1, 0, 2.0f, ASSET_B43_MODEL_TRANSITION_JIGGY, 0, 3.5f},
+    {0x06, 6, 2, 0, 0.9f, ASSET_B43_MODEL_TRANSITION_JIGGY, 0, 3.5f},
     {0x07, 1, 1, 0, 0.0f, 0, 0, 0.0f},
     {0x08, 8, 1, 0, 1.1f, 0, 0, 0.0f},
     {0x09, 9, 7, 0, 0.7f, 0, 0, 0.0f},
-    {0x0A, 6, 2, 0, 3.5f, ASSET_B47_MODEL_TRANSITION_UNKNOWN_5, 0, 3.7f},
+    {0x0A, 6, 2, 0, 3.5f, ASSET_B47_MODEL_TRANSITION_WITCH, 0, 3.7f},
     {0x0B, 5, 1, 0, 0.3f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
     {0x0C, 6, 2, 0, 0.3f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
     {0x0D, 3, 1, 0, 0.6f, 0, 0, 0.0f},
@@ -52,11 +52,11 @@ TransitionInfo D_80800CB0_gctransitionDll[25] = {
 };
 // Descriptors used by gctransitionDll_entrypoint_7.
 TransitionInfo D_80800EA4_gctransitionDll[22] = {
-    {0x0A, 6, 2, 0, 3.5f, ASSET_B47_MODEL_TRANSITION_UNKNOWN_5, 0, 3.7f},
+    {0x0A, 6, 2, 0, 3.5f, ASSET_B47_MODEL_TRANSITION_WITCH, 0, 3.7f},
     {0x10, 5, 1, 0, 2.5f, ASSET_6F9_MODEL_TRANSITION_WARP_SILO, ASSET_1F5_ANIM_TRANSITION_WARP_SILO, 0.269646f},
     {0x11, 6, 2, 0, 2.0f, ASSET_6F9_MODEL_TRANSITION_WARP_SILO, ASSET_1F5_ANIM_TRANSITION_WARP_SILO, 0.269646f},
-    {0x06, 6, 2, 0, 0.9f, ASSET_B43_MODEL_TRANSITION_UNKNOWN_2, 0, 3.5f},
-    {0x05, 5, 1, 0, 2.5f, ASSET_B43_MODEL_TRANSITION_UNKNOWN_2, 0, 3.5f},
+    {0x06, 6, 2, 0, 0.9f, ASSET_B43_MODEL_TRANSITION_JIGGY, 0, 3.5f},
+    {0x05, 5, 1, 0, 2.5f, ASSET_B43_MODEL_TRANSITION_JIGGY, 0, 3.5f},
     {0x09, 9, 7, 0, 0.7f, 0, 0, 0.0f},
     {0x08, 8, 1, 0, 0.7f, 0, 0, 0.0f},
     {0x0E, 5, 1, 0, 1.0f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
@@ -70,8 +70,8 @@ TransitionInfo D_80800EA4_gctransitionDll[22] = {
     {0x19, 6, 2, 0, 0.6f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
     {0x1A, 5, 1, 0, 0.5f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
     {0x1B, 6, 2, 0, 0.5f, ASSET_B42_MODEL_TRANSITION_UNKNOWN_1, 0, 25.0f},
-    {0x1C, 5, 1, 0, 1.0f, ASSET_B43_MODEL_TRANSITION_UNKNOWN_2, 0, 3.7f},
-    {0x1D, 6, 2, 0, 1.0f, ASSET_B43_MODEL_TRANSITION_UNKNOWN_2, 0, 3.7f},
+    {0x1C, 5, 1, 0, 1.0f, ASSET_B43_MODEL_TRANSITION_JIGGY, 0, 3.7f},
+    {0x1D, 6, 2, 0, 1.0f, ASSET_B43_MODEL_TRANSITION_JIGGY, 0, 3.7f},
     {0x01, 3, 1, 0, 0.7f, 0, 0, 0.0f},
     {0x02, 4, 2, 0, 0.7f, 0, 0, 0.0f},
 };
@@ -147,9 +147,9 @@ void func_808000D8_gctransitionDll(Transition *self, s32 kind, TransitionInfo *e
         self->info.id = 0U;
     }
     if (kind == 2) {
-        self->asset_id = ASSET_B45_MODEL_TRANSITION_UNKNOWN_3;
+        self->asset_id = ASSET_B45_MODEL_TRANSITION_BLACK;
     } else if (kind == 7) {
-        self->asset_id = ASSET_B46_MODEL_TRANSITION_UNKNOWN_4;
+        self->asset_id = ASSET_B46_MODEL_TRANSITION_WHITE;
     } else if (entry != NULL) {
         asset_id = entry->asset_id;
         if (asset_id != 0) {

@@ -483,7 +483,7 @@ f32 D_8080221C_chfactoryempspell[3] = {0.0f, 0.0f, 0.0f};
 f32 D_80802228_chfactoryempspell[3] = {90.0f, 0.0f, 0.0f};
 f32 D_80802234_chfactoryempspell[3] = {270.0f, 0.0f, 0.0f};
 s16 D_80802240_chfactoryempspell[30] = {
-    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 512, 768, 34, 512, 640, 1536, 2048, 22, 4096, 21, 0, 51, 25, 0, 7, 44, -20, 20,
+    29, ASSET_9C9_SPRITE_DUST, 43, 512, 768, 34, 512, 640, 1536, 2048, 22, 4096, 21, 0, 51, 25, 0, 7, 44, -20, 20,
     20, 20, 40, 20, 32, 24672, 24704, 0, 0
 };
 s16 D_8080227C_chfactoryempspell[38] = {

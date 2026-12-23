@@ -47,7 +47,7 @@ s16 D_80800E80_chstonedartgunhead[6] = {19, SFX_4BA_UNKNOWN, 13, 179, 180, 0};
 s16 D_80800E8C_chstonedartgunhead[8] = {19, SFX_4BA_UNKNOWN, 22, 20000, 13, 153, 154, 0};
 s16 D_80800E9C_chstonedartgunhead[8] = {19, SFX_4BA_UNKNOWN, 22, 15000, 13, 128, 129, 0};
 s16 D_80800EAC_chstonedartgunhead[8] = {19, SFX_4AD_MOVE_LOOP, 22, 25000, 1, 250, 2700, 0};
-s16 D_80800EBC_chstonedartgunhead[18] = {2064, 29, ASSET_668_MODEL_UNKNOWN, 20, 45, 800, 1000, 27, -1000, -800, 34, 179, 204, 179, 179, 12, 100, 0};
+s16 D_80800EBC_chstonedartgunhead[18] = {2064, 29, ASSET_668_MODEL_SPUT_SPUT_PIECE, 20, 45, 800, 1000, 27, -1000, -800, 34, 179, 204, 179, 179, 12, 100, 0};
 s16 D_80800EE0_chstonedartgunhead[24] = {
     29, ASSET_9DD_SPRITE_SMOKE_1, 43, 1536, 2048, 34, 768, 768, 1664, 2048, 21, 0, 38, 25, 0, 7, 45, 350, 450, 32,
     -21846, -21761, 0, 0
@@ -57,7 +57,7 @@ ActorData D_80800F10_chstonedartgunhead = {MARKER_15B_SPUT_SPUT, PROP_113_SPUT_S
     2210}}, NULL, func_80108ED0, 0, 0, func_80800000_chstonedartgunhead, actor_new,
     {{-32768, 8209}}, func_80800AA4_chstonedartgunhead, NULL};
 s16 D_80800F58_chstonedartgunhead[36] = {
-    22, 4, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
+    22, 4, 29, ASSET_9C9_SPRITE_DUST, 32, -8996, -9056, 34, 51, 102, 153, 204, 43, 76, 128, 21, 25, 76, 44, -50, 60,
     -50, 50, 100, 50, 10, -10, 0, -10, 10, 0, 10, 27, -20, 30, 0
 };
 s16 D_80800FA0_chstonedartgunhead[8] = {19, SFX_407_EGGSHELL_BREAKING, 22, 13000, 13, 435, 460, 0};

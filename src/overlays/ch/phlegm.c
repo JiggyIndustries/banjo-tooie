@@ -82,7 +82,7 @@ void func_808000C4_chphlegm(Actor* arg0)
         case 1:
             flags = func_8010B990(arg0, 0x404007);
             dt = time_getDelta();
-            asset = arg0->unk64_20 ? ASSET_95C_SPRITE_PARTICLE_UNKNOWN : ASSET_95D_SPRITE_PARTICLE_UNKNOWN;
+            asset = arg0->unk64_20 ? ASSET_95C_SPRITE_GREEN_BALL : ASSET_95D_SPRITE_PURPLE_BALL;
             func_808007EC_chphlegm(arg0, asset);
             arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] + dt * arg0->unk50);
             arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + dt * arg0->unk54);
@@ -119,7 +119,7 @@ s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
         case EVENT_40_ACTOR_KILLED:
             other = *(Unk80132ED0**)&arg2;
             actor_disableCollision(arg0);
-            func_80800748_chphlegm(arg0, 0.0f, ASSET_95D_SPRITE_PARTICLE_UNKNOWN);
+            func_80800748_chphlegm(arg0, 0.0f, ASSET_95D_SPRITE_PURPLE_BALL);
             if (other->unk24_22) {
                 actor_mark_delete(arg0);
             }
@@ -207,7 +207,7 @@ s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
                 func_80103DFC(arg0, (f32*)pos);
                 _chbaddiesetup_entrypoint_5((void (*)()) _chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
             }
-            func_80800748_chphlegm(arg0, -10.0f, ASSET_95C_SPRITE_PARTICLE_UNKNOWN);
+            func_80800748_chphlegm(arg0, -10.0f, ASSET_95C_SPRITE_GREEN_BALL);
             _chexploder_entrypoint_4(arg0, &((Unk80132ED0 *) arg2)->unk0->unk4, 0x1C);
             break;
 

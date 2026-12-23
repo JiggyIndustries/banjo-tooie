@@ -46,7 +46,7 @@ ActorData D_808009D0_chfactorytoxicpools = {MARKER_034_GI_TOXIC_POOL_CONTROLLER,
     actor_new, {{-32768, 9730}}, NULL, NULL};
 s16 D_80800A18_chfactorytoxicpools[16] = {19, SFX_56A_DRAIN_LOOP, 24, 10, 192, 12, 0, 1843, 192, 268, 21, 51, 1868, 128, 20, 0};
 s16 D_80800A38_chfactorytoxicpools[30] = {
-    29, ASSET_95C_SPRITE_PARTICLE_UNKNOWN, 44, 0, 30, 0, 0, 60, 0, 27, 10, 20, 34, 25, 51, 12, 25, 21, 51, 204, 11, 20, 120, 20,
+    29, ASSET_95C_SPRITE_GREEN_BALL, 44, 0, 30, 0, 0, 60, 0, 27, 10, 20, 34, 25, 51, 12, 25, 21, 51, 204, 11, 20, 120, 20,
     -5, 43, 460, 563, 0, 0
 };
 s16 D_80800A74_chfactorytoxicpools[30] = {

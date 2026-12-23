@@ -55,7 +55,7 @@ s16 D_80800A98_chfantasysafe[4] = {19, SFX_507_UNKNOWN, 0, 0};
 ActorData D_80800AA0_chfantasysafe = {MARKER_0AC_DOOR, PROP_417_SUPERSTASH, ASSET_8DA_MODEL_SUPERSTASH, 1, D_80800960_chfantasysafe, chfantasysafe_update, func_80105834,
     actor_drawWithPreDrawEvent, 0, 0, 0.0f, 0, 0, {{128, 3104}}, NULL, func_80108ED0, 0, 0, func_80800000_chfantasysafe,
     actor_new, {{-32768, 9218}}, chfantasysafe_eventHandler, NULL};
-ActorData D_80800AE8_chfantasysafe = {MARKER_158_GENERIC, PROP_50D_SUPERSTASH_EYES, ASSET_930_MODEL_SUPERSTASH_UNKNOWN, 1, NULL, func_8010C964, func_80105834, actor_draw, 0x12C, 0,
+ActorData D_80800AE8_chfantasysafe = {MARKER_158_GENERIC, PROP_50D_SUPERSTASH_EYES, ASSET_930_MODEL_SUPERSTASH_EYES, 1, NULL, func_8010C964, func_80105834, actor_draw, 0x12C, 0,
     0.0f, 0, 0, {{0, 256}}, NULL, func_80108ED0, 0, 0, NULL, actor_new, {{-32768,
     9218}}, NULL, NULL};
 

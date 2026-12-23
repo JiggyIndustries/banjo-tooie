@@ -160,7 +160,7 @@ ActorData D_80801AEC_chnicecavemen = {MARKER_30F_OOGLE_BOOGLE, PROP_42C_OOGLE_BO
     NULL, 0x828, 0, func_80800030_chnicecavemen, actor_new, {{-32768, 29714}},
     func_808003D8_chnicecavemen, NULL};
 ActorData D_80801B34_chnicecavemen = {
-    MARKER_310_OOGLE_BOOGLE_FIRE_PIT, PROP_3A8_OOGLE_BOOGLE_FIRE_PIT, ASSET_6FB_MODEL_UNKNOWN, 1, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xFA0,
+    MARKER_310_OOGLE_BOOGLE_FIRE_PIT, PROP_3A8_OOGLE_BOOGLE_FIRE_PIT, ASSET_6FB_MODEL_DUMMY, 1, NULL, _chfirefx_entrypoint_3, func_80105834, _chfirefx_entrypoint_4, 0xFA0,
     0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0, 0, func_80801604_chnicecavemen, actor_new,
     {{-0x8000, 25600}}, (s32 (*)(Actor *, s32, s32)) func_808016E8_chnicecavemen, NULL
 };
@@ -173,7 +173,7 @@ s16 D_80801BEC_chnicecavemen[24] = {
     10, 0, 0
 };
 s16 D_80801C1C_chnicecavemen[34] = {
-    29, ASSET_6A4_MODEL_UNKNOWN, 22, 4482, 27, -200, -300, 39, -600, -600, 600, 600, 45, 120, 140, 34, 7, 10, 3, 5, 43,
+    29, ASSET_6A4_MODEL_DIRT_PIECE, 22, 4482, 27, -200, -300, 39, -600, -600, 600, 600, 45, 120, 140, 34, 7, 10, 3, 5, 43,
     358, 460, 21, 0, 179, 4, 102, 7, 2, 14, 5, 10, 0
 };
 s16 D_80801C60_chnicecavemen[12] = {19, SFX_402_BANJO_LANDING_02, 22, 24000, 13, 243, 268, 1, 300, 1800, 0, 0};

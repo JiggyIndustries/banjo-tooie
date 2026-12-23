@@ -80,7 +80,7 @@ void func_808001B4_chweldarbossfireball(Actor* arg0, GraphicsBuffers* arg1)
 {
     func_80101970(arg0);
     modelRender_setDepthMode(2);
-    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_89D_MODEL_WELDAR_FIREBALL_UNKNOWN));
+    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(ASSET_89D_MODEL_WELDAR_FIREBALL_GLOW));
     actor_drawWithPreDrawEvent(arg0, arg1);
 }
 

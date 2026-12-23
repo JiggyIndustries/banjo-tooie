@@ -54,7 +54,7 @@ s32 func_808011A8_chclinker(Actor* arg0, s32 msg, s32 arg2);
 ActorAnimation D_808013F0_chclinker[3] = {{0.0f, 0, 0}, {1.3f, ASSET_31B_ANIM_CLINKER_IDLE, 0}, {1.3f, ASSET_31B_ANIM_CLINKER_IDLE, 0}};
 s16 D_80801408_chclinker[8] = {19, SFX_63D_UNKNOWN, 1, 300, 2000, 22, 28000, 0};
 s16 D_80801418_chclinker[22] = {
-    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 31, -32704, 0, 24, 0, 0, 3840, 3840, 22, 16, 37, 448, 448, 43, 307, 309, 21, 0, 102, 0
+    29, ASSET_9C9_SPRITE_DUST, 31, -32704, 0, 24, 0, 0, 3840, 3840, 22, 16, 37, 448, 448, 43, 307, 309, 21, 0, 102, 0
 };
 s16 D_80801444_chclinker[36] = {
     2064, 29, ASSET_84E_MODEL_CLINKER_PART, 1, 0, -150, 0, 0, -300, 0, 11, 1, 1, 30, -30, 22, 1024, 39, -500, -500, 500,

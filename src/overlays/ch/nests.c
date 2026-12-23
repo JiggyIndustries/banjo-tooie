@@ -24,7 +24,7 @@ typedef struct {
 ActorAnimation D_808010F0_chnests[] = {
     {0.0f, 0, 0},
     {2.0f, ASSET_114_ANIM_NEST_EGGS_IDLE, 0x401},
-    {0.61f, ASSET_1CB_ANIM_NEST_UNKNOWN, 0xD01},
+    {0.61f, ASSET_1CB_ANIM_NEST_NOTE_IDLE, 0xD01},
     {1.0f, ASSET_1CC_ANIM_NEST_FEATHERS_IDLE, 0xC01},
     {0.0f, 0, 0},
 };

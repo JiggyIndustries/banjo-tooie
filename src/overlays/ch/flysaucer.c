@@ -1678,9 +1678,9 @@ void func_8080329C_chflysaucer(Actor *actor, f32 *pos, f32 *rot, GraphicsBuffers
         AnimCtrl *anim_c;
 
         data = actor_getAdditionalMem(actor, 0);
-        shadow_a = asset_load(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN);
+        shadow_a = asset_load(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_RIDER);
         shadow_b = asset_load(ASSET_82A_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN);
-        func_800D70F8(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 1);
+        func_800D70F8(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_RIDER, 1);
         func_800D70F8(ASSET_82A_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 1);
         height = func_80803224_chflysaucer(actor);
         data->unk1C = height;
@@ -1725,7 +1725,7 @@ void func_8080329C_chflysaucer(Actor *actor, f32 *pos, f32 *rot, GraphicsBuffers
             modelRender_setDepthMode(actor->unk7A_14);
             func_800DE448(pos_c, offset.f, actor->scale * 0.95f, NULL, shadow_a);
         }
-        func_800D70F8(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 0);
+        func_800D70F8(ASSET_829_MODEL_WW_SAUCER_OF_PERIL_RIDER, 0);
         func_800D70F8(ASSET_82A_MODEL_WW_SAUCER_OF_PERIL_UNKNOWN, 0);
     }
 

@@ -244,7 +244,7 @@ void func_80800798_chworlddoors(Actor* arg0, GraphicsBuffers* arg1)
             scale = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0001f, 20.0f);
             alpha = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0f, 255.0f);
             modelRender_setDepthMode(0);
-            modelRender_draw(arg1, DOOR_DATA(arg0)->unk10, arg0->rotation, scale, NULL, asset_load(ASSET_8CB_MODEL_WORLD_DOOR_UNKNOWN));
+            modelRender_draw(arg1, DOOR_DATA(arg0)->unk10, arg0->rotation, scale, NULL, asset_load(ASSET_8CB_MODEL_WORLD_DOOR_SWIRL));
             actor_draw(arg0, arg1);
             func_800B99CC(arg1, alpha, D_808009F8_chworlddoors);
             break;

@@ -30,7 +30,7 @@ PowerHutConfig D_80800918_chstarspinnerctrl = {FLAG_0EA_MUMBO_MAGIC_POWER_STAR_S
 ActorData D_8080092C_chstarspinnerctrl = {MARKER_1C0_WW_STAR_SPINNER_POWER_CONTROLLER, PROP_337_WW_STAR_SPINNER_POWER_CONTROLLER, 0xFFFF, 1, NULL, func_8080003C_chstarspinnerctrl, func_80105834, _chpowerhut_entrypoint_2,
     0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x1C, 0, func_80800018_chstarspinnerctrl,
     actor_new, {{-32768, 1026}}, func_80800184_chstarspinnerctrl, NULL};
-ActorData D_80800974_chstarspinnerctrl = {MARKER_29F_WW_STAR_SPINNER_CONTROL_BOX, PROP_338_WW_STAR_SPINNER_CONTROL_BOX, ASSET_77A_MODEL_WW_STAR_SPINNER_UNKNOWN, 1, NULL, func_808003B8_chstarspinnerctrl, func_80105834, func_8080044C_chstarspinnerctrl,
+ActorData D_80800974_chstarspinnerctrl = {MARKER_29F_WW_STAR_SPINNER_CONTROL_BOX, PROP_338_WW_STAR_SPINNER_CONTROL_BOX, ASSET_77A_MODEL_WW_STAR_SPINNER_CONTROL_BOX, 1, NULL, func_808003B8_chstarspinnerctrl, func_80105834, func_8080044C_chstarspinnerctrl,
     0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800374_chstarspinnerctrl,
     actor_new, {{-32768, 17408}}, func_808004CC_chstarspinnerctrl, NULL};
 s16 D_808009BC_chstarspinnerctrl[34] = {

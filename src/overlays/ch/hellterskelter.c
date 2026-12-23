@@ -40,7 +40,7 @@ s16 D_808008C0_chhellterskelter[26] = {
     10, 43, 192, 307, 0, 0
 };
 s16 D_808008F4_chhellterskelter[24] = {
-    29, ASSET_9D3_SPRITE_PARTICLE_UNKNOWN, 20, 22, 0, 7, 1, 22, 4096, 45, 400, 600, 34, 25, 51, 12, 25, 11, 10, 40, 10, -10, 0, 0
+    29, ASSET_9D3_SPRITE_RED_BALL, 20, 22, 0, 7, 1, 22, 4096, 45, 400, 600, 34, 25, 51, 12, 25, 11, 10, 40, 10, -10, 0, 0
 };
 s16 D_80800924_chhellterskelter[10] = {19, SFX_60F_BANJO_LANDING_05, 13, 243, 268, 1, 500, 2000, 0, 0};
 s16 D_80800938_chhellterskelter[30] = {

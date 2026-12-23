@@ -129,7 +129,7 @@ s16 D_80802934_chfactorymagnet[6] = {19, SFX_4A0_METAL_BREAK, 10, 153, 0, 0};
 s16 D_80802940_chfactorymagnet[6] = {19, SFX_4BF_COGS_ROTATING, 10, 307, 0, 0};
 s16 D_8080294C_chfactorymagnet[4] = {19, SFX_4C7_HEAVYDOOR_SLAM, 0, 0};
 s16 D_80802954_chfactorymagnet[28] = {
-    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 43, 512, 768, 34, 512, 640, 1536, 2048, 21, 0, 51, 25, 0, 7, 44, -20, 20, 20, 20, 40,
+    29, ASSET_9C9_SPRITE_DUST, 43, 512, 768, 34, 512, 640, 1536, 2048, 21, 0, 51, 25, 0, 7, 44, -20, 20, 20, 20, 40,
     20, 32, 24672, 24704, 0, 0
 };
 f32 D_8080298C_chfactorymagnet[3] = {-250.0f, 150.0f, -1700.0f};

@@ -371,7 +371,7 @@ void func_808006D0_chtntmineshoot(Actor *actor, GraphicsBuffers *param_1)
             if (actor->unk50 >= 16.0f)
                 actor->unk50 = 0.0f;
             func_800DBEFC(func_80104130(), 4, TNTMINESHOOT_DATA(actor)->unk0);
-            unk_0 = asset_load(ASSET_9C6_SPRITE_GI_UNKNOWN);
+            unk_0 = asset_load(ASSET_9C6_SPRITE_FUSE_SPARK);
             ml_vec3f_assign_value(color, 0.5f, 0.5f, 0.5f);
             func_800E2588(1);
             func_800E24D8(1);
@@ -958,7 +958,7 @@ s16 D_8080287C_chtntmineshoot[36] = {
     272, 21, 0, 51, 44, -30, 60, -30, 30, 100, 30, 27, -20, 30, 10, -10, 0, -10, 10, 0, 10, 34, 15,
     25, 35, 46, 43, 76, 128, 21, 102, 179, 22, 4, 0, 0
 };
-s16 D_808028C4_chtntmineshoot[16] = {272, 29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
+s16 D_808028C4_chtntmineshoot[16] = {272, 29, ASSET_9C9_SPRITE_DUST, 34, 51, 128, 25, 38, 21, 0, 51, 43, 66, 128, 0, 0};
 ActorData D_808028E4_chtntmineshoot = {MARKER_158_GENERIC, PROP_2C3_GGM_TNT_DEBRIS, ASSET_84C_MODEL_GGM_TNT_PART_2, 1, NULL, func_80802198_chtntmineshoot, func_80105834, func_80802148_chtntmineshoot,
     0, 0, 0.0f, 0, 0, {{0, 64}}, NULL, NULL, 0, 0, func_80802140_chtntmineshoot,
     actor_new, {{-32768, 1026}}, NULL, NULL};

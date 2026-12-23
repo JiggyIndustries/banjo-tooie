@@ -278,7 +278,7 @@ void func_80800724_chlakemonster(Actor *actor)
     state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 2:
-            text_id = ASSET_1F2_ANIM_CHOMPASAURUS_UNKNOWN_MORPH;
+            text_id = ASSET_1F2_ANIM_CHOMPASAURUS_IDLE_MORPH;
             break;
         case 3:
             text_id = ASSET_1F3_ANIM_CHOMPASAURUS_SPIT_OUT_MORPH;

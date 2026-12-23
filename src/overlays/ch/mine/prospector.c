@@ -99,12 +99,12 @@ ActorAnimation D_80800FCC_chmineprospector[9] = {
     {2.8f, ASSET_2A4_ANIM_BULLION_BILL_IDLE_2, 9},
     {2.8f, ASSET_2A4_ANIM_BULLION_BILL_IDLE_2, 9},
 };
-ActorAnimation D_80801014_chmineprospector[3] = {{0.0f, 0, 0}, {0.3f, ASSET_1DA_ANIM_DILBERTA_WALK, 1}, {2.1f, ASSET_1DB_ANIM_DILBERTA_UNKNOWN, 1}};
+ActorAnimation D_80801014_chmineprospector[3] = {{0.0f, 0, 0}, {0.3f, ASSET_1DA_ANIM_DILBERTA_WALK, 1}, {2.1f, ASSET_1DB_ANIM_DILBERTA_HAPPY, 1}};
 ActorData D_8080102C_chmineprospector = {MARKER_195_BULLION_BILL, PROP_143_BULLION_BILL, ASSET_790_MODEL_BULLION_BILL, 1, D_80800FCC_chmineprospector, func_80800024_chmineprospector,
     func_80105834, func_80800340_chmineprospector, 0, 0, 0.0f, 0, 0, {{16384, 290}},
     func_80800E00_chmineprospector, NULL, 0x14, 0, func_8080029C_chmineprospector,
     actor_new, {{-32256, 1426}}, func_80800398_chmineprospector, NULL};
-ActorData D_80801074_chmineprospector = {MARKER_1A6_BULLION_BILL_CRATE, PROP_151_BULLION_BILL_CRATE, ASSET_791_MODEL_GGM_UNKNOWN, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
+ActorData D_80801074_chmineprospector = {MARKER_1A6_BULLION_BILL_CRATE, PROP_151_BULLION_BILL_CRATE, ASSET_791_MODEL_GGM_BULLION_BILL_CRATE, 1, NULL, func_80102EC0, func_80105834, actor_draw, 0, 0, 0.0f,
     0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800DF8_chmineprospector, actor_new,
     {{-32760, 3090}}, NULL, NULL};
 ActorData D_808010BC_chmineprospector = {MARKER_1A7_GGM_DILBERTA, PROP_152_GGM_DILBERTA, ASSET_66D_MODEL_DILBERTA, 1, D_80801014_chmineprospector, func_80102EC0, func_80800AF0_chmineprospector,

@@ -61,7 +61,7 @@ ActorAnimation D_80801154_chboggyfatboy[17] = {
     {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
     {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
     {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
-    {5.0f, ASSET_248_ANIM_GROGGY_UNKNOWN, 2},
+    {5.0f, ASSET_248_ANIM_GROGGY_PUNISHED, 2},
     {4.9f, ASSET_246_ANIM_GROGGY_IDLE, 1},
     {0.0f, 0, 0},
 };

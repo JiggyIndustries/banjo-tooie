@@ -294,7 +294,7 @@ void func_808008E4_chdinofamilymother(Actor* arg0)
 }
 
 s16 D_80801404_chdinofamilymother[30] = {
-    29, ASSET_9C9_SPRITE_PARTICLE_UNKNOWN, 22, 4100, 43, 256, 384, 34, 128, 256, 512, 1024, 21, 51, 51, 25, 0, 7, 44, -40, 40,
+    29, ASSET_9C9_SPRITE_DUST, 22, 4100, 43, 256, 384, 34, 128, 256, 512, 1024, 21, 51, 51, 25, 0, 7, 44, -40, 40,
     -40, 40, 80, 40, 32, -29576, 10400, 0, 0
 };
 s16 D_80801440_chdinofamilymother[26] = {

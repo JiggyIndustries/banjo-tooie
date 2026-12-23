@@ -1143,7 +1143,7 @@ void func_808024F0_chjiggygamenew(Actor *board, GraphicsBuffers *gfx)
         modelRender_setDepthMode(1);
         model = asset_load(ASSET_866_MODEL_JIGGYWIGGY_TEMPLE_PUZZLE_WALL);
         modelRender_draw(gfx, pos, 0, 1.0f, rot, model);
-        model = asset_load(ASSET_865_MODEL_JIGGYWIGGY_CHALLENGE_UNKNOWN);
+        model = asset_load(ASSET_865_MODEL_JIGGYWIGGY_CHALLENGE_FRAME);
         modelRender_draw(gfx, pos, 0, 1.0f, rot, model);
         {
             Gfx *_g = gfx->gfx++;
