@@ -296,11 +296,11 @@ void func_800A3644(PlayerState* self)
         {
             if (sp30 & 0x10)
             {
-                bastatetimer_set(self, BA_STATE_TIMER_ID_5_UNKNOWN, 0.18f);
+                bastatetimer_set(self, BA_STATE_TIMER_ID_5_SLIDE_TIMER, 0.18f);
             }
             else if (sp30 & 0x40)
             {
-                bastatetimer_set(self, BA_STATE_TIMER_ID_6_UNKNOWN, 0.18f);
+                bastatetimer_set(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER, 0.18f);
             }
         }
     }

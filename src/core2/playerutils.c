@@ -331,7 +331,7 @@ int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
 
 int player_shouldSlideTrot(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_UNKNOWN) || bs_get_slope_timer(self) == 1.0f && player_floorHasGivenProperty(self, 0x40);
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER) || bs_get_slope_timer(self) == 1.0f && player_floorHasGivenProperty(self, 0x40);
 }
 
 int func_8008DF8C(PlayerState* arg0, s32 arg1)
@@ -371,7 +371,7 @@ s32 bs_isUncontrolled(PlayerState* self) {
 
 int player_isSliding(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_UNKNOWN) != 0 || bs_get_slope_timer(self) == 1.0f;
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_SLIDE_TIMER) != 0 || bs_get_slope_timer(self) == 1.0f;
 }
 
 s32 func_8008E1A0(PlayerState* self) {
