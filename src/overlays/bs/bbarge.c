@@ -56,7 +56,7 @@ void bsbbarge_init(PlayerState *self) {
     anctrl_setSubrange(anctrl, 0.0f, 0.375f);
     anctrl_setPlaybackType(anctrl, 1);
     anctrl_start(anctrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_E_WIDETURN);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     baphysics_set_target_yaw(self, yaw_getIdeal(self));
     baphysics_set_target_horizontal_velocity(self, baphysics_get_target_horizontal_velocity(self)*0.3f);

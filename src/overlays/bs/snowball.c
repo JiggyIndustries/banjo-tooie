@@ -256,7 +256,7 @@ void func_8080056C_bssnowball(PlayerState* self) {
 void func_808005A4_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
     baanim_playForDuration_loopSmooth(self, ASSET_5F_ANIM_BSSNOWBALL_MOVE, 10.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     anctrl_setPlaybackType(baanim_getAnimCtrlPtr(self), 3);
     func_80800164_bssnowball(self);
 }
@@ -289,7 +289,7 @@ void func_808006BC_bssnowball(PlayerState* self) {
 
     bssnowball_entrypoint_1(self);
     baanim_playForDuration_loopSmooth(self, ASSET_5F_ANIM_BSSNOWBALL_MOVE, 10.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     anctrl_setPlaybackType(baanim_getAnimCtrlPtr(self), 3);
     func_80800164_bssnowball(self);
     if (bastick_distance(self) != 0.0f) {
@@ -348,7 +348,7 @@ void func_80800910_bssnowball(PlayerState* self)
 void func_80800930_bssnowball(PlayerState* self) {
     bssnowball_entrypoint_1(self);
     baanim_playForDuration_loopSmooth(self, ASSET_5F_ANIM_BSSNOWBALL_MOVE, 10.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     anctrl_setPlaybackType(baanim_getAnimCtrlPtr(self), 3);
     func_80800164_bssnowball(self);
     self->unk164.bytes[0] = 0;

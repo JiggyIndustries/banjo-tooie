@@ -63,7 +63,7 @@ void bsbbuster_init(PlayerState *self) {
     anctrl_setSubrange(anctrl, 0.0f, 0.455f);
     anctrl_setPlaybackType(anctrl, 1);
     anctrl_start(anctrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_gravity(self, 0.0f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009BA9C(self, 0);

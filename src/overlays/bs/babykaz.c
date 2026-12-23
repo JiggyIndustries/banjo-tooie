@@ -306,7 +306,7 @@ void func_8080080C_bsbabykaz(PlayerState* self)
 {
     bsbabykaz_entrypoint_4(self);
     baanim_playForDuration_loopSmooth(self, ASSET_A9_ANIM_BSKAZJUMP, 0.38f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     self->unk15C.word = 0;
 }
 
@@ -379,7 +379,7 @@ void func_808009EC_bsbabykaz(PlayerState* self)
     anctrl_setSubrange(anim_ctrl, 0.0f, 0.5042f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }

@@ -45,7 +45,7 @@ void bskazjump_entrypoint_0(PlayerState *self) {
     anctrl_setSubrange(animCtrl, 0, 0.5042);
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_start(animCtrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -185,7 +185,7 @@ void bskazjump_entrypoint_5(PlayerState *self) {
     if ((baflag_isTrue(self, BA_FLAG_7_TOUCHING_JIGGY) != 0) && (baphysics_get_vertical_velocity(self) > 700.0f)) {
         baphysics_set_vertical_velocity(self, 700.0f);
     }
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     self->unk15C.word = 0;
     if (func_8008DF8C(self, 0x64) != 0) {
         func_808004C4_bskazjump(self, 2);
@@ -270,7 +270,7 @@ void bskazjump_entrypoint_8(PlayerState *self) {
     func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
     yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
     func_8009D2D8(self, 3);
-    baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
+    baphysics_set_type(self, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_target_horizontal_velocity(self, 0);
     func_8009BA9C(self, 0);
     self->unk15C.word = 1;
@@ -322,7 +322,7 @@ void bskazjump_entrypoint_12(PlayerState *self) {
 void bskazjump_entrypoint_13(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_loop(self, ASSET_13C_ANIM_BSKAZJUMP_TUMBLE, 0.4);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     func_80093360(self, 60);
     if (bafalldamage_get_state(self) == 1) {
         _batimer_set(self, 0, 0.5);

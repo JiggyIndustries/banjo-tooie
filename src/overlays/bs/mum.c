@@ -242,7 +242,7 @@ void func_808005E4_bsmum(PlayerState *self) {
 void func_80800604_bsmum(PlayerState *self) {
     bsmum_entrypoint_2(self);
     baanim_playForDuration_loopSmooth(self, ASSET_BB_ANIM_BSMUM_FALL, 0.6f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     self->unk15C.word = 0;
 }
 
@@ -303,7 +303,7 @@ void func_808007A0_bsmum(PlayerState *self, s32 arg1) {
             anctrl_setSubrange(anim_ctrl, 0.0f, 0.57f);
             anctrl_setPlaybackType(anim_ctrl, 1);
             anctrl_start(anim_ctrl);
-            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
             if (bastick_distance(self) != 0.0f) {
                 yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
             }
@@ -521,7 +521,7 @@ void func_80800FA4_bsmum(PlayerState *self) {
 void func_80800FE0_bsmum(PlayerState *self) {
     bsmum_entrypoint_2(self);
     baanim_playForDuration_loop(self, ASSET_BC_ANIM_BSMUM_TUMBLE, 0.35f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     func_80093360(self, 60.0f);
     func_8009DF18(self, SFX_5A3_MUMBO_TUMBLE, 1.0f, 0x7FFF);
 }

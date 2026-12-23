@@ -18,7 +18,7 @@ void bsdronesuckunder_entrypoint_1(PlayerState* self) {
 
     _badata_entrypoint_4(self, &anim, &duration);
     baanim_playForDuration_loopSmooth(self, anim, duration);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_8_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_8_CONSTANT_VELOCITY);
     _batimer_set(self, 0xA, 0.3f);
     func_800961A0(self, 1);
     func_80800000_bsdronesuckunder(self);

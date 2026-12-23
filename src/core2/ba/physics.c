@@ -275,7 +275,7 @@ void baphysics_set_type(PlayerState* self, BaPhysicsType nextType)
 
 	switch (currentType)
 	{
-		case BA_PHYSICS_D_END:
+		case BA_PHYSICS_D_LEDGE:
 			_bamoveledge_entrypoint_1(self);
 			break;
 		case 15:
@@ -299,7 +299,7 @@ void baphysics_set_type(PlayerState* self, BaPhysicsType nextType)
 		case BA_PHYSICS_C_GOTO:
 			_bamovegoto_entrypoint_6(self);
 			return;
-		case BA_PHYSICS_D_END:
+		case BA_PHYSICS_D_LEDGE:
 			_bamoveledge_entrypoint_2(self);
 			return;
 		case BA_PHYSICS_B_TRANSFORM:

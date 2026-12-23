@@ -526,7 +526,7 @@ void func_80800CA4_bstrexsmall(PlayerState* self, s32 arg1)
         anctrl_setPlaybackType(temp_a0, 1);
         anctrl_setStart(temp_a0, 0.194f);
         anctrl_start(temp_a0);
-        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
         if (bastick_distance(self) != 0.0f) {
             yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
         }

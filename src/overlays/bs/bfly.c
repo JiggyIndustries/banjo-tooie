@@ -126,7 +126,7 @@ void func_80800188_bsbfly(PlayerState* self)
 void func_80800248_bsbfly(PlayerState* self)
 {
     baanim_playForDuration_once(self, ASSET_45_ANIM_BSBFLY_ENTER, 1.4f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f)
     {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -380,7 +380,7 @@ void func_80800A24_bsbfly(PlayerState* self, s32 arg1)
             _chusefeather_entrypoint_1(self->unk184, 0);
             break;
         case 2:
-            baphysics_set_type(self, BA_PHYSICS_8_UNKNOWN);
+            baphysics_set_type(self, BA_PHYSICS_8_CONSTANT_VELOCITY);
             func_800A4DA4(self, 4);
             _ncbadive_entrypoint_4(func_800A4CA8(self), self->kazfly->unk10);
             anctrl_setDuration(animCtrl, 0.05);

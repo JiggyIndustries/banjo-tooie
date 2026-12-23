@@ -86,7 +86,7 @@ void func_80800200_bstntswim(PlayerState* self) {
     velocity = ml_map_f(sp2C, 40.0f, 1000.0f, -300.0f, -1200.0f);
     self->unk16C = velocity;
     baphysics_set_vertical_velocity(self, velocity);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORNE);
 }
 
 void func_808002D0_bstntswim(PlayerState* self) {

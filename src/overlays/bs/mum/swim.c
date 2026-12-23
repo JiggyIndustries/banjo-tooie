@@ -118,7 +118,7 @@ void bsmumswim_entrypoint_1(PlayerState *self) {
     anctrl_start(anim_ctrl);
     self->unk16C = ml_map_f(sp28, 40.0f, 1000.0f, -300.0f, -1200.0f);
     baphysics_set_vertical_velocity(self, self->unk16C);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORNE);
 }
 
 void bsmumswim_entrypoint_2(PlayerState *self) {

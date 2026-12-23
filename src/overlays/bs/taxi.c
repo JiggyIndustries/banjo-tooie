@@ -558,7 +558,7 @@ void bstaxi_entrypoint_15(PlayerState *player)
     anctrl_setDuration(anim_ctrl, 1.0f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
-    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(player, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(player) != 0.0f)
         yaw_setIdeal(player, bastick_getAngleRelativeToBanjo(player));
     baphysics_set_target_yaw(player, yaw_getIdeal(player));

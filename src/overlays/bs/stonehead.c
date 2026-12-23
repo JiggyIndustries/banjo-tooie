@@ -362,7 +362,7 @@ void func_808008CC_bsstonehead(PlayerState* self, s32 arg1)
             anctrl_setDuration(anim_ctrl, 4.0f);
             anctrl_setPlaybackType(anim_ctrl, 1);
             anctrl_start(anim_ctrl);
-            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
             break;
         case 2:
             baanim_setEndAndDuration(self, 1.0f, 0.8f);
@@ -441,7 +441,7 @@ void func_80800B38_bsstonehead(PlayerState* self, s32 arg1)
             anctrl_setSubrange(anim_ctrl, 0.0f, 0.6364f);
             anctrl_setPlaybackType(anim_ctrl, 1);
             anctrl_start(anim_ctrl);
-            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+            func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
             if (bastick_distance(self) != 0.0f) {
                 yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
             }

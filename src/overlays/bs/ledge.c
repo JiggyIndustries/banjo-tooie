@@ -179,7 +179,7 @@ void func_80800540_bsledge(PlayerState* self) {
     func_80800238_bsledge(self);
     var_a1 = self->unk15C.word < 0 ? ASSET_1E_ANIM_BSLEDGE_ATTACK_LEFT : ASSET_D_ANIM_BSLEDGE_ATTACK_RIGHT;
     baanim_playForDuration_onceSmooth(self, var_a1, 1.3f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_LEDGE);
     func_80800488_bsledge(self, 0);
     func_800A0CF4(self, 1);
     func_8009E55C(self, 2, 30.0f);
@@ -270,7 +270,7 @@ void func_808008D4_bsledge(PlayerState *self) {
 void func_808008F4_bsledge(PlayerState *self) {
     func_80800238_bsledge(self);
     baanim_playForDuration_onceSmooth(self, ASSET_13_ANIM_BSLEDGE_ENTER, 0.8f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_LEDGE);
     func_80800488_bsledge(self, 0);
     if (bs_getPreviousState(self) == BS_STATE_2F_FALL) {
         func_8009DEC0(self, SFX_58E_BANJO_LEDGE_GRAB, 0.95f, 1.05f, 26000, 26000);
@@ -320,7 +320,7 @@ void func_80800AC0_bsledge(PlayerState* self) {
 void func_80800AE0_bsledge(PlayerState* self) {
     func_80800238_bsledge(self);
     baanim_playForDuration_loopSmooth(self, func_80800AA0_bsledge(self), 1.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_LEDGE);
     baanim_setDurationRange(self, 0.2f, 2.0f);
     func_8008C9F0(self, 40.0f, 200.0f, 1.5f, 0.65f);
 }
@@ -440,7 +440,7 @@ void func_80800EE0_bsledge(PlayerState* self) {
 
 void func_80800F0C_bsledge(PlayerState* self) {
     func_80800238_bsledge(self);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_END);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_D_LEDGE);
     func_80800488_bsledge(self, 0);
     self->unk164.word = 0;
     self->unk160.word = 0;
